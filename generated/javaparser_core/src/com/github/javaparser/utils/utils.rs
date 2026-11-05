@@ -229,6 +229,6 @@ impl Utils {
 
 	/// Checks, if the parent is a unary expression with a minus operator. Used to check for negative literals.
 	pub fn has_unary_minus_as_parent(n: &crate::com::github::javaparser::ast::node::Node) -> bool {
-		return n.get_parent_node().filter(|parent| java::lang::instance_of::<UnaryExpr>(parent)).map(|parent| parent as UnaryExpr).map(|unary_expr| unary_expr.get_operator() == UnaryExpr::Operator::MINUS).orElse(false);
+		return n.get_parent_node().filter(|parent| java::lang::instance_of::<UnaryExpr>(parent)).map(|parent| parent as UnaryExpr).map(|unary_expr| unary_expr.get_operator() == Operator::Minus).orElse(false);
 	}
 }

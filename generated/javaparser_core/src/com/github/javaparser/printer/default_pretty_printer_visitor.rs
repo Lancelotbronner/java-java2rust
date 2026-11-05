@@ -163,7 +163,7 @@ impl DefaultPrettyPrinterVisitor {
 	fn print_arguments<T>(&mut self, args: &crate::com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Void) /* thrown(java.lang.IllegalStateException) */ {
 		self.printer.print("(");
 		if !crate::com::github::javaparser::utils::utils::Utils::is_null_or_empty(args) {
-			let column_align_parameters: bool = (args.size() > 1) && self.get_option(ConfigOption::COLUMN_ALIGN_PARAMETERS).isPresent();
+			let column_align_parameters: bool = (args.size() > 1) && self.get_option(ConfigOption::ColumnAlignParameters).isPresent();
 			if column_align_parameters {
 				self.printer.indent_with_align_to(self.printer.get_cursor().column);
 			}
@@ -420,9 +420,9 @@ impl DefaultPrettyPrinterVisitor {
 
 	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
-		if self.get_option(ConfigOption::PRINT_COMMENTS).isPresent() && self.get_option(ConfigOption::PRINT_JAVADOC).isPresent() {
+		if self.get_option(ConfigOption::PrintComments).isPresent() && self.get_option(ConfigOption::PrintJavadoc).isPresent() {
 			self.printer.println(&n.get_header());
-			/* final */ let comment_content: String = crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&n.get_content(), &self.get_option(ConfigOption::END_OF_LINE_CHARACTER).get().as_string());
+			/* final */ let comment_content: String = crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&n.get_content(), &self.get_option(ConfigOption::EndOfLineCharacter).get().as_string());
 			let lines: [String; _] = comment_content.split("\\R");
 			let stripped_lines: List = ArrayList::new();
 			for line in lines {
@@ -665,7 +665,7 @@ impl DefaultPrettyPrinterVisitor {
 	/// @return true iff the {@code INDENT_PRINT_ARRAYS_OF_ANNOTATIONS} is set
 	/// and the array consists of {@code AnnotationExpr} entries.
 	fn do_print_as_array_of_annotations(&self, n: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> bool {
-		return self.get_option(ConfigOption::INDENT_PRINT_ARRAYS_OF_ANNOTATIONS).isPresent() && n.get_values().stream().allMatch(|s| java::lang::instance_of::<AnnotationExpr>(s));
+		return self.get_option(ConfigOption::IndentPrintArraysOfAnnotations).isPresent() && n.get_values().stream().allMatch(|s| java::lang::instance_of::<AnnotationExpr>(s));
 	}
 
 	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::r#type::void_type::VoidType, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
@@ -714,11 +714,11 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_target().accept(self, arg);
-		if self.get_option(ConfigOption::SPACE_AROUND_OPERATORS).isPresent() {
+		if self.get_option(ConfigOption::SpaceAroundOperators).isPresent() {
 			self.printer.print(" ");
 		}
 		self.printer.print(&n.get_operator().as_string());
-		if self.get_option(ConfigOption::SPACE_AROUND_OPERATORS).isPresent() {
+		if self.get_option(ConfigOption::SpaceAroundOperators).isPresent() {
 			self.printer.print(" ");
 		}
 		n.get_value().accept(self, arg);
@@ -729,11 +729,11 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		n.get_left().accept(self, arg);
-		if self.get_option(ConfigOption::SPACE_AROUND_OPERATORS).isPresent() {
+		if self.get_option(ConfigOption::SpaceAroundOperators).isPresent() {
 			self.printer.print(" ");
 		}
 		self.printer.print(&n.get_operator().as_string());
-		if self.get_option(ConfigOption::SPACE_AROUND_OPERATORS).isPresent() {
+		if self.get_option(ConfigOption::SpaceAroundOperators).isPresent() {
 			self.printer.print(" ");
 		}
 		n.get_right().accept(self, arg);
@@ -900,7 +900,7 @@ impl DefaultPrettyPrinterVisitor {
 		// - are we in a statement where we want the alignment?
 		// - are we not directly in the argument list of a method call expression?
 		let column_align_first_method_chain: AtomicBoolean = AtomicBoolean::new();
-		if self.get_option(ConfigOption::COLUMN_ALIGN_FIRST_METHOD_CHAIN).isPresent() {
+		if self.get_option(ConfigOption::ColumnAlignFirstMethodChain).isPresent() {
 			// pick the kind of expressions where vertically aligning method calls is okay.
 			if n.find_ancestor(java::lang::class_of::<Statement>()).map(|p| p.is_return_stmt() || p.is_throw_stmt() || p.is_assert_stmt() || p.is_expression_stmt()).or_else(false) {
 				// search for first parent that does not have its child as scope
@@ -1283,11 +1283,11 @@ impl DefaultPrettyPrinterVisitor {
 		n.get_selector().accept(self, arg);
 		self.printer.println(") {");
 		if n.get_entries() != null {
-			self.indent_if(&self.get_option(ConfigOption::INDENT_CASE_IN_SWITCH).isPresent());
+			self.indent_if(&self.get_option(ConfigOption::IndentCaseInSwitch).isPresent());
 			for /* final */ e in n.get_entries() {
 				e.accept(self, arg);
 			}
-			self.unindent_if(&self.get_option(ConfigOption::INDENT_CASE_IN_SWITCH).isPresent());
+			self.unindent_if(&self.get_option(ConfigOption::IndentCaseInSwitch).isPresent());
 		}
 		self.printer.print("}");
 	}
@@ -1296,7 +1296,7 @@ impl DefaultPrettyPrinterVisitor {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		// old/new switch
-		/* final */ let separator: String = if (n.get_type() == SwitchEntry::Type::STATEMENT_GROUP) { ":" } else { " ->" };
+		/* final */ let separator: String = if (n.get_type() == Type::StatementGroup) { ":" } else { " ->" };
 		if crate::com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_labels()) {
 			self.printer.print("default" + separator);
 		} else {
@@ -1383,7 +1383,7 @@ impl DefaultPrettyPrinterVisitor {
 		self.printer.indent()?;
 		if n.get_entries().is_non_empty() {
 			// Either we hit the constant amount limit in the configurations, or any of the constants has a comment
-			/* final */ let align_vertically: bool = n.get_entries().size() > self.get_option(ConfigOption::MAX_ENUM_CONSTANTS_TO_ALIGN_HORIZONTALLY).get().as_integer() || n.get_entries().stream().anyMatch(|e| e.get_comment().isPresent());
+			/* final */ let align_vertically: bool = n.get_entries().size() > self.get_option(ConfigOption::MaxEnumConstantsToAlignHorizontally).get().as_integer() || n.get_entries().stream().anyMatch(|e| e.get_comment().isPresent());
 			self.printer.println();
 			{
 				/* final */ let mut i: Iterator = n.get_entries().iterator();
@@ -1692,17 +1692,17 @@ impl DefaultPrettyPrinterVisitor {
 	}
 
 	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::comments::line_comment::LineComment, arg: &java::lang::Void) {
-		if !self.get_option(ConfigOption::PRINT_COMMENTS).isPresent() {
+		if !self.get_option(ConfigOption::PrintComments).isPresent() {
 			return;
 		}
 		self.printer.print(&n.get_header()).println(&crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&crate::com::github::javaparser::printer::default_pretty_printer_visitor::RTRIM.matcher(&n.get_content()).replaceAll(""), ""));
 	}
 
 	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::comments::block_comment::BlockComment, arg: &java::lang::Void) {
-		if !self.get_option(ConfigOption::PRINT_COMMENTS).isPresent() {
+		if !self.get_option(ConfigOption::PrintComments).isPresent() {
 			return;
 		}
-		/* final */ let comment_content: String = crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&n.get_content(), &self.get_option(ConfigOption::END_OF_LINE_CHARACTER).get().as_string());
+		/* final */ let comment_content: String = crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&n.get_content(), &self.get_option(ConfigOption::EndOfLineCharacter).get().as_string());
 		// as BlockComment should not be formatted, -1 to preserve any trailing empty line if present
 		let lines: [String; _] = comment_content.split("\\R", -1);
 		self.printer.print(&n.get_header());
@@ -1710,7 +1710,7 @@ impl DefaultPrettyPrinterVisitor {
 			self.printer.print(lines[i]);
 			// Avoids introducing indentation in blockcomments. ie: do not use println() as it would trigger indentation
 			// at the next print call.
-			self.printer.print(&self.get_option(ConfigOption::END_OF_LINE_CHARACTER).get().as_value());
+			self.printer.print(&self.get_option(ConfigOption::EndOfLineCharacter).get().as_value());
 		}
 		// last line is not followed by a newline, and simply terminated with `*/`
 		self.printer.print(lines[lines.length - 1]);
@@ -1718,10 +1718,10 @@ impl DefaultPrettyPrinterVisitor {
 	}
 
 	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment, arg: &java::lang::Void) {
-		if !self.get_option(ConfigOption::PRINT_COMMENTS).isPresent() {
+		if !self.get_option(ConfigOption::PrintComments).isPresent() {
 			return;
 		}
-		/* final */ let comment_content: String = crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&n.get_content(), &self.get_option(ConfigOption::END_OF_LINE_CHARACTER).get().as_string());
+		/* final */ let comment_content: String = crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&n.get_content(), &self.get_option(ConfigOption::EndOfLineCharacter).get().as_string());
 		let lines: [String; _] = comment_content.split("\\R");
 		for i in 0..(lines.length - 1) {
 			self.printer.print(&n.get_header());
@@ -1729,7 +1729,7 @@ impl DefaultPrettyPrinterVisitor {
 			// Avoids introducing indentation in markdown comments. ie: do not use println() as it would trigger
 			// indentation
 			// at the next print call.
-			self.printer.print(&self.get_option(ConfigOption::END_OF_LINE_CHARACTER).get().as_value());
+			self.printer.print(&self.get_option(ConfigOption::EndOfLineCharacter).get().as_value());
 		}
 		self.printer.print(&n.get_header());
 		self.printer.println(lines[lines.length - 1]);
@@ -1872,7 +1872,7 @@ impl DefaultPrettyPrinterVisitor {
 	fn print_imports(&mut self, imports: &crate::com::github::javaparser::ast::node_list::NodeList, arg: &java::lang::Void) {
 		let mut strategy: ImportOrderingStrategy = DefaultImportOrderingStrategy::new();
 		// Get Import strategy from configuration
-		let optional_strategy: Optional = self.get_option(ConfigOption::SORT_IMPORTS_STRATEGY);
+		let optional_strategy: Optional = self.get_option(ConfigOption::SortImportsStrategy);
 		if optional_strategy.isPresent() {
 			let strategy_option: ConfigurationOption = optional_strategy.get();
 			if strategy_option.has_value() {
@@ -1880,7 +1880,7 @@ impl DefaultPrettyPrinterVisitor {
 			}
 		}
 		// Keep retro-compatibility with option ORDER_IMPORTS.
-		let order_imports_option: Optional = self.get_option(ConfigOption::ORDER_IMPORTS);
+		let order_imports_option: Optional = self.get_option(ConfigOption::OrderImports);
 		if order_imports_option.isPresent() {
 			strategy.set_sort_imports_alphabetically(true);
 		}
@@ -1896,7 +1896,7 @@ impl DefaultPrettyPrinterVisitor {
 
 	/// Print all orphaned comments coming right before {@code node}.
 	fn print_orphan_comments_before_this_child_node(&self, node: &crate::com::github::javaparser::ast::node::Node) /* thrown(java.lang.AssertionError | java.lang.RuntimeException) */ {
-		if !self.get_option(ConfigOption::PRINT_COMMENTS).isPresent() {
+		if !self.get_option(ConfigOption::PrintComments).isPresent() {
 			return;
 		}
 		if java::lang::instance_of::<Comment>(node) {
@@ -1940,7 +1940,7 @@ impl DefaultPrettyPrinterVisitor {
 
 	/// Print all orphan comments coming at the end of the given {@code node}.
 	fn print_orphan_comments_ending(&self, node: &crate::com::github::javaparser::ast::node::Node) {
-		if !self.get_option(ConfigOption::PRINT_COMMENTS).isPresent() {
+		if !self.get_option(ConfigOption::PrintComments).isPresent() {
 			return;
 		}
 		let everything: List = ArrayList::new(&node.get_child_nodes());

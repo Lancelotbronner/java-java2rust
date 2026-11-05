@@ -34,7 +34,7 @@ impl LexicalDifferenceCalculator {
 		let after: CalculatedSyntaxModel = self.calculated_syntax_model_after_list_addition(element, observable_property, node_list, index, node_added);
 		let difference_elements: List = DifferenceElementCalculator::new().calculate(original, after);
 		// Set the line separator character tokens
-		let line_separator: LineSeparator = container.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+		let line_separator: LineSeparator = container.get_line_ending_style_or_default(LineSeparator::System);
 		self.replace_eol_tokens(difference_elements, line_separator);
 		return difference_elements;
 	}

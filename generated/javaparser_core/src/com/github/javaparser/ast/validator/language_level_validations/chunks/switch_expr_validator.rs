@@ -14,7 +14,7 @@ impl SwitchExprValidator {
 	/// A result expression is a non-throwing switch rule - if all switch rules throw,
 	/// there are no result expressions.
 	fn validate_has_result_expressions(&self, n: &crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		let all_throw: bool = n.get_entries().stream().allMatch(|entry| entry.get_type() == SwitchEntry::Type::THROWS_STATEMENT);
+		let all_throw: bool = n.get_entries().stream().allMatch(|entry| entry.get_type() == Type::ThrowsStatement);
 		if all_throw {
 			reporter.report(n, "Switch expression does not have any result expressions.");
 		}

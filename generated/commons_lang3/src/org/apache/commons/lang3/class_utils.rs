@@ -899,7 +899,7 @@ impl ClassUtils {
 	/// @return Iterable an Iterable over the class hierarchy of the given class
 	/// @since 3.2
 	pub fn hierarchy(r#type: &java::lang::Class) -> java::lang::Iterable {
-		return crate::org::apache::commons::lang3::class_utils::ClassUtils::hierarchy(r#type, Interfaces::EXCLUDE);
+		return crate::org::apache::commons::lang3::class_utils::ClassUtils::hierarchy(r#type, Interfaces::Exclude);
 	}
 
 	/// Gets an {@link Iterable} that can iterate over a class hierarchy in ascending (subclass to superclass) order.
@@ -912,7 +912,7 @@ impl ClassUtils {
 			/* final */ let next: AtomicReference = AtomicReference::new(r#type);
 			return Anon::new();
 		};
-		if interfaces_behavior != Interfaces::INCLUDE {
+		if interfaces_behavior != Interfaces::Include {
 			return classes;
 		}
 		return || {

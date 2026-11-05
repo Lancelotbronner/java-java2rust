@@ -493,7 +493,7 @@ impl ValueOfMethod {
 	}
 
 	pub fn access_specifier(&self) -> AccessSpecifier {
-		return AccessSpecifier::PUBLIC;
+		return AccessSpecifier::Public;
 	}
 
 	pub fn get_number_of_specified_exceptions(&self) -> i32 {

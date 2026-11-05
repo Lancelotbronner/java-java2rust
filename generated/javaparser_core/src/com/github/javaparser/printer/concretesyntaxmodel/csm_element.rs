@@ -73,7 +73,7 @@ pub trait CsmElement {
 	}
 
 	fn newline() -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
-		return crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::newline(LineSeparator::SYSTEM);
+		return crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement::newline(LineSeparator::System);
 	}
 
 	fn newline(line_separator: &LineSeparator) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {

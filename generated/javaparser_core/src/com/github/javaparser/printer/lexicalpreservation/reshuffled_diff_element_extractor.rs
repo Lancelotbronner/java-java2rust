@@ -173,16 +173,16 @@ impl ReshuffledDiffElementExtractor {
 							has_same_next_element = elements.get(&csm_element_list_iterator.next_index()).is_corresponding_element(next_text_element);
 						}
 						if has_same_previous_element && has_same_next_element {
-							potential_matches.putIfAbsent(MatchClassification::ALL, current_text_element_index);
+							potential_matches.putIfAbsent(MatchClassification::All, current_text_element_index);
 						} else if has_same_previous_element {
-							potential_matches.putIfAbsent(MatchClassification::PREVIOUS_AND_SAME, current_text_element_index);
+							potential_matches.putIfAbsent(MatchClassification::PreviousAndSame, current_text_element_index);
 						} else if has_same_next_element {
-							potential_matches.putIfAbsent(MatchClassification::NEXT_AND_SAME, current_text_element_index);
+							potential_matches.putIfAbsent(MatchClassification::NextAndSame, current_text_element_index);
 						} else {
-							potential_matches.putIfAbsent(MatchClassification::SAME_ONLY, current_text_element_index);
+							potential_matches.putIfAbsent(MatchClassification::SameOnly, current_text_element_index);
 						}
 					} else if self.is_almost_corresponding_element(text_element, csm_element) {
-						potential_matches.putIfAbsent(MatchClassification::ALMOST, current_text_element_index);
+						potential_matches.putIfAbsent(MatchClassification::Almost, current_text_element_index);
 					}
 				}
 			}

@@ -154,7 +154,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		}
 		return self.super_type_declaration.as_reference_type()?.get_constructors();
 	}
-	fn access_specifier(&self) -> AccessSpecifier { AccessSpecifier::PRIVATE }
+	fn access_specifier(&self) -> AccessSpecifier { AccessSpecifier::Private }
 	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List {
 		let builder: ImmutableList.Builder<ResolvedReferenceType> = ImmutableList.builder();
 		// Only add the super type if it is present (e.g. java.lang.Object has no super class)

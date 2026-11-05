@@ -26,7 +26,7 @@ impl NumericConditionalExprHandler {
 	// 	// first type is the type of the resolution
 	// 	// the list indicates the types that can be resolved in the type specified as
 	// 	// key
-	// 	crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::NumericConverter.put(ResolvedPrimitiveType::SHORT, &Arrays::asList(ResolvedPrimitiveType::SHORT, ResolvedPrimitiveType::BYTE));
+	// 	crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::NumericConverter.put(ResolvedPrimitiveType::Short, &Arrays::asList(ResolvedPrimitiveType::Short, ResolvedPrimitiveType::Byte));
 	// }
 
 	pub fn new(then_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, else_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::NumericConditionalExprHandler {
@@ -56,21 +56,21 @@ impl NumericConditionalExprHandler {
 		if self.else_expr.is_primitive() && self.then_expr.is_reference_type() && self.then_expr.as_reference_type()?.is_unboxable_to(ResolvedPrimitiveType::by_name(qname_type_else_expr)? as ResolvedPrimitiveType) {
 			return self.else_expr;
 		}
-		if (self.is_resolvable_to(ResolvedPrimitiveType::SHORT, self.then_expr) && self.relax_match(self.else_expr, ResolvedPrimitiveType::BYTE)) || (self.is_resolvable_to(ResolvedPrimitiveType::SHORT, self.else_expr) && self.relax_match(self.then_expr, ResolvedPrimitiveType::BYTE)) {
-			return ResolvedPrimitiveType::SHORT;
+		if (self.is_resolvable_to(ResolvedPrimitiveType::Short, self.then_expr) && self.relax_match(self.else_expr, ResolvedPrimitiveType::Byte)) || (self.is_resolvable_to(ResolvedPrimitiveType::Short, self.else_expr) && self.relax_match(self.then_expr, ResolvedPrimitiveType::Byte)) {
+			return ResolvedPrimitiveType::Short;
 		}
 		if self.then_expr.is_primitive() && self.else_expr.is_primitive() {
-			if (self.then_expr as ResolvedPrimitiveType).r#in(crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::resolvedPrimitiveTypeSubList) && (self.else_expr as ResolvedPrimitiveType).equals(ResolvedPrimitiveType::INT) {
+			if (self.then_expr as ResolvedPrimitiveType).r#in(crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::resolvedPrimitiveTypeSubList) && (self.else_expr as ResolvedPrimitiveType).equals(ResolvedPrimitiveType::Int) {
 				return self.then_expr;
 			}
-			if (self.else_expr as ResolvedPrimitiveType).r#in(crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::resolvedPrimitiveTypeSubList) && (self.then_expr as ResolvedPrimitiveType).equals(ResolvedPrimitiveType::INT) {
+			if (self.else_expr as ResolvedPrimitiveType).r#in(crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::resolvedPrimitiveTypeSubList) && (self.then_expr as ResolvedPrimitiveType).equals(ResolvedPrimitiveType::Int) {
 				return self.else_expr;
 			}
 		}
-		if self.then_expr.is_reference() && self.else_expr.is_primitive() && self.then_expr.as_reference_type()?.is_unboxable() && self.then_expr.as_reference_type()?.to_unboxed_type().get().r#in(crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::resolvedPrimitiveTypeSubList) && (self.else_expr as ResolvedPrimitiveType).equals(ResolvedPrimitiveType::INT) {
+		if self.then_expr.is_reference() && self.else_expr.is_primitive() && self.then_expr.as_reference_type()?.is_unboxable() && self.then_expr.as_reference_type()?.to_unboxed_type().get().r#in(crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::resolvedPrimitiveTypeSubList) && (self.else_expr as ResolvedPrimitiveType).equals(ResolvedPrimitiveType::Int) {
 			return self.then_expr.as_reference_type()?.to_unboxed_type().get();
 		}
-		if self.else_expr.is_reference() && self.then_expr.is_primitive() && self.else_expr.as_reference_type()?.is_unboxable() && self.else_expr.as_reference_type()?.to_unboxed_type().get().r#in(crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::resolvedPrimitiveTypeSubList) && (self.then_expr as ResolvedPrimitiveType).equals(ResolvedPrimitiveType::INT) {
+		if self.else_expr.is_reference() && self.then_expr.is_primitive() && self.else_expr.as_reference_type()?.is_unboxable() && self.else_expr.as_reference_type()?.to_unboxed_type().get().r#in(crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::resolvedPrimitiveTypeSubList) && (self.then_expr as ResolvedPrimitiveType).equals(ResolvedPrimitiveType::Int) {
 			return self.else_expr.as_reference_type()?.to_unboxed_type().get();
 		}
 		// Otherwise, binary numeric promotion (§5.6.2) is applied to the operand types,
@@ -109,4 +109,4 @@ impl crate::com::github::javaparser::resolution::promotion::conditional_expr_han
 
 static NumericConverter: java::util::Map = HashMap::new();
 
-static resolvedPrimitiveTypeSubList: &[ResolvedPrimitiveType] = &[ResolvedPrimitiveType::BYTE, ResolvedPrimitiveType::SHORT, ResolvedPrimitiveType::CHAR];
+static resolvedPrimitiveTypeSubList: &[ResolvedPrimitiveType] = &[ResolvedPrimitiveType::Byte, ResolvedPrimitiveType::Short, ResolvedPrimitiveType::Char];

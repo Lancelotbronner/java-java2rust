@@ -84,9 +84,9 @@ impl<T> ParseResult {
 		if self.source_path != null {
 			message.append(" for ").append(self.source_path);
 		}
-		message.append(":").append(LineSeparator::SYSTEM);
+		message.append(":").append(LineSeparator::System);
 		for problem in self.problems {
-			message.append(&problem.to_string()).append(LineSeparator::SYSTEM);
+			message.append(&problem.to_string()).append(LineSeparator::System);
 		}
 		return message.toString();
 	}

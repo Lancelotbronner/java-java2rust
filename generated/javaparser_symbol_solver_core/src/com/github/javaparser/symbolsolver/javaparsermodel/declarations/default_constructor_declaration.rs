@@ -41,7 +41,7 @@ impl<N: javaparser_core::com::github::javaparser::resolution::declarations::reso
 	}
 
 	pub fn access_specifier(&self) -> AccessSpecifier {
-		return AccessSpecifier::PUBLIC;
+		return AccessSpecifier::Public;
 	}
 
 	pub fn get_type_parameters(&self) -> java::util::List {

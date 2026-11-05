@@ -93,6 +93,24 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// member this run registered a name for but no static info behind) so the caller keeps
 	/// /// whatever path that spelling gives.
 	fn static_field_path(&self, declaring_id: &java::lang::String, bare: &java::lang::String) -> java::lang::String;
+	/// /// Where a member that is not a value is reached: a nested type prints at its own module-level
+	/// /// location (D-T12 flattens member classes and nested enums into the file's module, so the
+	/// /// registered id `A.B.E` has no `crate::A::B` namespace in front of it) and an enum variant
+	/// /// prints under the enum's bare D1 name in the PascalCase spelling this run declared it with
+	/// /// (WS7). Unregistered ids — a JDK type in another crate — fall through to null so the caller
+	/// /// keeps printing the scope chain.
+	fn member_type_path(&self, value: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration, bare: &java::lang::String) -> java::lang::String;
+	/// /// The same, for a scope that resolved as a type rather than a value: the
+	/// /// {@link visit(FieldAccessExpr, Object)} catch arm reaches here when javaparser cannot resolve
+	/// /// the whole chain, so only the scope's type id is known and the member id must be rebuilt as
+	/// /// `<owner id>.<member>` — the way {@link DeclVisitor} registers a nested type.
+	fn type_member_path(&self, owner_id: &java::lang::String, bare: &java::lang::String) -> java::lang::String;
+	/// /// How a constant of a registered enum is reached: `enum <Name> { PascalCase... }` declares the
+	/// /// variants, so a reference spells the enum's registered name plus {@link TypeInfo}'s stored
+	/// /// spelling — never the Java constant's raw `SCREAMING_CASE` name, which compiles against a
+	/// /// variant that does not exist. Null when the owner has no such variant (then it was not an
+	/// /// enum constant of a transpiled enum).
+	fn variant_path(&self, enum_id: &java::lang::String, bare: &java::lang::String) -> java::lang::String;
 	fn is_name_expr(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool;
 	fn is_increment_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool;
 	fn is_decrement_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool;
@@ -1015,12 +1033,12 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 	fn print_ternary_branch(&mut self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, arg: &java::lang::Object) {
 		if java::lang::instance_of::<UnaryExpr>(e) {
 			/* final */ let op: Operator = ue.get_operator();
-			if op == UnaryExpr::Operator::POSTFIX_INCREMENT || op == UnaryExpr::Operator::PREFIX_INCREMENT || op == UnaryExpr::Operator::POSTFIX_DECREMENT || op == UnaryExpr::Operator::PREFIX_DECREMENT {
+			if op == Operator::PostfixIncrement || op == Operator::PrefixIncrement || op == Operator::PostfixDecrement || op == Operator::PrefixDecrement {
 				self.printer.print("let v = ");
 				ue.get_expression().accept(self, arg);
 				self.printer.print("; ");
 				ue.get_expression().accept(self, arg);
-				self.printer.print(if op == UnaryExpr::Operator::POSTFIX_INCREMENT || op == UnaryExpr::Operator::PREFIX_INCREMENT { " += 1; v" } else { " -= 1; v" });
+				self.printer.print(if op == Operator::PostfixIncrement || op == Operator::PrefixIncrement { " += 1; v" } else { " -= 1; v" });
 				return;
 			}
 		}
@@ -1110,9 +1128,52 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		}
 		return self.member_path(&"%s.%s".formatted(declaring_id, bare), bare);
 	}
+	/// /// Where a member that is not a value is reached: a nested type prints at its own module-level
+	/// /// location (D-T12 flattens member classes and nested enums into the file's module, so the
+	/// /// registered id `A.B.E` has no `crate::A::B` namespace in front of it) and an enum variant
+	/// /// prints under the enum's bare D1 name in the PascalCase spelling this run declared it with
+	/// /// (WS7). Unregistered ids — a JDK type in another crate — fall through to null so the caller
+	/// /// keeps printing the scope chain.
+	fn member_type_path(&self, value: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration, bare: &java::lang::String) -> java::lang::String {
+		if value.is_type() {
+			return self.transpiler.registry.name_of(&value.as_type()?.get_id());
+		}
+		if !value.is_enum_constant() {
+			unimplemented!();
+		}
+		return self.variant_path(&value.get_type().as_reference_type()?.get_id(), bare);
+	}
+	/// /// The same, for a scope that resolved as a type rather than a value: the
+	/// /// {@link visit(FieldAccessExpr, Object)} catch arm reaches here when javaparser cannot resolve
+	/// /// the whole chain, so only the scope's type id is known and the member id must be rebuilt as
+	/// /// `<owner id>.<member>` — the way {@link DeclVisitor} registers a nested type.
+	fn type_member_path(&self, owner_id: &java::lang::String, bare: &java::lang::String) -> java::lang::String {
+		/* final */ let member: String = "%s.%s".formatted(owner_id, bare);
+		if self.transpiler.registry.item(member) != null {
+			return self.transpiler.registry.name_of(member);
+		}
+		return self.variant_path(owner_id, bare);
+	}
+	/// /// How a constant of a registered enum is reached: `enum <Name> { PascalCase... }` declares the
+	/// /// variants, so a reference spells the enum's registered name plus {@link TypeInfo}'s stored
+	/// /// spelling — never the Java constant's raw `SCREAMING_CASE` name, which compiles against a
+	/// /// variant that does not exist. Null when the owner has no such variant (then it was not an
+	/// /// enum constant of a transpiled enum).
+	fn variant_path(&self, enum_id: &java::lang::String, bare: &java::lang::String) -> java::lang::String {
+		/* final */ let owner: RustItem = self.transpiler.registry.item(enum_id);
+		if owner == null {
+			unimplemented!();
+		}
+		/* final */ let variant: String = Java2Rust::to_pascal_case(bare);
+		if !owner.info.constants.contains(variant) {
+			unimplemented!();
+		}
+		/* final */ let path: String = self.transpiler.registry.name_of(enum_id);
+		return "%s::%s".formatted(if path == null { owner.name } else { path }, variant);
+	}
 	fn is_name_expr(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<NameExpr>(e) && ne.get_name_as_string().equals(var_name) }
-	fn is_increment_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<UnaryExpr>(e) && (ue.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || ue.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT) && self.is_name_expr(&ue.get_expression(), var_name) }
-	fn is_decrement_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<UnaryExpr>(e) && (ue.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT || ue.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT) && self.is_name_expr(&ue.get_expression(), var_name) }
+	fn is_increment_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<UnaryExpr>(e) && (ue.get_operator() == Operator::PostfixIncrement || ue.get_operator() == Operator::PrefixIncrement) && self.is_name_expr(&ue.get_expression(), var_name) }
+	fn is_decrement_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<UnaryExpr>(e) && (ue.get_operator() == Operator::PostfixDecrement || ue.get_operator() == Operator::PrefixDecrement) && self.is_name_expr(&ue.get_expression(), var_name) }
 	/// /// True if the local binding is mutated (assigned / ++ / --) anywhere in its
 	/// /// enclosing block, so the `let` must be rendered `let mut`.
 	fn is_local_mutated(&self, name_node: &javaparser_core::com::github::javaparser::ast::expr::simple_name::SimpleName) -> bool {
@@ -1122,7 +1183,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		if scope == null {
 			return false;
 		}
-		return !scope.find_all(java::lang::class_of::<Node>(), |node| (java::lang::instance_of::<AssignExpr>(node) && self.is_name_expr(&a.get_target(), name)) || (java::lang::instance_of::<UnaryExpr>(node) && (u.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT) && self.is_name_expr(&u.get_expression(), name)))?.isEmpty();
+		return !scope.find_all(java::lang::class_of::<Node>(), |node| (java::lang::instance_of::<AssignExpr>(node) && self.is_name_expr(&a.get_target(), name)) || (java::lang::instance_of::<UnaryExpr>(node) && (u.get_operator() == Operator::PrefixIncrement || u.get_operator() == Operator::PrefixDecrement || u.get_operator() == Operator::PostfixIncrement || u.get_operator() == Operator::PostfixDecrement) && self.is_name_expr(&u.get_expression(), name)))?.isEmpty();
 	}
 	/// /// The methods this run registered that an unqualified call here could mean: every
 	/// /// method named here with this many arguments, declared by the enclosing member’s type

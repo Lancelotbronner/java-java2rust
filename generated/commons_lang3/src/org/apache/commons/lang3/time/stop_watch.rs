@@ -81,8 +81,8 @@ impl StopWatch {
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::time::stop_watch::StopWatch {
 		let mut self_ = StopWatch {
 			message: null,
-			running_state: State::UNSTARTED,
-			split_state: SplitState::UNSPLIT,
+			running_state: State::Unstarted,
+			split_state: SplitState::Unsplit,
 			start_time_nanos: 0,
 			start_instant: null,
 			stop_instant: null,
@@ -194,7 +194,7 @@ impl StopWatch {
 	/// @throws IllegalStateException if this StopWatch has not yet been split.
 	/// @since 3.0
 	pub fn get_split_nano_time(&self) -> i64 {
-		if self.split_state != SplitState::SPLIT {
+		if self.split_state != SplitState::Split {
 			return Err(IllegalStateException::new("Stopwatch must be split to get the split time."));
 		}
 		return self.splits.get(self.splits.size() - 1).get_right().toNanos();
@@ -217,7 +217,7 @@ impl StopWatch {
 	/// @throws IllegalStateException if this StopWatch has not been started.
 	/// @since 3.16.0
 	pub fn get_start_instant(&self) -> java::time::Instant {
-		if self.running_state == State::UNSTARTED {
+		if self.running_state == State::Unstarted {
 			return Err(IllegalStateException::new("Stopwatch has not been started"));
 		}
 		return self.start_instant;
@@ -237,7 +237,7 @@ impl StopWatch {
 	/// @throws IllegalStateException if this StopWatch has not been started.
 	/// @since 3.16.0
 	pub fn get_stop_instant(&self) -> java::time::Instant {
-		if self.running_state == State::UNSTARTED {
+		if self.running_state == State::Unstarted {
 			return Err(IllegalStateException::new("Stopwatch has not been started"));
 		}
 		return self.stop_instant;
@@ -340,8 +340,8 @@ impl StopWatch {
 	/// This method clears the internal values to allow the object to be reused.
 	/// </p>
 	pub fn reset(&mut self) {
-		self.running_state = State::UNSTARTED;
-		self.split_state = SplitState::UNSPLIT;
+		self.running_state = State::Unstarted;
+		self.split_state = SplitState::Unsplit;
 		self.splits.clear();
 	}
 
@@ -351,11 +351,11 @@ impl StopWatch {
 	/// </p>
 	/// @throws IllegalStateException if this StopWatch has not been suspended.
 	pub fn resume(&mut self) /* thrown(java.lang.IllegalStateException) */ {
-		if self.running_state != State::SUSPENDED {
+		if self.running_state != State::Suspended {
 			return Err(IllegalStateException::new("Stopwatch must be suspended to resume."));
 		}
 		self.start_time_nanos += System::nanoTime() - self.stop_time_nanos;
-		self.running_state = State::RUNNING;
+		self.running_state = State::Running;
 	}
 
 	/// Delegates to {@link Runnable#run()} while recording the duration of the call.
@@ -407,11 +407,11 @@ impl StopWatch {
 	/// </p>
 	/// @throws IllegalStateException if this StopWatch is not running.
 	pub fn split(&mut self) /* thrown(java.lang.IllegalStateException) */ {
-		if self.running_state != State::RUNNING {
+		if self.running_state != State::Running {
 			return Err(IllegalStateException::new("Stopwatch is not running."));
 		}
 		self.stop_time_nanos = System::nanoTime();
-		self.split_state = SplitState::SPLIT;
+		self.split_state = SplitState::Split;
 		self.splits.add(Split::new(&String::valueOf(&self.splits.size()), &Duration::ofNanos(self.stop_time_nanos - self.start_time_nanos)));
 	}
 
@@ -424,11 +424,11 @@ impl StopWatch {
 	/// @throws IllegalStateException if the StopWatch is not running.
 	/// @since 3.20.0
 	pub fn split(&mut self, label: &java::lang::String) /* thrown(java.lang.IllegalStateException) */ {
-		if self.running_state != State::RUNNING {
+		if self.running_state != State::Running {
 			return Err(IllegalStateException::new("Stopwatch is not running."));
 		}
 		self.stop_time_nanos = System::nanoTime();
-		self.split_state = SplitState::SPLIT;
+		self.split_state = SplitState::Split;
 		self.splits.add(Split::new(label, &Duration::ofNanos(self.stop_time_nanos - self.start_time_nanos)));
 	}
 
@@ -438,15 +438,15 @@ impl StopWatch {
 	/// </p>
 	/// @throws IllegalStateException if this StopWatch is already running.
 	pub fn start(&mut self) /* thrown(java.lang.IllegalStateException) */ {
-		if self.running_state == State::STOPPED {
+		if self.running_state == State::Stopped {
 			return Err(IllegalStateException::new("Stopwatch must be reset before being restarted."));
 		}
-		if self.running_state != State::UNSTARTED {
+		if self.running_state != State::Unstarted {
 			return Err(IllegalStateException::new("Stopwatch already started."));
 		}
 		self.start_time_nanos = System::nanoTime();
 		self.start_instant = Instant::now();
-		self.running_state = State::RUNNING;
+		self.running_state = State::Running;
 		self.splits.clear();
 	}
 
@@ -465,14 +465,14 @@ impl StopWatch {
 	/// </p>
 	/// @throws IllegalStateException if this StopWatch is not running.
 	pub fn stop(&mut self) /* thrown(java.lang.IllegalStateException) */ {
-		if self.running_state != State::RUNNING && self.running_state != State::SUSPENDED {
+		if self.running_state != State::Running && self.running_state != State::Suspended {
 			return Err(IllegalStateException::new("Stopwatch is not running."));
 		}
-		if self.running_state == State::RUNNING {
+		if self.running_state == State::Running {
 			self.stop_time_nanos = System::nanoTime();
 			self.stop_instant = Instant::now();
 		}
-		self.running_state = State::STOPPED;
+		self.running_state = State::Stopped;
 	}
 
 	/// Suspends this StopWatch for later resumption.
@@ -481,12 +481,12 @@ impl StopWatch {
 	/// </p>
 	/// @throws IllegalStateException if this StopWatch is not currently running.
 	pub fn suspend(&mut self) /* thrown(java.lang.IllegalStateException) */ {
-		if self.running_state != State::RUNNING {
+		if self.running_state != State::Running {
 			return Err(IllegalStateException::new("Stopwatch must be running to suspend."));
 		}
 		self.stop_time_nanos = System::nanoTime();
 		self.stop_instant = Instant::now();
-		self.running_state = State::SUSPENDED;
+		self.running_state = State::Suspended;
 	}
 
 	/// Gets a summary of the last split time that this StopWatch recorded as a string.
@@ -520,10 +520,10 @@ impl StopWatch {
 	/// </p>
 	/// @throws IllegalStateException if this StopWatch has not been split.
 	pub fn unsplit(&mut self) /* thrown(java.lang.IllegalStateException) */ {
-		if self.split_state != SplitState::SPLIT {
+		if self.split_state != SplitState::Split {
 			return Err(IllegalStateException::new("Stopwatch has not been split."));
 		}
-		self.split_state = SplitState::UNSPLIT;
+		self.split_state = SplitState::Unsplit;
 		self.splits.remove(self.splits.size() - 1);
 	}
 }

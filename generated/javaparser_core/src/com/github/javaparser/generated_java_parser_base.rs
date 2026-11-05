@@ -393,7 +393,7 @@ impl GeneratedJavaParserBase {
 			compact_class.set_token_range(token_range);
 		}
 		compact_class.set_compact(true);
-		compact_class.add_modifier(Modifier::Keyword::FINAL);
+		compact_class.add_modifier(Keyword::Final);
 		for body_declaration in body_declarations {
 			compact_class.add_member(body_declaration);
 		}

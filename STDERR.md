@@ -53,6 +53,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after an annotation prints as a trait with its members (2026-11-05, 4 sources) | 1558 | 1558 |
 | after an ambiguous call propagates from this run's candidates (2026-11-05, 4 sources) | 1085 | 1085 |
 | after a static member reached where D-CONST declared it (2026-11-05, 4 sources) | 1085 | 1085 |
+| after a nested member prints where the flattening declared it (2026-11-05, 4 sources) | 957 | 957 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
@@ -188,7 +189,7 @@ most frequent "lines" in the old log.
 | 238 | `Cannot resolve this call of …: the solver reached <Kind>, which it cannot use here` | javaparser's context classes throw with only a class/declaration name in the message slot (quick win 10); 237 of the 238 are the same `JavaParserAnnotationDeclaration` (a **call** reaching an annotation declaration through the solver — the 237 are unchanged by the annotation-trait task, which only declares those types) | open, one root cause |
 | 238 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open — and now **8** where the HEAD pair read 240 / 233 (see the 1,085-line note above): `RustItem.candidates` matches the call against the members this run registered, so a call of an overloaded member this file can name is decided and reported by the printer, not by the solver's ambiguity throw |
 | 92 | `Cannot resolve this call of …: the symbol solver gave up: We are unable to find the method declaration corresponding to …` | the same overload gap, with `.class` literals: `findAncestor(ClassOrInterfaceDeclaration.class)` | open |
-| 158 | `Cannot resolve this name / field access / call …: the resolution recursed until the stack ran out` (81 + 71 + 6) | the `StackOverflowError` family — see the Recursion section | open |
+| 30 | `Cannot resolve this name / field access / call …: the resolution recursed until the stack ran out` (17 + 7 + 6) — was 158 (81 + 71 + 6) until a nested type / enum variant started answering at its own path | the `StackOverflowError` family — see the Recursion section | open |
 | 70 | `'<name>' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover` | anonymous-class bodies (`picocli`'s `render(Help help)`): `FunctionInfo.params()` is one stack, not a per-nested-declaration stack — the TODO in `RustVisitor.visit(NameExpr)` | open |
 | 44 | `Cannot resolve this type '<name>'…` (39 unknown + 5 `which looks like a variable or a type parameter rather than a type`) | see the lowercase section; the 102 method-reference qualifiers are gone (quick win 9). The current 1,463-line log measures 56: the 12 new lines are one static block's body in `JavassistAnnotationMemberDeclaration#init`, whose `BooleanMemberValue`/`CharMemberValue`/… names are resolved for the first time now that the block's statements are analysed | open |
 | 28 | `Cannot analyze this method/constructor/initializer: '<X>' is unknown to the symbol solver` | `CtClass`, `CtMethod`, `CtBehavior`, `CtField`, `ClassPool`, `SignatureAttribute.*`, `com.google.common.cache.Cache` — javassist/guava types that symbol-solver-core's sources reference and that have no sources in the corpus | corpus gap |
@@ -328,9 +329,9 @@ them. 38 lowercase lookups remain (`sw`, `thread`, `printer`, `printWriter`, `pr
 `predicate`, `parser`, `parseResult`, `matcher`, `obj`, `node`, `methods`), and each now carries its file, line and column
 for a reproducer.
 
-### Recursion: the stack ran out (158 lines)
+### Recursion: the stack ran out (30 lines, was 158)
 
-`reason` names the family: 81 `Cannot resolve this name …`, 71 `Cannot resolve this field access …` and 6
+`reason` names the family: 17 `Cannot resolve this name …`, 7 `Cannot resolve this field access …` and 6 (was 81 + 71 + 6 = 158: an enum variant or nested type reached through its enclosing classes used to recurse through `FieldAccessExpr` and `NameExpr` until the stack gave up; they now resolve at their own flattened path)
 `Cannot resolve this call …` all read *the resolution recursed until the stack ran out*. Printing a `NameExpr` recurses
 into printing a `FieldAccessExpr` (and the solver recurses inside those calls) until the JVM stack gives up; the
 `catch (Throwable)` sites keep the run alive and the caught `Error` leaves the visitor mid-expression. Not root-caused.

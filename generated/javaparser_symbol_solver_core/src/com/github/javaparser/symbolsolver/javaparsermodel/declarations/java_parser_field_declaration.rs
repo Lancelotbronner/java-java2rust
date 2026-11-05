@@ -47,11 +47,11 @@ impl JavaParserFieldDeclaration {
 	}
 
 	pub fn is_static(&self) -> bool {
-		return self.wrapped_node.has_modifier(Modifier::Keyword::STATIC);
+		return self.wrapped_node.has_modifier(Keyword::Static);
 	}
 
 	pub fn is_volatile(&self) -> bool {
-		return self.wrapped_node.has_modifier(Modifier::Keyword::VOLATILE);
+		return self.wrapped_node.has_modifier(Keyword::Volatile);
 	}
 
 	pub fn is_field(&self) -> bool {

@@ -65,11 +65,11 @@ pub trait NodeWithModifiers<N: crate::com::github::javaparser::ast::node::Node> 
 	fn get_access_specifier(&self) -> AccessSpecifier {
 		for modifier in self.get_modifiers() {
 			match modifier.get_keyword() {
-				Keyword::Public => AccessSpecifier::PUBLIC,
-				Keyword::Protected => AccessSpecifier::PROTECTED,
-				Keyword::Private => AccessSpecifier::PRIVATE,
+				Keyword::Public => AccessSpecifier::Public,
+				Keyword::Protected => AccessSpecifier::Protected,
+				Keyword::Private => AccessSpecifier::Private,
 			}
 		}
-		return AccessSpecifier::NONE;
+		return AccessSpecifier::None;
 	}
 }

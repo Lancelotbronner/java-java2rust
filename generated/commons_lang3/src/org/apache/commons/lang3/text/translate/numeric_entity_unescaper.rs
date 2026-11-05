@@ -47,10 +47,10 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 			}
 			/* final */ let semi_next: bool = end != seq_end && input.charAt(end) == ';';
 			if !semi_next {
-				if self.is_set(OPTION::semiColonRequired) {
+				if self.is_set(OPTION::Semicolonrequired) {
 					return 0;
 				}
-				if self.is_set(OPTION::errorIfNoSemiColon) {
+				if self.is_set(OPTION::Errorifnosemicolon) {
 					return Err(IllegalArgumentException::new("Semi-colon required at end of numeric entity"));
 				}
 			}
@@ -106,10 +106,10 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 			}
 			/* final */ let semi_next: bool = end != seq_end && input.charAt(end) == ';';
 			if !semi_next {
-				if self.is_set(OPTION::semiColonRequired) {
+				if self.is_set(OPTION::Semicolonrequired) {
 					return 0;
 				}
-				if self.is_set(OPTION::errorIfNoSemiColon) {
+				if self.is_set(OPTION::Errorifnosemicolon) {
 					return Err(IllegalArgumentException::new("Semi-colon required at end of numeric entity"));
 				}
 			}
@@ -165,10 +165,10 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 			}
 			/* final */ let semi_next: bool = end != seq_end && input.charAt(end) == ';';
 			if !semi_next {
-				if self.is_set(OPTION::semiColonRequired) {
+				if self.is_set(OPTION::Semicolonrequired) {
 					return 0;
 				}
-				if self.is_set(OPTION::errorIfNoSemiColon) {
+				if self.is_set(OPTION::Errorifnosemicolon) {
 					return Err(IllegalArgumentException::new("Semi-colon required at end of numeric entity"));
 				}
 			}
@@ -229,7 +229,7 @@ impl NumericEntityUnescaper {
 		if options.length > 0 {
 			self_.options = EnumSet::copyOf(&Arrays::asList(options));
 		} else {
-			self_.options = EnumSet::copyOf(&Collections::singletonList(OPTION::semiColonRequired));
+			self_.options = EnumSet::copyOf(&Collections::singletonList(OPTION::Semicolonrequired));
 		}
 		self_
 	}

@@ -45,7 +45,7 @@ impl JavadocBlockTag {
 	}
 
 	pub fn create_param_block_tag(param_name: &java::lang::String, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
-		return JavadocBlockTag::new(Type::PARAM, param_name + " " + content);
+		return JavadocBlockTag::new(Type::Param, param_name + " " + content);
 	}
 
 	pub fn get_type(&self) -> Type {

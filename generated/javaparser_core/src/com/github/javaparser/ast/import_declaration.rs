@@ -83,7 +83,7 @@ impl crate::com::github::javaparser::ast::node::Node for ImportDeclaration {
 		if self.base.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::RANGE, self.base.range, range);
+		self.notify_property_change(ObservableProperty::Range, self.base.range, range);
 		self.base.range = range;
 		return self;
 	}
@@ -93,7 +93,7 @@ impl crate::com::github::javaparser::ast::node::Node for ImportDeclaration {
 		if self.base.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::COMMENT, self.base.comment, comment);
+		self.notify_property_change(ObservableProperty::Comment, self.base.comment, comment);
 		if self.base.comment != null {
 			self.base.comment.set_commented_node(null)?;
 		}
@@ -113,12 +113,12 @@ impl crate::com::github::javaparser::ast::node::Node for ImportDeclaration {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -129,12 +129,12 @@ impl crate::com::github::javaparser::ast::node::Node for ImportDeclaration {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -154,14 +154,14 @@ impl crate::com::github::javaparser::ast::node::Node for ImportDeclaration {
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.child_nodes) }
 	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
-		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
+		self.notify_property_change(ObservableProperty::Comment, null, comment);
 		self.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
 	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.orphan_comments.remove(comment);
 		if removed {
-			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
+			self.notify_property_change(ObservableProperty::Comment, comment, null);
 			comment.set_parent_node(null);
 			self.base.orphan_comments.trimToSize();
 		}
@@ -436,7 +436,7 @@ impl crate::com::github::javaparser::ast::node::Node for ImportDeclaration {
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
-		return LineSeparator::SYSTEM;
+		return LineSeparator::System;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
@@ -594,7 +594,7 @@ impl crate::com::github::javaparser::ast::import_declaration::ImportDeclaration 
 		if is_asterisk == self.isAsterisk {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::ASTERISK, self.isAsterisk, is_asterisk);
+		self.notify_property_change(ObservableProperty::Asterisk, self.isAsterisk, is_asterisk);
 		self.isAsterisk = is_asterisk;
 		return self;
 	}
@@ -603,7 +603,7 @@ impl crate::com::github::javaparser::ast::import_declaration::ImportDeclaration 
 		if name == self.name {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::NAME, self.name, name);
+		self.notify_property_change(ObservableProperty::Name, self.name, name);
 		if self.name != null {
 			self.name.set_parent_node(null);
 		}
@@ -615,7 +615,7 @@ impl crate::com::github::javaparser::ast::import_declaration::ImportDeclaration 
 		if is_static == self.isStatic {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::STATIC, self.isStatic, is_static);
+		self.notify_property_change(ObservableProperty::Static, self.isStatic, is_static);
 		self.isStatic = is_static;
 		return self;
 	}
@@ -623,7 +623,7 @@ impl crate::com::github::javaparser::ast::import_declaration::ImportDeclaration 
 		if is_module == self.isModule {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::MODULE, self.isModule, is_module);
+		self.notify_property_change(ObservableProperty::Module, self.isModule, is_module);
 		self.isModule = is_module;
 		return self;
 	}

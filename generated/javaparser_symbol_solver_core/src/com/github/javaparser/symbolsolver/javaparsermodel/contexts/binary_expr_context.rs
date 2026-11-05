@@ -292,10 +292,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::binary_expr_context::BinaryExprContext for BinaryExprContext {
 	fn type_pattern_exprs_exposed_to_child(&self, child: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::util::List {
-		if self.base.base.wrapped_node.get_operator().equals(BinaryExpr::Operator::AND) {
+		if self.base.base.wrapped_node.get_operator().equals(Operator::And) {
 			return self.type_pattern_exprs_exposed_to_child_by_and(child)?;
 		}
-		if self.base.base.wrapped_node.get_operator().equals(BinaryExpr::Operator::OR) {
+		if self.base.base.wrapped_node.get_operator().equals(Operator::Or) {
 			return self.type_pattern_exprs_exposed_to_child_by_or(child)?;
 		}
 		return Collections::emptyList();
@@ -304,7 +304,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::bi
 	/// - A pattern variable introduced by a when true is definitely matched at b.
 	/// https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html#jls-6.3.1.1
 	fn type_pattern_exprs_exposed_to_child_by_and(&self, child: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::util::List {
-		if !self.base.base.wrapped_node.get_operator().equals(BinaryExpr::Operator::AND) {
+		if !self.base.base.wrapped_node.get_operator().equals(Operator::And) {
 			return Err(IllegalStateException::new("Attempting to find patterns exposed by &&-expression, but wrapped operator is a " + self.base.base.wrapped_node.get_operator().as_string()));
 		}
 		let results: List = LinkedList::new();
@@ -319,7 +319,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::bi
 	/// - A pattern variable introduced by a when false is definitely matched at b.
 	/// https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html#jls-6.3.1.2
 	fn type_pattern_exprs_exposed_to_child_by_or(&self, child: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::util::List {
-		if !self.base.base.wrapped_node.get_operator().equals(BinaryExpr::Operator::OR) {
+		if !self.base.base.wrapped_node.get_operator().equals(Operator::Or) {
 			return Err(IllegalStateException::new("Attempting to find patterns exposed by ||-expression, but wrapped operator is a " + self.base.base.wrapped_node.get_operator().as_string()));
 		}
 		let results: List = LinkedList::new();

@@ -21,9 +21,9 @@ impl PropagatingAstObserver {
 	}
 
 	pub fn list_change(&self, observed_node: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &ListChangeType, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) {
-		if r#type == ListChangeType::REMOVAL {
+		if r#type == ListChangeType::Removal {
 			self.consider_removing(node_added_or_removed);
-		} else if r#type == ListChangeType::ADDITION {
+		} else if r#type == ListChangeType::Addition {
 			self.consider_adding(node_added_or_removed);
 		}
 		self.concrete_list_change(observed_node, r#type, index, node_added_or_removed);

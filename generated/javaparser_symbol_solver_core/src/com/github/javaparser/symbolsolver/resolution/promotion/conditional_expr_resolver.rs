@@ -29,4 +29,4 @@ impl ConditionalExprResolver {
 	}
 }
 
-static TYPE_BOOLEAN: ResolvedPrimitiveType = ResolvedPrimitiveType::BOOLEAN;
+static TYPE_BOOLEAN: ResolvedPrimitiveType = ResolvedPrimitiveType::Boolean;

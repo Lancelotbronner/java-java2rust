@@ -37,39 +37,39 @@ impl Processor {
 	/// Tests if {@link Processor} is 32 bit.
 	/// @return {@code true}, if {@link Processor} is {@link Arch#BIT_32}, else {@code false}.
 	pub fn is32_bit(&self) -> bool {
-		return Arch::BIT_32 == self.arch;
+		return Arch::Bit32 == self.arch;
 	}
 
 	/// Tests if {@link Processor} is 64 bit.
 	/// @return {@code true}, if {@link Processor} is {@link Arch#BIT_64}, else {@code false}.
 	pub fn is64_bit(&self) -> bool {
-		return Arch::BIT_64 == self.arch;
+		return Arch::Bit64 == self.arch;
 	}
 
 	/// Tests if {@link Processor} is type of Aarch64.
 	/// @return {@code true}, if {@link Processor} is {@link Type#AARCH_64}, else {@code false}.
 	/// @since 3.13.0
 	pub fn is_aarch64(&self) -> bool {
-		return Type::AARCH_64 == self.r#type;
+		return Type::Aarch64 == self.r#type;
 	}
 
 	/// Tests if {@link Processor} is type of Intel Itanium.
 	/// @return {@code true}. if {@link Processor} is {@link Type#IA_64}, else {@code false}.
 	pub fn is_i_a64(&self) -> bool {
-		return Type::IA_64 == self.r#type;
+		return Type::Ia64 == self.r#type;
 	}
 
 	/// Tests if {@link Processor} is type of Power PC.
 	/// @return {@code true}. if {@link Processor} is {@link Type#PPC}, else {@code false}.
 	pub fn is_p_p_c(&self) -> bool {
-		return Type::PPC == self.r#type;
+		return Type::Ppc == self.r#type;
 	}
 
 	/// Tests if {@link Processor} is type of RISC-V.
 	/// @return {@code true}. if {@link Processor} is {@link Type#RISC_V}, else {@code false}.
 	/// @since 3.14.0
 	pub fn is_r_i_s_c_v(&self) -> bool {
-		return Type::RISC_V == self.r#type;
+		return Type::RiscV == self.r#type;
 	}
 
 	/// Tests if {@link Processor} is type of x86.

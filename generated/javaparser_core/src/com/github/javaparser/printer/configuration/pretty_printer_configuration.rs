@@ -27,11 +27,11 @@ impl PrettyPrinterConfiguration {
 	     * returns the indentation parameters
 	     */
 	pub fn get_indentation(&self) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
-		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::INDENTATION)).get().as_value();
+		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::Indentation)).get().as_value();
 	}
 
 	pub fn set_indentation(&self, indentation: &crate::com::github::javaparser::printer::configuration::indentation::Indentation) -> crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration {
-		self.wrapped_configuration.add_option(DefaultConfigurationOption::new(ConfigOption::INDENTATION, indentation));
+		self.wrapped_configuration.add_option(DefaultConfigurationOption::new(ConfigOption::Indentation, indentation));
 		return self;
 	}
 
@@ -83,89 +83,89 @@ impl PrettyPrinterConfiguration {
 	}
 
 	pub fn is_order_imports(&self) -> bool {
-		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::ORDER_IMPORTS)).isPresent();
+		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::OrderImports)).isPresent();
 	}
 
 	pub fn is_print_comments(&self) -> bool {
-		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::PRINT_COMMENTS)).isPresent();
+		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::PrintComments)).isPresent();
 	}
 
 	pub fn is_ignore_comments(&self) -> bool {
-		return !self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::PRINT_COMMENTS)).isPresent();
+		return !self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::PrintComments)).isPresent();
 	}
 
 	pub fn is_space_around_operators(&self) -> bool {
-		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::SPACE_AROUND_OPERATORS)).isPresent();
+		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::SpaceAroundOperators)).isPresent();
 	}
 
 	pub fn is_print_javadoc(&self) -> bool {
-		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::PRINT_JAVADOC)).isPresent();
+		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::PrintJavadoc)).isPresent();
 	}
 
 	pub fn is_column_align_parameters(&self) -> bool {
-		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::COLUMN_ALIGN_PARAMETERS)).isPresent();
+		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::ColumnAlignParameters)).isPresent();
 	}
 
 	pub fn is_column_align_first_method_chain(&self) -> bool {
-		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::COLUMN_ALIGN_FIRST_METHOD_CHAIN)).isPresent();
+		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::ColumnAlignFirstMethodChain)).isPresent();
 	}
 
 	pub fn is_indent_case_in_switch(&self) -> bool {
-		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::INDENT_CASE_IN_SWITCH)).isPresent();
+		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::IndentCaseInSwitch)).isPresent();
 	}
 
 	/// When true, all comments will be printed, unless printJavadoc is false, then only line and block comments will be
 	/// printed.
 	pub fn set_print_comments(&mut self, print_comments: bool) -> crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration {
-		self.wrapped_configuration = if print_comments { self.add_option(DefaultConfigurationOption::new(ConfigOption::PRINT_COMMENTS)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::PRINT_COMMENTS)) };
+		self.wrapped_configuration = if print_comments { self.add_option(DefaultConfigurationOption::new(ConfigOption::PrintComments)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::PrintComments)) };
 		return self;
 	}
 
 	/// When true, Javadoc will be printed.
 	pub fn set_print_javadoc(&mut self, print_javadoc: bool) -> crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration {
-		self.wrapped_configuration = if print_javadoc { self.add_option(DefaultConfigurationOption::new(ConfigOption::PRINT_JAVADOC)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::PRINT_JAVADOC)) };
+		self.wrapped_configuration = if print_javadoc { self.add_option(DefaultConfigurationOption::new(ConfigOption::PrintJavadoc)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::PrintJavadoc)) };
 		return self;
 	}
 
 	/// Set if there should be spaces between operators
 	pub fn set_space_around_operators(&mut self, space_around_operators: bool) -> crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration {
-		self.wrapped_configuration = if space_around_operators { self.add_option(DefaultConfigurationOption::new(ConfigOption::SPACE_AROUND_OPERATORS)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::SPACE_AROUND_OPERATORS)) };
+		self.wrapped_configuration = if space_around_operators { self.add_option(DefaultConfigurationOption::new(ConfigOption::SpaceAroundOperators)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::SpaceAroundOperators)) };
 		return self;
 	}
 
 	pub fn set_column_align_parameters(&mut self, column_align_parameters: bool) -> crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration {
-		self.wrapped_configuration = if column_align_parameters { self.add_option(DefaultConfigurationOption::new(ConfigOption::COLUMN_ALIGN_PARAMETERS)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::COLUMN_ALIGN_PARAMETERS)) };
+		self.wrapped_configuration = if column_align_parameters { self.add_option(DefaultConfigurationOption::new(ConfigOption::ColumnAlignParameters)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::ColumnAlignParameters)) };
 		return self;
 	}
 
 	pub fn set_column_align_first_method_chain(&mut self, column_align_first_method_chain: bool) -> crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration {
-		self.wrapped_configuration = if column_align_first_method_chain { self.add_option(DefaultConfigurationOption::new(ConfigOption::COLUMN_ALIGN_FIRST_METHOD_CHAIN)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::COLUMN_ALIGN_FIRST_METHOD_CHAIN)) };
+		self.wrapped_configuration = if column_align_first_method_chain { self.add_option(DefaultConfigurationOption::new(ConfigOption::ColumnAlignFirstMethodChain)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::ColumnAlignFirstMethodChain)) };
 		return self;
 	}
 
 	pub fn set_indent_case_in_switch(&mut self, indent_in_switch: bool) -> crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration {
-		self.wrapped_configuration = if indent_in_switch { self.add_option(DefaultConfigurationOption::new(ConfigOption::INDENT_CASE_IN_SWITCH)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::INDENT_CASE_IN_SWITCH)) };
+		self.wrapped_configuration = if indent_in_switch { self.add_option(DefaultConfigurationOption::new(ConfigOption::IndentCaseInSwitch)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::IndentCaseInSwitch)) };
 		return self;
 	}
 
 	pub fn get_end_of_line_character(&self) -> java::lang::String {
-		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER)).get().as_value();
+		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter)).get().as_value();
 	}
 
 	/// Set the character to append when a line should end. Example values: "\n", "\r\n", "".
 	pub fn set_end_of_line_character(&self, end_of_line_character: &java::lang::String) -> crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration {
-		self.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, end_of_line_character));
+		self.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, end_of_line_character));
 		return self;
 	}
 
 	/// When true, orders imports by alphabetically.
 	pub fn set_order_imports(&mut self, order_imports: bool) -> crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration {
-		self.wrapped_configuration = if order_imports { self.add_option(DefaultConfigurationOption::new(ConfigOption::ORDER_IMPORTS)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::ORDER_IMPORTS)) };
+		self.wrapped_configuration = if order_imports { self.add_option(DefaultConfigurationOption::new(ConfigOption::OrderImports)) } else { self.remove_option(DefaultConfigurationOption::new(ConfigOption::OrderImports)) };
 		return self;
 	}
 
 	pub fn get_max_enum_constants_to_align_horizontally(&self) -> i32 {
-		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::MAX_ENUM_CONSTANTS_TO_ALIGN_HORIZONTALLY)).get().as_integer();
+		return self.wrapped_configuration.get(DefaultConfigurationOption::new(ConfigOption::MaxEnumConstantsToAlignHorizontally)).get().as_integer();
 	}
 
 	/// By default enum constants get aligned like this:
@@ -190,7 +190,7 @@ impl PrettyPrinterConfiguration {
 	/// Set it to a large number to always align horizontally.
 	/// Set it to 1 or less to always align vertically.
 	pub fn set_max_enum_constants_to_align_horizontally(&self, max_enum_constants_to_align_horizontally: i32) -> crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration {
-		self.add_option(DefaultConfigurationOption::new(ConfigOption::MAX_ENUM_CONSTANTS_TO_ALIGN_HORIZONTALLY, max_enum_constants_to_align_horizontally));
+		self.add_option(DefaultConfigurationOption::new(ConfigOption::MaxEnumConstantsToAlignHorizontally, max_enum_constants_to_align_horizontally));
 		return self;
 	}
 

@@ -82,7 +82,7 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 		if self.base.base.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::RANGE, self.base.base.range, range);
+		self.notify_property_change(ObservableProperty::Range, self.base.base.range, range);
 		self.base.base.range = range;
 		return self;
 	}
@@ -92,7 +92,7 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 		if self.base.base.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::COMMENT, self.base.base.comment, comment);
+		self.notify_property_change(ObservableProperty::Comment, self.base.base.comment, comment);
 		if self.base.base.comment != null {
 			self.base.base.comment.set_commented_node(null)?;
 		}
@@ -112,12 +112,12 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -128,12 +128,12 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -153,14 +153,14 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.base.child_nodes) }
 	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
-		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
+		self.notify_property_change(ObservableProperty::Comment, null, comment);
 		self.base.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
 	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.base.orphan_comments.remove(comment);
 		if removed {
-			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
+			self.notify_property_change(ObservableProperty::Comment, comment, null);
 			comment.set_parent_node(null);
 			self.base.base.orphan_comments.trimToSize();
 		}
@@ -445,7 +445,7 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
-		return LineSeparator::SYSTEM;
+		return LineSeparator::System;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
@@ -681,7 +681,7 @@ impl crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType 
 		if r#type == self.type {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::TYPE, self.type, r#type);
+		self.notify_property_change(ObservableProperty::Type, self.type, r#type);
 		self.type = r#type;
 		return self;
 	}
@@ -690,35 +690,35 @@ impl crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType 
 
 impl PrimitiveType {
 	pub fn boolean_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::BOOLEAN);
+		return PrimitiveType::new(Primitive::Boolean);
 	}
 
 	pub fn char_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::CHAR);
+		return PrimitiveType::new(Primitive::Char);
 	}
 
 	pub fn byte_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::BYTE);
+		return PrimitiveType::new(Primitive::Byte);
 	}
 
 	pub fn short_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::SHORT);
+		return PrimitiveType::new(Primitive::Short);
 	}
 
 	pub fn int_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::INT);
+		return PrimitiveType::new(Primitive::Int);
 	}
 
 	pub fn long_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::LONG);
+		return PrimitiveType::new(Primitive::Long);
 	}
 
 	pub fn float_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::FLOAT);
+		return PrimitiveType::new(Primitive::Float);
 	}
 
 	pub fn double_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::DOUBLE);
+		return PrimitiveType::new(Primitive::Double);
 	}
 
 	// init {  // Rust has no static initializer
@@ -728,7 +728,7 @@ impl PrimitiveType {
 	// }
 
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		let mut self_ = PrimitiveType::new(null, Primitive::INT, NodeList::new());
+		let mut self_ = PrimitiveType::new(null, Primitive::Int, NodeList::new());
 		self_
 	}
 

@@ -65,7 +65,7 @@ impl crate::com::github::javaparser::ast::node::Node for Modifier {
 		if self.base.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::RANGE, self.base.range, range);
+		self.notify_property_change(ObservableProperty::Range, self.base.range, range);
 		self.base.range = range;
 		return self;
 	}
@@ -75,7 +75,7 @@ impl crate::com::github::javaparser::ast::node::Node for Modifier {
 		if self.base.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::COMMENT, self.base.comment, comment);
+		self.notify_property_change(ObservableProperty::Comment, self.base.comment, comment);
 		if self.base.comment != null {
 			self.base.comment.set_commented_node(null)?;
 		}
@@ -95,12 +95,12 @@ impl crate::com::github::javaparser::ast::node::Node for Modifier {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -111,12 +111,12 @@ impl crate::com::github::javaparser::ast::node::Node for Modifier {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -136,14 +136,14 @@ impl crate::com::github::javaparser::ast::node::Node for Modifier {
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.child_nodes) }
 	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
-		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
+		self.notify_property_change(ObservableProperty::Comment, null, comment);
 		self.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
 	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.orphan_comments.remove(comment);
 		if removed {
-			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
+			self.notify_property_change(ObservableProperty::Comment, comment, null);
 			comment.set_parent_node(null);
 			self.base.orphan_comments.trimToSize();
 		}
@@ -416,7 +416,7 @@ impl crate::com::github::javaparser::ast::node::Node for Modifier {
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
-		return LineSeparator::SYSTEM;
+		return LineSeparator::System;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
@@ -570,7 +570,7 @@ impl crate::com::github::javaparser::ast::modifier::Modifier for Modifier {
 		if keyword == self.keyword {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::KEYWORD, self.keyword, keyword);
+		self.notify_property_change(ObservableProperty::Keyword, self.keyword, keyword);
 		self.keyword = keyword;
 		return self;
 	}
@@ -578,63 +578,63 @@ impl crate::com::github::javaparser::ast::modifier::Modifier for Modifier {
 
 impl Modifier {
 	pub fn public_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::PUBLIC);
+		return Modifier::new(Keyword::Public);
 	}
 
 	pub fn protected_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::PROTECTED);
+		return Modifier::new(Keyword::Protected);
 	}
 
 	pub fn private_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::PRIVATE);
+		return Modifier::new(Keyword::Private);
 	}
 
 	pub fn abstract_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::ABSTRACT);
+		return Modifier::new(Keyword::Abstract);
 	}
 
 	pub fn static_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::STATIC);
+		return Modifier::new(Keyword::Static);
 	}
 
 	pub fn final_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::FINAL);
+		return Modifier::new(Keyword::Final);
 	}
 
 	pub fn transient_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::TRANSIENT);
+		return Modifier::new(Keyword::Transient);
 	}
 
 	pub fn volatile_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::VOLATILE);
+		return Modifier::new(Keyword::Volatile);
 	}
 
 	pub fn synchronized_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::SYNCHRONIZED);
+		return Modifier::new(Keyword::Synchronized);
 	}
 
 	pub fn native_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::NATIVE);
+		return Modifier::new(Keyword::Native);
 	}
 
 	pub fn strictfp_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::STRICTFP);
+		return Modifier::new(Keyword::Strictfp);
 	}
 
 	pub fn transitive_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::TRANSITIVE);
+		return Modifier::new(Keyword::Transitive);
 	}
 
 	pub fn sealed_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::SEALED);
+		return Modifier::new(Keyword::Sealed);
 	}
 
 	pub fn non_sealed_modifier() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		return Modifier::new(Keyword::NON_SEALED);
+		return Modifier::new(Keyword::NonSealed);
 	}
 
 	pub fn new() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		let mut self_ = Modifier::new(Keyword::PUBLIC);
+		let mut self_ = Modifier::new(Keyword::Public);
 		self_
 	}
 

@@ -402,28 +402,28 @@ impl LeastUpperBoundLogic {
 	     */
 	fn lcta_no_wildcard(&self, type1: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, type2: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		let lub: ResolvedType = self.lub(&self.to_set(type1, type2))?;
-		return self.bound(lub, BoundType::EXTENDS);
+		return self.bound(lub, BoundType::Extends);
 	}
 
 	fn lcta_one_wildcard(&self, raw_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, wildcard_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if wildcard_type.is_upper_bounded() {
 			let glb: ResolvedType = TypeHelper::glb(&self.to_set(raw_type, &wildcard_type.get_bounded_type()?))?;
-			return self.bound(glb, BoundType::SUPER);
+			return self.bound(glb, BoundType::Super);
 		}
 		let lub: ResolvedType = self.lub(&self.to_set(raw_type, &wildcard_type.get_bounded_type()?))?;
-		return self.bound(lub, BoundType::EXTENDS);
+		return self.bound(lub, BoundType::Extends);
 	}
 
 	fn lcta_both_wildcards(&self, type1: &javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard, type2: &javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		// lcta(? super U, ? super V) = ? super glb(U, V)
 		if type1.is_upper_bounded() && type2.is_upper_bounded() {
 			let glb: ResolvedType = TypeHelper::glb(&self.to_set(&type1.get_bounded_type()?, &type2.get_bounded_type()?))?;
-			return self.bound(glb, BoundType::SUPER);
+			return self.bound(glb, BoundType::Super);
 		}
 		// lcta(? extends U, ? extends V) = ? extends lub(U, V)
 		if type1.is_lower_bounded() && type2.is_lower_bounded() {
 			let lub: ResolvedType = self.lub(&self.to_set(&type1.get_bounded_type()?, &type2.get_bounded_type()?))?;
-			return self.bound(lub, BoundType::EXTENDS);
+			return self.bound(lub, BoundType::Extends);
 		}
 		// lcta(? extends U, ? super V) = U if U = V, otherwise ?
 		if type1.get_bounded_type()?.equals(&type2.get_bounded_type()?) {
@@ -441,7 +441,7 @@ impl LeastUpperBoundLogic {
 		if r#type != null && r#type.is_reference_type() && r#type.as_reference_type()?.is_java_lang_object() {
 			return r#type;
 		}
-		return if bound_type.equals(BoundType::EXTENDS) { ResolvedWildcard::extends_bound(r#type) } else { ResolvedWildcard::super_bound(r#type) };
+		return if bound_type.equals(BoundType::Extends) { ResolvedWildcard::extends_bound(r#type) } else { ResolvedWildcard::super_bound(r#type) };
 	}
 
 	fn to_set(&self, resolved_types: &[javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType]) -> java::util::Set {

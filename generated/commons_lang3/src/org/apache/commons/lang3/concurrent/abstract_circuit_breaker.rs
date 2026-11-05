@@ -17,7 +17,7 @@ impl<T> AbstractCircuitBreaker {
 	/// @param state the state to be converted
 	/// @return the boolean open flag
 	fn is_open(state: &State) -> bool {
-		return state == State::OPEN;
+		return state == State::Open;
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker {
@@ -52,7 +52,7 @@ impl<T> AbstractCircuitBreaker {
 
 	/// {@inheritDoc}
 	pub fn close(&self) {
-		self.change_state(State::CLOSED);
+		self.change_state(State::Closed);
 	}
 
 	/// {@inheritDoc}
@@ -70,7 +70,7 @@ impl<T> AbstractCircuitBreaker {
 
 	/// {@inheritDoc}
 	pub fn open(&self) {
-		self.change_state(State::OPEN);
+		self.change_state(State::Open);
 	}
 
 	/// Removes the specified change listener from this circuit breaker.

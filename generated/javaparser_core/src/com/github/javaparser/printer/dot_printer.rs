@@ -29,7 +29,7 @@ impl DotPrinter {
 		let output: StringBuilder = StringBuilder::new();
 		output.append("digraph {");
 		self.output(node, null, "root", output);
-		output.append(LineSeparator::SYSTEM + "}");
+		output.append(LineSeparator::System + "}");
 		return output.toString();
 	}
 
@@ -42,16 +42,16 @@ impl DotPrinter {
 		let sub_lists: List = all_property_meta_models.stream().filter(PropertyMetaModel::isNodeList).collect(&java::util::stream::Collectors::toList());
 		let nd_name: String = self.next_node_name();
 		if self.output_node_type {
-			builder.append(LineSeparator::SYSTEM + nd_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(name) + " (" + meta_model.get_type_name() + ")\"];");
-		}else {builder.append(LineSeparator::SYSTEM + nd_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(name) + "\"];");
+			builder.append(LineSeparator::System + nd_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(name) + " (" + meta_model.get_type_name() + ")\"];");
+		}else {builder.append(LineSeparator::System + nd_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(name) + "\"];");
 		}
 		if parent_node_name != null {
-			builder.append(LineSeparator::SYSTEM + parent_node_name + " -> " + nd_name + ";");
+			builder.append(LineSeparator::System + parent_node_name + " -> " + nd_name + ";");
 		}
 		for a in attributes {
 			let attr_name: String = self.next_node_name();
-			builder.append(LineSeparator::SYSTEM + attr_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(&a.get_name()) + "='" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(&a.get_value(node)?.toString()) + "'\"];");
-			builder.append(LineSeparator::SYSTEM + nd_name + " -> " + attr_name + ";");
+			builder.append(LineSeparator::System + attr_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(&a.get_name()) + "='" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(&a.get_value(node)?.toString()) + "'\"];");
+			builder.append(LineSeparator::System + nd_name + " -> " + attr_name + ";");
 		}
 		for sn in sub_nodes {
 			let nd: Node = sn.get_value(node)? as Node;
@@ -63,8 +63,8 @@ impl DotPrinter {
 			let nl: NodeList<? extends Node> = sl.get_value(node)? as NodeList<? extends Node>;
 			if nl != null && nl.is_non_empty() {
 				let nd_lst_name: String = self.next_node_name();
-				builder.append(LineSeparator::SYSTEM + nd_lst_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(&sl.get_name()) + "\"];");
-				builder.append(LineSeparator::SYSTEM + nd_name + " -> " + nd_lst_name + ";");
+				builder.append(LineSeparator::System + nd_lst_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(&sl.get_name()) + "\"];");
+				builder.append(LineSeparator::System + nd_name + " -> " + nd_lst_name + ";");
 				let sl_name: String = sl.get_name().substring(0, sl.get_name().length() - 1);
 				for nd in nl {
 					self.output(nd, nd_lst_name, sl_name, builder)?;

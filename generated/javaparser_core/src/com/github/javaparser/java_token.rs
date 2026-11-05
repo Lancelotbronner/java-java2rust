@@ -103,7 +103,7 @@ impl JavaToken {
 			content = content.substring(1, content.length() - 1);
 		}
 		if TokenTypes::is_end_of_line_token(kind) {
-			content = LineSeparator::SYSTEM.as_raw_string();
+			content = LineSeparator::System.as_raw_string();
 		} else if TokenTypes::is_whitespace(kind) {
 			content = " ";
 		}

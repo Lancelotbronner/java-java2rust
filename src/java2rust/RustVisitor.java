@@ -687,6 +687,18 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 					throughType = true;
 				}
 			}
+			// A member that is not a value — a nested type, an enum variant — is reached where this
+			// run declared it: member classes flatten to top-level items (D-T12) and an enum prints
+			// as its bare name with its constants inside it (D1, WS7), so the Java chain of enclosing
+			// types (`A.B.E`, `Help.Column.Overflow`) names a namespace no printed crate has and
+			// the raw Java spelling (`FIRST`) a variant that was never declared.
+			if (!throughType) {
+				final @Nullable String found = memberTypePath(value, n.getNameAsString());
+				if (found != null) {
+					name = found;
+					throughType = true;
+				}
+			}
 		} catch (UnsolvedSymbolException _) {
 			// Assume it's a local type instead
 			try {
@@ -696,8 +708,12 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				// whose constant follows it (`ParseResult.GroupValidationResult.Type.FAILURE_PRESENT`,
 				// `Help.Column.Overflow.WRAP`). Its registered path already names the scope.
 				// Static-aware: a static *field* of that type is a const or a module-level
-				// global (D-CONST), not a member hanging off the type's own path.
-				final @Nullable String path = staticFieldPath(scope.describe(), name);
+				// global (D-CONST), not a member hanging off the type's own path. A member that is
+				// not a field is reached where it is declared instead — see
+				// {@link typeMemberPath}.
+				final @Nullable String field = staticFieldPath(scope.describe(), name);
+				final @Nullable String path =
+					field != null ? field : typeMemberPath(scope.describe(), name);
 				if (path != null) {
 					name = path;
 					throughType = true;
@@ -767,6 +783,47 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 					return "%s::%s".formatted(path, field.name);
 				}
 		return memberPath("%s.%s".formatted(declaringId, bare), bare);
+	}
+
+	/// Where a member that is not a value is reached: a nested type prints at its own module-level
+	/// location (D-T12 flattens member classes and nested enums into the file's module, so the
+	/// registered id `A.B.E` has no `crate::A::B` namespace in front of it) and an enum variant
+	/// prints under the enum's bare D1 name in the PascalCase spelling this run declared it with
+	/// (WS7). Unregistered ids — a JDK type in another crate — fall through to null so the caller
+	/// keeps printing the scope chain.
+	private @Nullable String memberTypePath(ResolvedValueDeclaration value, String bare) {
+		if (value.isType())
+			return transpiler.registry.nameOf(value.asType().getId());
+		if (!value.isEnumConstant())
+			return null;
+		return variantPath(value.getType().asReferenceType().getId(), bare);
+	}
+
+	/// The same, for a scope that resolved as a type rather than a value: the
+	/// {@link visit(FieldAccessExpr, Object)} catch arm reaches here when javaparser cannot resolve
+	/// the whole chain, so only the scope's type id is known and the member id must be rebuilt as
+	/// `<owner id>.<member>` — the way {@link DeclVisitor} registers a nested type.
+	private @Nullable String typeMemberPath(String ownerId, String bare) {
+		final @Nullable String member = "%s.%s".formatted(ownerId, bare);
+		if (transpiler.registry.item(member) != null)
+			return transpiler.registry.nameOf(member);
+		return variantPath(ownerId, bare);
+	}
+
+	/// How a constant of a registered enum is reached: `enum <Name> { PascalCase... }` declares the
+	/// variants, so a reference spells the enum's registered name plus {@link TypeInfo}'s stored
+	/// spelling — never the Java constant's raw `SCREAMING_CASE` name, which compiles against a
+	/// variant that does not exist. Null when the owner has no such variant (then it was not an
+	/// enum constant of a transpiled enum).
+	private @Nullable String variantPath(String enumId, String bare) {
+		final @Nullable RustItem owner = transpiler.registry.item(enumId);
+		if (owner == null)
+			return null;
+		final String variant = Java2Rust.toPascalCase(bare);
+		if (!owner.info.constants.contains(variant))
+			return null;
+		final @Nullable String path = transpiler.registry.nameOf(enumId);
+		return "%s::%s".formatted(path == null ? owner.name : path, variant);
 	}
 
 	@Override

@@ -112,7 +112,7 @@ impl StaticInfo {
 		}
 		// ++/-- are side effects, so they cannot take part in a constant.
 		if java::lang::instance_of::<UnaryExpr>(expr) {
-			return (u.get_operator() == UnaryExpr::Operator::PLUS || u.get_operator() == UnaryExpr::Operator::MINUS || u.get_operator() == UnaryExpr::Operator::LOGICAL_COMPLEMENT || u.get_operator() == UnaryExpr::Operator::BITWISE_COMPLEMENT) && crate::java2rust::static_info::StaticInfo::constant(&u.get_expression(), transpiler);
+			return (u.get_operator() == Operator::Plus || u.get_operator() == Operator::Minus || u.get_operator() == Operator::LogicalComplement || u.get_operator() == Operator::BitwiseComplement) && crate::java2rust::static_info::StaticInfo::constant(&u.get_expression(), transpiler);
 		}
 		if java::lang::instance_of::<CastExpr>(expr) {
 			return crate::java2rust::static_info::StaticInfo::constant(&c.get_expression(), transpiler);

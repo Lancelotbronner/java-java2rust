@@ -127,7 +127,7 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 		if self.base.base.base.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::RANGE, self.base.base.base.range, range);
+		self.notify_property_change(ObservableProperty::Range, self.base.base.base.range, range);
 		self.base.base.base.range = range;
 		return self;
 	}
@@ -137,7 +137,7 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 		if self.base.base.base.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::COMMENT, self.base.base.base.comment, comment);
+		self.notify_property_change(ObservableProperty::Comment, self.base.base.base.comment, comment);
 		if self.base.base.base.comment != null {
 			self.base.base.base.comment.set_commented_node(null)?;
 		}
@@ -157,12 +157,12 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -173,12 +173,12 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -198,14 +198,14 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.base.base.child_nodes) }
 	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
-		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
+		self.notify_property_change(ObservableProperty::Comment, null, comment);
 		self.base.base.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
 	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.base.base.orphan_comments.remove(comment);
 		if removed {
-			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
+			self.notify_property_change(ObservableProperty::Comment, comment, null);
 			comment.set_parent_node(null);
 			self.base.base.base.orphan_comments.trimToSize();
 		}
@@ -498,7 +498,7 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
-		return LineSeparator::SYSTEM;
+		return LineSeparator::System;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
@@ -650,7 +650,7 @@ impl crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaratio
 		if annotations == self.base.base.annotations {
 			return self as T;
 		}
-		self.notify_property_change(ObservableProperty::ANNOTATIONS, self.base.base.annotations, annotations);
+		self.notify_property_change(ObservableProperty::Annotations, self.base.base.annotations, annotations);
 		if self.base.base.annotations != null {
 			self.base.base.annotations.set_parent_node(null);
 		}
@@ -792,7 +792,7 @@ impl crate::com::github::javaparser::ast::body::callable_declaration::CallableDe
 		if receiver_parameter == self.base.receiverParameter {
 			return self as T;
 		}
-		self.notify_property_change(ObservableProperty::RECEIVER_PARAMETER, self.base.receiverParameter, receiver_parameter);
+		self.notify_property_change(ObservableProperty::ReceiverParameter, self.base.receiverParameter, receiver_parameter);
 		if self.base.receiverParameter != null {
 			self.base.receiverParameter.set_parent_node(null);
 		}
@@ -822,7 +822,7 @@ impl crate::com::github::javaparser::ast::body::method_declaration::MethodDeclar
 		if body == self.body {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::BODY, self.body, body);
+		self.notify_property_change(ObservableProperty::Body, self.body, body);
 		if self.body != null {
 			self.body.set_parent_node(null);
 		}
@@ -836,7 +836,7 @@ impl crate::com::github::javaparser::ast::body::method_declaration::MethodDeclar
 		if r#type == self.type {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::TYPE, self.type, r#type);
+		self.notify_property_change(ObservableProperty::Type, self.type, r#type);
 		if self.type != null {
 			self.type.set_parent_node(null);
 		}
@@ -917,19 +917,19 @@ impl crate::com::github::javaparser::ast::body::method_declaration::MethodDeclar
 	     * https://docs.oracle.com/javase/specs/jls/se9/html/jls-9.html#jls-9.4
 	     */
 	fn is_public(&self) -> bool { self.has_modifier(Keyword::Public) || self.is_implicitly_public() }
-	fn is_implicitly_public(&self) -> bool { self.get_access_specifier() == AccessSpecifier::NONE && self.has_parent_node() && java::lang::instance_of::<ClassOrInterfaceDeclaration>(self.get_parent_node().get()) && (self.get_parent_node().get() as ClassOrInterfaceDeclaration).is_interface() }
+	fn is_implicitly_public(&self) -> bool { self.get_access_specifier() == AccessSpecifier::None && self.has_parent_node() && java::lang::instance_of::<ClassOrInterfaceDeclaration>(self.get_parent_node().get()) && (self.get_parent_node().get() as ClassOrInterfaceDeclaration).is_interface() }
 	/*
 	     * An interface method lacking a private, default, or static modifier is implicitly abstract.
 	     * https://docs.oracle.com/javase/specs/jls/se9/html/jls-9.html#jls-9.4
 	     */
 	fn is_abstract(&self) -> bool { self.base.is_abstract() || self.is_implicitly_abstract() }
-	fn is_implicitly_abstract(&self) -> bool { self.has_parent_node() && java::lang::instance_of::<ClassOrInterfaceDeclaration>(self.get_parent_node().get()) && (self.get_parent_node().get() as ClassOrInterfaceDeclaration).is_interface() && Arrays::asList(Keyword::STATIC, Keyword::DEFAULT, Keyword::PRIVATE).stream().noneMatch(|modifier| self.has_modifier(modifier)) }
-	fn is_native(&self) -> bool { self.has_modifier(Modifier::Keyword::NATIVE) }
-	fn is_synchronized(&self) -> bool { self.has_modifier(Modifier::Keyword::SYNCHRONIZED) }
-	fn is_default(&self) -> bool { self.has_modifier(Modifier::Keyword::DEFAULT) }
-	fn set_native(&self, set: bool) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.set_modifier(Modifier::Keyword::NATIVE, set) }
-	fn set_synchronized(&self, set: bool) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.set_modifier(Modifier::Keyword::SYNCHRONIZED, set) }
-	fn set_default(&self, set: bool) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.set_modifier(Modifier::Keyword::DEFAULT, set) }
+	fn is_implicitly_abstract(&self) -> bool { self.has_parent_node() && java::lang::instance_of::<ClassOrInterfaceDeclaration>(self.get_parent_node().get()) && (self.get_parent_node().get() as ClassOrInterfaceDeclaration).is_interface() && Arrays::asList(Keyword::Static, Keyword::Default, Keyword::Private).stream().noneMatch(|modifier| self.has_modifier(modifier)) }
+	fn is_native(&self) -> bool { self.has_modifier(Keyword::Native) }
+	fn is_synchronized(&self) -> bool { self.has_modifier(Keyword::Synchronized) }
+	fn is_default(&self) -> bool { self.has_modifier(Keyword::Default) }
+	fn set_native(&self, set: bool) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.set_modifier(Keyword::Native, set) }
+	fn set_synchronized(&self, set: bool) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.set_modifier(Keyword::Synchronized, set) }
+	fn set_default(&self, set: bool) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.set_modifier(Keyword::Default, set) }
 	fn remove_body(&mut self) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.set_body(null as BlockStmt) }
 	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration { self.get_symbol_resolver().resolve_declaration(self, java::lang::class_of::<ResolvedMethodDeclaration>()) }
 }

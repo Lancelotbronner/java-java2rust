@@ -525,7 +525,7 @@ impl Anon_2 {
 	}
 
 	pub fn access_specifier(&self) -> AccessSpecifier {
-		return AccessSpecifier::PRIVATE;
+		return AccessSpecifier::Private;
 	}
 
 	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
@@ -558,7 +558,7 @@ impl ImplicitGetterMethod {
 	}
 
 	pub fn access_specifier(&self) -> AccessSpecifier {
-		return AccessSpecifier::PUBLIC;
+		return AccessSpecifier::Public;
 	}
 
 	pub fn get_name(&self) -> java::lang::String {
@@ -650,7 +650,7 @@ impl CanonicalRecordConstructor {
 	}
 
 	pub fn access_specifier(&self) -> AccessSpecifier {
-		return AccessSpecifier::PUBLIC;
+		return AccessSpecifier::Public;
 	}
 
 	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {

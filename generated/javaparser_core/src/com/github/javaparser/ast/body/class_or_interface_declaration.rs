@@ -72,7 +72,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 		// name/modifier changes along with the isCompact field and to set these as phantom or not when appropriate.
 		// Another option would be to override the setName, setCompact etc. methods to include this functionality,
 		// but a mechanism to stop the code generators from overwriting these methods would be necessary.
-		self.register(Anon::new(), ObserverRegistrationMode::JUST_THIS_NODE)?;
+		self.register(Anon::new(), ObserverRegistrationMode::JustThisNode)?;
 		self.process_is_compact_change(&self.is_compact());
 	}
 	/*
@@ -113,7 +113,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 		if self.base.base.base.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::RANGE, self.base.base.base.range, range);
+		self.notify_property_change(ObservableProperty::Range, self.base.base.base.range, range);
 		self.base.base.base.range = range;
 		return self;
 	}
@@ -123,7 +123,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 		if self.base.base.base.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::COMMENT, self.base.base.base.comment, comment);
+		self.notify_property_change(ObservableProperty::Comment, self.base.base.base.comment, comment);
 		if self.base.base.base.comment != null {
 			self.base.base.base.comment.set_commented_node(null)?;
 		}
@@ -143,12 +143,12 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -159,12 +159,12 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -184,14 +184,14 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.base.base.child_nodes) }
 	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
-		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
+		self.notify_property_change(ObservableProperty::Comment, null, comment);
 		self.base.base.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
 	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.base.base.orphan_comments.remove(comment);
 		if removed {
-			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
+			self.notify_property_change(ObservableProperty::Comment, comment, null);
 			comment.set_parent_node(null);
 			self.base.base.base.orphan_comments.trimToSize();
 		}
@@ -548,7 +548,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
-		return LineSeparator::SYSTEM;
+		return LineSeparator::System;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
@@ -700,7 +700,7 @@ impl crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaratio
 		if annotations == self.base.base.annotations {
 			return self as T;
 		}
-		self.notify_property_change(ObservableProperty::ANNOTATIONS, self.base.base.annotations, annotations);
+		self.notify_property_change(ObservableProperty::Annotations, self.base.base.annotations, annotations);
 		if self.base.base.annotations != null {
 			self.base.base.annotations.set_parent_node(null);
 		}
@@ -802,7 +802,7 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 		if members == self.base.members {
 			return self as T;
 		}
-		self.notify_property_change(ObservableProperty::MEMBERS, self.base.members, members);
+		self.notify_property_change(ObservableProperty::Members, self.base.members, members);
 		if self.base.members != null {
 			self.base.members.set_parent_node(null);
 		}
@@ -815,7 +815,7 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 		if modifiers == self.base.modifiers {
 			return self as T;
 		}
-		self.notify_property_change(ObservableProperty::MODIFIERS, self.base.modifiers, modifiers);
+		self.notify_property_change(ObservableProperty::Modifiers, self.base.modifiers, modifiers);
 		if self.base.modifiers != null {
 			self.base.modifiers.set_parent_node(null);
 		}
@@ -828,7 +828,7 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 		if name == self.base.name {
 			return self as T;
 		}
-		self.notify_property_change(ObservableProperty::NAME, self.base.name, name);
+		self.notify_property_change(ObservableProperty::Name, self.base.name, name);
 		if self.base.name != null {
 			self.base.name.set_parent_node(null);
 		}
@@ -866,7 +866,7 @@ impl crate::com::github::javaparser::ast::body::class_or_interface_declaration::
 		let modifiers: NodeList<Modifier> = self.get_modifiers();
 		if modifiers != null {
 			self.get_modifiers().forEach(|modifier| {
-				if modifier.get_keyword().equals(Modifier::Keyword::FINAL) {
+				if modifier.get_keyword().equals(Keyword::Final) {
 					modifier.set_data(crate::com::github::javaparser::ast::node::PHANTOM_KEY, new_is_compact);
 				}
 			});
@@ -884,7 +884,7 @@ impl crate::com::github::javaparser::ast::body::class_or_interface_declaration::
 		if extended_types == self.extendedTypes {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::EXTENDED_TYPES, self.extendedTypes, extended_types);
+		self.notify_property_change(ObservableProperty::ExtendedTypes, self.extendedTypes, extended_types);
 		if self.extendedTypes != null {
 			self.extendedTypes.set_parent_node(null);
 		}
@@ -897,7 +897,7 @@ impl crate::com::github::javaparser::ast::body::class_or_interface_declaration::
 		if implemented_types == self.implementedTypes {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::IMPLEMENTED_TYPES, self.implementedTypes, implemented_types);
+		self.notify_property_change(ObservableProperty::ImplementedTypes, self.implementedTypes, implemented_types);
 		if self.implementedTypes != null {
 			self.implementedTypes.set_parent_node(null);
 		}
@@ -910,7 +910,7 @@ impl crate::com::github::javaparser::ast::body::class_or_interface_declaration::
 		if permitted_types == self.permittedTypes {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::PERMITTED_TYPES, self.permittedTypes, permitted_types);
+		self.notify_property_change(ObservableProperty::PermittedTypes, self.permittedTypes, permitted_types);
 		if self.permittedTypes != null {
 			self.permittedTypes.set_parent_node(null);
 		}
@@ -922,7 +922,7 @@ impl crate::com::github::javaparser::ast::body::class_or_interface_declaration::
 		if is_interface == self.isInterface {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::INTERFACE, self.isInterface, is_interface);
+		self.notify_property_change(ObservableProperty::Interface, self.isInterface, is_interface);
 		self.isInterface = is_interface;
 		return self;
 	}
@@ -931,7 +931,7 @@ impl crate::com::github::javaparser::ast::body::class_or_interface_declaration::
 		if type_parameters == self.typeParameters {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::TYPE_PARAMETERS, self.typeParameters, type_parameters);
+		self.notify_property_change(ObservableProperty::TypeParameters, self.typeParameters, type_parameters);
 		if self.typeParameters != null {
 			self.typeParameters.set_parent_node(null);
 		}
@@ -949,7 +949,7 @@ impl crate::com::github::javaparser::ast::body::class_or_interface_declaration::
 		if is_compact == self.isCompact {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::COMPACT, self.isCompact, is_compact);
+		self.notify_property_change(ObservableProperty::Compact, self.isCompact, is_compact);
 		self.isCompact = is_compact;
 		return self;
 	}
@@ -1081,19 +1081,19 @@ impl Anon {
 		if !(java::lang::instance_of::<ClassOrInterfaceDeclaration>(observed_node)) {
 			return Err(IllegalStateException::new("It should not be possible for a compact class observer to be added to anything other than a ClassOrInterfaceDeclaration"));
 		}
-		if property.equals(ObservableProperty::NAME) {
+		if property.equals(ObservableProperty::Name) {
 			// If the name of the class changes, mark it as a phantom node if the class is compact
 			let new_name: SimpleName = new_value as SimpleName;
 			new_name.set_data(crate::com::github::javaparser::ast::node::PHANTOM_KEY, is_compact);
-		} else if property.equals(ObservableProperty::MODIFIERS) {
+		} else if property.equals(ObservableProperty::Modifiers) {
 			// If modifiers change, mark them as phantom nodes if the class is compact
 			let new_modifiers: NodeList<Modifier> = new_value as NodeList<Modifier>;
 			new_modifiers.forEach(|modifier| {
-				if modifier.get_keyword().equals(Modifier::Keyword::FINAL) {
+				if modifier.get_keyword().equals(Keyword::Final) {
 					modifier.set_data(crate::com::github::javaparser::ast::node::PHANTOM_KEY, is_compact);
 				}
 			});
-		} else if property.equals(ObservableProperty::COMPACT) {
+		} else if property.equals(ObservableProperty::Compact) {
 			// If a compact class is made non-compact or vice versa, handle it properly
 			self.process_is_compact_change(new_value as bool);
 		}

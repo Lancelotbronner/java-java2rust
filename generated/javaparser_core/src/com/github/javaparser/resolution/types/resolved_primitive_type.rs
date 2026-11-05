@@ -174,19 +174,19 @@ impl ResolvedPrimitiveType {
 	     * If any operand is of a reference type, it is subjected to unboxing conversion (§5.1.8).
 	     */
 	pub fn bnp(&self, other: &ResolvedPrimitiveType) -> ResolvedPrimitiveType {
-		if self == ResolvedPrimitiveType::DOUBLE || other == ResolvedPrimitiveType::DOUBLE {
-			return ResolvedPrimitiveType::DOUBLE;
+		if self == ResolvedPrimitiveType::Double || other == ResolvedPrimitiveType::Double {
+			return ResolvedPrimitiveType::Double;
 		// Otherwise, if either operand is of type float, the other is converted to float.
 		}
-		if self == ResolvedPrimitiveType::FLOAT || other == ResolvedPrimitiveType::FLOAT {
-			return ResolvedPrimitiveType::FLOAT;
+		if self == ResolvedPrimitiveType::Float || other == ResolvedPrimitiveType::Float {
+			return ResolvedPrimitiveType::Float;
 		// Otherwise, if either operand is of type long, the other is converted to long.
 		}
-		if self == ResolvedPrimitiveType::LONG || other == ResolvedPrimitiveType::LONG {
-			return ResolvedPrimitiveType::LONG;
+		if self == ResolvedPrimitiveType::Long || other == ResolvedPrimitiveType::Long {
+			return ResolvedPrimitiveType::Long;
 		}
 		// Otherwise, both operands are converted to type int.
-		return ResolvedPrimitiveType::INT;
+		return ResolvedPrimitiveType::Int;
 	}
 
 	/*
@@ -195,16 +195,16 @@ impl ResolvedPrimitiveType {
 	pub fn unp(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		let is_unboxable: bool = r#type.is_reference_type() && r#type.as_reference_type()?.is_unboxable();
 		// conversion (§5.1.1).
-		if is_unboxable && r#type.as_reference_type()?.to_unboxed_type().get().r#in(&[ResolvedPrimitiveType::BYTE, ResolvedPrimitiveType::SHORT, ResolvedPrimitiveType::CHAR, ResolvedPrimitiveType::INT]) {
-			return ResolvedPrimitiveType::INT;
+		if is_unboxable && r#type.as_reference_type()?.to_unboxed_type().get().r#in(&[ResolvedPrimitiveType::Byte, ResolvedPrimitiveType::Short, ResolvedPrimitiveType::Char, ResolvedPrimitiveType::Int]) {
+			return ResolvedPrimitiveType::Int;
 		}
 		// conversion (§5.1.8).
-		if is_unboxable && r#type.as_reference_type()?.to_unboxed_type().get().r#in(&[ResolvedPrimitiveType::LONG, ResolvedPrimitiveType::FLOAT, ResolvedPrimitiveType::DOUBLE]) {
+		if is_unboxable && r#type.as_reference_type()?.to_unboxed_type().get().r#in(&[ResolvedPrimitiveType::Long, ResolvedPrimitiveType::Float, ResolvedPrimitiveType::Double]) {
 			return r#type.as_reference_type()?.to_unboxed_type().get();
 		}
 		// by a widening primitive conversion (§5.1.2).
-		if r#type.is_primitive() && r#type.as_primitive()?.r#in(&[ResolvedPrimitiveType::BYTE, ResolvedPrimitiveType::CHAR, ResolvedPrimitiveType::SHORT]) {
-			return ResolvedPrimitiveType::INT;
+		if r#type.is_primitive() && r#type.as_primitive()?.r#in(&[ResolvedPrimitiveType::Byte, ResolvedPrimitiveType::Char, ResolvedPrimitiveType::Short]) {
+			return ResolvedPrimitiveType::Int;
 		}
 		// Otherwise, a unary numeric operand remains as is and is not converted.
 		return r#type;

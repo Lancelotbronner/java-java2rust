@@ -1810,7 +1810,7 @@ impl CommandLine {
 			if handler.err() != System::err {
 				self.set_err(&crate::picocli::command_line::CommandLine::new_print_writer(&handler.err(), &crate::picocli::command_line::CommandLine::get_stderr_encoding()))?;
 			}
-			if handler.ansi() != Help::Ansi::AUTO {
+			if handler.ansi() != Ansi::Auto {
 				self.set_color_scheme(&handler.color_scheme())?;
 			}
 		}
@@ -1820,7 +1820,7 @@ impl CommandLine {
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 2.0
 	pub fn parse_with_handler(&mut self, handler: &crate::picocli::command_line::IParseResultHandler, out: &java::io::PrintStream, args: &[java::lang::String]) -> java::util::List {
-		return self.parse_with_handlers(handler, out, Help::Ansi::AUTO, &crate::picocli::command_line::CommandLine::default_exception_handler(), args);
+		return self.parse_with_handlers(handler, out, Ansi::Auto, &crate::picocli::command_line::CommandLine::default_exception_handler(), args);
 	}
 
 	/// Returns the result of calling {@link #parseWithHandlers(IParseResultHandler2,  IExceptionHandler2, String...)} with
@@ -2172,7 +2172,7 @@ impl CommandLine {
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @see RunLast
 	pub fn call<C: java::util::concurrent::Callable, T>(callable: C, out: &java::io::PrintStream, args: &[java::lang::String]) -> T {
-		return crate::picocli::command_line::CommandLine::call(callable, out, System::err, Help::Ansi::AUTO, args);
+		return crate::picocli::command_line::CommandLine::call(callable, out, System::err, Ansi::Auto, args);
 	}
 
 	/// Delegates to {@link #call(Callable, PrintStream, PrintStream, Help.Ansi, String...)} with {@code System.err} for diagnostic error messages.
@@ -2256,7 +2256,7 @@ impl CommandLine {
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 3.2
 	pub fn call<C: java::util::concurrent::Callable, T>(callable_class: &java::lang::Class, factory: &crate::picocli::command_line::IFactory, out: &java::io::PrintStream, args: &[java::lang::String]) -> T {
-		return crate::picocli::command_line::CommandLine::call(callable_class, factory, out, System::err, Help::Ansi::AUTO, args);
+		return crate::picocli::command_line::CommandLine::call(callable_class, factory, out, System::err, Ansi::Auto, args);
 	}
 
 	/// Delegates to {@link #call(Class, IFactory, PrintStream, PrintStream, Help.Ansi, String...)} with
@@ -2328,7 +2328,7 @@ impl CommandLine {
 	/// @since 3.0
 	/// @deprecated use {@link #execute(String...)} instead
 	pub fn run<R: java::lang::Runnable>(runnable: R, args: &[java::lang::String]) {
-		crate::picocli::command_line::CommandLine::run(runnable, System::out, System::err, Help::Ansi::AUTO, args);
+		crate::picocli::command_line::CommandLine::run(runnable, System::out, System::err, Ansi::Auto, args);
 	}
 
 	/// Delegates to {@link #run(Runnable, PrintStream, PrintStream, Help.Ansi, String...)} with {@code System.err} for diagnostic error messages and {@link Help.Ansi#AUTO}.
@@ -2341,7 +2341,7 @@ impl CommandLine {
 	/// @deprecated use {@link #execute(String...)} instead
 	/// @see RunLast
 	pub fn run<R: java::lang::Runnable>(runnable: R, out: &java::io::PrintStream, args: &[java::lang::String]) {
-		crate::picocli::command_line::CommandLine::run(runnable, out, System::err, Help::Ansi::AUTO, args);
+		crate::picocli::command_line::CommandLine::run(runnable, out, System::err, Ansi::Auto, args);
 	}
 
 	/// Delegates to {@link #run(Runnable, PrintStream, PrintStream, Help.Ansi, String...)} with {@code System.err} for diagnostic error messages.
@@ -2402,7 +2402,7 @@ impl CommandLine {
 	/// @since 3.2
 	/// @deprecated use {@link #execute(String...)} instead
 	pub fn run<R: java::lang::Runnable>(runnable_class: &java::lang::Class, factory: &crate::picocli::command_line::IFactory, args: &[java::lang::String]) {
-		crate::picocli::command_line::CommandLine::run(runnable_class, factory, System::out, System::err, Help::Ansi::AUTO, args);
+		crate::picocli::command_line::CommandLine::run(runnable_class, factory, System::out, System::err, Ansi::Auto, args);
 	}
 
 	/// Delegates to {@link #run(Class, IFactory, PrintStream, PrintStream, Help.Ansi, String...)} with
@@ -2420,7 +2420,7 @@ impl CommandLine {
 	/// @deprecated use {@link #execute(String...)} instead
 	/// @since 3.2
 	pub fn run<R: java::lang::Runnable>(runnable_class: &java::lang::Class, factory: &crate::picocli::command_line::IFactory, out: &java::io::PrintStream, args: &[java::lang::String]) {
-		crate::picocli::command_line::CommandLine::run(runnable_class, factory, out, System::err, Help::Ansi::AUTO, args);
+		crate::picocli::command_line::CommandLine::run(runnable_class, factory, out, System::err, Ansi::Auto, args);
 	}
 
 	/// Delegates to {@link #run(Class, IFactory, PrintStream, PrintStream, Help.Ansi, String...)} with
@@ -2491,7 +2491,7 @@ impl CommandLine {
 	/// @since 3.6
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	pub fn invoke(method_name: &java::lang::String, cls: &java::lang::Class, args: &[java::lang::String]) -> java::lang::Object {
-		return crate::picocli::command_line::CommandLine::invoke(method_name, cls, System::out, System::err, Help::Ansi::AUTO, args)?;
+		return crate::picocli::command_line::CommandLine::invoke(method_name, cls, System::out, System::err, Ansi::Auto, args)?;
 	}
 
 	/// Delegates to {@link #invoke(String, Class, PrintStream, PrintStream, Help.Ansi, String...)} with the specified stream for
@@ -2509,7 +2509,7 @@ impl CommandLine {
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 3.6
 	pub fn invoke(method_name: &java::lang::String, cls: &java::lang::Class, out: &java::io::PrintStream, args: &[java::lang::String]) -> java::lang::Object {
-		return crate::picocli::command_line::CommandLine::invoke(method_name, cls, out, System::err, Help::Ansi::AUTO, args)?;
+		return crate::picocli::command_line::CommandLine::invoke(method_name, cls, out, System::err, Ansi::Auto, args)?;
 	}
 
 	/// Delegates to {@link #invoke(String, Class, PrintStream, PrintStream, Help.Ansi, String...)} with the specified stream for
@@ -6450,11 +6450,11 @@ impl CommandSpec {
 			self.add_alias(alias, actual_name, sub_command_line, t)?;
 		}
 		sub_spec.init_command_hierarchy_with_resource_bundle(&self.resource_bundle_base_name(), &self.resource_bundle());
-		if self.scope_type() == ScopeType::INHERIT {
+		if self.scope_type() == ScopeType::Inherit {
 			sub_spec.inherit_attributes_from(self);
 		} else if self.inherited() {
 			let mut root: CommandSpec = self.parent();
-			while root != null && root.scope_type() != ScopeType::INHERIT {
+			while root != null && root.scope_type() != ScopeType::Inherit {
 				root = root.parent();
 			}
 			if root == null {
@@ -6463,7 +6463,7 @@ impl CommandSpec {
 			sub_spec.inherit_attributes_from(root);
 		}
 		for arg in self.args() {
-			if arg.scope_type() == ScopeType::INHERIT {
+			if arg.scope_type() == ScopeType::Inherit {
 				sub_spec.add(if arg.is_option() { OptionSpec::builder(arg as OptionSpec).inherited(true).build() } else { PositionalParamSpec::builder(arg as PositionalParamSpec).inherited(true).build() });
 			}
 		}
@@ -6696,7 +6696,7 @@ impl CommandSpec {
 		}
 		self.options.add(option);
 		self.add_option_negative(option, tracer)?;
-		if option.scope_type() == ScopeType::INHERIT {
+		if option.scope_type() == ScopeType::Inherit {
 			let done: Set = HashSet::new();
 			for sub in self.subcommands().values() {
 				if !done.contains(sub) {
@@ -6759,7 +6759,7 @@ impl CommandSpec {
 			positional.init_capacity();
 		}
 		self.adjust_relative_indices(positional);
-		if positional.scope_type() == ScopeType::INHERIT {
+		if positional.scope_type() == ScopeType::Inherit {
 			// subcommands may be registered multiple times with different aliases
 			let sub_cmds: Set = HashSet::new(&self.subcommands().values());
 			for sub in sub_cmds {
@@ -7413,17 +7413,17 @@ impl CommandSpec {
 	/// @return whether this argument applies to all descendent subcommands of the command where it is defined
 	/// @since 4.6
 	pub fn scope_type(&self) -> ScopeType {
-		return if self.scope_type == null { ScopeType::LOCAL } else { self.scope_type };
+		return if self.scope_type == null { ScopeType::Local } else { self.scope_type };
 	}
 
 	/// Sets the scope of where this argument applies: only this command, or also all sub (and sub-sub) commands, and returns this builder.
 	/// @since 4.6
 	pub fn scope_type(&mut self, scope_type: &ScopeType) -> crate::picocli::command_line::CommandSpec {
-		if self.scopeType == ScopeType::INHERIT && scope_type != ScopeType::INHERIT && !self.subcommands().isEmpty() {
+		if self.scopeType == ScopeType::Inherit && scope_type != ScopeType::Inherit && !self.subcommands().isEmpty() {
 			return Err(IllegalStateException::new("Cannot un-inherit: subcommands have already been initialized with values from this command"));
 		}
 		self.scopeType = scope_type;
-		if scope_type == ScopeType::INHERIT {
+		if scope_type == ScopeType::Inherit {
 			self.updated_subcommands_to_inherit_from(self);
 		}
 		return self;
@@ -7488,7 +7488,7 @@ impl CommandSpec {
 				self.add_mixin(crate::picocli::command_line::AutoHelpMixin::KEY, mixin)?;
 			}
 			// #1331 if inherit(ed) we also add to subcommands
-			if self.scope_type() == ScopeType::INHERIT || self.inherited() {
+			if self.scope_type() == ScopeType::Inherit || self.inherited() {
 				for sub in HashSet::new(&self.subcommands().values()) {
 					sub.get_command_spec().mixin_standard_help_options(new_value)?;
 				}
@@ -9583,10 +9583,10 @@ impl ArgSpec {
 		self_.converters = if builder.converters == null { &[None; 0] } else { builder.converters };
 		self_.parameter_consumer = builder.parameterConsumer;
 		self_.preprocessor = if builder.preprocessor != null { builder.preprocessor } else { NoOpParameterPreprocessor::new() };
-		self_.show_default_value = if builder.showDefaultValue == null { Help::Visibility::ON_DEMAND } else { builder.showDefaultValue };
+		self_.show_default_value = if builder.showDefaultValue == null { Visibility::OnDemand } else { builder.showDefaultValue };
 		self_.hidden = builder.hidden;
 		self_.inherited = builder.inherited;
-		self_.root = if builder.root == null && ScopeType::INHERIT.equals(builder.scopeType) { self_ } else { builder.root };
+		self_.root = if builder.root == null && ScopeType::Inherit.equals(builder.scopeType) { self_ } else { builder.root };
 		self_.interactive = builder.interactive;
 		self_.echo = builder.echo;
 		self_.prompt = builder.prompt;
@@ -9917,14 +9917,14 @@ impl ArgSpec {
 	/// to clear values that would otherwise remain from parsing previous input.
 	pub fn initial_value(&mut self) -> java::lang::Object {
 		// Do not initialize if already CACHED, or UNAVAILABLE, or if annotatedElement==null
-		if self.initial_value_state == InitialValueState::POSTPONED && self.annotated_element != null {
+		if self.initial_value_state == InitialValueState::Postponed && self.annotated_element != null {
 			let r0 = 'try0: {
 				self.initial_value = match self.annotated_element.getter().get() {
 					Err(e) => break 'try0 Err(e),
 					Ok(s) => s,
 				};
 				// only if successfully initialized
-				self.initial_value_state = InitialValueState::CACHED;
+				self.initial_value_state = InitialValueState::Cached;
 				break 'try0 Ok(());
 			};
 			match r0 {
@@ -9939,7 +9939,7 @@ impl ArgSpec {
 	/// Determines whether the option or positional parameter will be reset to the {@link #initialValue()}
 	/// before parsing new input.
 	pub fn has_initial_value(&self) -> bool {
-		return self.has_initial_value || self.initial_value_state == InitialValueState::CACHED || self.initial_value_state == InitialValueState::POSTPONED;
+		return self.has_initial_value || self.initial_value_state == InitialValueState::Cached || self.initial_value_state == InitialValueState::Postponed;
 	}
 
 	/// Returns whether this option or positional parameter's default value should be shown in the usage help.
@@ -10207,11 +10207,11 @@ impl ArgSpec {
 	/// @param usageHelpShowDefaults whether the command's UsageMessageSpec is configured to show default values.
 	fn internal_show_default_value(&mut self, usage_help_show_defaults: bool) -> bool {
 		// override global usage help setting
-		if self.show_default_value() == Help::Visibility::ALWAYS {
+		if self.show_default_value() == Visibility::Always {
 			return true;
 		}
 		// override global usage help setting
-		if self.show_default_value() == Help::Visibility::NEVER {
+		if self.show_default_value() == Visibility::Never {
 			return false;
 		}
 		// no default value to show
@@ -10522,7 +10522,7 @@ impl<T> Builder {
 			default_value: null,
 			initial_value: null,
 			has_initial_value: true,
-			initial_value_state: InitialValueState::UNAVAILABLE,
+			initial_value_state: InitialValueState::Unavailable,
 			show_default_value: null,
 			completion_candidates: null,
 			parameter_consumer: null,
@@ -10531,7 +10531,7 @@ impl<T> Builder {
 			getter: null,
 			setter: getter as ISetter,
 			scope: null,
-			scope_type: ScopeType::LOCAL,
+			scope_type: ScopeType::Local,
 			annotated_element: null,
 			map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
 			original_default_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
@@ -10565,7 +10565,7 @@ impl<T> Builder {
 			default_value: null,
 			initial_value: null,
 			has_initial_value: true,
-			initial_value_state: InitialValueState::UNAVAILABLE,
+			initial_value_state: InitialValueState::Unavailable,
 			show_default_value: null,
 			completion_candidates: null,
 			parameter_consumer: null,
@@ -10574,7 +10574,7 @@ impl<T> Builder {
 			getter: null,
 			setter: getter as ISetter,
 			scope: null,
-			scope_type: ScopeType::LOCAL,
+			scope_type: ScopeType::Local,
 			annotated_element: null,
 			map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
 			original_default_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
@@ -10644,7 +10644,7 @@ impl<T> Builder {
 			default_value: null,
 			initial_value: null,
 			has_initial_value: true,
-			initial_value_state: InitialValueState::UNAVAILABLE,
+			initial_value_state: InitialValueState::Unavailable,
 			show_default_value: null,
 			completion_candidates: null,
 			parameter_consumer: null,
@@ -10653,7 +10653,7 @@ impl<T> Builder {
 			getter: null,
 			setter: getter as ISetter,
 			scope: null,
-			scope_type: ScopeType::LOCAL,
+			scope_type: ScopeType::Local,
 			annotated_element: null,
 			map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
 			original_default_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
@@ -12242,11 +12242,11 @@ impl ArgGroupSpec {
 
 	/// Returns the synopsis of this group.
 	pub fn synopsis(&self) -> java::lang::String {
-		return self.synopsis_text(&Builder::new(Help::Ansi::OFF).build(), HashSet::new()).to_string();
+		return self.synopsis_text(&Builder::new(Ansi::Off).build(), HashSet::new()).to_string();
 	}
 
 	fn synopsis_unit(&self) -> java::lang::String {
-		let color_scheme: ColorScheme = Builder::new(Help::Ansi::OFF).build();
+		let color_scheme: ColorScheme = Builder::new(Ansi::Off).build();
 		return self.synopsis_unit_text(color_scheme, &self.raw_synopsis_unit_text(color_scheme, HashSet::new())).to_string();
 	}
 
@@ -12499,19 +12499,19 @@ impl ArgGroupSpec {
 	fn validate(&self, command_line: &crate::picocli::command_line::CommandLine, present_count: i32, have_missing: bool, some_but_not_all_specified: bool, exclusive_elements: &java::lang::String, required_elements: &java::lang::String, missing_elements: &java::lang::String) -> crate::picocli::command_line::GroupValidationResult {
 		if self.exclusive() {
 			if present_count > 1 {
-				return GroupValidationResult::new(crate::picocli::command_line::GroupValidationResult::Type::FAILURE_PRESENT, MutuallyExclusiveArgsException::new(command_line, "Error: " + exclusive_elements + " are mutually exclusive (specify only one)"));
+				return GroupValidationResult::new(Type::FailurePresent, MutuallyExclusiveArgsException::new(command_line, "Error: " + exclusive_elements + " are mutually exclusive (specify only one)"));
 			}
 			// check that exactly one member was matched
 			if self.multiplicity().min > 0 && have_missing {
-				return GroupValidationResult::new(crate::picocli::command_line::GroupValidationResult::Type::FAILURE_ABSENT, MissingParameterException::new(command_line, &self.args(), "Error: Missing required argument (specify one of these): " + required_elements));
+				return GroupValidationResult::new(Type::FailureAbsent, MissingParameterException::new(command_line, &self.args(), "Error: Missing required argument (specify one of these): " + required_elements));
 			}
 		} else {
 			// co-occurring group
 			if some_but_not_all_specified {
-				return GroupValidationResult::new(crate::picocli::command_line::GroupValidationResult::Type::FAILURE_PARTIAL, MissingParameterException::new(command_line, &self.args(), "Error: Missing required argument(s): " + missing_elements));
+				return GroupValidationResult::new(Type::FailurePartial, MissingParameterException::new(command_line, &self.args(), "Error: Missing required argument(s): " + missing_elements));
 			}
 			if (self.multiplicity().min > 0 && have_missing) {
-				return GroupValidationResult::new(crate::picocli::command_line::GroupValidationResult::Type::FAILURE_ABSENT, MissingParameterException::new(command_line, &self.args(), "Error: Missing required argument(s): " + missing_elements));
+				return GroupValidationResult::new(Type::FailureAbsent, MissingParameterException::new(command_line, &self.args(), "Error: Missing required argument(s): " + missing_elements));
 			}
 		}
 		return if present_count > 0 { crate::picocli::command_line::SUCCESS_PRESENT } else { crate::picocli::command_line::SUCCESS_ABSENT };
@@ -13406,7 +13406,7 @@ impl TypedMember {
 		self_.accessible.setAccessible(true);
 		self_.name = field.getName();
 		self_.type_info = self_.create_type_info(&field.getType(), &field.getGenericType());
-		self_.initial_value_state = InitialValueState::POSTPONED;
+		self_.initial_value_state = InitialValueState::Postponed;
 		self_
 	}
 
@@ -13450,7 +13450,7 @@ impl TypedMember {
 			self_.getter = binding;
 			self_.setter = binding;
 			// arg is setter method;
-			self_.initial_value_state = InitialValueState::UNAVAILABLE;
+			self_.initial_value_state = InitialValueState::Unavailable;
 		} else if method.getReturnType() == Void::TYPE || method.getReturnType() == java::lang::class_of::<Void>() {
 			// neither accepts arguments, nor returns non-void, so cannot be a setter or a getter, respectively
 			return Err(InitializationException::new("Invalid method, must be either getter or setter: " + method));
@@ -13472,7 +13472,7 @@ impl TypedMember {
 				self_.setter = binding;
 			}
 			// the initial value can be obtained from the getter
-			self_.initial_value_state = InitialValueState::POSTPONED;
+			self_.initial_value_state = InitialValueState::Postponed;
 		}
 		self_
 	}
@@ -13500,7 +13500,7 @@ impl TypedMember {
 		// arg is a method param; we have to create initial values ourselves
 		self_.initialize_initial_value(param)?;
 		// the initial value can be obtained from the getter
-		self_.initial_value_state = InitialValueState::POSTPONED;
+		self_.initial_value_state = InitialValueState::Postponed;
 		self_
 	}
 
@@ -13689,7 +13689,7 @@ impl TypedMember {
 	}
 
 	pub fn has_initial_value(&self) -> bool {
-		return self.initial_value_state == InitialValueState::CACHED || self.initial_value_state == InitialValueState::POSTPONED;
+		return self.initial_value_state == InitialValueState::Cached || self.initial_value_state == InitialValueState::Postponed;
 	}
 
 	pub fn is_method_parameter(&self) -> bool {
@@ -14243,7 +14243,7 @@ impl CommandReflection {
 				let mixin: CommandSpec = crate::picocli::command_line::CommandReflection::build_mixin_for_member(member, factory)?;
 				command_spec.add_mixin(&member.get_mixin_name(), mixin, member);
 				for spec_element in mixin.specElements {
-					if spec_element.get_annotation(java::lang::class_of::<Spec>()).value() == Spec::Target::MIXEE {
+					if spec_element.get_annotation(java::lang::class_of::<Spec>()).value() == Target::Mixee {
 						let r0 = 'try0: {
 							match spec_element.setter().set(command_spec) {
 								Err(e) => break 'try0 Err(e),
@@ -14297,7 +14297,7 @@ impl CommandReflection {
 			// for ArgGroups, injecting the command spec is postponed until the user object is created
 			} else {
 				command_spec.add_spec_element(member);
-				if member.get_annotation(java::lang::class_of::<Spec>()).value() == Spec::Target::SELF {
+				if member.get_annotation(java::lang::class_of::<Spec>()).value() == Target::Self {
 					let r0 = 'try0: {
 						match member.setter().set(command_spec) {
 							Err(e) => break 'try0 Err(e),
@@ -15674,15 +15674,15 @@ impl GroupValidationResult {
 
 	/// FAILURE_PRESENT or FAILURE_PARTIAL
 	fn blocking_failure(&self) -> bool {
-		return self.r#type == Type::FAILURE_PRESENT || self.r#type == Type::FAILURE_PARTIAL;
+		return self.r#type == Type::FailurePresent || self.r#type == Type::FailurePartial;
 	}
 
 	fn present(&self) -> bool {
-		return self.r#type == Type::SUCCESS_PRESENT;
+		return self.r#type == Type::SuccessPresent;
 	}
 
 	fn success(&self) -> bool {
-		return self.r#type == Type::SUCCESS_ABSENT || self.r#type == Type::SUCCESS_PRESENT;
+		return self.r#type == Type::SuccessAbsent || self.r#type == Type::SuccessPresent;
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
@@ -15690,9 +15690,9 @@ impl GroupValidationResult {
 	}
 }
 
-static SUCCESS_PRESENT: crate::picocli::command_line::GroupValidationResult = GroupValidationResult::new(Type::SUCCESS_PRESENT);
+static SUCCESS_PRESENT: crate::picocli::command_line::GroupValidationResult = GroupValidationResult::new(Type::SuccessPresent);
 
-static SUCCESS_ABSENT: crate::picocli::command_line::GroupValidationResult = GroupValidationResult::new(Type::SUCCESS_ABSENT);
+static SUCCESS_ABSENT: crate::picocli::command_line::GroupValidationResult = GroupValidationResult::new(Type::SuccessAbsent);
 
 enum Type {
 	SuccessPresent,
@@ -16058,11 +16058,11 @@ impl GroupMatchContainer {
 		let check_minimum: bool = match_count > 0 || !self.group.args().isEmpty();
 		if check_minimum && match_count < self.group.multiplicity().min {
 			if self.validation_result.success() {
-				self.validation_result = GroupValidationResult::new(if match_count == 0 { crate::picocli::command_line::GroupValidationResult::Type::FAILURE_ABSENT } else { crate::picocli::command_line::GroupValidationResult::Type::FAILURE_PARTIAL }, MissingParameterException::new(command_line, &self.group.args(), "Error: Group: " + self.group.synopsis_unit() + " must be specified " + self.group.multiplicity().min + " times but was matched " + match_count + " times"));
+				self.validation_result = GroupValidationResult::new(if match_count == 0 { Type::FailureAbsent } else { Type::FailurePartial }, MissingParameterException::new(command_line, &self.group.args(), "Error: Group: " + self.group.synopsis_unit() + " must be specified " + self.group.multiplicity().min + " times but was matched " + match_count + " times"));
 			}
 		} else if match_count > self.group.multiplicity().max {
 			if !self.validation_result.blocking_failure() {
-				self.validation_result = GroupValidationResult::new(crate::picocli::command_line::GroupValidationResult::Type::FAILURE_PRESENT, MaxValuesExceededException::new(command_line, "Error: Group: " + self.group.synopsis_unit() + " can only be specified " + self.group.multiplicity().max + " times but was matched " + match_count + " times."));
+				self.validation_result = GroupValidationResult::new(Type::FailurePresent, MaxValuesExceededException::new(command_line, "Error: Group: " + self.group.synopsis_unit() + " can only be specified " + self.group.multiplicity().max + " times but was matched " + match_count + " times."));
 			}
 		}
 	}
@@ -16664,7 +16664,7 @@ impl Interpreter {
 			tracer.debug("Parser configuration: optionsCaseInsensitive=%s, subcommandsCaseInsensitive=%s, %s", &command_spec.options_case_insensitive(), &command_spec.subcommands_case_insensitive(), &self.config());
 		}
 		if tracer.is_debug() {
-			tracer.debug("(ANSI is %s by default: systemproperty[picocli.ansi]=%s, isatty=%s, TERM=%s, OSTYPE=%s, isWindows=%s, JansiConsoleInstalled=%s, ANSICON=%s, ConEmuANSI=%s, NO_COLOR=%s, CLICOLOR=%s, CLICOLOR_FORCE=%s)", if Help::Ansi::AUTO.enabled() { "enabled" } else { "disabled" }, &System::getProperty("picocli.ansi"), &Ansi::is_t_t_y(), &System::getenv("TERM"), &System::getenv("OSTYPE"), &Ansi::is_windows(), &Ansi::is_jansi_console_installed(), &System::getenv("ANSICON"), &System::getenv("ConEmuANSI"), &System::getenv("NO_COLOR"), &System::getenv("CLICOLOR"), &System::getenv("CLICOLOR_FORCE"));
+			tracer.debug("(ANSI is %s by default: systemproperty[picocli.ansi]=%s, isatty=%s, TERM=%s, OSTYPE=%s, isWindows=%s, JansiConsoleInstalled=%s, ANSICON=%s, ConEmuANSI=%s, NO_COLOR=%s, CLICOLOR=%s, CLICOLOR_FORCE=%s)", if Ansi::Auto.enabled() { "enabled" } else { "disabled" }, &System::getProperty("picocli.ansi"), &Ansi::is_t_t_y(), &System::getenv("TERM"), &System::getenv("OSTYPE"), &Ansi::is_windows(), &Ansi::is_jansi_console_installed(), &System::getenv("ANSICON"), &System::getenv("ConEmuANSI"), &System::getenv("NO_COLOR"), &System::getenv("CLICOLOR"), &System::getenv("CLICOLOR_FORCE"));
 		}
 		let expanded: List = ArrayList::new();
 		for arg in args {
@@ -16979,7 +16979,7 @@ impl Interpreter {
 				tracer.debug("Applying defaultValue (%s)%s to %s on %s", display_default_val, provider, arg, &arg.scope_string()?);
 			}
 			let arity: Range = arg.arity().min(&Math::max(1, arg.arity().min));
-			self.apply_option(arg, false, LookBehind::SEPARATE, false, arity, &self.stack(default_value), HashSet::new(), arg.toString);
+			self.apply_option(arg, false, LookBehind::Separate, false, arity, &self.stack(default_value), HashSet::new(), arg.toString);
 			arg.valueIsDefaultValue = true;
 		} else {
 			if arg.type_info().is_optional() {
@@ -17096,7 +17096,7 @@ impl Interpreter {
 				aggregated_options.putAll(&command_spec.negated_options_map());
 				arg = AbbreviationMatcher::r#match(aggregated_options, arg, &command_spec.options_case_insensitive(), CommandLine)?.get_full_name();
 			}
-			let mut look_behind: LookBehind = LookBehind::SEPARATE;
+			let mut look_behind: LookBehind = LookBehind::Separate;
 			let separator_index: i32 = arg.indexOf(separator);
 			if separator_index > 0 {
 				let mut key: String = arg.substring(0, separator_index);
@@ -17106,7 +17106,7 @@ impl Interpreter {
 				if self.is_standalone_option(key) && self.is_standalone_option(arg) {
 					tracer.warn("Both '%s' and '%s' are valid option names in %s. Using '%s'...", arg, key, &self.get_command_name(), arg);
 				} else if self.is_standalone_option(key) {
-					look_behind = LookBehind::ATTACHED_WITH_SEPARATOR;
+					look_behind = LookBehind::AttachedWithSeparator;
 					let option_param: String = arg.substring(separator_index + separator.length());
 					args.push(option_param);
 					arg = key;
@@ -17159,7 +17159,7 @@ impl Interpreter {
 		let required_iter: Iterator = required.iterator();
 		while required_iter.hasNext() {
 			let required_arg: ArgSpec = required_iter.next();
-			if required_arg.scope_type() == ScopeType::INHERIT || required_arg.inherited() {
+			if required_arg.scope_type() == ScopeType::Inherit || required_arg.inherited() {
 				if tracer.is_debug() {
 					tracer.debug("Postponing validation for required %s: scopeType=%s, inherited=%s", &crate::picocli::command_line::CommandLine::option_description("", required_arg, -1), &required_arg.scope_type(), &required_arg.inherited());
 				}
@@ -17252,7 +17252,7 @@ impl Interpreter {
 				break;
 			}
 			let original_size: i32 = args_copy.size();
-			let actually_consumed: i32 = self.apply_option(positional_param, false, LookBehind::SEPARATE, already_unquoted, arity, args_copy, initialized, "args[" + index_range.internal_to_string() + "] at position " + local_position);
+			let actually_consumed: i32 = self.apply_option(positional_param, false, LookBehind::Separate, already_unquoted, arity, args_copy, initialized, "args[" + index_range.internal_to_string() + "] at position " + local_position);
 			let count: i32 = original_size - args_copy.size();
 			if count > 0 || actually_consumed > 0 {
 				required.remove(positional_param);
@@ -17348,10 +17348,10 @@ impl Interpreter {
 				required.remove(arg_spec);
 				cluster = cluster.substring(1);
 				param_attached_to_option = cluster.length() > 0;
-				let mut look_behind: LookBehind = if param_attached_to_option { LookBehind::ATTACHED } else { LookBehind::SEPARATE };
+				let mut look_behind: LookBehind = if param_attached_to_option { LookBehind::Attached } else { LookBehind::Separate };
 				if cluster.startsWith(&self.config().separator()) {
 					// attached with separator, like -f=FILE or -v=true
-					look_behind = LookBehind::ATTACHED_WITH_SEPARATOR;
+					look_behind = LookBehind::AttachedWithSeparator;
 					cluster = cluster.substring(&self.config().separator().length());
 					// if key=value, minimum arity is at least 1
 					arity = arity.min(&Math::max(1, arity.min));
@@ -17485,7 +17485,7 @@ impl Interpreter {
 		}
 		// #509
 		let arity: Range = if arg_spec.arity().isUnspecified { derived_arity } else { arg_spec.arity() };
-		if arity.max == 0 && !arity.isUnspecified && look_behind == LookBehind::ATTACHED_WITH_SEPARATOR {
+		if arity.max == 0 && !arity.isUnspecified && look_behind == LookBehind::AttachedWithSeparator {
 			// #509
 			return Err(MaxValuesExceededException::new(CommandLine, crate::picocli::command_line::CommandLine::option_description("", arg_spec, 0) + " should be specified without '" + value + "' parameter"));
 		}
@@ -17514,7 +17514,7 @@ impl Interpreter {
 			if cls == java::lang::class_of::<Boolean>() || cls == Boolean::TYPE {
 				// boolean option with arity = 0..1 or 0..*: value MAY be a param
 				let optional_with_boolean_value: bool = arity.max > 0 && ("true".equalsIgnoreCase(value) || "false".equalsIgnoreCase(value));
-				if !optional_with_boolean_value && look_behind != LookBehind::ATTACHED_WITH_SEPARATOR {
+				if !optional_with_boolean_value && look_behind != LookBehind::AttachedWithSeparator {
 					// if attached, try converting the value to boolean (and fail if invalid value)
 					// #712 flip the default value
 					let mut default_value: bool = self.boolean_value(arg_spec, &arg_spec.calc_default_value(true)?)?;
@@ -17682,7 +17682,7 @@ impl Interpreter {
 				self.consume_one_map_argument(arg_spec, look_behind, already_unquoted, arity, consumed, &args.pop(), classes, key_converter, value_converter, typed_values_at_position, i, arg_description);
 				result.putAll(typed_values_at_position);
 				consumed = self.consumed_count_map(i + 1, initial_size, arg_spec);
-				look_behind = LookBehind::SEPARATE;
+				look_behind = LookBehind::Separate;
 				already_unquoted = false;
 				i += 1;
 			}
@@ -17710,7 +17710,7 @@ impl Interpreter {
 				self.consume_one_map_argument(arg_spec, look_behind, already_unquoted, arity, consumed, &args.pop(), classes, key_converter, value_converter, typed_values_at_position, i, arg_description);
 				result.putAll(typed_values_at_position);
 				consumed = self.consumed_count_map(i + 1, initial_size, arg_spec);
-				look_behind = LookBehind::SEPARATE;
+				look_behind = LookBehind::Separate;
 				already_unquoted = false;
 				i += 1;
 			}
@@ -17911,7 +17911,7 @@ impl Interpreter {
 				self.consume_one_argument(arg_spec, look_behind, already_unquoted, arity, consumed, &args.pop(), typed_values_at_position, i, arg_description);
 				result.addAll(typed_values_at_position);
 				consumed = self.consumed_count(i + 1, initial_size, arg_spec);
-				look_behind = LookBehind::SEPARATE;
+				look_behind = LookBehind::Separate;
 				already_unquoted = false;
 				i += 1;
 			}
@@ -17947,7 +17947,7 @@ impl Interpreter {
 					self.consume_one_argument(arg_spec, look_behind, already_unquoted, arity, consumed, &args.pop(), typed_values_at_position, i, arg_description);
 					result.addAll(typed_values_at_position);
 					consumed = self.consumed_count(i + 1, initial_size, arg_spec);
-					look_behind = LookBehind::SEPARATE;
+					look_behind = LookBehind::Separate;
 					already_unquoted = false;
 				}
 				i += 1;
@@ -19202,7 +19202,7 @@ impl Help {
 	}
 
 	pub fn new(command: &java::lang::Object) -> crate::picocli::command_line::Help {
-		let mut self_ = Help::new(command, Ansi::AUTO);
+		let mut self_ = Help::new(command, Ansi::Auto);
 		self_
 	}
 
@@ -19345,7 +19345,7 @@ impl Help {
 	/// @see #subcommands()
 	/// @deprecated use {@link #addAllSubcommands(Map)} instead
 	pub fn add_subcommand(&self, command_name: &java::lang::String, command: &java::lang::Object) -> crate::picocli::command_line::Help {
-		let sub: Help = self.get_help_factory().create(&CommandSpec::for_annotated_object(command, self.command_spec.command_line().factory), &crate::picocli::command_line::Help::default_color_scheme(Ansi::AUTO));
+		let sub: Help = self.get_help_factory().create(&CommandSpec::for_annotated_object(command, self.command_spec.command_line().factory), &crate::picocli::command_line::Help::default_color_scheme(Ansi::Auto));
 		self.visible_commands.put(command_name, sub);
 		self.all_commands.put(command_name, sub);
 		return self;
@@ -20140,7 +20140,7 @@ impl Help {
 		let spacing: i32 = 3;
 		let indent: i32 = 2;
 		let key_length: i32 = Math::min(self.width() - spacing - 1, &crate::picocli::command_line::Help::max_length(&map.keySet()));
-		let text_table: TextTable = TextTable::for_columns(&self.ansi(), Column::new(key_length + spacing, indent, crate::picocli::command_line::Column::Overflow::SPAN), Column::new(self.width() - (key_length + spacing), indent, crate::picocli::command_line::Column::Overflow::WRAP));
+		let text_table: TextTable = TextTable::for_columns(&self.ansi(), Column::new(key_length + spacing, indent, Overflow::Span), Column::new(self.width() - (key_length + spacing), indent, Overflow::Wrap));
 		text_table.set_adjust_line_breaks_for_wide_c_j_k_characters(&self.adjust_c_j_k());
 		for entry in map.entrySet() {
 			text_table.add_row_values(&crate::picocli::command_line::CommandLine::format(&String::valueOf(&entry.getKey())), &crate::picocli::command_line::CommandLine::format(&String::valueOf(&entry.getValue())));
@@ -20166,7 +20166,7 @@ impl Help {
 		}
 		let max_command_length: i32 = self.width() / 2;
 		let command_length: i32 = Math::min(&crate::picocli::command_line::Help::max_length(&subcommands.keySet()), max_command_length);
-		let text_table: TextTable = TextTable::for_columns(&self.color_scheme().ansi(), Column::new(command_length + 2, 2, crate::picocli::command_line::Column::Overflow::SPAN), Column::new(self.width() - (command_length + 2), 2, crate::picocli::command_line::Column::Overflow::WRAP));
+		let text_table: TextTable = TextTable::for_columns(&self.color_scheme().ansi(), Column::new(command_length + 2, 2, Overflow::Span), Column::new(self.width() - (command_length + 2), 2, Overflow::Wrap));
 		text_table.set_adjust_line_breaks_for_wide_c_j_k_characters(&self.adjust_c_j_k());
 		for entry in subcommands.entrySet() {
 			let help: Help = entry.getValue();
@@ -20400,7 +20400,7 @@ impl Help {
 	/// @param ansi whether the usage help message should contain ANSI escape codes or not
 	/// @return a new default color scheme
 	pub fn default_color_scheme(ansi: &Ansi) -> crate::picocli::command_line::ColorScheme {
-		return Builder::new(ansi).commands(Style::bold).options(Style::fg_yellow).parameters(Style::fg_yellow).option_params(Style::italic).errors(Style::fg_red, Style::bold).stack_traces(Style::italic).build();
+		return Builder::new(ansi).commands(Style::Bold).options(Style::FgYellow).parameters(Style::FgYellow).option_params(Style::Italic).errors(Style::FgRed, Style::Bold).stack_traces(Style::Italic).build();
 	}
 }
 
@@ -21629,7 +21629,7 @@ impl ColorScheme {
 	/// @since 4.2
 	pub fn reset_style(&self) -> crate::picocli::command_line::IStyle {
 		if self.markup_map == null {
-			return Style::reset;
+			return Style::Reset;
 		}
 		return if self.markup_map.containsKey("reset") { self.markup_map.get("reset") } else { crate::picocli::command_line::EMPTY_STYLE };
 	}
@@ -21731,7 +21731,7 @@ impl Builder {
 			option_param_styles: null,
 			error_styles: null,
 			stack_trace_styles: null,
-			ansi: Ansi::AUTO,
+			ansi: Ansi::Auto,
 			markup_map: null,
 		};
 		self_
@@ -21745,7 +21745,7 @@ impl Builder {
 			option_param_styles: null,
 			error_styles: null,
 			stack_trace_styles: null,
-			ansi: Ansi::AUTO,
+			ansi: Ansi::Auto,
 			markup_map: null,
 		};
 
@@ -21761,7 +21761,7 @@ impl Builder {
 			option_param_styles: null,
 			error_styles: null,
 			stack_trace_styles: null,
-			ansi: Ansi::AUTO,
+			ansi: Ansi::Auto,
 			markup_map: null,
 		};
 
@@ -22635,22 +22635,22 @@ impl Tracer {
 
 	/// Returns whether the current trace level is DEBUG (the highest).
 	pub fn is_debug(&self) -> bool {
-		return self.level.is_enabled(TraceLevel::DEBUG);
+		return self.level.is_enabled(TraceLevel::Debug);
 	}
 
 	/// Returns whether the current trace level is INFO or higher.
 	pub fn is_info(&self) -> bool {
-		return self.level.is_enabled(TraceLevel::INFO);
+		return self.level.is_enabled(TraceLevel::Info);
 	}
 
 	/// Returns whether the current trace level is WARN or higher.
 	pub fn is_warn(&self) -> bool {
-		return self.level.is_enabled(TraceLevel::WARN);
+		return self.level.is_enabled(TraceLevel::Warn);
 	}
 
 	/// Returns whether the current trace level is OFF (the lowest).
 	pub fn is_off(&self) -> bool {
-		return self.level == TraceLevel::OFF;
+		return self.level == TraceLevel::Off;
 	}
 
 	/// Prints the specified message if the current trace level is WARN or higher.
@@ -22658,7 +22658,7 @@ impl Tracer {
 	/// @param params Arguments referenced by the format specifiers in the format string. If there are more arguments than format specifiers, the extra arguments are ignored. The number of arguments is variable and may be zero.
 	/// @see Formatter
 	pub fn warn(&self, msg: &java::lang::String, params: &[java::lang::Object]) {
-		TraceLevel::WARN.print(self, msg, params);
+		TraceLevel::Warn.print(self, msg, params);
 	}
 
 	/// Prints the specified message if the current trace level is INFO or higher.
@@ -22666,7 +22666,7 @@ impl Tracer {
 	/// @param params Arguments referenced by the format specifiers in the format string. If there are more arguments than format specifiers, the extra arguments are ignored. The number of arguments is variable and may be zero.
 	/// @see Formatter
 	pub fn info(&self, msg: &java::lang::String, params: &[java::lang::Object]) {
-		TraceLevel::INFO.print(self, msg, params);
+		TraceLevel::Info.print(self, msg, params);
 	}
 
 	/// Prints the specified message if the current trace level is DEBUG or higher.
@@ -22674,7 +22674,7 @@ impl Tracer {
 	/// @param params Arguments referenced by the format specifiers in the format string. If there are more arguments than format specifiers, the extra arguments are ignored. The number of arguments is variable and may be zero.
 	/// @see Formatter
 	pub fn debug(&self, msg: &java::lang::String, params: &[java::lang::Object]) {
-		TraceLevel::DEBUG.print(self, msg, params);
+		TraceLevel::Debug.print(self, msg, params);
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

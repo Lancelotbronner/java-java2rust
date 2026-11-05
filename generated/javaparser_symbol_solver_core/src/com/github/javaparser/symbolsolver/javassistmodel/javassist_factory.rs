@@ -16,14 +16,14 @@ pub struct JavassistFactory;
 impl JavassistFactory {
 	fn modifiers_to_access_level(modifiers: i32) -> AccessSpecifier {
 		if Modifier::isPublic(modifiers) {
-			return AccessSpecifier::PUBLIC;
+			return AccessSpecifier::Public;
 		}
 		if Modifier::isProtected(modifiers) {
-			return AccessSpecifier::PROTECTED;
+			return AccessSpecifier::Protected;
 		}
 		if Modifier::isPrivate(modifiers) {
-			return AccessSpecifier::PRIVATE;
+			return AccessSpecifier::Private;
 		}
-		return AccessSpecifier::NONE;
+		return AccessSpecifier::None;
 	}
 }

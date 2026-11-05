@@ -49,4 +49,4 @@ impl TimeZones {
 
 pub static GMT: java::util::TimeZone = TimeZones::get_time_zone(crate::org::apache::commons::lang3::time::time_zones::TimeZones::GMT_ID);
 
-static JAVA_25: bool = SystemUtils::is_java_version_at_least(JavaVersion::JAVA_25);
+static JAVA_25: bool = SystemUtils::is_java_version_at_least(JavaVersion::Java25);

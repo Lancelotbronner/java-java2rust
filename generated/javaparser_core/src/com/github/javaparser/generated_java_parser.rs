@@ -2936,7 +2936,7 @@ impl GeneratedJavaParserBase for GeneratedJavaParser {
 			compact_class.set_token_range(token_range);
 		}
 		compact_class.set_compact(true);
-		compact_class.add_modifier(Modifier::Keyword::FINAL);
+		compact_class.add_modifier(Keyword::Final);
 		for body_declaration in body_declarations {
 			compact_class.add_member(body_declaration);
 		}
@@ -3613,77 +3613,77 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				PUBLIC => {
 					self.jj_consume_token(PUBLIC)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::PUBLIC));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Public));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				STATIC => {
 					self.jj_consume_token(STATIC)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::STATIC));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Static));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				PROTECTED => {
 					self.jj_consume_token(PROTECTED)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::PROTECTED));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Protected));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				PRIVATE => {
 					self.jj_consume_token(PRIVATE)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::PRIVATE));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Private));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				FINAL => {
 					self.jj_consume_token(FINAL)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::FINAL));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Final));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				ABSTRACT => {
 					self.jj_consume_token(ABSTRACT)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::ABSTRACT));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Abstract));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				SYNCHRONIZED => {
 					self.jj_consume_token(SYNCHRONIZED)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::SYNCHRONIZED));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Synchronized));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				NATIVE => {
 					self.jj_consume_token(NATIVE)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::NATIVE));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Native));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				TRANSIENT => {
 					self.jj_consume_token(TRANSIENT)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::TRANSIENT));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Transient));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				VOLATILE => {
 					self.jj_consume_token(VOLATILE)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::VOLATILE));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Volatile));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				STRICTFP => {
 					self.jj_consume_token(STRICTFP)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::STRICTFP));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Strictfp));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				TRANSITIVE => {
 					self.jj_consume_token(TRANSITIVE)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::TRANSITIVE));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Transitive));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				_DEFAULT => {
 					self.jj_consume_token(_DEFAULT)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::DEFAULT));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Default));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				SEALED => {
 					self.jj_consume_token(SEALED)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::SEALED));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Sealed));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				NON_SEALED => {
 					self.jj_consume_token(NON_SEALED)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Modifier.Keyword::NON_SEALED));
+					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::NonSealed));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				AT => {
@@ -7413,35 +7413,35 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			BOOLEAN => {
 				self.jj_consume_token(BOOLEAN)?;
-				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::BOOLEAN, annotations);
+				ret = PrimitiveType::new(&self.token_range(), Primitive::Boolean, annotations);
 			},
 			CHAR => {
 				self.jj_consume_token(CHAR)?;
-				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::CHAR, annotations);
+				ret = PrimitiveType::new(&self.token_range(), Primitive::Char, annotations);
 			},
 			BYTE => {
 				self.jj_consume_token(BYTE)?;
-				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::BYTE, annotations);
+				ret = PrimitiveType::new(&self.token_range(), Primitive::Byte, annotations);
 			},
 			SHORT => {
 				self.jj_consume_token(SHORT)?;
-				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::SHORT, annotations);
+				ret = PrimitiveType::new(&self.token_range(), Primitive::Short, annotations);
 			},
 			INT => {
 				self.jj_consume_token(INT)?;
-				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::INT, annotations);
+				ret = PrimitiveType::new(&self.token_range(), Primitive::Int, annotations);
 			},
 			LONG => {
 				self.jj_consume_token(LONG)?;
-				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::LONG, annotations);
+				ret = PrimitiveType::new(&self.token_range(), Primitive::Long, annotations);
 			},
 			FLOAT => {
 				self.jj_consume_token(FLOAT)?;
-				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::FLOAT, annotations);
+				ret = PrimitiveType::new(&self.token_range(), Primitive::Float, annotations);
 			},
 			DOUBLE => {
 				self.jj_consume_token(DOUBLE)?;
-				ret = PrimitiveType::new(&self.token_range(), PrimitiveType.Primitive::DOUBLE, annotations);
+				ret = PrimitiveType::new(&self.token_range(), Primitive::Double, annotations);
 			},
 			_ => {
 				self.jj_la1[77] = self.jj_gen;
@@ -7835,51 +7835,51 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			ASSIGN => {
 				self.jj_consume_token(ASSIGN)?;
-				ret = AssignExpr.Operator::ASSIGN;
+				ret = Operator::Assign;
 			},
 			STARASSIGN => {
 				self.jj_consume_token(STARASSIGN)?;
-				ret = AssignExpr.Operator::MULTIPLY;
+				ret = Operator::Multiply;
 			},
 			SLASHASSIGN => {
 				self.jj_consume_token(SLASHASSIGN)?;
-				ret = AssignExpr.Operator::DIVIDE;
+				ret = Operator::Divide;
 			},
 			REMASSIGN => {
 				self.jj_consume_token(REMASSIGN)?;
-				ret = AssignExpr.Operator::REMAINDER;
+				ret = Operator::Remainder;
 			},
 			PLUSASSIGN => {
 				self.jj_consume_token(PLUSASSIGN)?;
-				ret = AssignExpr.Operator::PLUS;
+				ret = Operator::Plus;
 			},
 			MINUSASSIGN => {
 				self.jj_consume_token(MINUSASSIGN)?;
-				ret = AssignExpr.Operator::MINUS;
+				ret = Operator::Minus;
 			},
 			LSHIFTASSIGN => {
 				self.jj_consume_token(LSHIFTASSIGN)?;
-				ret = AssignExpr.Operator::LEFT_SHIFT;
+				ret = Operator::LeftShift;
 			},
 			RSIGNEDSHIFTASSIGN => {
 				self.jj_consume_token(RSIGNEDSHIFTASSIGN)?;
-				ret = AssignExpr.Operator::SIGNED_RIGHT_SHIFT;
+				ret = Operator::SignedRightShift;
 			},
 			RUNSIGNEDSHIFTASSIGN => {
 				self.jj_consume_token(RUNSIGNEDSHIFTASSIGN)?;
-				ret = AssignExpr.Operator::UNSIGNED_RIGHT_SHIFT;
+				ret = Operator::UnsignedRightShift;
 			},
 			ANDASSIGN => {
 				self.jj_consume_token(ANDASSIGN)?;
-				ret = AssignExpr.Operator::BINARY_AND;
+				ret = Operator::BinaryAnd;
 			},
 			XORASSIGN => {
 				self.jj_consume_token(XORASSIGN)?;
-				ret = AssignExpr.Operator::XOR;
+				ret = Operator::Xor;
 			},
 			ORASSIGN => {
 				self.jj_consume_token(ORASSIGN)?;
-				ret = AssignExpr.Operator::BINARY_OR;
+				ret = Operator::BinaryOr;
 			},
 			_ => {
 				self.jj_la1[84] = self.jj_gen;
@@ -7952,7 +7952,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			}
 			self.jj_consume_token(SC_OR)?;
 			right = self.conditional_and_expression()?;
-			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, BinaryExpr.Operator::OR);
+			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, Operator::Or);
 		}
 		{
 			if "" != null {
@@ -7998,7 +7998,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			}
 			self.jj_consume_token(SC_AND)?;
 			right = self.inclusive_or_expression()?;
-			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, BinaryExpr.Operator::AND);
+			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, Operator::And);
 		}
 		{
 			if "" != null {
@@ -8039,7 +8039,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			}
 			self.jj_consume_token(BIT_OR)?;
 			right = self.exclusive_or_expression()?;
-			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, BinaryExpr.Operator::BINARY_OR);
+			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, Operator::BinaryOr);
 		}
 		{
 			if "" != null {
@@ -8080,7 +8080,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			}
 			self.jj_consume_token(XOR)?;
 			right = self.and_expression()?;
-			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, BinaryExpr.Operator::XOR);
+			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, Operator::Xor);
 		}
 		{
 			if "" != null {
@@ -8121,7 +8121,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			}
 			self.jj_consume_token(BIT_AND)?;
 			right = self.equality_expression()?;
-			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, BinaryExpr.Operator::BINARY_AND);
+			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, Operator::BinaryAnd);
 		}
 		{
 			if "" != null {
@@ -8170,11 +8170,11 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				EQ => {
 					self.jj_consume_token(EQ)?;
-					op = BinaryExpr.Operator::EQUALS;
+					op = Operator::Equals;
 				},
 				NE => {
 					self.jj_consume_token(NE)?;
-					op = BinaryExpr.Operator::NOT_EQUALS;
+					op = Operator::NotEquals;
 				},
 				_ => {
 					self.jj_la1[92] = self.jj_gen;
@@ -8740,19 +8740,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				LT => {
 					self.jj_consume_token(LT)?;
-					op = BinaryExpr.Operator::LESS;
+					op = Operator::Less;
 				},
 				GT => {
 					self.jj_consume_token(GT)?;
-					op = BinaryExpr.Operator::GREATER;
+					op = Operator::Greater;
 				},
 				LE => {
 					self.jj_consume_token(LE)?;
-					op = BinaryExpr.Operator::LESS_EQUALS;
+					op = Operator::LessEquals;
 				},
 				GE => {
 					self.jj_consume_token(GE)?;
-					op = BinaryExpr.Operator::GREATER_EQUALS;
+					op = Operator::GreaterEquals;
 				},
 				_ => {
 					self.jj_la1[100] = self.jj_gen;
@@ -8790,16 +8790,16 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				LSHIFT => {
 					self.jj_consume_token(LSHIFT)?;
-					op = BinaryExpr.Operator::LEFT_SHIFT;
+					op = Operator::LeftShift;
 				},
 				_ => {
 					self.jj_la1[101] = self.jj_gen;
 					if self.jj_2_38(1) {
 						self.r_s_i_g_n_e_d_s_h_i_f_t()?;
-						op = BinaryExpr.Operator::SIGNED_RIGHT_SHIFT;
+						op = Operator::SignedRightShift;
 					} else if self.jj_2_39(1) {
 						self.r_u_n_s_i_g_n_e_d_s_h_i_f_t()?;
-						op = BinaryExpr.Operator::UNSIGNED_RIGHT_SHIFT;
+						op = Operator::UnsignedRightShift;
 					} else {
 						self.jj_consume_token(-1)?;
 						return Err(ParseException::new());
@@ -8842,11 +8842,11 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				PLUS => {
 					self.jj_consume_token(PLUS)?;
-					op = BinaryExpr.Operator::PLUS;
+					op = Operator::Plus;
 				},
 				MINUS => {
 					self.jj_consume_token(MINUS)?;
-					op = BinaryExpr.Operator::MINUS;
+					op = Operator::Minus;
 				},
 				_ => {
 					self.jj_la1[103] = self.jj_gen;
@@ -8893,15 +8893,15 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				STAR => {
 					self.jj_consume_token(STAR)?;
-					op = BinaryExpr.Operator::MULTIPLY;
+					op = Operator::Multiply;
 				},
 				SLASH => {
 					self.jj_consume_token(SLASH)?;
-					op = BinaryExpr.Operator::DIVIDE;
+					op = Operator::Divide;
 				},
 				REM => {
 					self.jj_consume_token(REM)?;
-					op = BinaryExpr.Operator::REMAINDER;
+					op = Operator::Remainder;
 				},
 				_ => {
 					self.jj_la1[105] = self.jj_gen;
@@ -8955,12 +8955,12 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 					PLUS => {
 						self.jj_consume_token(PLUS)?;
-						op = UnaryExpr.Operator::PLUS;
+						op = Operator::Plus;
 						begin = self.token();
 					},
 					MINUS => {
 						self.jj_consume_token(MINUS)?;
-						op = UnaryExpr.Operator::MINUS;
+						op = Operator::Minus;
 						begin = self.token();
 					},
 					_ => {
@@ -9089,7 +9089,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		self.jj_consume_token(INCR)?;
 		begin = self.token();
 		ret = self.unary_expression()?;
-		ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, UnaryExpr.Operator::PREFIX_INCREMENT);
+		ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, Operator::PrefixIncrement);
 		{
 			if "" != null {
 				return ret;
@@ -9108,7 +9108,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		self.jj_consume_token(DECR)?;
 		begin = self.token();
 		ret = self.unary_expression()?;
-		ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, UnaryExpr.Operator::PREFIX_DECREMENT);
+		ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, Operator::PrefixDecrement);
 		{
 			if "" != null {
 				return ret;
@@ -9136,12 +9136,12 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 					TILDE => {
 						self.jj_consume_token(TILDE)?;
-						op = UnaryExpr.Operator::BITWISE_COMPLEMENT;
+						op = Operator::BitwiseComplement;
 						begin = self.token();
 					},
 					BANG => {
 						self.jj_consume_token(BANG)?;
-						op = UnaryExpr.Operator::LOGICAL_COMPLEMENT;
+						op = Operator::LogicalComplement;
 						begin = self.token();
 					},
 					_ => {
@@ -9281,11 +9281,11 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				INCR => {
 					self.jj_consume_token(INCR)?;
-					op = UnaryExpr.Operator::POSTFIX_INCREMENT;
+					op = Operator::PostfixIncrement;
 				},
 				DECR => {
 					self.jj_consume_token(DECR)?;
-					op = UnaryExpr.Operator::POSTFIX_DECREMENT;
+					op = Operator::PostfixDecrement;
 				},
 				_ => {
 					self.jj_la1[111] = self.jj_gen;
@@ -11478,11 +11478,11 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 							match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 								INCR => {
 									self.jj_consume_token(INCR)?;
-									expr = UnaryExpr::new(&self.range(expr, &self.token()), expr, UnaryExpr.Operator::POSTFIX_INCREMENT);
+									expr = UnaryExpr::new(&self.range(expr, &self.token()), expr, Operator::PostfixIncrement);
 								},
 								DECR => {
 									self.jj_consume_token(DECR)?;
-									expr = UnaryExpr::new(&self.range(expr, &self.token()), expr, UnaryExpr.Operator::POSTFIX_DECREMENT);
+									expr = UnaryExpr::new(&self.range(expr, &self.token()), expr, Operator::PostfixDecrement);
 								},
 								ASSIGN => {
 								},

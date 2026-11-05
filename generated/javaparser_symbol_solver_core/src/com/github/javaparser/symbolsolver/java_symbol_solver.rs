@@ -349,7 +349,7 @@ impl ArrayLengthValueDeclaration {
 	}
 
 	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		return ResolvedPrimitiveType::INT;
+		return ResolvedPrimitiveType::Int;
 	}
 
 	pub fn is_array_length(&self) -> bool {

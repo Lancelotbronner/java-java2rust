@@ -81,181 +81,181 @@ impl NameLogic {
 			return crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::classify_role(&name.get_parent_node().get())?;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<PackageDeclaration>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ImportDeclaration>(), name, |p, c| p.get_name() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<MarkerAnnotationExpr>(), name, |p, c| p.get_name() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ClassOrInterfaceDeclaration>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ClassOrInterfaceDeclaration>(), name, |p, c| p.get_extended_types().contains(c) || p.get_implemented_types().contains(c)) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ClassOrInterfaceType>(), name, |p, c| p.get_name() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<VariableDeclarator>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<NameExpr>(), name, |p, c| p.get_name() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<FieldAccessExpr>(), name, |p, c| p.get_name() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<MethodDeclaration>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<Parameter>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<MethodCallExpr>(), name, |p, c| p.get_name() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ConstructorDeclaration>(), name, |p, c| p.get_name() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<AnnotationDeclaration>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<AnnotationMemberDeclaration>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<AnnotationMemberDeclaration>(), name, |p, c| p.get_type() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<MethodDeclaration>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<MethodDeclaration>(), name, |p, c| p.get_type() == c || p.get_thrown_exceptions().contains(c)) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<Parameter>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<Parameter>(), name, |p, c| p.get_type() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<TypePatternExpr>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<TypePatternExpr>(), name, |p, c| p.get_type() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ReceiverParameter>(), name, |p, c| p.get_type() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<MethodCallExpr>(), name, |p, c| p.get_name() == c || (p.get_type_arguments().isPresent() && p.get_type_arguments().get().contains(c)) || (p.has_scope() && p.get_scope().get() == c)) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ConstructorDeclaration>(), name, |p, c| p.get_name() == c || p.get_thrown_exceptions().contains(c)) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<TypeParameter>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<EnumDeclaration>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<EnumConstantDeclaration>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<FieldAccessExpr>(), name, |p, c| p.get_name() == c || p.get_scope() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ObjectCreationExpr>(), name, |p, c| p.get_type() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ReturnStmt>(), name, |p, c| p.get_expression().isPresent() && p.get_expression().get() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ModuleDeclaration>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ModuleRequiresDirective>(), name, |p, c| p.get_name() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ModuleExportsDirective>(), name, |p, c| p.get_name() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ModuleExportsDirective>(), name, |p, c| p.get_module_names().contains(c)) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ModuleOpensDirective>(), name, |p, c| p.get_name() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ModuleOpensDirective>(), name, |p, c| p.get_module_names().contains(c)) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ModuleUsesDirective>(), name, |p, c| p.get_name() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ModuleProvidesDirective>(), name, |p, c| p.get_name() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ClassExpr>(), name, |p, c| p.get_type() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ThisExpr>(), name, |p, c| p.get_type_name().isPresent() && p.get_type_name().get() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<SuperExpr>(), name, |p, c| p.get_type_name().isPresent() && p.get_type_name().get() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<VariableDeclarator>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<VariableDeclarator>(), name, |p, c| p.get_type() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ArrayCreationExpr>(), name, |p, c| p.get_element_type() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<CastExpr>(), name, |p, c| p.get_type() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<InstanceOfExpr>(), name, |p, c| p.get_type() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<TypeExpr>(), name, |p, c| p.get_type() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ArrayAccessExpr>(), name, |p, c| p.get_name() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<UnaryExpr>(), name, |p, c| p.get_expression() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<AssignExpr>(), name, |p, c| p.get_target() == c || p.get_value() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<TryStmt>(), name, |p, c| p.get_resources().contains(c)) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<VariableDeclarator>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<VariableDeclarator>(), name, |p, c| p.get_type() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<VariableDeclarator>(), name, |p, c| p.get_initializer().isPresent() && p.get_initializer().get() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<MemberValuePair>(), name, |p, c| p.get_value() == c) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<MemberValuePair>(), name, |p, c| p.get_name() == c) {
-			return NameRole::DECLARATION;
+			return NameRole::Declaration;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ExplicitConstructorInvocationStmt>(), name, |p, c| (p.get_expression().isPresent() && p.get_expression().get() == c) || (p.get_type_arguments().isPresent() && p.get_type_arguments().get().contains(c))) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::when_parent_is(java::lang::class_of::<ObjectCreationExpr>(), name, |p, c| p.get_type() == c || (p.has_scope() && p.get_scope().get() == c)) {
-			return NameRole::REFERENCE;
+			return NameRole::Reference;
 		}
 		if name.get_parent_node().isPresent() && NameLogic::is_a_name(&name.get_parent_node().get()) {
 			return crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::classify_role(&name.get_parent_node().get())?;
@@ -267,7 +267,7 @@ impl NameLogic {
 		if !name.get_parent_node().isPresent() {
 			return Err(IllegalArgumentException::new("We cannot understand the category of a name if it has no parent"));
 		}
-		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::classify_role(name)? != NameRole::REFERENCE {
+		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::classify_role(name)? != NameRole::Reference {
 			return Err(IllegalArgumentException::new("This method can be used only to classify names used as references"));
 		}
 		// JLS 6.5
@@ -287,13 +287,13 @@ impl NameLogic {
 		if !ambiguous_category.is_needing_disambiguation() {
 			return Err(IllegalArgumentException::new("The Name Category is not ambiguous: " + ambiguous_category));
 		}
-		if ambiguous_category == NameCategory::AMBIGUOUS_NAME && crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_simple_name(name)? {
+		if ambiguous_category == NameCategory::AmbiguousName && crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_simple_name(name)? {
 			return crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::reclassification_of_contextually_ambiguous_simple_ambiguous_name(name, type_solver);
 		}
-		if ambiguous_category == NameCategory::AMBIGUOUS_NAME && crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_qualified_name(name)? {
+		if ambiguous_category == NameCategory::AmbiguousName && crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_qualified_name(name)? {
 			return crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::reclassification_of_contextually_ambiguous_qualified_ambiguous_name(name, type_solver)?;
 		}
-		if ambiguous_category == NameCategory::PACKAGE_OR_TYPE_NAME {
+		if ambiguous_category == NameCategory::PackageOrTypeName {
 			return crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::reclassification_of_contextually_ambiguous_package_or_type_name(name, type_solver)?;
 		}
 		return Err(UnsupportedOperationException::new("I do not know how to handle this semantic reclassification of ambiguous name categories"));
@@ -302,15 +302,15 @@ impl NameLogic {
 	fn reclassification_of_contextually_ambiguous_package_or_type_name(name: &javaparser_core::com::github::javaparser::ast::node::Node, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> NameCategory {
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_simple_name(name)? {
 			if JavaParserFactory::get_context(name, type_solver)?.solve_type(&crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::name_as_string(name)?).is_solved() {
-				return NameCategory::TYPE_NAME;
+				return NameCategory::TypeName;
 			}
-			return NameCategory::PACKAGE_NAME;
+			return NameCategory::PackageName;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_qualified_name(name)? {
 			if JavaParserFactory::get_context(name, type_solver)?.solve_type(&crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::name_as_string(name)?).is_solved() {
-				return NameCategory::TYPE_NAME;
+				return NameCategory::TypeName;
 			}
-			return NameCategory::PACKAGE_NAME;
+			return NameCategory::PackageName;
 		}
 		return Err(UnsupportedOperationException::new("This is unexpected: the name is neither simple or qualified"));
 	}
@@ -321,35 +321,35 @@ impl NameLogic {
 		let left_name: Node = NameLogic::get_qualifier(name_node)?;
 		let right_name: String = NameLogic::name_as_string(&NameLogic::get_right_most_name(name_node)?)?;
 		let left_name_category: NameCategory = crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::classify_reference(left_name, type_solver)?;
-		if left_name_category == NameCategory::PACKAGE_NAME {
+		if left_name_category == NameCategory::PackageName {
 			if type_solver.has_type(&crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::name_as_string(name_node)?) {
-				return NameCategory::TYPE_NAME;
+				return NameCategory::TypeName;
 			}
-			return NameCategory::PACKAGE_NAME;
+			return NameCategory::PackageName;
 		}
-		if left_name_category == NameCategory::TYPE_NAME {
+		if left_name_category == NameCategory::TypeName {
 			let scope_type_ref: SymbolReference<ResolvedTypeDeclaration> = JavaParserFactory::get_context(left_name, type_solver)?.solve_type(&NameLogic::name_as_string(left_name)?);
 			if scope_type_ref.is_solved() {
 				let scope_type: ResolvedTypeDeclaration = scope_type_ref.get_corresponding_declaration();
 				if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(scope_type) {
 					let scope_ref_type: ResolvedReferenceTypeDeclaration = scope_type.as_reference_type()?;
 					if scope_ref_type.get_all_methods().stream().anyMatch(|m| m.get_name().equals(right_name)) {
-						return NameCategory::EXPRESSION_NAME;
+						return NameCategory::ExpressionName;
 					}
 					if scope_ref_type.get_all_fields().stream().anyMatch(|f| f.is_static() && f.get_name().equals(right_name)) {
-						return NameCategory::EXPRESSION_NAME;
+						return NameCategory::ExpressionName;
 					}
 					if scope_ref_type.has_internal_type(right_name)? {
-						return NameCategory::TYPE_NAME;
+						return NameCategory::TypeName;
 					}
-					return NameCategory::COMPILATION_ERROR;
+					return NameCategory::CompilationError;
 				}
 				return Err(UnsupportedOperationException::new("The name is a type but it has been resolved to something that is not a reference type"));
 			}
 			return Err(UnsolvedSymbolException::new("Unable to solve context type: " + NameLogic::name_as_string(left_name)?));
 		}
-		if left_name_category == NameCategory::EXPRESSION_NAME {
-			return NameCategory::EXPRESSION_NAME;
+		if left_name_category == NameCategory::ExpressionName {
+			return NameCategory::ExpressionName;
 		}
 		return Err(UnsupportedOperationException::new("I do not know how to handle this semantic reclassification of ambiguous name categories"));
 	}
@@ -363,18 +363,18 @@ impl NameLogic {
 		let name: String = crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::name_as_string(name_node)?;
 		let context: Context = JavaParserFactory::get_context(name_node, type_solver)?;
 		if context.type_pattern_expr_in_scope(name).isPresent() {
-			return NameCategory::EXPRESSION_NAME;
+			return NameCategory::ExpressionName;
 		}
 		if context.local_variable_declaration_in_scope(name).isPresent() {
-			return NameCategory::EXPRESSION_NAME;
+			return NameCategory::ExpressionName;
 		}
 		if context.parameter_declaration_in_scope(name).isPresent() {
-			return NameCategory::EXPRESSION_NAME;
+			return NameCategory::ExpressionName;
 		}
 		if context.field_declaration_in_scope(name).isPresent() {
-			return NameCategory::EXPRESSION_NAME;
+			return NameCategory::ExpressionName;
 		}
-		return NameCategory::PACKAGE_NAME;
+		return NameCategory::PackageName;
 	}
 
 	/// See JLS 6.5.1 Syntactic Classification of a Name According to Context.
@@ -388,40 +388,40 @@ impl NameLogic {
 			}
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_syntactically_a_type_name(name) {
-			return NameCategory::TYPE_NAME;
+			return NameCategory::TypeName;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_syntactically_an_expression_name(name) {
-			return NameCategory::EXPRESSION_NAME;
+			return NameCategory::ExpressionName;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_syntactically_a_method_name(name) {
-			return NameCategory::METHOD_NAME;
+			return NameCategory::MethodName;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_syntactically_a_package_or_type_name(name) {
-			return NameCategory::PACKAGE_OR_TYPE_NAME;
+			return NameCategory::PackageOrTypeName;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_syntactically_a_ambiguous_name(name) {
-			return NameCategory::AMBIGUOUS_NAME;
+			return NameCategory::AmbiguousName;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_syntactically_a_module_name(name) {
-			return NameCategory::MODULE_NAME;
+			return NameCategory::ModuleName;
 		}
 		if crate::com::github::javaparser::symbolsolver::resolution::naming::name_logic::NameLogic::is_syntactically_a_package_name(name) {
-			return NameCategory::PACKAGE_NAME;
+			return NameCategory::PackageName;
 		}
 		if java::lang::instance_of::<NameExpr>(name) {
-			return NameCategory::EXPRESSION_NAME;
+			return NameCategory::ExpressionName;
 		}
 		if java::lang::instance_of::<FieldAccessExpr>(name) {
-			return NameCategory::EXPRESSION_NAME;
+			return NameCategory::ExpressionName;
 		}
 		if java::lang::instance_of::<ClassOrInterfaceType>(name) {
-			return NameCategory::TYPE_NAME;
+			return NameCategory::TypeName;
 		}
 		if name.get_parent_node().isPresent() && java::lang::instance_of::<ClassOrInterfaceType>(name.get_parent_node().get()) {
-			return NameCategory::TYPE_NAME;
+			return NameCategory::TypeName;
 		}
 		if name.get_parent_node().isPresent() && java::lang::instance_of::<FieldAccessExpr>(name.get_parent_node().get()) {
-			return NameCategory::EXPRESSION_NAME;
+			return NameCategory::ExpressionName;
 		}
 		return Err(UnsupportedOperationException::new("Unable to classify category of name contained in " + name.get_parent_node().get().getClass().getSimpleName() + ". See " + name + " at " + name.get_range()));
 	}

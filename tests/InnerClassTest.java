@@ -127,9 +127,10 @@ public class InnerClassTest {
 	// D14/T12 + D-PATH: a member reached through the type that declares it prints that
 	// type’s registered path on its own; printing the scope as well spliced the crate
 	// root into the middle of the path (`A::crate::B::crate::C::COUNT`, `A::crate::B::E::FIRST`).
-	// D-CONST decides how far that path goes: `N` and `COUNT` are plain statics, printed as
+	// D-CONST decides how far a *static*’s path goes: `N` and `COUNT` are plain statics, printed as
 	// module-level `static`s beside the flattened structs, so their member path ends at the
-	// module, while the enum constants live in `enum E` and keep the type path.
+	// module. A nested type or an enum variant stops short of the enclosing types instead (D-T12
+	// flattening + D1): `E::First` is where `enum E { First, Second }` sits.
 	@Test
 	public void canPrintNestedTypeMembersByTheirPath() {
 		Java2Rust.assertConversion(
@@ -155,7 +156,7 @@ public class InnerClassTest {
 				pub fn m(&self, k: i32) {
 					if crate::COUNT == 3 {}
 					if crate::N == 1 {}
-					if crate::B::E::FIRST == crate::B::E::SECOND {}
+					if E::First == E::Second {}
 				}
 			}
 
@@ -171,6 +172,100 @@ public class InnerClassTest {
 			pub struct C;
 
 			pub static COUNT: i32 = 3;
+			""");
+	}
+
+	// D-T12 + WS7: a nested enum's variants are declared inside that enum, so a reference reached
+	// through the qualified Java chain prints the enum's bare D1 name plus the variant spelling
+	// this run declared it with — `Overflow::Wrap`, not the chain (`crate::Help::Column::Overflow::WRAP`
+	// names a namespace flattening never emits and a variant that is not declared).
+	@Test
+	public void canReachANestedEnumVariantAtItsOwnEnum() {
+		Java2Rust.assertConversion(
+			"""
+			public class Help {
+				public static class Column {
+					public enum Overflow { TRUNCATE, SPAN, WRAP }
+					public static int width(Overflow o) {
+						if (o == Column.Overflow.WRAP) { return 1; }
+						return 0;
+					}
+				}
+			}
+			""", """
+			pub struct Help;
+
+			pub struct Column;
+
+			impl Column {
+				pub fn width(o: &Overflow) -> i32 {
+					if o == Overflow::Wrap {
+						return 1;
+					}
+					return 0;
+				}
+			}
+
+			pub enum Overflow {
+				Truncate,
+				Span,
+				Wrap
+			}
+			""");
+	}
+
+	// D-PATH: from another class the qualified chain still names the nested type where it is
+	// printed — one spelling whatever the qualifier was, so the enum's own member and a stranger
+	// class reach the same `E::Second`.
+	@Test
+	public void canReachANestedTypeFromAnotherClassAtItsOwnPath() {
+		Java2Rust.assertConversion(
+			"""
+			public class A {
+				public enum E { FIRST, SECOND }
+				public static class Box {
+					public static int n(E e) {
+						if (e == A.E.SECOND) { return 1; }
+						return 0;
+					}
+				}
+			}
+
+			class Other {
+				static int m() {
+					if (A.E.FIRST == A.E.SECOND) { return 1; }
+					return 0;
+				}
+			}
+			""", """
+			pub struct A;
+
+			pub enum E {
+				First,
+				Second
+			}
+
+			pub struct Box;
+
+			impl Box {
+				pub fn n(e: &E) -> i32 {
+					if e == E::Second {
+						return 1;
+					}
+					return 0;
+				}
+			}
+
+			struct Other;
+
+			impl Other {
+				fn m() -> i32 {
+					if E::First == E::Second {
+						return 1;
+					}
+					return 0;
+				}
+			}
 			""");
 	}
 }

@@ -281,7 +281,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 		if self.base.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::RANGE, self.base.range, range);
+		self.notify_property_change(ObservableProperty::Range, self.base.range, range);
 		self.base.range = range;
 		return self;
 	}
@@ -291,7 +291,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 		if self.base.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::COMMENT, self.base.comment, comment);
+		self.notify_property_change(ObservableProperty::Comment, self.base.comment, comment);
 		if self.base.comment != null {
 			self.base.comment.set_commented_node(null)?;
 		}
@@ -311,12 +311,12 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -327,12 +327,12 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -352,14 +352,14 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.child_nodes) }
 	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
-		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
+		self.notify_property_change(ObservableProperty::Comment, null, comment);
 		self.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
 	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.orphan_comments.remove(comment);
 		if removed {
-			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
+			self.notify_property_change(ObservableProperty::Comment, comment, null);
 			comment.set_parent_node(null);
 			self.base.orphan_comments.trimToSize();
 		}
@@ -716,7 +716,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
-		return LineSeparator::SYSTEM;
+		return LineSeparator::System;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
@@ -919,7 +919,7 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 		if imports == self.imports {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::IMPORTS, self.imports, imports);
+		self.notify_property_change(ObservableProperty::Imports, self.imports, imports);
 		if self.imports != null {
 			self.imports.set_parent_node(null);
 		}
@@ -968,7 +968,7 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 		if package_declaration == self.packageDeclaration {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::PACKAGE_DECLARATION, self.packageDeclaration, package_declaration);
+		self.notify_property_change(ObservableProperty::PackageDeclaration, self.packageDeclaration, package_declaration);
 		if self.packageDeclaration != null {
 			self.packageDeclaration.set_parent_node(null);
 		}
@@ -982,7 +982,7 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 		if types == self.types {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::TYPES, self.types, types);
+		self.notify_property_change(ObservableProperty::Types, self.types, types);
 		if self.types != null {
 			self.types.set_parent_node(null);
 		}
@@ -994,14 +994,14 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 		let copy: NodeList<TypeDeclaration<?>> = NodeList::new();
 		copy.add_all(&self.get_types());
 		self.get_types().set(i, r#type)?;
-		self.notify_property_change(ObservableProperty::TYPES, copy, self.types);
+		self.notify_property_change(ObservableProperty::Types, copy, self.types);
 		return self;
 	}
 	fn add_type(&self, r#type: &crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
 		let copy: NodeList<TypeDeclaration<?>> = NodeList::new();
 		copy.add_all(&self.get_types());
 		self.get_types().add(r#type);
-		self.notify_property_change(ObservableProperty::TYPES, copy, self.types);
+		self.notify_property_change(ObservableProperty::Types, copy, self.types);
 		return self;
 	}
 	/// Sets or clear the package declarations of this compilation unit.
@@ -1010,7 +1010,7 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 		if package_declaration == self.packageDeclaration {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::PACKAGE_DECLARATION, self.packageDeclaration, package_declaration);
+		self.notify_property_change(ObservableProperty::PackageDeclaration, self.packageDeclaration, package_declaration);
 		if self.packageDeclaration != null {
 			self.packageDeclaration.set_parent_node(null);
 		}
@@ -1073,35 +1073,35 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 	/// Add a public class to the types of this compilation unit
 	/// @param name the class name
 	/// @return the newly created class
-	fn add_class(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_class(name, Modifier::Keyword::PUBLIC) }
+	fn add_class(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_class(name, Keyword::Public) }
 	/// Add a public class to the types of this compilation unit
 	/// @param name the class name
 	/// @return the newly created class
-	fn add_class(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_class(name, Modifier::Keyword::PUBLIC) }
+	fn add_class(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_class(name, Keyword::Public) }
 	/// Add a public interface class to the types of this compilation unit
 	/// @param name the interface name
 	/// @return the newly created class
-	fn add_interface(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_interface(name, Modifier::Keyword::PUBLIC) }
+	fn add_interface(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_interface(name, Keyword::Public) }
 	/// Add a public interface class to the types of this compilation unit
 	/// @param name the interface name
 	/// @return the newly created class
-	fn add_interface(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_interface(name, Modifier::Keyword::PUBLIC) }
+	fn add_interface(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.add_interface(name, Keyword::Public) }
 	/// Add a public enum to the types of this compilation unit
 	/// @param name the enum name
 	/// @return the newly created class
-	fn add_enum(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.add_enum(name, Modifier::Keyword::PUBLIC) }
+	fn add_enum(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.add_enum(name, Keyword::Public) }
 	/// Add a public enum to the types of this compilation unit
 	/// @param name the enum name
 	/// @return the newly created class
-	fn add_enum(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.add_enum(name, Modifier::Keyword::PUBLIC) }
+	fn add_enum(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.add_enum(name, Keyword::Public) }
 	/// Add a public annotation declaration to the types of this compilation unit
 	/// @param name the annotation name
 	/// @return the newly created class
-	fn add_annotation_declaration(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.add_annotation_declaration(name, Modifier::Keyword::PUBLIC) }
+	fn add_annotation_declaration(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.add_annotation_declaration(name, Keyword::Public) }
 	/// Add a public annotation declaration to the types of this compilation unit
 	/// @param name the annotation name
 	/// @return the newly created class
-	fn add_annotation_declaration(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.add_annotation_declaration(name, Modifier::Keyword::PUBLIC) }
+	fn add_annotation_declaration(&self, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration { self.add_annotation_declaration(name, Keyword::Public) }
 	/// Try to get a top level class declaration by its name
 	/// @param className the class name (case-sensitive)
 	fn get_class_by_name(&self, class_name: &java::lang::String) -> java::util::Optional { self.get_types().stream().filter(|r#type| r#type.get_name_as_string().equals(class_name) && java::lang::instance_of::<ClassOrInterfaceDeclaration>(r#type) && !(r#type as ClassOrInterfaceDeclaration).is_interface()).findFirst().map(|t| t as ClassOrInterfaceDeclaration) }
@@ -1134,7 +1134,7 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 		if module == self.module {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::MODULE, self.module, module);
+		self.notify_property_change(ObservableProperty::Module, self.module, module);
 		if self.module != null {
 			self.module.set_parent_node(null);
 		}
@@ -1157,7 +1157,7 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 		if module == self.module {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::MODULE, self.module, module);
+		self.notify_property_change(ObservableProperty::Module, self.module, module);
 		if self.module != null {
 			self.module.set_parent_node(null);
 		}

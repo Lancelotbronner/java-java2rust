@@ -149,7 +149,7 @@ impl crate::com::github::javaparser::ast::node::Node for SwitchEntry {
 		if self.base.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::RANGE, self.base.range, range);
+		self.notify_property_change(ObservableProperty::Range, self.base.range, range);
 		self.base.range = range;
 		return self;
 	}
@@ -159,7 +159,7 @@ impl crate::com::github::javaparser::ast::node::Node for SwitchEntry {
 		if self.base.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::COMMENT, self.base.comment, comment);
+		self.notify_property_change(ObservableProperty::Comment, self.base.comment, comment);
 		if self.base.comment != null {
 			self.base.comment.set_commented_node(null)?;
 		}
@@ -179,12 +179,12 @@ impl crate::com::github::javaparser::ast::node::Node for SwitchEntry {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -195,12 +195,12 @@ impl crate::com::github::javaparser::ast::node::Node for SwitchEntry {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -220,14 +220,14 @@ impl crate::com::github::javaparser::ast::node::Node for SwitchEntry {
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.child_nodes) }
 	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
-		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
+		self.notify_property_change(ObservableProperty::Comment, null, comment);
 		self.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
 	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.orphan_comments.remove(comment);
 		if removed {
-			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
+			self.notify_property_change(ObservableProperty::Comment, comment, null);
 			comment.set_parent_node(null);
 			self.base.orphan_comments.trimToSize();
 		}
@@ -560,7 +560,7 @@ impl crate::com::github::javaparser::ast::node::Node for SwitchEntry {
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
-		return LineSeparator::SYSTEM;
+		return LineSeparator::System;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
@@ -711,7 +711,7 @@ impl crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry for Sw
 	/// switch expression syntax (`case X -> ...`).
 	/// The entry type is STATEMENT_GROUP in the switch statement case and all other values
 	/// are for the various switch expressions.
-	fn is_switch_statement_entry(&self) -> bool { self.r#type == Type::STATEMENT_GROUP }
+	fn is_switch_statement_entry(&self) -> bool { self.r#type == Type::StatementGroup }
 	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn get_labels(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.labels }
@@ -724,7 +724,7 @@ impl crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry for Sw
 		if labels == self.labels {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::LABELS, self.labels, labels);
+		self.notify_property_change(ObservableProperty::Labels, self.labels, labels);
 		if self.labels != null {
 			self.labels.set_parent_node(null);
 		}
@@ -737,7 +737,7 @@ impl crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry for Sw
 		if statements == self.statements {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::STATEMENTS, self.statements, statements);
+		self.notify_property_change(ObservableProperty::Statements, self.statements, statements);
 		if self.statements != null {
 			self.statements.set_parent_node(null);
 		}
@@ -751,7 +751,7 @@ impl crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry for Sw
 		if r#type == self.type {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::TYPE, self.type, r#type);
+		self.notify_property_change(ObservableProperty::Type, self.type, r#type);
 		self.type = r#type;
 		return self;
 	}
@@ -760,7 +760,7 @@ impl crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry for Sw
 		if is_default == self.isDefault {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::DEFAULT, self.isDefault, is_default);
+		self.notify_property_change(ObservableProperty::Default, self.isDefault, is_default);
 		self.isDefault = is_default;
 		return self;
 	}
@@ -769,7 +769,7 @@ impl crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry for Sw
 		if guard == self.guard {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::GUARD, self.guard, guard);
+		self.notify_property_change(ObservableProperty::Guard, self.guard, guard);
 		if self.guard != null {
 			self.guard.set_parent_node(null);
 		}
@@ -782,7 +782,7 @@ impl crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry for Sw
 
 impl SwitchEntry {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry {
-		let mut self_ = SwitchEntry::new(null, NodeList<Expression>::new(), Type::STATEMENT_GROUP, NodeList::new(), false, null);
+		let mut self_ = SwitchEntry::new(null, NodeList<Expression>::new(), Type::StatementGroup, NodeList::new(), false, null);
 		self_
 	}
 

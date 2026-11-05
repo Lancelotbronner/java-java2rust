@@ -197,7 +197,7 @@ impl Node {
 		if self.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::RANGE, self.range, range);
+		self.notify_property_change(ObservableProperty::Range, self.range, range);
 		self.range = range;
 		return self;
 	}
@@ -208,7 +208,7 @@ impl Node {
 		if self.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::COMMENT, self.comment, comment);
+		self.notify_property_change(ObservableProperty::Comment, self.comment, comment);
 		if self.comment != null {
 			self.comment.set_commented_node(null)?;
 		}
@@ -235,12 +235,12 @@ impl Node {
 	pub fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -288,7 +288,7 @@ impl Node {
 	}
 
 	pub fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
-		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
+		self.notify_property_change(ObservableProperty::Comment, null, comment);
 		self.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
@@ -296,7 +296,7 @@ impl Node {
 	pub fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.orphan_comments.remove(comment);
 		if removed {
-			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
+			self.notify_property_change(ObservableProperty::Comment, comment, null);
 			comment.set_parent_node(null);
 			self.orphan_comments.trimToSize();
 		}
@@ -646,7 +646,7 @@ impl Node {
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
-		return LineSeparator::SYSTEM;
+		return LineSeparator::System;
 	}
 
 	pub fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver {
@@ -701,7 +701,7 @@ impl Node {
 
 	/// Walks the AST with pre-order traversal, calling the consumer for every node of type "nodeType".
 	pub fn walk<T>(&self, node_type: &java::lang::Class, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
-		self.walk(TreeTraversal::PREORDER, |node| {
+		self.walk(TreeTraversal::Preorder, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				consumer.accept(&node_type.cast(node));
 			}
@@ -752,7 +752,7 @@ impl Node {
 
 	/// Walks the AST with pre-order traversal, returning the first node of type "nodeType" or empty() if none is found.
 	pub fn find_first<N>(&self, node_type: &java::lang::Class) -> java::util::Optional {
-		return self.find_first(TreeTraversal::PREORDER, |node| {
+		return self.find_first(TreeTraversal::Preorder, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				return Optional::of(&node_type.cast(node));
 			}
@@ -763,7 +763,7 @@ impl Node {
 	/// Walks the AST with pre-order traversal, returning the first node of type "nodeType" that matches "predicate" or empty() if none is
 	/// found.
 	pub fn find_first<N>(&self, node_type: &java::lang::Class, predicate: &java::util::function::Predicate) -> java::util::Optional {
-		return self.find_first(TreeTraversal::PREORDER, |node| {
+		return self.find_first(TreeTraversal::Preorder, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				/* final */ let cast_node: N = node_type.cast(node);
 				if predicate.test(cast_node) {
@@ -857,7 +857,7 @@ pub static NODE_BY_BEGIN_POSITION: java::util::Comparator = |a, b| {
 	return 0;
 };
 
-static prettyPrinterNoCommentsConfiguration: crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration = DefaultPrinterConfiguration::new().remove_option(DefaultConfigurationOption::new(ConfigOption::PRINT_COMMENTS));
+static prettyPrinterNoCommentsConfiguration: crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration = DefaultPrinterConfiguration::new().remove_option(DefaultConfigurationOption::new(ConfigOption::PrintComments));
 
 pub static SYMBOL_RESOLVER_KEY: crate::com::github::javaparser::ast::data_key::DataKey = Anon::new();
 

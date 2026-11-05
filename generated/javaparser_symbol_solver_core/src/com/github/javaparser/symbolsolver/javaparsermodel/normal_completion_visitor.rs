@@ -264,7 +264,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::normal_compl
 	/// expression).
 	/// - One of the switch rules introduces a switch rule block that can complete normally.
 	fn switch_rule_completes_normally(&self, switch_entry: &javaparser_core::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry, unused: &java::lang::Void) -> bool {
-		if switch_entry.get_type().equals(SwitchEntry::Type::EXPRESSION) {
+		if switch_entry.get_type().equals(Type::Expression) {
 			return true;
 		}
 		if switch_entry.get_statements().get_last().isPresent() && switch_entry.get_statements().get_last().get().accept(self, unused) {

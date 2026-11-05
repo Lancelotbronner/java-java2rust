@@ -79,7 +79,7 @@ impl crate::com::github::javaparser::ast::node::Node for BinaryExpr {
 		if self.base.base.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::RANGE, self.base.base.range, range);
+		self.notify_property_change(ObservableProperty::Range, self.base.base.range, range);
 		self.base.base.range = range;
 		return self;
 	}
@@ -89,7 +89,7 @@ impl crate::com::github::javaparser::ast::node::Node for BinaryExpr {
 		if self.base.base.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::COMMENT, self.base.base.comment, comment);
+		self.notify_property_change(ObservableProperty::Comment, self.base.base.comment, comment);
 		if self.base.base.comment != null {
 			self.base.base.comment.set_commented_node(null)?;
 		}
@@ -109,12 +109,12 @@ impl crate::com::github::javaparser::ast::node::Node for BinaryExpr {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -125,12 +125,12 @@ impl crate::com::github::javaparser::ast::node::Node for BinaryExpr {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -150,14 +150,14 @@ impl crate::com::github::javaparser::ast::node::Node for BinaryExpr {
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.base.child_nodes) }
 	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
-		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
+		self.notify_property_change(ObservableProperty::Comment, null, comment);
 		self.base.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
 	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.base.orphan_comments.remove(comment);
 		if removed {
-			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
+			self.notify_property_change(ObservableProperty::Comment, comment, null);
 			comment.set_parent_node(null);
 			self.base.base.orphan_comments.trimToSize();
 		}
@@ -440,7 +440,7 @@ impl crate::com::github::javaparser::ast::node::Node for BinaryExpr {
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
-		return LineSeparator::SYSTEM;
+		return LineSeparator::System;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
@@ -903,7 +903,7 @@ impl crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr for Bina
 		if left == self.left {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::LEFT, self.left, left);
+		self.notify_property_change(ObservableProperty::Left, self.left, left);
 		if self.left != null {
 			self.left.set_parent_node(null);
 		}
@@ -916,7 +916,7 @@ impl crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr for Bina
 		if operator == self.operator {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::OPERATOR, self.operator, operator);
+		self.notify_property_change(ObservableProperty::Operator, self.operator, operator);
 		self.operator = operator;
 		return self;
 	}
@@ -925,7 +925,7 @@ impl crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr for Bina
 		if right == self.right {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::RIGHT, self.right, right);
+		self.notify_property_change(ObservableProperty::Right, self.right, right);
 		if self.right != null {
 			self.right.set_parent_node(null);
 		}
@@ -937,7 +937,7 @@ impl crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr for Bina
 
 impl BinaryExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
-		let mut self_ = BinaryExpr::new(null, BooleanLiteralExpr::new(), BooleanLiteralExpr::new(), Operator::EQUALS);
+		let mut self_ = BinaryExpr::new(null, BooleanLiteralExpr::new(), BooleanLiteralExpr::new(), Operator::Equals);
 		self_
 	}
 
@@ -1027,17 +1027,17 @@ impl Operator {
 
 	pub fn to_assign_operator(&self) -> java::util::Optional {
 		match self {
-			Operator::BinaryOr => Optional::of(AssignExpr::Operator::BINARY_OR),
-			Operator::BinaryAnd => Optional::of(AssignExpr::Operator::BINARY_AND),
-			Operator::Xor => Optional::of(AssignExpr::Operator::XOR),
-			Operator::LeftShift => Optional::of(AssignExpr::Operator::LEFT_SHIFT),
-			Operator::SignedRightShift => Optional::of(AssignExpr::Operator::SIGNED_RIGHT_SHIFT),
-			Operator::UnsignedRightShift => Optional::of(AssignExpr::Operator::UNSIGNED_RIGHT_SHIFT),
-			Operator::Plus => Optional::of(AssignExpr::Operator::PLUS),
-			Operator::Minus => Optional::of(AssignExpr::Operator::MINUS),
-			Operator::Multiply => Optional::of(AssignExpr::Operator::MULTIPLY),
-			Operator::Divide => Optional::of(AssignExpr::Operator::DIVIDE),
-			Operator::Remainder => Optional::of(AssignExpr::Operator::REMAINDER),
+			Operator::BinaryOr => Optional::of(Operator::BinaryOr),
+			Operator::BinaryAnd => Optional::of(Operator::BinaryAnd),
+			Operator::Xor => Optional::of(Operator::Xor),
+			Operator::LeftShift => Optional::of(Operator::LeftShift),
+			Operator::SignedRightShift => Optional::of(Operator::SignedRightShift),
+			Operator::UnsignedRightShift => Optional::of(Operator::UnsignedRightShift),
+			Operator::Plus => Optional::of(Operator::Plus),
+			Operator::Minus => Optional::of(Operator::Minus),
+			Operator::Multiply => Optional::of(Operator::Multiply),
+			Operator::Divide => Optional::of(Operator::Divide),
+			Operator::Remainder => Optional::of(Operator::Remainder),
 			_ => Optional::empty(),
 		}
 	}

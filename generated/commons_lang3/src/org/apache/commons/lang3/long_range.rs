@@ -182,7 +182,7 @@ impl crate::org::apache::commons::lang3::range::Range for LongRange {
 	/// <p>Natural ordering uses an internal comparator implementation, thus this
 	/// method is the only way to check if a null comparator was specified.</p>
 	/// @return true if using natural ordering.
-	fn is_natural_ordering(&self) -> bool { self.base.base.comparator == ComparableComparator::INSTANCE }
+	fn is_natural_ordering(&self) -> bool { self.base.base.comparator == ComparableComparator::Instance }
 	/// Tests whether this range is overlapped by the specified range.
 	/// <p>Two ranges overlap if there is at least one element in common.</p>
 	/// <p>This method may fail if the ranges have two different comparators or element types.</p>

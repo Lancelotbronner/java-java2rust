@@ -128,7 +128,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 		if self.base.base.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::RANGE, self.base.base.range, range);
+		self.notify_property_change(ObservableProperty::Range, self.base.base.range, range);
 		self.base.base.range = range;
 		return self;
 	}
@@ -138,7 +138,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 		if self.base.base.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::COMMENT, self.base.base.comment, comment);
+		self.notify_property_change(ObservableProperty::Comment, self.base.base.comment, comment);
 		if self.base.base.comment != null {
 			self.base.base.comment.set_commented_node(null)?;
 		}
@@ -158,12 +158,12 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -174,12 +174,12 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -199,14 +199,14 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.base.child_nodes) }
 	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
-		self.notify_property_change(ObservableProperty::COMMENT, null, comment);
+		self.notify_property_change(ObservableProperty::Comment, null, comment);
 		self.base.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
 	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.base.orphan_comments.remove(comment);
 		if removed {
-			self.notify_property_change(ObservableProperty::COMMENT, comment, null);
+			self.notify_property_change(ObservableProperty::Comment, comment, null);
 			comment.set_parent_node(null);
 			self.base.base.orphan_comments.trimToSize();
 		}
@@ -515,7 +515,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
-		return LineSeparator::SYSTEM;
+		return LineSeparator::System;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
@@ -667,7 +667,7 @@ impl crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaratio
 		if annotations == self.base.annotations {
 			return self as T;
 		}
-		self.notify_property_change(ObservableProperty::ANNOTATIONS, self.base.annotations, annotations);
+		self.notify_property_change(ObservableProperty::Annotations, self.base.annotations, annotations);
 		if self.base.annotations != null {
 			self.base.annotations.set_parent_node(null);
 		}
@@ -766,7 +766,7 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 		if modifiers == self.modifiers {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::MODIFIERS, self.modifiers, modifiers);
+		self.notify_property_change(ObservableProperty::Modifiers, self.modifiers, modifiers);
 		if self.modifiers != null {
 			self.modifiers.set_parent_node(null);
 		}
@@ -779,7 +779,7 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 		if variables == self.variables {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::VARIABLES, self.variables, variables);
+		self.notify_property_change(ObservableProperty::Variables, self.variables, variables);
 		if self.variables != null {
 			self.variables.set_parent_node(null);
 		}
@@ -805,7 +805,7 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 		let field_name: String = variable.get_name_as_string();
 		let field_name_upper: String = field_name.toUpperCase().substring(0, 1) + field_name.substring(1, &field_name.length());
 		/* final */ let mut getter: MethodDeclaration;
-		getter = parent_class.map(|clazz| clazz.add_method("get" + field_name_upper, Modifier::Keyword::PUBLIC)).orElseGet(|| parent_enum.get().add_method("get" + field_name_upper, Modifier::Keyword::PUBLIC));
+		getter = parent_class.map(|clazz| clazz.add_method("get" + field_name_upper, Keyword::Public)).orElseGet(|| parent_enum.get().add_method("get" + field_name_upper, Keyword::Public));
 		getter.set_type(&variable.get_type());
 		let block_stmt: BlockStmt = BlockStmt::new();
 		getter.set_body(block_stmt);
@@ -830,18 +830,18 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 		let field_name: String = variable.get_name_as_string();
 		let field_name_upper: String = field_name.toUpperCase().substring(0, 1) + field_name.substring(1, &field_name.length());
 		/* final */ let mut setter: MethodDeclaration;
-		setter = parent_class.map(|clazz| clazz.add_method("set" + field_name_upper, Modifier::Keyword::PUBLIC)).orElseGet(|| parent_enum.get().add_method("set" + field_name_upper, Modifier::Keyword::PUBLIC));
+		setter = parent_class.map(|clazz| clazz.add_method("set" + field_name_upper, Keyword::Public)).orElseGet(|| parent_enum.get().add_method("set" + field_name_upper, Keyword::Public));
 		setter.set_type(VoidType::new());
 		setter.get_parameters().add(Parameter::new(&variable.get_type(), field_name));
 		let block_stmt2: BlockStmt = BlockStmt::new();
 		setter.set_body(block_stmt2);
-		block_stmt2.add_statement(AssignExpr::new(NameExpr::new("this." + field_name), NameExpr::new(field_name), Operator::ASSIGN));
+		block_stmt2.add_statement(AssignExpr::new(NameExpr::new("this." + field_name), NameExpr::new(field_name), Operator::Assign));
 		return setter;
 	}
-	fn is_transient(&self) -> bool { self.has_modifier(Modifier::Keyword::TRANSIENT) }
-	fn is_volatile(&self) -> bool { self.has_modifier(Modifier::Keyword::VOLATILE) }
-	fn set_transient(&self, set: bool) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration { self.set_modifier(Modifier::Keyword::TRANSIENT, set) }
-	fn set_volatile(&self, set: bool) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration { self.set_modifier(Modifier::Keyword::VOLATILE, set) }
+	fn is_transient(&self) -> bool { self.has_modifier(Keyword::Transient) }
+	fn is_volatile(&self) -> bool { self.has_modifier(Keyword::Volatile) }
+	fn set_transient(&self, set: bool) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration { self.set_modifier(Keyword::Transient, set) }
+	fn set_volatile(&self, set: bool) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration { self.set_modifier(Keyword::Volatile, set) }
 	/*
 	     * Every field declaration in the body of an interface is implicitly public, static, and final.
 	     */
@@ -849,11 +849,11 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 	/*
 	     * Every field declaration in the body of an interface is implicitly public, static, and final.
 	     */
-	fn is_final(&self) -> bool { self.has_modifier(Keyword::FINAL) || self.is_declared_in_interface() }
+	fn is_final(&self) -> bool { self.has_modifier(Keyword::Final) || self.is_declared_in_interface() }
 	/*
 	     * Every field declaration in the body of an interface is implicitly public, static, and final.
 	     */
-	fn is_public(&self) -> bool { self.has_modifier(Keyword::PUBLIC) || self.is_declared_in_interface() }
+	fn is_public(&self) -> bool { self.has_modifier(Keyword::Public) || self.is_declared_in_interface() }
 	/*
 	     * Returns true if the field is declared in an interface
 	     */

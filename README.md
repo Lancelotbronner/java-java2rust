@@ -43,6 +43,7 @@ The forked code serves only as a reminder for features to implement, it isn't ca
 - `import` lines are rooted at the module this run printed, package normalized the same way: `import a.barBaz.C;` -> `use crate::a::bar_baz::C;`. An import naming a package no crate in the run contains stays a comment (`// use javassist::CtClass;  // no such package in this run`) and stderr says which package is missing — a `--maven` crate is generated only from a `-sources.jar`, a plain jar just feeds the type solver
 - Java statics become Rust `const`s when their initializer is a compile-time constant; the rest become module-level `static`s, since Rust has no `static` inside `impl`
 - A static member is reached where it was declared: a `const` through its item path (`crate::A::BITS`), a module-level static through the bare module path (`crate::count`), and never as `self.`; a static method call never makes its caller `&mut self`
+- A nested type and an enum variant are reached where they are printed, not through the Java nesting: member classes and nested enums flatten to file level, so `Outer.Deep.Deeper.N` reads as `crate::N` and `Column.Overflow.WRAP` as `Overflow::Wrap` — the variant spelling this run declares — while a static field keeps its D-CONST path and its Java spelling (`crate::p::INDEX_NOT_FOUND`)
 - Support for specifying maven dependencies in order to improve analysis
 
 ## Architecture in brief
@@ -67,11 +68,11 @@ java2rust transpile generated --sources . --maven com.github.javaparser:javapars
 
 ## Test status
 
-The suite is 33 JUnit test classes (220 tests): `Java2Rust.assertConversion(java, rust)` assertions per
+The suite is 33 JUnit test classes (222 tests): `Java2Rust.assertConversion(java, rust)` assertions per
 language construct, plus `TestParserTest` (the `tests` subcommand's snippet extraction) and
 `DiagnosticsTest` (the `stderr.log` written beside the generated crates, and its one-line-per-message,
 node-positioned form whose path is relative to the sources directory or `-sources.jar` it was read from).
-As of 2026-11-05 (`mvn test`): **220 run, 220 pass, 0 fail, 0 errors** — the recorded baseline failure
+As of 2026-11-05 (`mvn test`): **222 run, 222 pass, 0 fail, 0 errors** — the recorded baseline failure
 set is empty, so a new failure is a regression on sight. The 23 pins that carried it were written before D-JDK
 (`185b885`) replaced the JDK aliases with crate paths and before keyword escaping became a raw identifier;
 they are now pinned to the model's output (`java::lang::String`, `&java::lang::Object`, `java::util::…`,

@@ -1,29 +1,5 @@
 # Next Tasks
 
-
-## Bug: A nested type's registered path does not match where it is printed
-
-The crate-root splice is fixed, and the paths it now prints are syntactically whole - but they still
-do not resolve, because a nested type is *printed* at module level while its registered name keeps
-the enclosing type as a path segment.
-
-- `generated/picocli/src/picocli/command_line.rs:14613`: `struct GroupValidationResult {` with field
-  `r#type: Type,`; its nested `enum Type` prints at `:14659`, at module level, while members are reached
-  as `crate::picocli::command_line::GroupValidationResult::Type::FAILURE_PRESENT` (`:11665`, `:11669`,
-  `:11674`) - an intermediate that does not exist.
-- The same constant is reached by a shorter route inside the type: `:14638`: `self.r#type == Type::FAILURE_PRESENT`
-  - and that enum's constants are declared `FailurePresent`, not `FAILURE_PRESENT`, so neither form resolves.
-- `:20292`: `pub enum Overflow` at module level, reached as `crate::picocli::command_line::Column::Overflow::SPAN`
-  (`:19045`, `:19071`) and as `Overflow::Span` (`:19917`). The `use` lines at `:32-34` carry the Java nesting
-  (`crate::picocli::CommandLine::Help::Column::Overflow::SPAN`) - that is the `use`-roots item, not this one.
-
-Two registration shapes are involved: `NameRegistry.register` stores `item.path()` - the *module* path plus
-the type's own name, so a nested class registers as `crate::C` - while `registerName(id, item.name)` re-registers
-an enum bare (D1) and `NameRegistry.qualified` then re-roots that id at its declaring type's item, so a nested
-enum prints as `crate::B::E`. Both name a namespace that the flattening (T12: member classes become top-level
-items) never emits. Pick one: print a nested type inside a `mod` matching its Java nesting, or strip the
-enclosing-type segments from member paths. stderr.log: not reported.
-
 ## Finding: `generated/stderr.log` is not reproducible launch to launch
 
 Measured 2026-11-05 with **no code change between two runs**, on both routes. Tracked route
@@ -779,4 +755,14 @@ least reads correctly.
 Also worth knowing: `base: <superclass>` is added for a superclass that has **only** statics (pinned by
 `InheritanceTest.canComposeABaseFieldForASuperclassWithoutFields`), so a `base` field is not evidence that the
 superclass holds instance state.
+
+## Finding: a nested member reached where the flattening printed it leaves three edges (2026-11-05)
+
+Measured after the fix (`RustVisitor.memberTypePath` / `typeMemberPath` / `variantPath`), on the regenerated tree (189 files, **2,376 insertions / 2,443 deletions**, two launches byte-identical, tree md5 `6a6a2ca3b6e2f82e957c431188f191f9`):
+
+- **71** of **7,423** `use` lines still spell their last segment with the raw Java name — `generated/picocli/src/picocli/command_line.rs:32-34`'s `use crate::picocli::command_line::Overflow::SPAN;` sits beside a declared `pub enum Overflow { Truncate, Span, Wrap }` while the **14** body lines now read `Overflow::Span`. Only the import side lags, and that is the `use`-roots item's territory.
+- A **JDK** nested-type chain keeps the Java nesting: **16** two-hop `Pascal::Pascal::Pascal` chains remain — `Character::UnicodeBlock::…` **15** and `Normalizer::Form::NFKD` **1** — every one an id this run never registers, so `memberTypePath`/`typeMemberPath` answer null and the chain prints raw. Whether it resolves is the assumed `java` crate's contract (D-JDK), not this fix's.
+- Two nested types that share a **simple name** in one file module collide: `A { static class Box { static int n() } }` plus `B { static class Box { static int m() } }` prints two `pub struct Box;` and two `impl Box` blocks, and `User.u()` becomes `Box::n() + Box::m()`. D-T12 flattening already collided the *declarations*, so this fix did not create the clash — but it does turn a path that never resolved into one that silently binds whichever duplicate survives, because nothing disambiguates a flattened member by its enclosing type.
+- The variant spelling is read from `TypeInfo.constants` (`Java2Rust.toPascalCase(name)`) and `variantPath` answers **only** when that list contains it, so an unregistered enum keeps its raw Java spelling rather than inventing a PascalCase name. The resolved route takes the enclosing enum id through `getType().asReferenceType()` because 3.28.2's `ResolvedEnumConstantDeclaration` has no `declaringType()`; `printEnumConstant` is untouched, so a bare resolved constant (WS7) and a chained one now print the same thing.
+
 

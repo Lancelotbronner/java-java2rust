@@ -38,20 +38,20 @@ impl TokenTypes {
 
 	/// @return the kind of EOL token to use on the platform you're running on.
 	pub fn eol_token_kind(line_separator: &LineSeparator) -> i32 {
-		if line_separator.equals_string(LineSeparator::LF) {
+		if line_separator.equals_string(LineSeparator::Lf) {
 			return UNIX_EOL;
 		}
-		if line_separator.equals_string(LineSeparator::CRLF) {
+		if line_separator.equals_string(LineSeparator::Crlf) {
 			return WINDOWS_EOL;
 		}
-		if line_separator.equals_string(LineSeparator::CR) {
+		if line_separator.equals_string(LineSeparator::Cr) {
 			return OLD_MAC_EOL;
 		}
 		return Err(AssertionError::new("Unknown EOL character sequence"));
 	}
 
 	pub fn eol_token_kind() -> i32 {
-		return crate::com::github::javaparser::token_types::TokenTypes::eol_token_kind(LineSeparator::SYSTEM)?;
+		return crate::com::github::javaparser::token_types::TokenTypes::eol_token_kind(LineSeparator::System)?;
 	}
 
 	/// @return the token kind for a single space.
@@ -67,17 +67,17 @@ impl TokenTypes {
 			},
 			UNIX_EOL => {
 			},
-			OLD_MAC_EOL => JavaToken::Category::EOL,
+			OLD_MAC_EOL => Category::Eol,
 			EOF => {
 			},
 			SPACE => {
 			},
-			CTRL_Z => JavaToken::Category::WHITESPACE_NO_EOL,
+			CTRL_Z => Category::WhitespaceNoEol,
 			SINGLE_LINE_COMMENT => {
 			},
 			JAVADOC_COMMENT => {
 			},
-			MULTI_LINE_COMMENT => JavaToken::Category::COMMENT,
+			MULTI_LINE_COMMENT => Category::Comment,
 			ABSTRACT => {
 			},
 			ASSERT => {
@@ -208,7 +208,7 @@ impl TokenTypes {
 			},
 			NON_SEALED => {
 			},
-			WHEN => JavaToken::Category::KEYWORD,
+			WHEN => Category::Keyword,
 			LONG_LITERAL => {
 			},
 			INTEGER_LITERAL => {
@@ -243,8 +243,8 @@ impl TokenTypes {
 			},
 			NULL => {
 			},
-			UNNAMED_PLACEHOLDER => JavaToken::Category::LITERAL,
-			IDENTIFIER => JavaToken::Category::IDENTIFIER,
+			UNNAMED_PLACEHOLDER => Category::Literal,
+			IDENTIFIER => Category::Identifier,
 			LPAREN => {
 			},
 			RPAREN => {
@@ -267,7 +267,7 @@ impl TokenTypes {
 			},
 			AT => {
 			},
-			DOUBLECOLON => JavaToken::Category::SEPARATOR,
+			DOUBLECOLON => Category::Separator,
 			ASSIGN => {
 			},
 			LT => {
@@ -342,7 +342,7 @@ impl TokenTypes {
 			},
 			RSIGNEDSHIFT => {
 			},
-			GT => JavaToken::Category::OPERATOR,
+			GT => Category::Operator,
 			// The following are tokens that are only used internally by the lexer
 			ENTER_JAVADOC_COMMENT => {
 			},

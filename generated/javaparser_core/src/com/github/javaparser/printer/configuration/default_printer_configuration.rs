@@ -103,8 +103,8 @@ impl ConfigOption {
 			ConfigOption::ColumnAlignFirstMethodChain => (),
 			ConfigOption::IndentCaseInSwitch => (),
 			ConfigOption::MaxEnumConstantsToAlignHorizontally => Integer::valueOf(5),
-			ConfigOption::EndOfLineCharacter => LineSeparator::SYSTEM.as_raw_string(),
-			ConfigOption::Indentation => Indentation::new(IndentType::SPACES, 4),
+			ConfigOption::EndOfLineCharacter => LineSeparator::System.as_raw_string(),
+			ConfigOption::Indentation => Indentation::new(IndentType::Spaces, 4),
 			ConfigOption::IndentPrintArraysOfAnnotations => (),
 		}
 	}

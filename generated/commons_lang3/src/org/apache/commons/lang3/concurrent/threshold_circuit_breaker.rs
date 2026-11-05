@@ -76,7 +76,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::A
 	/// {@inheritDoc}
 	fn is_open(&self) -> bool { crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(&self.base.state.get()) }
 	/// {@inheritDoc}
-	fn open(&self) { self.change_state(State::OPEN) }
+	fn open(&self) { self.change_state(State::Open) }
 	/// Removes the specified change listener from this circuit breaker.
 	/// @param listener the listener to be removed
 	fn remove_change_listener(&self, listener: &java::beans::PropertyChangeListener) { self.base.change_support.removePropertyChangeListener(listener) }
