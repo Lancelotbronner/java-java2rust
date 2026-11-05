@@ -34,6 +34,7 @@ pub trait UnaryExpr: crate::com::github::javaparser::ast::expr::expression::Expr
 }
 
 pub struct UnaryExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	expression: crate::com::github::javaparser::ast::expr::expression::Expression,
 	operator: Operator,
 }

@@ -56,6 +56,7 @@ pub trait TypeExtractor: crate::com::github::javaparser::symbolsolver::javaparse
 }
 
 pub struct TypeExtractor {
+	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::default_visitor_adapter::DefaultVisitorAdapter,
 	string_reference_type: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	facade: crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade,

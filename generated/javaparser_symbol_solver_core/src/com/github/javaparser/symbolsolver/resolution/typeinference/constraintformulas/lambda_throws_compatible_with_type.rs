@@ -13,6 +13,7 @@ pub trait LambdaThrowsCompatibleWithType: crate::com::github::javaparser::symbol
 }
 
 pub struct LambdaThrowsCompatibleWithType {
+	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula,
 	lambda_expression: javaparser_core::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr,
 	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 }

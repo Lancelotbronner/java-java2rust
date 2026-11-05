@@ -29,7 +29,9 @@ pub trait CharLiteralExpr: crate::com::github::javaparser::ast::expr::literal_st
 	fn set_char(&mut self, value: u16) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr;
 }
 
-pub struct CharLiteralExpr;
+pub struct CharLiteralExpr {
+	base: crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr,
+}
 
 impl crate::com::github::javaparser::ast::node::Node for CharLiteralExpr {
 	/// Called in every constructor for node specific code.

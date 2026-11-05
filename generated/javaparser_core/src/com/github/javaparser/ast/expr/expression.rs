@@ -226,7 +226,9 @@ pub trait Expression: crate::com::github::javaparser::ast::node::Node {
 	fn if_pattern_expr(&self, action: &java::util::function::Consumer);
 }
 
-pub struct Expression;
+pub struct Expression {
+	base: crate::com::github::javaparser::ast::node::Node,
+}
 
 impl crate::com::github::javaparser::ast::node::Node for Expression {
 	/// Called in every constructor for node specific code.

@@ -30,6 +30,7 @@ pub trait SuperExpr: crate::com::github::javaparser::ast::expr::expression::Expr
 }
 
 pub struct SuperExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	type_name: crate::com::github::javaparser::ast::expr::name::Name,
 }
 

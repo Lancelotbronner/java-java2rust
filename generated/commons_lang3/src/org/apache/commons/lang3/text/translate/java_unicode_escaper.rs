@@ -5,7 +5,9 @@
 /// UnicodeEscaper</a>.
 pub trait JavaUnicodeEscaper: crate::org::apache::commons::lang3::text::translate::unicode_escaper::UnicodeEscaper {}
 
-pub struct JavaUnicodeEscaper;
+pub struct JavaUnicodeEscaper {
+	base: crate::org::apache::commons::lang3::text::translate::unicode_escaper::UnicodeEscaper,
+}
 
 impl crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for JavaUnicodeEscaper {
 	/// {@inheritDoc}

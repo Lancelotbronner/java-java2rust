@@ -34,6 +34,7 @@ pub trait ModuleDeclaration: crate::com::github::javaparser::ast::node::Node {
 }
 
 pub struct ModuleDeclaration {
+	base: crate::com::github::javaparser::ast::node::Node,
 	name: crate::com::github::javaparser::ast::expr::name::Name,
 	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
 	is_open: bool,

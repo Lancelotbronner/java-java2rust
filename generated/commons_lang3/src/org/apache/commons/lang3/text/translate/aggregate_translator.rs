@@ -11,6 +11,7 @@ use crate::org::apache::commons::lang3::ArrayUtils;
 pub trait AggregateTranslator: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {}
 
 pub struct AggregateTranslator {
+	base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator,
 	translators: &[crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator],
 }
 

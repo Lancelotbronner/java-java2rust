@@ -53,6 +53,7 @@ pub trait ClassOrInterfaceDeclaration: crate::com::github::javaparser::ast::body
 }
 
 pub struct ClassOrInterfaceDeclaration {
+	base: crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration,
 	is_interface: bool,
 	is_compact: bool,
 	type_parameters: crate::com::github::javaparser::ast::node_list::NodeList,

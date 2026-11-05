@@ -18,6 +18,7 @@ pub trait Modifier: crate::com::github::javaparser::ast::node::Node {
 }
 
 pub struct Modifier {
+	base: crate::com::github::javaparser::ast::node::Node,
 	keyword: Keyword,
 }
 

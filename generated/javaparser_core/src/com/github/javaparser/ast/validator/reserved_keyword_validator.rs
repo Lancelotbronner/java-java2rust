@@ -7,6 +7,7 @@ use crate::com::github::javaparser::ast::expr::SimpleName;
 pub trait ReservedKeywordValidator: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator {}
 
 pub struct ReservedKeywordValidator {
+	base: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator,
 	keyword: java::lang::String,
 	error: java::lang::String,
 }

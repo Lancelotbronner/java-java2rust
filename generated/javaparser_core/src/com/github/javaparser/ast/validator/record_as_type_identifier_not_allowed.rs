@@ -10,6 +10,7 @@ pub trait RecordAsTypeIdentifierNotAllowed: crate::com::github::javaparser::ast:
 }
 
 pub struct RecordAsTypeIdentifierNotAllowed {
+	base: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator,
 	error: java::lang::String,
 }
 

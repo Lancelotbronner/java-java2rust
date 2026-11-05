@@ -9,7 +9,9 @@ use java::io::Writer;
 /// CharSequenceTranslator</a>.
 pub trait CodePointTranslator: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {}
 
-pub struct CodePointTranslator;
+pub struct CodePointTranslator {
+	base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator,
+}
 
 impl crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for CodePointTranslator {
 	/// Implements translate to map onto the abstract translate(int, Writer) method.

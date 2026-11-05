@@ -26,6 +26,7 @@ pub trait EnclosedExpr: crate::com::github::javaparser::ast::expr::expression::E
 }
 
 pub struct EnclosedExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	inner: crate::com::github::javaparser::ast::expr::expression::Expression,
 }
 

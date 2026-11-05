@@ -104,6 +104,7 @@ pub trait JavaParserRecordDeclaration: crate::com::github::javaparser::symbolsol
 }
 
 pub struct JavaParserRecordDeclaration {
+	base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	wrapped_node: javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration,
 	java_parser_type_adapter: crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_type_adapter::JavaParserTypeAdapter,

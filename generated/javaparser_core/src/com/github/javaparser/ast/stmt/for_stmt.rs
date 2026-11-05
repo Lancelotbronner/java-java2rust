@@ -59,6 +59,7 @@ pub trait ForStmt: crate::com::github::javaparser::ast::stmt::statement::Stateme
 }
 
 pub struct ForStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	initialization: crate::com::github::javaparser::ast::node_list::NodeList,
 	compare: crate::com::github::javaparser::ast::expr::expression::Expression,
 	update: crate::com::github::javaparser::ast::node_list::NodeList,

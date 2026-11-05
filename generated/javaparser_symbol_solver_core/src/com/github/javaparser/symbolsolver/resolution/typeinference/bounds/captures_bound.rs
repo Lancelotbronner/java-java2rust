@@ -17,6 +17,7 @@ pub trait CapturesBound: crate::com::github::javaparser::symbolsolver::resolutio
 }
 
 pub struct CapturesBound {
+	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound,
 	inference_variables: java::util::List,
 	types_or_wildcards: java::util::List,
 }

@@ -9,6 +9,7 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ClassOrInterfaceDeclarationMetaModel {
+	base: crate::com::github::javaparser::metamodel::type_declaration_meta_model::TypeDeclarationMetaModel,
 	extended_types_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 	implemented_types_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 	is_compact_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,

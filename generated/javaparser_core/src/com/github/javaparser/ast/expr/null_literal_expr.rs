@@ -17,7 +17,9 @@ pub trait NullLiteralExpr: crate::com::github::javaparser::ast::expr::literal_ex
 	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 }
 
-pub struct NullLiteralExpr;
+pub struct NullLiteralExpr {
+	base: crate::com::github::javaparser::ast::expr::literal_expr::LiteralExpr,
+}
 
 impl crate::com::github::javaparser::ast::node::Node for NullLiteralExpr {
 	/// Called in every constructor for node specific code.

@@ -6,7 +6,9 @@ use crate::com::github::javaparser::ast::validator::VisitorValidator;
 
 pub trait UnderscoreKeywordValidator: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator {}
 
-pub struct UnderscoreKeywordValidator;
+pub struct UnderscoreKeywordValidator {
+	base: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator,
+}
 
 impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for UnderscoreKeywordValidator {
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {

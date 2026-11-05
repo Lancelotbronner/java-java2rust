@@ -1,6 +1,8 @@
 /// This validator validates according to Java 14 syntax rules -- including incubator/preview/second preview features.
 /// @see <a href="https://openjdk.java.net/projects/jdk/14/">https://openjdk.java.net/projects/jdk/14/</a>
-pub struct Java14PreviewValidator;
+pub struct Java14PreviewValidator {
+	base: crate::com::github::javaparser::ast::validator::language_level_validations::java14_validator::Java14Validator,
+}
 
 impl Java14PreviewValidator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java14_preview_validator::Java14PreviewValidator {

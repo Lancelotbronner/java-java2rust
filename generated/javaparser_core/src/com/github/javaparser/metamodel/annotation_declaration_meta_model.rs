@@ -8,7 +8,9 @@ use java::util::Optional;
 /// <li>`ALL_NODE_CLASSES` within the class `com.github.javaparser.generator.metamodel.MetaModelGenerator`.</li>
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
-pub struct AnnotationDeclarationMetaModel;
+pub struct AnnotationDeclarationMetaModel {
+	base: crate::com::github::javaparser::metamodel::type_declaration_meta_model::TypeDeclarationMetaModel,
+}
 
 impl AnnotationDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::annotation_declaration_meta_model::AnnotationDeclarationMetaModel {

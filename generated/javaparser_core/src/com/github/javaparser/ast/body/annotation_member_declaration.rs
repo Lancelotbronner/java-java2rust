@@ -50,6 +50,7 @@ pub trait AnnotationMemberDeclaration: crate::com::github::javaparser::ast::body
 }
 
 pub struct AnnotationMemberDeclaration {
+	base: crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration,
 	modifiers: crate::com::github::javaparser::ast::node_list::NodeList,
 	r#type: crate::com::github::javaparser::ast::r#type::r#type::Type,
 	name: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,

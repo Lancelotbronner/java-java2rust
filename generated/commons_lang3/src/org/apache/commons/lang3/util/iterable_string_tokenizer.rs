@@ -9,7 +9,9 @@ use crate::org::apache::commons::lang3::ArrayUtils;
 
 /// A {@link StringTokenizer} that implements {@link Iterable}{@code <String>} and conversion methods {@link #toList()} and {@link #toStream()}.
 /// @since 3.18.0
-pub struct IterableStringTokenizer;
+pub struct IterableStringTokenizer {
+	base: java::util::StringTokenizer,
+}
 
 impl IterableStringTokenizer {
 	pub fn new(str: &java::lang::String) -> crate::org::apache::commons::lang3::util::iterable_string_tokenizer::IterableStringTokenizer {

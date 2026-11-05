@@ -6,7 +6,9 @@ use crate::com::github::javaparser::ast::validator::VisitorValidator;
 
 pub trait NoBinaryIntegerLiteralsValidator: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator {}
 
-pub struct NoBinaryIntegerLiteralsValidator;
+pub struct NoBinaryIntegerLiteralsValidator {
+	base: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator,
+}
 
 impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for NoBinaryIntegerLiteralsValidator {
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {

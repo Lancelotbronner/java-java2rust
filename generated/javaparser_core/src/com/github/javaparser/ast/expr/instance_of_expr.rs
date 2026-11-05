@@ -86,6 +86,7 @@ pub trait InstanceOfExpr: crate::com::github::javaparser::ast::expr::expression:
 }
 
 pub struct InstanceOfExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	expression: crate::com::github::javaparser::ast::expr::expression::Expression,
 	pattern: crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr,
 	r#type: crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType,

@@ -11,6 +11,7 @@ use java::util::concurrent::atomic::AtomicInteger;
 /// @see AtomicInteger
 /// @since 2.1
 pub struct MutableInt {
+	base: java::lang::Number,
 	value: i32,
 }
 

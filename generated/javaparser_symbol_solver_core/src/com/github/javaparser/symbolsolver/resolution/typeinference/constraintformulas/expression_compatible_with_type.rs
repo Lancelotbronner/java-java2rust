@@ -35,6 +35,7 @@ pub trait ExpressionCompatibleWithType: crate::com::github::javaparser::symbolso
 }
 
 pub struct ExpressionCompatibleWithType {
+	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	expression: javaparser_core::com::github::javaparser::ast::expr::expression::Expression,
 	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,

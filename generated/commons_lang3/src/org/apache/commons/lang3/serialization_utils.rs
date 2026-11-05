@@ -174,6 +174,7 @@ impl SerializationUtils {
 /// <p>For more in-depth information about the problem for which this
 /// class here is a workaround, see the JIRA issue LANG-626.</p>
 struct ClassLoaderAwareObjectInputStream {
+	base: java::io::ObjectInputStream,
 	class_loader: java::lang::ClassLoader,
 }
 

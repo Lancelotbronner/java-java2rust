@@ -65,6 +65,7 @@ pub trait JavassistClassDeclaration: crate::com::github::javaparser::symbolsolve
 }
 
 pub struct JavassistClassDeclaration {
+	base: crate::com::github::javaparser::symbolsolver::logic::abstract_class_declaration::AbstractClassDeclaration,
 	ct_class: /* Unsolved symbol : CtClass */ CtClass,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	javassist_type_declaration_adapter: crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_type_declaration_adapter::JavassistTypeDeclarationAdapter,

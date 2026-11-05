@@ -162,6 +162,7 @@ pub trait ReflectionToStringBuilder: crate::org::apache::commons::lang3::builder
 }
 
 pub struct ReflectionToStringBuilder {
+	base: crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder,
 	append_statics: bool,
 	append_transients: bool,
 	exclude_null_values: bool,

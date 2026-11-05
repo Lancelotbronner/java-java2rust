@@ -10,7 +10,9 @@ use java::io::Writer;
 /// UnicodeUnescaper</a>.
 pub trait UnicodeUnescaper: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {}
 
-pub struct UnicodeUnescaper;
+pub struct UnicodeUnescaper {
+	base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator,
+}
 
 impl crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for UnicodeUnescaper {
 	/// {@inheritDoc}

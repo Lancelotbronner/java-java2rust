@@ -50,6 +50,7 @@ pub trait JavaParserTypeParameter: crate::com::github::javaparser::symbolsolver:
 }
 
 pub struct JavaParserTypeParameter {
+	base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration,
 	wrapped_node: javaparser_core::com::github::javaparser::ast::r#type::type_parameter::TypeParameter,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 }

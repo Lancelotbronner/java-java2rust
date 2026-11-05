@@ -53,7 +53,9 @@ pub trait ModuleDirective: crate::com::github::javaparser::ast::node::Node {
 	fn if_module_uses_directive(&self, action: &java::util::function::Consumer);
 }
 
-pub struct ModuleDirective;
+pub struct ModuleDirective {
+	base: crate::com::github::javaparser::ast::node::Node,
+}
 
 impl crate::com::github::javaparser::ast::node::Node for ModuleDirective {
 	/// Called in every constructor for node specific code.

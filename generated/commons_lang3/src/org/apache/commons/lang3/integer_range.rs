@@ -13,7 +13,9 @@ pub trait IntegerRange {
 	fn to_int_stream(&self) -> java::util::stream::IntStream;
 }
 
-pub struct IntegerRange;
+pub struct IntegerRange {
+	base: crate::org::apache::commons::lang3::number_range::NumberRange,
+}
 
 impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// Checks whether the specified element occurs within this range.

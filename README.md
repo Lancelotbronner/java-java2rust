@@ -16,7 +16,7 @@ The forked code serves only as a reminder for features to implement, it isn't ca
   - Parameters that are mutated are emitted as `mut`
   - Promotes to `const` when possible
   - Methods take `&mut self` if fields are modified (directly or indirectly) and `&self` otherwise; the mutation follows calls made on `this`, `super` or one of the class’s own fields, so callers of a mutating method become `&mut self` too
-  - Static methods take no `self`; interfaces/abstract classes become `trait`s, subclasses chain with supertraits and `impl` blocks and compose their superclass as a `base: <superclass>` field (inherited fields are reached through `self.base.`, not flattened into the subclass)
+  - Static methods take no `self`; interfaces/abstract classes become `trait`s, subclasses chain with supertraits and `impl` blocks and compose their superclass as a `base: <superclass>` field (inherited fields are reached through `self.base.`, not flattened into the subclass) — every class with a class superclass composes one, fields or none, whenever it is declared, and a JDK superclass composes the assumed `java` crate's own type (`base: java::lang::RuntimeException`)
   - `throw` becomes `return Err(…)`; a call graph (`RustCalls`) tracks thrown exceptions, though generated error propagation beyond direct throws is still partial
   - *currently no analysis for `&mut` parameter types*
 - Converts statements and expressions to Rust
@@ -59,11 +59,11 @@ java2rust transpile generated --sources . --maven com.github.javaparser:javapars
 
 ## Test status
 
-The suite is 32 JUnit test classes (170 tests): `Java2Rust.assertConversion(java, rust)` assertions per
+The suite is 32 JUnit test classes (182 tests): `Java2Rust.assertConversion(java, rust)` assertions per
 language construct, plus `TestParserTest` (the `tests` subcommand's snippet extraction) and
 `DiagnosticsTest` (the `stderr.log` written beside the generated crates, and its one-line-per-message,
 node-positioned form whose path is relative to the sources directory or `-sources.jar` it was read from).
-As of 2026-11-05 (`mvn test`): **170 run, 170 pass, 0 fail, 0 errors** — the recorded baseline failure
+As of 2026-11-05 (`mvn test`): **182 run, 182 pass, 0 fail, 0 errors** — the recorded baseline failure
 set is empty, so a new failure is a regression on sight. The 23 pins that carried it were written before D-JDK
 (`185b885`) replaced the JDK aliases with crate paths and before keyword escaping became a raw identifier;
 they are now pinned to the model's output (`java::lang::String`, `&java::lang::Object`, `java::util::…`,

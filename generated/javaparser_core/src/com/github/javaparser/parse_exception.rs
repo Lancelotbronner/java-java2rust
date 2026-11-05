@@ -26,6 +26,7 @@
 /// You can modify this class to customize your error reporting
 /// mechanisms so long as you retain the public fields.
 pub struct ParseException {
+	base: java::lang::Exception,
 	current_token: crate::com::github::javaparser::token::Token,
 	expected_token_sequences: &[&[i32]],
 	token_image: &[java::lang::String],

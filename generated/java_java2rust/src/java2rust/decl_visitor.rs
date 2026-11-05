@@ -49,6 +49,7 @@ pub trait DeclVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 }
 
 pub struct DeclVisitor {
+	base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter,
 	transpiler: crate::java2rust::java_transpiler::JavaTranspiler,
 	modules: java::util::Stack,
 	items: java::util::Stack,
@@ -834,11 +835,6 @@ impl DeclVisitor {
 		self.transpiler = transpiler;
 		self.source = source;
 		self.modules.push(module);
-	}
-
-	/// /// The direct superclass declaration (`java.lang.Object` may still match).
-	fn superclass(c: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration) -> java::util::Optional {
-		return c.get_super_class().flatMap(|t| t.get_type_declaration().map(|d| d as ResolvedClassDeclaration)).filter(|d| java::lang::instance_of::<ResolvedClassDeclaration>(d));
 	}
 
 	fn offset(source: &java::lang::String, p: &javaparser_core::com::github::javaparser::position::Position) -> i32 {

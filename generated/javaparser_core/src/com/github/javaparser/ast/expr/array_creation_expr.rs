@@ -43,6 +43,7 @@ pub trait ArrayCreationExpr: crate::com::github::javaparser::ast::expr::expressi
 }
 
 pub struct ArrayCreationExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	levels: crate::com::github::javaparser::ast::node_list::NodeList,
 	element_type: crate::com::github::javaparser::ast::r#type::r#type::Type,
 	initializer: crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr,

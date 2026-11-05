@@ -11,6 +11,7 @@ use java::util::List;
 
 /// Processes the generic AST into a Java 10 AST and validates it.
 pub struct Java10PostProcessor {
+	base: crate::com::github::javaparser::ast::validator::postprocessors::post_processors::PostProcessors,
 	var_node_creator: crate::com::github::javaparser::processor::Processor,
 }
 

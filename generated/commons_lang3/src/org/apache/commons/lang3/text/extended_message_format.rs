@@ -45,6 +45,7 @@ use crate::org::apache::commons::lang3::Validate;
 /// <a href="https://commons.apache.org/proper/commons-text/javadocs/api-release/org/apache/commons/text/ExtendedMessageFormat.html">
 /// ExtendedMessageFormat</a>.
 pub struct ExtendedMessageFormat {
+	base: java::text::MessageFormat,
 	to_pattern: java::lang::String,
 	registry: java::util::Map,
 }

@@ -1,6 +1,8 @@
 /// Unchecked {@link ReflectiveOperationException}.
 /// @since 3.13.0
-pub struct UncheckedReflectiveOperationException;
+pub struct UncheckedReflectiveOperationException {
+	base: crate::org::apache::commons::lang3::exception::unchecked_exception::UncheckedException,
+}
 
 impl UncheckedReflectiveOperationException {
 	const serialVersionUID: i64 = 1;

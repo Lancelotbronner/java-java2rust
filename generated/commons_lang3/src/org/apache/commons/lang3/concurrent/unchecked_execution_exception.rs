@@ -3,7 +3,9 @@ use crate::org::apache::commons::lang3::exception::UncheckedException;
 
 /// Unchecked {@link ExecutionException}.
 /// @since 3.13.0
-pub struct UncheckedExecutionException;
+pub struct UncheckedExecutionException {
+	base: crate::org::apache::commons::lang3::exception::unchecked_exception::UncheckedException,
+}
 
 impl UncheckedExecutionException {
 	const serialVersionUID: i64 = 1;

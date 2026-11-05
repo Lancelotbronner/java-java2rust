@@ -29,6 +29,7 @@ pub trait ReturnStmt: crate::com::github::javaparser::ast::stmt::statement::Stat
 }
 
 pub struct ReturnStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	expression: crate::com::github::javaparser::ast::expr::expression::Expression,
 }
 

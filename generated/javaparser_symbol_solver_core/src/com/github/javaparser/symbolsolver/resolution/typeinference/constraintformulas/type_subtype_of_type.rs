@@ -16,6 +16,7 @@ pub trait TypeSubtypeOfType: crate::com::github::javaparser::symbolsolver::resol
 }
 
 pub struct TypeSubtypeOfType {
+	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula,
 	s: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,

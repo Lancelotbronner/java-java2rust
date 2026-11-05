@@ -69,6 +69,7 @@ pub trait ClassOrInterfaceType: crate::com::github::javaparser::ast::r#type::ref
 }
 
 pub struct ClassOrInterfaceType {
+	base: crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType,
 	scope: crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType,
 	name: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,
 	type_arguments: crate::com::github::javaparser::ast::node_list::NodeList,

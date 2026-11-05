@@ -10,6 +10,7 @@ use java::text::ParsePosition;
 /// <a href="https://commons.apache.org/proper/commons-text/javadocs/api-release/org/apache/commons/text/CompositeFormat.html">
 /// CompositeFormat</a>.
 pub struct CompositeFormat {
+	base: java::text::Format,
 	parser: java::text::Format,
 	formatter: java::text::Format,
 }

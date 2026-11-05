@@ -32,7 +32,9 @@ pub trait RecursiveToStringStyle: crate::org::apache::commons::lang3::builder::t
 	fn accept(&self, clazz: &java::lang::Class) -> bool;
 }
 
-pub struct RecursiveToStringStyle;
+pub struct RecursiveToStringStyle {
+	base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
+}
 
 impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle for RecursiveToStringStyle {
 	/// Appends to the {@code toString} a {@code boolean} value.

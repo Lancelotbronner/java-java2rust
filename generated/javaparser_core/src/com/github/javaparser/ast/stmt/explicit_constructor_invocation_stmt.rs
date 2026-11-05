@@ -59,6 +59,7 @@ pub trait ExplicitConstructorInvocationStmt: crate::com::github::javaparser::ast
 }
 
 pub struct ExplicitConstructorInvocationStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	type_arguments: crate::com::github::javaparser::ast::node_list::NodeList,
 	is_this: bool,
 	expression: crate::com::github::javaparser::ast::expr::expression::Expression,

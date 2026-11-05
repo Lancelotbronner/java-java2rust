@@ -189,6 +189,7 @@ static NONE_MATCHER: crate::org::apache::commons::lang3::text::str_matcher::StrM
 
 /// Class used to define a character for matching purposes.
 struct CharMatcher {
+	base: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
 	ch: u16,
 }
 
@@ -210,6 +211,7 @@ impl CharMatcher {
 
 /// Class used to define a set of characters for matching purposes.
 struct CharSetMatcher {
+	base: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
 	chars: &[u16],
 }
 
@@ -230,7 +232,9 @@ impl CharSetMatcher {
 }
 
 /// Class used to match no characters.
-struct NoMatcher;
+struct NoMatcher {
+	base: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
+}
 
 impl NoMatcher {
 	fn new() -> crate::org::apache::commons::lang3::text::str_matcher::NoMatcher {}
@@ -248,6 +252,7 @@ impl NoMatcher {
 
 /// Class used to define a set of characters for matching purposes.
 struct StringMatcher {
+	base: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
 	chars: &[u16],
 }
 
@@ -286,7 +291,9 @@ impl StringMatcher {
 }
 
 /// Class used to match whitespace as per trim().
-struct TrimMatcher;
+struct TrimMatcher {
+	base: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
+}
 
 impl TrimMatcher {
 	fn new() -> crate::org::apache::commons::lang3::text::str_matcher::TrimMatcher {}

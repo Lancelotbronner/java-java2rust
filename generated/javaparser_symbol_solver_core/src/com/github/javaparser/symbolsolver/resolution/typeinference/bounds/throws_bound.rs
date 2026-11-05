@@ -15,6 +15,7 @@ pub trait ThrowsBound: crate::com::github::javaparser::symbolsolver::resolution:
 }
 
 pub struct ThrowsBound {
+	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound,
 	inference_variable: crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable,
 }
 

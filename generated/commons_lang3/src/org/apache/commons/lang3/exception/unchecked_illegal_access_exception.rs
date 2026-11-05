@@ -1,6 +1,8 @@
 /// Unchecked {@link IllegalAccessException}.
 /// @since 3.13.0
-pub struct UncheckedIllegalAccessException;
+pub struct UncheckedIllegalAccessException {
+	base: crate::org::apache::commons::lang3::exception::unchecked_reflective_operation_exception::UncheckedReflectiveOperationException,
+}
 
 impl UncheckedIllegalAccessException {
 	const serialVersionUID: i64 = 1;

@@ -41,6 +41,7 @@ pub trait Name: crate::com::github::javaparser::ast::node::Node {
 }
 
 pub struct Name {
+	base: crate::com::github::javaparser::ast::node::Node,
 	identifier: java::lang::String,
 	qualifier: crate::com::github::javaparser::ast::expr::name::Name,
 }

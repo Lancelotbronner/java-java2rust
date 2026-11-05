@@ -9,6 +9,7 @@ use java::io::Writer;
 pub trait NumericEntityEscaper: crate::org::apache::commons::lang3::text::translate::code_point_translator::CodePointTranslator {}
 
 pub struct NumericEntityEscaper {
+	base: crate::org::apache::commons::lang3::text::translate::code_point_translator::CodePointTranslator,
 	below: i32,
 	above: i32,
 	between: bool,

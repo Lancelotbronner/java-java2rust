@@ -151,6 +151,7 @@ impl CharSequenceTranslator {
 /// Translates a value using a lookup table.
 /// @since 3.0
 struct LookupTranslator {
+	base: CharSequenceTranslator,
 	lookup_map: java::util::HashMap,
 	prefix_set: java::util::HashSet,
 	shortest: i32,
@@ -212,6 +213,7 @@ impl LookupTranslator {
 /// the first translator consumes codepoints from the input.
 /// @since 3.0
 struct AggregateTranslator {
+	base: CharSequenceTranslator,
 	translators: &[crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator],
 }
 
@@ -243,7 +245,9 @@ impl AggregateTranslator {
 /// Note that this currently only supports the viable range of octal for Java; namely
 /// 1 to 377. This is because parsing Java is the main use case.
 /// @since 3.0
-struct OctalUnescaper;
+struct OctalUnescaper {
+	base: CharSequenceTranslator,
+}
 
 impl OctalUnescaper {
 	/// {@inheritDoc}
@@ -291,7 +295,9 @@ impl OctalUnescaper {
 /// Unicode. It supports multiple 'u' characters and will work with or
 /// without the +.
 /// @since 3.0
-struct UnicodeUnescaper;
+struct UnicodeUnescaper {
+	base: CharSequenceTranslator,
+}
 
 impl UnicodeUnescaper {
 	/// {@inheritDoc}

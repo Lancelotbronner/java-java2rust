@@ -43,7 +43,9 @@ pub trait IntegerLiteralExpr: crate::com::github::javaparser::ast::expr::literal
 	fn set_int(&mut self, value: i32) -> crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr;
 }
 
-pub struct IntegerLiteralExpr;
+pub struct IntegerLiteralExpr {
+	base: crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr,
+}
 
 impl crate::com::github::javaparser::ast::node::Node for IntegerLiteralExpr {
 	/// Called in every constructor for node specific code.

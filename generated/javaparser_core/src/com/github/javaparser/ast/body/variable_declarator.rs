@@ -52,6 +52,7 @@ pub trait VariableDeclarator: crate::com::github::javaparser::ast::node::Node {
 }
 
 pub struct VariableDeclarator {
+	base: crate::com::github::javaparser::ast::node::Node,
 	name: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,
 	initializer: crate::com::github::javaparser::ast::expr::expression::Expression,
 	r#type: crate::com::github::javaparser::ast::r#type::r#type::Type,

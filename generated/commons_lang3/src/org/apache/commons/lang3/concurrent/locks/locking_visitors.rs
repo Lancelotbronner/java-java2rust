@@ -340,6 +340,7 @@ impl<O, L> LockVisitor {
 /// @param <B> the builder type.
 /// @since 3.18.0
 pub struct LVBuilder<O, L, B> {
+	base: crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier,
 	lock: L,
 	object: O,
 	read_lock_supplier: java::util::function::Supplier,

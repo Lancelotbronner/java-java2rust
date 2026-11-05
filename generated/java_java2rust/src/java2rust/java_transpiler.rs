@@ -1,7 +1,9 @@
 use javaparser_core::com::github::javaparser::ParserConfiguration;
 use javaparser_core::com::github::javaparser::StaticJavaParser;
+use javaparser_core::com::github::javaparser::ast::body::ClassOrInterfaceDeclaration;
 use javaparser_core::com::github::javaparser::ast::expr::Expression;
 use javaparser_core::com::github::javaparser::ast::stmt::Statement;
+use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedClassDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::ResolvedMethodDeclaration;
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::JavaSymbolSolver;
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::CombinedTypeSolver;
@@ -139,6 +141,34 @@ impl JavaTranspiler {
 		//TODO: Also build id-to-module cache? for import resolution
 		for jar in self.crates {
 			jar.preanalyze(self);
+		}
+		self.compose_supers();
+	}
+
+	/// /// D7: give every subclass its composed half (`struct A { base: B, … }`,
+	/// /// {@link BaseFieldInfo}), which is what both an inherited field read
+	/// /// ({@link RustVisitor.baseDepth}) and `super.<member>`
+	/// /// ({@link RustVisitor.visit(SuperExpr, Object)}) print through. It runs after every
+	/// /// crate is preanalyzed rather than inside {@link DeclVisitor}: while a subclass is visited,
+	/// /// a superclass declared later in the crate has no {@link RustItem} — let alone fields —
+	/// /// so the half was skipped there and the bodies read a field their struct never declared.
+	/// /// A registered class superclass always contributes a half, even one with no fields: an
+	/// /// inherited method is still called through it (`super.m()`). A superclass this run does not
+	/// /// print composes the assumed crate that owns it (D-JDK, cf. {@link TypeMapper.isJdk}).
+	fn compose_supers(&self) /* thrown(java.lang.UnsupportedOperationException) */ {
+		for item in self.registry.all_items() {
+			if !(java::lang::instance_of::<ClassOrInterfaceDeclaration>(item.java)) || d.is_interface() || item.resolved == null {
+				continue;
+			}
+			let first: RustItem = TypeInfo::supers(&item.resolved.as_class()?, self).stream().findFirst().orElse(null);
+			if first != null {
+				item.fields.add(0, BaseFieldInfo::new(first));
+				continue;
+			}
+			let sup: Optional = TypeInfo::superclass(&item.resolved.as_class()?);
+			if sup.isPresent() && !sup.get().get_qualified_name().equals("java.lang.Object") && self.type_mapper.is_jdk(&sup.get().get_qualified_name()) {
+				item.fields.add(0, BaseFieldInfo::new(&sup.get().get_qualified_name()));
+			}
 		}
 	}
 

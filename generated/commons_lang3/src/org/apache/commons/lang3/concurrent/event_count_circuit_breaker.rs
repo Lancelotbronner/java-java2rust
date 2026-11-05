@@ -414,7 +414,9 @@ impl CheckIntervalData {
 }
 
 /// A specialized {@link AbstractStateStrategy} implementation for the state closed.
-struct StateStrategyClosed;
+struct StateStrategyClosed {
+	base: AbstractStateStrategy,
+}
 
 impl StateStrategyClosed {
 	/// {@inheritDoc}
@@ -429,7 +431,9 @@ impl StateStrategyClosed {
 }
 
 /// A specialized {@link AbstractStateStrategy} implementation for the state open.
-struct StateStrategyOpen;
+struct StateStrategyOpen {
+	base: AbstractStateStrategy,
+}
 
 impl StateStrategyOpen {
 	/// {@inheritDoc}

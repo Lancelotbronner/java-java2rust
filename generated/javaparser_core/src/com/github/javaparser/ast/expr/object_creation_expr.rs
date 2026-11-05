@@ -72,6 +72,7 @@ pub trait ObjectCreationExpr: crate::com::github::javaparser::ast::expr::express
 }
 
 pub struct ObjectCreationExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	scope: crate::com::github::javaparser::ast::expr::expression::Expression,
 	r#type: crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType,
 	type_arguments: crate::com::github::javaparser::ast::node_list::NodeList,

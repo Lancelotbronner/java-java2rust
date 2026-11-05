@@ -29,6 +29,7 @@ pub trait DoStmt: crate::com::github::javaparser::ast::stmt::statement::Statemen
 }
 
 pub struct DoStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	body: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	condition: crate::com::github::javaparser::ast::expr::expression::Expression,
 }

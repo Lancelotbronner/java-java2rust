@@ -5,6 +5,7 @@ use java::util::TimeZone;
 /// Custom time zone that contains offset from GMT.
 /// @since 3.7
 struct GmtTimeZone {
+	base: java::util::TimeZone,
 	offset: i32,
 	zone_id: java::lang::String,
 }

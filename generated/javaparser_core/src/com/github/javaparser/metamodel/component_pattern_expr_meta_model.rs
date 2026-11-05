@@ -9,7 +9,9 @@ use java::util::Optional;
 /// <li>`ALL_NODE_CLASSES` within the class `com.github.javaparser.generator.metamodel.MetaModelGenerator`.</li>
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
-pub struct ComponentPatternExprMetaModel;
+pub struct ComponentPatternExprMetaModel {
+	base: crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel,
+}
 
 impl ComponentPatternExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::component_pattern_expr_meta_model::ComponentPatternExprMetaModel {

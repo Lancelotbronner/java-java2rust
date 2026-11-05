@@ -9,6 +9,7 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct SwitchExprMetaModel {
+	base: crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel,
 	entries_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 	selector_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }

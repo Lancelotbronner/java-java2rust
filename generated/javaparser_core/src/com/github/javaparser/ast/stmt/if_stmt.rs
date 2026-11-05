@@ -45,6 +45,7 @@ pub trait IfStmt: crate::com::github::javaparser::ast::stmt::statement::Statemen
 }
 
 pub struct IfStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	condition: crate::com::github::javaparser::ast::expr::expression::Expression,
 	then_stmt: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	else_stmt: crate::com::github::javaparser::ast::stmt::statement::Statement,

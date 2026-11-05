@@ -13,6 +13,7 @@ pub trait MethodReferenceThrowsCompatibleWithType: crate::com::github::javaparse
 }
 
 pub struct MethodReferenceThrowsCompatibleWithType {
+	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula,
 	method_reference: javaparser_core::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr,
 	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 }

@@ -9,7 +9,9 @@
 /// does not want to be bothered with checked exceptions.
 /// </p>
 /// @since 3.0
-pub struct ConcurrentRuntimeException;
+pub struct ConcurrentRuntimeException {
+	base: java::lang::RuntimeException,
+}
 
 impl ConcurrentRuntimeException {
 	const serialVersionUID: i64 = -6582182735562919670;

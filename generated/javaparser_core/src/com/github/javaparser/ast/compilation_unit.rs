@@ -218,6 +218,7 @@ pub trait CompilationUnit: crate::com::github::javaparser::ast::node::Node {
 }
 
 pub struct CompilationUnit {
+	base: crate::com::github::javaparser::ast::node::Node,
 	package_declaration: crate::com::github::javaparser::ast::package_declaration::PackageDeclaration,
 	imports: crate::com::github::javaparser::ast::node_list::NodeList,
 	types: crate::com::github::javaparser::ast::node_list::NodeList,

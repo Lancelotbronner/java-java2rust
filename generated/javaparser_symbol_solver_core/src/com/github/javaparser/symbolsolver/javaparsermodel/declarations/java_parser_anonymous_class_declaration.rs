@@ -51,6 +51,7 @@ pub trait JavaParserAnonymousClassDeclaration: crate::com::github::javaparser::s
 }
 
 pub struct JavaParserAnonymousClassDeclaration {
+	base: crate::com::github::javaparser::symbolsolver::logic::abstract_class_declaration::AbstractClassDeclaration,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	wrapped_node: javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr,
 	super_type_declaration: javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration,

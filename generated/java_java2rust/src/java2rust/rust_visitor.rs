@@ -132,6 +132,7 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 }
 
 pub struct RustVisitor {
+	base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter,
 	transpiler: crate::java2rust::java_transpiler::JavaTranspiler,
 	printer: crate::java2rust::rust_printer::RustPrinter,
 	try_block: java::util::Stack,

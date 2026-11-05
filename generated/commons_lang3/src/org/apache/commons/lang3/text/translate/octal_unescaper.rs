@@ -17,7 +17,9 @@ pub trait OctalUnescaper: crate::org::apache::commons::lang3::text::translate::c
 	fn is_zero_to_three(&self, ch: u16) -> bool;
 }
 
-pub struct OctalUnescaper;
+pub struct OctalUnescaper {
+	base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator,
+}
 
 impl crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for OctalUnescaper {
 	/// {@inheritDoc}

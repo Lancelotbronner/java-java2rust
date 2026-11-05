@@ -61,6 +61,7 @@ use crate::org::apache::commons::lang3::tuple::Pair;
 /// @see ContextedException
 /// @since 3.0
 pub struct ContextedRuntimeException {
+	base: java::lang::RuntimeException,
 	exception_context: crate::org::apache::commons::lang3::exception::exception_context::ExceptionContext,
 }
 

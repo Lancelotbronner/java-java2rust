@@ -33,6 +33,7 @@ pub trait ImportDeclaration: crate::com::github::javaparser::ast::node::Node {
 }
 
 pub struct ImportDeclaration {
+	base: crate::com::github::javaparser::ast::node::Node,
 	name: crate::com::github::javaparser::ast::expr::name::Name,
 	is_static: bool,
 	is_asterisk: bool,

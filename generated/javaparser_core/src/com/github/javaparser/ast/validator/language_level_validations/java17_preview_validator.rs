@@ -1,6 +1,8 @@
 /// This validator validates according to Java 17 syntax rules -- including incubator/preview/second preview features.
 /// @see <a href="https://openjdk.java.net/projects/jdk/17/">https://openjdk.java.net/projects/jdk/17/</a>
-pub struct Java17PreviewValidator;
+pub struct Java17PreviewValidator {
+	base: crate::com::github::javaparser::ast::validator::language_level_validations::java17_validator::Java17Validator,
+}
 
 impl Java17PreviewValidator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java17_preview_validator::Java17PreviewValidator {

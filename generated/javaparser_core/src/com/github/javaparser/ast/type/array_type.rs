@@ -35,6 +35,7 @@ pub trait ArrayType: crate::com::github::javaparser::ast::r#type::reference_type
 }
 
 pub struct ArrayType {
+	base: crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType,
 	component_type: crate::com::github::javaparser::ast::r#type::r#type::Type,
 	origin: Origin,
 }

@@ -29,6 +29,7 @@ pub trait AnnotationExpr: crate::com::github::javaparser::ast::expr::expression:
 }
 
 pub struct AnnotationExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	name: crate::com::github::javaparser::ast::expr::name::Name,
 }
 

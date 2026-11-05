@@ -102,6 +102,7 @@ impl<T, E: java::lang::Exception> crate::org::apache::commons::lang3::function::
 /// @param <B> The type of builder.
 /// @param <E> The exception type thrown by {@link #initialize()}.
 pub struct AbstractBuilder<I, T, B, E: java::lang::Exception> {
+	base: crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier,
 	closer: crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer,
 	initializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier,
 }

@@ -16,7 +16,9 @@ pub trait EmptyStmt: crate::com::github::javaparser::ast::stmt::statement::State
 	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 }
 
-pub struct EmptyStmt;
+pub struct EmptyStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
+}
 
 impl crate::com::github::javaparser::ast::node::Node for EmptyStmt {
 	/// Called in every constructor for node specific code.

@@ -25,6 +25,7 @@ pub trait LabeledStmt: crate::com::github::javaparser::ast::stmt::statement::Sta
 }
 
 pub struct LabeledStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	label: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,
 	statement: crate::com::github::javaparser::ast::stmt::statement::Statement,
 }

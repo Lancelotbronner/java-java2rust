@@ -36,6 +36,7 @@ pub trait ModuleRequiresDirective: crate::com::github::javaparser::ast::modules:
 }
 
 pub struct ModuleRequiresDirective {
+	base: crate::com::github::javaparser::ast::modules::module_directive::ModuleDirective,
 	modifiers: crate::com::github::javaparser::ast::node_list::NodeList,
 	name: crate::com::github::javaparser::ast::expr::name::Name,
 }

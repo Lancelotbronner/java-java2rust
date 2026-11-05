@@ -241,7 +241,9 @@ static TYPE_CLASS: java::lang::Class = java::lang::class_of::<Type>();
 /// Used for generating methods without checked exceptions, but allowing to selectively capture of XMLStreamException at
 /// higher levels.
 /// </p>
-struct RuntimeXMLStreamException;
+struct RuntimeXMLStreamException {
+	base: java::lang::RuntimeException,
+}
 
 impl RuntimeXMLStreamException {
 	pub fn new(cause: &javax::xml::stream::XMLStreamException) -> crate::com::github::javaparser::printer::xml_printer::RuntimeXMLStreamException {

@@ -8,7 +8,9 @@ use java::util::Optional;
 /// <li>`ALL_NODE_CLASSES` within the class `com.github.javaparser.generator.metamodel.MetaModelGenerator`.</li>
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
-pub struct BlockCommentMetaModel;
+pub struct BlockCommentMetaModel {
+	base: crate::com::github::javaparser::metamodel::comment_meta_model::CommentMetaModel,
+}
 
 impl BlockCommentMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::block_comment_meta_model::BlockCommentMetaModel {

@@ -1,7 +1,9 @@
 /// An exception class used for reporting runtime error conditions related to
 /// circuit breakers.
 /// @since 3.5
-pub struct CircuitBreakingException;
+pub struct CircuitBreakingException {
+	base: java::lang::RuntimeException,
+}
 
 impl CircuitBreakingException {
 	const serialVersionUID: i64 = 1408176654686913340;

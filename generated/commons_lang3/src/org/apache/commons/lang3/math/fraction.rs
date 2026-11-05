@@ -12,6 +12,7 @@ use java::util::Objects;
 /// </p>
 /// @since 2.0
 pub struct Fraction {
+	base: java::lang::Number,
 	numerator: i32,
 	denominator: i32,
 	hash_code: i32,

@@ -2563,6 +2563,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 }
 
 struct GeneratedJavaParser {
+	base: GeneratedJavaParserBase,
 	token_source: crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager,
 	jj_input_stream: crate::com::github::javaparser::simple_char_stream::SimpleCharStream,
 	token: crate::com::github::javaparser::token::Token,
@@ -22950,7 +22951,9 @@ static jj_la1_3: &[i32];
 
 static jj_la1_4: &[i32];
 
-struct LookaheadSuccess;
+struct LookaheadSuccess {
+	base: java::lang::IllegalStateException,
+}
 
 impl java::io::Serializable for LookaheadSuccess {}
 

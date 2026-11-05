@@ -2,8 +2,10 @@ package java2rust;
 
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
+import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.stmt.Statement;
+import com.github.javaparser.resolution.declarations.ResolvedClassDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import com.github.javaparser.symbolsolver.JavaSymbolSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.CombinedTypeSolver;
@@ -150,6 +152,34 @@ public final class JavaTranspiler {
 		//TODO: Also build id-to-module cache? for import resolution
 		for (RustJar jar : crates)
 			jar.preanalyze(this);
+		composeSupers();
+	}
+
+	/// D7: give every subclass its composed half (`struct A { base: B, … }`,
+	/// {@link BaseFieldInfo}), which is what both an inherited field read
+	/// ({@link RustVisitor.baseDepth}) and `super.<member>`
+	/// ({@link RustVisitor.visit(SuperExpr, Object)}) print through. It runs after every
+	/// crate is preanalyzed rather than inside {@link DeclVisitor}: while a subclass is visited,
+	/// a superclass declared later in the crate has no {@link RustItem} — let alone fields —
+	/// so the half was skipped there and the bodies read a field their struct never declared.
+	/// A registered class superclass always contributes a half, even one with no fields: an
+	/// inherited method is still called through it (`super.m()`). A superclass this run does not
+	/// print composes the assumed crate that owns it (D-JDK, cf. {@link TypeMapper.isJdk}).
+	private void composeSupers() {
+		for (RustItem item : registry.allItems()) {
+			if (!(item.java instanceof ClassOrInterfaceDeclaration d) || d.isInterface() || item.resolved == null)
+				continue;
+			RustItem first = TypeInfo.supers(item.resolved.asClass(), this).stream().findFirst().orElse(null);
+			if (first != null) {
+				item.fields.add(0, new BaseFieldInfo(first));
+				continue;
+			}
+			Optional<ResolvedClassDeclaration> sup = TypeInfo.superclass(item.resolved.asClass());
+			if (sup.isPresent()
+				&& !sup.get().getQualifiedName().equals("java.lang.Object")
+				&& typeMapper.isJdk(sup.get().getQualifiedName()))
+				item.fields.add(0, new BaseFieldInfo(sup.get().getQualifiedName()));
+		}
 	}
 
 	public void analyze() {

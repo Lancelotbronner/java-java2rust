@@ -387,6 +387,7 @@ static characteristics: java::util::Set = Collections::emptySet();
 /// Helps implement {@link Streams#of(Enumeration)}.
 /// @param <T> The element type.
 struct EnumerationSpliterator<T> {
+	base: java::util::Spliterators::AbstractSpliterator,
 	enumeration: java::util::Enumeration,
 }
 

@@ -30,6 +30,7 @@ pub trait BinaryExpr: crate::com::github::javaparser::ast::expr::expression::Exp
 }
 
 pub struct BinaryExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	left: crate::com::github::javaparser::ast::expr::expression::Expression,
 	right: crate::com::github::javaparser::ast::expr::expression::Expression,
 	operator: Operator,

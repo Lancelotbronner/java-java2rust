@@ -145,7 +145,7 @@ impl CommandLine {
 		CommandLine::new(command, factory, true);
 	}
 
-	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::CommandLine {
+	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::CommandLine {
 		self.factory = Assert::not_null(factory, "factory")?;
 		self.interpreter = Interpreter::new();
 		self.command_spec = CommandSpec::for_annotated_object(command, factory);
@@ -3679,6 +3679,7 @@ impl<R> crate::picocli::command_line::IExceptionHandler2 for DefaultExceptionHan
 /// Extends StringWriter to use ColorScheme. Allows separating
 /// exception messages from stack traces by intercepting write method.
 struct ColoredStackTraceWriter {
+	base: java::io::StringWriter,
 	color_scheme: crate::picocli::command_line::ColorScheme,
 }
 
@@ -5361,6 +5362,7 @@ pub trait ISetter {
 /// This class provides a case-aware Linked HashMap. Supports both case-sensitive and case-insensitive modes.
 /// @param <V> type of the value
 struct CaseAwareLinkedMap<K, V> {
+	base: java::util::AbstractMap,
 	target_map: java::util::LinkedHashMap,
 	key_map: java::util::HashMap,
 	key_set: java::util::Set,
@@ -5508,7 +5510,9 @@ impl<K, V> CaseAwareLinkedMap {
 
 impl<K, V> java::util::Map for CaseAwareLinkedMap<K, V> {}
 
-struct CaseAwareKeySet;
+struct CaseAwareKeySet {
+	base: java::util::AbstractSet,
+}
 
 impl CaseAwareKeySet {
 	pub fn contains(&self, o: &java::lang::Object) -> bool {
@@ -11934,7 +11938,7 @@ impl UnmatchedArgsBinding {
 		return UnmatchedArgsBinding::new(getter, null);
 	}
 
-	fn new(getter: &crate::picocli::command_line::IGetter, setter: &crate::picocli::command_line::ISetter) /* thrown(java.lang.Exception | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::UnmatchedArgsBinding {
+	fn new(getter: &crate::picocli::command_line::IGetter, setter: &crate::picocli::command_line::ISetter) /* thrown(java.lang.IllegalArgumentException | java.lang.Exception) */ -> crate::picocli::command_line::UnmatchedArgsBinding {
 		if getter == null && setter == null {
 			return Err(IllegalArgumentException::new("Getter and setter cannot both be null"));
 		}
@@ -12039,6 +12043,7 @@ impl UnmatchedArgsBinding {
 /// Command method parameter, similar to java.lang.reflect.Parameter (not available before Java 8).
 /// @since 4.0
 pub struct MethodParam {
+	base: java::lang::reflect::AccessibleObject,
 	method: java::lang::reflect::Method,
 	param_index: i32,
 	name: java::lang::String,
@@ -12515,7 +12520,7 @@ impl TypedMember {
 		return if crate::picocli::command_line::TypedMember::is_annotated(method) { TypedMember::new(method, scope, spec) } else { null };
 	}
 
-	fn new(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
 		self.scope = scope;
 		self.accessible = Assert::not_null(method, "method")?;
 		self.accessible.setAccessible(true);
@@ -12554,7 +12559,7 @@ impl TypedMember {
 		}
 	}
 
-	fn new(param: &crate::picocli::command_line::MethodParam, scope: &crate::picocli::command_line::IScope) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(param: &crate::picocli::command_line::MethodParam, scope: &crate::picocli::command_line::IScope) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
 		self.scope = scope;
 		self.accessible = Assert::not_null(param, "command method parameter")?;
 		self.accessible.setAccessible(true);
@@ -19813,7 +19818,9 @@ impl SortByShortestOptionNameAlphabetically {
 impl java::util::Comparator for SortByShortestOptionNameAlphabetically {}
 
 /// Sorts {@code OptionSpec} instances by their max arity first, then their min arity, then delegates to super class.
-struct SortByOptionArityAndNameAlphabetically;
+struct SortByOptionArityAndNameAlphabetically {
+	base: SortByShortestOptionNameAlphabetically,
+}
 
 impl SortByOptionArityAndNameAlphabetically {
 	pub fn compare(&self, o1: &crate::picocli::command_line::OptionSpec, o2: &crate::picocli::command_line::OptionSpec) -> i32 {
@@ -19963,7 +19970,7 @@ impl TextTable {
 		TextTable::new(&Help::default_color_scheme(ansi), columns);
 	}
 
-	fn new(color_scheme: &crate::picocli::command_line::ColorScheme, columns: &[crate::picocli::command_line::Column]) /* thrown(java.lang.NullPointerException | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::TextTable {
+	fn new(color_scheme: &crate::picocli::command_line::ColorScheme, columns: &[crate::picocli::command_line::Column]) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TextTable {
 		self.colorScheme = Assert::not_null(color_scheme, "ansi")?;
 		self.columns = Assert::not_null(columns, "columns")?.clone();
 		if columns.length == 0 {
@@ -21482,7 +21489,9 @@ impl CosineSimilarity {
 /// <img src="doc-files/class-diagram-exceptions.png" alt="Class Diagram of the Picocli Exceptions">
 /// </p>
 /// @since 2.0
-pub struct PicocliException;
+pub struct PicocliException {
+	base: java::lang::RuntimeException,
+}
 
 impl PicocliException {
 	const serialVersionUID: i64 = -2574128880125050818;
@@ -21500,7 +21509,9 @@ impl java::io::Serializable for PicocliException {}
 
 /// Exception indicating a problem during {@code CommandLine} initialization.
 /// @since 2.0
-pub struct InitializationException;
+pub struct InitializationException {
+	base: crate::picocli::command_line::PicocliException,
+}
 
 impl InitializationException {
 	const serialVersionUID: i64 = 8423014001666638895;
@@ -21521,6 +21532,7 @@ impl java::io::Serializable for InitializationException {}
 /// so that client code can tailor their handling for the specific command (print the command's usage help message, for example).
 /// @since 2.0
 pub struct ExecutionException {
+	base: crate::picocli::command_line::PicocliException,
 	command_line: crate::picocli::command_line::CommandLine,
 }
 
@@ -21547,7 +21559,9 @@ impl ExecutionException {
 impl java::io::Serializable for ExecutionException {}
 
 /// Exception thrown by {@link ITypeConverter} implementations to indicate a String could not be converted.
-pub struct TypeConversionException;
+pub struct TypeConversionException {
+	base: crate::picocli::command_line::PicocliException,
+}
 
 impl TypeConversionException {
 	const serialVersionUID: i64 = 4251973913816346114;
@@ -21561,6 +21575,7 @@ impl java::io::Serializable for TypeConversionException {}
 
 /// Exception indicating something went wrong while parsing command line options.
 pub struct ParameterException {
+	base: crate::picocli::command_line::PicocliException,
 	command_line: crate::picocli::command_line::CommandLine,
 	arg_spec: crate::picocli::command_line::ArgSpec = null,
 	value: java::lang::String = null,
@@ -21579,7 +21594,7 @@ impl ParameterException {
 		self.commandLine = Assert::not_null(command_line, "commandLine")?;
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, t: &java::lang::Throwable, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.NullPointerException | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::ParameterException {
+	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, t: &java::lang::Throwable, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::ParameterException {
 		PicocliException::new(msg, t);
 		self.commandLine = Assert::not_null(command_line, "commandLine")?;
 		if arg_spec == null && value == null {
@@ -21589,7 +21604,7 @@ impl ParameterException {
 		self.value = value;
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.NullPointerException | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::ParameterException {
+	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::ParameterException {
 		PicocliException::new(msg);
 		self.commandLine = Assert::not_null(command_line, "commandLine")?;
 		if arg_spec == null && value == null {
@@ -21677,7 +21692,9 @@ impl java::io::Serializable for MutuallyExclusiveArgsException {}
 
 /// Exception indicating that multiple named elements have incorrectly used the same name.
 /// @since 4.0
-pub struct DuplicateNameException;
+pub struct DuplicateNameException {
+	base: crate::picocli::command_line::InitializationException,
+}
 
 impl DuplicateNameException {
 	const serialVersionUID: i64 = -4126747467955626054;
@@ -21690,7 +21707,9 @@ impl DuplicateNameException {
 impl java::io::Serializable for DuplicateNameException {}
 
 /// Exception indicating that multiple fields have been annotated with the same Option name.
-pub struct DuplicateOptionAnnotationsException;
+pub struct DuplicateOptionAnnotationsException {
+	base: crate::picocli::command_line::DuplicateNameException,
+}
 
 impl DuplicateOptionAnnotationsException {
 	const serialVersionUID: i64 = -3355128012575075641;
@@ -21707,7 +21726,9 @@ impl DuplicateOptionAnnotationsException {
 impl java::io::Serializable for DuplicateOptionAnnotationsException {}
 
 /// Exception indicating that there was a gap in the indices of the fields annotated with {@link Parameters}.
-pub struct ParameterIndexGapException;
+pub struct ParameterIndexGapException {
+	base: crate::picocli::command_line::InitializationException,
+}
 
 impl ParameterIndexGapException {
 	const serialVersionUID: i64 = -1520981133257618319;

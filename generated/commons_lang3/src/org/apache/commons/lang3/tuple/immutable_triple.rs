@@ -12,6 +12,7 @@ use java::util::Objects;
 pub trait ImmutableTriple: crate::org::apache::commons::lang3::tuple::triple::Triple {}
 
 pub struct ImmutableTriple<L, M, R> {
+	base: crate::org::apache::commons::lang3::tuple::triple::Triple,
 	left: L,
 	middle: M,
 	right: R,

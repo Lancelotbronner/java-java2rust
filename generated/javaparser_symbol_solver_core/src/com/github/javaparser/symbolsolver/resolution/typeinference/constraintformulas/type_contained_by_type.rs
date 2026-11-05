@@ -12,6 +12,7 @@ pub trait TypeContainedByType: crate::com::github::javaparser::symbolsolver::res
 }
 
 pub struct TypeContainedByType {
+	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula,
 	s: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 }

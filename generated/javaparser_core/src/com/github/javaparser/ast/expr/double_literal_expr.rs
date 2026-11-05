@@ -22,7 +22,9 @@ pub trait DoubleLiteralExpr: crate::com::github::javaparser::ast::expr::literal_
 	fn set_double(&mut self, value: f64) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr;
 }
 
-pub struct DoubleLiteralExpr;
+pub struct DoubleLiteralExpr {
+	base: crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr,
+}
 
 impl crate::com::github::javaparser::ast::node::Node for DoubleLiteralExpr {
 	/// Called in every constructor for node specific code.

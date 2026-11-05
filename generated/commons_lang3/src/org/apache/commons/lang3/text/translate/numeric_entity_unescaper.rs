@@ -19,6 +19,7 @@ pub trait NumericEntityUnescaper: crate::org::apache::commons::lang3::text::tran
 }
 
 pub struct NumericEntityUnescaper {
+	base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator,
 	options: java::util::EnumSet,
 }
 

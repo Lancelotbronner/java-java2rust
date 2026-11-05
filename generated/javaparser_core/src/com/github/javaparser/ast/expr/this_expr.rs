@@ -33,6 +33,7 @@ pub trait ThisExpr: crate::com::github::javaparser::ast::expr::expression::Expre
 }
 
 pub struct ThisExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	type_name: crate::com::github::javaparser::ast::expr::name::Name,
 }
 

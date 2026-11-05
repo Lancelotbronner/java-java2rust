@@ -148,7 +148,8 @@ public class SuperThisTest {
 
 	// The optional type name of `<Type>.super.<member>` — an outer instance or an interface hop — is
 	// dropped, exactly as the outer instance of `outer.super(…)` is dropped by constructor delegation.
-	// (The missing `base` field is the separate composition gap tracked in NEXT.md.)
+	// (`Inner` composes no `base`: the half follows a declared superclass, which a nested
+	// class has none of, so that struct stays field-less.)
 	@Test
 	public void canDropTheTypeNameOfAQualifiedSuperCall() {
 		Java2Rust.assertConversion(
@@ -191,7 +192,9 @@ public class SuperThisTest {
 					}
 				}
 				""", """
-				pub struct Blown;
+				pub struct Blown {
+					base: java::lang::RuntimeException,
+				}
 
 				impl Blown {
 					fn new(message: &java::lang::String) -> crate::Blown {

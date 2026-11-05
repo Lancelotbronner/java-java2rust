@@ -25,6 +25,7 @@ pub trait ModifierValidator: crate::com::github::javaparser::ast::validator::vis
 }
 
 pub struct ModifierValidator {
+	base: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator,
 	interface_with_nothing_special: &[Keyword] = [Keyword::Public, Keyword::Protected, Keyword::Abstract, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp],
 	interface_with_static_and_default: &[Keyword] = [Keyword::Public, Keyword::Protected, Keyword::Abstract, Keyword::Static, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp, Keyword::Default],
 	interface_with_static_and_default_and_private: &[Keyword] = [Keyword::Public, Keyword::Protected, Keyword::Private, Keyword::Abstract, Keyword::Static, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp, Keyword::Default],

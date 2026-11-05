@@ -46,6 +46,7 @@ use java::util::TimeZone;
 /// </p>
 /// @since 2.0
 pub struct FastDateFormat {
+	base: java::text::Format,
 	printer: crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter,
 	parser: crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser,
 }

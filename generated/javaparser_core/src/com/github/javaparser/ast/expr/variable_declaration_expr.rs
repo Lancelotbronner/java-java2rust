@@ -41,6 +41,7 @@ pub trait VariableDeclarationExpr: crate::com::github::javaparser::ast::expr::ex
 }
 
 pub struct VariableDeclarationExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	modifiers: crate::com::github::javaparser::ast::node_list::NodeList,
 	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
 	variables: crate::com::github::javaparser::ast::node_list::NodeList,

@@ -13,7 +13,9 @@ use java::util::function::Consumer;
 /// @author Julio Vilmar Gesser
 pub trait ReferenceType: crate::com::github::javaparser::ast::r#type::r#type::Type {}
 
-pub struct ReferenceType;
+pub struct ReferenceType {
+	base: crate::com::github::javaparser::ast::r#type::r#type::Type,
+}
 
 impl crate::com::github::javaparser::ast::node::Node for ReferenceType {
 	/// Called in every constructor for node specific code.

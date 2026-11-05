@@ -57,6 +57,7 @@ pub trait MethodReferenceExpr: crate::com::github::javaparser::ast::expr::expres
 }
 
 pub struct MethodReferenceExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	scope: crate::com::github::javaparser::ast::expr::expression::Expression,
 	type_arguments: crate::com::github::javaparser::ast::node_list::NodeList,
 	identifier: java::lang::String,

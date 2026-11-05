@@ -51,7 +51,9 @@ pub trait IfStatementContext: crate::com::github::javaparser::symbolsolver::java
 	fn node_context_is_condition_of_if_stmt(&self, parent_context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> bool;
 }
 
-pub struct IfStatementContext;
+pub struct IfStatementContext {
+	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::statement_context::StatementContext,
+}
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::abstract_java_parser_context::AbstractJavaParserContext for IfStatementContext {
 	/// ///

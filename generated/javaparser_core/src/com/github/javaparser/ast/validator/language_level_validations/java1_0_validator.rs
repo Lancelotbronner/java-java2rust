@@ -18,6 +18,7 @@ use crate::com::github::javaparser::ast::validator::language_level_validations::
 
 /// This validator validates according to Java 1.0 syntax rules.
 pub struct Java1_0Validator {
+	base: crate::com::github::javaparser::ast::validator::validators::Validators,
 	modifiers_without_strictfp_and_default_and_static_interface_methods_and_private_interface_methods: crate::com::github::javaparser::ast::validator::validator::Validator,
 	no_assert_keyword: crate::com::github::javaparser::ast::validator::validator::Validator,
 	no_assert_identifer: crate::com::github::javaparser::ast::validator::validator::Validator,

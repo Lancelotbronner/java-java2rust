@@ -24,6 +24,7 @@ pub trait LocalRecordDeclarationStmt: crate::com::github::javaparser::ast::stmt:
 }
 
 pub struct LocalRecordDeclarationStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	record_declaration: crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration,
 }
 

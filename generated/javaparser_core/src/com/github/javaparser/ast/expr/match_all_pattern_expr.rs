@@ -28,6 +28,7 @@ pub trait MatchAllPatternExpr: crate::com::github::javaparser::ast::expr::compon
 }
 
 pub struct MatchAllPatternExpr {
+	base: crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr,
 	modifiers: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 

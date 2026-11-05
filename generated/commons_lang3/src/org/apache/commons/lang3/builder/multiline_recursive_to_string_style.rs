@@ -45,6 +45,7 @@ pub trait MultilineRecursiveToStringStyle: crate::org::apache::commons::lang3::b
 }
 
 pub struct MultilineRecursiveToStringStyle {
+	base: crate::org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle,
 	spaces: i32 = 2,
 }
 

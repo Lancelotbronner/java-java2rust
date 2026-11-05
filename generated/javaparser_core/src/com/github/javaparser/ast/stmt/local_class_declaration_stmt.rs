@@ -29,6 +29,7 @@ pub trait LocalClassDeclarationStmt: crate::com::github::javaparser::ast::stmt::
 }
 
 pub struct LocalClassDeclarationStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	class_declaration: crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration,
 }
 

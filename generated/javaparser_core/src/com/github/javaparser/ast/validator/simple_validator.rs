@@ -4,7 +4,9 @@ use java::util::function::Predicate;
 
 /// Runs a validator on all nodes of a certain type,
 /// and adds a problem for all nodes that pass a condition.
-pub struct SimpleValidator<N>;
+pub struct SimpleValidator<N> {
+	base: crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator,
+}
 
 impl<N> SimpleValidator {
 	pub fn new(r#type: &java::lang::Class, condition: &java::util::function::Predicate, problem_supplier: &java::util::function::BiConsumer) -> crate::com::github::javaparser::ast::validator::simple_validator::SimpleValidator {

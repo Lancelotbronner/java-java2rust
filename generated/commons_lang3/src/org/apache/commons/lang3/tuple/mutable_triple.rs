@@ -19,6 +19,7 @@ pub trait MutableTriple: crate::org::apache::commons::lang3::tuple::triple::Trip
 }
 
 pub struct MutableTriple<L, M, R> {
+	base: crate::org::apache::commons::lang3::tuple::triple::Triple,
 	left: L,
 	middle: M,
 	right: R,

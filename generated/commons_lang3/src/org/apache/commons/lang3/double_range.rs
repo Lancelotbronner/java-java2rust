@@ -5,7 +5,9 @@
 /// @since 3.13.0
 pub trait DoubleRange {}
 
-pub struct DoubleRange;
+pub struct DoubleRange {
+	base: crate::org::apache::commons::lang3::number_range::NumberRange,
+}
 
 impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
 	/// Checks whether the specified element occurs within this range.

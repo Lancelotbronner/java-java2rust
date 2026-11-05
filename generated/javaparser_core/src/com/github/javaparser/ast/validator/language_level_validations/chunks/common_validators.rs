@@ -10,7 +10,9 @@ use crate::com::github::javaparser::metamodel::NodeMetaModel;
 use crate::com::github::javaparser::metamodel::PropertyMetaModel;
 
 /// Contains validations that are valid for every Java version.
-pub struct CommonValidators;
+pub struct CommonValidators {
+	base: crate::com::github::javaparser::ast::validator::validators::Validators,
+}
 
 impl CommonValidators {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::chunks::common_validators::CommonValidators {

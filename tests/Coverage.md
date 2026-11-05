@@ -4,8 +4,30 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 32 test files, 179 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 32 test files, 182 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **182 run, 182 pass, 0 fail, 0 errors** — no regressions.
+The composed `base: <superclass>` half stopped depending on declaration order. `DeclVisitor` added `BaseFieldInfo` while
+visiting the *subclass*, gated on `!composed.fields.isEmpty()`, so a superclass declared later in the crate contributed no
+half at all while the printed bodies kept walking the hop — `self.base.x` in a struct that never declares `base`. `JavaTranspiler.composeSupers`
+adds it now, after **every** crate is preanalyzed, over `NameRegistry.allItems()`, at `fields.add(0, …)` so the half stays first,
+for every class with a class superclass: **a superclass with no fields still gets one** (an inherited method and `super.<member>`
+are reached through it — `struct B;` beside `struct A { base: B, }`), and a superclass this run never prints composes the assumed
+crate that owns it (D-JDK: `base: java::lang::RuntimeException` — the same crate `super(…)` delegation already calls). Interfaces
+and the implicit `java.lang.Object` superclass add nothing; the Object filter matters because javaparser resolves a bare `extends`
+to it, and unfiltered the pass composed `base: java::lang::Object` on **every** class. Four pins that had encoded the gap were
+re-pinned from measured output (`InheritanceTest` canConvertSubclassDeclaredBeforeItsSuperclass / canConvertClassWithDefaultMethods
+/ canConvertClassWithStaticMethods and `SuperThisTest` canPrintConstructorDelegationAsANewCall — each `struct X;` -> `struct X {
+base: <Super>, }`), three added: canReachAnInheritedMemberOfASuperclassDeclaredLater (a `self.base.x` read in the subclass
+declared first), canComposeABaseFieldForASuperclassWithoutFields, canComposeABaseFieldFromTheAssumedJdkCrate. `cli.Main tests tests`
+167 -> **170 valid / 4 invalid** (the same 4 `PatternSwitchTest` previews). Corpus: `base:` lines 193 -> **533**, 219 files read
+`self.base` and only **2** lack the field (119 on this word-boundary count, the 120 NEXT quoted counted a `self.baseType` prefix)
+— `str_tokenizer.rs:299` `super.clone()` in a class with no `extends` clause and `control_flow_logic.rs:268` inside an anonymous
+class, both now tracked as findings below. 313 `.rs` files differ, 730 insertions / 239 deletions (commons_lang3 63 files,
+javaparser_core 197, symbol_solver 45, picocli 1, `java_java2rust` 7); `stderr.log` 1,443 -> **1,442** with the ambiguous pair down to
+1,005 / 237 (from 1,007 / 239) and `no package` 103 -> **104** — that +1 is this change’s own `BaseFieldInfo` import line — and `ArrayUtils::clone(`
+flat at 46; a second launch of the same code through the `tests`-free direct recipe also landed at 1,442 (34 one-sided lines each
+way), so the −1 line is drift, not the fix.
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **179 run, 179 pass, 0 fail, 0 errors** — no regressions.
 `super.<member>` stopped printing the Rust keyword: `RustVisitor.visit(SuperExpr)` prints `self.base`, so a super call and
 a super field read both go through the D7 composed field — `super.m()` -> `self.base.m()`, `super.x` -> `self.base.x`.
@@ -63,7 +85,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | File | Tests | Focus |
 |---|---|---|
 | `ForTest.java` | 12 | control-flow loops (for, foreach, while, do-while, infinite, break/continue, labeled continue, do-while+break) |
-| `InheritanceTest.java` | 12 | extends / constructors (+ `super`/`this` delegation) / static / default methods / implements / interface default+private / analysis order of `impl <super> for <sub>` signatures |
+| `InheritanceTest.java` | 15 | extends (+ `base` half for a superclass declared later, without fields, or in the assumed JDK crate) / constructors (+ `super`/`this` delegation) / static / default methods / implements / interface default+private / analysis order of `impl <super> for <sub>` signatures |
 | `ExpressionTest.java` | 11 | operators (binary, comparison, logical, string concat, unary, assignment, bitwise, precedence/short-circuit) + an increment in expression position |
 | `EnumTest.java` | 7 | enums (simple, values, nested, methods, abstract+implements, implements multiple, values()/valueOf()) |
 | `ExceptionTest.java` | 11 | exceptions (try/catch, throw, multi-catch `A|B`+finally, nested try, try-with-resources single/multiple, `AutoCloseable` local, checked/unchecked, a catch arm's runtime type filter) |

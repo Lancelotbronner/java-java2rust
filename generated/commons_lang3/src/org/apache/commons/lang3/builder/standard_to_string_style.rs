@@ -11,7 +11,9 @@ use java::util::Map;
 /// @since 1.0
 pub trait StandardToStringStyle: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle {}
 
-pub struct StandardToStringStyle;
+pub struct StandardToStringStyle {
+	base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
+}
 
 impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle for StandardToStringStyle {
 	/// Appends to the {@code toString} a {@code boolean} value.

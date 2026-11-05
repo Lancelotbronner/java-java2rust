@@ -74,6 +74,7 @@ pub trait BodyDeclaration: crate::com::github::javaparser::ast::node::Node {
 }
 
 pub struct BodyDeclaration<T> {
+	base: crate::com::github::javaparser::ast::node::Node,
 	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 

@@ -32,6 +32,7 @@ pub trait AssignExpr: crate::com::github::javaparser::ast::expr::expression::Exp
 }
 
 pub struct AssignExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	target: crate::com::github::javaparser::ast::expr::expression::Expression,
 	value: crate::com::github::javaparser::ast::expr::expression::Expression,
 	operator: Operator,

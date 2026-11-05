@@ -65,6 +65,7 @@ pub trait MethodCallExpr: crate::com::github::javaparser::ast::expr::expression:
 }
 
 pub struct MethodCallExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	scope: crate::com::github::javaparser::ast::expr::expression::Expression,
 	type_arguments: crate::com::github::javaparser::ast::node_list::NodeList,
 	name: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,

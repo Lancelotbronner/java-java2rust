@@ -1,6 +1,8 @@
 /// Unchecked {@link InterruptedException}.
 /// @since 3.13.0
-pub struct UncheckedInterruptedException;
+pub struct UncheckedInterruptedException {
+	base: crate::org::apache::commons::lang3::exception::unchecked_exception::UncheckedException,
+}
 
 impl UncheckedInterruptedException {
 	const serialVersionUID: i64 = 1;

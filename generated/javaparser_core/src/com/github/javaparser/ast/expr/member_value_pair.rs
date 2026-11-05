@@ -24,6 +24,7 @@ pub trait MemberValuePair: crate::com::github::javaparser::ast::node::Node {
 }
 
 pub struct MemberValuePair {
+	base: crate::com::github::javaparser::ast::node::Node,
 	name: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,
 	value: crate::com::github::javaparser::ast::expr::expression::Expression,
 }

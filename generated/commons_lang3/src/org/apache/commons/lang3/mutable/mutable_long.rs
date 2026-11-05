@@ -11,6 +11,7 @@ use java::util::concurrent::atomic::AtomicLong;
 /// @see AtomicLong
 /// @since 2.1
 pub struct MutableLong {
+	base: java::lang::Number,
 	value: i64,
 }
 

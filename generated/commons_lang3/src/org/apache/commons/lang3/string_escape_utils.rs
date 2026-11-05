@@ -345,7 +345,9 @@ pub static UNESCAPE_XML: crate::org::apache::commons::lang3::text::translate::ch
 
 pub static UNESCAPE_CSV: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator = CsvUnescaper::new();
 
-struct CsvEscaper;
+struct CsvEscaper {
+	base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator,
+}
 
 impl CsvEscaper {
 	const CSV_DELIMITER: u16 = ',';
@@ -371,7 +373,9 @@ static CSV_QUOTE_STR: java::lang::String = String::valueOf(CSV_QUOTE);
 
 static CSV_SEARCH_CHARS: &[u16] = [CSV_DELIMITER, CSV_QUOTE, crate::org::apache::commons::lang3::char_utils::CharUtils::CR, crate::org::apache::commons::lang3::char_utils::CharUtils::LF];
 
-struct CsvUnescaper;
+struct CsvUnescaper {
+	base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator,
+}
 
 impl CsvUnescaper {
 	const CSV_DELIMITER: u16 = ',';

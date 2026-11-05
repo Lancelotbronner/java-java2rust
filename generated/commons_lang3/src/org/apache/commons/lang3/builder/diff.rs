@@ -26,6 +26,7 @@ pub trait Diff: crate::org::apache::commons::lang3::tuple::pair::Pair {
 }
 
 pub struct Diff<T> {
+	base: crate::org::apache::commons::lang3::tuple::pair::Pair,
 	r#type: java::lang::reflect::Type,
 	field_name: java::lang::String,
 }

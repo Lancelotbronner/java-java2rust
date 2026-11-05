@@ -18,7 +18,9 @@ pub trait BinaryExprContext: crate::com::github::javaparser::symbolsolver::javap
 	fn type_pattern_exprs_exposed_to_child_by_or(&self, child: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::util::List;
 }
 
-pub struct BinaryExprContext;
+pub struct BinaryExprContext {
+	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::expression_context::ExpressionContext,
+}
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::abstract_java_parser_context::AbstractJavaParserContext for BinaryExprContext {
 	/// ///

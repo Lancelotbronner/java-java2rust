@@ -1,26 +1,6 @@
 # Next Tasks
 
 
-## Bug: the composed `base: <superclass>` field depends on declaration order
-
-`DeclVisitor` adds the synthetic `BaseFieldInfo` while visiting the *subclass*, gated on `!composed.fields.isEmpty()` — a
-superclass only contributes its fields once that item has been visited, so one declared *later* adds no `base` half even
-when it has fields, while the printed bodies keep walking through one. Probed (`JavaTranspiler.transpile(String, JAVA_25)`):
-`class A extends B { int m2() { return super.m() + this.x; } }` written before `class B { int x = 1; int m() { return 1; } }`
-prints `struct A;` beside `fn m2(&self) -> i32 { self.base.m() + self.base.x }`, and still declares `trait A: B`.
-
-- Corpus (this run’s `generated/`): 220 files read `self.base` while only 193 `base:` fields are declared tree-wide, and
-  **120** of the 220 declare none — `generated/commons_lang3/src/org/apache/commons/lang3/double_range.rs:8`
-  `pub struct DoubleRange;` beside `:81` `fn fit(&self, element: f64) -> f64 { self.base.fit(element).doubleValue() }`, and
-  `range.rs:18` reaching `self.base.base.comparator` through two hops. Before this item 104 of 203 readers lacked the field;
-  the super lowering added 17 readers, 16 of which lack it.
-- A JDK supertype never composes at all: `TypeMapper.isJdk` leaves `class E extends Exception` without a registered `RustItem`,
-  so `struct E;` gets no half even in declaration order and an inherited JDK member has nothing to route through. Decide
-  whether the assumed `java` crate’s structs own those fields or such a read keeps a `/* Java … */` comment.
-- Nothing warns: `self.base` is a plain expression to rustfmt, so only `rustc --edition 2021` reports the missing field. Pin
-  the ordering case (and a JDK-super case) with `rustc`, as the array item learned; count the gap with a pass over
-  `generated/**/*.rs` comparing each file’s `self.base` reads against its `^\s*base: ` lines.
-
 ## Bug: a constructor body still assembles its value through `self`
 
 `ConstructorInfo.render` keeps its TODO — body should start with `let mut self = MyType {}` and end with `self` — so
@@ -320,3 +300,26 @@ to the shape rustc treats as the intended one.
   chain in `DeclVisitor.onSelf`): adding a node kind there changes *signatures* in this repo’s own crate — `analyze_types`
   went `&self` → `&mut self` in `rust_jar.rs` and `rust_package.rs` — so a `selfCalls` change shows up in the corpus diff
   as churn unrelated to the expression that was printed, and reads as `&mut self` propagation rather than a regression.
+
+## Finding: a write through `self.base.` decides mutability from declaration order
+
+`DeclVisitor.reachableField` resolves an inherited field through `TypeInfo.supers` *during preanalysis*, so a write to a
+superclass field declared later names no reachable field and the enclosing method keeps `&self` — while the printed body
+still walks the hop, because `RustVisitor.baseDepth` reads that same list at print time, when it is complete. Probed through
+`JavaTranspiler.transpile(String, JAVA_25)`: `class B extends A { void n() { x = 1; } }` written before `class A { int x; }`
+prints `fn n(&self) { self.base.x = 1 }`, the same source with `class A` first prints `fn n(&mut self) …`. An assignment through
+`super.` (`super.x = 1`) prints `&self` on either order too: `DeclVisitor.onSelf` classifies a `SuperExpr` *receiver of a
+call*, not an assignment target. rustc rejects the result — `error[E0594]: cannot assign to `self.base.x`, which is behind
+a `&` reference` — while rustfmt, being only a parser, accepts it. Fix shape: run that receiver classification after
+`composeSupers` too (the phase-order trap twice), and teach `onSelf` that assigning through `self.base` / `super.` mutates
+the instance.
+## Finding: two shapes still print `self.base.` on a struct that composes no half
+
+After `composeSupers`, 219 corpus files read `self.base` and **2** declare no `base` field: `str_tokenizer.rs:299` reads
+`self.base.clone()` inside `fn clone_reset(&self)` of a class with **no `extends` clause** — its implicit superclass is
+`java.lang.Object`, which `composeSupers` filters out, the same class of site the constructor-delegation fix found at
+`unicode_escape_processing_provider.rs` where `super()` printed nothing — and `control_flow_logic.rs:268`/`:272` read
+`self.base.visit(n, arg)` inside `struct Anon_2`, an **anonymous class**: its `RustItem` holds an `ObjectCreationExpr`, which
+`composeSupers` skips because it only handles `ClassOrInterfaceDeclaration`. Both want one decision: an interface default hop
+(`I.super.m()`) and an implicit-`Object` `super.` have no composed half to reach, so either such a call keeps a `/* Java …
+*/` comment or the superclass the assumed crate owns gets a field, as a JDK superclass now does.

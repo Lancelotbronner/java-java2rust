@@ -7,7 +7,9 @@ use java::io::Writer;
 /// UnicodeUnpairedSurrogateRemover</a>.
 pub trait UnicodeUnpairedSurrogateRemover: crate::org::apache::commons::lang3::text::translate::code_point_translator::CodePointTranslator {}
 
-pub struct UnicodeUnpairedSurrogateRemover;
+pub struct UnicodeUnpairedSurrogateRemover {
+	base: crate::org::apache::commons::lang3::text::translate::code_point_translator::CodePointTranslator,
+}
 
 impl crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for UnicodeUnpairedSurrogateRemover {
 	/// Implements translate that throws out unpaired surrogates.

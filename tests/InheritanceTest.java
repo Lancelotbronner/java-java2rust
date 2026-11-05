@@ -4,7 +4,12 @@ public class InheritanceTest {
 
 	// Output decision: a subclass composes its superclass as a `base` field
 	// (`struct B { base: A, … }`); inherited fields are reached through
-	// `self.base.` instead of being flattened into the subclass struct.
+	// `self.base.` instead of being flattened into the subclass struct. Every class
+	// with a class superclass composes one, even a superclass that has no fields of
+	// its own — an inherited method and `super.<member>` are called through that half
+	// too — and a superclass this run never prints composes the assumed crate that
+	// owns it (D-JDK: `base: java::lang::RuntimeException`). The half is added after
+	// every crate is preanalyzed, so a subclass may be declared before its superclass.
 
 	@Test
 	public void canConvertClassWithExtends() {
@@ -57,7 +62,9 @@ public class InheritanceTest {
 				fn m() {}
 			}
 
-			struct B;
+			struct B {
+				base: A,
+			}
 
 			impl B {
 				fn n() {}
@@ -68,7 +75,9 @@ public class InheritanceTest {
 
 	// Analysis order: an `impl <super> for <sub>` block re-prints the superclass
 	// signatures, so they must already be analyzed when the subclass is declared first —
-	// an unanalyzed signature prints `null` for its parameters and return type.
+	// an unanalyzed signature prints `null` for its parameters and return type. The
+	// subclass's composed `base` half comes from the same after-preanalysis pass, so
+	// declaring the subclass first no longer leaves a body reading an undeclared field.
 	@Test
 	public void canConvertSubclassDeclaredBeforeItsSuperclass() {
 		String java = """
@@ -80,7 +89,9 @@ public class InheritanceTest {
 				fn g(&self);
 			}
 
-			struct B;
+			struct B {
+				base: A,
+			}
 
 			impl A for B {
 				fn f(&self, x: i32) -> i32 { x }
@@ -127,7 +138,9 @@ public class InheritanceTest {
 				fn g(&self);
 			}
 
-			struct B;
+			struct B {
+				base: A,
+			}
 
 			impl A for B {
 				fn f(&self) {}
@@ -389,6 +402,107 @@ public class InheritanceTest {
 			}
 		}
 		""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// Declaration order: both the composed half and the inherited-member lookup run
+	// after every crate is preanalyzed, so a subclass declared before its superclass
+	// reads its inherited field instead of one its struct never declared.
+	@Test
+	public void canReachAnInheritedMemberOfASuperclassDeclaredLater() {
+		String java = """
+			class B extends A { int m2() { return m() + x; } }
+			class A { int x = 1; int m() { return 1; } }
+			""";
+		String expected = """
+			trait B: A {
+				fn m2(&self) -> i32;
+			}
+
+			struct B {
+				base: A,
+			}
+
+			impl A for B {
+				fn m(&self) -> i32 { 1 }
+			}
+
+			impl B for B {
+				fn m2(&self) -> i32 { self.m() + self.base.x }
+			}
+
+			trait A {
+				fn m(&self) -> i32;
+			}
+
+			struct A {
+				x: i32 = 1,
+			}
+
+			impl A for A {
+				fn m(&self) -> i32 { 1 }
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canComposeABaseFieldForASuperclassWithoutFields() {
+		String java = """
+			class B { int m() { return 1; } }
+			class A extends B { void n() { super.m(); } }
+			""";
+		String expected = """
+			trait B {
+				fn m(&self) -> i32;
+			}
+
+			struct B;
+
+			impl B for B {
+				fn m(&self) -> i32 { 1 }
+			}
+
+			trait A: B {
+				fn n(&self);
+			}
+
+			struct A {
+				base: B,
+			}
+
+			impl B for A {
+				fn m(&self) -> i32 { 1 }
+			}
+
+			impl A for A {
+				fn n(&self) { self.base.m() }
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// D-JDK: the JDK is never transpiled, a `java` crate mirroring it is assumed, so
+	// a JDK superclass composes that crate’s own type — the same crate a `super(…)`
+	// delegation already calls (`RuntimeException::new(…)`).
+	@Test
+	public void canComposeABaseFieldFromTheAssumedJdkCrate() {
+		String java = """
+			class E extends RuntimeException { void n() { super.printStackTrace(); } }
+			""";
+		String expected = """
+			struct E {
+				base: java::lang::RuntimeException,
+			}
+
+			impl E {
+				fn n(&self) {
+					self.base.printStackTrace();
+				}
+			}
+
+			impl java::io::Serializable for E {}
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

@@ -25,6 +25,7 @@ pub trait ExpressionStmt: crate::com::github::javaparser::ast::stmt::statement::
 }
 
 pub struct ExpressionStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	expression: crate::com::github::javaparser::ast::expr::expression::Expression,
 }
 

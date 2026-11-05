@@ -33,6 +33,7 @@ pub trait EnumDeclaration: crate::com::github::javaparser::ast::body::type_decla
 }
 
 pub struct EnumDeclaration {
+	base: crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration,
 	implemented_types: crate::com::github::javaparser::ast::node_list::NodeList,
 	entries: crate::com::github::javaparser::ast::node_list::NodeList,
 }

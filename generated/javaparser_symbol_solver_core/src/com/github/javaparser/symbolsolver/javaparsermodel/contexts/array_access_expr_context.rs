@@ -48,7 +48,9 @@ use javaparser_core::com::github::javaparser::resolution::model::SymbolReference
 /// @author Roger Howell
 pub trait ArrayAccessExprContext: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::expression_context::ExpressionContext {}
 
-pub struct ArrayAccessExprContext;
+pub struct ArrayAccessExprContext {
+	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::expression_context::ExpressionContext,
+}
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::abstract_java_parser_context::AbstractJavaParserContext for ArrayAccessExprContext {
 	/// ///

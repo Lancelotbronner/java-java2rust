@@ -5,6 +5,7 @@ use java::util::List;
 
 /// Thrown when parsing problems occur during parsing with the static methods on JavaParser.
 pub struct ParseProblemException {
+	base: java::lang::RuntimeException,
 	problems: java::util::List,
 }
 

@@ -9,6 +9,7 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ImportDeclarationMetaModel {
+	base: crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel,
 	is_asterisk_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 	is_module_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 	is_static_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,

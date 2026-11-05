@@ -14,6 +14,7 @@ pub trait ChildTextElement: crate::com::github::javaparser::printer::lexicalpres
 }
 
 pub struct ChildTextElement {
+	base: crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement,
 	child: crate::com::github::javaparser::ast::node::Node,
 }
 

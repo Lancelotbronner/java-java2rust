@@ -40,7 +40,7 @@ pub struct SourceRoot {
 }
 
 impl SourceRoot {
-	pub fn new(root: &java::nio::file::Path) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+	pub fn new(root: &java::nio::file::Path) /* thrown(java.lang.IllegalArgumentException | java.lang.AssertionError) */ -> crate::com::github::javaparser::utils::source_root::SourceRoot {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(root)?;
 		if !Files::isDirectory(root) {
 			return Err(IllegalArgumentException::new("Only directories are allowed as root path: " + root));
@@ -504,6 +504,7 @@ impl Anon_2 {
 /// path and file attributes. Any shared resources accessed in a {@link VisitFileCallback} should be made
 /// thread-safe.
 struct ParallelParse {
+	base: java::util::concurrent::RecursiveAction,
 	root: crate::com::github::javaparser::utils::source_root::SourceRoot,
 	callback: crate::com::github::javaparser::utils::source_root::VisitFileCallback,
 }

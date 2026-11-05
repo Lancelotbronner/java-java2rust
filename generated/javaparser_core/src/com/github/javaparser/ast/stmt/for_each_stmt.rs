@@ -51,6 +51,7 @@ pub trait ForEachStmt: crate::com::github::javaparser::ast::stmt::statement::Sta
 }
 
 pub struct ForEachStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	variable: crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr,
 	iterable: crate::com::github::javaparser::ast::expr::expression::Expression,
 	body: crate::com::github::javaparser::ast::stmt::statement::Statement,

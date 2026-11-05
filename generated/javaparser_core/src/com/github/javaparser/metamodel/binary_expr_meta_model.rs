@@ -9,6 +9,7 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct BinaryExprMetaModel {
+	base: crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel,
 	left_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 	operator_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 	right_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,

@@ -2424,6 +2424,7 @@ impl crate::org::apache::commons::lang3::builder::builder::Builder for StrBuilde
 
 /// Inner class to allow StrBuilder to operate as a reader.
 struct StrBuilderReader {
+	base: java::io::Reader,
 	pos: i32,
 	mark: i32,
 }
@@ -2502,7 +2503,9 @@ impl java::io::Closeable for StrBuilderReader {}
 impl java::lang::AutoCloseable for StrBuilderReader {}
 
 /// Inner class to allow StrBuilder to operate as a tokenizer.
-struct StrBuilderTokenizer;
+struct StrBuilderTokenizer {
+	base: crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer,
+}
 
 impl StrBuilderTokenizer {
 	fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilderTokenizer {}
@@ -2532,7 +2535,9 @@ impl java::util::Iterator for StrBuilderTokenizer {}
 impl java::lang::Cloneable for StrBuilderTokenizer {}
 
 /// Inner class to allow StrBuilder to operate as a writer.
-struct StrBuilderWriter;
+struct StrBuilderWriter {
+	base: java::io::Writer,
+}
 
 impl StrBuilderWriter {
 	fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilderWriter {}

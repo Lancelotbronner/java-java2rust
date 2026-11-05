@@ -377,7 +377,9 @@ pub static NODE_TEXT_DATA: crate::com::github::javaparser::ast::data_key::DataKe
 
 static LEXICAL_DIFFERENCE_CALCULATOR: crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::LexicalDifferenceCalculator = LexicalDifferenceCalculator::new();
 
-struct Observer;
+struct Observer {
+	base: crate::com::github::javaparser::ast::observer::propagating_ast_observer::PropagatingAstObserver,
+}
 
 impl Observer {
 	pub fn concrete_property_change(&self, observed_node: &crate::com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.NullPointerException | java.lang.UnsupportedOperationException) */ {

@@ -21,7 +21,9 @@ pub trait AbstractClassDeclaration: crate::com::github::javaparser::symbolsolver
 	fn object(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
 }
 
-pub struct AbstractClassDeclaration;
+pub struct AbstractClassDeclaration {
+	base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration,
+}
 
 impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration for AbstractClassDeclaration {
 	/*

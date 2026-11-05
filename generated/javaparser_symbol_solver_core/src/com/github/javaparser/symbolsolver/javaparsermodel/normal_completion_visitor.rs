@@ -42,7 +42,9 @@ pub trait NormalCompletionVisitor: crate::com::github::javaparser::ast::visitor:
 	fn switch_rule_completes_normally(&self, switch_entry: &javaparser_core::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry, unused: &java::lang::Void) -> bool;
 }
 
-pub struct NormalCompletionVisitor;
+pub struct NormalCompletionVisitor {
+	base: crate::com::github::javaparser::ast::visitor::generic_visitor_with_defaults::GenericVisitorWithDefaults,
+}
 
 impl crate::com::github::javaparser::ast::visitor::generic_visitor_with_defaults::GenericVisitorWithDefaults for NormalCompletionVisitor {
 	fn default_action(&self, n: &javaparser_core::com::github::javaparser::ast::node::Node, unused: &java::lang::Void) -> java::lang::Boolean { true }

@@ -26,6 +26,7 @@ pub trait ArrayInitializerExpr: crate::com::github::javaparser::ast::expr::expre
 }
 
 pub struct ArrayInitializerExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	values: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 

@@ -531,7 +531,9 @@ enum State {
 
 /// Stores a split as a label and duration.
 /// @since 3.20.0
-pub struct Split;
+pub struct Split {
+	base: crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair,
+}
 
 impl Split {
 	pub fn new(label: &java::lang::String, duration: &java::time::Duration) -> crate::org::apache::commons::lang3::time::stop_watch::Split {

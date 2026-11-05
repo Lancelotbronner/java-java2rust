@@ -10,7 +10,9 @@ use java::util::List;
 
 pub trait DoStatementContext: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::statement_context::StatementContext {}
 
-pub struct DoStatementContext;
+pub struct DoStatementContext {
+	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::statement_context::StatementContext,
+}
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::abstract_java_parser_context::AbstractJavaParserContext for DoStatementContext {
 	/// ///

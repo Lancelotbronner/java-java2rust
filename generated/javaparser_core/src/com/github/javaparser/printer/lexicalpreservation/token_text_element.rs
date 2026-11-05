@@ -16,6 +16,7 @@ pub trait TokenTextElement: crate::com::github::javaparser::printer::lexicalpres
 }
 
 pub struct TokenTextElement {
+	base: crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement,
 	token: crate::com::github::javaparser::java_token::JavaToken,
 }
 

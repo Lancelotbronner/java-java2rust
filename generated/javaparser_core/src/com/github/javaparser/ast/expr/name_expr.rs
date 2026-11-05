@@ -38,6 +38,7 @@ pub trait NameExpr: crate::com::github::javaparser::ast::expr::expression::Expre
 }
 
 pub struct NameExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	name: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,
 }
 

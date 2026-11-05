@@ -6,7 +6,9 @@ use java::util;
 
 pub trait PatternVariableVisitor: crate::com::github::javaparser::ast::visitor::generic_visitor_with_defaults::GenericVisitorWithDefaults {}
 
-pub struct PatternVariableVisitor;
+pub struct PatternVariableVisitor {
+	base: crate::com::github::javaparser::ast::visitor::generic_visitor_with_defaults::GenericVisitorWithDefaults,
+}
 
 impl crate::com::github::javaparser::ast::visitor::generic_visitor_with_defaults::GenericVisitorWithDefaults for PatternVariableVisitor {
 	fn default_action(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult { PatternVariableResult::new() }

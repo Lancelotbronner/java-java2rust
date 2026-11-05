@@ -95,8 +95,10 @@ public class TypeInfo {
 		return list;
 	}
 
-	/// The direct superclass declaration (`java.lang.Object` may still match).
-	private static Optional<ResolvedClassDeclaration> superclass(ResolvedClassDeclaration c) {
+	/// The direct superclass declaration (`java.lang.Object` may still match). Shared
+	/// with {@link JavaTranspiler.composeSupers}, which needs it for a superclass this run
+	/// does not print at all (D-JDK: an assumed crate owns it).
+	static Optional<ResolvedClassDeclaration> superclass(ResolvedClassDeclaration c) {
 		return c.getSuperClass()
 			.flatMap(t -> t.getTypeDeclaration().map(d -> (ResolvedClassDeclaration) d))
 			.filter(d -> d instanceof ResolvedClassDeclaration);

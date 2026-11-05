@@ -96,6 +96,12 @@ impl NameRegistry {
 		return self.methods.values();
 	}
 
+	/// /// Every registered IR item, for passes that walk the whole type graph
+	/// /// (see {@link JavaTranspiler.composeSupers}).
+	pub fn all_items(&self) -> java::util::Collection {
+		return self.items.values();
+	}
+
 	/// /// The info for a method declaration, created (and stored on the node)
 	/// /// when the declaration was not visited by the preanalyze pass.
 	pub fn method(&self, decl: &javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> crate::java2rust::function_info::FunctionInfo {

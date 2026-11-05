@@ -22,7 +22,9 @@ pub trait BlockStmtContext: crate::com::github::javaparser::symbolsolver::javapa
 	fn type_pattern_exprs_exposed_to_child(&self, child: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::util::List;
 }
 
-pub struct BlockStmtContext;
+pub struct BlockStmtContext {
+	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::statement_context::StatementContext,
+}
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::abstract_java_parser_context::AbstractJavaParserContext for BlockStmtContext {
 	/// ///

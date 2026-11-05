@@ -1320,7 +1320,9 @@ static REGISTRY: java::lang::ThreadLocal = ThreadLocal::withInitial(WeakHashMap:
 /// <p>
 /// This is an inner class rather than using {@link StandardToStringStyle} to ensure its immutability.
 /// </p>
-struct DefaultToStringStyle;
+struct DefaultToStringStyle {
+	base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
+}
 
 impl DefaultToStringStyle {
 	const serialVersionUID: i64 = 1;
@@ -1342,7 +1344,9 @@ impl java::io::Serializable for DefaultToStringStyle {}
 /// </p>
 /// @since 3.4
 /// @see <a href="https://www.json.org/">json.org</a>
-struct JsonToStringStyle;
+struct JsonToStringStyle {
+	base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
+}
 
 impl JsonToStringStyle {
 	const serialVersionUID: i64 = 1;
@@ -1530,7 +1534,9 @@ impl java::io::Serializable for JsonToStringStyle {}
 /// <p>
 /// This is an inner class rather than using {@link StandardToStringStyle} to ensure its immutability.
 /// </p>
-struct MultiLineToStringStyle;
+struct MultiLineToStringStyle {
+	base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
+}
 
 impl MultiLineToStringStyle {
 	const serialVersionUID: i64 = 1;
@@ -1555,7 +1561,9 @@ impl java::io::Serializable for MultiLineToStringStyle {}
 /// <p>
 /// This is an inner class rather than using {@link StandardToStringStyle} to ensure its immutability.
 /// </p>
-struct NoClassNameToStringStyle;
+struct NoClassNameToStringStyle {
+	base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
+}
 
 impl NoClassNameToStringStyle {
 	const serialVersionUID: i64 = 1;
@@ -1578,7 +1586,9 @@ impl java::io::Serializable for NoClassNameToStringStyle {}
 /// <p>
 /// This is an inner class rather than using {@link StandardToStringStyle} to ensure its immutability.
 /// </p>
-struct NoFieldNameToStringStyle;
+struct NoFieldNameToStringStyle {
+	base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
+}
 
 impl NoFieldNameToStringStyle {
 	const serialVersionUID: i64 = 1;
@@ -1600,7 +1610,9 @@ impl java::io::Serializable for NoFieldNameToStringStyle {}
 /// <p>
 /// This is an inner class rather than using {@link StandardToStringStyle} to ensure its immutability.
 /// </p>
-struct ShortPrefixToStringStyle;
+struct ShortPrefixToStringStyle {
+	base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
+}
 
 impl ShortPrefixToStringStyle {
 	const serialVersionUID: i64 = 1;
@@ -1623,7 +1635,9 @@ impl java::io::Serializable for ShortPrefixToStringStyle {}
 /// <p>
 /// This is an inner class rather than using {@link StandardToStringStyle} to ensure its immutability.
 /// </p>
-struct SimpleToStringStyle;
+struct SimpleToStringStyle {
+	base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
+}
 
 impl SimpleToStringStyle {
 	const serialVersionUID: i64 = 1;

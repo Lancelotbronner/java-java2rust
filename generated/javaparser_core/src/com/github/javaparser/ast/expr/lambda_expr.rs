@@ -53,6 +53,7 @@ pub trait LambdaExpr: crate::com::github::javaparser::ast::expr::expression::Exp
 }
 
 pub struct LambdaExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	parameters: crate::com::github::javaparser::ast::node_list::NodeList,
 	is_enclosing_parameters: bool,
 	body: crate::com::github::javaparser::ast::stmt::statement::Statement,

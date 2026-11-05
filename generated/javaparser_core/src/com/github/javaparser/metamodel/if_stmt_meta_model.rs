@@ -9,6 +9,7 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct IfStmtMetaModel {
+	base: crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel,
 	condition_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 	else_stmt_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 	then_stmt_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,

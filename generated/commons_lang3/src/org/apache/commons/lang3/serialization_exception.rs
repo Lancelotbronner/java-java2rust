@@ -2,7 +2,9 @@
 /// <p>The original error is wrapped within this one.</p>
 /// <p>#NotThreadSafe# because Throwable is not thread-safe</p>
 /// @since 1.0
-pub struct SerializationException;
+pub struct SerializationException {
+	base: java::lang::RuntimeException,
+}
 
 impl SerializationException {
 	const serialVersionUID: i64 = 4029025366392702726;

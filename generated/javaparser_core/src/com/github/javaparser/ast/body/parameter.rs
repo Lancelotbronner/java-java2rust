@@ -56,6 +56,7 @@ pub trait Parameter: crate::com::github::javaparser::ast::node::Node {
 }
 
 pub struct Parameter {
+	base: crate::com::github::javaparser::ast::node::Node,
 	r#type: crate::com::github::javaparser::ast::r#type::r#type::Type,
 	is_var_args: bool,
 	var_args_annotations: crate::com::github::javaparser::ast::node_list::NodeList,

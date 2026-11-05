@@ -7,7 +7,9 @@ use java::util::concurrent::ExecutionException;
 /// {@link ExecutionException}, it wraps only checked exceptions. Runtime exceptions are thrown directly.
 /// </p>
 /// @since 3.0
-pub struct ConcurrentException;
+pub struct ConcurrentException {
+	base: java::lang::Exception,
+}
 
 impl ConcurrentException {
 	const serialVersionUID: i64 = 6622707671812226130;

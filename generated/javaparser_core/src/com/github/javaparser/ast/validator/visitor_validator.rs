@@ -8,7 +8,9 @@ pub trait VisitorValidator: crate::com::github::javaparser::ast::visitor::void_v
 	fn accept(&self, node: &crate::com::github::javaparser::ast::node::Node, problem_reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter);
 }
 
-pub struct VisitorValidator;
+pub struct VisitorValidator {
+	base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter,
+}
 
 impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for VisitorValidator {
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: A) {

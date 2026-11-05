@@ -16,6 +16,7 @@ pub trait TypeCompatibleWithType: crate::com::github::javaparser::symbolsolver::
 }
 
 pub struct TypeCompatibleWithType {
+	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula,
 	s: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,

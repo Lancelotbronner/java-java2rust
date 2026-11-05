@@ -20,7 +20,9 @@ pub trait BlockComment: crate::com::github::javaparser::ast::comments::comment::
 	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
 }
 
-pub struct BlockComment;
+pub struct BlockComment {
+	base: crate::com::github::javaparser::ast::comments::comment::Comment,
+}
 
 impl crate::com::github::javaparser::ast::node::Node for BlockComment {
 	/// Called in every constructor for node specific code.

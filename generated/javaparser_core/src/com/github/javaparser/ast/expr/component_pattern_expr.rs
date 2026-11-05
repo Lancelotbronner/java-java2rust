@@ -45,7 +45,9 @@ use java::util::function::Consumer;
 /// @see <a href="https://docs.oracle.com/javase/specs/jls/se11/html/jls-15.html#jls-15.20">https://docs.oracle.com/javase/specs/jls/se11/html/jls-15.html#jls-15.20</a>
 pub trait ComponentPatternExpr: crate::com::github::javaparser::ast::expr::expression::Expression {}
 
-pub struct ComponentPatternExpr;
+pub struct ComponentPatternExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
+}
 
 impl crate::com::github::javaparser::ast::node::Node for ComponentPatternExpr {
 	/// Called in every constructor for node specific code.

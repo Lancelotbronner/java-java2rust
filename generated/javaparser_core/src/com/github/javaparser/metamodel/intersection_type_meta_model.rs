@@ -9,6 +9,7 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct IntersectionTypeMetaModel {
+	base: crate::com::github::javaparser::metamodel::type_meta_model::TypeMetaModel,
 	elements_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
 }
 

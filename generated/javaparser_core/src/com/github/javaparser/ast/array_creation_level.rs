@@ -30,6 +30,7 @@ pub trait ArrayCreationLevel: crate::com::github::javaparser::ast::node::Node {
 }
 
 pub struct ArrayCreationLevel {
+	base: crate::com::github::javaparser::ast::node::Node,
 	dimension: crate::com::github::javaparser::ast::expr::expression::Expression,
 	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
 }

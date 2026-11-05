@@ -24,6 +24,7 @@ pub trait SimpleName: crate::com::github::javaparser::ast::node::Node {
 }
 
 pub struct SimpleName {
+	base: crate::com::github::javaparser::ast::node::Node,
 	identifier: java::lang::String,
 }
 

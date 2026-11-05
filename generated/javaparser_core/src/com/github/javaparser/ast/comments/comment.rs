@@ -66,6 +66,7 @@ pub trait Comment: crate::com::github::javaparser::ast::node::Node {
 }
 
 pub struct Comment {
+	base: crate::com::github::javaparser::ast::node::Node,
 	content: java::lang::String,
 	commented_node: crate::com::github::javaparser::ast::node::Node,
 }

@@ -42,6 +42,7 @@ pub trait BreakStmt: crate::com::github::javaparser::ast::stmt::statement::State
 }
 
 pub struct BreakStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	label: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,
 }
 

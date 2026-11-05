@@ -1016,6 +1016,7 @@ pub static CS: crate::org::apache::commons::lang3::strings::Strings = CsStrings:
 
 /// Builds {@link Strings} instances.
 pub struct Builder {
+	base: crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier,
 	ignore_case: bool,
 	null_is_less: bool,
 }
@@ -1049,7 +1050,9 @@ impl Builder {
 impl crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for Builder {}
 
 /// Case-insensitive extension.
-struct CiStrings;
+struct CiStrings {
+	base: crate::org::apache::commons::lang3::strings::Strings,
+}
 
 impl CiStrings {
 	fn new(null_is_less: bool) -> crate::org::apache::commons::lang3::strings::CiStrings {
@@ -1156,7 +1159,9 @@ impl CiStrings {
 }
 
 /// Case-sentive extension.
-struct CsStrings;
+struct CsStrings {
+	base: crate::org::apache::commons::lang3::strings::Strings,
+}
 
 impl CsStrings {
 	fn new(null_is_less: bool) -> crate::org::apache::commons::lang3::strings::CsStrings {

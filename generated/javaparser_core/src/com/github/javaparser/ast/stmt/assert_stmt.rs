@@ -32,6 +32,7 @@ pub trait AssertStmt: crate::com::github::javaparser::ast::stmt::statement::Stat
 }
 
 pub struct AssertStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	check: crate::com::github::javaparser::ast::expr::expression::Expression,
 	message: crate::com::github::javaparser::ast::expr::expression::Expression,
 }

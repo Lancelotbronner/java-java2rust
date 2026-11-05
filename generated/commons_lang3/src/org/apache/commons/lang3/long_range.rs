@@ -13,7 +13,9 @@ pub trait LongRange {
 	fn to_long_stream(&self) -> java::util::stream::LongStream;
 }
 
-pub struct LongRange;
+pub struct LongRange {
+	base: crate::org::apache::commons::lang3::number_range::NumberRange,
+}
 
 impl crate::org::apache::commons::lang3::range::Range for LongRange {
 	/// Checks whether the specified element occurs within this range.

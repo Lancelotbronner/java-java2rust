@@ -37,6 +37,7 @@ pub trait ReceiverParameter: crate::com::github::javaparser::ast::node::Node {
 }
 
 pub struct ReceiverParameter {
+	base: crate::com::github::javaparser::ast::node::Node,
 	r#type: crate::com::github::javaparser::ast::r#type::r#type::Type,
 	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
 	name: crate::com::github::javaparser::ast::expr::name::Name,

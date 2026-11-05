@@ -11,7 +11,9 @@ use java::util::function::Consumer;
 /// @author Julio Vilmar Gesser
 pub trait LiteralExpr: crate::com::github::javaparser::ast::expr::expression::Expression {}
 
-pub struct LiteralExpr;
+pub struct LiteralExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
+}
 
 impl crate::com::github::javaparser::ast::node::Node for LiteralExpr {
 	/// Called in every constructor for node specific code.

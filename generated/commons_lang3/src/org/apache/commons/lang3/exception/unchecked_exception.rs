@@ -3,7 +3,9 @@
 /// Subclasses should only be used to wrap checked exception.
 /// </p>
 /// @since 3.13.0
-pub struct UncheckedException;
+pub struct UncheckedException {
+	base: java::lang::RuntimeException,
+}
 
 impl UncheckedException {
 	const serialVersionUID: i64 = 1;

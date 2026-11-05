@@ -11,6 +11,7 @@ use java::util::HashSet;
 pub trait LookupTranslator: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {}
 
 pub struct LookupTranslator {
+	base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator,
 	lookup_map: java::util::HashMap,
 	prefix_set: java::util::HashSet,
 	shortest: i32,

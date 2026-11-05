@@ -28,6 +28,7 @@ pub trait ConditionalExpr: crate::com::github::javaparser::ast::expr::expression
 }
 
 pub struct ConditionalExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	condition: crate::com::github::javaparser::ast::expr::expression::Expression,
 	then_expr: crate::com::github::javaparser::ast::expr::expression::Expression,
 	else_expr: crate::com::github::javaparser::ast::expr::expression::Expression,

@@ -97,6 +97,7 @@ pub trait RecordDeclaration: crate::com::github::javaparser::ast::body::type_dec
 }
 
 pub struct RecordDeclaration {
+	base: crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration,
 	type_parameters: crate::com::github::javaparser::ast::node_list::NodeList,
 	implemented_types: crate::com::github::javaparser::ast::node_list::NodeList,
 	receiver_parameter: crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter,

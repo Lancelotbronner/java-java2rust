@@ -10,7 +10,9 @@ pub trait FalseBound: crate::com::github::javaparser::symbolsolver::resolution::
 	fn to_string(&self) -> java::lang::String;
 }
 
-pub struct FalseBound;
+pub struct FalseBound {
+	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound,
+}
 
 impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound for FalseBound {
 	fn is_satisfied(&self, inference_variable_substitution: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable_substitution::InferenceVariableSubstitution) -> bool { false }

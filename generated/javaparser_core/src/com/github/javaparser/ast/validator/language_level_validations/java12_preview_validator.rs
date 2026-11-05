@@ -1,6 +1,8 @@
 /// This validator validates according to Java 12 syntax rules -- including incubator/preview/second preview features.
 /// @see <a href="https://openjdk.java.net/projects/jdk/12/">https://openjdk.java.net/projects/jdk/12/</a>
-pub struct Java12PreviewValidator;
+pub struct Java12PreviewValidator {
+	base: crate::com::github::javaparser::ast::validator::language_level_validations::java12_validator::Java12Validator,
+}
 
 impl Java12PreviewValidator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java12_preview_validator::Java12PreviewValidator {

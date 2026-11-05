@@ -16,6 +16,7 @@ pub trait SubtypeOfBound: crate::com::github::javaparser::symbolsolver::resoluti
 }
 
 pub struct SubtypeOfBound {
+	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound,
 	s: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 }

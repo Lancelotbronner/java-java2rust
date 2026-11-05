@@ -9,7 +9,9 @@ use java::util::Optional;
 /// <li>`ALL_NODE_CLASSES` within the class `com.github.javaparser.generator.metamodel.MetaModelGenerator`.</li>
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
-pub struct LiteralExprMetaModel;
+pub struct LiteralExprMetaModel {
+	base: crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel,
+}
 
 impl LiteralExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::literal_expr_meta_model::LiteralExprMetaModel {

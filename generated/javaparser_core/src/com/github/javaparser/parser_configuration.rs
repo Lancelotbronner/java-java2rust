@@ -292,6 +292,7 @@ impl LanguageLevel {
 }
 
 struct UnicodeEscapeProcessor {
+	base: crate::com::github::javaparser::processor::Processor,
 	_unicode_decoder: crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider,
 }
 
@@ -317,6 +318,7 @@ impl UnicodeEscapeProcessor {
 }
 
 struct LineEndingProcessor {
+	base: crate::com::github::javaparser::processor::Processor,
 	_line_ending_processing_provider: crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider,
 }
 

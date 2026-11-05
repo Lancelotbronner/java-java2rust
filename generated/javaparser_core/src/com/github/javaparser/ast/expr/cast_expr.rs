@@ -28,6 +28,7 @@ pub trait CastExpr: crate::com::github::javaparser::ast::expr::expression::Expre
 }
 
 pub struct CastExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	r#type: crate::com::github::javaparser::ast::r#type::r#type::Type,
 	expression: crate::com::github::javaparser::ast::expr::expression::Expression,
 }

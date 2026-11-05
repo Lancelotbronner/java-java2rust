@@ -16,6 +16,7 @@ pub trait LiteralStringValueExpr: crate::com::github::javaparser::ast::expr::lit
 }
 
 pub struct LiteralStringValueExpr {
+	base: crate::com::github::javaparser::ast::expr::literal_expr::LiteralExpr,
 	value: java::lang::String,
 }
 

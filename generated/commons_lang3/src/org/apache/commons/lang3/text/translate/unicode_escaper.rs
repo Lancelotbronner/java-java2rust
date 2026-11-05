@@ -16,6 +16,7 @@ pub trait UnicodeEscaper: crate::org::apache::commons::lang3::text::translate::c
 }
 
 pub struct UnicodeEscaper {
+	base: crate::org::apache::commons::lang3::text::translate::code_point_translator::CodePointTranslator,
 	below: i32,
 	above: i32,
 	between: bool,

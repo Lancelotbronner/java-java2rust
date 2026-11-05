@@ -16,6 +16,7 @@ pub trait SameAsBound: crate::com::github::javaparser::symbolsolver::resolution:
 }
 
 pub struct SameAsBound {
+	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound,
 	s: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 }

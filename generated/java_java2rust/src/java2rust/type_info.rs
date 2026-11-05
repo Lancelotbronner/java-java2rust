@@ -83,7 +83,9 @@ impl TypeInfo {
 		return list;
 	}
 
-	/// /// The direct superclass declaration (`java.lang.Object` may still match).
+	/// /// The direct superclass declaration (`java.lang.Object` may still match). Shared
+	/// /// with {@link JavaTranspiler.composeSupers}, which needs it for a superclass this run
+	/// /// does not print at all (D-JDK: an assumed crate owns it).
 	fn superclass(c: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration) -> java::util::Optional {
 		return c.get_super_class().flatMap(|t| t.get_type_declaration().map(|d| d as ResolvedClassDeclaration)).filter(|d| java::lang::instance_of::<ResolvedClassDeclaration>(d));
 	}

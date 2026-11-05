@@ -3,7 +3,9 @@ use crate::org::apache::commons::lang3::exception::UncheckedException;
 
 /// Unchecked {@link TimeoutException}.
 /// @since 3.13.0
-pub struct UncheckedTimeoutException;
+pub struct UncheckedTimeoutException {
+	base: crate::org::apache::commons::lang3::exception::unchecked_exception::UncheckedException,
+}
 
 impl UncheckedTimeoutException {
 	const serialVersionUID: i64 = 1;

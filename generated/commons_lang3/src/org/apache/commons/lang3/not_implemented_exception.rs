@@ -17,6 +17,7 @@
 /// This class was originally added in Lang 2.0, but removed in 3.0.
 /// @since 3.2
 pub struct NotImplementedException {
+	base: java::lang::UnsupportedOperationException,
 	code: java::lang::String,
 }
 

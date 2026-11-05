@@ -14,6 +14,7 @@ pub trait TypeSameAsType: crate::com::github::javaparser::symbolsolver::resoluti
 }
 
 pub struct TypeSameAsType {
+	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula,
 	s: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 }

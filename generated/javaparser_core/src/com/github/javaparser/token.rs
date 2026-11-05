@@ -32,6 +32,7 @@ pub trait Token {
 }
 
 pub struct Token {
+	base: TokenBase,
 	kind: i32,
 	begin_line: i32,
 	begin_column: i32,

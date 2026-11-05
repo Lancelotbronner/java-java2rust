@@ -22,7 +22,7 @@ pub struct TypeInference {
 }
 
 impl TypeInference {
-	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.NullPointerException | com.github.javaparser.resolution.UnsolvedSymbolException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_inference::TypeInference {
+	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(com.github.javaparser.resolution.UnsolvedSymbolException | java.lang.NullPointerException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_inference::TypeInference {
 		if type_solver == null {
 			return Err(NullPointerException::new());
 		}

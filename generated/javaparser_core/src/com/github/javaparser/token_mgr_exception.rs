@@ -21,6 +21,7 @@
 
 /// Token Manager Error.
 pub struct TokenMgrException {
+	base: java::lang::RuntimeException,
 	error_code: i32,
 }
 

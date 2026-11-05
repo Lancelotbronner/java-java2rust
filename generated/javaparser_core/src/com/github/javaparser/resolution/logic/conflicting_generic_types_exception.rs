@@ -1,7 +1,9 @@
 use crate::com::github::javaparser::resolution::types::ResolvedType;
 
 /// @author Federico Tomassetti
-pub struct ConflictingGenericTypesException;
+pub struct ConflictingGenericTypesException {
+	base: java::lang::RuntimeException,
+}
 
 impl ConflictingGenericTypesException {
 	pub fn new(formal_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, actual_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::logic::conflicting_generic_types_exception::ConflictingGenericTypesException {

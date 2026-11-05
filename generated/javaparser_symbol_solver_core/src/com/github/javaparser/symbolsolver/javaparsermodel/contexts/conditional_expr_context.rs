@@ -15,7 +15,9 @@ pub trait ConditionalExprContext: crate::com::github::javaparser::symbolsolver::
 	fn type_pattern_exprs_exposed_to_child(&self, child: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::util::List;
 }
 
-pub struct ConditionalExprContext;
+pub struct ConditionalExprContext {
+	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::expression_context::ExpressionContext,
+}
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::abstract_java_parser_context::AbstractJavaParserContext for ConditionalExprContext {
 	/// ///

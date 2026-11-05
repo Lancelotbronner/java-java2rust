@@ -26,6 +26,7 @@ pub trait ModuleProvidesDirective: crate::com::github::javaparser::ast::modules:
 }
 
 pub struct ModuleProvidesDirective {
+	base: crate::com::github::javaparser::ast::modules::module_directive::ModuleDirective,
 	name: crate::com::github::javaparser::ast::expr::name::Name,
 	with: crate::com::github::javaparser::ast::node_list::NodeList,
 }

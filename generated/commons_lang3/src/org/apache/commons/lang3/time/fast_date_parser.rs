@@ -432,6 +432,7 @@ static MILLISECOND_STRATEGY: crate::org::apache::commons::lang3::time::fast_date
 
 /// A strategy that handles a text field in the parsing pattern
 struct CaseInsensitiveTextStrategy {
+	base: PatternStrategy,
 	field: i32,
 	locale: java::util::Locale,
 	l_key_values: java::util::Map,
@@ -472,6 +473,7 @@ impl CaseInsensitiveTextStrategy {
 
 /// A strategy that copies the static or quoted field in the parsing pattern
 struct CopyQuotedStrategy {
+	base: Strategy,
 	format_field: java::lang::String,
 }
 
@@ -508,7 +510,9 @@ impl CopyQuotedStrategy {
 	}
 }
 
-struct ISO8601TimeZoneStrategy;
+struct ISO8601TimeZoneStrategy {
+	base: PatternStrategy,
+}
 
 impl ISO8601TimeZoneStrategy {
 	// Z, +hh, -hh, +hhmm, -hhmm, +hh:mm or -hh:mm
@@ -545,6 +549,7 @@ static ISO_8601_3_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_
 
 /// A strategy that handles a number field in the parsing pattern
 struct NumberStrategy {
+	base: Strategy,
 	field: i32,
 }
 
@@ -615,6 +620,7 @@ impl NumberStrategy {
 
 /// A strategy to parse a single field from the parsing pattern
 struct PatternStrategy {
+	base: Strategy,
 	pattern: java::util::regex::Pattern,
 }
 

@@ -10,7 +10,7 @@ pub struct CsmMix {
 }
 
 impl CsmMix {
-	pub fn new(elements: &java::util::List) /* thrown(java.lang.NullPointerException | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix {
+	pub fn new(elements: &java::util::List) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix {
 		if elements == null {
 			return Err(NullPointerException::new());
 		}

@@ -22,7 +22,9 @@ pub trait ReferenceTypeImpl: crate::com::github::javaparser::resolution::types::
 	fn mention(&self, type_parameters: &java::util::List) -> bool;
 }
 
-pub struct ReferenceTypeImpl;
+pub struct ReferenceTypeImpl {
+	base: crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType,
+}
 
 impl crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType for ReferenceTypeImpl {
 	//

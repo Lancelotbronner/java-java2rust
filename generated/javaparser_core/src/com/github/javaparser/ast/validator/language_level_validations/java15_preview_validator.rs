@@ -1,6 +1,8 @@
 /// This validator validates according to Java 15 syntax rules -- including incubator/preview/second preview features.
 /// @see <a href="https://openjdk.java.net/projects/jdk/15/">https://openjdk.java.net/projects/jdk/15/</a>
-pub struct Java15PreviewValidator;
+pub struct Java15PreviewValidator {
+	base: crate::com::github::javaparser::ast::validator::language_level_validations::java15_validator::Java15Validator,
+}
 
 impl Java15PreviewValidator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java15_preview_validator::Java15PreviewValidator {

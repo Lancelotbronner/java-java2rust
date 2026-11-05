@@ -43,6 +43,7 @@ pub trait SwitchExpr: crate::com::github::javaparser::ast::expr::expression::Exp
 }
 
 pub struct SwitchExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	selector: crate::com::github::javaparser::ast::expr::expression::Expression,
 	entries: crate::com::github::javaparser::ast::node_list::NodeList,
 }

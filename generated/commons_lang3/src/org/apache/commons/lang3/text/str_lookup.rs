@@ -92,6 +92,7 @@ static SYSTEM_PROPERTIES_LOOKUP: crate::org::apache::commons::lang3::text::str_l
 /// Lookup implementation that uses a Map.
 /// @param <V> the type of mapped values.
 struct MapStrLookup<V> {
+	base: crate::org::apache::commons::lang3::text::str_lookup::StrLookup,
 	map: java::util::Map,
 }
 
@@ -116,7 +117,9 @@ impl<V> MapStrLookup {
 }
 
 /// Lookup implementation based on system properties.
-struct SystemPropertiesStrLookup;
+struct SystemPropertiesStrLookup {
+	base: crate::org::apache::commons::lang3::text::str_lookup::StrLookup,
+}
 
 impl SystemPropertiesStrLookup {
 	/// {@inheritDoc} This implementation directly accesses system properties.

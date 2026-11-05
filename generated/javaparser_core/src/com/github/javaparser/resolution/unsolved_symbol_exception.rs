@@ -1,6 +1,7 @@
 /// This exception is thrown when a symbol cannot be resolved.
 /// @author Federico Tomassetti
 pub struct UnsolvedSymbolException {
+	base: java::lang::RuntimeException,
 	name: java::lang::String,
 	context: java::lang::String,
 	cause: java::lang::Throwable,

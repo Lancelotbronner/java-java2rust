@@ -6,7 +6,9 @@ use java::util::Comparator;
 /// </p>
 /// @param <N> The Number class.
 /// @since 3.13.0
-pub struct NumberRange<N: java::lang::Number>;
+pub struct NumberRange<N: java::lang::Number> {
+	base: crate::org::apache::commons::lang3::range::Range,
+}
 
 impl<N: java::lang::Number> NumberRange {
 	const serialVersionUID: i64 = 1;

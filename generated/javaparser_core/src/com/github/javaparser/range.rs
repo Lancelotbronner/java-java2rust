@@ -5,7 +5,7 @@ pub struct Range {
 }
 
 impl Range {
-	pub fn new(begin: &crate::com::github::javaparser::position::Position, end: &crate::com::github::javaparser::position::Position) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::range::Range {
+	pub fn new(begin: &crate::com::github::javaparser::position::Position, end: &crate::com::github::javaparser::position::Position) /* thrown(java.lang.IllegalArgumentException | java.lang.AssertionError) */ -> crate::com::github::javaparser::range::Range {
 		if begin == null {
 			return Err(IllegalArgumentException::new("begin can't be null"));
 		}

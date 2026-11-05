@@ -35,6 +35,7 @@ pub trait PrimitiveType: crate::com::github::javaparser::ast::r#type::r#type::Ty
 }
 
 pub struct PrimitiveType {
+	base: crate::com::github::javaparser::ast::r#type::r#type::Type,
 	r#type: Primitive,
 }
 

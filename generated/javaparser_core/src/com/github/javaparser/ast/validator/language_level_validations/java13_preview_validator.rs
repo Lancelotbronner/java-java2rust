@@ -1,6 +1,8 @@
 /// This validator validates according to Java 13 syntax rules -- including incubator/preview/second preview features.
 /// @see <a href="https://openjdk.java.net/projects/jdk/13/">https://openjdk.java.net/projects/jdk/13/</a>
-pub struct Java13PreviewValidator;
+pub struct Java13PreviewValidator {
+	base: crate::com::github::javaparser::ast::validator::language_level_validations::java13_validator::Java13Validator,
+}
 
 impl Java13PreviewValidator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java13_preview_validator::Java13PreviewValidator {

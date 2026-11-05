@@ -19,6 +19,7 @@ pub trait ImmutablePair: crate::org::apache::commons::lang3::tuple::pair::Pair {
 }
 
 pub struct ImmutablePair<L, R> {
+	base: crate::org::apache::commons::lang3::tuple::pair::Pair,
 	left: L,
 	right: R,
 }

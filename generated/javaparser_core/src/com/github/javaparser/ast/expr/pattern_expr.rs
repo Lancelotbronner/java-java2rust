@@ -24,6 +24,7 @@ pub trait PatternExpr: crate::com::github::javaparser::ast::expr::component_patt
 }
 
 pub struct PatternExpr {
+	base: crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr,
 	r#type: crate::com::github::javaparser::ast::r#type::r#type::Type,
 }
 

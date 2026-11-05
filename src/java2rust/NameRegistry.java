@@ -101,6 +101,12 @@ public final class NameRegistry {
 		return methods.values();
 	}
 
+	/// Every registered IR item, for passes that walk the whole type graph
+	/// (see {@link JavaTranspiler.composeSupers}).
+	@NonNull public Collection<RustItem> allItems() {
+		return items.values();
+	}
+
 	/// The info for a method declaration, created (and stored on the node)
 	/// when the declaration was not visited by the preanalyze pass.
 	public @NonNull FunctionInfo method(@NonNull MethodDeclaration decl) {

@@ -89,6 +89,7 @@ pub trait JavaParserClassDeclaration: crate::com::github::javaparser::symbolsolv
 }
 
 pub struct JavaParserClassDeclaration {
+	base: crate::com::github::javaparser::symbolsolver::logic::abstract_class_declaration::AbstractClassDeclaration,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	wrapped_node: javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration,
 	java_parser_type_adapter: crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_type_adapter::JavaParserTypeAdapter,

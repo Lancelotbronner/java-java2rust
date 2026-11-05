@@ -27,6 +27,7 @@ pub trait TypeExpr: crate::com::github::javaparser::ast::expr::expression::Expre
 }
 
 pub struct TypeExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	r#type: crate::com::github::javaparser::ast::r#type::r#type::Type,
 }
 

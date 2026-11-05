@@ -103,29 +103,16 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 					n,
 					decl,
 					RustVisibility.pub(n.isPublic()));
-			// A subclass composes its superclass rather than flattening its fields:
-			// `struct B { base: A, … }`. Only a superclass that actually carries fields
-			// is composed — inherited behaviour travels through the hierarchy traits, so
-			// an empty superclass contributes nothing.
-			Optional<ResolvedClassDeclaration> sup = superclass(decl);
-			if (sup.isPresent() && !sup.get().getQualifiedName().equals("java.lang.Object")) {
-				RustItem composed = transpiler.registry.item(sup.get().getId());
-				if (composed != null && !composed.fields.isEmpty())
-					item.fields.add(new BaseFieldInfo(composed));
-			}
+			// The composed half (`struct A { base: B, … }`, {@link BaseFieldInfo}) is NOT
+			// added here: a superclass declared later in the crate has no {@link RustItem}
+			// and no fields yet while its subclass is being visited, so the pass that adds
+			// every half runs after preanalyze ({@link JavaTranspiler.composeSupers}).
 		}
 		transpiler.registry.register(item);
 
 		items.push(item);
 		super.visit(n, arg);
 		items.pop();
-	}
-
-	/// The direct superclass declaration (`java.lang.Object` may still match).
-	private static Optional<ResolvedClassDeclaration> superclass(ResolvedClassDeclaration c) {
-		return c.getSuperClass()
-			.flatMap(t -> t.getTypeDeclaration().map(d -> (ResolvedClassDeclaration) d))
-			.filter(d -> d instanceof ResolvedClassDeclaration);
 	}
 
 	@Override

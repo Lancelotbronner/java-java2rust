@@ -25,6 +25,7 @@ pub trait BooleanLiteralExpr: crate::com::github::javaparser::ast::expr::literal
 }
 
 pub struct BooleanLiteralExpr {
+	base: crate::com::github::javaparser::ast::expr::literal_expr::LiteralExpr,
 	value: bool,
 }
 

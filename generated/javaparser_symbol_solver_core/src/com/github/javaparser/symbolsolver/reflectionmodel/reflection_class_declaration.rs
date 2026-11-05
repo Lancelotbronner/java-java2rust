@@ -69,6 +69,7 @@ pub trait ReflectionClassDeclaration: crate::com::github::javaparser::symbolsolv
 }
 
 pub struct ReflectionClassDeclaration {
+	base: crate::com::github::javaparser::symbolsolver::logic::abstract_class_declaration::AbstractClassDeclaration,
 	clazz: java::lang::Class,
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	reflection_class_adapter: crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_class_adapter::ReflectionClassAdapter,

@@ -6,6 +6,7 @@ use crate::com::github::javaparser::ast::validator::language_level_validations::
 /// This validator validates according to Java 10 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/10/">https://openjdk.java.net/projects/jdk/10/</a>
 pub struct Java10Validator {
+	base: crate::com::github::javaparser::ast::validator::language_level_validations::java9_validator::Java9Validator,
 	var_only_on_local_variable_definition_and_for_and_try: crate::com::github::javaparser::ast::validator::validator::Validator,
 }
 

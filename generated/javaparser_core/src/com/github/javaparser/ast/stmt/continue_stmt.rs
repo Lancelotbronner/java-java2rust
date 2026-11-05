@@ -30,6 +30,7 @@ pub trait ContinueStmt: crate::com::github::javaparser::ast::stmt::statement::St
 }
 
 pub struct ContinueStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	label: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,
 }
 

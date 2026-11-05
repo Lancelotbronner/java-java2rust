@@ -25,6 +25,7 @@ pub trait ArrayAccessExpr: crate::com::github::javaparser::ast::expr::expression
 }
 
 pub struct ArrayAccessExpr {
+	base: crate::com::github::javaparser::ast::expr::expression::Expression,
 	name: crate::com::github::javaparser::ast::expr::expression::Expression,
 	index: crate::com::github::javaparser::ast::expr::expression::Expression,
 }

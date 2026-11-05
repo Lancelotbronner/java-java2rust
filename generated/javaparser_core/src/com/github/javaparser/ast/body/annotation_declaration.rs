@@ -25,7 +25,9 @@ pub trait AnnotationDeclaration: crate::com::github::javaparser::ast::body::type
 	fn add_field(&self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
 }
 
-pub struct AnnotationDeclaration;
+pub struct AnnotationDeclaration {
+	base: crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration,
+}
 
 impl crate::com::github::javaparser::ast::node::Node for AnnotationDeclaration {
 	/// Called in every constructor for node specific code.

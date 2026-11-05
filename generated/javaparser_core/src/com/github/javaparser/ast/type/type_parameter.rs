@@ -46,6 +46,7 @@ pub trait TypeParameter: crate::com::github::javaparser::ast::r#type::reference_
 }
 
 pub struct TypeParameter {
+	base: crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType,
 	name: crate::com::github::javaparser::ast::expr::simple_name::SimpleName,
 	type_bound: crate::com::github::javaparser::ast::node_list::NodeList,
 }

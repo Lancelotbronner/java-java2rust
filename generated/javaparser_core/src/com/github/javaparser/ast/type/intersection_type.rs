@@ -38,6 +38,7 @@ pub trait IntersectionType: crate::com::github::javaparser::ast::r#type::r#type:
 }
 
 pub struct IntersectionType {
+	base: crate::com::github::javaparser::ast::r#type::r#type::Type,
 	elements: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 

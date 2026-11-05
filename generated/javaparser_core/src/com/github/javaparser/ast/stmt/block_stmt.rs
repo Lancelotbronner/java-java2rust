@@ -24,6 +24,7 @@ pub trait BlockStmt: crate::com::github::javaparser::ast::stmt::statement::State
 }
 
 pub struct BlockStmt {
+	base: crate::com::github::javaparser::ast::stmt::statement::Statement,
 	statements: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 

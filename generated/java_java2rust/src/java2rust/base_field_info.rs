@@ -1,5 +1,6 @@
 use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;
 use javaparser_core::com::github::javaparser::ast::r#type::ClassOrInterfaceType;
+// use org::jspecify::annotations::Nullable;  // no such package in this run
 
 /// /// The composed superclass field of a subclass struct (`base: <superclass>`).
 /// /// Rust has no class inheritance, so a Java `extends` becomes an inline field
@@ -10,10 +11,11 @@ pub trait BaseFieldInfo: crate::java2rust::field_info::FieldInfo {}
 pub struct BaseFieldInfo {
 	base: crate::java2rust::field_info::FieldInfo,
 	superclass: crate::java2rust::rust_item::RustItem,
+	assumed: java::lang::String,
 }
 
 impl crate::java2rust::field_info::FieldInfo for BaseFieldInfo {
-	fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) { self.base.rust_type = self.superclass.impl_path() }
+	fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) { self.base.rust_type = if self.superclass != null { self.superclass.impl_path() } else { self.assumed } }
 	fn to_string(&self) -> java::lang::String {
 		let r#type: String = if self.base.rust_type != null { self.base.rust_type } else { self.base.java.get_type().to_string()? };
 		let initializer: Expression = self.base.java.get_initializer().orElse(null);
@@ -34,5 +36,12 @@ impl BaseFieldInfo {
 		// supplies the `base` name.
 		FieldInfo::new(VariableDeclarator::new(ClassOrInterfaceType::new(superclass.name), "base"));
 		self.superclass = superclass;
+		self.assumed = null;
+	}
+
+	fn new(qualified_name: &java::lang::String) -> crate::java2rust::base_field_info::BaseFieldInfo {
+		FieldInfo::new(VariableDeclarator::new(ClassOrInterfaceType::new(&qualified_name.substring(qualified_name.lastIndexOf('.') + 1)), "base"));
+		self.superclass = null;
+		self.assumed = qualified_name.replace(".", "::");
 	}
 }

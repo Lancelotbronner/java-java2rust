@@ -13,6 +13,7 @@ use java::util::concurrent::atomic::DoubleAdder;
 /// @see DoubleAdder
 /// @since 2.1
 pub struct MutableDouble {
+	base: java::lang::Number,
 	value: f64,
 }
 

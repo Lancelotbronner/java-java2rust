@@ -115,6 +115,7 @@ pub trait NodeFinderVisitor: crate::com::github::javaparser::ast::visitor::void_
 }
 
 pub struct NodeFinderVisitor {
+	base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter,
 	selected_node: crate::com::github::javaparser::ast::node::Node,
 }
 
