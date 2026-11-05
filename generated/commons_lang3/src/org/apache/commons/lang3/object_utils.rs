@@ -138,7 +138,7 @@ impl ObjectUtils {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ ReflectiveOperationException) => {
+					Err(e) if java::lang::instance_of::<ReflectiveOperationException>(e) => {
 						break 'try0 Err(CloneFailedException::new("Exception cloning Cloneable type " + obj_class.getName(), e));
 					},
 					Err(_) => (),

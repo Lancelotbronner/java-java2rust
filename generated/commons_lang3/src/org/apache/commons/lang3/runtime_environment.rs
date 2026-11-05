@@ -97,7 +97,7 @@ impl RuntimeEnvironment {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				unimplemented!();
 			},
 			Err(_) => {

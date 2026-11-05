@@ -1523,9 +1523,10 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				// The arm is what binds the exception, so it takes the Java catch parameter's own
 				// name: a hardcoded `e` left every body that names its parameter differently
 				// referring to a name the generated code never declares.
-				printer.print("Err(%s @ ".formatted(toSnakeIfNecessary(c.getParameter().getNameAsString())));
-				c.getParameter().getType().accept(this, arg);
-				printer.print(") => ");
+				final String name = toSnakeIfNecessary(c.getParameter().getNameAsString());
+				printer.print("Err(%s) ".formatted(name));
+				printCatchFilter(c.getParameter().getType(), name, arg);
+				printer.print(" => ");
 				c.getBody().accept(this, arg);
 				printer.println(",");
 			}
@@ -1568,6 +1569,39 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				printer.println();
 			}
 		}
+	}
+
+	/// A catch arm's filter, printed as the arm's guard (`Err(e) if <test> =>`) so a payload that fails the
+	/// test falls to the next arm the way Java tries the next `catch`. The test is the assumed `java` crate's
+	/// `instance_of::<T>(e)` free function — the same assumed declaration Java `instanceof` prints
+	/// (visit(InstanceOfExpr)) — because a `match` cannot filter an arm by type: the `Err` payload has one type,
+	/// so an unguarded arm swallows every exception. Two forms that LOOK like a filter and are not, measured
+	/// with rustc: the `Err(e @ T)` printed before compiles past rustfmt but binds `T` as a second pattern
+	/// (an `Err(_)` arm behind it is unreachable); an `Err(e) => if <test> {` arm compiles too, with the same
+	/// unreachable warning, because the `if` is the arm's body, not a condition. One call per alternative of a
+	/// multi-catch parameter's `UnionType` (`getElements()`), joined by `||`; the types print as in source syntax
+	/// (D1), which is how a JDK type arrives bare.
+	private void printCatchFilter(final Type t, final String name, final Object arg) {
+		printer.print("if ");
+		if (t instanceof UnionType union) {
+			boolean first = true;
+			for (final ReferenceType alternative : union.getElements()) {
+				if (!first)
+					printer.print(" || ");
+				first = false;
+				printer.print("java::lang::instance_of::<");
+				alternative.accept(this, arg);
+				printer.print(">(");
+				printer.print(name);
+				printer.print(")");
+			}
+			return;
+		}
+		printer.print("java::lang::instance_of::<");
+		t.accept(this, arg);
+		printer.print(">(");
+		printer.print(name);
+		printer.print(")");
 	}
 
 	/// Prints a try-with-resources declaration as `let name: Type = init`

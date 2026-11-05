@@ -190,7 +190,7 @@ impl PropertyMetaModel {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IllegalAccessException) => {
+			Err(e) if java::lang::instance_of::<IllegalAccessException>(e) => {
 				return Err(RuntimeException::new(e));
 			},
 			Err(_) => (),

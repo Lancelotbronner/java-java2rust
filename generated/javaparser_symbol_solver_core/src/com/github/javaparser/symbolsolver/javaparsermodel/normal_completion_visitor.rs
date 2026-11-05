@@ -332,7 +332,7 @@ impl NormalCompletionVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ UnsolvedSymbolException) => {
+			Err(e) if java::lang::instance_of::<UnsolvedSymbolException>(e) => {
 				// Assume the switch is enhanced if the selector type cannot be resolved.
 				return true;
 			},

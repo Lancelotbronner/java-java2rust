@@ -50,7 +50,7 @@ impl RustTyParams {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Throwable) => {
+				Err(e) if java::lang::instance_of::<Throwable>(e) => {
 					transpiler.diagnostics.error(&"Cannot resolve the bounds of type parameter '%s': %s".formatted(&param.get_name(), &Diagnostics::reason(e)));
 					self.params.add(Pair::new(&param.get_name(), &"/* %s */".formatted(&e.getMessage())));
 				},

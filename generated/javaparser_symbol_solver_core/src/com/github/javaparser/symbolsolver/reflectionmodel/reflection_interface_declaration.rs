@@ -263,7 +263,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ ConflictingGenericTypesException) => {
+			Err(e) if java::lang::instance_of::<ConflictingGenericTypesException>(e) => {
 				return Optional::empty();
 			},
 			Err(_) => {

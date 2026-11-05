@@ -269,7 +269,7 @@ impl JavaTranspiler {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ IOException) => {
+					Err(e) if java::lang::instance_of::<IOException>(e) => {
 						self.diagnostics.error_every_time(&"Couldn't add unit to jar: %s".formatted(e));
 					},
 					Err(_) => (),

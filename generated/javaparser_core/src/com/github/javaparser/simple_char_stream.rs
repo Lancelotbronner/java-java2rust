@@ -131,7 +131,7 @@ impl crate::com::github::javaparser::abstract_char_stream::AbstractCharStream fo
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ IOException) => {
+			Err(ex) if java::lang::instance_of::<IOException>(ex) => {
 				self.base.bufpos -= 1;
 				// ?What is the reason of this? Backup of 0 does nothing
 				self.backup(0)?;

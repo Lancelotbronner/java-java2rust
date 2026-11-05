@@ -307,7 +307,7 @@ impl ThreadUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ignore @ InterruptedException) => {// Ignore & be quiet.
+			Err(ignore) if java::lang::instance_of::<InterruptedException>(ignore) => {// Ignore & be quiet.
 			},
 			Err(_) => (),
 			Ok(_) => (),

@@ -278,7 +278,7 @@ impl StrTokenizer {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ CloneNotSupportedException) => {
+			Err(ex) if java::lang::instance_of::<CloneNotSupportedException>(ex) => {
 				unimplemented!();
 			},
 			Err(_) => {

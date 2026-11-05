@@ -128,7 +128,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ UnsolvedSymbolException) => {
+				Err(e) if java::lang::instance_of::<UnsolvedSymbolException>(e) => {
 					if !accept_incomplete_list {
 						// Only throw if an incomplete ancestor list is unacceptable.
 						break 'try0 Err(e);

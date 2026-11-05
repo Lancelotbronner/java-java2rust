@@ -73,7 +73,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					// ConcurrentException
 					break 'try0 Err(ConcurrentException::new(&ExceptionUtils::throw_unchecked(e)?));
 				},
@@ -101,7 +101,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Exception) => {
+			Err(e) if java::lang::instance_of::<Exception>(e) => {
 				// Do this first so we don't pass a RuntimeException or Error into an exception constructor
 				match ExceptionUtils::throw_unchecked(e) {
 					Err(e) => break 'try0 Err(e),

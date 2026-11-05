@@ -683,7 +683,7 @@ impl crate::org::apache::commons::lang3::builder::reflection_to_string_builder::
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ IllegalAccessException) => {
+					Err(e) if java::lang::instance_of::<IllegalAccessException>(e) => {
 						// impossible happens.
 						break 'try0 Err(IllegalStateException::new(e));
 					},

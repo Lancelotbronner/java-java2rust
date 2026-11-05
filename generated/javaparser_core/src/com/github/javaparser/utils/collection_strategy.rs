@@ -42,13 +42,13 @@ pub trait CollectionStrategy {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ ParseProblemException) => {
+			Err(e) if java::lang::instance_of::<ParseProblemException>(e) => {
 				Log::info("Problem parsing file %s : %s", || file, || e.getLocalizedMessage());
 			},
-			Err(e @ RuntimeException) => {
+			Err(e) if java::lang::instance_of::<RuntimeException>(e) => {
 				Log::info("Could not parse file %s : %s", || file, || e.getLocalizedMessage());
 			},
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				Log::info("Could not read file %s : %s", || file, || e.getLocalizedMessage());
 			},
 			Err(_) => (),

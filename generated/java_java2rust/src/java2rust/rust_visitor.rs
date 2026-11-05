@@ -90,6 +90,17 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// Prints a tail-position switch expression as `match …` (arms indented
 	/// /// one level), with a `return` prefix only when `withReturn`.
 	fn print_tail_match(&mut self, se: &javaparser_core::com::github::javaparser::ast::expr::switch_expr::SwitchExpr, arg: &java::lang::Object, with_return: bool);
+	/// /// A catch arm's filter, printed as the arm's guard (`Err(e) if <test> =>`) so a payload that fails the
+	/// /// test falls to the next arm the way Java tries the next `catch`. The test is the assumed `java` crate's
+	/// /// `instance_of::<T>(e)` free function — the same assumed declaration Java `instanceof` prints
+	/// /// (visit(InstanceOfExpr)) — because a `match` cannot filter an arm by type: the `Err` payload has one type,
+	/// /// so an unguarded arm swallows every exception. Two forms that LOOK like a filter and are not, measured
+	/// /// with rustc: the `Err(e @ T)` printed before compiles past rustfmt but binds `T` as a second pattern
+	/// /// (an `Err(_)` arm behind it is unreachable); an `Err(e) => if <test> {` arm compiles too, with the same
+	/// /// unreachable warning, because the `if` is the arm's body, not a condition. One call per alternative of a
+	/// /// multi-catch parameter's `UnionType` (`getElements()`), joined by `||`; the types print as in source syntax
+	/// /// (D1), which is how a JDK type arrives bare.
+	fn print_catch_filter(&mut self, t: &javaparser_core::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String, arg: &java::lang::Object);
 	/// /// Prints a try-with-resources declaration as `let name: Type = init`
 	/// /// (name keyword-escaped; a `var` resource takes its initializer's
 	/// /// resolved type).
@@ -1018,7 +1029,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(t @ Throwable) => {
+			Err(t) if java::lang::instance_of::<Throwable>(t) => {
 				return -1;
 			},
 			Err(_) => {
@@ -1045,7 +1056,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(t @ Throwable) => {
+			Err(t) if java::lang::instance_of::<Throwable>(t) => {
 				self.transpiler.diagnostics.error(&"Cannot find the enum this constant belongs to: %s".formatted(&Diagnostics::reason(t)));
 			},
 			Err(_) => (),
@@ -1094,6 +1105,39 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		self.printer.unindent();
 		self.printer.print("}");
 	}
+	/// /// A catch arm's filter, printed as the arm's guard (`Err(e) if <test> =>`) so a payload that fails the
+	/// /// test falls to the next arm the way Java tries the next `catch`. The test is the assumed `java` crate's
+	/// /// `instance_of::<T>(e)` free function — the same assumed declaration Java `instanceof` prints
+	/// /// (visit(InstanceOfExpr)) — because a `match` cannot filter an arm by type: the `Err` payload has one type,
+	/// /// so an unguarded arm swallows every exception. Two forms that LOOK like a filter and are not, measured
+	/// /// with rustc: the `Err(e @ T)` printed before compiles past rustfmt but binds `T` as a second pattern
+	/// /// (an `Err(_)` arm behind it is unreachable); an `Err(e) => if <test> {` arm compiles too, with the same
+	/// /// unreachable warning, because the `if` is the arm's body, not a condition. One call per alternative of a
+	/// /// multi-catch parameter's `UnionType` (`getElements()`), joined by `||`; the types print as in source syntax
+	/// /// (D1), which is how a JDK type arrives bare.
+	fn print_catch_filter(&mut self, t: &javaparser_core::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String, arg: &java::lang::Object) {
+		self.printer.print("if ");
+		if java::lang::instance_of::<UnionType>(t) {
+			let mut first: bool = true;
+			for /* final */ alternative in union.get_elements() {
+				if !first {
+					self.printer.print(" || ");
+				}
+				first = false;
+				self.printer.print("java::lang::instance_of::<");
+				alternative.accept(self, arg);
+				self.printer.print(">(");
+				self.printer.print(name);
+				self.printer.print(")");
+			}
+			return;
+		}
+		self.printer.print("java::lang::instance_of::<");
+		t.accept(self, arg);
+		self.printer.print(">(");
+		self.printer.print(name);
+		self.printer.print(")");
+	}
 	/// /// Prints a try-with-resources declaration as `let name: Type = init`
 	/// /// (name keyword-escaped; a `var` resource takes its initializer's
 	/// /// resolved type).
@@ -1114,7 +1158,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Throwable) => {
+				Err(e) if java::lang::instance_of::<Throwable>(e) => {
 					self.transpiler.diagnostics.error(&"Cannot resolve this resource's type: %s".formatted(&Diagnostics::reason(e)), v);
 				},
 				Err(_) => (),
@@ -1340,7 +1384,7 @@ impl RustVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(t @ Throwable) => {
+			Err(t) if java::lang::instance_of::<Throwable>(t) => {
 				return false;
 			},
 			Err(_) => {

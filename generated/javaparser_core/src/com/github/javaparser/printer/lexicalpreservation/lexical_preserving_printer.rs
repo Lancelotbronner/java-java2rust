@@ -333,7 +333,7 @@ impl LexicalPreservingPrinter {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ (IllegalAccessException | InvocationTargetException)) => {
+					Err(e) if java::lang::instance_of::<IllegalAccessException>(e) || java::lang::instance_of::<InvocationTargetException>(e) => {
 						return Err(RuntimeException::new(e));
 					},
 					Err(_) => (),
@@ -355,7 +355,7 @@ impl LexicalPreservingPrinter {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ (IllegalAccessException | InvocationTargetException)) => {
+					Err(e) if java::lang::instance_of::<IllegalAccessException>(e) || java::lang::instance_of::<InvocationTargetException>(e) => {
 						break 'try0 Err(RuntimeException::new(e));
 					},
 					Err(_) => (),

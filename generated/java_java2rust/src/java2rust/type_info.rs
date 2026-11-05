@@ -210,7 +210,7 @@ impl TypeInfo {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Throwable) => {
+			Err(e) if java::lang::instance_of::<Throwable>(e) => {
 				transpiler.diagnostics.error(&"Cannot resolve the interfaces this type implements: %s".formatted(&Diagnostics::reason(e)), item.java);
 			},
 			Err(_) => (),
@@ -245,7 +245,7 @@ impl TypeInfo {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Throwable) => {
+				Err(e) if java::lang::instance_of::<Throwable>(e) => {
 					transpiler.diagnostics.error(&"Cannot resolve this implemented interface: %s".formatted(&Diagnostics::reason(e)), item.java);
 					self.impl_problems.add(&"%s".formatted(&e.getMessage()));
 				},
@@ -278,7 +278,7 @@ impl TypeInfo {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Throwable) => {
+				Err(e) if java::lang::instance_of::<Throwable>(e) => {
 					transpiler.diagnostics.error(&"Cannot resolve this supertrait: %s".formatted(&Diagnostics::reason(e)), t);
 					self.supertraits.add(&"/* %s */".formatted(&e.getMessage()));
 				},
@@ -310,7 +310,7 @@ impl TypeInfo {
 				break 'try1 Ok(());
 			};
 			match r1 {
-				Err(e @ Throwable) => {
+				Err(e) if java::lang::instance_of::<Throwable>(e) => {
 					transpiler.diagnostics.error(&"Cannot resolve the bounds of type parameter '%s': %s".formatted(&param.get_name(), &Diagnostics::reason(e)));
 					self.type_params.add(&"/* %s */ %s".formatted(&e.getMessage(), &param.get_name()));
 				},

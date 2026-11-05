@@ -140,7 +140,7 @@ impl MethodUtils {
 						break 'try0 Ok(());
 					};
 					match r0 {
-						Err(ignored @ NoSuchMethodException) => {/* 
+						Err(ignored) if java::lang::instance_of::<NoSuchMethodException>(ignored) => {/* 
 	                     * Swallow, if no method is found after the loop then this method returns null.
 	                     */ 
 						},
@@ -353,7 +353,7 @@ impl MethodUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ (NoSuchMethodException | SecurityException)) => {
+			Err(e) if java::lang::instance_of::<NoSuchMethodException>(e) || java::lang::instance_of::<SecurityException>(e) => {
 				unimplemented!();
 			},
 			Err(_) => {
@@ -916,7 +916,7 @@ impl MethodUtils {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ InstantiationException) => {
+				Err(e) if java::lang::instance_of::<InstantiationException>(e) => {
 					break 'try0 Err(IllegalArgumentException::new("Cannot convert vararg #" + i, e));
 				},
 				Err(_) => (),

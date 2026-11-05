@@ -164,7 +164,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					// ConcurrentException
 					break 'try0 Err(ConcurrentException::new(&ExceptionUtils::throw_unchecked(e)?));
 				},
@@ -192,7 +192,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Exception) => {
+			Err(e) if java::lang::instance_of::<Exception>(e) => {
 				// Do this first so we don't pass a RuntimeException or Error into an exception constructor
 				match ExceptionUtils::throw_unchecked(e) {
 					Err(e) => break 'try0 Err(e),
@@ -229,7 +229,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ (CancellationException | ExecutionException | InterruptedException)) => {
+			Err(e) if java::lang::instance_of::<CancellationException>(e) || java::lang::instance_of::<ExecutionException>(e) || java::lang::instance_of::<InterruptedException>(e) => {
 				return false;
 			},
 			Err(_) => {
@@ -279,14 +279,14 @@ impl crate::org::apache::commons::lang3::concurrent::background_initializer::Bac
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(execex @ ExecutionException) => {
+			Err(execex) if java::lang::instance_of::<ExecutionException>(execex) => {
 				if let Err(e) = ConcurrentUtils::handle_cause(execex) {
 					return Err(e);
 				};
 				// should not be reached
 				unimplemented!();
 			},
-			Err(iex @ InterruptedException) => {
+			Err(iex) if java::lang::instance_of::<InterruptedException>(iex) => {
 				// reset interrupted state
 				Thread::currentThread().interrupt();
 				break 'try0 Err(ConcurrentException::new(iex));

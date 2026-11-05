@@ -85,7 +85,7 @@ impl ConcurrentUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(cex @ ConcurrentException) => {
+			Err(cex) if java::lang::instance_of::<ConcurrentException>(cex) => {
 				break 'try0 Err(ConcurrentRuntimeException::new(&cex.getCause()));
 			},
 			Err(_) => (),
@@ -202,7 +202,7 @@ impl ConcurrentUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(cex @ ConcurrentException) => {
+			Err(cex) if java::lang::instance_of::<ConcurrentException>(cex) => {
 				break 'try0 Err(ConcurrentRuntimeException::new(&cex.getCause()));
 			},
 			Err(_) => (),

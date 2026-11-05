@@ -222,7 +222,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ UnsolvedSymbolException) => {
+					Err(e) if java::lang::instance_of::<UnsolvedSymbolException>(e) => {
 						if !accept_incomplete_list {
 							// gracefully
 							break 'try0 Err(e);
@@ -244,7 +244,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ UnsolvedSymbolException) => {
+					Err(e) if java::lang::instance_of::<UnsolvedSymbolException>(e) => {
 						if !accept_incomplete_list {
 							// gracefully
 							break 'try0 Err(e);

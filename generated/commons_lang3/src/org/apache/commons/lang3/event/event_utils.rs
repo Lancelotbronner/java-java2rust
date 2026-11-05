@@ -24,7 +24,7 @@ impl EventUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ ReflectiveOperationException) => {
+			Err(e) if java::lang::instance_of::<ReflectiveOperationException>(e) => {
 				break 'try0 Err(IllegalArgumentException::new("Unable to add listener for class " + event_source.getClass().getName() + " and public add" + listener_type.getSimpleName() + " method which takes a parameter of type " + listener_type.getName() + "."));
 			},
 			Err(_) => (),

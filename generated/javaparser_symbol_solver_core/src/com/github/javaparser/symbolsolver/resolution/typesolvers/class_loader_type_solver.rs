@@ -81,11 +81,11 @@ impl ClassLoaderTypeSolver {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ NoClassDefFoundError) => {
+				Err(e) if java::lang::instance_of::<NoClassDefFoundError>(e) => {
 					// note that this exception seems to be thrown only on certain platform (mac yes, linux no)
 					return SymbolReference::unsolved();
 				},
-				Err(e @ ClassNotFoundException) => {
+				Err(e) if java::lang::instance_of::<ClassNotFoundException>(e) => {
 					// it could be an inner class
 					let last_dot: i32 = name.lastIndexOf('.');
 					if last_dot == -1 {

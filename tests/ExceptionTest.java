@@ -28,7 +28,7 @@ public class ExceptionTest {
 						break 'try0 Ok(());
 					};
 					match r0 {
-						Err(e @ Exception) => {
+						Err(e) if java::lang::instance_of::<Exception>(e) => {
 							System::out.println("error");
 						},
 						Err(_) => (),
@@ -67,7 +67,7 @@ public class ExceptionTest {
 						break 'try0 Ok(());
 					};
 					match r0 {
-						Err(ex @ Exception) => {
+						Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 							System::out.println(ex);
 						},
 						Err(_) => (),
@@ -132,10 +132,10 @@ public class ExceptionTest {
 							break 'try0 Ok(());
 						};
 						match r0 {
-							Err(e @ (IllegalArgumentException | IllegalStateException)) => {
+							Err(e) if java::lang::instance_of::<IllegalArgumentException>(e) || java::lang::instance_of::<IllegalStateException>(e) => {
 								System::out.println(e);
 							},
-							Err(e @ Exception) => {
+							Err(e) if java::lang::instance_of::<Exception>(e) => {
 								System::out.println(e);
 							},
 							Err(_) => (),
@@ -178,7 +178,7 @@ public class ExceptionTest {
 								break 'try1 Ok(());
 							};
 							match r1 {
-								Err(e @ IllegalStateException) => {
+								Err(e) if java::lang::instance_of::<IllegalStateException>(e) => {
 									break 'try0 Err(e);
 								},
 								Err(_) => (),
@@ -187,7 +187,7 @@ public class ExceptionTest {
 							break 'try0 Ok(());
 						};
 						match r0 {
-							Err(e @ IllegalStateException) => {
+							Err(e) if java::lang::instance_of::<IllegalStateException>(e) => {
 								System::out.println(e);
 							},
 							Err(_) => (),
@@ -281,7 +281,7 @@ public class ExceptionTest {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ (RuntimeException | Error)) => {
+					Err(e) if java::lang::instance_of::<RuntimeException>(e) || java::lang::instance_of::<Error>(e) => {
 						return 2;
 					},
 					Err(_) => {
@@ -366,6 +366,66 @@ public class ExceptionTest {
 					Ok(_) => (),
 				}
 			}
+		}
+		""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// The corpus's most common arm: a `catch (Throwable t)` that logs and rethrows, with a
+	// `finally`. The arm binds the Java catch parameter's own name and guards itself with
+	// `if java::lang::instance_of::<Throwable>(t)`, the assumed java crate's type test, so a payload
+	// of another type falls through to the catch-all arm the way Java would try the next `catch`.
+	// The rethrow prints as `break 'try0 Err(t)`, whose label is the try block the
+	// enclosing `match` has already left: the error-propagation model is still partial, so this
+	// pin records the emitted form.
+	@Test
+	public void canConvertCatchArmRethrowWithFinallyToRust() {
+		String java = """
+		public class A {
+			void m() {
+				try {
+					run();
+				} catch (Throwable t) {
+					log(t);
+					throw t;
+				} finally {
+					clean();
+				}
+			}
+
+			void run() {}
+
+			void log(Throwable t) {}
+
+			void clean() {}
+		}
+		""";
+		String expected = """
+		pub struct A;
+
+		impl A {
+			fn m(&self) /* thrown(java.lang.Throwable) */ {
+				let r0 = 'try0: {
+					self.run();
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(t) if java::lang::instance_of::<Throwable>(t) => {
+						self.log(t);
+						break 'try0 Err(t);
+					},
+					Err(_) => (),
+					Ok(_) => (),
+				}
+				self.clean();
+
+			}
+
+			fn run(&self) {}
+
+			fn log(&self, t: &java::lang::Throwable) {}
+
+			fn clean(&self) {}
 		}
 		""";
 		Java2Rust.assertConversion(java, expected);

@@ -41,7 +41,7 @@ impl ConstructorUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ NoSuchMethodException) => {
+			Err(e) if java::lang::instance_of::<NoSuchMethodException>(e) => {
 				unimplemented!();
 			},
 			Err(_) => {
@@ -94,7 +94,7 @@ impl ConstructorUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ignored @ NoSuchMethodException) => {// ignore
+			Err(ignored) if java::lang::instance_of::<NoSuchMethodException>(ignored) => {// ignore
 			},
 			Err(_) => (),
 			Ok(_) => {

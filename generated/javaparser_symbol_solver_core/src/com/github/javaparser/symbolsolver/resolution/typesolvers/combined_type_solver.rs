@@ -100,7 +100,7 @@ impl CombinedTypeSolver {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					if !self.exception_handler.test(e) {
 						// we shouldn't ignore this exception
 						break 'try0 Err(e);
@@ -137,7 +137,7 @@ impl CombinedTypeSolver {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					if !self.exception_handler.test(e) {
 						// we shouldn't ignore this exception
 						break 'try0 Err(e);

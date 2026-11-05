@@ -63,7 +63,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					// ConcurrentException
 					break 'try0 Err(ConcurrentException::new(&ExceptionUtils::throw_unchecked(e)?));
 				},
@@ -91,7 +91,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Exception) => {
+			Err(e) if java::lang::instance_of::<Exception>(e) => {
 				// Do this first so we don't pass a RuntimeException or Error into an exception constructor
 				match ExceptionUtils::throw_unchecked(e) {
 					Err(e) => break 'try0 Err(e),
@@ -135,7 +135,7 @@ impl crate::org::apache::commons::lang3::concurrent::atomic_safe_initializer::At
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(t @ Throwable) => {
+					Err(t) if java::lang::instance_of::<Throwable>(t) => {
 						// Allow retry on failure; otherwise callers spin forever.
 						self.factory.set(null);
 						// Rethrow preserving original semantics: unchecked as-is, checked wrapped.

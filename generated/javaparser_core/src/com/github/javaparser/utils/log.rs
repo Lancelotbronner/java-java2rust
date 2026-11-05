@@ -87,7 +87,7 @@ impl StandardOutStandardErrorAdapter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				break 'try0 Err(AssertionError::new("Error in logging library"));
 			},
 			Err(_) => (),

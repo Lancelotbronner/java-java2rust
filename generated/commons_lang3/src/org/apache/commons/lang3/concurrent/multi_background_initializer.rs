@@ -101,7 +101,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					if exception == null {
 						exception = ConcurrentException::new();
 					}
@@ -157,7 +157,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(cex @ ConcurrentException) => {
+				Err(cex) if java::lang::instance_of::<ConcurrentException>(cex) => {
 					excepts.put(k, cex);
 				},
 				Err(_) => (),
@@ -215,14 +215,14 @@ impl crate::org::apache::commons::lang3::concurrent::background_initializer::Bac
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(execex @ ExecutionException) => {
+			Err(execex) if java::lang::instance_of::<ExecutionException>(execex) => {
 				if let Err(e) = ConcurrentUtils::handle_cause(execex) {
 					return Err(e);
 				};
 				// should not be reached
 				unimplemented!();
 			},
-			Err(iex @ InterruptedException) => {
+			Err(iex) if java::lang::instance_of::<InterruptedException>(iex) => {
 				// reset interrupted state
 				Thread::currentThread().interrupt();
 				break 'try0 Err(ConcurrentException::new(iex));

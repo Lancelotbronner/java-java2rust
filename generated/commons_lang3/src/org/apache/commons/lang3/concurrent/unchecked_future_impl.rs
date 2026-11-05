@@ -25,10 +25,10 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_future_proxy::Abst
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ InterruptedException) => {
+			Err(e) if java::lang::instance_of::<InterruptedException>(e) => {
 				break 'try0 Err(UncheckedInterruptedException::new(e));
 			},
-			Err(e @ ExecutionException) => {
+			Err(e) if java::lang::instance_of::<ExecutionException>(e) => {
 				return Err(UncheckedExecutionException::new(e));
 			},
 			Err(_) => (),
@@ -46,10 +46,10 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_future_proxy::Abst
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ InterruptedException) => {
+			Err(e) if java::lang::instance_of::<InterruptedException>(e) => {
 				break 'try0 Err(UncheckedInterruptedException::new(e));
 			},
-			Err(e @ ExecutionException) => {
+			Err(e) if java::lang::instance_of::<ExecutionException>(e) => {
 				return Err(UncheckedExecutionException::new(e));
 			},
 			Err(_) => (),

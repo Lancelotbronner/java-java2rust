@@ -99,7 +99,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					// If the scope corresponds to a type we should treat it differently
 					if java::lang::instance_of::<FieldAccessExpr>(scope) {
 						let scope_name: FieldAccessExpr = scope as FieldAccessExpr;

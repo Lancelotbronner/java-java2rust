@@ -63,10 +63,10 @@ impl<I, O> Memoizer {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ CancellationException) => {
+				Err(e) if java::lang::instance_of::<CancellationException>(e) => {
 					self.cache.remove(arg, future);
 				},
-				Err(e @ ExecutionException) => {
+				Err(e) if java::lang::instance_of::<ExecutionException>(e) => {
 					if self.recalculate {
 						self.cache.remove(arg, future);
 					}

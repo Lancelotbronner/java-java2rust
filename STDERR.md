@@ -106,7 +106,10 @@ most frequent "lines" in the old log.
 8. **A `catch` arm binds the Java parameter's own name.** `visit(TryStmt)` printed `Err(e @ <Type>)` whatever the
    source called it, and `FunctionInfo.params()` — which lists lambda parameters, not `catch` ones — then reported
    every use as "a parameter of another declaration": 286 of the corpus's 1,585 lines were `catch (Exception <name>)`
-   in the generated crates. The arm now prints `Err(<name> @ <Type>)`, and the report is skipped when the name's
+   in the generated crates. The arm keeps that name (its `@ <Type>` "filter" parses under rustfmt while rustc treats
+   `@ <Type>` as a second pattern binding — the filter is the arm's
+   `if java::lang::instance_of::<Type>(<name>)` guard now, see the section at the end of this file), and the report
+   is skipped when the name's
    parent is a `CatchClause` or a `LambdaExpr` — both are bound by their own printed form. Covered by
    `ExceptionTest.canConvertCatchParameterNameToRust`; the 70 lines that remain are the real gap (anonymous-class
    bodies, see the table).
@@ -288,6 +291,7 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | the instanceof fix (`x instanceof T` -> `java::lang::instance_of::<T>(x)`) | 1,343 | 1,010 | 46 |
 | the class-literal fix (`X.class` -> `java::lang::class_of::<T>()`) | 1,345 | 1,012 | 46 |
 | the JDK type-argument fix (a JDK type printed from source syntax drops its `<…>`) | 1,340 | 1,007 | 46 |
+| the catch-arm guard (`Err(e @ T)` -> `Err(e) if java::lang::instance_of::<T>(e) =>`) | 1,333 | 1,000 | 46 |
 
 The `::` row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 
@@ -544,4 +548,54 @@ became `let q: List<String> = ArrayList::new();`. In Rust that is not a type at 
   read from the emitted `use java::util::List;` (which `DeclVisitor` collects from the resolved type) — the same
   reason a single-file run with no imports prints `let list: ArrayList = …` unresolved. Nothing here fixes the
   missing import when the solver did *not* answer; that is the unresolved-name gap, unchanged.
+
+### A `catch` arm bound a payload Rust could not filter by type (resolved 2026-11-04)
+
+`RustVisitor.visit(TryStmt)` printed every catch arm as `Err(<name> @ <Type>) => {` (NEXT's quote of the
+arm in `object_utils.rs:141` lost the `@` to markdown — the file's own line has it). `rustfmt` parses that form, which
+is why `cli.Main tests tests` never flagged it; rustc reads `<Type>` as a second *pattern binding*, not a type test:
+with a non-`Copy` payload it reports `error[E0382]: use of moved value` (the payload is bound twice), with a `Copy`
+payload it compiles and warns `unreachable pattern` on the `Err(_)` arm behind it. Either way the arm filtered nothing.
+The `match` cannot filter by type at all: the `Err` payload of the labelled block
+has one type, so every arm matches everything the try body threw. NEXT named `visit(CatchClause)` (line 257) as the
+suspect, but that override is only the raw-Java fallback for a clause reached outside a `TryStmt` — the printing site
+is the arm loop in `visit(TryStmt)`.
+
+- The rule: the arm binds the payload under the Java catch parameter's own name and tests it **in the arm's guard**
+  with the assumed `java` crate's free function that Java `instanceof` already prints (D-JDK): `printCatchFilter` emits
+  `if java::lang::instance_of::<T>(e)` between the pattern and `=>`, so the arm reads
+  `Err(e) if java::lang::instance_of::<T>(e) => {` and a payload failing the test falls to the next arm the way Java
+  tries the next `catch`. Printing the test as the arm's *body* instead — `Err(e) => if <test> {` — compiles but is
+  not a filter: rustc still calls the following arm `unreachable pattern`, so a wrongly-typed payload takes the arm and
+  skips its body. One call per alternative of a multi-catch parameter joined by `||`. javaparser 3.28.2 stores a multi-catch parameter's types as a **`UnionType`** — `getElements()` →
+  `List<ReferenceType>`; there is no `MultiCatchType` node — and `CatchClause.getParameter()` is a plain `Parameter`,
+  so its `getType()` is the `UnionType`.
+- The printed type follows D1 source syntax (a bare simple name), so a JDK exception arrives as `Throwable`,
+  `IOException`, … — resolved JDK types print through the same route, and the assumed crate is what makes
+  `java::lang::instance_of::<IOException>` meaningful.
+- Coverage: `ExceptionTest.canConvertCatchArmRethrowWithFinallyToRust` — the corpus's most common shape, a
+  `catch (Throwable t)` that logs, rethrows and has a `finally` — plus 7 re-pinned arm lines in
+  `canConvertTryCatchToRust`, `canConvertCatchParameterNameToRust`, `canConvertMultiCatchWithFinallyToRust`,
+  `canConvertNestedTryRethrowToRust` (2 sites) and `canConvertMultiCatchOrSyntaxToRust`, which cover the single-type,
+  multi-catch and rethrow forms.
+- Measured with the direct `java -cp "target/classes:$(cat /tmp/cp.txt)" cli.Main transpile …` route: the 481 live
+  `Err(<name> @ <Type>)` arms in 135 files (NEXT's figures, re-measured on the tree before the change) all became
+  guarded arms — 481 in the same 135 files, and `grep -rIn "Err([^)]* @ " generated --include='*.rs'` returns only
+  the two lines of this section's own text that `rust_visitor.rs` transpiled, so no live arm of the old form is left;
+  136 files changed, 773 insertions / 736 deletions (`rust_visitor.rs` carries the new helper's javadoc). `stderr.log`
+  1,340 → **1,333** with **no family added**: the only movement is the ambiguous-overload pair, `Cannot resolve this
+  call of` 1,007 → 1,000 and "several overloads match" 240 → 233 — exactly −7 on both, inside the band recorded at
+  29b8744, as expected for a change that adds no report. `cli.Main tests tests` 157 → **158 valid / 4 invalid**: rustfmt
+  parses a guarded arm (it parses the two non-filtering shapes just as well, which is why the corpus's arms went
+  unnoticed — see the finding at the end of `NEXT.md`).
+- Two caveats the pins accept. A guarded arm makes the `Err(_) => ()` arm behind it *reachable*, so the corpus's
+  swallow-anything arm now really takes whatever no guard matched — which is what a falling-through Java `catch`
+  means. And a `return`/rethrow inside a guarded body only diverges when its guard matches, so an arm that Java
+  would have taken can still fall through to that arm while the error-propagation model stays partial: the new
+  pin's `break 'try0 Err(t)` targets the label the enclosing `match` has already left.
+- A guard can only *read* the payload: measured against a plain `struct Throwable {}` payload, rustc rejects
+  `Err(t) if instance_of::<Throwable>(t) =>` with `error[E0507]: cannot move out of 't' in pattern guard`, while the
+  same arm compiles with a `Copy` payload handle (only `unused variable` warnings). The model already prints class
+  values as references (`fn log(&self, t: &java::lang::Throwable)`), so the assumed `java` crate is taken to hand out
+  `Copy`/reference-like exception handles; nothing here works that assumption around.
 

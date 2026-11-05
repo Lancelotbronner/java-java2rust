@@ -97,7 +97,7 @@ impl CodeGenerationUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ URISyntaxException) => {
+			Err(e) if java::lang::instance_of::<URISyntaxException>(e) => {
 				break 'try0 Err(AssertionError::new("Bug in JavaParser, please report.", e));
 			},
 			Err(_) => (),

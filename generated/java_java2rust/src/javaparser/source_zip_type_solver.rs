@@ -89,7 +89,7 @@ impl SourceZipTypeSolver {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				break 'try0 Err(RuntimeException::new("Issue while parsing while type solving: " + self.sources.get_zip_path().toAbsolutePath(), e));
 			},
 			Err(_) => (),

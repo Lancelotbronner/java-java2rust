@@ -137,7 +137,7 @@ impl SourceRoot {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ IOException) => {
+					Err(e) if java::lang::instance_of::<IOException>(e) => {
 						Log::error(e);
 					},
 					Err(_) => (),
@@ -183,7 +183,7 @@ impl SourceRoot {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				return Err(ParseProblemException::new(e));
 			},
 			Err(_) => (),
@@ -273,7 +273,7 @@ impl SourceRoot {
 						break 'try0 Ok(());
 					};
 					match r0 {
-						Err(e @ IOException) => {
+						Err(e) if java::lang::instance_of::<IOException>(e) => {
 							Log::error(e);
 						},
 						Err(_) => (),
@@ -524,7 +524,7 @@ impl ParallelParse {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				Log::error(e);
 			},
 			Err(_) => (),

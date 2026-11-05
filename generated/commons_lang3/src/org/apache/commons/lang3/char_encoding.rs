@@ -33,7 +33,7 @@ impl CharEncoding {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ IllegalCharsetNameException) => {
+			Err(ex) if java::lang::instance_of::<IllegalCharsetNameException>(ex) => {
 				return false;
 			},
 			Err(_) => {

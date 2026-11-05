@@ -190,7 +190,7 @@ impl ExceptionUtils {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(ignored @ ReflectiveOperationException) => {// exception ignored
+					Err(ignored) if java::lang::instance_of::<ReflectiveOperationException>(ignored) => {// exception ignored
 					},
 					Err(_) => (),
 					Ok(_) => {

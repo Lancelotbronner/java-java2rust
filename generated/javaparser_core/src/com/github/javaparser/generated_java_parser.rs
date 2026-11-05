@@ -3321,7 +3321,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ ParseException) => {
+			Err(e) if java::lang::instance_of::<ParseException>(e) => {
 				self.recover(EOF, e);
 				/* final */ let compilation_unit: CompilationUnit = CompilationUnit::new(&self.range(&self.token_source.get_home_token(), &self.token()), null, NodeList<ImportDeclaration>::new(), NodeList<TypeDeclaration<?>>::new(), null);
 				compilation_unit.set_parsed(Parsedness::Unparsable);
@@ -10825,7 +10825,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ ParseException) => {
+			Err(e) if java::lang::instance_of::<ParseException>(e) => {
 				let error_range: TokenRange = self.recover_statement(SEMICOLON, LBRACE, RBRACE, e);
 				{
 					if "" != null {
@@ -10925,7 +10925,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ ParseException) => {
+			Err(e) if java::lang::instance_of::<ParseException>(e) => {
 				self.recover(RBRACE, e);
 				let block: BlockStmt = BlockStmt::new(&self.range(begin, &self.token()), NodeList<Statement>::new());
 				block.set_parsed(Parsedness::Unparsable);
@@ -11162,7 +11162,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ ParseException) => {
+			Err(e) if java::lang::instance_of::<ParseException>(e) => {
 				let error_range: TokenRange = self.recover_statement(SEMICOLON, LBRACE, RBRACE, e);
 				{
 					if "" != null {
@@ -14985,7 +14985,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15007,7 +15007,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15029,7 +15029,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15051,7 +15051,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15073,7 +15073,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15095,7 +15095,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15117,7 +15117,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15139,7 +15139,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15161,7 +15161,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15183,7 +15183,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15205,7 +15205,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15227,7 +15227,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15249,7 +15249,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15271,7 +15271,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15293,7 +15293,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15315,7 +15315,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15337,7 +15337,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15359,7 +15359,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15381,7 +15381,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15403,7 +15403,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15425,7 +15425,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15447,7 +15447,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15469,7 +15469,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15491,7 +15491,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15513,7 +15513,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15535,7 +15535,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15557,7 +15557,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15579,7 +15579,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15601,7 +15601,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15623,7 +15623,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15645,7 +15645,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15667,7 +15667,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15689,7 +15689,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15711,7 +15711,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15733,7 +15733,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15755,7 +15755,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15777,7 +15777,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15799,7 +15799,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15821,7 +15821,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15843,7 +15843,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15865,7 +15865,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15887,7 +15887,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15909,7 +15909,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15931,7 +15931,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15953,7 +15953,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15975,7 +15975,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -15997,7 +15997,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16019,7 +16019,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16041,7 +16041,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16063,7 +16063,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16085,7 +16085,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16107,7 +16107,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16129,7 +16129,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16151,7 +16151,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16173,7 +16173,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16195,7 +16195,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16217,7 +16217,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16239,7 +16239,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16261,7 +16261,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16283,7 +16283,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16305,7 +16305,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16327,7 +16327,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16349,7 +16349,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16371,7 +16371,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16393,7 +16393,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16415,7 +16415,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16437,7 +16437,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16459,7 +16459,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16481,7 +16481,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16503,7 +16503,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16525,7 +16525,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16547,7 +16547,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16569,7 +16569,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16591,7 +16591,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16613,7 +16613,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16635,7 +16635,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16657,7 +16657,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16679,7 +16679,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16701,7 +16701,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -16723,7 +16723,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ls @ LookaheadSuccess) => {
+			Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {
 				return true;
 			},
 			Err(_) => {
@@ -22853,7 +22853,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ls @ LookaheadSuccess) => {/*  ignore */ 
+				Err(ls) if java::lang::instance_of::<LookaheadSuccess>(ls) => {/*  ignore */ 
 				},
 				Err(_) => (),
 				Ok(_) => (),

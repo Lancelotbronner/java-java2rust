@@ -27,7 +27,7 @@ impl JavassistFieldDeclaration {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ BadBytecode) => {
+			Err(e) if java::lang::instance_of::<BadBytecode>(e) => {
 				break 'try0 Err(RuntimeException::new(e));
 			},
 			Err(_) => (),

@@ -73,11 +73,11 @@ impl JarTypeSolver {
 		this(&path_to_jar_or_class_file_hierarchy.getAbsolutePath());
 	}
 
-	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
+	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		self.add_path_to_jar(path_to_jar_or_class_file_hierarchy)?;
 	}
 
-	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
+	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		self.add_path_to_jar(&self.dump_to_temp_file(jar_input_stream).getAbsolutePath())?;
 	}
 
@@ -117,7 +117,7 @@ impl JarTypeSolver {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ NotFoundException) => {
+			Err(e) if java::lang::instance_of::<NotFoundException>(e) => {
 				// If JavaAssist throws a NotFoundException we should notify the user
 				// with a FileNotFoundException.
 				let jar_not_found: FileNotFoundException = FileNotFoundException::new(&e.get_message());
@@ -244,7 +244,7 @@ impl JarTypeSolver {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ NotFoundException) => {
+			Err(e) if java::lang::instance_of::<NotFoundException>(e) => {
 				// But if for some reason this happen, the user is notified.
 				break 'try0 Err(IllegalStateException::new(&String::format("Unable to get class with name %s from class pool." + "This was not suppose to happen, please report at https://github.com/javaparser/javaparser/issues", stored_key)));
 			},
@@ -269,7 +269,7 @@ impl JarTypeSolver {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ NotFoundException) => {
+			Err(e) if java::lang::instance_of::<NotFoundException>(e) => {
 				// But if for some reason this happen, the user is notified.
 				break 'try0 Err(IllegalStateException::new(&String::format("Unable to get class with name %s from class pool." + "This was not suppose to happen, please report at https://github.com/javaparser/javaparser/issues", "module-info")));
 			},

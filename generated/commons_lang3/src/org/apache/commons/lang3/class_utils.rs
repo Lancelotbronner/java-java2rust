@@ -115,7 +115,7 @@ impl ClassUtils {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ Exception) => {
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 					classes.add(null);
 				},
 				Err(_) => (),
@@ -420,7 +420,7 @@ impl ClassUtils {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ ClassNotFoundException) => {
+				Err(ex) if java::lang::instance_of::<ClassNotFoundException>(ex) => {
 					last_dot_index = next.lastIndexOf(self.PACKAGE_SEPARATOR_CHAR);
 					if last_dot_index != -1 {
 						next = next.substring(0, last_dot_index) + self.INNER_CLASS_SEPARATOR_CHAR + next.substring(last_dot_index + 1);
@@ -643,7 +643,7 @@ impl ClassUtils {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ NoSuchMethodException) => {
+				Err(ex) if java::lang::instance_of::<NoSuchMethodException>(ex) => {
 					continue;
 				},
 				Err(_) => (),

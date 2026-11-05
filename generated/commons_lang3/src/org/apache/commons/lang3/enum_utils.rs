@@ -169,7 +169,7 @@ impl EnumUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IllegalArgumentException) => {
+			Err(e) if java::lang::instance_of::<IllegalArgumentException>(e) => {
 				return default_enum;
 			},
 			Err(_) => {

@@ -104,7 +104,7 @@ impl JavaParserTypeSolver {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				break 'try0 Err(RuntimeException::new(e));
 			},
 			Err(_) => (),
@@ -176,7 +176,7 @@ impl JavaParserTypeSolver {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				break 'try0 Err(RuntimeException::new("Issue while parsing while type solving: " + src_file.toAbsolutePath(), e));
 			},
 			Err(_) => (),
@@ -229,7 +229,7 @@ impl JavaParserTypeSolver {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				break 'try1 Err(RuntimeException::new("Unable to parse directory due to an exception. Directory:" + src_directory.toAbsolutePath(), e));
 			},
 			Err(_) => (),

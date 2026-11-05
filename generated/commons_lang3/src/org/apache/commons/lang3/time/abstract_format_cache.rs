@@ -46,7 +46,7 @@ impl<F: java::text::Format> AbstractFormatCache {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ ClassCastException) => {
+				Err(ex) if java::lang::instance_of::<ClassCastException>(ex) => {
 					break 'try0 Err(IllegalArgumentException::new("No date time pattern for locale: " + safe_locale));
 				},
 				Err(_) => (),

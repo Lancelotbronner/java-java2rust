@@ -318,7 +318,7 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.r#crate.diagnostics.error_every_time(&e.getLocalizedMessage());
 			},
 			Err(_) => (),

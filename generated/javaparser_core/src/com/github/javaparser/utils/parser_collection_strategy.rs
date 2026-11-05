@@ -35,7 +35,7 @@ impl ParserCollectionStrategy {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				Log::error(e, "Unable to walk %s", || path);
 			},
 			Err(_) => (),

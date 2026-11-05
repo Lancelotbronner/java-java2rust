@@ -102,7 +102,7 @@ impl FieldUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ignored @ NoSuchFieldException) => {// ignore
+			Err(ignored) if java::lang::instance_of::<NoSuchFieldException>(ignored) => {// ignore
 			},
 			Err(_) => (),
 			Ok(_) => {
@@ -164,7 +164,7 @@ impl FieldUtils {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(ignored @ NoSuchFieldException) => {// ignore
+					Err(ignored) if java::lang::instance_of::<NoSuchFieldException>(ignored) => {// ignore
 					},
 					Err(_) => (),
 					Ok(_) => {
@@ -188,7 +188,7 @@ impl FieldUtils {
 				break 'try1 Ok(());
 			};
 			match r1 {
-				Err(ignored @ NoSuchFieldException) => {// ignore
+				Err(ignored) if java::lang::instance_of::<NoSuchFieldException>(ignored) => {// ignore
 				},
 				Err(_) => (),
 				Ok(_) => (),
@@ -529,7 +529,7 @@ impl FieldUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ (NoSuchFieldException | IllegalAccessException)) => {
+			Err(e) if java::lang::instance_of::<NoSuchFieldException>(e) || java::lang::instance_of::<IllegalAccessException>(e) => {
 				if SystemUtils::is_java_version_at_least(JavaVersion::JAVA_12) {
 					break 'try1 Err(UnsupportedOperationException::new("In java 12+ final cannot be removed.", e));
 				}

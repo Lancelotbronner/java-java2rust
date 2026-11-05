@@ -1031,7 +1031,7 @@ impl DateUtils {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ignored @ IllegalArgumentException) => {// leniency is preventing calendar from being set
+				Err(ignored) if java::lang::instance_of::<IllegalArgumentException>(ignored) => {// leniency is preventing calendar from being set
 				},
 				Err(_) => (),
 				Ok(_) => (),

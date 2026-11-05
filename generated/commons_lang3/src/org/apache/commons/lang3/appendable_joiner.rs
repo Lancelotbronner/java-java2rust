@@ -98,7 +98,7 @@ impl<T> AppendableJoiner {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				// Cannot happen with a StringBuilder.
 				break 'try0 Err(UncheckedException::new(e));
 			},
@@ -135,7 +135,7 @@ impl<T> AppendableJoiner {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				// Cannot happen with a StringBuilder.
 				break 'try0 Err(UncheckedException::new(e));
 			},

@@ -112,7 +112,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					// If the scope corresponds to a type we should treat it differently
 					if java::lang::instance_of::<FieldAccessExpr>(scope) {
 						let scope_name: FieldAccessExpr = scope as FieldAccessExpr;
@@ -329,7 +329,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::fi
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(t @ Throwable) => {},
+				Err(t) if java::lang::instance_of::<Throwable>(t) => {},
 				Err(_) => (),
 				Ok(_) => {
 					return SymbolReference::solved(&match rrtd.get_field(&self.base.base.wrapped_node.get_name().get_id()) {

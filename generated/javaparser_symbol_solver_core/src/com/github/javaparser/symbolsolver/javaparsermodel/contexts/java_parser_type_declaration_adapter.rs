@@ -192,7 +192,7 @@ impl JavaParserTypeDeclarationAdapter {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ UnsupportedOperationException) => {// just continue using the next ancestor
+				Err(e) if java::lang::instance_of::<UnsupportedOperationException>(e) => {// just continue using the next ancestor
 				},
 				Err(_) => (),
 				Ok(_) => (),

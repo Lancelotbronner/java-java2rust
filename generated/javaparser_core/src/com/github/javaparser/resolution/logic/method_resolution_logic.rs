@@ -565,7 +565,7 @@ impl MethodResolutionLogic {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					// If we can't resolve the type, try a fallback check
 					return false;
 				},
@@ -610,7 +610,7 @@ impl MethodResolutionLogic {
 				break 'try1 Ok(());
 			};
 			match r1 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					return false;
 				},
 				Err(_) => {

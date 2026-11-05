@@ -179,7 +179,7 @@ impl<L> EventListenerSupport {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(exception @ IOException) => {
+				Err(exception) if java::lang::instance_of::<IOException>(exception) => {
 					//recreate test stream in case of indeterminate state
 					test_object_output_stream = ObjectOutputStream::new(ByteArrayOutputStream::new());
 				},
@@ -237,7 +237,7 @@ impl ProxyInvocationHandler {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(t @ Throwable) => {
+				Err(t) if java::lang::instance_of::<Throwable>(t) => {
 					if let Err(e) = self.handle(t) {
 						return Err(e);
 					};

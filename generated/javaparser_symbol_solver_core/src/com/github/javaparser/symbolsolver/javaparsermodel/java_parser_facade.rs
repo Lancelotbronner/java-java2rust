@@ -222,7 +222,7 @@ impl JavaParserFacade {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ Exception) => {
+					Err(e) if java::lang::instance_of::<Exception>(e) => {
 						break 'try0 Err(self.failure_handler.handle(e, &String::format("Unable to calculate the type of a parameter of a method call. Method call: %s, Parameter: %s", node, parameter_value)));
 					},
 					Err(_) => (),
@@ -299,7 +299,7 @@ impl JavaParserFacade {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ UnsolvedSymbolException) => {
+			Err(e) if java::lang::instance_of::<UnsolvedSymbolException>(e) => {
 				if java::lang::instance_of::<NameExpr>(node) {
 					let name_expr: NameExpr = node as NameExpr;
 					let type_declaration: SymbolReference<ResolvedTypeDeclaration> = match JavaParserFactory::get_context(node, self.type_solver) {
@@ -662,7 +662,7 @@ impl JavaParserFacade {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ Exception) => {
+					Err(e) if java::lang::instance_of::<Exception>(e) => {
 						break 'try0 Err(self.failure_handler.handle(e, &String::format("Error calculating the type of parameter %s of method call %s", param, call)));
 					},
 					Err(_) => (),

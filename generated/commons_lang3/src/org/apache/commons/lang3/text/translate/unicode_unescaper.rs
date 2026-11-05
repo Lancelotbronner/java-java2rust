@@ -33,7 +33,7 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(nfe @ NumberFormatException) => {
+					Err(nfe) if java::lang::instance_of::<NumberFormatException>(nfe) => {
 						break 'try0 Err(IllegalArgumentException::new("Unable to parse unicode value: " + unicode, nfe));
 					},
 					Err(_) => (),
@@ -65,7 +65,7 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(nfe @ NumberFormatException) => {
+					Err(nfe) if java::lang::instance_of::<NumberFormatException>(nfe) => {
 						break 'try0 Err(IllegalArgumentException::new("Unable to parse unicode value: " + unicode, nfe));
 					},
 					Err(_) => (),
@@ -97,7 +97,7 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(nfe @ NumberFormatException) => {
+					Err(nfe) if java::lang::instance_of::<NumberFormatException>(nfe) => {
 						break 'try0 Err(IllegalArgumentException::new("Unable to parse unicode value: " + unicode, nfe));
 					},
 					Err(_) => (),

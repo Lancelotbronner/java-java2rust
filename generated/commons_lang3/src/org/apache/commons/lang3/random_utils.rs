@@ -344,7 +344,7 @@ static SECURE_RANDOM_STRONG: java::lang::ThreadLocal = ThreadLocal::withInitial(
 		break 'try0 Ok(());
 	};
 	match r0 {
-		Err(e @ NoSuchAlgorithmException) => {
+		Err(e) if java::lang::instance_of::<NoSuchAlgorithmException>(e) => {
 			break 'try0 Err(UncheckedException::new(e));
 		},
 		Err(_) => (),

@@ -503,7 +503,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.jj_stop_string_literal_dfa_0(0, active0, active1, active2);
 				return 1;
 			},
@@ -641,7 +641,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.jj_stop_string_literal_dfa_0(1, active0, active1, active2);
 				return 2;
 			},
@@ -730,7 +730,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.jj_stop_string_literal_dfa_0(2, active0, active1, active2);
 				return 3;
 			},
@@ -840,7 +840,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.jj_stop_string_literal_dfa_0(3, active0, active1, 0);
 				return 4;
 			},
@@ -936,7 +936,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.jj_stop_string_literal_dfa_0(4, active0, active1, 0);
 				return 5;
 			},
@@ -1021,7 +1021,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.jj_stop_string_literal_dfa_0(5, active0, active1, 0);
 				return 6;
 			},
@@ -1088,7 +1088,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.jj_stop_string_literal_dfa_0(6, active0, active1, 0);
 				return 7;
 			},
@@ -1145,7 +1145,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.jj_stop_string_literal_dfa_0(7, active0, active1, 0);
 				return 8;
 			},
@@ -1193,7 +1193,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.jj_stop_string_literal_dfa_0(8, active0, active1, 0);
 				return 9;
 			},
@@ -1242,7 +1242,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.jj_stop_string_literal_dfa_0(9, active0, 0, 0);
 				return 10;
 			},
@@ -1271,7 +1271,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.jj_stop_string_literal_dfa_0(10, active0, 0, 0);
 				return 11;
 			},
@@ -1303,7 +1303,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				return pos + 1;
 			},
 			Err(_) => {
@@ -2843,7 +2843,7 @@ impl GeneratedJavaParserTokenManager {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ IOException) => {
+				Err(e) if java::lang::instance_of::<IOException>(e) => {
 					return cur_pos;
 				},
 				Err(_) => {
@@ -2870,7 +2870,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				return 1;
 			},
 			Err(_) => {
@@ -2905,7 +2905,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				return 1;
 			},
 			Err(_) => {
@@ -2967,7 +2967,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.jj_stop_string_literal_dfa_3(0, 0, active1);
 				return 1;
 			},
@@ -2996,7 +2996,7 @@ impl GeneratedJavaParserTokenManager {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				self.jj_stop_string_literal_dfa_3(1, 0, active1);
 				return 2;
 			},
@@ -3114,7 +3114,7 @@ impl GeneratedJavaParserTokenManager {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ IOException) => {
+				Err(e) if java::lang::instance_of::<IOException>(e) => {
 					return cur_pos;
 				},
 				Err(_) => {
@@ -3308,7 +3308,7 @@ impl GeneratedJavaParserTokenManager {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					self.jjmatched_kind = 0;
 					self.jjmatched_pos = -1;
 					matched_token = self.jj_fill_token();
@@ -3404,7 +3404,7 @@ impl GeneratedJavaParserTokenManager {
 						break 'try1 Ok(());
 					};
 					match r1 {
-						Err(e1 @ IOException) => {},
+						Err(e1) if java::lang::instance_of::<IOException>(e1) => {},
 						Err(_) => (),
 						Ok(_) => (),
 					}
@@ -3424,7 +3424,7 @@ impl GeneratedJavaParserTokenManager {
 					break 'try2 Ok(());
 				};
 				match r2 {
-					Err(e1 @ IOException) => {
+					Err(e1) if java::lang::instance_of::<IOException>(e1) => {
 						EOFSeen = true;
 						error_after = if cur_pos <= 1 { "" } else { self.input_stream.get_image() };
 						if self.cur_char == '\n' || self.cur_char == '\r' {

@@ -769,7 +769,7 @@ impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(_ @ Throwable) => {
+			Err(_) if java::lang::instance_of::<Throwable>(_) => {
 				return false;
 			},
 			Err(_) => {
@@ -808,7 +808,7 @@ impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(_ @ Throwable) => {
+			Err(_) if java::lang::instance_of::<Throwable>(_) => {
 				return false;
 			},
 			Err(_) => {

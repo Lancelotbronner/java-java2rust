@@ -1067,7 +1067,7 @@ impl CommandLine {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				ex.printStackTrace();
 				return default_exit_code;
 			},
@@ -1555,13 +1555,13 @@ impl CommandLine {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ ParameterException) => {
+				Err(ex) if java::lang::instance_of::<ParameterException>(ex) => {
 					break 'try0 Err(ex);
 				},
-				Err(ex @ ExecutionException) => {
+				Err(ex) if java::lang::instance_of::<ExecutionException>(ex) => {
 					return Err(ex);
 				},
-				Err(ex @ Exception) => {
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 					return Err(ExecutionException::new(parsed, "Error while calling command (" + command + "): " + ex, ex));
 				},
 				Err(_) => (),
@@ -1581,13 +1581,13 @@ impl CommandLine {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ ParameterException) => {
+				Err(ex) if java::lang::instance_of::<ParameterException>(ex) => {
 					break 'try0 Err(ex);
 				},
-				Err(ex @ ExecutionException) => {
+				Err(ex) if java::lang::instance_of::<ExecutionException>(ex) => {
 					return Err(ex);
 				},
-				Err(ex @ Exception) => {
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 					return Err(ExecutionException::new(parsed, "Error while running command (" + command + "): " + ex, ex));
 				},
 				Err(_) => (),
@@ -1615,7 +1615,7 @@ impl CommandLine {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ InvocationTargetException) => {
+				Err(ex) if java::lang::instance_of::<InvocationTargetException>(ex) => {
 					let t: Throwable = ex.getTargetException();
 					if java::lang::instance_of::<ParameterException>(t) {
 						break 'try0 Err(t as ParameterException);
@@ -1625,7 +1625,7 @@ impl CommandLine {
 						return Err(ExecutionException::new(parsed, "Error while calling command (" + command + "): " + t, t));
 					}
 				},
-				Err(ex @ Exception) => {
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 					return Err(ExecutionException::new(parsed, "Unhandled error while calling command (" + command + "): " + ex, ex));
 				},
 				Err(_) => (),
@@ -1722,13 +1722,13 @@ impl CommandLine {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ ParameterException) => {
+			Err(ex) if java::lang::instance_of::<ParameterException>(ex) => {
 				let r1 = 'try1: {
 					return self.get_parameter_exception_handler().handle_parse_exception(ex, args);
 					break 'try1 Ok(());
 				};
 				match r1 {
-					Err(ex2 @ Exception) => {
+					Err(ex2) if java::lang::instance_of::<Exception>(ex2) => {
 						return crate::picocli::command_line::CommandLine::handle_unhandled(ex2, &ex.get_command_line(), &ex.get_command_line().get_command_spec().exit_code_on_invalid_input());
 					},
 					Err(_) => {
@@ -1739,14 +1739,14 @@ impl CommandLine {
 					}
 				}
 			},
-			Err(ex @ ExecutionException) => {
+			Err(ex) if java::lang::instance_of::<ExecutionException>(ex) => {
 				let r2 = 'try2: {
 					let cause: Exception = if java::lang::instance_of::<Exception>(ex.getCause()) { ex.getCause() as Exception } else { ex };
 					return self.get_execution_exception_handler().handle_execution_exception(cause, &ex.get_command_line(), parse_result[0]);
 					break 'try2 Ok(());
 				};
 				match r2 {
-					Err(ex2 @ Exception) => {
+					Err(ex2) if java::lang::instance_of::<Exception>(ex2) => {
 						return crate::picocli::command_line::CommandLine::handle_unhandled(ex2, &ex.get_command_line(), &ex.get_command_line().get_command_spec().exit_code_on_execution_exception());
 					},
 					Err(_) => {
@@ -1757,7 +1757,7 @@ impl CommandLine {
 					}
 				}
 			},
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				return crate::picocli::command_line::CommandLine::handle_unhandled(ex, self, &self.get_command_spec().exit_code_on_execution_exception());
 			},
 			Err(_) => {
@@ -1860,7 +1860,7 @@ impl CommandLine {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ ParameterException) => {
+			Err(ex) if java::lang::instance_of::<ParameterException>(ex) => {
 				return exception_handler.handle_exception(ex, out, ansi, args);
 			},
 			Err(_) => {
@@ -1924,10 +1924,10 @@ impl CommandLine {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ ParameterException) => {
+			Err(ex) if java::lang::instance_of::<ParameterException>(ex) => {
 				return exception_handler.handle_parse_exception(ex, args);
 			},
-			Err(ex @ ExecutionException) => {
+			Err(ex) if java::lang::instance_of::<ExecutionException>(ex) => {
 				return exception_handler.handle_execution_exception(ex, parse_result);
 			},
 			Err(_) => {
@@ -2934,7 +2934,7 @@ impl CommandLine {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ IllegalFormatException) => {
+			Err(ex) if java::lang::instance_of::<IllegalFormatException>(ex) => {
 				CommandLine::tracer().warn("Could not format '%s' (Underlying error: %s). " + "Using raw String: '%%n' format strings have not been replaced with newlines. " + "Please ensure to escape '%%' characters with another '%%'.", format_string, &ex.getMessage());
 				return format_string;
 			},
@@ -3148,7 +3148,7 @@ impl CommandLine {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				CommandLine::tracer().warn("Could not close " + closeable + ": " + ex.toString());
 			},
 			Err(_) => (),
@@ -3175,7 +3175,7 @@ impl CommandLine {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					// fallback to default charset if the requested encoding is not available
 					/* final */ let default_charset: Charset = Charset::defaultCharset();
 					CommandLine::tracer().info("The %s encoding in not available, falling back to %s", encoding, &default_charset.name());
@@ -3758,7 +3758,7 @@ impl<R> AbstractParseResultHandler {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ Exception) => {
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 					result = if (result == 0) { 1 } else { result };
 					ex.printStackTrace();
 				},
@@ -4789,7 +4789,7 @@ impl DefaultFactory {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ignored @ Exception) => {
+			Err(ignored) if java::lang::instance_of::<Exception>(ignored) => {
 				unimplemented!();
 			},
 			Err(_) => {
@@ -4809,7 +4809,7 @@ impl DefaultFactory {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ Exception) => {
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 					break 'try0 Err(InitializationException::new("Error in Groovy closure: " + ex));
 				},
 				Err(_) => (),
@@ -4846,7 +4846,7 @@ impl DefaultFactory {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				// TODO log the error at debug level
 				let constructor: Constructor = cls.getDeclaredConstructor();
 				let r1 = 'try1: {
@@ -4854,7 +4854,7 @@ impl DefaultFactory {
 					break 'try1 Ok(());
 				};
 				match r1 {
-					Err(iaex @ IllegalAccessException) => {
+					Err(iaex) if java::lang::instance_of::<IllegalAccessException>(iaex) => {
 						constructor.setAccessible(true);
 						return constructor.newInstance();
 					},
@@ -4906,13 +4906,13 @@ impl DefaultFactory {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ NoSuchMethodException) => {
+			Err(ex) if java::lang::instance_of::<NoSuchMethodException>(ex) => {
 				break 'try0 Err(InitializationException::new("Cannot instantiate " + cls.getName() + ": the class has no constructor", ex));
 			},
-			Err(ex @ InitializationException) => {
+			Err(ex) if java::lang::instance_of::<InitializationException>(ex) => {
 				return Err(ex);
 			},
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				return Err(InitializationException::new("Could not instantiate " + cls + ": " + ex, ex));
 			},
 			Err(_) => (),
@@ -5129,7 +5129,7 @@ impl Range {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				return default_value;
 			},
 			Err(_) => {
@@ -6507,7 +6507,7 @@ impl CommandSpec {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(InitializationException::new("Unable to initialize @ParentCommand field: " + ex, ex));
 			},
 			Err(_) => (),
@@ -6679,7 +6679,7 @@ impl CommandSpec {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ Exception) => {
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 					let msg: String = "Could not get version info from " + self.version_provider + ": " + ex;
 					break 'try0 Err(ExecutionException::new(self.commandLine, msg, ex));
 				},
@@ -7282,7 +7282,7 @@ impl CommandSpec {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(nan @ NumberFormatException) => {},
+			Err(nan) if java::lang::instance_of::<NumberFormatException>(nan) => {},
 			Err(_) => (),
 			Ok(_) => {
 				return false;
@@ -7295,7 +7295,7 @@ impl CommandSpec {
 			break 'try1 Ok(());
 		};
 		match r1 {
-			Err(nan @ NumberFormatException) => {},
+			Err(nan) if java::lang::instance_of::<NumberFormatException>(nan) => {},
 			Err(_) => (),
 			Ok(_) => {
 				return false;
@@ -7535,7 +7535,7 @@ impl UsageMessageSpec {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ NumberFormatException) => {
+			Err(ex) if java::lang::instance_of::<NumberFormatException>(ex) => {
 				CommandLine::tracer().warn("Invalid picocli.usage.width value '%s'. Using usage width %d.", user_value, default_width);
 				return default_width;
 			},
@@ -7561,7 +7561,7 @@ impl UsageMessageSpec {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(any @ Exception) => {
+			Err(any) if java::lang::instance_of::<Exception>(any) => {
 				return false;
 			},
 			Err(_) => {
@@ -7609,7 +7609,7 @@ impl UsageMessageSpec {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ignored @ Exception) => {
+				Err(ignored) if java::lang::instance_of::<Exception>(ignored) => {
 					// nothing to do...
 					tracer.debug("getTerminalWidth() ERROR: %s", ignored);
 				},
@@ -7633,7 +7633,7 @@ impl UsageMessageSpec {
 				break 'try1 Ok(());
 			};
 			match r1 {
-				Err(ignored @ InterruptedException) => {},
+				Err(ignored) if java::lang::instance_of::<InterruptedException>(ignored) => {},
 				Err(_) => (),
 				Ok(_) => (),
 			}
@@ -8293,7 +8293,7 @@ impl UsageMessageSpec {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(ignored @ MissingResourceException) => {
+					Err(ignored) if java::lang::instance_of::<MissingResourceException>(ignored) => {
 						self.messages(Messages::new(command_spec, &cmd.resource_bundle(), null));
 					},
 					Err(_) => (),
@@ -9039,7 +9039,7 @@ impl ArgSpec {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ Exception) => {
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 					tracer.warn("Could not set initial value for %s of type %s to %s: %s", self, &self.r#type(), &String::valueOf(&self.initial_value()), ex);
 				},
 				Err(_) => (),
@@ -9314,7 +9314,7 @@ impl ArgSpec {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ Exception) => {},
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {},
 				Err(_) => (),
 				Ok(_) => (),
 			}
@@ -9385,7 +9385,7 @@ impl ArgSpec {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				CommandLine::tracer().info("Error getting default value for %s from %s: %s", self, default_value_provider, ex);
 			},
 			Err(_) => (),
@@ -9458,7 +9458,7 @@ impl ArgSpec {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					return false;
 				},
 				Err(_) => {
@@ -9488,10 +9488,10 @@ impl ArgSpec {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ PicocliException) => {
+			Err(ex) if java::lang::instance_of::<PicocliException>(ex) => {
 				break 'try0 Err(ex);
 			},
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				return Err(PicocliException::new("Could not get value for " + self + ": " + ex, ex));
 			},
 			Err(_) => (),
@@ -9511,10 +9511,10 @@ impl ArgSpec {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ PicocliException) => {
+			Err(ex) if java::lang::instance_of::<PicocliException>(ex) => {
 				break 'try0 Err(ex);
 			},
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				return Err(PicocliException::new("Could not set value (" + new_value + ") for " + self + ": " + ex, ex));
 			},
 			Err(_) => (),
@@ -9642,7 +9642,7 @@ impl ArgSpec {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				return "?: " + ex.toString();
 			},
 			Err(_) => {
@@ -11269,7 +11269,7 @@ impl ArgGroupSpec {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				return ex.toString();
 			},
 			Err(_) => {
@@ -11293,7 +11293,7 @@ impl ArgGroupSpec {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				return default_value;
 			},
 			Err(_) => {
@@ -11579,10 +11579,10 @@ impl ArgGroupSpec {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ PicocliException) => {
+			Err(ex) if java::lang::instance_of::<PicocliException>(ex) => {
 				break 'try0 Err(ex);
 			},
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				return Err(InitializationException::new("Could not create user object for " + self, ex));
 			},
 			Err(_) => (),
@@ -11949,7 +11949,7 @@ impl UnmatchedArgsBinding {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				CommandLine::tracer().debug("Could not obtain initial value for unmatched from %s", initial_value_holder);
 			},
 			Err(_) => (),
@@ -11977,7 +11977,7 @@ impl UnmatchedArgsBinding {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ Exception) => {
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 					break 'try0 Err(PicocliException::new(&String::format("Could not invoke setter (%s) with unmatched argument array '%s': %s", self.setter, &Arrays::toString(unmatched), ex), ex));
 				},
 				Err(_) => (),
@@ -12000,7 +12000,7 @@ impl UnmatchedArgsBinding {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ Exception) => {
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 					break 'try0 Err(PicocliException::new(&String::format("Could not add unmatched argument array '%s' to collection returned by getter (%s): %s", &Arrays::toString(unmatched), self.getter, ex), ex));
 				},
 				Err(_) => (),
@@ -12027,7 +12027,7 @@ impl UnmatchedArgsBinding {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(PicocliException::new(&String::format("Could not invoke setter (%s) with initial value: %s", initial_value_holder, ex), ex));
 			},
 			Err(_) => (),
@@ -12058,7 +12058,7 @@ impl MethodParam {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ignored @ Exception) => {},
+			Err(ignored) if java::lang::instance_of::<Exception>(ignored) => {},
 			Err(_) => (),
 			Ok(_) => (),
 		}
@@ -12641,7 +12641,7 @@ impl TypedMember {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(InitializationException::new("Could not set initial value for " + arg + ": " + ex.toString(), ex));
 			},
 			Err(_) => (),
@@ -12900,7 +12900,7 @@ impl Messages {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ignored @ Exception) => {
+			Err(ignored) if java::lang::instance_of::<Exception>(ignored) => {
 				return "?";
 			},
 			Err(_) => {
@@ -13105,7 +13105,7 @@ impl CommandReflection {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ignored @ Exception) => {},
+			Err(ignored) if java::lang::instance_of::<Exception>(ignored) => {},
 			Err(_) => (),
 			Ok(_) => (),
 		}
@@ -13242,10 +13242,10 @@ impl CommandReflection {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ InitializationException) => {
+				Err(ex) if java::lang::instance_of::<InitializationException>(ex) => {
 					return Err(ex);
 				},
-				Err(ex @ Exception) => {
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 					return Err(InitializationException::new("Could not instantiate and add subcommand " + sub.getName() + ": " + ex, ex));
 				},
 				Err(_) => (),
@@ -13307,7 +13307,7 @@ impl CommandReflection {
 							break 'try0 Ok(());
 						};
 						match r0 {
-							Err(ex @ Exception) => {
+							Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 								break 'try0 Err(InitializationException::new("Could not inject MIXEE spec", ex));
 							},
 							Err(_) => (),
@@ -13361,7 +13361,7 @@ impl CommandReflection {
 						break 'try0 Ok(());
 					};
 					match r0 {
-						Err(ex @ Exception) => {
+						Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 							break 'try0 Err(InitializationException::new("Could not inject spec", ex));
 						},
 						Err(_) => (),
@@ -13468,10 +13468,10 @@ impl CommandReflection {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ InitializationException) => {
+			Err(ex) if java::lang::instance_of::<InitializationException>(ex) => {
 				break 'try0 Err(ex);
 			},
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				return Err(InitializationException::new("Could not access or modify mixin member " + member + ": " + ex, ex));
 			},
 			Err(_) => (),
@@ -13500,10 +13500,10 @@ impl CommandReflection {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ InitializationException) => {
+			Err(ex) if java::lang::instance_of::<InitializationException>(ex) => {
 				break 'try0 Err(ex);
 			},
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				return Err(InitializationException::new("Could not access or modify ArgGroup member " + member + ": " + ex, ex));
 			},
 			Err(_) => (),
@@ -13555,7 +13555,7 @@ impl FieldBinding {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(PicocliException::new("Could not get scope for field " + self.field, ex));
 			},
 			Err(_) => (),
@@ -13567,7 +13567,7 @@ impl FieldBinding {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(PicocliException::new("Could not get value for field " + self.field, ex));
 			},
 			Err(_) => (),
@@ -13587,7 +13587,7 @@ impl FieldBinding {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(PicocliException::new("Could not get scope for field " + self.field, ex));
 			},
 			Err(_) => (),
@@ -13600,7 +13600,7 @@ impl FieldBinding {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(PicocliException::new("Could not set value for field " + self.field + " to " + value, ex));
 			},
 			Err(_) => (),
@@ -13653,7 +13653,7 @@ impl MethodBinding {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(PicocliException::new("Could not get scope for method " + self.method, ex));
 			},
 			Err(_) => (),
@@ -13667,13 +13667,13 @@ impl MethodBinding {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ InvocationTargetException) => {
+			Err(ex) if java::lang::instance_of::<InvocationTargetException>(ex) => {
 				if java::lang::instance_of::<PicocliException>(ex.getTargetException()) {
 					break 'try0 Err(ex.getTargetException() as PicocliException);
 				}
 				return Err(self.create_parameter_exception(value, &ex.getTargetException()));
 			},
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				return Err(self.create_parameter_exception(value, ex));
 			},
 			Err(_) => (),
@@ -13802,7 +13802,7 @@ impl ObjectScope {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Exception) => {
+			Err(e) if java::lang::instance_of::<Exception>(e) => {
 				break 'try0 Err(InitializationException::new("Could not get scope value", e));
 			},
 			Err(_) => (),
@@ -13891,7 +13891,7 @@ impl CommandUserObject {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ InitializationException) => {
+				Err(ex) if java::lang::instance_of::<InitializationException>(ex) => {
 					if self.r#type.isInterface() {
 						t.debug("%s. Creating Proxy for interface %s", &ex.getCause(), &self.r#type.getName());
 						self.instance = Proxy::newProxyInstance(&self.r#type.getClassLoader(), : [Option<Class>; ] = [None; ], PicocliInvocationHandler::new());
@@ -13986,7 +13986,7 @@ impl Interpolator {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ MissingResourceException) => {
+				Err(ex) if java::lang::instance_of::<MissingResourceException>(ex) => {
 					unimplemented!();
 				},
 				Err(_) => {
@@ -15319,7 +15319,7 @@ impl Interpreter {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.sql.Time");
 				},
 				Err(_) => (),
@@ -15332,7 +15332,7 @@ impl Interpreter {
 				break 'try1 Ok(());
 			};
 			match r1 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.sql.Connection");
 				},
 				Err(_) => (),
@@ -15345,7 +15345,7 @@ impl Interpreter {
 				break 'try2 Ok(());
 			};
 			match r2 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.sql.DriverManager");
 				},
 				Err(_) => (),
@@ -15358,7 +15358,7 @@ impl Interpreter {
 				break 'try3 Ok(());
 			};
 			match r3 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.sql.Timestamp");
 				},
 				Err(_) => (),
@@ -15371,7 +15371,7 @@ impl Interpreter {
 				break 'try4 Ok(());
 			};
 			match r4 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.Duration");
 				},
 				Err(_) => (),
@@ -15384,7 +15384,7 @@ impl Interpreter {
 				break 'try5 Ok(());
 			};
 			match r5 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.Instant");
 				},
 				Err(_) => (),
@@ -15397,7 +15397,7 @@ impl Interpreter {
 				break 'try6 Ok(());
 			};
 			match r6 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.LocalDate");
 				},
 				Err(_) => (),
@@ -15410,7 +15410,7 @@ impl Interpreter {
 				break 'try7 Ok(());
 			};
 			match r7 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.LocalDateTime");
 				},
 				Err(_) => (),
@@ -15423,7 +15423,7 @@ impl Interpreter {
 				break 'try8 Ok(());
 			};
 			match r8 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.LocalTime");
 				},
 				Err(_) => (),
@@ -15436,7 +15436,7 @@ impl Interpreter {
 				break 'try9 Ok(());
 			};
 			match r9 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.MonthDay");
 				},
 				Err(_) => (),
@@ -15449,7 +15449,7 @@ impl Interpreter {
 				break 'try10 Ok(());
 			};
 			match r10 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.OffsetDateTime");
 				},
 				Err(_) => (),
@@ -15462,7 +15462,7 @@ impl Interpreter {
 				break 'try11 Ok(());
 			};
 			match r11 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.OffsetTime");
 				},
 				Err(_) => (),
@@ -15475,7 +15475,7 @@ impl Interpreter {
 				break 'try12 Ok(());
 			};
 			match r12 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.Period");
 				},
 				Err(_) => (),
@@ -15488,7 +15488,7 @@ impl Interpreter {
 				break 'try13 Ok(());
 			};
 			match r13 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.Year");
 				},
 				Err(_) => (),
@@ -15501,7 +15501,7 @@ impl Interpreter {
 				break 'try14 Ok(());
 			};
 			match r14 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.YearMonth");
 				},
 				Err(_) => (),
@@ -15514,7 +15514,7 @@ impl Interpreter {
 				break 'try15 Ok(());
 			};
 			match r15 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.ZonedDateTime");
 				},
 				Err(_) => (),
@@ -15527,7 +15527,7 @@ impl Interpreter {
 				break 'try16 Ok(());
 			};
 			match r16 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.ZoneId");
 				},
 				Err(_) => (),
@@ -15540,7 +15540,7 @@ impl Interpreter {
 				break 'try17 Ok(());
 			};
 			match r17 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.time.ZoneOffset");
 				},
 				Err(_) => (),
@@ -15553,7 +15553,7 @@ impl Interpreter {
 				break 'try18 Ok(());
 			};
 			match r18 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					BuiltIn::handle(e, "java.nio.file.Path");
 				},
 				Err(_) => (),
@@ -15674,7 +15674,7 @@ impl Interpreter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(InitializationException::new("Could not read argument file @" + file_name, ex));
 			},
 			Err(_) => (),
@@ -15774,17 +15774,17 @@ impl Interpreter {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ InitializationException) => {
+				Err(ex) if java::lang::instance_of::<InitializationException>(ex) => {
 					if let Err(e) = self.maybe_throw(ex) {
 						return Err(e);
 					};
 				},
-				Err(ex @ ParameterException) => {
+				Err(ex) if java::lang::instance_of::<ParameterException>(ex) => {
 					if let Err(e) = self.maybe_throw(ex) {
 						return Err(e);
 					};
 				},
-				Err(ex @ Exception) => {
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 					let offending_arg_index: i32 = original_args.length - argument_stack.size() - 1;
 					let arg: String = if offending_arg_index >= 0 && offending_arg_index < original_args.length { original_args[offending_arg_index] } else { "?" };
 					if let Err(e) = self.maybe_throw(&ParameterException::create(CommandLine, ex, arg, offending_arg_index, original_args)) {
@@ -16699,7 +16699,7 @@ impl Interpreter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ PicocliException) => {
+			Err(ex) if java::lang::instance_of::<PicocliException>(ex) => {
 				crate::picocli::command_line::CommandLine::tracer().debug("%s cannot be assigned to %s: type conversion fails: %s.", arg, arg_description, &ex.getMessage());
 				return false;
 			},
@@ -16972,7 +16972,7 @@ impl Interpreter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ PicocliException) => {
+			Err(ex) if java::lang::instance_of::<PicocliException>(ex) => {
 				// Note: we don't mask hidden (echo=false) options to facilitate debugging
 				crate::picocli::command_line::CommandLine::tracer().debug("%s cannot be assigned to %s: type conversion fails: %s.", arg, arg_description, &ex.getMessage());
 				return false;
@@ -17060,11 +17060,11 @@ impl Interpreter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ TypeConversionException) => {
+			Err(ex) if java::lang::instance_of::<TypeConversionException>(ex) => {
 				let msg: String = String::format("Invalid value for %s: %s", &crate::picocli::command_line::CommandLine::option_description("", arg_spec, index), &ex.getMessage());
 				break 'try0 Err(ParameterException::new(CommandLine, msg, ex, arg_spec, value));
 			},
-			Err(other @ Exception) => {
+			Err(other) if java::lang::instance_of::<Exception>(other) => {
 				let desc: String = crate::picocli::command_line::CommandLine::option_description("", arg_spec, index);
 				let mut type_descr: String = arg_spec.auxiliary_types()[type_index].getSimpleName();
 				if crate::picocli::command_line::CommandLine::is_optional(arg_spec.auxiliary_types()[type_index]) {
@@ -17159,7 +17159,7 @@ impl Interpreter {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ IllegalArgumentException) => {
+				Err(ex) if java::lang::instance_of::<IllegalArgumentException>(ex) => {
 					let insensitive: bool = command_spec.parser().case_insensitive_enum_values_allowed();
 					for enum_constant in (r#type as Class).getEnumConstants() {
 						let str: String = enum_constant.toString();
@@ -17200,7 +17200,7 @@ impl Interpreter {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					break 'try0 Err(TypeConversionException::new("Could not convert '" + value + "' to an Optional<Boolean>: " + e.getMessage()));
 				},
 				Err(_) => (),
@@ -17278,7 +17278,7 @@ impl Interpreter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Exception) => {
+			Err(e) if java::lang::instance_of::<Exception>(e) => {
 				return match self.read_user_input_with_echoing(prompt) {
 					Err(e) => break 'try0 Err(e),
 					Ok(s) => s,
@@ -17306,7 +17306,7 @@ impl Interpreter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				break 'try0 Err(IllegalStateException::new(e));
 			},
 			Err(_) => (),
@@ -17462,7 +17462,7 @@ impl ByteConverter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(crate::picocli::command_line::BuiltIn::fail(value, Byte::TYPE));
 			},
 			Err(_) => (),
@@ -17485,7 +17485,7 @@ impl ShortConverter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(crate::picocli::command_line::BuiltIn::fail(value, Short::TYPE));
 			},
 			Err(_) => (),
@@ -17508,7 +17508,7 @@ impl IntegerConverter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(crate::picocli::command_line::BuiltIn::fail(value, Integer::TYPE, "'%s' is not an %s"));
 			},
 			Err(_) => (),
@@ -17531,7 +17531,7 @@ impl LongConverter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(crate::picocli::command_line::BuiltIn::fail(value, Long::TYPE));
 			},
 			Err(_) => (),
@@ -17553,7 +17553,7 @@ impl FloatConverter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(crate::picocli::command_line::BuiltIn::fail(value, Float::TYPE));
 			},
 			Err(_) => (),
@@ -17575,7 +17575,7 @@ impl DoubleConverter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				break 'try0 Err(crate::picocli::command_line::BuiltIn::fail(value, Double::TYPE));
 			},
 			Err(_) => (),
@@ -17628,7 +17628,7 @@ impl ISO8601DateConverter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ ParseException) => {
+			Err(e) if java::lang::instance_of::<ParseException>(e) => {
 				break 'try0 Err(TypeConversionException::new("'" + value + "' is not a yyyy-MM-dd date"));
 			},
 			Err(_) => (),
@@ -17673,7 +17673,7 @@ impl ISO8601TimeConverter {
 					break 'try1 Ok(());
 				};
 				match r1 {
-					Err(e2 @ ParseException) => {
+					Err(e2) if java::lang::instance_of::<ParseException>(e2) => {
 						return match self.create_time(&SimpleDateFormat::new("HH:mm:ss,SSS").parse(value).getTime()) {
 							Err(e) => break 'try1 Err(e),
 							Ok(s) => s,
@@ -17696,7 +17696,7 @@ impl ISO8601TimeConverter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ignored @ ParseException) => {// ignored because we throw a ParameterException below
+			Err(ignored) if java::lang::instance_of::<ParseException>(ignored) => {// ignored because we throw a ParameterException below
 			},
 			Err(_) => (),
 			Ok(_) => (),
@@ -17710,7 +17710,7 @@ impl ISO8601TimeConverter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Exception) => {
+			Err(e) if java::lang::instance_of::<Exception>(e) => {
 				break 'try0 Err(TypeConversionException::new("Unable to create new java.sql.Time with long value " + epoch_millis + ": " + e.getMessage()));
 			},
 			Err(_) => (),
@@ -17843,13 +17843,13 @@ impl NetworkInterfaceConverter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ Exception) => {
+			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 				let r1 = 'try1: {
 					return NetworkInterface::getByName(s);
 					break 'try1 Ok(());
 				};
 				match r1 {
-					Err(ex2 @ Exception) => {
+					Err(ex2) if java::lang::instance_of::<Exception>(ex2) => {
 						break 'try1 Err(TypeConversionException::new("'" + s + "' is not an InetAddress or NetworkInterface name"));
 					},
 					Err(_) => (),
@@ -17889,10 +17889,10 @@ impl ReflectionConverter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ InvocationTargetException) => {
+			Err(e) if java::lang::instance_of::<InvocationTargetException>(e) => {
 				break 'try0 Err(TypeConversionException::new(&String::format("cannot convert '%s' to %s (%s)", s, &self.method.getReturnType(), &e.getTargetException())));
 			},
-			Err(e @ Exception) => {
+			Err(e) if java::lang::instance_of::<Exception>(e) => {
 				return Err(TypeConversionException::new(&String::format("Internal error converting '%s' to %s (%s)", s, &self.method.getReturnType(), e)));
 			},
 			Err(_) => (),
@@ -20865,7 +20865,7 @@ impl Style {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ignored @ Exception) => {},
+			Err(ignored) if java::lang::instance_of::<Exception>(ignored) => {},
 			Err(_) => (),
 			Ok(_) => {
 				return Style::valueOf(&str.toLowerCase(ENGLISH));
@@ -20876,7 +20876,7 @@ impl Style {
 			break 'try1 Ok(());
 		};
 		match r1 {
-			Err(ignored @ Exception) => {},
+			Err(ignored) if java::lang::instance_of::<Exception>(ignored) => {},
 			Err(_) => (),
 			Ok(_) => {
 				return Style::valueOf("fg_" + str.toLowerCase(ENGLISH));
@@ -20897,7 +20897,7 @@ impl Style {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ignored @ Exception) => {},
+			Err(ignored) if java::lang::instance_of::<Exception>(ignored) => {},
 			Err(_) => (),
 			Ok(_) => {
 				return Style::valueOf(&str.toLowerCase(ENGLISH));
@@ -20908,7 +20908,7 @@ impl Style {
 			break 'try1 Ok(());
 		};
 		match r1 {
-			Err(ignored @ Exception) => {},
+			Err(ignored) if java::lang::instance_of::<Exception>(ignored) => {},
 			Err(_) => (),
 			Ok(_) => {
 				return Style::valueOf("bg_" + str.toLowerCase(ENGLISH));
@@ -22012,7 +22012,7 @@ impl PropertiesDefaultProvider {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ Exception) => {
+				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 					crate::picocli::command_line::CommandLine::tracer().warn("PropertiesDefaultProvider could not read defaults from %s: %s", &file.getAbsolutePath(), ex);
 				},
 				Err(_) => (),
@@ -22042,7 +22042,7 @@ impl PropertiesDefaultProvider {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ioe @ IOException) => {
+			Err(ioe) if java::lang::instance_of::<IOException>(ioe) => {
 				crate::picocli::command_line::CommandLine::tracer().warn("PropertiesDefaultProvider could not read defaults from %s: %s", location_description, ioe);
 			},
 			Err(_) => (),
@@ -22087,7 +22087,7 @@ impl PropertiesDefaultProvider {
 							break 'try0 Ok(());
 						};
 						match r0 {
-							Err(ex @ Exception) => {
+							Err(ex) if java::lang::instance_of::<Exception>(ex) => {
 								crate::picocli::command_line::CommandLine::tracer().warn("PropertiesDefaultProvider could not read defaults from %s: %s", resource, ex);
 							},
 							Err(_) => (),

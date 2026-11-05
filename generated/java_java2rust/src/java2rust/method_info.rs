@@ -120,7 +120,7 @@ impl crate::java2rust::method_info::MethodInfo for MethodInfo {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(t @ Throwable) => {
+			Err(t) if java::lang::instance_of::<Throwable>(t) => {
 				transpiler.diagnostics.error(&"Cannot print this inlined body: %s".formatted(&Diagnostics::reason(t)), expr);
 				unimplemented!();
 			},

@@ -54,7 +54,7 @@ impl JavassistTypeDeclarationAdapter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ BadBytecode) => {
+			Err(e) if java::lang::instance_of::<BadBytecode>(e) => {
 				break 'try0 Err(RuntimeException::new(e));
 			},
 			Err(_) => (),
@@ -82,7 +82,7 @@ impl JavassistTypeDeclarationAdapter {
 						break 'try1 Ok(());
 					};
 					match r1 {
-						Err(e @ UnsolvedSymbolException) => {
+						Err(e) if java::lang::instance_of::<UnsolvedSymbolException>(e) => {
 							if !accept_incomplete_list {
 								break 'try1 Err(e);
 							}
@@ -99,7 +99,7 @@ impl JavassistTypeDeclarationAdapter {
 						break 'try1 Ok(());
 					};
 					match r1 {
-						Err(e @ UnsolvedSymbolException) => {
+						Err(e) if java::lang::instance_of::<UnsolvedSymbolException>(e) => {
 							if !accept_incomplete_list {
 								break 'try1 Err(e);
 							}
@@ -112,7 +112,7 @@ impl JavassistTypeDeclarationAdapter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ BadBytecode) => {
+			Err(e) if java::lang::instance_of::<BadBytecode>(e) => {
 				break 'try0 Err(RuntimeException::new(e));
 			},
 			Err(_) => (),
@@ -131,7 +131,7 @@ impl JavassistTypeDeclarationAdapter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ UnsolvedSymbolException) => {
+			Err(e) if java::lang::instance_of::<UnsolvedSymbolException>(e) => {
 				if !accept_incomplete_list {
 					break 'try0 Err(e);
 				}
@@ -182,7 +182,7 @@ impl JavassistTypeDeclarationAdapter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ ClassNotFoundException) => {// There is nothing to do except returns an empty set
+			Err(e) if java::lang::instance_of::<ClassNotFoundException>(e) => {// There is nothing to do except returns an empty set
 			},
 			Err(_) => (),
 			Ok(_) => {
@@ -206,7 +206,7 @@ impl JavassistTypeDeclarationAdapter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Throwable) => {},
+			Err(e) if java::lang::instance_of::<Throwable>(e) => {},
 			Err(_) => (),
 			Ok(_) => (),
 		}
@@ -223,7 +223,7 @@ impl JavassistTypeDeclarationAdapter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(bad_bytecode @ BadBytecode) => {
+			Err(bad_bytecode) if java::lang::instance_of::<BadBytecode>(bad_bytecode) => {
 				break 'try0 Err(RuntimeException::new(bad_bytecode));
 			},
 			Err(_) => (),
@@ -239,7 +239,7 @@ impl JavassistTypeDeclarationAdapter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ NotFoundException) => {
+			Err(e) if java::lang::instance_of::<NotFoundException>(e) => {
 				break 'try0 Err(RuntimeException::new(e));
 			},
 			Err(_) => (),
@@ -293,7 +293,7 @@ impl JavassistTypeDeclarationAdapter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ NotFoundException) => {
+			Err(e) if java::lang::instance_of::<NotFoundException>(e) => {
 				// This should never happen, since the nested type is defined in the current class
 				break 'try0 Err(UnsupportedOperationException::new("Please report this issue at https://github.com/javaparser/javaparser/issues/new/choose", e));
 			},

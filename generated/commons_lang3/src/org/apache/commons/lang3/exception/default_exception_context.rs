@@ -79,7 +79,7 @@ impl DefaultExceptionContext {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ Exception) => {
+					Err(e) if java::lang::instance_of::<Exception>(e) => {
 						buffer.append("Exception thrown on toString(): ");
 						buffer.append(&ExceptionUtils::get_stack_trace(e));
 					},

@@ -199,7 +199,7 @@ impl FastDatePrinter {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ioe @ IOException) => {
+			Err(ioe) if java::lang::instance_of::<IOException>(ioe) => {
 				match ExceptionUtils::as_runtime_exception(ioe) {
 					Err(e) => break 'try0 Err(e),
 					Ok(s) => s,

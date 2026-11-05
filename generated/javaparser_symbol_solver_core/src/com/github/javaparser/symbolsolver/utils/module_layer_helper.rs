@@ -50,7 +50,7 @@ impl ModuleLayerHelper {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ (IllegalAccessException | InvocationTargetException | NoSuchMethodException)) => {// Expected for Java 8, so do nothing
+				Err(e) if java::lang::instance_of::<IllegalAccessException>(e) || java::lang::instance_of::<InvocationTargetException>(e) || java::lang::instance_of::<NoSuchMethodException>(e) => {// Expected for Java 8, so do nothing
 				},
 				Err(_) => (),
 				Ok(_) => (),
@@ -77,7 +77,7 @@ impl ModuleLayerHelper {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ (ClassNotFoundException | NoSuchMethodException | IllegalAccessException | InvocationTargetException)) => {
+			Err(e) if java::lang::instance_of::<ClassNotFoundException>(e) || java::lang::instance_of::<NoSuchMethodException>(e) || java::lang::instance_of::<IllegalAccessException>(e) || java::lang::instance_of::<InvocationTargetException>(e) => {
 				// Expected for Java 8, so just return empty optional
 				return Optional::empty();
 			},

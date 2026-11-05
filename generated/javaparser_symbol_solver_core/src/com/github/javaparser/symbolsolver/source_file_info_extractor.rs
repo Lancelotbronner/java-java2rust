@@ -112,12 +112,12 @@ impl SourceFileInfoExtractor {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(upe @ UnsupportedOperationException) => {
+					Err(upe) if java::lang::instance_of::<UnsupportedOperationException>(upe) => {
 						self.unsupported += 1;
 						self.err.println(&upe.getMessage());
 						break 'try0 Err(upe);
 					},
-					Err(re @ RuntimeException) => {
+					Err(re) if java::lang::instance_of::<RuntimeException>(re) => {
 						self.failures += 1;
 						self.err.println(&re.getMessage());
 						return Err(re);
@@ -144,7 +144,7 @@ impl SourceFileInfoExtractor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Exception) => {
+			Err(e) if java::lang::instance_of::<Exception>(e) => {
 				if self.verbose {
 					System::err.println("Error resolving call at L" + self.line_nr(node) + ": " + node);
 					e.printStackTrace();

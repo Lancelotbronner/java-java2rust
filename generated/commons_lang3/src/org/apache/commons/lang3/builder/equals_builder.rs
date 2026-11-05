@@ -810,7 +810,7 @@ impl EqualsBuilder {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IllegalArgumentException) => {
+			Err(e) if java::lang::instance_of::<IllegalArgumentException>(e) => {
 				// In this case, we tried to test a subclass vs. a superclass and
 				// the subclass has ivars or the ivars are transient and
 				// we are testing transients.

@@ -139,7 +139,7 @@ impl AnnotationUtils {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex @ ReflectiveOperationException) => {
+			Err(ex) if java::lang::instance_of::<ReflectiveOperationException>(ex) => {
 				return false;
 			},
 			Err(_) => {
@@ -172,7 +172,7 @@ impl AnnotationUtils {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ ReflectiveOperationException) => {
+				Err(ex) if java::lang::instance_of::<ReflectiveOperationException>(ex) => {
 					return Err(UncheckedException::new(ex));
 				},
 				Err(_) => (),
@@ -255,7 +255,7 @@ impl AnnotationUtils {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ex @ ReflectiveOperationException) => {
+				Err(ex) if java::lang::instance_of::<ReflectiveOperationException>(ex) => {
 					break 'try0 Err(UncheckedException::new(ex));
 				},
 				Err(_) => (),

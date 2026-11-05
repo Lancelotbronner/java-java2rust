@@ -1,17 +1,6 @@
 # Next Tasks
 
 
-## Bug: `catch (E e) {` printed as a match arm
-
-481 live lines in 135 files. `Err(e ` SomeError) => {` is neither valid Rust nor what the surrounding `match` would
-mean.
-
-- `generated/commons_lang3/src/org/apache/commons/lang3/object_utils.rs:141`: `Err(e ` ReflectiveOperationException) => {`
-- `generated/java_java2rust/src/java2rust/type_info.rs:213`: `Err(e ` Throwable) => {`
-
-Suspected site: `RustVisitor.visit(TryStmt)` (lines 1404-1425 — line 1411 prints the literal `Err(%s ` ) and
-`visit(CatchClause)` (line 256). stderr.log: not reported.
-
 ## Bug: `this(…)` / `super(…)` printed as a statement
 
 881 live statement lines in 418 files. Constructors should print a **struct literal** rather than use `self`, so
@@ -205,3 +194,28 @@ works around for a method reference's left-hand side. Unrelated to `X.class` (fo
 recorded rather than fixed.
 
 
+
+## Finding: a NEXT item's quoted Rust line can lose `@` (markdown eats it)
+
+The catch-arm item quoted the corpus arm as `Err(e ` SomeError) => {`; the file's real line is
+`Err(e @ SomeError) => {`. A `@ ` in a markdown line swallows the text after it, so before trusting a
+quoted corpus line, grep the file it names (that item's counts were exact).
+
+## Finding: javaparser API questions are answerable from the sources jar already on disk
+
+`~/.m2/repository/com/github/javaparser/javaparser-core/3.28.2/javaparser-core-3.28.2-sources.jar`,
+unzipped to /tmp/jpt, is the authority for this project's parser API. Facts learned while fixing the
+catch arm: a multi-catch parameter's `getParameter().getType()` is a **`UnionType`** (there is no
+`MultiCatchType` in 3.28.2) with `getElements()` returning `List<ReferenceType>`; `CatchClause` lives at
+`com/github/javaparser/ast/stmt/CatchClause.java`; `ClassOrInterfaceType` has `getNameWithScope()`, NOT
+`getQualifiedName()` (which exists on `ResolvedReferenceType`). Guessing a javaparser accessor wastes a
+compile cycle; unzip the jar and grep once.
+
+## Finding: the `tests` subcommand cannot catch an arm that is syntactically fine but not a filter
+
+The three arm shapes — the old `Err(e @ Throwable)` binding, `Err(e) => if java::lang::instance_of::<Throwable>(e) {`
+and `Err(e) if java::lang::instance_of::<Throwable>(e) => {` — all parse under `rustfmt --edition 2024`, so
+`cli.Main tests tests` reports 158 valid for all three while only the third filters at all — rustc calls
+the arm behind the other two `warning: unreachable pattern`. A `match` arm's semantics (guard vs body,
+fallback order) need a scratch `rustc` run against stub types, not the snippet validator: pin expectations
+to the shape rustc treats as the intended one.

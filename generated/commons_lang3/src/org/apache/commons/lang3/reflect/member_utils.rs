@@ -237,7 +237,7 @@ impl MemberUtils {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(ignored @ SecurityException) => {// Ignore in favor of subsequent IllegalAccessException
+				Err(ignored) if java::lang::instance_of::<SecurityException>(ignored) => {// Ignore in favor of subsequent IllegalAccessException
 				},
 				Err(_) => (),
 				Ok(_) => {

@@ -1299,7 +1299,7 @@ impl Storage {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				break 'try0 Err(RuntimeException::new(e));
 			},
 			Err(_) => (),
@@ -1313,7 +1313,7 @@ impl Storage {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				break 'try0 Err(RuntimeException::new(e));
 			},
 			Err(_) => (),

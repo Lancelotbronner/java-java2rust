@@ -55,7 +55,7 @@ impl TestParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				System::err.printf("PARSE %s: %s%n", suite, e);
 				return;
 			},

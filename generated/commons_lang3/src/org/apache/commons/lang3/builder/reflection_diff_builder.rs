@@ -106,7 +106,7 @@ impl<T> ReflectionDiffBuilder {
 					break 'try0 Ok(());
 				};
 				match r0 {
-					Err(e @ IllegalAccessException) => {
+					Err(e) if java::lang::instance_of::<IllegalAccessException>(e) => {
 						// throw a runtime exception in case the impossible happens.
 						break 'try0 Err(IllegalArgumentException::new("Unexpected IllegalAccessException: " + e.getMessage(), e));
 					},

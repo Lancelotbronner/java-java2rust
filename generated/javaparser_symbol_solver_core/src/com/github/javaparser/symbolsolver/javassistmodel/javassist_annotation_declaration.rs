@@ -124,7 +124,7 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_ann
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ ClassNotFoundException) => {
+			Err(e) if java::lang::instance_of::<ClassNotFoundException>(e) => {
 				return false;
 			},
 			Err(_) => {

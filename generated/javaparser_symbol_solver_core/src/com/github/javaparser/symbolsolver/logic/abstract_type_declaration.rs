@@ -87,10 +87,10 @@ impl AbstractTypeDeclaration {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ NoSuchMethodException) => {
+			Err(e) if java::lang::instance_of::<NoSuchMethodException>(e) => {
 				return false;
 			},
-			Err(e @ (InvocationTargetException | IllegalAccessException)) => {
+			Err(e) if java::lang::instance_of::<InvocationTargetException>(e) || java::lang::instance_of::<IllegalAccessException>(e) => {
 				// These exceptions should never be thrown since a known standard library function is
 				// being invoked, so if this happens something went wrong.
 				Log::error("Could not invoke isRecord on " + clazz.getName() + " due to " + e.getMessage());

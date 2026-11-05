@@ -39,7 +39,7 @@ impl Main {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e @ IOException) => {
+				Err(e) if java::lang::instance_of::<IOException>(e) => {
 					transpiler.diagnostics.error_every_time(&"Failed to resolve sources: %s".formatted(e));
 				},
 				Err(_) => (),
@@ -56,7 +56,7 @@ impl Main {
 				break 'try1 Ok(());
 			};
 			match r1 {
-				Err(e @ Exception) => {
+				Err(e) if java::lang::instance_of::<Exception>(e) => {
 					transpiler.diagnostics.error_every_time(&e.toString());
 					has_error = true;
 				},
@@ -86,7 +86,7 @@ impl Main {
 			break 'try2 Ok(());
 		};
 		match r2 {
-			Err(e @ IOException) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) => {
 				transpiler.diagnostics.error_every_time(&"\tFailed to write: %s".formatted(&e.getLocalizedMessage()));
 			},
 			Err(_) => (),
@@ -143,7 +143,7 @@ impl Main {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ (IOException | InterruptedException)) => {
+			Err(e) if java::lang::instance_of::<IOException>(e) || java::lang::instance_of::<InterruptedException>(e) => {
 				if java::lang::instance_of::<InterruptedException>(e) {
 					Thread::currentThread().interrupt();
 				}

@@ -92,7 +92,7 @@ impl JavaParser {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e @ Exception) => {
+			Err(e) if java::lang::instance_of::<Exception>(e) => {
 				/* final */ let message: String = if e.getMessage() == null { "Unknown error" } else { e.getMessage() };
 				parser.problems.add(Problem::new(message, null, e));
 				return ParseResult::new(null, parser.problems, &parser.get_comments_collection());
@@ -109,7 +109,7 @@ impl JavaParser {
 			break 'try1 Ok(());
 		};
 		match r1 {
-			Err(e @ IOException) => {// Since we're done parsing and have our result, we don't care about any errors.
+			Err(e) if java::lang::instance_of::<IOException>(e) => {// Since we're done parsing and have our result, we don't care about any errors.
 			},
 			Err(_) => (),
 			Ok(_) => (),
