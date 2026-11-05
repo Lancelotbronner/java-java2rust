@@ -145,7 +145,7 @@ impl CommandLine {
 		CommandLine::new(command, factory, true);
 	}
 
-	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::CommandLine {
+	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::CommandLine {
 		self.factory = Assert::not_null(factory, "factory")?;
 		self.interpreter = Interpreter::new();
 		self.command_spec = CommandSpec::for_annotated_object(command, factory);
@@ -3689,7 +3689,7 @@ impl ColoredStackTraceWriter {
 
 	pub fn write(&self, str: &java::lang::String, off: i32, len: i32) {
 		let styles: List = if str.startsWith("\t") { self.color_scheme.stack_trace_styles() } else { self.color_scheme.error_styles() };
-		super.write(&self.color_scheme.apply(&str.substring(off, len), styles).to_string());
+		self.base.write(&self.color_scheme.apply(&str.substring(off, len), styles).to_string());
 	}
 }
 
@@ -3818,7 +3818,7 @@ pub struct RunFirst {
 impl RunFirst {
 	/// {@inheritDoc}
 	pub fn execute(&self, parse_result: &crate::picocli::command_line::ParseResult) -> i32 {
-		return super.execute(parse_result)?;
+		return self.base.execute(parse_result)?;
 	}
 
 	/// Prints help if requested, and otherwise executes the top-level {@code Runnable} or {@code Callable} command.
@@ -3919,7 +3919,7 @@ pub struct RunLast {
 impl RunLast {
 	/// {@inheritDoc}
 	pub fn execute(&self, parse_result: &crate::picocli::command_line::ParseResult) -> i32 {
-		return super.execute(parse_result)?;
+		return self.base.execute(parse_result)?;
 	}
 
 	/// Prints help if requested, and otherwise executes the most specific {@code Runnable} or {@code Callable} subcommand.
@@ -4021,7 +4021,7 @@ pub struct RunAll {
 impl RunAll {
 	/// {@inheritDoc}
 	pub fn execute(&self, parse_result: &crate::picocli::command_line::ParseResult) -> i32 {
-		return super.execute(parse_result)?;
+		return self.base.execute(parse_result)?;
 	}
 
 	/// Prints help if requested, and otherwise executes the top-level command and all subcommands as {@code Runnable},
@@ -10614,8 +10614,8 @@ impl OptionSpec {
 		return false;
 	}
 
-	fn internal_show_default_value(&self, usage_message_show_defaults: bool) -> bool {
-		return super.internal_show_default_value(usage_message_show_defaults)? && !self.help() && !self.version_help() && !self.usage_help();
+	fn internal_show_default_value(&mut self, usage_message_show_defaults: bool) -> bool {
+		return self.base.internal_show_default_value(usage_message_show_defaults)? && !self.help() && !self.version_help() && !self.usage_help();
 	}
 
 	/// Returns the additional lookup keys for finding description lines in the resource bundle for this option.
@@ -10700,11 +10700,11 @@ impl OptionSpec {
 			return false;
 		}
 		let other: OptionSpec = obj as OptionSpec;
-		return super.equals_impl(other) && self.help == other.help && self.usage_help == other.usageHelp && self.version_help == other.versionHelp && self.order == other.order && self.negatable == other.negatable && Assert::equals(self.fallback_value, other.fallbackValue) && HashSet::new(&Arrays::asList(self.names)).equals(HashSet::new(&Arrays::asList(other.names)));
+		return self.base.equals_impl(other) && self.help == other.help && self.usage_help == other.usageHelp && self.version_help == other.versionHelp && self.order == other.order && self.negatable == other.negatable && Assert::equals(self.fallback_value, other.fallbackValue) && HashSet::new(&Arrays::asList(self.names)).equals(HashSet::new(&Arrays::asList(other.names)));
 	}
 
 	pub fn hash_code(&self) -> i32 {
-		return super.hash_code_impl() + 37 * Assert::hash_code(self.help) + 37 * Assert::hash_code(self.usage_help) + 37 * Assert::hash_code(self.version_help) + 37 * Arrays::hashCode(self.names) + 37 * Assert::hash_code(self.negatable) + 37 * Assert::hash_code(self.fallback_value) + 37 * self.order;
+		return self.base.hash_code_impl() + 37 * Assert::hash_code(self.help) + 37 * Assert::hash_code(self.usage_help) + 37 * Assert::hash_code(self.version_help) + 37 * Arrays::hashCode(self.names) + 37 * Assert::hash_code(self.negatable) + 37 * Assert::hash_code(self.fallback_value) + 37 * self.order;
 	}
 }
 
@@ -10976,7 +10976,7 @@ impl PositionalParamSpec {
 	}
 
 	pub fn hash_code(&self) -> i32 {
-		return super.hash_code_impl() + 37 * Assert::hash_code(self.capacity) + 37 * Assert::hash_code(self.index);
+		return self.base.hash_code_impl() + 37 * Assert::hash_code(self.capacity) + 37 * Assert::hash_code(self.index);
 	}
 
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {
@@ -10987,7 +10987,7 @@ impl PositionalParamSpec {
 			return false;
 		}
 		let other: PositionalParamSpec = obj as PositionalParamSpec;
-		return super.equals_impl(other) && Assert::equals(self.capacity, other.capacity) && Assert::equals(self.index, other.index);
+		return self.base.equals_impl(other) && Assert::equals(self.capacity, other.capacity) && Assert::equals(self.index, other.index);
 	}
 }
 
@@ -12515,7 +12515,7 @@ impl TypedMember {
 		return if crate::picocli::command_line::TypedMember::is_annotated(method) { TypedMember::new(method, scope, spec) } else { null };
 	}
 
-	fn new(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
 		self.scope = scope;
 		self.accessible = Assert::not_null(method, "method")?;
 		self.accessible.setAccessible(true);
@@ -12554,7 +12554,7 @@ impl TypedMember {
 		}
 	}
 
-	fn new(param: &crate::picocli::command_line::MethodParam, scope: &crate::picocli::command_line::IScope) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(param: &crate::picocli::command_line::MethodParam, scope: &crate::picocli::command_line::IScope) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
 		self.scope = scope;
 		self.accessible = Assert::not_null(param, "command method parameter")?;
 		self.accessible.setAccessible(true);
@@ -19833,7 +19833,7 @@ impl SortByOptionArityAndNameAlphabetically {
 				result = -1;
 			}
 		}
-		return if result == 0 { super.compare(o1, o2) } else { result };
+		return if result == 0 { self.base.compare(o1, o2) } else { result };
 	}
 }
 

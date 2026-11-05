@@ -112,7 +112,7 @@ impl TokenMgrException {
 	/// "Internal Error : Please file a bug report .... "
 	/// from this method for such cases in the release version of your parser.
 	pub fn get_message(&self) -> java::lang::String {
-		return super.getMessage();
+		return self.base.getMessage();
 	}
 
 	pub fn new() -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {}

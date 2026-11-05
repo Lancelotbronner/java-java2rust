@@ -110,8 +110,8 @@ impl ExtendedMessageFormat {
 	/// @param pattern String
 	pub fn apply_pattern(&mut self, pattern: &java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ {
 		if self.registry == null {
-			super.applyPattern(pattern);
-			self.to_pattern = super.toPattern();
+			self.base.applyPattern(pattern);
+			self.to_pattern = self.base.toPattern();
 			return;
 		}
 		/* final */ let found_formats: ArrayList = ArrayList::new();
@@ -156,8 +156,8 @@ impl ExtendedMessageFormat {
 				}
 			}
 		}
-		super.applyPattern(&strip_custom.toString());
-		self.to_pattern = self.insert_formats(&super.toPattern(), found_descriptions);
+		self.base.applyPattern(&strip_custom.toString());
+		self.to_pattern = self.insert_formats(&self.base.toPattern(), found_descriptions);
 		if self.contains_elements(found_formats) {
 			/* final */ let orig_formats: [Format; _] = self.getFormats();
 			// only loop over what we know we have, as MessageFormat on Java 1.3
@@ -169,7 +169,7 @@ impl ExtendedMessageFormat {
 				}
 				i += 1;
 			}
-			super.setFormats(orig_formats);
+			self.base.setFormats(orig_formats);
 		}
 	}
 
@@ -187,7 +187,7 @@ impl ExtendedMessageFormat {
 		if self == obj {
 			return true;
 		}
-		if !super.equals(obj) {
+		if !self.base.equals(obj) {
 			return false;
 		}
 		if !(java::lang::instance_of::<ExtendedMessageFormat>(obj)) {
@@ -226,7 +226,7 @@ impl ExtendedMessageFormat {
 
 	pub fn hash_code(&self) -> i32 {
 		/* final */ let prime: i32 = 31;
-		/* final */ let result: i32 = super.hashCode();
+		/* final */ let result: i32 = self.base.hashCode();
 		return prime * result + Objects::hash(self.registry, self.to_pattern);
 	}
 

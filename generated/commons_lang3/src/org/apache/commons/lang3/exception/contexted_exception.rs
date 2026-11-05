@@ -138,7 +138,7 @@ impl ContextedException {
 	/// @see Throwable#getMessage()
 	/// @return the message, never null
 	pub fn get_message(&self) -> java::lang::String {
-		return self.get_formatted_exception_message(&super.getMessage());
+		return self.get_formatted_exception_message(&self.base.getMessage());
 	}
 
 	/// Provides the message explaining the exception without the contextual data.
@@ -146,7 +146,7 @@ impl ContextedException {
 	/// @return the message
 	/// @since 3.0.1
 	pub fn get_raw_message(&self) -> java::lang::String {
-		return super.getMessage();
+		return self.base.getMessage();
 	}
 
 	/// Sets information helpful to a developer in diagnosing and correcting the problem.

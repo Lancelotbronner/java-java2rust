@@ -282,6 +282,8 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		while (scope != null) {
 			if (scope instanceof ThisExpr)
 				return true;
+			if (scope instanceof SuperExpr)
+				return true; // the instance’s composed `base` half
 			if (scope instanceof NameExpr name)
 				return instanceField(name);
 			if (!(scope instanceof FieldAccessExpr access))

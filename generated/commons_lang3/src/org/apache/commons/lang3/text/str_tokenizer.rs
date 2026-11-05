@@ -296,7 +296,7 @@ impl StrTokenizer {
 	/// @throws CloneNotSupportedException if there is a problem cloning.
 	fn clone_reset(&self) -> java::lang::Object {
 		// this method exists to enable 100% test coverage
-		/* final */ let cloned: StrTokenizer = super.clone() as StrTokenizer;
+		/* final */ let cloned: StrTokenizer = self.base.clone() as StrTokenizer;
 		if cloned.chars != null {
 			cloned.chars = cloned.chars.clone();
 		}

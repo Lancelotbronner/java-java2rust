@@ -1,22 +1,25 @@
 # Next Tasks
 
 
-## Bug: `super.<member>` printed as the keyword `super`
+## Bug: the composed `base: <superclass>` field depends on declaration order
 
-1,120 lines in 148 files still print a qualified receiver Rust has no name for — 662 of them at statement start, in
-15 files. This is the sibling of the delegation statement closed at the same commit: `RustVisitor.visit(SuperExpr)`
-prints the literal `super`, and rustc rejects that keyword in this position (the delegation shape measured
-`error[E0433]: too many leading 'super' keywords within 'crate'`).
+`DeclVisitor` adds the synthetic `BaseFieldInfo` while visiting the *subclass*, gated on `!composed.fields.isEmpty()` — a
+superclass only contributes its fields once that item has been visited, so one declared *later* adds no `base` half even
+when it has fields, while the printed bodies keep walking through one. Probed (`JavaTranspiler.transpile(String, JAVA_25)`):
+`class A extends B { int m2() { return super.m() + this.x; } }` written before `class B { int x = 1; int m() { return 1; } }`
+prints `struct A;` beside `fn m2(&self) -> i32 { self.base.m() + self.base.x }`, and still declares `trait A: B`.
 
-- Statements: `generated/java_java2rust/src/java2rust/rust_package.rs:72` `super.analyze_members(transpiler);`,
-  `generated/commons_lang3/src/org/apache/commons/lang3/concurrent/threshold_circuit_breaker.rs:59` `super.close();`
-- Expressions: `generated/commons_lang3/src/org/apache/commons/lang3/double_range.rs:81`
-  `fn fit(&self, element: f64) -> f64 { super.fit(element).doubleValue() }`, `long_range.rs:89` the same with `longValue()`.
-- `SuperThisTest.canConvertSuperThisAccessToRust` already records the gap in its D24 comment ("`super.m()` still has
-  no Rust lowering"), so its pin keeps the literal.
-- Settle the design before coding: under D7 the field form is `self.base.<field>`, but a **method** call cannot just
-  route through `self` — Java `super.m()` bypasses the subclass override, Rust trait dispatch does not. Choose the
-  callee (`self.base.m(…)` for a composed base vs `Base::m(self)` for an interface hop) and pin both shapes.
+- Corpus (this run’s `generated/`): 220 files read `self.base` while only 193 `base:` fields are declared tree-wide, and
+  **120** of the 220 declare none — `generated/commons_lang3/src/org/apache/commons/lang3/double_range.rs:8`
+  `pub struct DoubleRange;` beside `:81` `fn fit(&self, element: f64) -> f64 { self.base.fit(element).doubleValue() }`, and
+  `range.rs:18` reaching `self.base.base.comparator` through two hops. Before this item 104 of 203 readers lacked the field;
+  the super lowering added 17 readers, 16 of which lack it.
+- A JDK supertype never composes at all: `TypeMapper.isJdk` leaves `class E extends Exception` without a registered `RustItem`,
+  so `struct E;` gets no half even in declaration order and an inherited JDK member has nothing to route through. Decide
+  whether the assumed `java` crate’s structs own those fields or such a read keeps a `/* Java … */` comment.
+- Nothing warns: `self.base` is a plain expression to rustfmt, so only `rustc --edition 2021` reports the missing field. Pin
+  the ordering case (and a JDK-super case) with `rustc`, as the array item learned; count the gap with a pass over
+  `generated/**/*.rs` comparing each file’s `self.base` reads against its `^\s*base: ` lines.
 
 ## Bug: a constructor body still assembles its value through `self`
 
@@ -309,4 +312,11 @@ to the shape rustc treats as the intended one.
   after reading only the live branch. Probe a node’s own shape with `StaticJavaParser.parseExpression(String)` before
   editing a printer that branches on it.
 
-
+- A printer fix widens the gap it shares with an older one: lowering `super.<member>` to `self.base` put 17 more files
+  (203 → 220) behind a `base` field that 120 of them never declare, while `base:` declarations stayed flat at 193. When
+  closing a raw-keyword bug, count the *target* form as well as the source family — otherwise the fix converts one broken
+  shape into another and the family count alone looks like a clean win.
+- `RustCalls.selfCalls` turns on a receiver-classification switch (`ThisExpr` / `SuperExpr` / `NameExpr` field / `FieldAccessExpr`
+  chain in `DeclVisitor.onSelf`): adding a node kind there changes *signatures* in this repo’s own crate — `analyze_types`
+  went `&self` → `&mut self` in `rust_jar.rs` and `rust_package.rs` — so a `selfCalls` change shows up in the corpus diff
+  as churn unrelated to the expression that was printed, and reads as `&mut self` propagation rather than a regression.

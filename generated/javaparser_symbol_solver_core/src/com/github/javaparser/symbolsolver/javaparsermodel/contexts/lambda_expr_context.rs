@@ -473,7 +473,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 			}
 		}
 		// if nothing is found we should check for patterns and ask the parent context
-		return super.solve_symbol_as_value(name);
+		return self.base.solve_symbol_as_value(name);
 	}
 	fn solve_symbol(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		for parameter in self.base.base.wrapped_node.get_parameters() {
@@ -484,7 +484,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 			}
 		}
 		// if nothing is found we should check for patterns and ask the parent context
-		return super.solve_symbol(name)?;
+		return self.base.solve_symbol(name)?;
 	}
 }
 

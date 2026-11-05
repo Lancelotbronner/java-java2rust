@@ -86,7 +86,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// @param element the element to test.
 	/// @return the minimum, the element, or the maximum depending on the element's location relative to the range.
 	/// @since 3.19.0
-	fn fit(&self, element: i32) -> i32 { super.fit(element).intValue() }
+	fn fit(&self, element: i32) -> i32 { self.base.fit(element).intValue() }
 	/// Gets the comparator being used to determine if objects are within the range.
 	/// <p>Natural ordering uses an internal comparator implementation, thus this
 	/// method never returns null. See {@link #isNaturalOrdering()}.</p>

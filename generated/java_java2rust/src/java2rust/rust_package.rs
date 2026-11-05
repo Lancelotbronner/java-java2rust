@@ -69,7 +69,7 @@ pub struct RustPackage {
 
 impl crate::java2rust::rust_item::RustItem for RustPackage {
 	fn analyze_members(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
-		super.analyze_members(transpiler);
+		self.base.analyze_members(transpiler);
 		for item in self.items {
 			item.analyze_members(transpiler);
 		}
@@ -81,8 +81,8 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 			r#mod.analyze_members(transpiler);
 		}
 	}
-	fn analyze_types(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
-		super.analyze_types(transpiler);
+	fn analyze_types(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+		self.base.analyze_types(transpiler);
 		for item in self.items {
 			item.analyze_types(transpiler);
 		}

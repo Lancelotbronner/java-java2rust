@@ -1367,52 +1367,52 @@ impl JsonToStringStyle {
 
 	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
-		super.append(buffer, field_name, array, full_detail);
+		self.base.append(buffer, field_name, array, full_detail);
 	}
 
 	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i8], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
-		super.append(buffer, field_name, array, full_detail);
+		self.base.append(buffer, field_name, array, full_detail);
 	}
 
 	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[u16], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
-		super.append(buffer, field_name, array, full_detail);
+		self.base.append(buffer, field_name, array, full_detail);
 	}
 
 	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[f64], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
-		super.append(buffer, field_name, array, full_detail);
+		self.base.append(buffer, field_name, array, full_detail);
 	}
 
 	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[f32], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
-		super.append(buffer, field_name, array, full_detail);
+		self.base.append(buffer, field_name, array, full_detail);
 	}
 
 	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i32], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
-		super.append(buffer, field_name, array, full_detail);
+		self.base.append(buffer, field_name, array, full_detail);
 	}
 
 	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i64], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
-		super.append(buffer, field_name, array, full_detail);
+		self.base.append(buffer, field_name, array, full_detail);
 	}
 
 	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: &java::lang::Object, full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
-		super.append(buffer, field_name, value, full_detail);
+		self.base.append(buffer, field_name, value, full_detail);
 	}
 
 	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[java::lang::Object], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
-		super.append(buffer, field_name, array, full_detail);
+		self.base.append(buffer, field_name, array, full_detail);
 	}
 
 	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[i16], full_detail: &java::lang::Boolean) {
 		self.check_append_input(field_name, full_detail);
-		super.append(buffer, field_name, array, full_detail);
+		self.base.append(buffer, field_name, array, full_detail);
 	}
 
 	fn append_detail(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: u16) {
@@ -1482,7 +1482,7 @@ impl JsonToStringStyle {
 
 	fn append_field_start(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String) /* thrown(java.io.UncheckedIOException | java.lang.UnsupportedOperationException) */ {
 		self.check_field_name(field_name)?;
-		super.append_field_start(buffer, self.FIELD_NAME_QUOTE + StringEscapeUtils::escape_json(field_name)? + self.FIELD_NAME_QUOTE);
+		self.base.append_field_start(buffer, self.FIELD_NAME_QUOTE + StringEscapeUtils::escape_json(field_name)? + self.FIELD_NAME_QUOTE);
 	}
 
 	/// Appends the given String enclosed in double-quotes to the given StringBuffer.

@@ -618,7 +618,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 			clazz = clazz.getSuperclass();
 			self.append_fields_in(clazz)?;
 		}
-		return super.to_string();
+		return self.base.to_string();
 	}
 }
 

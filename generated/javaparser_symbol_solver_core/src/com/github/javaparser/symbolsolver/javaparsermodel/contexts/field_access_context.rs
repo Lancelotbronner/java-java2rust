@@ -294,7 +294,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 			}
 			return Optional::empty();
 		}
-		return super.solve_symbol_as_value(name);
+		return self.base.solve_symbol_as_value(name);
 	}
 	fn solve_symbol(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		if self.base.base.wrapped_node.get_name().to_string()?.equals(name) {
@@ -305,7 +305,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 				}
 			}
 		}
-		return super.solve_symbol(name)?;
+		return self.base.solve_symbol(name)?;
 	}
 }
 

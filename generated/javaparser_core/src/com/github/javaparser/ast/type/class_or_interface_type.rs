@@ -352,7 +352,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 				}
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
@@ -376,7 +376,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 				}
 			}
 		}
-		return super.replace(node, replacement_node);
+		return self.base.replace(node, replacement_node);
 	}
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
@@ -446,7 +446,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 				}
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType { self.accept(CloneVisitor::new(), null) as ClassOrInterfaceType }
@@ -481,7 +481,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 				}
 			}
 		}
-		return super.replace(node, replacement_node);
+		return self.base.replace(node, replacement_node);
 	}
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
@@ -668,7 +668,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceType {
 impl crate::com::github::javaparser::ast::r#type::r#type::Type for ClassOrInterfaceType {
 	fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.base.base.annotations }
 	fn get_annotation(&self, i: i32) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr { self.get_annotations().get(i) }
-	fn set_annotations(&self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType { super.set_annotations(annotations) as ClassOrInterfaceType }
+	fn set_annotations(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType { self.base.set_annotations(annotations) as ClassOrInterfaceType }
 	/// Finds the element type, meaning: the type without ArrayTypes around it.
 	/// <p>
 	/// In "{@code int[] a[];}", the element type is int.

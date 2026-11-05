@@ -56,7 +56,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::A
 	/// {@inheritDoc}
 	/// <p>Resets the internal counter back to its initial value (zero).</p>
 	fn close(&self) {
-		super.close();
+		self.base.close();
 		self.used.set(self.INITIAL_COUNT);
 	}
 	/// {@inheritDoc}

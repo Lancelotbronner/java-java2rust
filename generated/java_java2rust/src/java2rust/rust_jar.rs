@@ -77,7 +77,7 @@ impl RustJar {
 		self.main.analyze_members(transpiler);
 	}
 
-	pub fn analyze_types(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze_types(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		self.lib.analyze_types(transpiler);
 		self.main.analyze_types(transpiler);
 	}

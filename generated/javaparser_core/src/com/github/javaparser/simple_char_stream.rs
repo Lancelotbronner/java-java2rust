@@ -32,7 +32,7 @@ impl crate::com::github::javaparser::abstract_char_stream::AbstractCharStream fo
 	/// Reinitialise.
 	fn re_init(&mut self, dstream: &crate::com::github::javaparser::provider::Provider, startline: i32, startcolumn: i32, buffersize: i32) {
 		self.input_stream = dstream;
-		super.re_init(startline, startcolumn, buffersize);
+		self.base.re_init(startline, startcolumn, buffersize);
 	}
 	fn stream_read(&self, a_buf: &[u16], n_ofs: i32, n_len: i32) -> i32 { self.input_stream.read(a_buf, n_ofs, n_len)? }
 	fn stream_close(&self) /* thrown(java.io.IOException) */ { self.input_stream.close() }

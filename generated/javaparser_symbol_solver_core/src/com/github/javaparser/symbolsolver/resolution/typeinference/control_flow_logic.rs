@@ -265,10 +265,10 @@ impl Anon_2 {
 	}
 
 	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt, arg: &java::lang::Void) -> java::lang::Boolean {
-		return super.visit(n, arg);
+		return self.base.visit(n, arg);
 	}
 
 	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt, arg: &java::lang::Void) -> java::lang::Boolean {
-		return super.visit(n, arg);
+		return self.base.visit(n, arg);
 	}
 }

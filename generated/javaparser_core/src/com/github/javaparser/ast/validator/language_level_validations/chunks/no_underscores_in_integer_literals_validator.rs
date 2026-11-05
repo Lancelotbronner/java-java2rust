@@ -11,415 +11,415 @@ pub struct NoUnderscoresInIntegerLiteralsValidator;
 impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for NoUnderscoresInIntegerLiteralsValidator {
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::no_underscores_in_integer_literals_validator::NoUnderscoresInIntegerLiteralsValidator::validate(n, arg);
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 }
 

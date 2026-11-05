@@ -315,7 +315,7 @@ impl crate::com::github::javaparser::ast::node::Node for Name {
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
@@ -327,7 +327,7 @@ impl crate::com::github::javaparser::ast::node::Node for Name {
 				return true;
 			}
 		}
-		return super.replace(node, replacement_node);
+		return self.base.replace(node, replacement_node);
 	}
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
@@ -389,7 +389,7 @@ impl crate::com::github::javaparser::ast::node::Node for Name {
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> crate::com::github::javaparser::ast::expr::name::Name { self.accept(CloneVisitor::new(), null) as Name }
@@ -412,7 +412,7 @@ impl crate::com::github::javaparser::ast::node::Node for Name {
 				return true;
 			}
 		}
-		return super.replace(node, replacement_node);
+		return self.base.replace(node, replacement_node);
 	}
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {

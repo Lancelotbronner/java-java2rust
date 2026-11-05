@@ -343,7 +343,7 @@ impl crate::com::github::javaparser::ast::node::Node for ConstructorDeclaration 
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
@@ -353,7 +353,7 @@ impl crate::com::github::javaparser::ast::node::Node for ConstructorDeclaration 
 			self.set_body(replacement_node as BlockStmt)?;
 			return true;
 		}
-		return super.replace(node, replacement_node)?;
+		return self.base.replace(node, replacement_node)?;
 	}
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
@@ -439,7 +439,7 @@ impl crate::com::github::javaparser::ast::node::Node for ConstructorDeclaration 
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration { self.accept(CloneVisitor::new(), null) as ConstructorDeclaration }
@@ -460,7 +460,7 @@ impl crate::com::github::javaparser::ast::node::Node for ConstructorDeclaration 
 			self.set_body(replacement_node as BlockStmt)?;
 			return true;
 		}
-		return super.replace(node, replacement_node)?;
+		return self.base.replace(node, replacement_node)?;
 	}
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
@@ -740,15 +740,15 @@ impl crate::com::github::javaparser::ast::body::callable_declaration::CallableDe
 	/// @return modifiers
 	/// @see Modifier
 	fn get_modifiers(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.base.modifiers }
-	fn set_modifiers(&self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration { super.set_modifiers(modifiers)? }
+	fn set_modifiers(&mut self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration { self.base.set_modifiers(modifiers)? }
 	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName { self.base.name }
-	fn set_name(&self, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration { super.set_name(name)? }
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration { self.base.set_name(name)? }
 	fn get_parameters(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.base.parameters }
-	fn set_parameters(&self, parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration { super.set_parameters(parameters)? }
+	fn set_parameters(&mut self, parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration { self.base.set_parameters(parameters)? }
 	fn get_thrown_exceptions(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.base.thrown_exceptions }
-	fn set_thrown_exceptions(&self, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration { super.set_thrown_exceptions(thrown_exceptions)? }
+	fn set_thrown_exceptions(&mut self, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration { self.base.set_thrown_exceptions(thrown_exceptions)? }
 	fn get_type_parameters(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.base.type_parameters }
-	fn set_type_parameters(&self, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration { super.set_type_parameters(type_parameters)? }
+	fn set_type_parameters(&mut self, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration { self.base.set_type_parameters(type_parameters)? }
 	fn append_throws_if_requested(&self, including_throws: bool) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		if including_throws {

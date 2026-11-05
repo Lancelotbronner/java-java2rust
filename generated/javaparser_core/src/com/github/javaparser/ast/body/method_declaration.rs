@@ -354,7 +354,7 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
@@ -370,7 +370,7 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
-		return super.replace(node, replacement_node)?;
+		return self.base.replace(node, replacement_node)?;
 	}
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
@@ -432,7 +432,7 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.accept(CloneVisitor::new(), null) as MethodDeclaration }
@@ -459,7 +459,7 @@ impl crate::com::github::javaparser::ast::node::Node for MethodDeclaration {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
-		return super.replace(node, replacement_node)?;
+		return self.base.replace(node, replacement_node)?;
 	}
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
@@ -739,15 +739,15 @@ impl crate::com::github::javaparser::ast::body::callable_declaration::CallableDe
 	/// @return modifiers
 	/// @see Modifier
 	fn get_modifiers(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.base.modifiers }
-	fn set_modifiers(&self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { super.set_modifiers(modifiers)? }
+	fn set_modifiers(&mut self, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.base.set_modifiers(modifiers)? }
 	fn get_name(&self) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName { self.base.name }
-	fn set_name(&self, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { super.set_name(name)? }
+	fn set_name(&mut self, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.base.set_name(name)? }
 	fn get_parameters(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.base.parameters }
-	fn set_parameters(&self, parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { super.set_parameters(parameters)? }
+	fn set_parameters(&mut self, parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.base.set_parameters(parameters)? }
 	fn get_thrown_exceptions(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.base.thrown_exceptions }
-	fn set_thrown_exceptions(&self, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { super.set_thrown_exceptions(thrown_exceptions)? }
+	fn set_thrown_exceptions(&mut self, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.base.set_thrown_exceptions(thrown_exceptions)? }
 	fn get_type_parameters(&self) -> crate::com::github::javaparser::ast::node_list::NodeList { self.base.type_parameters }
-	fn set_type_parameters(&self, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { super.set_type_parameters(type_parameters)? }
+	fn set_type_parameters(&mut self, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration { self.base.set_type_parameters(type_parameters)? }
 	fn append_throws_if_requested(&self, including_throws: bool) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		if including_throws {
@@ -922,7 +922,7 @@ impl crate::com::github::javaparser::ast::body::method_declaration::MethodDeclar
 	     * An interface method lacking a private, default, or static modifier is implicitly abstract.
 	     * https://docs.oracle.com/javase/specs/jls/se9/html/jls-9.html#jls-9.4
 	     */
-	fn is_abstract(&self) -> bool { super.is_abstract() || self.is_implicitly_abstract() }
+	fn is_abstract(&self) -> bool { self.base.is_abstract() || self.is_implicitly_abstract() }
 	fn is_implicitly_abstract(&self) -> bool { self.has_parent_node() && java::lang::instance_of::<ClassOrInterfaceDeclaration>(self.get_parent_node().get()) && (self.get_parent_node().get() as ClassOrInterfaceDeclaration).is_interface() && Arrays::asList(Keyword::STATIC, Keyword::DEFAULT, Keyword::PRIVATE).stream().noneMatch(|modifier| self.has_modifier(modifier)) }
 	fn is_native(&self) -> bool { self.has_modifier(Modifier::Keyword::NATIVE) }
 	fn is_synchronized(&self) -> bool { self.has_modifier(Modifier::Keyword::SYNCHRONIZED) }

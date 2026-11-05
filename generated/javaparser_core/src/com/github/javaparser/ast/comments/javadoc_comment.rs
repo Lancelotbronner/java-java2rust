@@ -64,12 +64,12 @@ impl crate::com::github::javaparser::ast::node::Node for JavadocComment {
 		self.base.base.range = range;
 		return self;
 	}
-	fn set_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> crate::com::github::javaparser::ast::node::Node {
+	fn set_comment(&mut self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> crate::com::github::javaparser::ast::node::Node {
 		// comments on comments are not allowed, so we override setComment(Comment) here
 		if comment != null {
 			return Err(IllegalArgumentException::new("A comment cannot be commented."));
 		}
-		return super.set_comment(comment)?;
+		return self.base.set_comment(comment)?;
 	}
 	/// Use this to store additional information to this node.
 	/// @param comment to be set

@@ -306,7 +306,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassExpr {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
-		return super.replace(node, replacement_node);
+		return self.base.replace(node, replacement_node);
 	}
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
@@ -386,7 +386,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassExpr {
 			self.set_type(replacement_node as Type)?;
 			return true;
 		}
-		return super.replace(node, replacement_node);
+		return self.base.replace(node, replacement_node);
 	}
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {

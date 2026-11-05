@@ -199,7 +199,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::A
 	/// interval is started.
 	/// </p>
 	fn close(&self) {
-		super.close();
+		self.base.close();
 		self.check_interval_data.set(CheckIntervalData::new(0, &self.nano_time()));
 	}
 	/// Increments the monitored value by <strong>1</strong> and performs a check of the current state of this
@@ -220,7 +220,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::A
 	/// interval is started.
 	/// </p>
 	fn open(&self) {
-		super.open();
+		self.base.open();
 		self.check_interval_data.set(CheckIntervalData::new(0, &self.nano_time()));
 	}
 	/// Removes the specified change listener from this circuit breaker.

@@ -297,7 +297,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 			}
 		}
 		// if nothing is found we should check for existing patterns and ask the parent context
-		return super.solve_symbol(name)?;
+		return self.base.solve_symbol(name)?;
 	}
 }
 

@@ -324,7 +324,7 @@ impl crate::com::github::javaparser::ast::node::Node for Parameter {
 			self.base.data.remove(key);
 		}
 	}
-	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -346,7 +346,7 @@ impl crate::com::github::javaparser::ast::node::Node for Parameter {
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
@@ -378,7 +378,7 @@ impl crate::com::github::javaparser::ast::node::Node for Parameter {
 				return true;
 			}
 		}
-		return super.replace(node, replacement_node);
+		return self.base.replace(node, replacement_node);
 	}
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
@@ -430,7 +430,7 @@ impl crate::com::github::javaparser::ast::node::Node for Parameter {
 		}
 	}
 	fn is_registered(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool { self.base.observers.contains(observer) }
-	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -452,7 +452,7 @@ impl crate::com::github::javaparser::ast::node::Node for Parameter {
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> crate::com::github::javaparser::ast::body::parameter::Parameter { self.accept(CloneVisitor::new(), null) as Parameter }
@@ -495,7 +495,7 @@ impl crate::com::github::javaparser::ast::node::Node for Parameter {
 				return true;
 			}
 		}
-		return super.replace(node, replacement_node);
+		return self.base.replace(node, replacement_node);
 	}
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
@@ -782,7 +782,7 @@ impl crate::com::github::javaparser::ast::body::parameter::Parameter for Paramet
 			}
 		}
 		// Otherwise use the default implementation.
-		return NodeWithFinalModifier.super.is_final();
+		return self.base.is_final();
 	}
 }
 

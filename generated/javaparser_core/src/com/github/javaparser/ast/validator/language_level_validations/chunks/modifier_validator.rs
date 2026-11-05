@@ -40,7 +40,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -48,7 +48,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -56,7 +56,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -64,7 +64,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -72,7 +72,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -80,7 +80,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -88,7 +88,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -96,7 +96,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -104,7 +104,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -112,7 +112,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -120,7 +120,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -128,7 +128,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -136,7 +136,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -144,7 +144,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -152,7 +152,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -160,7 +160,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -168,7 +168,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -176,7 +176,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -184,7 +184,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -192,7 +192,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -200,7 +200,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -208,7 +208,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -216,7 +216,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -224,7 +224,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -232,7 +232,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -240,7 +240,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -248,7 +248,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -256,7 +256,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -264,7 +264,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -272,7 +272,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -280,7 +280,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -288,7 +288,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -296,7 +296,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -304,7 +304,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -312,7 +312,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -320,7 +320,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -328,7 +328,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -336,7 +336,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -344,7 +344,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -352,7 +352,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -360,7 +360,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -368,7 +368,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -376,7 +376,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -384,7 +384,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -392,7 +392,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -400,7 +400,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -408,7 +408,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -416,7 +416,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -424,7 +424,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -432,7 +432,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -440,7 +440,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -448,7 +448,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -456,7 +456,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -464,7 +464,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -472,7 +472,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -480,7 +480,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -488,7 +488,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -496,7 +496,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -504,7 +504,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -512,7 +512,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -520,7 +520,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -528,7 +528,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -536,7 +536,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -544,7 +544,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -552,7 +552,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -560,7 +560,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -568,7 +568,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -576,7 +576,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -584,7 +584,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -592,7 +592,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -600,7 +600,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -608,7 +608,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -616,7 +616,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -624,7 +624,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -632,7 +632,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -640,7 +640,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -648,7 +648,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -656,7 +656,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -664,7 +664,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -672,7 +672,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -680,7 +680,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -688,7 +688,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -696,7 +696,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -704,7 +704,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -712,7 +712,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -720,7 +720,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -728,7 +728,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -736,7 +736,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -744,7 +744,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -752,7 +752,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -760,7 +760,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -768,7 +768,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -776,7 +776,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -784,7 +784,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -792,7 +792,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -800,7 +800,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -808,7 +808,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -816,7 +816,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -824,7 +824,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -832,7 +832,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -840,7 +840,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -848,7 +848,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.is_interface() {
@@ -856,7 +856,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		} else {
 			self.validate_class_modifiers(n, reporter);
 		}
-		super.visit(n, reporter);
+		self.base.visit(n, reporter);
 	}
 }
 

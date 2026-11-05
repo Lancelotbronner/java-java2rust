@@ -752,6 +752,10 @@ impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 			if java::lang::instance_of::<ThisExpr>(scope) {
 				return true;
 			}
+			if java::lang::instance_of::<SuperExpr>(scope) {
+				// the instance’s composed `base` half
+				return true;
+			}
 			if java::lang::instance_of::<NameExpr>(scope) {
 				return self.instance_field(name);
 			}

@@ -249,7 +249,7 @@ impl RuntimeXMLStreamException {
 	}
 
 	pub fn get_x_m_l_stream_cause(&self) -> javax::xml::stream::XMLStreamException {
-		return super.getCause() as XMLStreamException;
+		return self.base.getCause() as XMLStreamException;
 	}
 }
 

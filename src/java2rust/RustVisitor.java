@@ -1389,11 +1389,14 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final SuperExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		if (n.getTypeName().isPresent()) {
-			n.getTypeName().get().accept(this, arg);
-			printer.print(".");
-		}
-		printer.print("super");
+		// D7 composes a subclass as `base: <superclass>` and an inherited field already prints
+		// through that chain (`self.base.x`), so the superclass receiver of a call is that field:
+		// `self.base.m(…)` selects the superclass’s own implementation (`impl <Super> { fn m }`),
+		// never the subclass’s override — which is what Java’s `super.` dispatch means. `<Super>::m(self)`
+		// would instead select the hierarchy-trait block `impl <Super> for <Sub>`, which holds the
+		// override, so it recurses. The optional type name of `<Type>.super.<member>` (an outer
+		// instance, an interface hop) is dropped, as the outer instance of `outer.super(…)` there is.
+		printer.print("self.base");
 	}
 
 	@Override

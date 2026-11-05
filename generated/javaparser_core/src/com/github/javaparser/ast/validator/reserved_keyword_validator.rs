@@ -16,619 +16,619 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
 		if n.get_identifier().equals(self.keyword) {
 			arg.report(n, self.error);
 		}
-		super.visit(n, arg);
+		self.base.visit(n, arg);
 	}
 }
 

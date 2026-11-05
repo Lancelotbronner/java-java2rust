@@ -4,8 +4,30 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 32 test files, 176 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 32 test files, 179 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **179 run, 179 pass, 0 fail, 0 errors** — no regressions.
+`super.<member>` stopped printing the Rust keyword: `RustVisitor.visit(SuperExpr)` prints `self.base`, so a super call and
+a super field read both go through the D7 composed field — `super.m()` -> `self.base.m()`, `super.x` -> `self.base.x`.
+The path form was rejected on measurement: `impl crate::B for A` re-prints the subclass’s overriding `fn m`, so
+`<Super>::m(self)` selects the override and recurses, while the field form selects `impl <Super>`’s own body — which
+is what Java’s `super.` dispatch means. The optional type name of `<Type>.super.<member>` (an outer instance, an interface
+hop) is dropped, exactly as the outer instance of `outer.super(…)` is dropped by constructor delegation. `DeclVisitor.onSelf`
+also classifies a `SuperExpr` receiver as the instance, so D-MUT follows a super call: in `generated/`, `RustPackage.analyze_types`
+and `RustJar.analyze_types` gained `&mut self` because they reach `RustItem.analyze_types` through `self.base` / their own fields.
+Covered by `SuperThisTest`: canPrintSuperFieldsAndCallsOnTheSameBase, canMakeAMutatingSuperCallTakeMutSelf and
+canDropTheTypeNameOfAQualifiedSuperCall (2 -> 5 methods), plus `canConvertSuperThisAccessToRust` re-pinned (its body line ->
+`self.base.m() + self.y`). `generated/` re-run (`mvn -q compile exec:java`): the 1,120 `super.` lines in 148 files NEXT counted
+are **19 in 13 files**, all doc-comment prose (`{@code super.toString()}`, javaparser’s own javadoc) and 0 live code; 1,101 of
+them became `self.base.` as a same-line replacement — 1,099 in the four Maven crates (`javaparser_core` 969, `commons_lang3`
+103, `javaparser_symbol_solver_core` 17, `picocli` 10) plus 2 in `java_java2rust` — a 146-file `.rs` diff, 1,386 insertions /
+1,382 deletions (+4 is this repo’s own transpiled source, carrying the `onSelf` branch). `stderr.log` 1,437 -> **1,443**, all
++6 inside the ambiguous-overload pair (1,001 -> 1,007 and 233 -> 239) with `Cannot analyze this constructor` 15, `Couldn’t describe
+type` 19, `Unknown identifier` 10, `no package` 103 and `array_utils.rs`’s 46 `ArrayUtils::clone(` flat; the same code re-ran at
+1,454 (1,018 / 250) on the first of two launches, 217 differing lines all in that pair, so the movement is launch drift and no
+family appeared. `cli.Main tests tests` 164 -> **167 valid / 4 invalid** (the same 4 `PatternSwitchTest` previews). Newly visible
+and now the NEXT item: 220 files (was 203) read `self.base` while `base:` field declarations stay at 193, so **120** (was 104)
+read a field that was never declared.
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **176 run, 176 pass, 0 fail, 0 errors** — no regressions.
 An array creation stopped printing a declaration fragment in an expression’s place: `RustVisitor.visit(ArrayCreationExpr)` printed `: <ty> = <fill>` on **every** visit, and its guard `!isNullOrEmpty(n.getLevels())` is always true (an `ArrayCreationExpr` carries one `ArrayCreationLevel` per bracket pair — measured `new int[]{1, 2}` -> levels=1, dimensionless=1), so the branch that visited the initializer’s values never ran: `int[] b = new int[]{1, 2}` printed `let b: [i32; ] = [0; ];` — values dropped, and a level with no dimension printed an empty `; `, which is not a type at all.
 A creation now prints its **value** — `[1, 2]` when an initializer carries the size, `[[0; 3]; 2]` when only the sizes are given (Java’s default element value, one bracket pair per level, through `defaultValue`/`getArrayDeclaration`), a dimensionless level printing D4’s `_`; the `: <ty> = ` head stays with the declaring site, so a field prints `f: &[i32] = [1, 2],`, a static `static F: &[i32] = [3];`, a call argument `self.m([1, 2]);` and a return `return [1, 2];`. The only site that still lets the creation print the head is a **local** declaration, because that visit is the only place a reference element type is wrapped in `Option<…>` (`visit(ArrayType)` does not wrap): `let s: [Option<String>; 1] = [None; 1];`. New `RustVisitor.arrayDeclaration`, set by `visit(VariableDeclarator)` from `isInitializedArray` and cleared before the values.
@@ -68,7 +90,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | `SealedClassTest.java` | 1 | sealed / non-sealed classes |
 | `StreamTest.java` | 1 | streams |
 | `StringTest.java` | 4 | string literal, concat, `String` methods (Java 11), text blocks |
-| `SuperThisTest.java` | 2 | `super.` / `this.` access, constructor delegation |
+| `SuperThisTest.java` | 5 | `super.` / `this.` access through the composed base (call, field, dropped type name), `&mut self` through a super call, constructor delegation |
 | `VarTest.java` | 1 | `var` inference |
 
 ## Covered features
@@ -155,7 +177,8 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | Inner / member classes | 1.0 | `InnerClassTest`: canConvertInnerClassesToRust | Pass (T12: member/local classes → top-level `struct` + `impl`, D-T12-1) |
 | Anonymous class expressions | 1.0 | `InnerClassTest`: canConvertAnonymousClassToRust, canConvertAnonClassWithCtorArgsToRust | Pass (both; Object prints as `&java::lang::Object`) |
 | Members of a nested type (`A.B.C.COUNT`, `A.B.E.FIRST`) printed by their registered path | 1.0 | `InnerClassTest`: canPrintNestedTypeMembersByTheirPath | Pass |
-| `super.` / `this.` qualified member access | 1.0 | `SuperThisTest`: canConvertSuperThisAccessToRust | Pass (T9 contradiction resolved by a later re-pin) |
+| `super.` / `this.` qualified member access (→ `self.base.<member>`) | 1.0 | `SuperThisTest`: canConvertSuperThisAccessToRust, canPrintSuperFieldsAndCallsOnTheSameBase, canDropTheTypeNameOfAQualifiedSuperCall | Pass (T9 contradiction resolved by a later re-pin; `super.<member>` lowers to the D7 composed base, `<Type>.super.<member>` keeps that form and drops its type name) |
+| `&mut self` propagated through a call on `super` (D-MUT) | 1.0 | `SuperThisTest`: canMakeAMutatingSuperCallTakeMutSelf | Pass (a super receiver counts as the instance, so the caller and the re-printed superclass method both take `&mut self`) |
 | Constructor-delegation statements (`this(…)` / `super(…)`) | 1.4 | `SuperThisTest`: canPrintConstructorDelegationAsANewCall, `InheritanceTest`: canConvertConstructorDelegationToRust | Pass (both; `this` calls the item struct's `new`, `super` the declared superclass's — a `super()` of a class with no `extends` clause prints nothing) |
 | `abstract` / `final` / `synchronized` / `native` / `strictfp` | 1.0 | `ModifierTest`: all 6 | Pass |
 | `assert` | 1.4 | `AssertTest`: canConvertAssertToRust, canConvertAssertWithMessageToRust | Pass |

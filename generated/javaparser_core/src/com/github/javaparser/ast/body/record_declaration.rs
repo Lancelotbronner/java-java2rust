@@ -391,7 +391,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordDeclaration {
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
@@ -421,7 +421,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordDeclaration {
 				return true;
 			}
 		}
-		return super.replace(node, replacement_node);
+		return self.base.replace(node, replacement_node);
 	}
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
@@ -501,7 +501,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordDeclaration {
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration { self.accept(CloneVisitor::new(), null) as RecordDeclaration }
@@ -542,7 +542,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordDeclaration {
 				return true;
 			}
 		}
-		return super.replace(node, replacement_node);
+		return self.base.replace(node, replacement_node);
 	}
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
@@ -879,7 +879,7 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 		if self.is_local_record_declaration() {
 			return Optional::empty();
 		}
-		return super.get_fully_qualified_name();
+		return self.base.get_fully_qualified_name();
 	}
 	/// @return is this type's parent a TypeDeclaration?
 	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
@@ -971,7 +971,7 @@ impl crate::com::github::javaparser::ast::body::record_declaration::RecordDeclar
 			}
 		}
 		// Otherwise use the default method.
-		return super.is_static();
+		return self.base.is_static();
 	}
 	/// @return Only the "compact" constructors within this record,
 	/// not "normal" constructors (which are obtainable via {@link #getConstructors()}).

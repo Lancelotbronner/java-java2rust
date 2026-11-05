@@ -95,7 +95,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 	}
 	// before to call this method verify the node has a scope
 	fn get_scope(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::ast::node::Node { (node as NodeWithOptionalScope).get_scope().get() as Node }
-	fn solve_symbol_in_parent_context(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { super.solve_symbol_in_parent_context(name)? }
+	fn solve_symbol_in_parent_context(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { self.base.solve_symbol_in_parent_context(name)? }
 	/// ///
 	/// /// Protected methods
 	/// ///

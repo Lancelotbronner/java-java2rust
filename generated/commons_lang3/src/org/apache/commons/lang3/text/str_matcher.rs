@@ -281,7 +281,7 @@ impl StringMatcher {
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		return super.toString() + ' ' + Arrays::toString(self.chars);
+		return self.base.toString() + ' ' + Arrays::toString(self.chars);
 	}
 }
 

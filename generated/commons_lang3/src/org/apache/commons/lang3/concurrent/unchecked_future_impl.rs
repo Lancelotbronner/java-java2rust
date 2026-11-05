@@ -18,7 +18,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_future_proxy::Abst
 	fn cancel(&self, may_interrupt_if_running: bool) -> bool { self.base.future.cancel(may_interrupt_if_running) }
 	fn get(&self) -> V {
 		let r0 = 'try0: {
-			return match super.get() {
+			return match self.base.get() {
 				Err(e) => break 'try0 Err(e),
 				Ok(s) => s,
 			};
@@ -33,13 +33,13 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_future_proxy::Abst
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return super.get()?;
+				return self.base.get()?;
 			}
 		}
 	}
 	fn get(&self) -> V {
 		let r0 = 'try0: {
-			return match super.get() {
+			return match self.base.get() {
 				Err(e) => break 'try0 Err(e),
 				Ok(s) => s,
 			};
@@ -54,7 +54,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_future_proxy::Abst
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return super.get()?;
+				return self.base.get()?;
 			}
 		}
 	}

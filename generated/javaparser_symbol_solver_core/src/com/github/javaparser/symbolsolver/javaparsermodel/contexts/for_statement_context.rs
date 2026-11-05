@@ -97,7 +97,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		}
 		return parent_context.solve_symbol(name);
 	}
-	fn solve_with_as_value(&self, symbol_declarator: &javaparser_core::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator, name: &java::lang::String) -> java::util::Optional { super.solve_with_as_value(symbol_declarator, name) }
+	fn solve_with_as_value(&self, symbol_declarator: &javaparser_core::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator, name: &java::lang::String) -> java::util::Optional { self.base.solve_with_as_value(symbol_declarator, name) }
 	fn find_type_declarations(&self, opt_scope: &java::util::Optional) -> java::util::Collection {
 		if opt_scope.isPresent() {
 			let scope: Expression = opt_scope.get();

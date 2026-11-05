@@ -2509,7 +2509,7 @@ impl StrBuilderTokenizer {
 
 	/// {@inheritDoc}
 	pub fn get_content(&self) -> java::lang::String {
-		/* final */ let str: String = super.get_content();
+		/* final */ let str: String = self.base.get_content();
 		if str == null {
 			return StrBuilder.to_string();
 		}
@@ -2519,9 +2519,9 @@ impl StrBuilderTokenizer {
 	/// {@inheritDoc}
 	fn tokenize(&self, chars: &[u16], offset: i32, count: i32) -> java::util::List {
 		if chars == null {
-			return super.tokenize(StrBuilder.buffer, 0, &StrBuilder.size());
+			return self.base.tokenize(StrBuilder.buffer, 0, &StrBuilder.size());
 		}
-		return super.tokenize(chars, offset, count);
+		return self.base.tokenize(chars, offset, count);
 	}
 }
 

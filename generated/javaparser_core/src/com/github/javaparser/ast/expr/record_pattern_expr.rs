@@ -319,7 +319,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordPatternExpr {
 			self.base.base.base.base.data.remove(key);
 		}
 	}
-	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -335,9 +335,9 @@ impl crate::com::github::javaparser::ast::node::Node for RecordPatternExpr {
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
-	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -353,7 +353,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordPatternExpr {
 				return true;
 			}
 		}
-		return super.replace(node, replacement_node)?;
+		return self.base.replace(node, replacement_node)?;
 	}
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
@@ -405,7 +405,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordPatternExpr {
 		}
 	}
 	fn is_registered(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool { self.base.base.base.base.observers.contains(observer) }
-	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -421,7 +421,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordPatternExpr {
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr { self.accept(CloneVisitor::new(), null) as RecordPatternExpr }
@@ -434,7 +434,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordPatternExpr {
 		self.base.base.base.base.parsed = parsed;
 		return self;
 	}
-	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -450,7 +450,7 @@ impl crate::com::github::javaparser::ast::node::Node for RecordPatternExpr {
 				return true;
 			}
 		}
-		return super.replace(node, replacement_node)?;
+		return self.base.replace(node, replacement_node)?;
 	}
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
@@ -940,7 +940,7 @@ impl crate::com::github::javaparser::ast::expr::expression::Expression for Recor
 impl crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr for RecordPatternExpr {
 	/// The type of RecordPatternExpr must always be a reference type. Only nested TypePatternExprs may have primitive
 	/// types.
-	fn get_type(&self) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType { super.get_type().as_reference_type()? }
+	fn get_type(&self) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType { self.base.get_type().as_reference_type()? }
 	fn set_type(&mut self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
 		if r#type == self.base.type {

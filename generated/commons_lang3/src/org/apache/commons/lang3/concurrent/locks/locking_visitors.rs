@@ -442,7 +442,7 @@ impl<O> Builder {
 	pub fn set_lock(&mut self, read_write_lock: &java::util::concurrent::locks::ReadWriteLock) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
 		self.set_read_lock_supplier(readWriteLock::readLock);
 		self.set_write_lock_supplier(readWriteLock::writeLock);
-		return super.set_lock(read_write_lock);
+		return self.base.set_lock(read_write_lock);
 	}
 }
 
@@ -494,7 +494,7 @@ impl<O> Builder {
 	pub fn set_lock(&mut self, reentrant_lock: &java::util::concurrent::locks::ReentrantLock) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
 		self.set_read_lock_supplier(|| reentrant_lock);
 		self.set_write_lock_supplier(|| reentrant_lock);
-		return super.set_lock(reentrant_lock);
+		return self.base.set_lock(reentrant_lock);
 	}
 }
 
@@ -545,7 +545,7 @@ impl<O> Builder {
 	pub fn set_lock(&mut self, stamped_lock: &java::util::concurrent::locks::StampedLock) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
 		self.set_read_lock_supplier(stampedLock::asReadLock);
 		self.set_write_lock_supplier(stampedLock::asWriteLock);
-		return super.set_lock(stamped_lock);
+		return self.base.set_lock(stamped_lock);
 	}
 }
 

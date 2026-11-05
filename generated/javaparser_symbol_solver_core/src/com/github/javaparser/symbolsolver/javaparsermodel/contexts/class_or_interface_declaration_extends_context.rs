@@ -275,7 +275,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::cl
 				return SymbolReference::solved(JavaParserTypeParameter::new(type_parameter, self.base.type_solver));
 			}
 		}
-		return super.solve_type(name, type_arguments);
+		return self.base.solve_type(name, type_arguments);
 	}
 }
 

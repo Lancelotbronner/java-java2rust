@@ -23,7 +23,7 @@ pub struct ResolvedReferenceType {
 }
 
 impl ResolvedReferenceType {
-	pub fn new(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) /* thrown(java.lang.IllegalArgumentException | java.lang.RuntimeException) */ -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+	pub fn new(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) /* thrown(java.lang.RuntimeException | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
 		ResolvedReferenceType::new(type_declaration, &crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType::derive_params(type_declaration)?);
 	}
 

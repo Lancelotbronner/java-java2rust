@@ -329,7 +329,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 			self.base.base.base.data.remove(key);
 		}
 	}
-	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -357,9 +357,9 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
-	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -387,7 +387,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 				return true;
 			}
 		}
-		return super.replace(node, replacement_node);
+		return self.base.replace(node, replacement_node);
 	}
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
@@ -439,7 +439,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 		}
 	}
 	fn is_registered(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool { self.base.base.base.observers.contains(observer) }
-	fn remove(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -467,7 +467,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 				return true;
 			}
 		}
-		return super.remove(node);
+		return self.base.remove(node);
 	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.accept(CloneVisitor::new(), null) as ClassOrInterfaceDeclaration }
@@ -480,7 +480,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 		self.base.base.base.parsed = parsed;
 		return self;
 	}
-	fn replace(&self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -508,7 +508,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 				return true;
 			}
 		}
-		return super.replace(node, replacement_node);
+		return self.base.replace(node, replacement_node);
 	}
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
@@ -844,7 +844,7 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 		if self.is_local_class_declaration() {
 			return Optional::empty();
 		}
-		return super.get_fully_qualified_name();
+		return self.base.get_fully_qualified_name();
 	}
 	/// @return is this type's parent a TypeDeclaration?
 	/// NOTE: many people are confused over terminology. Refer to https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html .
