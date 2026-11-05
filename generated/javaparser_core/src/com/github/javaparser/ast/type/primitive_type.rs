@@ -721,11 +721,11 @@ impl PrimitiveType {
 		return PrimitiveType::new(Primitive::DOUBLE);
 	}
 
-	init {
-	    for (Primitive unboxedType : Primitive.values()) {
-	        unboxMap.put(unboxedType.nameOfBoxedType, unboxedType);
-	    }
-	}
+	// init {  // Rust has no static initializer
+	// 	for unboxed_type in Primitive::values() {
+	// 		self.unbox_map.put(unboxed_type.nameOfBoxedType, unboxed_type);
+	// 	}
+	// }
 
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
 		let mut self_ = PrimitiveType::new(null, Primitive::INT, NodeList::new());

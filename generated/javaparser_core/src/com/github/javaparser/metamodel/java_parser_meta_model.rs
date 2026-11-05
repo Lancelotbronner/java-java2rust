@@ -862,11 +862,11 @@ impl JavaParserMetaModel {
 		return Optional::empty();
 	}
 
-	init {
-	    initializeNodeMetaModels();
-	    initializePropertyMetaModels();
-	    initializeConstructorParameters();
-	}
+	// init {  // Rust has no static initializer
+	// 	crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel::initialize_node_meta_models();
+	// 	crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel::initialize_property_meta_models();
+	// 	crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel::initialize_constructor_parameters();
+	// }
 }
 
 static nodeMetaModels: java::util::List = ArrayList::new();

@@ -4,9 +4,24 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 193 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 196 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
-- As of **2026-11-05** (`mvn test`, freshly re-verified): **193 run, 193 pass, 0 fail, 0 errors** — no regressions.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **196 run, 196 pass, 0 fail, 0 errors** — no regressions.
+An initializer block now prints its body **translated, then commented out**: `InitInfo.render` describes it through
+the transpiler, `InitInfo.toString` comments every line through the new `RustItem.commented` and puts the reason on
+the block's own line, and `Diagnostics` gets one report per block (`… in <Type>#init: A static initializer block:
+Rust has no equivalent, so its body is commented out`). Commented rather than live because the statements could never
+run where they print: Rust has no initializer block, a D-CONST module-level `static` is not an assignable binding, and
+a function standing in for the block would have no caller. Corpus (both trees, one recipe): the 19 blocks in 15 files
+(all static) went from **130 live `.class` lines of raw Java** — 206 `.class` occurrences in 27 files — to **0** live
+lines and **137** commented `java::lang::class_of::<T>()` calls in 7 files, with 62 `.class` lines left (54 line
+comments, 8 string literals); `stderr.log` 1,433 → **1,463** (+19 block reports, +12 `Cannot resolve this type` lines
+from a static block body newly analysed in `JavassistAnnotationMemberDeclaration#init`, −1 ambiguous call), `generated/`
+diff 20 files / 443+ / 363−, and two launches of the identical build are byte-identical. Covered by `ClassTest`:
+canCommentOutAStaticInitializerBlock, canCommentOutAnInstanceInitializerBlock, and `DiagnosticsTest`:
+anInitializerBlockIsReportedAndCommentedOut. Left open and pinned as measured: a static block's field write still prints
+`self.` (the static-member gap) and a static field whose only write was in a block prints the uninitializable
+`static F: &[i32];`.
 An array **value** now prints as a slice where the model declares one (D-ARR, `RustVisitor.sliceSite`): a `&[T]` parameter
 rejects a bare array value (`error[E0308]: expected &[i32], found [{integer}; 2]`), so the level whose bracket prints at a
 slice-typed **site** takes one `&` — a call argument (`printArguments`), a `return` from a member whose printed return type
@@ -149,7 +164,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | `IfElseTest.java` | 6 | conditionals (if, else, else-if, ternary, comparison, ternary side effects) |
 | `LambdaTest.java` | 6 | lambdas, functional interfaces, method references, return side effects |
 | `ModifierTest.java` | 6 | `abstract` / `final` / access / `synchronized` / `native` / `strictfp` |
-| `ClassTest.java` | 7 | classes, fields, method parameters, final fields, local variables, self/static, static fields, `&mut self` propagation |
+| `ClassTest.java` | 9 | classes, fields, method parameters, final fields, local variables, self/static, static fields, `&mut self` propagation, static and instance initializer blocks commented out |
 | `NameTest.java` | 9 | snake_case naming (calls, vars, method decls, fields) + an unresolved call's scope separator and receiver |
 | `SwitchTest.java` | 7 | switch statement + expression (incl. `default`/no-default) + blocks, switch on `String`, `yield` |
 | `ArrayTest.java` | 10 | arrays (access, init, multidim, declaration, a `new` creation in expression position, in a field/static, as a local declaration, values at slice sites, an array field in the constructor literal, a named variable at a slice site) |
@@ -164,7 +179,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | `AssertTest.java` | 2 | `assert` (plain, with message) |
 | `CollectionsFactoryTest.java` | 1 | `List.of` / `Map.of` / `Set.of` |
 | `ImportPackageTest.java` | 12 | `package` / `import` statements, module identifier sanitization and keyword escaping, crate-rooted type paths, member paths printed whole, `use` lines rooted at the module that prints their type (the per-file module), unresolved imports kept as comments |
-| `DiagnosticsTest.java` | 16 | diagnostics: every stderr message persisted to `stderr.log` beside the generated crates; one line per message, cut at `MESSAGE_LIMIT`, dedup keyed on the printed form; node diagnostics prefixed with `<file>:<line>:<col> in <Type>#<member>: ` (the path relative to its sources directory or `-sources.jar`, the longest matching root winning), failure kinds named by `Diagnostics.reason`; corpus runs report instead of dying |
+| `DiagnosticsTest.java` | 17 | diagnostics: every stderr message persisted to `stderr.log` beside the generated crates; one line per message, cut at `MESSAGE_LIMIT`, dedup keyed on the printed form; node diagnostics prefixed with `<file>:<line>:<col> in <Type>#<member>: ` (the path relative to its sources directory or `-sources.jar`, the longest matching root winning), failure kinds named by `Diagnostics.reason`; an initializer block reported and its translated body kept commented out in the crate; corpus runs report instead of dying |
 | `OptionalTest.java` | 1 | `Optional` / `isEmpty()` |
 | `SealedClassTest.java` | 1 | sealed / non-sealed classes |
 | `StreamTest.java` | 1 | streams |
@@ -224,6 +239,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | Instance method → `&self`, static → no self (D9) | 1.0 | `ClassTest`: putSelfAsParam | Pass |
 | `&mut self` propagated through calls on `this` / own fields, incl. transitively and via lambdas (D-MUT) | 1.0 | `ClassTest`: mutSelfPropagatesThroughCallsOnThis | Pass |
 | Static fields → `const` in `impl`, other globals outside `impl` (D-CONST) | 1.0 | `ClassTest`: staticsBecomeConstsOrModuleGlobals | Pass (enum / interface static fields are still dropped by `RustRender`) |
+| Initializer blocks (`static { … }` / `{ … }`) | 1.0 | `ClassTest`: canCommentOutAStaticInitializerBlock, canCommentOutAnInstanceInitializerBlock | Pass (the body is transpiled — `X.class` → `java::lang::class_of::<T>()` — then commented out line by line, reason on the block's own line; a static block's write still says `self.`, and the field it assigned prints the invalid `static F: &[i32];`) |
 | Local block / nested block / scope | 1.0 | `BlockTest`: canConvertBlockStatementsToRust, canConvertBlockWithDeclarationsToRust | Pass |
 | Lambda `Runnable` / closure | 8 | `LambdaTest`: canConvertLambdaToRust, canConvertLambdaWithParamsToRust, canConvertLambdaClosureToRust | Pass (all three; the `Function` annotation prints without its type arguments per D-JDK) |
 | Functional interfaces, `Supplier`/`Consumer`/`Predicate`/`BiFunction` | 8 | `LambdaTest`: canConvertFunctionalInterfacesToRust | Pass (the `java::util::function::*` paths resolve, so no `/* Java */` fallback; the closure takes `&mut self` per D-MUT) |

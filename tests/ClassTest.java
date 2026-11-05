@@ -391,4 +391,55 @@ public class ClassTest {
 			""";
 		Java2Rust.assertConversion(java7, expected7);
 	}
+	// A static initializer block has no Rust equivalent: its body is translated, so the model's own
+	// call shapes show, and then commented out, with the block reported on stderr.
+	@Test
+	public void canCommentOutAStaticInitializerBlock() {
+		String java = """
+			class A {
+				static int[] F;
+				static { F = new int[]{1, 2}; m(); }
+				static void m() { }
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				// init {  // Rust has no static initializer
+				// 	self.F = &[1, 2];
+				// 	crate::A::m();
+				// }
+
+				fn m() {}
+			}
+
+			static F: &[i32];
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// An instance initializer block is the same construct in the other form: commented out, its
+	// writes belonging to the constructor the model builds.
+	@Test
+	public void canCommentOutAnInstanceInitializerBlock() {
+		String java = """
+			class A {
+				int[] f;
+				{ f = new int[]{1, 2}; }
+			}
+			""";
+		String expected = """
+			struct A {
+				f: &[i32],
+			}
+
+			impl A {
+				// init {  // Rust has no instance initializer, so its writes belong in the constructor
+				// 	self.f = &[1, 2];
+				// }
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
 }

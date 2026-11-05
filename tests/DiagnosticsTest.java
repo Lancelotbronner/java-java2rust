@@ -58,6 +58,26 @@ public class DiagnosticsTest {
 			printed.contains("// use a::bogus::C;  // no such package in this run"),
 			"expected the use line to stay a comment");
 	}
+	// A static initializer block has no Rust equivalent: the run has to say so on stderr
+	// rather than stay silent about the writes it cannot express, and the translated body
+	// has to stay a comment in the crate rather than print as live Java.
+	@Test
+	public void anInitializerBlockIsReportedAndCommentedOut() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("init_src");
+		String log =
+			logOf(
+				source,
+				"package a;\npublic class A { static int f; static { f = 1; } }\n",
+				new ByteArrayOutputStream());
+		assertTrue(
+			log.contains("A static initializer block: Rust has no equivalent"),
+			"expected the initializer block in " + log);
+		String printed =
+			Files.readString(source.resolve("out/init_src/src/a/a.rs"));
+		assertTrue(
+			printed.contains("// init {  // Rust has no static initializer"),
+			"expected the initializer block to stay a comment in " + printed);
+	}
 
 	/// Writes `java` to `<source>/src/a/A.java` and runs the whole pipeline over
 	/// it, returning the log written into `stderr.log` beside the generated crates

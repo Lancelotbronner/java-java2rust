@@ -155,6 +155,21 @@ impl RustItem {
 		return method;
 	}
 
+	/// /// Comments out every line of rendered output, keeping blank lines bare
+	/// /// ({@link InitInfo} renders an initializer block only to comment it out — see
+	/// /// {@link InitInfo.render}).
+	pub fn commented(s: &java::lang::String) -> java::lang::String {
+		/* final */ let lines: [String; _] = s.split("\n", -1);
+		/* final */ let sb: StringBuilder = StringBuilder::new();
+		for i in 0..lines.length {
+			if i > 0 {
+				sb.append('\n');
+			}
+			sb.append(if lines[i].isEmpty() { "//" } else { "// " + lines[i] });
+		}
+		return sb.toString();
+	}
+
 	/// /// Indents every line of a body one level, keeping blank lines bare
 	/// /// (a blanket `\n` → `\n\t` replace left a stray tab on them).
 	pub fn reindent(s: &java::lang::String) -> java::lang::String {

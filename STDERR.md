@@ -43,6 +43,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after a member's path printed whole (2026-11-05, 4 sources) | 1332 | 1332 |
 | after Java `instanceof` printed as a java-crate call (2026-11-05, 4 sources) | 1343 | 1343 |
 | after the slice-site array value (2026-11-05, 4 sources) | 1433 | 1433 |
+| after the initializer-block print (2026-11-05, 4 sources) | 1463 | 1463 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
@@ -162,7 +163,7 @@ most frequent "lines" in the old log.
 | 91 | `Cannot resolve this call of …: the symbol solver gave up: We are unable to find the method declaration corresponding to …` | the same overload gap, with `.class` literals: `findAncestor(ClassOrInterfaceDeclaration.class)` | open |
 | 158 | `Cannot resolve this name / field access / call …: the resolution recursed until the stack ran out` (81 + 71 + 6) | the `StackOverflowError` family — see the Recursion section | open |
 | 70 | `'<name>' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover` | anonymous-class bodies (`picocli`'s `render(Help help)`): `FunctionInfo.params()` is one stack, not a per-nested-declaration stack — the TODO in `RustVisitor.visit(NameExpr)` | open |
-| 44 | `Cannot resolve this type '<name>'…` (39 unknown + 5 `which looks like a variable or a type parameter rather than a type`) | see the lowercase section; the 102 method-reference qualifiers are gone (quick win 9) | open |
+| 44 | `Cannot resolve this type '<name>'…` (39 unknown + 5 `which looks like a variable or a type parameter rather than a type`) | see the lowercase section; the 102 method-reference qualifiers are gone (quick win 9). The current 1,463-line log measures 56: the 12 new lines are one static block's body in `JavassistAnnotationMemberDeclaration#init`, whose `BooleanMemberValue`/`CharMemberValue`/… names are resolved for the first time now that the block's statements are analysed | open |
 | 28 | `Cannot analyze this method/constructor/initializer: '<X>' is unknown to the symbol solver` | `CtClass`, `CtMethod`, `CtBehavior`, `CtField`, `ClassPool`, `SignatureAttribute.*`, `com.google.common.cache.Cache` — javassist/guava types that symbol-solver-core's sources reference and that have no sources in the corpus | corpus gap |
 | 19 | `Couldn't describe type '<X>': '<X>' is unknown to the symbol solver` | the same javassist/guava names, reached through `TypeMapper` | corpus gap |
 | 10 | `Unknown identifier (not related to type solving) '<id>'` | the 6 later-declared nested types (see the section) + 4 picocli nested annotations (`CommandLine.Command/Option/ArgGroup/Parameters`) | open / corpus gap |
@@ -171,6 +172,7 @@ most frequent "lines" in the old log.
 | 5 | `No param with index N. Number of params: N` (3) + `Unable to resolve method reference …` (1) + `The type of a method reference expr depends on the position and its return value` (1) | method-reference arity and inference in the solver | open |
 | 1 | `Cannot resolve the declared type of this static field: the resolution recursed until the stack ran out` | quick win 6's guard: what used to be a fatal crash is now one line | open |
 | 1 | `Cannot analyze this initializer: ClassCastException: class …ObjectCreationExpr cannot be cast to …BodyDeclaration` | see below | open |
+| 19 | `A static initializer block: Rust has no equivalent, so its body is commented out` | an initializer block prints its body transpiled inside a comment; one report per block, on the block's own node (`in <Type>#init`) | reported by design (see the Initializer blocks section) |
 
 A few lines end in `…`: that is the 400-char cut from quick win 1, not a formatting bug.
 
@@ -301,6 +303,7 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | the base-composition fix (a `base: <superclass>` half for every class superclass, in any declaration order) | 1,442 | 1,005 | 46 |
 | the constructor-literal fix (a constructor body building its value as a `self_` local from a struct literal) | 1,444 | 1,006 | 51 |
 | the slice-site array-value fix (an array value prints `&[…]` where the model declares a slice) | 1,433 | 1,006 | 51 |
+| the initializer-block fix (a block's body transpiled, then commented out) | 1,463 | 1,005 | 46 |
 
 The `::` row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 
@@ -316,6 +319,19 @@ The increment row is print-only: an increment whose value is read prints as a Ru
 The constructor-delegation row is print-only, and it is the first row that needs two runs before it can be read at all: replacing 881 `this(…)`/`super(…` statements with 879 `<Name>::new(…` calls adds no report, yet the log measured 1,333 -> **1,348** on that run. The same code re-ran at **1,341**, the whole difference inside the ambiguous-overload pair (`Cannot resolve this call of` 1,000 -> 1,015 -> 1,008, "several overloads match" 233 -> 248 -> 241) with `Cannot analyze this constructor` flat at 15 - the band, not the fix. Two sites printed nothing rather than a call: `PositionMapping` (source line 312) and `LineCounter` (source line 507) in `unicode_escape_processing_provider.rs`, whose classes carry no `extends` clause, so their `super()` builds `java.lang.Object`. The fallback comment is dead in this corpus: 0 lines are the bare node name, while the 158 lines spelling `ExplicitConstructorInvocationStmt` are javaparser's own signatures, `use` lines and this repo's two new helpers. `array_utils.rs` keeps its 46 `ArrayUtils::clone(`, and `super.` stays exactly where it was - 1,120 lines in 148 files, unchanged on both trees, because that family is a qualified receiver, not a delegation statement.
 
 The array-creation row is print-only and its whole effect is invisible in the log: 48 lines in 11 files carried the fragment `(: [` and 152 `; ]` artifacts sat tree-wide in `.rs`, and both are **0** on the new tree (a 30-file `.rs` diff, 129 insertions / 128 deletions), while `stderr.log` moved 1,447 -> 1,437 with `Cannot resolve this call of` 1,011 -> 1,001, `Couldn’t describe type` 19, `Unknown identifier` 10, `Cannot analyze this constructor` 15 and `array_utils.rs`’s 46 `ArrayUtils::clone(` all flat. Measured on the fixed log: 0 lines name `ArrayCreation`, `ArrayInitializer` or the words — a declaration fragment that rustc rejects was never a diagnostic, so this class of bug reads only through the sources.
+
+The initializer-block row is the first row here in a long run where a **family that was previously empty appears**, the
+signal this file says to chase: `A static initializer block: Rust has no equivalent, so its body is commented out`,
+19 lines, one per block, each on the block's own node (`in <Type>#init`). The +30 total is exactly that 19, plus 12
+`Cannot resolve this type '<X>MemberValue'` lines in `JavassistAnnotationMemberDeclaration#init` — a static block's
+body resolved for the first time now that its statements are analysed — minus one `Cannot resolve this call of` line;
+that family also swapped 20 of its own lines between `ArrayUtils`/`ToStringStyle` positions, and since two launches of
+the identical build are byte-identical (1,463 / 1,463, empty diff) the movement belongs to this change's new
+resolution work rather than to launch noise. `no package` 94, `Couldn't describe type` 19, `Cannot analyze this
+constructor` 15, `Unknown identifier` 10, the lone `Cannot analyze this initializer` and `array_utils.rs`'s 46
+`ArrayUtils::clone(` all flat. What the log reports *about* got sharply better: the 19 blocks stopped printing 130
+live `.class` lines of raw Java (one recipe, both trees: 206 `.class` occurrences in 27 files -> 70 in 22, 192 lines
+-> 62, 0 live among them) and now hold 137 commented `java::lang::class_of::<T>()` calls in 7 files — `concrete_syntax_model.rs` alone turned ~100 lines of raw Java into 100 commented calls — across 20 files, 443 insertions / 363 deletions.
 
 The constructor row is the first one whose `no package` count moves: +1 (`104` -> `105`) is this repo's own new `import org.jspecify.annotations.Nullable;` on `ConstructorInfo`, reported as `src/java2rust/ConstructorInfo.java:13:1: no package org.jspecify.annotations in this run` — the corpus's sources are compiled against a dependency the transpiler never parses, so the line is noise rather than a regression, and the rest of the movement (`1,442` -> `1,444`, `1,005` -> `1,006`) is band: the identical build re-ran at `1,444` with identical family counts and 90 one-sided diff lines, all ambiguous-overload. The fix itself adds no report: the 15 `Cannot analyze this constructor` lines are unchanged.
 
@@ -359,26 +375,34 @@ repairs was never reported, so `stderr.log` shows only the launch drift named ab
 (1,332 -> 1,343, no family added, call-of 999 -> 1,010 and overloads 232 -> 243 inside
 the pre-existing families) while 2,062 corpus lines of invalid Rust became valid.
 
-### Initializer blocks still print as invalid Rust
+### Initializer blocks print translated Rust inside a comment (resolved 2026-11-05)
 
 ```
 $ Java2Rust.test("class A {\n\t{\n\t\tthrow new RuntimeException("x");\n\t}\n}\n")
+test.java:2:2 in A#init: An instance initializer block: Rust has no equivalent, so its body is commented out
 struct A;
 
 impl A {
-        init {
-            throw new RuntimeException("x");
-        }
+        // init {  // Rust has no instance initializer, so its writes belong in the constructor
+        //      return Err(RuntimeException::new("x"));
+        // }
 }
 ```
 
-`InitInfo` renders an `init { … }` block (not a Rust construct) and the `throw` inside it prints raw. The
-`DeclVisitor.visit(ThrowStmt)` guard above makes such a throw record on the initializer's frame instead of
-reporting an NPE; rendering initializer blocks correctly is separate work.
+`InitInfo.render` describes the body through the transpiler and `InitInfo.toString` comments every line of it
+(`RustItem.commented`), the block's own line carrying the reason, with one `Diagnostics` report per block — the
+stderr line above is that report. Commented rather than live because the statements could never run where they print:
+Rust has no initializer block, a D-CONST module-level `static` is not an assignable binding, and a function standing
+in for the block would have no caller. Translating *before* commenting is the point, so an expression fix now does
+reach a block body: the throw prints `return Err(RuntimeException::new("x"))` (the `DeclVisitor.visit(ThrowStmt)` guard
+above still keeps it from an NPE) rather than raw Java.
 
-Because the whole body goes through Java's `toString`, an expression fix cannot reach it: after `X.class`
-began printing `java::lang::class_of::<T>()`, 131 of the corpus's 192 remaining `.class` lines still sit inside
-these blocks (`class_utils.rs:47-55` `PRIMITIVE_WRAPPER_MAP.put(Boolean.TYPE, Boolean.class);`).
+This is also where the `X.class` item's left-over `.class` work landed: the corpus's 19 blocks in 15 files went from
+130 live `.class` lines — `class_utils.rs:47-55` `PRIMITIVE_WRAPPER_MAP.put(Boolean.TYPE, Boolean.class);` and its
+neighbours — to **0** live lines, 137 commented `class_of` calls in 7 files, and one report per block instead of
+silence (the old log had no line naming `ClassUtils.java`). Still open and visible in the pins: a static block's field
+write prints `self.F` because `RustVisitor.receiver()` answers `self` for an init body, and a static field whose only
+write lived in a block prints the uninitializable `static F: &[i32];`.
 
 ### A crate root spliced into the middle of a path (resolved 2026-11-05)
 

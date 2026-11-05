@@ -1,22 +1,6 @@
 # Next Tasks
 
 
-## Bug: Static initializer blocks print as live raw Java
-
-19 `init {` blocks in 15 files, and their bodies are untranspiled Java (19 live `new X()` inside them).
-
-- `generated/commons_lang3/src/org/apache/commons/lang3/class_utils.rs:35`: `init {` with line 36 `NAME_PRIMITIVE_MAP.put(Boolean.TYPE.getName(), Boolean.TYPE);`
-- `generated/commons_lang3/src/org/apache/commons/lang3/arch_utils.rs:15`: `ARCH_TO_PROCESSOR = new HashMap<>();`
-
-Suspected site: `src/java2rust/InitInfo.java` line 23 (`return "init %s".formatted(java.getBody())`) — the body goes
-through the Java `toString`. `STDERR.md` already lists "Initializer blocks still print as invalid Rust".
-stderr.log: no line names `ClassUtils.java`.
-
-Scope note from the `X.class` fix: this item also owns the **131** `.class` tokens that survive it, because
-they are statements inside these blocks (`class_utils.rs:47-55`: `PRIMITIVE_WRAPPER_MAP.put(Boolean.TYPE, Boolean.class);`)
-and a `getBody()` `toString` never reaches `RustVisitor.visit(ClassExpr)`. After that fix the corpus's remaining
-`.class` is 192 lines in 27 files: 131 here, 58 doc-comment prose, 3 string literals.
-
 ## Bug: A solver failure message pasted into type position
 
 19 files print `-> /* Unsolved symbol : X */ X {`, so the fallback comment lands inside a signature.
@@ -357,3 +341,47 @@ their declared type).
 - Unrelated array gaps this touched but did not change: non-constant lengths in a repeat (`error[E0435]`), and the
   element-wrap inconsistency — only a local wraps reference elements in `Option<…>`, so a local's element type differs
   from the field/argument type the same value is passed to.
+
+## Finding: an initializer block prints its translated body inside a comment
+
+Closed in `InitInfo.render` (describe the body through the transpiler) + `InitInfo.toString` (comment it, put the
+reason on the block's own line) + the new `RustItem.commented` (one `// ` per line, a blank line stays bare). The
+decision worth keeping: translate **first**, then comment, so the commented lines show the model's own call shapes
+(`X.class` → `java::lang::class_of::<T>()`, `new X()` → `<T>::new(…)`) instead of raw Java a reader could mistake
+for something the transpiler does not understand. Commented rather than live because the statements could never run
+where they print: Rust has no initializer block, a module-level `static` of D-CONST is not an assignable binding,
+and a function standing in for the block would have no caller. One report per block, on the block's own node
+(`<file>:<line>:<col> in <Type>#init: A static initializer block: Rust has no equivalent, so its body is commented
+out`), and the print states which form it is: `// Rust has no static initializer`, or `// Rust has no instance
+initializer, so its writes belong in the constructor`.
+
+Measured on the corpus (same route, `generated/`, both trees counted with the identical recipe):
+- 19 `// init {` blocks in 15 files — all static, this corpus declares no instance block — and **0** live `init {`
+  lines left. They now hold 137 `class_of` occurrences in 7 files (HEAD: 0), where the old scope note reserved 131
+  `.class` tokens for this item: `describe` reaches a few class literals the note did not count.
+- `.class` counted with `\.class` not followed by `[_A-Za-z0-9]`: **206 occurrences in 27 files → 70 in 22**, **192
+  lines → 62**, and split by context the live-code lines go **130 → 0** — the 62 left are 54 line-comments and 8
+  string-literal lines. `concrete_syntax_model.rs` (javaparser's `ConcreteSyntaxModel` static block) went from ~100
+  lines of raw Java to 100 commented `class_of` lines.
+- `generated/` diff: 20 files, 443 insertions / 363 deletions (19 crate files + `stderr.log`).
+- `stderr.log` **1,433 → 1,463**. The +30 is fully attributed: the 19 block reports, plus 12 new
+  `Cannot resolve this type '<X>MemberValue'` lines in `JavassistAnnotationMemberDeclaration#init` (a static block
+  body's names, resolved for the first time now that its statements are analysed), minus one `Cannot resolve this
+  call of` line. That family also swapped 20 of its own lines between `ArrayUtils`/`ToStringStyle` positions; two
+  consecutive launches of the identical build are byte-identical (1,463 / 1,463, empty diff), so that movement comes
+  from this change's new resolution work rather than launch noise. `no package` 94, `Couldn't describe type` 19,
+  `Cannot analyze this constructor` 15, `Unknown identifier` 10 and the pre-existing `Cannot analyze this initializer`
+  (`VisitorList#init`'s javaparser `ClassCastException`) are flat.
+- Suite: **196 run, 196 pass, 0 fail, 0 errors** (`ClassTest` +2, pinned from measured output; `DiagnosticsTest` +1
+  for the report and the commented crate file); `cli.Main tests tests` **181 valid / 4 invalid** (the same 4 preview-
+  FE snippets).
+
+Still open, recorded rather than fixed:
+- A static block's field write prints `self.F` — `RustVisitor.receiver()` answers `self` for an init body — which
+  is the "A static member is printed as an instance member" item, not this one.
+- A statement the transpiler cannot resolve inside a block body still prints raw Java, now *inside* the comment, so
+  only 7 of the 19 blocks show real `class_of` calls.
+- A static field whose only assignment lived in a static block now prints `static F: &[i32];` — invalid Rust, a
+  `static` needs an initializer — which is what this fix leaves behind (the `ClassTest` pin keeps it visible).
+- An instance block's writes belong in the constructor's struct literal and land nowhere today: a class with no
+  constructor prints no literal (see the constructor-literal finding's 29-site gap).

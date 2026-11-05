@@ -4,26 +4,26 @@ use java::util::Map;
 pub struct ClassUtils;
 
 impl ClassUtils {
-	init {
-	    primitiveWrapperMap.put(Boolean.TYPE, Boolean.class);
-	    primitiveWrapperMap.put(Byte.TYPE, Byte.class);
-	    primitiveWrapperMap.put(Character.TYPE, Character.class);
-	    primitiveWrapperMap.put(Short.TYPE, Short.class);
-	    primitiveWrapperMap.put(Integer.TYPE, Integer.class);
-	    primitiveWrapperMap.put(Long.TYPE, Long.class);
-	    primitiveWrapperMap.put(Double.TYPE, Double.class);
-	    primitiveWrapperMap.put(Float.TYPE, Float.class);
-	    primitiveWrapperMap.put(Void.TYPE, Void.TYPE);
-	}
+	// init {  // Rust has no static initializer
+	// 	self.primitive_wrapper_map.put(Boolean::TYPE, java::lang::class_of::<Boolean>());
+	// 	self.primitive_wrapper_map.put(Byte::TYPE, java::lang::class_of::<Byte>());
+	// 	self.primitive_wrapper_map.put(Character::TYPE, java::lang::class_of::<Character>());
+	// 	self.primitive_wrapper_map.put(Short::TYPE, java::lang::class_of::<Short>());
+	// 	self.primitive_wrapper_map.put(Integer::TYPE, java::lang::class_of::<Integer>());
+	// 	self.primitive_wrapper_map.put(Long::TYPE, java::lang::class_of::<Long>());
+	// 	self.primitive_wrapper_map.put(Double::TYPE, java::lang::class_of::<Double>());
+	// 	self.primitive_wrapper_map.put(Float::TYPE, java::lang::class_of::<Float>());
+	// 	self.primitive_wrapper_map.put(Void::TYPE, Void::TYPE);
+	// }
 
-	init {
-	    for (final Class<?> primitiveClass : primitiveWrapperMap.keySet()) {
-	        final Class<?> wrapperClass = primitiveWrapperMap.get(primitiveClass);
-	        if (!primitiveClass.equals(wrapperClass)) {
-	            wrapperPrimitiveMap.put(wrapperClass, primitiveClass);
-	        }
-	    }
-	}
+	// init {  // Rust has no static initializer
+	// 	for /* final */ primitive_class in self.primitive_wrapper_map.keySet() {
+	// 		/* final */ let wrapper_class: Class = self.primitive_wrapper_map.get(primitive_class);
+	// 		if !primitive_class.equals(wrapper_class) {
+	// 			self.wrapper_primitive_map.put(wrapper_class, primitive_class);
+	// 		}
+	// 	}
+	// }
 
 	/// Returns whether the given {@code type} is a primitive or primitive wrapper ({@link Boolean}, {@link Byte},
 	/// {@link Character},

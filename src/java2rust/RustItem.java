@@ -150,6 +150,20 @@ public class RustItem {
 		return method;
 	}
 
+	/// Comments out every line of rendered output, keeping blank lines bare
+	/// ({@link InitInfo} renders an initializer block only to comment it out — see
+	/// {@link InitInfo.render}).
+	public static String commented(String s) {
+		final String[] lines = s.split("\n", -1);
+		final StringBuilder sb = new StringBuilder();
+		for (int i = 0; i < lines.length; i++) {
+			if (i > 0)
+					sb.append('\n');
+			sb.append(lines[i].isEmpty() ? "//" : "// " + lines[i]);
+		}
+		return sb.toString();
+	}
+
 	/// Indents every line of a body one level, keeping blank lines bare
 	/// (a blanket `\n` → `\n\t` replace left a stray tab on them).
 	public static String reindent(String s) {

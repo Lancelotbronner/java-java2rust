@@ -4947,7 +4947,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[i8], element: i8) -> &[i8] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -4974,7 +4974,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[u16], element: u16) -> &[u16] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -5082,7 +5082,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[i64], element: i64) -> &[i64] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
 	/// Removes the first occurrence of the specified element from the

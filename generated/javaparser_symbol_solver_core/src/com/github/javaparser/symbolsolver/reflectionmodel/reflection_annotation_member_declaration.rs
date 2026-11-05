@@ -22,18 +22,18 @@ pub struct ReflectionAnnotationMemberDeclaration {
 }
 
 impl ReflectionAnnotationMemberDeclaration {
-	init {
-	    valueAsExpressionConverters.put(Boolean.class, (value) -> new BooleanLiteralExpr((Boolean) value));
-	    valueAsExpressionConverters.put(Character.class, (value) -> new CharLiteralExpr((Character) value));
-	    valueAsExpressionConverters.put(Double.class, (value) -> new DoubleLiteralExpr((Double) value));
-	    valueAsExpressionConverters.put(Integer.class, (value) -> new IntegerLiteralExpr((Integer) value));
-	    valueAsExpressionConverters.put(Long.class, (value) -> new LongLiteralExpr((Long) value));
-	    valueAsExpressionConverters.put(String.class, (value) -> new StringLiteralExpr((String) value));
-	    valueAsExpressionConverters.put(Class.class, (value) -> {
-	        final ClassOrInterfaceType type = new ClassOrInterfaceType(null, ((Class<?>) value).getSimpleName());
-	        return new ClassExpr(type);
-	    });
-	}
+	// init {  // Rust has no static initializer
+	// 	self.value_as_expression_converters.put(java::lang::class_of::<Boolean>(), |value| BooleanLiteralExpr::new(value as Boolean));
+	// 	self.value_as_expression_converters.put(java::lang::class_of::<Character>(), |value| CharLiteralExpr::new(value as Character));
+	// 	self.value_as_expression_converters.put(java::lang::class_of::<Double>(), |value| DoubleLiteralExpr::new(value as Double));
+	// 	self.value_as_expression_converters.put(java::lang::class_of::<Integer>(), |value| IntegerLiteralExpr::new(value as Integer));
+	// 	self.value_as_expression_converters.put(java::lang::class_of::<Long>(), |value| LongLiteralExpr::new(value as Long));
+	// 	self.value_as_expression_converters.put(java::lang::class_of::<String>(), |value| StringLiteralExpr::new(value as String));
+	// 	self.value_as_expression_converters.put(java::lang::class_of::<Class>(), |value| {
+	// 		/* final */ let r#type: ClassOrInterfaceType = ClassOrInterfaceType::new(null, &(value as Class).getSimpleName());
+	// 		return ClassExpr::new(r#type);
+	// 	});
+	// }
 
 	pub fn new(annotation_member: &java::lang::reflect::Method, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_annotation_member_declaration::ReflectionAnnotationMemberDeclaration {
 		let mut self_ = ReflectionAnnotationMemberDeclaration {

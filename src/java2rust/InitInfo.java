@@ -24,8 +24,38 @@ public class InitInfo extends FunctionInfo {
 		return java.isStatic();
 	}
 
+	/// Renders the body through the transpiler, so a reader of {@link toString} sees the model's
+	/// own call shapes rather than raw Java (`X.class` — `java::lang::class_of::<T>()`,
+	/// `new X()` — `<T>::new(…)`), and reports the block itself as the construct Rust cannot
+	/// express: there is no initializer block, so the statements could never run (a module-level
+	/// `static` of D-CONST is not an assignable binding, and a function standing in for the block
+	/// would have no caller).
+	@Override
+	protected void render(JavaTranspiler transpiler) {
+		try {
+			body = transpiler.describe(java.getBody(), this);
+		} catch (Throwable e) {
+			body = "";
+			transpiler.diagnostics.error(
+					"Cannot analyze this initializer: %s".formatted(Diagnostics.reason(e)), java);
+		}
+		transpiler.diagnostics.error(
+					"%s initializer block: Rust has no equivalent, so its body is commented out"
+							.formatted(java.isStatic() ? "A static" : "An instance"), java);
+	}
+
+	/// The block's own line plus the translated body, every line commented. The reason differs by
+	/// form: a static block's writes belong in the declaring field's `const`/`static` initializer
+	/// (D-CONST), an instance block's in the constructor's struct literal.
 	@Override
 	public String toString() {
-		return "init %s".formatted(java.getBody());
+		final String commented = RustItem.commented("init %s".formatted(body));
+		final String reason = java.isStatic()
+					? "Rust has no static initializer"
+					: "Rust has no instance initializer, so its writes belong in the constructor";
+		final int at = commented.indexOf('\n');
+		return at < 0
+					? "%s  // %s".formatted(commented, reason)
+					: "%s  // %s%s".formatted(commented.substring(0, at), reason, commented.substring(at));
 	}
 }

@@ -21,14 +21,14 @@ pub struct JavassistAnnotationMemberDeclaration {
 }
 
 impl JavassistAnnotationMemberDeclaration {
-	init {
-	    memberValueAsExressionConverter.put(BooleanMemberValue.class, (memberValue) -> new BooleanLiteralExpr(BooleanMemberValue.class.cast(memberValue).getValue()));
-	    memberValueAsExressionConverter.put(CharMemberValue.class, (memberValue) -> new CharLiteralExpr(CharMemberValue.class.cast(memberValue).getValue()));
-	    memberValueAsExressionConverter.put(DoubleMemberValue.class, (memberValue) -> new DoubleLiteralExpr(DoubleMemberValue.class.cast(memberValue).getValue()));
-	    memberValueAsExressionConverter.put(IntegerMemberValue.class, (memberValue) -> new IntegerLiteralExpr(IntegerMemberValue.class.cast(memberValue).getValue()));
-	    memberValueAsExressionConverter.put(LongMemberValue.class, (memberValue) -> new LongLiteralExpr(LongMemberValue.class.cast(memberValue).getValue()));
-	    memberValueAsExressionConverter.put(StringMemberValue.class, (memberValue) -> new StringLiteralExpr(StringMemberValue.class.cast(memberValue).getValue()));
-	}
+	// init {  // Rust has no static initializer
+	// 	self.member_value_as_exression_converter.put(java::lang::class_of::<BooleanMemberValue>(), |member_value| BooleanLiteralExpr::new(&java::lang::class_of::<BooleanMemberValue>().cast(member_value).get_value()));
+	// 	self.member_value_as_exression_converter.put(java::lang::class_of::<CharMemberValue>(), |member_value| CharLiteralExpr::new(&java::lang::class_of::<CharMemberValue>().cast(member_value).get_value()));
+	// 	self.member_value_as_exression_converter.put(java::lang::class_of::<DoubleMemberValue>(), |member_value| DoubleLiteralExpr::new(&java::lang::class_of::<DoubleMemberValue>().cast(member_value).get_value()));
+	// 	self.member_value_as_exression_converter.put(java::lang::class_of::<IntegerMemberValue>(), |member_value| IntegerLiteralExpr::new(&java::lang::class_of::<IntegerMemberValue>().cast(member_value).get_value()));
+	// 	self.member_value_as_exression_converter.put(java::lang::class_of::<LongMemberValue>(), |member_value| LongLiteralExpr::new(&java::lang::class_of::<LongMemberValue>().cast(member_value).get_value()));
+	// 	self.member_value_as_exression_converter.put(java::lang::class_of::<StringMemberValue>(), |member_value| StringLiteralExpr::new(&java::lang::class_of::<StringMemberValue>().cast(member_value).get_value()));
+	// }
 
 	pub fn get_default_value(&self) -> javaparser_core::com::github::javaparser::ast::expr::expression::Expression {
 		let default_attribute: AnnotationDefaultAttribute = self.annotation_member.get_method_info().get_attribute(AnnotationDefaultAttribute.tag) as AnnotationDefaultAttribute;

@@ -29,15 +29,20 @@ pub struct JavassistTypeDeclarationAdapter {
 impl JavassistTypeDeclarationAdapter {
 	const JDK_ANNOTATION_CLASS_NAME: java::lang::String = "java.lang.annotation.Annotation";
 
-	init {
-	    // Try to resolve the JDK annotation type method
-	    try {
-	        Class<?> clazz = Class.forName(JDK_ANNOTATION_CLASS_NAME);
-	        JDK_ANNOTATION_TYPE_METHOD = clazz.getMethod("annotationType", (Class[]) null);
-	    } catch (Exception ignored) {
-	        // Probably not JDK5+
-	    }
-	}
+	// init {  // Rust has no static initializer
+	// 	// Try to resolve the JDK annotation type method
+	// 	let r0 = 'try0: {
+	// 		let clazz: Class = Class::forName(self.JDK_ANNOTATION_CLASS_NAME);
+	// 		self.JDK_ANNOTATION_TYPE_METHOD = clazz.getMethod("annotationType", null as [Class; _]);
+	// 		break 'try0 Ok(());
+	// 	};
+	// 	match r0 {
+	// 		Err(ignored) if java::lang::instance_of::<Exception>(ignored) => {// Probably not JDK5+
+	// 		},
+	// 		Err(_) => (),
+	// 		Ok(_) => (),
+	// 	}
+	// }
 
 	pub fn get_super_class(&self) -> java::util::Optional {
 		let r0 = 'try0: {

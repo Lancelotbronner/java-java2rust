@@ -17,15 +17,15 @@ pub struct CharSet {
 impl CharSet {
 	const serialVersionUID: i64 = 5947847346149275958;
 
-	init {
-	    COMMON.put(null, EMPTY);
-	    COMMON.put(StringUtils.EMPTY, EMPTY);
-	    COMMON.put("a-zA-Z", ASCII_ALPHA);
-	    COMMON.put("A-Za-z", ASCII_ALPHA);
-	    COMMON.put("a-z", ASCII_ALPHA_LOWER);
-	    COMMON.put("A-Z", ASCII_ALPHA_UPPER);
-	    COMMON.put("0-9", ASCII_NUMERIC);
-	}
+	// init {  // Rust has no static initializer
+	// 	self.COMMON.put(null, self.EMPTY);
+	// 	self.COMMON.put(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, self.EMPTY);
+	// 	self.COMMON.put("a-zA-Z", self.ASCII_ALPHA);
+	// 	self.COMMON.put("A-Za-z", self.ASCII_ALPHA);
+	// 	self.COMMON.put("a-z", self.ASCII_ALPHA_LOWER);
+	// 	self.COMMON.put("A-Z", self.ASCII_ALPHA_UPPER);
+	// 	self.COMMON.put("0-9", self.ASCII_NUMERIC);
+	// }
 
 	/// Factory method to create a new CharSet using a special syntax.
 	/// <ul>

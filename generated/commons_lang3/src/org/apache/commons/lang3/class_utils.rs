@@ -32,51 +32,51 @@ impl ClassUtils {
 
 	pub const INNER_CLASS_SEPARATOR_CHAR: u16 = '$';
 
-	init {
-	    NAME_PRIMITIVE_MAP.put(Boolean.TYPE.getName(), Boolean.TYPE);
-	    NAME_PRIMITIVE_MAP.put(Byte.TYPE.getName(), Byte.TYPE);
-	    NAME_PRIMITIVE_MAP.put(Character.TYPE.getName(), Character.TYPE);
-	    NAME_PRIMITIVE_MAP.put(Double.TYPE.getName(), Double.TYPE);
-	    NAME_PRIMITIVE_MAP.put(Float.TYPE.getName(), Float.TYPE);
-	    NAME_PRIMITIVE_MAP.put(Integer.TYPE.getName(), Integer.TYPE);
-	    NAME_PRIMITIVE_MAP.put(Long.TYPE.getName(), Long.TYPE);
-	    NAME_PRIMITIVE_MAP.put(Short.TYPE.getName(), Short.TYPE);
-	    NAME_PRIMITIVE_MAP.put(Void.TYPE.getName(), Void.TYPE);
-	}
+	// init {  // Rust has no static initializer
+	// 	self.NAME_PRIMITIVE_MAP.put(&Boolean::TYPE.getName(), Boolean::TYPE);
+	// 	self.NAME_PRIMITIVE_MAP.put(&Byte::TYPE.getName(), Byte::TYPE);
+	// 	self.NAME_PRIMITIVE_MAP.put(&Character::TYPE.getName(), Character::TYPE);
+	// 	self.NAME_PRIMITIVE_MAP.put(&Double::TYPE.getName(), Double::TYPE);
+	// 	self.NAME_PRIMITIVE_MAP.put(&Float::TYPE.getName(), Float::TYPE);
+	// 	self.NAME_PRIMITIVE_MAP.put(&Integer::TYPE.getName(), Integer::TYPE);
+	// 	self.NAME_PRIMITIVE_MAP.put(&Long::TYPE.getName(), Long::TYPE);
+	// 	self.NAME_PRIMITIVE_MAP.put(&Short::TYPE.getName(), Short::TYPE);
+	// 	self.NAME_PRIMITIVE_MAP.put(&Void::TYPE.getName(), Void::TYPE);
+	// }
 
-	init {
-	    PRIMITIVE_WRAPPER_MAP.put(Boolean.TYPE, Boolean.class);
-	    PRIMITIVE_WRAPPER_MAP.put(Byte.TYPE, Byte.class);
-	    PRIMITIVE_WRAPPER_MAP.put(Character.TYPE, Character.class);
-	    PRIMITIVE_WRAPPER_MAP.put(Short.TYPE, Short.class);
-	    PRIMITIVE_WRAPPER_MAP.put(Integer.TYPE, Integer.class);
-	    PRIMITIVE_WRAPPER_MAP.put(Long.TYPE, Long.class);
-	    PRIMITIVE_WRAPPER_MAP.put(Double.TYPE, Double.class);
-	    PRIMITIVE_WRAPPER_MAP.put(Float.TYPE, Float.class);
-	    PRIMITIVE_WRAPPER_MAP.put(Void.TYPE, Void.TYPE);
-	}
+	// init {  // Rust has no static initializer
+	// 	self.PRIMITIVE_WRAPPER_MAP.put(Boolean::TYPE, java::lang::class_of::<Boolean>());
+	// 	self.PRIMITIVE_WRAPPER_MAP.put(Byte::TYPE, java::lang::class_of::<Byte>());
+	// 	self.PRIMITIVE_WRAPPER_MAP.put(Character::TYPE, java::lang::class_of::<Character>());
+	// 	self.PRIMITIVE_WRAPPER_MAP.put(Short::TYPE, java::lang::class_of::<Short>());
+	// 	self.PRIMITIVE_WRAPPER_MAP.put(Integer::TYPE, java::lang::class_of::<Integer>());
+	// 	self.PRIMITIVE_WRAPPER_MAP.put(Long::TYPE, java::lang::class_of::<Long>());
+	// 	self.PRIMITIVE_WRAPPER_MAP.put(Double::TYPE, java::lang::class_of::<Double>());
+	// 	self.PRIMITIVE_WRAPPER_MAP.put(Float::TYPE, java::lang::class_of::<Float>());
+	// 	self.PRIMITIVE_WRAPPER_MAP.put(Void::TYPE, Void::TYPE);
+	// }
 
-	init {
-	    PRIMITIVE_WRAPPER_MAP.forEach((primitiveClass, wrapperClass) -> {
-	        if (!primitiveClass.equals(wrapperClass)) {
-	            WRAPPER_PRIMITIVE_MAP.put(wrapperClass, primitiveClass);
-	        }
-	    });
-	}
+	// init {  // Rust has no static initializer
+	// 	self.PRIMITIVE_WRAPPER_MAP.forEach(|primitive_class, wrapper_class| {
+	// 		if !primitive_class.equals(wrapper_class) {
+	// 			self.WRAPPER_PRIMITIVE_MAP.put(wrapper_class, primitive_class);
+	// 		}
+	// 	});
+	// }
 
-	init {
-	    final Map<String, String> map = new HashMap<>();
-	    map.put(Integer.TYPE.getName(), "I");
-	    map.put(Boolean.TYPE.getName(), "Z");
-	    map.put(Float.TYPE.getName(), "F");
-	    map.put(Long.TYPE.getName(), "J");
-	    map.put(Short.TYPE.getName(), "S");
-	    map.put(Byte.TYPE.getName(), "B");
-	    map.put(Double.TYPE.getName(), "D");
-	    map.put(Character.TYPE.getName(), "C");
-	    ABBREVIATION_MAP = Collections.unmodifiableMap(map);
-	    REVERSE_ABBREVIATION_MAP = Collections.unmodifiableMap(map.entrySet().stream().collect(Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey)));
-	}
+	// init {  // Rust has no static initializer
+	// 	/* final */ let map: Map = HashMap::new();
+	// 	map.put(&Integer::TYPE.getName(), "I");
+	// 	map.put(&Boolean::TYPE.getName(), "Z");
+	// 	map.put(&Float::TYPE.getName(), "F");
+	// 	map.put(&Long::TYPE.getName(), "J");
+	// 	map.put(&Short::TYPE.getName(), "S");
+	// 	map.put(&Byte::TYPE.getName(), "B");
+	// 	map.put(&Double::TYPE.getName(), "D");
+	// 	map.put(&Character::TYPE.getName(), "C");
+	// 	self.ABBREVIATION_MAP = Collections::unmodifiableMap(map);
+	// 	self.REVERSE_ABBREVIATION_MAP = Collections::unmodifiableMap(&map.entrySet().stream().collect(&Collectors::toMap(Entry::getValue, Entry::getKey)));
+	// }
 
 	/// Gets the class comparator, comparing by class name.
 	/// @return the class comparator.

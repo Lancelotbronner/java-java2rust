@@ -320,10 +320,10 @@ static cCountriesByLanguage: java::util::concurrent::ConcurrentMap = ConcurrentH
 struct SyncAvoid;
 
 impl SyncAvoid {
-	init {
-	    AVAILABLE_LOCALE_ULIST = Collections.unmodifiableList(Arrays.asList(ArraySorter.sort(Locale.getAvailableLocales(), Comparator.comparing(Locale::toString))));
-	    AVAILABLE_LOCALE_USET = Collections.unmodifiableSet(new LinkedHashSet<>(AVAILABLE_LOCALE_ULIST));
-	}
+	// init {  // Rust has no static initializer
+	// 	self.AVAILABLE_LOCALE_ULIST = Collections::unmodifiableList(&Arrays::asList(&ArraySorter::sort(&Locale::getAvailableLocales(), &Comparator::comparing(Locale::toString))));
+	// 	self.AVAILABLE_LOCALE_USET = Collections::unmodifiableSet(LinkedHashSet::new(self.AVAILABLE_LOCALE_ULIST));
+	// }
 }
 
 static AVAILABLE_LOCALE_ULIST: java::util::List;

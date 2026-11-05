@@ -22,12 +22,12 @@ pub struct NumericConditionalExprHandler {
 }
 
 impl NumericConditionalExprHandler {
-	init {
-	    // first type is the type of the resolution
-	    // the list indicates the types that can be resolved in the type specified as
-	    // key
-	    NumericConverter.put(ResolvedPrimitiveType.SHORT, Arrays.asList(ResolvedPrimitiveType.SHORT, ResolvedPrimitiveType.BYTE));
-	}
+	// init {  // Rust has no static initializer
+	// 	// first type is the type of the resolution
+	// 	// the list indicates the types that can be resolved in the type specified as
+	// 	// key
+	// 	self.NumericConverter.put(ResolvedPrimitiveType::SHORT, &Arrays::asList(ResolvedPrimitiveType::SHORT, ResolvedPrimitiveType::BYTE));
+	// }
 
 	pub fn new(then_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, else_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::NumericConditionalExprHandler {
 		let mut self_ = NumericConditionalExprHandler {

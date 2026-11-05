@@ -10,9 +10,9 @@ use java::util::function::Function;
 pub struct FailureHandler;
 
 impl FailureHandler {
-	init {
-	    FAILURE_CONVERTER.put(UnsolvedSymbolException.class, (Throwable th) -> (RuntimeException) th);
-	}
+	// init {  // Rust has no static initializer
+	// 	self.FAILURE_CONVERTER.put(java::lang::class_of::<UnsolvedSymbolException>(), |th: &Throwable| th as RuntimeException);
+	// }
 
 	pub fn handle(&self, th: &java::lang::Throwable) -> java::lang::RuntimeException {
 		return self.handle(th, null);

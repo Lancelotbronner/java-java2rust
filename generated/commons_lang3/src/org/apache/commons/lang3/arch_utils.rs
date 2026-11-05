@@ -11,10 +11,10 @@ use crate::org::apache::commons::lang3::stream::streams::Streams;
 pub struct ArchUtils;
 
 impl ArchUtils {
-	init {
-	    ARCH_TO_PROCESSOR = new HashMap<>();
-	    init();
-	}
+	// init {  // Rust has no static initializer
+	// 	self.ARCH_TO_PROCESSOR = HashMap::new();
+	// 	crate::org::apache::commons::lang3::arch_utils::ArchUtils::init();
+	// }
 
 	/// Adds the given {@link Processor} with the given key {@link String} to the map.
 	/// @param key       The key as {@link String}.
