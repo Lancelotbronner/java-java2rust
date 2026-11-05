@@ -86,7 +86,7 @@ impl crate::java2rust::function_info::FunctionInfo for ConstructorInfo {
 			self.base.body = self.assemble(self.base.body, binding);
 		}
 		if !self.base.thrown.isEmpty() {
-			let error_type: String = self.base.thrown.stream().map(ResolvedType::describe).collect(&Collectors::joining(" | "));
+			let error_type: String = self.base.thrown.stream().map(ResolvedType::describe).sorted().collect(&Collectors::joining(" | "));
 			self.base.return_type = " /* thrown(%s) */%s".formatted(error_type, self.base.return_type);
 		}
 	}

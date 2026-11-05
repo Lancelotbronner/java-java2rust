@@ -430,4 +430,160 @@ public class ExceptionTest {
 		""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
+	// D-DET: an overloaded call the solver cannot break apart - a `null` argument fits both
+	// `pick(String)` and `pick(Object)` - takes its error propagation from what this run
+	// registered under that name and arity, not from whichever candidate javaparser's
+	// identity-hash-ordered walk reached first. Both candidates throw, so the call propagates
+	// and the site prints the same way in every launch.
+	@Test
+	public void canConvertAmbiguousCallToRustWhenEveryOverloadThrows() {
+		String java = """
+			public class A {
+				void pick(String s) throws Exception { }
+				void pick(Object o) throws Exception { }
+				void n() {
+					try {
+						pick(null);
+					} catch (Exception e) { }
+				}
+			}
+			""";
+		String expected = """
+			pub struct A;
+
+			impl A {
+				fn pick(&self, s: &java::lang::String) /* thrown(java.lang.Exception) */ {}
+
+				fn pick(&self, o: &java::lang::Object) /* thrown(java.lang.Exception) */ {}
+
+				fn n(&self) /* thrown(java.lang.Exception) */ {
+					let r0 = 'try0: {
+						if let Err(e) = self.pick(null) {
+							return Err(e);
+						};
+						break 'try0 Ok(());
+					};
+					match r0 {
+						Err(e) if java::lang::instance_of::<Exception>(e) => {},
+						Err(_) => (),
+						Ok(_) => (),
+					}
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// The other half of the same decision: a call is a sure `?` only when every method it
+	// could mean propagates. Here `pick(Object)` propagates nothing, so the ambiguous call
+	// prints bare rather than borrowing the one throwing overload javaparser happens to try
+	// first (which is what used to move the `?` between launches).
+	@Test
+	public void canConvertAmbiguousCallToRustWhenAnOverloadDoesNotThrow() {
+		String java = """
+			public class A {
+				void pick(String s) throws Exception { }
+				void pick(Object o) { }
+				void n() {
+					try {
+						pick(null);
+					} catch (Exception e) { }
+				}
+			}
+			""";
+		String expected = """
+			pub struct A;
+
+			impl A {
+				fn pick(&self, s: &java::lang::String) /* thrown(java.lang.Exception) */ {}
+
+				fn pick(&self, o: &java::lang::Object) {}
+
+				fn n(&self) /* thrown(java.lang.Exception) */ {
+					let r0 = 'try0: {
+						self.pick(null);
+						break 'try0 Ok(());
+					};
+					match r0 {
+						Err(e) if java::lang::instance_of::<Exception>(e) => {},
+						Err(_) => (),
+						Ok(_) => (),
+					}
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// The receiver side of that decision: a call written on a field of a type this run declared
+	// is decided the same way, through the item the scope's resolved type was registered as
+	// (`RustItem.candidates`), so a JDK or dependency scope - which has no item - keeps
+	// javaparser's answer instead of guessing.
+	@Test
+	public void canConvertAmbiguousCallOnAFieldToRust() {
+		String java = """
+			public class A {
+				A other = null;
+				void pick(String s) throws Exception { }
+				void pick(Object o) throws Exception { }
+				void n() {
+					try {
+						other.pick(null);
+					} catch (Exception e) { }
+				}
+			}
+			""";
+		String expected = """
+			pub struct A {
+				other: crate::A,
+			}
+
+			impl A {
+				fn pick(&self, s: &java::lang::String) /* thrown(java.lang.Exception) */ {}
+
+				fn pick(&self, o: &java::lang::Object) /* thrown(java.lang.Exception) */ {}
+
+				fn n(&self) /* thrown(java.lang.Exception) */ {
+					let r0 = 'try0: {
+						if let Err(e) = self.other.pick(null) {
+							return Err(e);
+						};
+						break 'try0 Ok(());
+					};
+					match r0 {
+						Err(e) if java::lang::instance_of::<Exception>(e) => {},
+						Err(_) => (),
+						Ok(_) => (),
+					}
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// The other half of the drift: `FunctionInfo.thrown` hashes by identity, so a
+	// constructor's `throws` list used to join in whatever order that launch produced -
+	// the `/* thrown(A | B) */` comments of two `fn new` lines in the corpus reversed
+	// between launches. `ConstructorInfo.render` sorts it, as `MethodInfo.render` already did;
+	// the source order (`IllegalStateException` first) is deliberately not the sorted one.
+	@Test
+	public void canConvertConstructorThrowsListToRustInSortedOrder() {
+		String java = """
+			public class A {
+				public A() throws IllegalStateException, IllegalArgumentException { }
+			}
+			""";
+		String expected = """
+			pub struct A;
+
+			impl A {
+				pub fn new() /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ -> crate::A {
+					let mut self_ = A;
+					self_
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
 }

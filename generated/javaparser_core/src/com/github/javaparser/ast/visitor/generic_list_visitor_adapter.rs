@@ -2518,7 +2518,7 @@ impl<R, A> GenericListVisitorAdapter {
 			}
 		}
 		{
-			tmp = n.get_type()?.accept(self, arg);
+			tmp = n.get_type().accept(self, arg);
 			if tmp != null {
 				result.addAll(tmp);
 			}

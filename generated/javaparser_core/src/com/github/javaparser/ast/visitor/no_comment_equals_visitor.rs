@@ -1296,7 +1296,7 @@ impl NoCommentEqualsVisitor {
 		if !self.nodes_equals(&n.get_pattern_list(), &n2.get_pattern_list()) {
 			return false;
 		}
-		if !self.node_equals(&n.get_type()?, &n2.get_type()?) {
+		if !self.node_equals(&n.get_type(), &n2.get_type()) {
 			return false;
 		}
 		return true;

@@ -705,7 +705,7 @@ impl Difference {
 			return step;
 		}
 		// recursively analyze token to skip
-		return step += self.get_index_to_next_token_element(TokenTextElement::new(next_token), nested_diamond_operator)?;
+		return step += self.get_index_to_next_token_element(TokenTextElement::new(next_token), nested_diamond_operator);
 	}
 
 	/*

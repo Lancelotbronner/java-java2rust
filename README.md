@@ -26,6 +26,7 @@ The forked code serves only as a reminder for features to implement, it isn't ca
   - A class literal becomes a call into that crate: `X.class` -> `java::lang::class_of::<T>()` (Rust has no class literal), with the type argument printed as in source syntax (`int.class` -> `class_of::<i32>()`)
   - A JDK type never carries its Java type arguments: `List<String>` prints as `java::util::List` in a declared position and as a bare `List` where the type is printed from source syntax (`let l: List = ArrayList::new();`) — the assumed crate declares no Rust generic parameters; a generic class from the sources being transpiled keeps them (`Box<String>`)
   - `try`/`catch` statements emit a labeled block + `match` with `Err`/`Ok` arms; a `catch` arm binds the payload and filters it in **its guard** with that crate's `instance_of` — `Err(e) if java::lang::instance_of::<T>(e) => { … }`, one call per multi-catch alternative joined by `||` — because Rust cannot filter an arm by type; try-with-resources emits scoped `let`s in a block
+  - A call whose arguments several overloads could accept — `pick(null)` against `pick(String)` and `pick(Object)` — takes its error-propagation `?` from the members **this run** registered: every candidate declaring `throws` prints `?`, one that does not prints bare, and only a call no registered name matches falls back to the solver's answer. That keeps a call of an overloaded member printing the same way from launch to launch (two runs of the command below now write byte-identical crates)
   - A constructor’s `this(args)` / `super(args)` delegation becomes a call of the constructed class’s `new` — `A::new(args)` for `this`, `<superclass>::new(args)` for `super` — since Rust has neither name (`super` is a keyword); a `super()` in a class with no `extends` clause constructs `java.lang.Object`, which the model does not represent, so it prints nothing
   - A constructor builds its value as a local and yields it — `fn new(x: i32) -> crate::A { let mut self_ = A { x: 0, }; self_.x = x; self_ }` — because Rust has no `self` before the value exists: every field gets an entry in that struct literal (its Java initializer, or Java's zero value `false` / `0` / `null` when the initializer cannot print), since a Rust struct field cannot carry a default (`error[E0658]: default values on fields are experimental`); a `super(args)` call fills the composed `base:` entry instead of its own statement, a `this(args)` call becomes the whole binding, and a bare `return;` yields `self_`. A class with no constructor prints no literal, so its field initializers land nowhere
   - `super.<member>` reads through that composed field: `super.m()` -> `self.base.m()`, `super.x` -> `self.base.x` (`RustVisitor.visit(SuperExpr)`), because Rust has no `super` value; the path form `<Super>::m(self)` would select the subclass’s own block in the `impl <Super> for <Sub>` chain and recurse, while the field form selects the superclass’s implementation as Java does. The optional type name of `<Type>.super.<member>` is dropped
@@ -65,11 +66,11 @@ java2rust transpile generated --sources . --maven com.github.javaparser:javapars
 
 ## Test status
 
-The suite is 33 JUnit test classes (209 tests): `Java2Rust.assertConversion(java, rust)` assertions per
+The suite is 33 JUnit test classes (215 tests): `Java2Rust.assertConversion(java, rust)` assertions per
 language construct, plus `TestParserTest` (the `tests` subcommand's snippet extraction) and
 `DiagnosticsTest` (the `stderr.log` written beside the generated crates, and its one-line-per-message,
 node-positioned form whose path is relative to the sources directory or `-sources.jar` it was read from).
-As of 2026-11-05 (`mvn test`): **209 run, 209 pass, 0 fail, 0 errors** — the recorded baseline failure
+As of 2026-11-05 (`mvn test`): **215 run, 215 pass, 0 fail, 0 errors** — the recorded baseline failure
 set is empty, so a new failure is a regression on sight. The 23 pins that carried it were written before D-JDK
 (`185b885`) replaced the JDK aliases with crate paths and before keyword escaping became a raw identifier;
 they are now pinned to the model's output (`java::lang::String`, `&java::lang::Object`, `java::util::…`,

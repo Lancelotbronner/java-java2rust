@@ -2420,7 +2420,7 @@ impl<R, A> GenericVisitorAdapter {
 			}
 		}
 		{
-			result = n.get_type()?.accept(self, arg);
+			result = n.get_type().accept(self, arg);
 			if result != null {
 				return result;
 			}

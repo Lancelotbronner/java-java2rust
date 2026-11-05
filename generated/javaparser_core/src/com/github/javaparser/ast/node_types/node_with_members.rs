@@ -103,7 +103,7 @@ pub trait NodeWithMembers: crate::com::github::javaparser::ast::node_types::node
 	/// @param modifiers   the modifiers like {@link Modifier.Keyword#PUBLIC}
 	/// @return the {@link FieldDeclaration} created
 	fn add_field_with_initializer(&self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String, initializer: &crate::com::github::javaparser::ast::expr::expression::Expression, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		let declaration: FieldDeclaration = self.add_field(r#type, name, modifiers)?;
+		let declaration: FieldDeclaration = self.add_field(r#type, name, modifiers);
 		declaration.get_variables().iterator().next().set_initializer(initializer);
 		return declaration;
 	}
@@ -130,7 +130,7 @@ pub trait NodeWithMembers: crate::com::github::javaparser::ast::node_types::node
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
 	fn add_private_field(&self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return self.add_field(r#type, name, Keyword::Private)?;
+		return self.add_field(r#type, name, Keyword::Private);
 	}
 
 	/// Add a public field to this.
@@ -155,7 +155,7 @@ pub trait NodeWithMembers: crate::com::github::javaparser::ast::node_types::node
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
 	fn add_public_field(&self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return self.add_field(r#type, name, Keyword::Public)?;
+		return self.add_field(r#type, name, Keyword::Public);
 	}
 
 	/// Add a protected field to this.
@@ -180,7 +180,7 @@ pub trait NodeWithMembers: crate::com::github::javaparser::ast::node_types::node
 	/// @param name the name of the field
 	/// @return the {@link FieldDeclaration} created
 	fn add_protected_field(&self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		return self.add_field(r#type, name, Keyword::Protected)?;
+		return self.add_field(r#type, name, Keyword::Protected);
 	}
 
 	/// Adds a methods with void return by default to this.
@@ -189,7 +189,7 @@ pub trait NodeWithMembers: crate::com::github::javaparser::ast::node_types::node
 	/// @return the {@link MethodDeclaration} created
 	fn add_method(&self, method_name: &java::lang::String, modifiers: &[Keyword]) -> crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration {
 		let method_declaration: MethodDeclaration = MethodDeclaration::new();
-		method_declaration.set_name(method_name);
+		method_declaration.set_name(method_name)?;
 		method_declaration.set_type(VoidType::new())?;
 		method_declaration.set_modifiers(&crate::com::github::javaparser::ast::modifier::Modifier::create_modifier_list(modifiers))?;
 		self.get_members().add(method_declaration);

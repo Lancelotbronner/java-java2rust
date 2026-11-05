@@ -40,7 +40,7 @@ impl CommonValidators {
 		for ppm in mm.get_all_property_meta_models() {
 			if ppm.is_non_empty() {
 				if ppm.is_node_list() {
-					let value: NodeList<?> = ppm.get_value(node) as NodeList<?>;
+					let value: NodeList<?> = ppm.get_value(node)? as NodeList<?>;
 					if value.is_empty() {
 						problem_reporter.report(node, "%s.%s can not be empty.", &mm.get_type_name(), &ppm.get_name());
 					}

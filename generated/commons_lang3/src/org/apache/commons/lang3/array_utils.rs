@@ -940,7 +940,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[i8], element: i8) -> &[i8] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -963,7 +963,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[u16], element: u16) -> &[u16] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -1009,7 +1009,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[f32], element: f32) -> &[f32] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -1032,7 +1032,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[i32], element: i32) -> &[i32] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -1055,7 +1055,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[i64], element: i64) -> &[i64] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -1106,7 +1106,7 @@ impl ArrayUtils {
 	/// @throws IllegalArgumentException if both arguments are null
 	/// @since 3.10
 	pub fn add_first<T>(array: &[T], element: T) -> &[T] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element)? } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
 	/// A fluent version of {@link System#arraycopy(Object, int, Object, int, int)} that returns the destination array.
@@ -3594,7 +3594,7 @@ impl ArrayUtils {
 	/// @return a new array
 	/// @throws E Thrown when the mapper function fails.
 	fn map<T, R, E: java::lang::Throwable>(array: &[T], component_type: &java::lang::Class, mapper: &crate::org::apache::commons::lang3::function::failable_function::FailableFunction) -> &[R] {
-		return ArrayFill::fill(&crate::org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(component_type, array.length), |i| mapper.apply(array[i]))?;
+		return ArrayFill::fill(&crate::org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(component_type, array.length), |i| mapper.apply(array[i]));
 	}
 
 	fn max0(other: i32) -> i32 {
@@ -3988,7 +3988,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[bool], index: i32) -> &[bool] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [bool; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index) as [bool; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4018,7 +4018,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[i8], index: i32) -> &[i8] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [i8; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index) as [i8; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4048,7 +4048,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[u16], index: i32) -> &[u16] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [char; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index) as [char; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4078,7 +4078,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[f64], index: i32) -> &[f64] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [f64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index) as [f64; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4108,7 +4108,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[f32], index: i32) -> &[f32] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [f32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index) as [f32; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4138,7 +4138,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[i32], index: i32) -> &[i32] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [i32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index) as [i32; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4168,7 +4168,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[i64], index: i32) -> &[i64] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [i64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index) as [i64; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4231,7 +4231,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 2.1
 	pub fn remove(array: &[i16], index: i32) -> &[i16] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index)? as [i16; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array as Object, index) as [i16; _];
 	}
 
 	/// Removes the element at the specified position from the specified array.
@@ -4289,7 +4289,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[bool], indices: &[i32]) -> &[bool] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [bool; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices) as [bool; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4320,7 +4320,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[i8], indices: &[i32]) -> &[i8] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [i8; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices) as [i8; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4351,7 +4351,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[u16], indices: &[i32]) -> &[u16] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [char; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices) as [char; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4382,7 +4382,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[f64], indices: &[i32]) -> &[f64] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [f64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices) as [f64; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4413,7 +4413,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[f32], indices: &[i32]) -> &[f32] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [f32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices) as [f32; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4444,7 +4444,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[i32], indices: &[i32]) -> &[i32] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [i32; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices) as [i32; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4475,7 +4475,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[i64], indices: &[i32]) -> &[i64] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [i64; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices) as [i64; _];
 	}
 
 	/// Removes multiple array elements specified by index.
@@ -4564,7 +4564,7 @@ impl ArrayUtils {
 	/// (index &lt; 0 || index &gt;= array.length), or if the array is {@code null}.
 	/// @since 3.0.1
 	pub fn remove_all(array: &[i16], indices: &[i32]) -> &[i16] {
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices)? as [i16; _];
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove_all(array as Object, indices) as [i16; _];
 	}
 
 	/// Removes the elements at the specified positions from the specified array.
@@ -4947,7 +4947,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[i8], element: i8) -> &[i8] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -5109,7 +5109,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[i16], element: i16) -> &[i16] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
 	}
 
 	/// Removes the first occurrence of the specified element from the

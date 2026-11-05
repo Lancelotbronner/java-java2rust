@@ -143,7 +143,10 @@ impl SourceRoot {
 			if !attrs.is_directory() && file.to_string().ends_with(".java") {
 				let relative: Path = self.root.relativize(&file.get_parent());
 				let r0 = 'try0: {
-					self.try_to_parse(&relative.toString(), &file.get_file_name().to_string(), self.parser_configuration);
+					match self.try_to_parse(&relative.toString(), &file.get_file_name().to_string(), self.parser_configuration) {
+						Err(e) => break 'try0 Err(e),
+						Ok(s) => s,
+					};
 					break 'try0 Ok(());
 				};
 				match r0 {
@@ -279,7 +282,10 @@ impl SourceRoot {
 			let parse: ParallelParse = ParallelParse::new(path, |absolute_path, attrs| {
 				if !attrs.is_directory() && absolute_path.to_string().ends_with(".java") {
 					let r0 = 'try0: {
-						return self.callback(absolute_path, configuration, callback);
+						return match self.callback(absolute_path, configuration, callback) {
+							Err(e) => break 'try0 Err(e),
+							Ok(s) => s,
+						};
 						break 'try0 Ok(());
 					};
 					match r0 {
@@ -288,7 +294,10 @@ impl SourceRoot {
 						},
 						Err(_) => (),
 						Ok(_) => {
-							return self.callback(absolute_path, configuration, callback);
+							return match self.callback(absolute_path, configuration, callback) {
+								Err(e) => break 'try0 Err(e),
+								Ok(s) => s,
+							};
 						}
 					}
 				}
@@ -410,7 +419,7 @@ impl SourceRoot {
 
 	/// Save all previously parsed files back to where they were found.
 	pub fn save_all(&self) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
-		return self.save_all(self.root)?;
+		return self.save_all(self.root);
 	}
 
 	/// Save all previously parsed files back to where they were found, with the given encoding.

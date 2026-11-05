@@ -311,7 +311,7 @@ impl<N> NodeList {
 	/// @see java.util.List#replaceAll(java.util.function.UnaryOperator)
 	pub fn replace_all(&self, operator: &java::util::function::UnaryOperator) {
 		for i in 0..self.size() {
-			self.set(i, &operator.apply(&self.get(i)));
+			self.set(i, &operator.apply(&self.get(i)))?;
 		}
 	}
 

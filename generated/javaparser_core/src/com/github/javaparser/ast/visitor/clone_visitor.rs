@@ -1171,7 +1171,7 @@ impl CloneVisitor {
 	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr, arg: &java::lang::Object) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let modifiers: NodeList<Modifier> = self.clone_list(&n.get_modifiers(), arg);
 		let pattern_list: NodeList<ComponentPatternExpr> = self.clone_list(&n.get_pattern_list(), arg);
-		let r#type: Type = self.clone_node(&n.get_type()?, arg);
+		let r#type: Type = self.clone_node(&n.get_type(), arg);
 		let comment: Comment = self.clone_node(&n.get_comment(), arg);
 		let r: RecordPatternExpr = RecordPatternExpr::new(&n.get_token_range().orElse(null), modifiers, r#type, pattern_list);
 		r.set_comment(comment)?;

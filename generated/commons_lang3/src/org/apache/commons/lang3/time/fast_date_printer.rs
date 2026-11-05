@@ -338,13 +338,13 @@ impl FastDatePrinter {
 	/// @since 3.5
 	fn format(&self, obj: &java::lang::Object) -> java::lang::String {
 		if java::lang::instance_of::<Date>(obj) {
-			return self.format(obj as Date)?;
+			return self.format(obj as Date);
 		}
 		if java::lang::instance_of::<Calendar>(obj) {
 			return self.format(obj as Calendar);
 		}
 		if java::lang::instance_of::<Long>(obj) {
-			return self.format(&(obj as Long).longValue())?;
+			return self.format(&(obj as Long).longValue());
 		}
 		return Err(IllegalArgumentException::new("Unknown class: " + ClassUtils::get_name(obj, "<null>")));
 	}
@@ -358,13 +358,13 @@ impl FastDatePrinter {
 	/// @return the buffer passed in.
 	pub fn format(&self, obj: &java::lang::Object, to_append_to: &java::lang::StringBuffer, pos: &java::text::FieldPosition) -> java::lang::StringBuffer {
 		if java::lang::instance_of::<Date>(obj) {
-			return self.format(obj as Date, to_append_to)?;
+			return self.format(obj as Date, to_append_to);
 		}
 		if java::lang::instance_of::<Calendar>(obj) {
 			return self.format(obj as Calendar, to_append_to);
 		}
 		if java::lang::instance_of::<Long>(obj) {
-			return self.format(&(obj as Long).longValue(), to_append_to)?;
+			return self.format(&(obj as Long).longValue(), to_append_to);
 		}
 		return Err(IllegalArgumentException::new("Unknown class: " + ClassUtils::get_name(obj, "<null>")));
 	}

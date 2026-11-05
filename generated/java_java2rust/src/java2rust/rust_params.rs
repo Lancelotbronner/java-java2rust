@@ -58,6 +58,12 @@ impl RustParams {
 		self.cache = null;
 	}
 
+	/// /// The declared parameter count — a call's arity, for matching it against a
+	/// /// candidate member (see {@link RustVisitor.propagates}).
+	pub fn size(&self) -> i32 {
+		return self.params.size();
+	}
+
 	pub fn java(&self, name: &java::lang::String) -> crate::java2rust::rust_param::RustParam {
 		return self.params.stream().filter(|p| Objects::equals(&p.java.get_name_as_string(), name)).findFirst().orElse(null);
 	}

@@ -164,7 +164,7 @@ impl JavaSymbolSolver {
 			}
 		}
 		if java::lang::instance_of::<FieldAccessExpr>(node) {
-			let result: SymbolReference<? extends ResolvedValueDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as FieldAccessExpr)?;
+			let result: SymbolReference<? extends ResolvedValueDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as FieldAccessExpr);
 			if result.is_solved() {
 				if result_class.isInstance(&result.get_corresponding_declaration()) {
 					return result_class.cast(&result.get_corresponding_declaration());
@@ -182,7 +182,7 @@ impl JavaSymbolSolver {
 			}
 		}
 		if java::lang::instance_of::<ThisExpr>(node) {
-			let result: SymbolReference<ResolvedTypeDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as ThisExpr)?;
+			let result: SymbolReference<ResolvedTypeDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as ThisExpr);
 			if result.is_solved() {
 				if result_class.isInstance(&result.get_corresponding_declaration()) {
 					return result_class.cast(&result.get_corresponding_declaration());
@@ -192,7 +192,7 @@ impl JavaSymbolSolver {
 			}
 		}
 		if java::lang::instance_of::<ExplicitConstructorInvocationStmt>(node) {
-			let result: SymbolReference<ResolvedConstructorDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as ExplicitConstructorInvocationStmt)?;
+			let result: SymbolReference<ResolvedConstructorDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as ExplicitConstructorInvocationStmt);
 			if result.is_solved() {
 				if result_class.isInstance(&result.get_corresponding_declaration()) {
 					return result_class.cast(&result.get_corresponding_declaration());
@@ -230,7 +230,7 @@ impl JavaSymbolSolver {
 			}
 		}
 		if java::lang::instance_of::<AnnotationExpr>(node) {
-			let result: SymbolReference<ResolvedAnnotationDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as AnnotationExpr)?;
+			let result: SymbolReference<ResolvedAnnotationDeclaration> = JavaParserFacade::get(self.type_solver).solve(node as AnnotationExpr);
 			if result.is_solved() {
 				if result_class.isInstance(&result.get_corresponding_declaration()) {
 					return result_class.cast(&result.get_corresponding_declaration());

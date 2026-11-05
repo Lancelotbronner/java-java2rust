@@ -338,7 +338,7 @@ impl Functions {
 	pub fn try_with_resources(action: &crate::org::apache::commons::lang3::functions::FailableRunnable, error_handler: &crate::org::apache::commons::lang3::functions::FailableConsumer, resources: &[crate::org::apache::commons::lang3::functions::FailableRunnable]) {
 		/* final */ let fr: [Option<FailableRunnable>; resources.length] = [None; resources.length];
 		Arrays::setAll(fr, |i| || resources[i].run());
-		Failable::try_with_resources(action::run, if error_handler != null { errorHandler::accept } else { null }, fr);
+		Failable::try_with_resources(action::run, if error_handler != null { errorHandler::accept } else { null }, fr)?;
 	}
 
 	/// A simple try-with-resources implementation, that can be used, if your objects do not implement the

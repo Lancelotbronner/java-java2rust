@@ -68,10 +68,7 @@ impl StaticInfo {
 	/// /// to the type as printed from the AST.
 	fn describe_type(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::lang::String {
 		let r0 = 'try0: {
-			return match transpiler.typeMapper.describe(&self.resolved.get_type()) {
-				Err(e) => break 'try0 Err(e),
-				Ok(s) => s,
-			};
+			return transpiler.typeMapper.describe(&self.resolved.get_type());
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -83,10 +80,7 @@ impl StaticInfo {
 				return transpiler.typeMapper.describe(&self.java.get_type());
 			},
 			Ok(_) => {
-				return match transpiler.typeMapper.describe(&self.resolved.get_type()) {
-					Err(e) => break 'try0 Err(e),
-					Ok(s) => s,
-				};
+				return transpiler.typeMapper.describe(&self.resolved.get_type());
 			}
 		}
 	}

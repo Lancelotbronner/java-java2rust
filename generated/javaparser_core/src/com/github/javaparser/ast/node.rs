@@ -696,7 +696,7 @@ impl Node {
 
 	/// Walks the AST, calling the consumer for every node with pre-order traversal.
 	pub fn walk(&self, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
-		self.walk(TreeTraversal::Preorder, consumer)?;
+		self.walk(TreeTraversal::Preorder, consumer);
 	}
 
 	/// Walks the AST with pre-order traversal, calling the consumer for every node of type "nodeType".
@@ -757,7 +757,7 @@ impl Node {
 				return Optional::of(&node_type.cast(node));
 			}
 			return Optional::empty();
-		})?;
+		});
 	}
 
 	/// Walks the AST with pre-order traversal, returning the first node of type "nodeType" that matches "predicate" or empty() if none is

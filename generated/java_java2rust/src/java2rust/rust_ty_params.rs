@@ -48,10 +48,7 @@ impl RustTyParams {
 							continue;
 						}
 					}
-					bounds.add(&match transpiler.typeMapper.describe(bt) {
-						Err(e) => break 'try0 Err(e),
-						Ok(s) => s,
-					});
+					bounds.add(&transpiler.typeMapper.describe(bt));
 				}
 				self.params.add(Pair::new(&param.get_name(), &bounds.toString()));
 				break 'try0 Ok(());

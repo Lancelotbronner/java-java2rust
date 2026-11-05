@@ -803,7 +803,7 @@ impl DefaultPrettyPrinterVisitor {
 	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr, arg: &java::lang::Void) /* thrown(java.lang.AssertionError | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
-		n.get_type()?.accept(self, arg);
+		n.get_type().accept(self, arg);
 		self.print_arguments(&n.get_pattern_list(), arg)?;
 	}
 

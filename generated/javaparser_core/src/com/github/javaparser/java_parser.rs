@@ -130,7 +130,7 @@ impl JavaParser {
 	/// @param encoding encoding of the source code
 	/// @return CompilationUnit representing the Java source code
 	pub fn parse(&mut self, r#in: &java::io::InputStream, encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::parse_result::ParseResult {
-		return self.parse(COMPILATION_UNIT, &crate::com::github::javaparser::providers::Providers::provider(r#in, encoding)?)?;
+		return self.parse(COMPILATION_UNIT, &crate::com::github::javaparser::providers::Providers::provider(r#in, encoding)?);
 	}
 
 	/// Parses the Java code contained in the {@link InputStream} and returns a
@@ -138,7 +138,7 @@ impl JavaParser {
 	/// @param in {@link InputStream} containing Java source code. It will be closed after parsing.
 	/// @return CompilationUnit representing the Java source code
 	pub fn parse(&mut self, r#in: &java::io::InputStream) -> crate::com::github::javaparser::parse_result::ParseResult {
-		return self.parse(r#in, &self.configuration.get_character_encoding())?;
+		return self.parse(r#in, &self.configuration.get_character_encoding());
 	}
 
 	/// Parses the Java code contained in a {@link File} and returns a
@@ -149,7 +149,7 @@ impl JavaParser {
 	/// @throws FileNotFoundException the file was not found
 	/// @deprecated set the encoding in the {@link ParserConfiguration}
 	pub fn parse(&mut self, file: &java::io::File, encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::parse_result::ParseResult {
-		let result: ParseResult<CompilationUnit> = self.parse(COMPILATION_UNIT, &crate::com::github::javaparser::providers::Providers::provider(file, encoding))?;
+		let result: ParseResult<CompilationUnit> = self.parse(COMPILATION_UNIT, &crate::com::github::javaparser::providers::Providers::provider(file, encoding));
 		result.get_result().ifPresent(|cu| cu.set_storage(&file.toPath(), encoding));
 		return result;
 	}
@@ -160,7 +160,7 @@ impl JavaParser {
 	/// @return CompilationUnit representing the Java source code
 	/// @throws FileNotFoundException the file was not found
 	pub fn parse(&mut self, file: &java::io::File) -> crate::com::github::javaparser::parse_result::ParseResult {
-		let result: ParseResult<CompilationUnit> = self.parse(COMPILATION_UNIT, &crate::com::github::javaparser::providers::Providers::provider(file, &self.configuration.get_character_encoding()))?;
+		let result: ParseResult<CompilationUnit> = self.parse(COMPILATION_UNIT, &crate::com::github::javaparser::providers::Providers::provider(file, &self.configuration.get_character_encoding()));
 		result.get_result().ifPresent(|cu| cu.set_storage(&file.toPath(), &self.configuration.get_character_encoding()));
 		return result;
 	}

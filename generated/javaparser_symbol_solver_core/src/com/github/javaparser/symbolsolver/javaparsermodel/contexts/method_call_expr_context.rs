@@ -350,7 +350,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 			let updated_argument_type: ResolvedType = self.apply_inferred_types(&arguments_types.get(i), inferred_types);
 			arguments_types.set(i, updated_argument_type);
 		}
-		return self.solve_method_as_usage(type_of_scope, name, arguments_types, self)?;
+		return self.solve_method_as_usage(type_of_scope, name, arguments_types, self);
 	}
 	fn get_wrapped_node(&self) -> N { self.base.base.wrapped_node }
 	/// When looking for a variable declaration in a pattern expression, there are 2 cases:
@@ -520,7 +520,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 			}
 			// Obtain the formal functional interface type with Phase-1 substitutions applied
 			let formal_param_type: ResolvedType = method_usage.get_param_type(i);
-			let sam_opt: Optional = FunctionalInterfaceLogic::get_functional_method(formal_param_type)?;
+			let sam_opt: Optional = FunctionalInterfaceLogic::get_functional_method(formal_param_type);
 			if !sam_opt.isPresent() {
 				continue;
 			}

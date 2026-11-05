@@ -1,29 +1,6 @@
 # Next Tasks
 
 
-## Bug: The generated Rust is not stable from run to run — `?` propagation moves between lines
-
-Two launches of one unchanged tree print different `.rs` bodies, and that is now the main cost of reading a
-`generated/` diff: the annotation task's finding at the end of this file moved 257 files, 217 of them by at most
-2 lines each — noise, not change.
-
-The mechanism is identified (it is the "`?` half" the reproducibility finding left open): `RustVisitor.visit(MethodInvocationExpr)`
-prints the trailing `?` from `if (!isWithinTry && thrown != null) printer.print("?")`
-(`src/java2rust/RustVisitor.java:1044-1045`), and `thrown` is assigned **only** inside the `try` that calls
-`n.resolve()` (`:963-972`). An ambiguous call falls into the `catch` (`:980-985`), which never sets `thrown`,
-so the same call site prints bare `name(args)` in one launch and `name(args)?` — plus `Ok/Err` match arms — in the
-next. The `?` churn is therefore the ambiguous-overload family seen from the printing side, not a second bug:
-`generated/commons_lang3/src/org/apache/commons/lang3/array_utils.rs` has 9 `::insert(` call sites while
-`generated/stderr.log` carries 6 `Cannot resolve this call of 'insert'` lines
-(`ArrayUtils.java:1193/1219/1271/1297/1323/1349:54 in ArrayUtils#addFirst`), and *which* of the 9 resolve is
-what flips.
-
-So stable output needs the resolution **decision** to be deterministic — the same candidate list, considered in
-the same order, whatever the JVM's identity hashes did that launch — rather than making the printing site
-deterministic. The `thrown(...)` half of the same drift is already understood (a `HashSet` joined unsorted in
-`ConstructorInfo.render`) and is one `.sorted()` away; this half has no such local fix.
-
-
 ## Bug: A static member is printed as an instance member
 
 Probe: `class A { static int f; static void m() { f = g(1); } static int g(int x) { return x; } }` prints
@@ -104,17 +81,23 @@ and `MethodInfo.render`'s identical chain sorts it first (`src/java2rust/MethodI
 which is why only `fn new(…)` lines flip, and why one `.sorted()` there would close that half of
 the drift. The `?` half stays open.
 
-What remains **unverified** is why an ambiguous call resolves in one launch and not the next: report
-order follows javaparser's resolution attempts, which iterate over declaration objects with no
-`hashCode` of their own, and a print-time resolution that caches (or gives up) in one launch can
-do the opposite in the next. Print-only changes (a comment, the member-path fix) move the same
-families.
+What was **unverified** — why an ambiguous call resolves in one launch and not the next — is settled by
+the D-DET finding at the end of this file: the report order follows javaparser's own resolution attempts, which
+iterate over declaration objects with no `hashCode` of their own, and the transpiler stopped letting that order
+decide anything printed: `RustItem.candidates` + `RustVisitor.propagates` choose the error-propagation decision
+from the members this run registered (name and arity), so an ambiguous call prints the same way in every launch.
+Print-only changes (a comment, the member-path fix) still move the same families.
 
-What that means for the workflow in this file: every `generated/` diff carries ~60 one-sided `stderr.log`
-lines and 3 `.rs` files the task did not cause; read a line-count change as signal only when a
-diagnostic **family appears that was previously empty**, or the movement is well outside ~11 lines
-and **not** a count inside the ambiguous-overload family; re-run the same tree before attributing a
-count to a change in `src/`.
+What that means for the workflow in this file: every `generated/` diff carries one-sided `stderr.log`
+lines and `.rs` files the task did not cause; read a line-count change as signal only when a
+diagnostic **family appears that was previously empty**, or the movement is well outside the band below
+and **not** a count inside the ambiguous-overload family; re-run the same tree before attributing a count to a
+change in `src/`. The band is wider than the ~60 lines / 3 files this finding first guessed: measured at
+`9238378` by two launches of one unchanged tree, **5** `.rs` files plus `stderr.log` move, and the log
+differences ±7 to ±9 lines with both members of the ambiguous pair shifting the same way (1,556/1,008/240 against
+1,549/1,001/233 — see the D-DET finding at the end of this file for the recipe). **Closed there:** after that
+item two launches of one unchanged tree write byte-identical crates, so a `generated/` diff carries only the
+change that caused it.
 
 ## Finding: `transpile` needs `--maven`, and a bare `--sources` file emits nothing
 
@@ -444,8 +427,7 @@ Still open, recorded rather than fixed:
   lines say the failure was seen.
 - An **array of** an unresolvable type keeps raw Java spelling (`fs: /* Java */ Foo[],`) — D-ARR's slice form is not
   applied on the failure path.
-- The launch-to-launch drift above is a bug in its own right, not noise to be tolerated: the ambiguous-overload
-  set moves between launches, so `generated/` cannot be diffed as a fixed snapshot.
+- ~~The launch-to-launch drift above~~ closed by the D-DET finding at the end of this file: two launches of one build now write byte-identical crates, so `generated/` *can* be diffed as a fixed snapshot — a diff of it carries only your changes.
 
 
 ## Finding: a declared record registers its item, and the empty `/**/` pair goes with it
@@ -723,4 +705,50 @@ A nested annotation prints where every nested type prints — at file level — 
 The call-site family `Cannot resolve this call of '…': the solver reached JavaParserAnnotationDeclaration, which it
 cannot use here` (`CommandLine.java:10918:28 in Builder#updateArgGroupAttributes` and its siblings) still measures
 **237** lines naming that declaration, so the fix leaves it untouched.
+
+## Finding: an ambiguous call propagates as the members this run registered (D-DET)
+
+`RustItem.candidates(n, transpiler)` matches a call against the members **this run** registered — the printed name
+(`escapeKeyword(camelCaseToSnakeCase(name))`) and `RustParams.size()` arity — over the item and its
+`TypeInfo.supers` chain, and `RustVisitor.propagates` takes the trailing `?` from that list instead of from
+javaparser: every candidate declares a `throws` ⇒ propagate, any candidate that declares none ⇒ bare, no
+candidate this run can name ⇒ javaparser's answer still stands (`RustItem` stamps itself on its node through
+`RustData.ITEM`, so `receiverItem` gets an unscoped or `super.` call's owner from the AST and a typed scope's
+owner from `registry.item(<qualified name>)`). The other half of the same drift is closed the same way:
+`FunctionInfo.thrown` and `RustCalls`' sets are `LinkedHashSet`s and `ConstructorInfo.render` sorts the list it
+joins, as `MethodInfo.render` already did. `DeclVisitor` reports an unresolvable call no longer at all — mid-preanalysis
+this run's own members are still being registered, so the call graph cannot judge a call of a member declared below
+its caller — the printer owns that line and `error`'s dedup keeps one per site.
+
+Measured before, on `9238378` built in a detached worktree: two launches of one unchanged tree write trees differing in
+**5** `.rs` files plus `stderr.log`, at 1,556/1,008 call-family/**240** ambiguity lines against 1,549/1,001/**233**
+(the committed snapshot reads 1,558/1,010/242). Measured after, on this tree: **1,085/537/8** in both launches,
+`diff -rq` of the two trees clean and the log's md5 identical. On the smaller `commons-lang3` + picocli corpus the
+same recipe gave 645…651 lines / 488…494 call family across **4** distinct trees in 10 launches, then 233 / 76 in one
+tree. Only the call family moved: `Couldn't describe type` **19**, `no package` **94**, `Cannot resolve the declared
+type` **1**, `Cannot resolve this name` **81**, `Cannot resolve this field access` **71** identical before and after;
+`several overloads match` fell **242 → 8** because a call this run can name is no longer an unresolved one.
+
+The `generated/` diff that carries it is **177** files — commons_lang3 9, java_java2rust 12, javaparser_core 140,
+javaparser_symbol_solver_core 14, picocli 1, plus `stderr.log` — and a HEAD-code-tree against new-code comparison of the
+four dependency crates reads **168** `.rs` files (9 / 143 / 15 / 1), 589 changed lines, all of it `?`-shaped: delete
+every `?` and the two sides match line-for-line in commons_lang3 (56/56, no residual), with residuals of 21 / 19 / 11
+lines elsewhere — the `Ok(`/`Err(e) => break` arms a call inside a `try` gains when it starts propagating, plus two
+`fn new` lines whose `/* thrown(…) */` list is now sorted. So the corpus now prints **less** propagation than a lucky
+launch used to (`if !self.get_range().get().contains(range)?` → bare in `javaparser_core`): propagation follows what
+this run registered, which is a real behaviour change, not only stability.
+
+The hole to know: a body renders during `analyze`, so `propagates` only sees a candidate that was analyzed **already**
+— overloads declared before the caller make the unanimity rule fire, declared after it leave the call to javaparser
+(and that caller also loses its own `/* thrown(…) */` marker, because `RustCalls.callees` comes from
+`unresolvedCalls`, which a refused `resolve()` never fills). That is deterministic per file order, so it is not a
+launch hazard, and `ExceptionTest` pins both sides. The deeper fix is to resolve after analysis — the phase-order
+trap for the third time. `RustCalls.unresolvedCalls`/`callees` still store javaparser's picks, so a thrown-list's
+**content** could still move between JVMs, and `?` still prints only inside a `try`.
+
+Recipe caveat: build the baseline in a detached worktree (`git worktree prune && git worktree add --detach /tmp/<new>
+HEAD`, then `mvn -q compile exec:java` inside it) and remember that crate is named after the **source directory** —
+`j2r_bh2026` in the worktree, `java_java2rust` in the repo — so a tree comparison that ignores the crate name reads a
+phantom difference. Never reuse a path a stale worktree entry left behind: git refuses, and the old `generated/` sitting
+there reports numbers that look real (it read 1,443/1,007/239).
 

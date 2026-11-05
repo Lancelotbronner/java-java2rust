@@ -136,6 +136,50 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 		}
 		return method;
 	}
+	/// /// D-DET: the methods a call written here could mean: every registered method with
+	/// /// this name and this arity, declared by this item or reachable through its
+	/// /// supertypes. javaparser's own candidate walk runs in the JVM's identity-hash order,
+	/// /// so which entry of it a launch settles on is not a fact that survives two launches;
+	/// /// this list is (see {@link RustVisitor.propagates}, {@link DeclVisitor}). The call's
+	/// /// own spelling goes through the naming its members were registered under - `MethodInfo`
+	/// /// snake_cases its declaration - so `appendDetail` matches `append_detail`.
+	fn candidates(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::util::List {
+		/* final */ let list: List = ArrayList::new();
+		/* final */ let name: String = Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&n.get_name_as_string()));
+		/* final */ let arity: i32 = n.get_arguments().size();
+		for sup in self.chain(transpiler)? {
+			for method in sup.methods {
+				if method.name.equals(name) && method.params().size() == arity {
+					list.add(method);
+				}
+			}
+		}
+		return list;
+	}
+	/// /// This item plus the class items it composes, nearest first: the chain an inherited
+	/// /// call walks, which is also what a `base` hop counts (see {@link TypeInfo.supers}).
+	/// /// An item that is not class-like (an enum declaration, no `resolved` at all) leaves
+	/// /// the chain at itself.
+	fn chain(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::util::List {
+		/* final */ let chain: List = ArrayList::new();
+		chain.add(self);
+		let r0 = 'try0: {
+			if self.base.resolved != null {
+				chain.addAll(&TypeInfo::supers(&match self.base.resolved.as_class() {
+					Err(e) => break 'try0 Err(e),
+					Ok(s) => s,
+				}, transpiler));
+			}
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(_) if java::lang::instance_of::<Throwable>(_) => {// Not class-like: the chain is this item.
+			},
+			Err(_) => (),
+			Ok(_) => (),
+		}
+		return chain;
+	}
 	fn constructor(&self, java: &javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration) -> crate::java2rust::constructor_info::ConstructorInfo {
 		let mut method: ConstructorInfo = RustData::constructor(java)?;
 		if method == null {

@@ -368,7 +368,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 		if java::lang::instance_of::<VariableDeclarator>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node)) {
 			let variable_declarator: VariableDeclarator = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node) as VariableDeclarator;
 			let t: ResolvedType = JavaParserFacade::get(self.base.base.type_solver).convert_to_usage(&variable_declarator.get_type());
-			let functional_method: Optional = FunctionalInterfaceLogic::get_functional_method(t)?;
+			let functional_method: Optional = FunctionalInterfaceLogic::get_functional_method(t);
 			if functional_method.isPresent() {
 				let resolved_types: List = ArrayList::new();
 				for lambda_type in functional_method.get().get_param_types() {
@@ -395,7 +395,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 			let opt_declaration: Optional = return_stmt.find_ancestor(java::lang::class_of::<MethodDeclaration>());
 			if opt_declaration.isPresent() {
 				let t: ResolvedType = JavaParserFacade::get(self.base.base.type_solver).convert_to_usage(&opt_declaration.get().as_method_declaration().get_type());
-				let functional_method: Optional = FunctionalInterfaceLogic::get_functional_method(t)?;
+				let functional_method: Optional = FunctionalInterfaceLogic::get_functional_method(t);
 				if functional_method.isPresent() {
 					let resolved_types: List = ArrayList::new();
 					for lambda_type in functional_method.get().get_param_types() {
@@ -423,7 +423,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 	}
 	fn resolve_lambda_types(&self, lambda_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> java::util::List {
 		// Get the functional method in order for us to resolve it's type arguments properly
-		let functional_method_opt: Optional = FunctionalInterfaceLogic::get_functional_method(lambda_type)?;
+		let functional_method_opt: Optional = FunctionalInterfaceLogic::get_functional_method(lambda_type);
 		if functional_method_opt.isPresent() {
 			let functional_method: MethodUsage = functional_method_opt.get();
 			let resolved_types: List = ArrayList::new();

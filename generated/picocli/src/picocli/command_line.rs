@@ -310,7 +310,7 @@ impl CommandLine {
 	pub fn add_subcommand(&self, name: &java::lang::String, command: &java::lang::Object, aliases: &[java::lang::String]) -> crate::picocli::command_line::CommandLine {
 		let subcommand_line: CommandLine = crate::picocli::command_line::CommandLine::to_command_line(command, self.factory);
 		subcommand_line.get_command_spec().aliases.addAll(&Arrays::asList(aliases));
-		self.get_command_spec().add_subcommand(name, subcommand_line)?;
+		self.get_command_spec().add_subcommand(name, subcommand_line);
 		return self;
 	}
 
@@ -2121,7 +2121,7 @@ impl CommandLine {
 	/// @param out the PrintWriter to print to
 	/// @since 4.0
 	pub fn print_version_help(&self, out: &java::io::PrintWriter) {
-		self.print_version_help(out, &self.get_color_scheme().ansi());
+		self.print_version_help(out, &self.get_color_scheme().ansi())?;
 	}
 
 	/// Prints version information from the {@link Command#version()} annotation to the specified {@code PrintWriter}.
@@ -7541,7 +7541,7 @@ impl CommandSpec {
 		self.update_exit_code_on_version_help(&cmd.exit_code_on_version_help());
 		self.update_exit_code_on_invalid_input(&cmd.exit_code_on_invalid_input());
 		self.update_exit_code_on_execution_exception(&cmd.exit_code_on_execution_exception());
-		self.aliases(&cmd.aliases());
+		self.aliases(&cmd.aliases())?;
 		self.update_name(&cmd.name());
 		self.update_version(&cmd.version());
 		self.update_help_command(&cmd.help_command());
@@ -8937,7 +8937,10 @@ impl UsageMessageSpec {
 		}
 		// validate
 		if self.is_non_default(&cmd.usage_help_width(), self.DEFAULT_USAGE_WIDTH) {
-			self.width(&cmd.usage_help_width());
+			match self.width(&cmd.usage_help_width()) {
+				Err(e) => break 'try0 Err(e),
+				Ok(s) => s,
+			};
 		}
 	}
 
@@ -10694,15 +10697,15 @@ impl<T> Builder {
 		self_.scope_type = option.scope();
 		self_.inherited = false;
 		if factory != null {
-			self_.converters = DefaultFactory::create_converter(factory, &option.converter());
+			self_.converters = DefaultFactory::create_converter(factory, &option.converter())?;
 			if !java::lang::class_of::<NoCompletionCandidates>().equals(&option.completion_candidates()) {
-				self_.completion_candidates = DefaultFactory::create_completion_candidates(factory, &option.completion_candidates());
+				self_.completion_candidates = DefaultFactory::create_completion_candidates(factory, &option.completion_candidates())?;
 			}
 			if !java::lang::class_of::<NullParameterConsumer>().equals(&option.parameter_consumer()) {
-				self_.parameter_consumer = DefaultFactory::create_parameter_consumer(factory, &option.parameter_consumer());
+				self_.parameter_consumer = DefaultFactory::create_parameter_consumer(factory, &option.parameter_consumer())?;
 			}
 			if !java::lang::class_of::<NoOpParameterPreprocessor>().equals(&option.preprocessor()) {
-				self_.preprocessor = DefaultFactory::create(factory, &option.preprocessor());
+				self_.preprocessor = DefaultFactory::create(factory, &option.preprocessor())?;
 			}
 		}
 		self_
@@ -10737,15 +10740,15 @@ impl<T> Builder {
 			self_.inherited = false;
 			if factory != null {
 				// annotation processors will pass a null factory
-				self_.converters = DefaultFactory::create_converter(factory, &parameters.converter());
+				self_.converters = DefaultFactory::create_converter(factory, &parameters.converter())?;
 				if !java::lang::class_of::<NoCompletionCandidates>().equals(&parameters.completion_candidates()) {
-					self_.completion_candidates = DefaultFactory::create_completion_candidates(factory, &parameters.completion_candidates());
+					self_.completion_candidates = DefaultFactory::create_completion_candidates(factory, &parameters.completion_candidates())?;
 				}
 				if !java::lang::class_of::<NullParameterConsumer>().equals(&parameters.parameter_consumer()) {
-					self_.parameter_consumer = DefaultFactory::create_parameter_consumer(factory, &parameters.parameter_consumer());
+					self_.parameter_consumer = DefaultFactory::create_parameter_consumer(factory, &parameters.parameter_consumer())?;
 				}
 				if !java::lang::class_of::<NoOpParameterPreprocessor>().equals(&parameters.preprocessor()) {
-					self_.preprocessor = DefaultFactory::create(factory, &parameters.preprocessor());
+					self_.preprocessor = DefaultFactory::create(factory, &parameters.preprocessor())?;
 				}
 			}
 		}
@@ -14112,7 +14115,7 @@ impl CommandReflection {
 			// after adding options
 			crate::picocli::command_line::CommandReflection::init_subcommands(cmd, null, result, factory, &Collections<Class>::emptySet())?;
 			// do this last
-			result.mixin_standard_help_options(&cmd.mixin_standard_help_options());
+			result.mixin_standard_help_options(&cmd.mixin_standard_help_options())?;
 			crate::picocli::command_line::CommandReflection::init_from_method_parameters(user_object, method, result, null, factory);
 			// set command name to method name, unless @Command#name is set
 			result.init_name(&(command as Method).getName());
@@ -16909,7 +16912,7 @@ impl Interpreter {
 		if !self.parse_result_builder.unmatched.isEmpty() {
 			let unmatched: [String; _] = self.parse_result_builder.unmatched.toArray(&[None; 0]);
 			for unmatched_args_binding in self.get_command_spec().unmatched_args_bindings() {
-				unmatched_args_binding.add_all(&unmatched.clone());
+				unmatched_args_binding.add_all(&unmatched.clone())?;
 			}
 			if !self.is_unmatched_arguments_allowed() {
 				self.maybe_throw(UnmatchedArgumentException::new(CommandLine, &Collections::unmodifiableList(self.parse_result_builder.unmatched)))?;
@@ -19195,7 +19198,7 @@ impl Help {
 	const DEFAULT_SEPARATOR: java::lang::String = crate::picocli::command_line::ParserSpec::DEFAULT_SEPARATOR;
 
 	fn create_end_of_options_option(&self, name: &java::lang::String) -> crate::picocli::command_line::OptionSpec {
-		return OptionSpec::builder(name)?.description("${picocli.endofoptions.description:-This option can be used to separate command-line options from the list of positional parameters.}")?.arity("0").description_key("picocli.endofoptions").build();
+		return OptionSpec::builder(name).description("${picocli.endofoptions.description:-This option can be used to separate command-line options from the list of positional parameters.}")?.arity("0").description_key("picocli.endofoptions").build();
 	}
 
 	pub fn new(command: &java::lang::Object) -> crate::picocli::command_line::Help {
@@ -19660,7 +19663,7 @@ impl Help {
 		text_table.indentWrappedLines = indent;
 		// right-adjust the command name by length of synopsis heading
 		let PADDING: Text = OFF.Text::new(&crate::picocli::command_line::Help::string_of('X', synopsis_heading_length), options_and_positionals_and_commands_details.colorScheme);
-		text_table.add_row_values(&PADDING.concat(&self.color_scheme.command_text(command_name)).concat(options_and_positionals_and_commands_details))?;
+		text_table.add_row_values(&PADDING.concat(&self.color_scheme.command_text(command_name)).concat(options_and_positionals_and_commands_details));
 		// cut off leading synopsis heading spaces
 		return text_table.to_string().substring(synopsis_heading_length);
 	}
@@ -20783,7 +20786,7 @@ impl Layout {
 	/// @since 3.0
 	pub fn layout(&mut self, arg_spec: &crate::picocli::command_line::ArgSpec, cell_values: &[&[crate::picocli::command_line::Text]]) /* thrown(java.lang.IllegalArgumentException) */ {
 		for one_row in cell_values {
-			self.table.add_row_values(one_row)?;
+			self.table.add_row_values(one_row);
 		}
 	}
 

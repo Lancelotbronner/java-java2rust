@@ -223,7 +223,7 @@ impl LeastUpperBoundLogic {
 	fn supertypes(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> java::util::Set {
 		// How to deal with other types like for example type variable?
 		if r#type.is_type_variable() {
-			return self.supertypes(&r#type.as_type_variable()?.erasure())?;
+			return self.supertypes(&r#type.as_type_variable()?.erasure());
 		}
 		return if r#type.is_reference_type() { self.supertypes(&r#type.as_reference_type()?) } else { LinkedHashSet::new() };
 	}

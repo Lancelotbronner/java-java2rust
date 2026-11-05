@@ -52,7 +52,10 @@ impl JavassistTypeDeclarationAdapter {
 			}
 			if self.ct_class.get_generic_signature() == null {
 				// If it is absent, then no further work is needed and we can return a reference type without generics.
-				return Optional::of(ReferenceTypeImpl::new(&self.type_solver.solve_type(&JavassistUtils::internal_name_to_canonical_name(&self.ct_class.get_class_file().get_superclass()))));
+				return Optional::of(ReferenceTypeImpl::new(&match self.type_solver.solve_type(&JavassistUtils::internal_name_to_canonical_name(&self.ct_class.get_class_file().get_superclass())) {
+					Err(e) => break 'try0 Err(e),
+					Ok(s) => s,
+				}));
 			}
 			let class_signature: SignatureAttribute.ClassSignature = SignatureAttribute.to_class_signature(&self.ct_class.get_generic_signature());
 			return Optional::of_nullable(&JavassistUtils::signature_type_to_type(&class_signature.get_super_class(), self.type_solver, self.type_declaration).as_reference_type());

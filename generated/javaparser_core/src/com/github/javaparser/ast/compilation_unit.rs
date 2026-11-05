@@ -829,7 +829,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 		if !self.has_range() {
 			return Optional::empty();
 		}
-		if !self.get_range().get().contains(range)? {
+		if !self.get_range().get().contains(range) {
 			return Optional::empty();
 		}
 		for child in self.get_child_nodes() {
@@ -1298,7 +1298,7 @@ impl Storage {
 
 	/// Saves the compilation unit to its original location
 	pub fn save(&mut self) /* thrown(java.lang.IllegalStateException) */ {
-		self.save(|cu| self.compilation_unit.get_printer()?.print(cu));
+		self.save(|cu| self.compilation_unit.get_printer().print(cu));
 	}
 
 	/// Saves a compilation unit to its original location with formatting according to the function passed as a

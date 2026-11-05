@@ -125,7 +125,7 @@ impl TypeUtils {
 		Objects::requireNonNull(super_parameterized_type, "superParameterizedType");
 		/* final */ let super_class: Class = crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(super_parameterized_type)?;
 		// compatibility check
-		if !crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(cls, super_class)? {
+		if !crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(cls, super_class) {
 			unimplemented!();
 		}
 		if cls.equals(super_class) {
@@ -294,7 +294,7 @@ impl TypeUtils {
 					return Err(IllegalStateException::new("Unexpected generic interface type found: " + mid_type));
 				}
 				// than the previously found match
-				if crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(mid_class, super_class)? && crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(generic_interface, mid_class as Type) {
+				if crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(mid_class, super_class) && crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(generic_interface, mid_class as Type) {
 					generic_interface = mid_type;
 				}
 			}
@@ -409,7 +409,7 @@ impl TypeUtils {
 	/// @return the {@link Map} with type arguments.
 	fn get_type_arguments(cls: &mut java::lang::Class, to_class: &java::lang::Class, subtype_var_assigns: &java::util::Map) -> java::util::Map {
 		// make sure they're assignable
-		if !crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(cls, to_class)? {
+		if !crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(cls, to_class) {
 			unimplemented!();
 		}
 		// can't work with primitives
@@ -429,7 +429,7 @@ impl TypeUtils {
 			return type_var_assigns;
 		}
 		// walk the inheritance hierarchy until the target class is reached
-		return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(&crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_closest_parent_type(cls, to_class)?, to_class, type_var_assigns)?;
+		return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(&crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_closest_parent_type(cls, to_class)?, to_class, type_var_assigns);
 	}
 
 	/// Gets all the type arguments for this parameterized type including owner hierarchy arguments such as {@code Outer<K, V>.Inner<T>.DeepInner<E>} . The
@@ -448,7 +448,7 @@ impl TypeUtils {
 	fn get_type_arguments(parameterized_type: &java::lang::reflect::ParameterizedType, to_class: &java::lang::Class, subtype_var_assigns: &java::util::Map) -> java::util::Map {
 		/* final */ let cls: Class = crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(parameterized_type)?;
 		// make sure they're assignable
-		if !crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(cls, to_class)? {
+		if !crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(cls, to_class) {
 			unimplemented!();
 		}
 		/* final */ let owner_type: Type = parameterized_type.getOwnerType();
@@ -521,7 +521,7 @@ impl TypeUtils {
 		if java::lang::instance_of::<WildcardType>(r#type) {
 			for /* final */ bound in crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_upper_bounds(r#type as WildcardType) {
 				// find the first bound that is assignable to the target class
-				if crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_class)? {
+				if crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_class) {
 					return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(bound, to_class, subtype_var_assigns)?;
 				}
 			}
@@ -530,7 +530,7 @@ impl TypeUtils {
 		if java::lang::instance_of::<TypeVariable>(r#type) {
 			for /* final */ bound in crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_bounds(r#type as TypeVariable) {
 				// find the first bound that is assignable to the target class
-				if crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_class)? {
+				if crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_class) {
 					return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_type_arguments(bound, to_class, subtype_var_assigns)?;
 				}
 			}
@@ -569,13 +569,13 @@ impl TypeUtils {
 		}
 		if java::lang::instance_of::<ParameterizedType>(r#type) {
 			// only have to compare the raw type to the class
-			return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(r#type as ParameterizedType)?, to_class)?;
+			return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_raw_type(r#type as ParameterizedType)?, to_class);
 		}
 		// *
 		if java::lang::instance_of::<TypeVariable>(r#type) {
 			// type is assignable to the class.
 			for /* final */ bound in (r#type as TypeVariable).getBounds() {
-				if crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_class)? {
+				if crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_class) {
 					return true;
 				}
 			}
@@ -583,7 +583,7 @@ impl TypeUtils {
 		}
 		// are class Object and array classes
 		if java::lang::instance_of::<GenericArrayType>(r#type) {
-			return to_class.equals(java::lang::class_of::<Object>()) || to_class.isArray() && crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&(r#type as GenericArrayType).getGenericComponentType(), &to_class.getComponentType())?;
+			return to_class.equals(java::lang::class_of::<Object>()) || to_class.isArray() && crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&(r#type as GenericArrayType).getGenericComponentType(), &to_class.getComponentType());
 		}
 		// "? super Object" would be assignable to Object)
 		if java::lang::instance_of::<WildcardType>(r#type) {
@@ -613,11 +613,11 @@ impl TypeUtils {
 		if java::lang::instance_of::<Class>(r#type) {
 			/* final */ let cls: Class = r#type as Class;
 			// compare the component types
-			return cls.isArray() && crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&cls.getComponentType(), to_component_type, type_var_assigns)?;
+			return cls.isArray() && crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&cls.getComponentType(), to_component_type, type_var_assigns);
 		}
 		if java::lang::instance_of::<GenericArrayType>(r#type) {
 			// compare the component types
-			return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&(r#type as GenericArrayType).getGenericComponentType(), to_component_type, type_var_assigns)?;
+			return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(&(r#type as GenericArrayType).getGenericComponentType(), to_component_type, type_var_assigns);
 		}
 		if java::lang::instance_of::<WildcardType>(r#type) {
 			// so long as one of the upper bounds is assignable, it's good
@@ -688,7 +688,7 @@ impl TypeUtils {
 				continue;
 			}
 			// parameters of the target type.
-			if from_type_arg != null && to_type_arg != null && !to_type_arg.equals(from_type_arg) && !(java::lang::instance_of::<WildcardType>(to_type_arg) && crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(from_type_arg, to_type_arg, type_var_assigns)?) {
+			if from_type_arg != null && to_type_arg != null && !to_type_arg.equals(from_type_arg) && !(java::lang::instance_of::<WildcardType>(to_type_arg) && crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(from_type_arg, to_type_arg, type_var_assigns)) {
 				return false;
 			}
 		}
@@ -701,7 +701,7 @@ impl TypeUtils {
 	/// @param toType the target type.
 	/// @return {@code true} if {@code type} is assignable to {@code toType}.
 	pub fn is_assignable(r#type: &java::lang::reflect::Type, to_type: &java::lang::reflect::Type) -> bool {
-		return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type, null)?;
+		return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type, null);
 	}
 
 	/// Tests if the subject type may be implicitly cast to the target type following the Java generics rules.
@@ -714,16 +714,16 @@ impl TypeUtils {
 			return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type as Class)?;
 		}
 		if java::lang::instance_of::<ParameterizedType>(to_type) {
-			return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type as ParameterizedType, type_var_assigns)?;
+			return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type as ParameterizedType, type_var_assigns);
 		}
 		if java::lang::instance_of::<GenericArrayType>(to_type) {
-			return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type as GenericArrayType, type_var_assigns)?;
+			return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type as GenericArrayType, type_var_assigns);
 		}
 		if java::lang::instance_of::<WildcardType>(to_type) {
 			return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type as WildcardType, type_var_assigns);
 		}
 		if java::lang::instance_of::<TypeVariable>(to_type) {
-			return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type as TypeVariable, type_var_assigns)?;
+			return crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(r#type, to_type as TypeVariable, type_var_assigns);
 		}
 		return Err(IllegalStateException::new("found an unhandled type: " + to_type));
 	}
@@ -751,7 +751,7 @@ impl TypeUtils {
 			// is otherwise a descendant of the latter.
 			/* final */ let bounds: [Type; _] = crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::get_implicit_bounds(r#type as TypeVariable);
 			for /* final */ bound in bounds {
-				if crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_type_variable, type_var_assigns)? {
+				if crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::is_assignable(bound, to_type_variable, type_var_assigns) {
 					return true;
 				}
 			}
@@ -1259,7 +1259,7 @@ impl TypeUtils {
 	}
 }
 
-static AMP_JOINER: crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner = AppendableJoiner<Type>::builder().set_delimiter(" & ").set_element_appender(|a, e| a.append(&to_string(e))).get();
+static AMP_JOINER: crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner = AppendableJoiner<Type>::builder().set_delimiter(" & ").set_element_appender(|a, e| a.append(&to_string(e)?)).get();
 
 static CTJ_JOINER: crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner = AppendableJoiner<TypeVariable>::builder().set_delimiter(", ").set_element_appender(|a, e| a.append(&crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::any_to_string(e))).get();
 

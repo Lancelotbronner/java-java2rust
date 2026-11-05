@@ -355,7 +355,7 @@ impl FastDateFormat {
 	/// @param pos        the position, ignored.
 	/// @return the given buffer.
 	pub fn format(&self, obj: &java::lang::Object, to_append_to: &java::lang::StringBuffer, pos: &java::text::FieldPosition) -> java::lang::StringBuffer {
-		return to_append_to.append(&self.printer.format(obj)?);
+		return to_append_to.append(&self.printer.format(obj));
 	}
 
 	/// Gets the locale used by this formatter.

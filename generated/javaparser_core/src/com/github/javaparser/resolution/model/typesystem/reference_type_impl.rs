@@ -177,7 +177,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 		if other.is_type_variable() {
 			for bound in other.as_type_variable()?.as_type_parameter().get_bounds() {
 				if bound.is_extends() {
-					if self.is_assignable_by(&bound.get_type())? {
+					if self.is_assignable_by(&bound.get_type()) {
 						return true;
 					}
 				}
@@ -185,20 +185,20 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 			return false;
 		}
 		if other.is_constraint() {
-			return self.is_assignable_by(&other.as_constraint_type()?.get_bound())?;
+			return self.is_assignable_by(&other.as_constraint_type()?.get_bound());
 		}
 		if other.is_wildcard() {
 			if self.is_java_lang_object() {
 				return true;
 			}
 			if other.as_wildcard()?.is_extends() {
-				return self.is_assignable_by(&other.as_wildcard()?.get_bounded_type()?)?;
+				return self.is_assignable_by(&other.as_wildcard()?.get_bounded_type()?);
 			}
 			return false;
 		}
 		if other.is_union_type() {
 			let common: Optional = other.as_union_type()?.get_common_ancestor();
-			return common.map(|ancestor| self.is_assignable_by(ancestor)?).orElse(false);
+			return common.map(|ancestor| self.is_assignable_by(ancestor)).orElse(false);
 		}
 		// or to a variable of type Object, Cloneable or java.io.Serializable.
 		if other.is_array() {

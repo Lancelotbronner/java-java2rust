@@ -21,10 +21,7 @@ impl TypeMapper {
 		let r0 = 'try0: {
 			let ty: ResolvedType = r#type.resolve();
 			if ty != null {
-				return match self.describe(ty) {
-					Err(e) => break 'try0 Err(e),
-					Ok(s) => s,
-				};
+				return self.describe(ty);
 			}
 			break 'try0 Ok(());
 		};
@@ -53,7 +50,7 @@ impl TypeMapper {
 			}
 		}
 		if ty.is_array() {
-			return "&[%s]".formatted(&self.describe(&ty.as_array_type()?.get_component_type())?);
+			return "&[%s]".formatted(&self.describe(&ty.as_array_type()?.get_component_type()));
 		}
 		if ty.is_reference_type() {
 			let r#ref: ResolvedReferenceType = ty.as_reference_type()?;

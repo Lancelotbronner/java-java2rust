@@ -14,6 +14,22 @@ use java::nio::file::Path;
 pub struct RustData;
 
 impl RustData {
+	/// /// The item a node sits in: the nearest node up its parent chain that an item was
+	/// /// made from — a class, interface, enum, annotation or anonymous-class declaration.
+	pub fn enclosing_item(node: &javaparser_core::com::github::javaparser::ast::node::Node) -> crate::java2rust::rust_item::RustItem {
+		{
+			let mut p: Node = node;
+			while p != null {
+				let item: RustItem = p.find_data(self.ITEM)?.orElse(null);
+				if item != null {
+					return item;
+				}
+				p = p.get_parent_node().orElse(null);
+			}
+		}
+		unimplemented!();
+	}
+
 	pub fn method(node: &javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> crate::java2rust::method_info::MethodInfo {
 		return node.find_data(self.METHOD)?.orElse(null);
 	}
@@ -52,5 +68,7 @@ pub static FIELD: javaparser_core::com::github::javaparser::ast::data_key::DataK
 pub static STATIC: javaparser_core::com::github::javaparser::ast::data_key::DataKey = Anon::new();
 
 pub static ANON_NAME: javaparser_core::com::github::javaparser::ast::data_key::DataKey = Anon::new();
+
+pub static ITEM: javaparser_core::com::github::javaparser::ast::data_key::DataKey = Anon::new();
 
 pub static UNIT_PATH: javaparser_core::com::github::javaparser::ast::data_key::DataKey = Anon::new();

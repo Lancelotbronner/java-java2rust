@@ -25,10 +25,26 @@ public final class RustData {
 	/// creation node flattens to.
 	public static final DataKey<String> ANON_NAME = new DataKey<>() {};
 
+	/// The item a declaration node — or an anonymous-class creation node — was made from
+	/// ({@link RustItem}), so a node deep inside that declaration's body can say which item
+	/// it sits in (see {@link enclosingItem}).
+	public static final DataKey<RustItem> ITEM = new DataKey<>() {};
+
 	/// The source file a unit was read from, stored on its
 	/// {@link CompilationUnit} so a diagnostic about any node inside the unit can
 	/// name the file that node was printed from.
 	public static final DataKey<Path> UNIT_PATH = new DataKey<>() {};
+
+	/// The item a node sits in: the nearest node up its parent chain that an item was
+	/// made from — a class, interface, enum, annotation or anonymous-class declaration.
+	public static @Nullable RustItem enclosingItem(Node node) {
+		for (Node p = node; p != null; p = p.getParentNode().orElse(null)) {
+			RustItem item = p.findData(ITEM).orElse(null);
+			if (item != null)
+				return item;
+		}
+		return null;
+	}
 
 	public static MethodInfo method(MethodDeclaration node) {
 		return node.findData(METHOD).orElse(null);

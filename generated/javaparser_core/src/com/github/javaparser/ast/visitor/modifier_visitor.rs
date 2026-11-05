@@ -1286,7 +1286,7 @@ impl<A> ModifierVisitor {
 	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr, arg: A) -> crate::com::github::javaparser::ast::visitor::visitable::Visitable {
 		let modifiers: NodeList<Modifier> = self.modify_list(&n.get_modifiers(), arg);
 		let pattern_list: NodeList<ComponentPatternExpr> = self.modify_list(&n.get_pattern_list(), arg);
-		let r#type: Type = n.get_type()?.accept(self, arg) as Type;
+		let r#type: Type = n.get_type().accept(self, arg) as Type;
 		let comment: Comment = n.get_comment().map(|s| s.accept(self, arg) as Comment).orElse(null);
 		if r#type == null {
 			unimplemented!();

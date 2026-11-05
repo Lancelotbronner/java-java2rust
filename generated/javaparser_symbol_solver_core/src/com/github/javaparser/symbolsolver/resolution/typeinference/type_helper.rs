@@ -200,7 +200,7 @@ impl TypeHelper {
 	}
 
 	pub fn get_function_type(r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::method_type::MethodType {
-		let mu: Optional = FunctionalInterfaceLogic::get_functional_method(r#type)?;
+		let mu: Optional = FunctionalInterfaceLogic::get_functional_method(r#type);
 		if mu.isPresent() {
 			return MethodType::from_method_usage(&mu.get());
 		}

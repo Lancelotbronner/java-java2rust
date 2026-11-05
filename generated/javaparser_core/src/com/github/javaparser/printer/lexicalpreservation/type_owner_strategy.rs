@@ -216,7 +216,7 @@ impl TypeOwnerStrategy {
 		// Record pattern expression
 		if java::lang::instance_of::<RecordPatternExpr>(parent) {
 			let pattern: RecordPatternExpr = parent as RecordPatternExpr;
-			if current.equals(&pattern.get_type()?) || self.is_ancestor_of(&pattern.get_type()?, current) {
+			if current.equals(&pattern.get_type()) || self.is_ancestor_of(&pattern.get_type(), current) {
 				return Optional::of(parent);
 			}
 		}

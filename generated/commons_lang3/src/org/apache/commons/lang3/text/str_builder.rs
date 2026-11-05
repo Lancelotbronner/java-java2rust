@@ -230,7 +230,7 @@ impl StrBuilder {
 			System::arraycopy(&buf.array(), buf.arrayOffset() + buf.position() + start_index, self.buffer, len, length);
 			self.size += length;
 		} else {
-			self.append(&buf.toString(), start_index, length)?;
+			self.append(&buf.toString(), start_index, length);
 		}
 		return self;
 	}

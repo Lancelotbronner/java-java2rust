@@ -4,7 +4,7 @@ import com.github.javaparser.resolution.types.ResolvedType;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Set;
 
 /// Rust info for one Java function declaration (method, constructor, or
@@ -18,7 +18,7 @@ public abstract class FunctionInfo {
 	public final RustVisibility visibility;
 	public final RustTyParams typarams = new RustTyParams();
 	public final RustParams params;
-	public final Set<ResolvedType> thrown = new HashSet<>();
+	public final Set<ResolvedType> thrown = new LinkedHashSet<>();
 	public final RustCalls calls = new RustCalls();
 	/// The rendered return type ("" for void), set during `analyze`.
 	public String returnType;

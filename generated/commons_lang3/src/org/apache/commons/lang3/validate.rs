@@ -550,7 +550,7 @@ impl Validate {
 		/* final */ let ai: AtomicInteger = AtomicInteger::new();
 		iterable.forEach(|e| {
 			if e == null {
-				return Err(IllegalArgumentException::new(&crate::org::apache::commons::lang3::validate::Validate::get_message(message, &ArrayUtils::add_all(values, &ai.getAndIncrement())?)));
+				return Err(IllegalArgumentException::new(&crate::org::apache::commons::lang3::validate::Validate::get_message(message, &ArrayUtils::add_all(values, &ai.getAndIncrement()))));
 			}
 		});
 		return iterable;
@@ -596,7 +596,7 @@ impl Validate {
 		Objects::requireNonNull(array, "array");
 		for i in 0..array.length {
 			if array[i] == null {
-				/* final */ let values2: [Object; _] = ArrayUtils::add(values, &Integer::valueOf(i))?;
+				/* final */ let values2: [Object; _] = ArrayUtils::add(values, &Integer::valueOf(i));
 				return Err(IllegalArgumentException::new(&crate::org::apache::commons::lang3::validate::Validate::get_message(message, values2)));
 			}
 		}

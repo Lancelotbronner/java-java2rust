@@ -77,7 +77,7 @@ impl FunctionalInterfaceLogic {
 				return true;
 			}
 		}
-		return crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::get_functional_method(r#type)?.isPresent();
+		return crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::get_functional_method(r#type).isPresent();
 	}
 
 	fn get_signature(m: &java::lang::reflect::Method) -> java::lang::String {

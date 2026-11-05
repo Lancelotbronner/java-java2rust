@@ -322,7 +322,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 							lambda_type = lambda_or_varargs_type;
 						}
 						// Get the functional method in order for us to resolve it's type arguments properly
-						let functional_method_opt: Optional = FunctionalInterfaceLogic::get_functional_method(lambda_type)?;
+						let functional_method_opt: Optional = FunctionalInterfaceLogic::get_functional_method(lambda_type);
 						if functional_method_opt.isPresent() {
 							let functional_method: MethodUsage = functional_method_opt.get();
 							let inference_context: InferenceContext = InferenceContext::new(self.base.base.type_solver);
@@ -494,7 +494,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::la
 	     */
 	fn solve_lambda_parameter(&self, t: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, parameter_index: i32) -> java::util::Optional {
 		let mut lambda_type: ResolvedType = null;
-		let functional_method: Optional = FunctionalInterfaceLogic::get_functional_method(t)?;
+		let functional_method: Optional = FunctionalInterfaceLogic::get_functional_method(t);
 		if functional_method.isPresent() {
 			lambda_type = functional_method.get().get_param_type(parameter_index);
 			// Replace parameter from declarator

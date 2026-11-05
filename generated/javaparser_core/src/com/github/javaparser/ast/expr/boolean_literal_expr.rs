@@ -536,7 +536,7 @@ impl crate::com::github::javaparser::ast::node::Node for BooleanLiteralExpr {
 		if !self.has_range() {
 			return Optional::empty();
 		}
-		if !self.get_range().get().contains(range)? {
+		if !self.get_range().get().contains(range) {
 			return Optional::empty();
 		}
 		for child in self.get_child_nodes() {

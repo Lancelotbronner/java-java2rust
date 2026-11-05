@@ -59,7 +59,7 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bo
 		}
 		return Optional::empty();
 	}
-	fn is_a_dependency(&self) -> bool { !self.is_proper_lower_bound()?.isPresent() && !self.is_proper_upper_bound()?.isPresent() }
+	fn is_a_dependency(&self) -> bool { !self.is_proper_lower_bound().isPresent() && !self.is_proper_upper_bound().isPresent() }
 	fn is_throws_bound_on(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> bool { false }
 	fn used_inference_variables(&self) -> java::util::Set {
 		let variables: Set = HashSet::new();

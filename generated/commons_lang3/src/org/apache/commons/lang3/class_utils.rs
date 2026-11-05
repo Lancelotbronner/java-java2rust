@@ -549,7 +549,7 @@ impl ClassUtils {
 	/// @return the package name or an empty string
 	/// @since 2.4
 	pub fn get_package_canonical_name(name: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_package_name(&crate::org::apache::commons::lang3::class_utils::ClassUtils::get_canonical_name(name)?);
+		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_package_name(&crate::org::apache::commons::lang3::class_utils::ClassUtils::get_canonical_name(name));
 	}
 
 	/// Gets the package name of a {@link Class}.
@@ -762,7 +762,7 @@ impl ClassUtils {
 	/// @return the canonical name of the class without the package name or an empty string
 	/// @since 2.4
 	pub fn get_short_canonical_name(canonical_name: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_short_class_name(&crate::org::apache::commons::lang3::class_utils::ClassUtils::get_canonical_name(canonical_name)?);
+		return crate::org::apache::commons::lang3::class_utils::ClassUtils::get_short_class_name(&crate::org::apache::commons::lang3::class_utils::ClassUtils::get_canonical_name(canonical_name));
 	}
 
 	/// Gets the class name minus the package name from a {@link Class}.

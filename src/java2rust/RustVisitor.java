@@ -949,6 +949,62 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.print(removePlusAndSuffix(n.getValue(), "l", "L"));
 	}
 
+	/// The methods this run registered that an unqualified call here could mean: every
+	/// method named here with this many arguments, declared by the enclosing member’s type
+	/// or one of its supertypes. javaparser’s own candidate list is walked in the JVM’s
+	/// identity-hash order, so which entry of it a launch reaches is not a fact that
+	/// survives two launches; this list is (see {@link propagates}, {@link report}).
+	private List<FunctionInfo> candidates(final MethodCallExpr n) {
+		final @Nullable RustItem owner = receiverItem(n);
+		if (owner == null)
+			return new ArrayList<>();
+		return owner.candidates(n, transpiler);
+	}
+
+	/// Which item a call's receiver belongs to: the type the call sits in when it is written
+	/// without a scope - or through `super`, whose chain already holds the composed supertypes
+	/// ({@link RustData.enclosingItem}) - else the item the scope's own type was registered as
+	/// ({@link NameRegistry.item}, keyed by qualified name; {@link RustItem}). A scope whose
+	/// type this run never declared - a JDK or dependency type - has no item: nothing here
+	/// can out-name that call, so javaparser's answer stands.
+	private @Nullable RustItem receiverItem(final MethodCallExpr n) {
+		final Expression scope = n.getScope().orElse(null);
+		if (scope == null || scope instanceof SuperExpr)
+			return RustData.enclosingItem(n);
+		try {
+			final @Nullable ResolvedType type = scope.calculateResolvedType();
+			if (type != null && type.isReferenceType())
+				return transpiler.registry.item(type.asReferenceType().getQualifiedName());
+		} catch (Throwable _) {
+			// The scope's type does not resolve either: nothing to out-name the call with.
+			return null;
+		}
+		return null;
+	}
+
+	/// D-DET: which error an unqualified call propagates, decided without javaparser.
+	/// javaparser’s most-applicable pass walks an overloaded call’s candidates in
+	/// identity-hash order, so one call site resolves to a throwing overload in one launch and
+	/// reports ambiguity in the next — and the printed `?` moves with the answer (measured
+	/// 2026-11-05 on an unchanged tree: `ArrayUtils.removeElement` and `addFirst` print
+	/// `remove(array, index)?` / `insert(0, array, element)?` in some launches and bare in
+	/// others). The call propagates when every candidate propagates — the answer any
+	/// plausible target gives; where they disagree, no `?`. Where nothing is registered to
+	/// decide between (a receiver this run never declared), javaparser’s answer is kept.
+	private @Nullable Set<ResolvedType> propagates(
+		final MethodCallExpr n,
+		final @Nullable Set<ResolvedType> javaparser
+	) {
+		final List<FunctionInfo> targets = candidates(n);
+		if (targets.isEmpty())
+			return javaparser;
+		for (FunctionInfo target : targets)
+			if (target.thrown().isEmpty())
+				// A plausible target that propagates nothing: the call is not a sure `?`.
+				return null;
+		return targets.get(0).thrown();
+	}
+
 	@Override
 	public void visit(final MethodCallExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
@@ -976,10 +1032,17 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			if (n.getScope().isEmpty())
 				scope = resolved.isStatic() ? transpiler.typeMapper.describe(resolved.declaringType()) : receiver();
 		} catch (Throwable e) {
-			transpiler.diagnostics.error(
-				"Cannot resolve this call of '%s' (%d argument(s)): %s".formatted(
-					n.getNameAsString(), n.getArguments().size(), Diagnostics.reason(e)),
-				n);
+			// D-DET: javaparser refusing an overloaded call is not a fact about this run -
+			// its candidate walk follows the JVM's identity-hash order, so the same site refuses
+			// on one launch and resolves on the next, and stderr.log is tracked beside the crates
+			// it came from. The report belongs to a call this run cannot name either: nothing is
+			// registered under that name and arity in the receiver's type and its supertypes (see
+			// {@link candidates}).
+			if (candidates(n).isEmpty())
+				transpiler.diagnostics.error(
+					"Cannot resolve this call of '%s' (%d argument(s)): %s".formatted(
+						n.getNameAsString(), n.getArguments().size(), Diagnostics.reason(e)),
+						n);
 			// Unresolved call: fall back to the raw name through the same
 			// snake_case/keyword path as resolved names.
 			name = toSnakeIfNecessary(name);
@@ -1020,6 +1083,12 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 						access = staticCall ? "::" : ".";
 				}
 		}
+
+		// D-DET: the `?` below is decided by what this run registered for the call rather
+		// than by javaparser's tie-break, so it stops moving between launches (see
+		// {@link propagates}). Where nothing is registered under that name and arity - a JDK
+		// or dependency receiver - javaparser's answer is kept.
+		thrown = propagates(n, thrown);
 
 		if (isWithinTry && thrown != null)
 			printer.print(isVoid ? "if let Err(e) = " : "match ");

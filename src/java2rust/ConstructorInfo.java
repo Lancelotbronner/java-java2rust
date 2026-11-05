@@ -78,6 +78,7 @@ public class ConstructorInfo extends FunctionInfo {
 			String errorType = thrown
 				.stream()
 				.map(ResolvedType::describe)
+				.sorted()
 				.collect(Collectors.joining(" | "));
 			returnType = " /* thrown(%s) */%s".formatted(errorType, returnType);
 		}

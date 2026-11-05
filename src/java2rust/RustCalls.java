@@ -3,18 +3,18 @@ package java2rust;
 import com.github.javaparser.ast.expr.MethodCallExpr;
 import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Set;
 
 public class RustCalls {
-	public final Set<FunctionInfo> callers = new HashSet<>();
-	public final Set<FunctionInfo> callees = new HashSet<>();
-	private final Set<ResolvedMethodDeclaration> unresolvedCalls = new HashSet<>();
+	public final Set<FunctionInfo> callers = new LinkedHashSet<>();
+	public final Set<FunctionInfo> callees = new LinkedHashSet<>();
+	private final Set<ResolvedMethodDeclaration> unresolvedCalls = new LinkedHashSet<>();
 	/// The calls made on this instance: an implied or explicit `this` receiver, or a
 	/// field owned by the enclosing class. A `&mut self` callee reached through one
 	/// forces `&mut self` on the caller — see {@link JavaTranspiler.propagateSelfMut}.
-	public final Set<ResolvedMethodDeclaration> selfCalls = new HashSet<>();
+	public final Set<ResolvedMethodDeclaration> selfCalls = new LinkedHashSet<>();
 
 	public void analyze(JavaTranspiler transpiler) {
 		callees.clear();

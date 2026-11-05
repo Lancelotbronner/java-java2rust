@@ -47,6 +47,12 @@ public class RustParams {
 		cache = null;
 	}
 
+	/// The declared parameter count — a call's arity, for matching it against a
+	/// candidate member (see {@link RustVisitor.propagates}).
+	public int size() {
+		return params.size();
+	}
+
 	public RustParam java(String name) {
 		return params
 			.stream()

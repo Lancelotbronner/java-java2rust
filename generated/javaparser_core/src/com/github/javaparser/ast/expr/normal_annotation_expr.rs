@@ -315,7 +315,7 @@ impl crate::com::github::javaparser::ast::node::Node for NormalAnnotationExpr {
 				return true;
 			}
 		}
-		return self.base.replace(node, replacement_node)?;
+		return self.base.replace(node, replacement_node);
 	}
 	/// Forcibly removes this node from the AST.
 	/// If it cannot be removed from the parent with remove(),
@@ -400,7 +400,7 @@ impl crate::com::github::javaparser::ast::node::Node for NormalAnnotationExpr {
 				return true;
 			}
 		}
-		return self.base.replace(node, replacement_node)?;
+		return self.base.replace(node, replacement_node);
 	}
 	/// Finds the root node of this AST by finding the topmost parent.
 	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
@@ -552,7 +552,7 @@ impl crate::com::github::javaparser::ast::node::Node for NormalAnnotationExpr {
 		if !self.has_range() {
 			return Optional::empty();
 		}
-		if !self.get_range().get().contains(range)? {
+		if !self.get_range().get().contains(range) {
 			return Optional::empty();
 		}
 		for child in self.get_child_nodes() {

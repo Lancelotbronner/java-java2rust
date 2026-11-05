@@ -1,6 +1,7 @@
 package java2rust;
 
 import com.github.javaparser.ast.body.*;
+import com.github.javaparser.ast.expr.MethodCallExpr;
 import com.github.javaparser.ast.expr.ObjectCreationExpr;
 import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclaration;
 import org.jspecify.annotations.Nullable;
@@ -45,6 +46,13 @@ public class RustItem {
 		this.java = java;
 		this.anon = anon;
 		this.resolved = resolved;
+		// The node this item was made from carries the item back: a node inside the
+		// declaration's body needs the item to say which type a bare call of its own could
+		// mean ({@link RustData.enclosingItem}, used by {@link candidates}).
+		if (java != null)
+			java.setData(RustData.ITEM, this);
+		if (anon != null)
+			anon.setData(RustData.ITEM, this);
 	}
 
 	/// Phase 1: this item’s statics, methods and fields.
@@ -128,6 +136,40 @@ public class RustItem {
 			methods.add(method);
 		}
 		return method;
+	}
+
+	/// D-DET: the methods a call written here could mean: every registered method with
+	/// this name and this arity, declared by this item or reachable through its
+	/// supertypes. javaparser's own candidate walk runs in the JVM's identity-hash order,
+	/// so which entry of it a launch settles on is not a fact that survives two launches;
+	/// this list is (see {@link RustVisitor.propagates}, {@link DeclVisitor}). The call's
+	/// own spelling goes through the naming its members were registered under - `MethodInfo`
+	/// snake_cases its declaration - so `appendDetail` matches `append_detail`.
+	public List<FunctionInfo> candidates(final MethodCallExpr n, final JavaTranspiler transpiler) {
+		final List<FunctionInfo> list = new ArrayList<>();
+		final String name = Java2Rust.escapeKeyword(Java2Rust.camelCaseToSnakeCase(n.getNameAsString()));
+		final int arity = n.getArguments().size();
+		for (RustItem sup : chain(transpiler))
+			for (FunctionInfo method : sup.methods)
+				if (method.name.equals(name) && method.params().size() == arity)
+					list.add(method);
+		return list;
+	}
+
+	/// This item plus the class items it composes, nearest first: the chain an inherited
+	/// call walks, which is also what a `base` hop counts (see {@link TypeInfo.supers}).
+	/// An item that is not class-like (an enum declaration, no `resolved` at all) leaves
+	/// the chain at itself.
+	private List<RustItem> chain(final JavaTranspiler transpiler) {
+		final List<RustItem> chain = new ArrayList<>();
+		chain.add(this);
+		try {
+			if (resolved != null)
+				chain.addAll(TypeInfo.supers(resolved.asClass(), transpiler));
+		} catch (Throwable _) {
+			// Not class-like: the chain is this item.
+		}
+		return chain;
 	}
 
 	public ConstructorInfo constructor(ConstructorDeclaration java) {

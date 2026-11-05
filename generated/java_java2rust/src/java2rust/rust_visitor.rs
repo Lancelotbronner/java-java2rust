@@ -90,6 +90,29 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// True if the local binding is mutated (assigned / ++ / --) anywhere in its
 	/// /// enclosing block, so the `let` must be rendered `let mut`.
 	fn is_local_mutated(&self, name_node: &javaparser_core::com::github::javaparser::ast::expr::simple_name::SimpleName) -> bool;
+	/// /// The methods this run registered that an unqualified call here could mean: every
+	/// /// method named here with this many arguments, declared by the enclosing member’s type
+	/// /// or one of its supertypes. javaparser’s own candidate list is walked in the JVM’s
+	/// /// identity-hash order, so which entry of it a launch reaches is not a fact that
+	/// /// survives two launches; this list is (see {@link propagates}, {@link report}).
+	fn candidates(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> java::util::List;
+	/// /// Which item a call's receiver belongs to: the type the call sits in when it is written
+	/// /// without a scope - or through `super`, whose chain already holds the composed supertypes
+	/// /// ({@link RustData.enclosingItem}) - else the item the scope's own type was registered as
+	/// /// ({@link NameRegistry.item}, keyed by qualified name; {@link RustItem}). A scope whose
+	/// /// type this run never declared - a JDK or dependency type - has no item: nothing here
+	/// /// can out-name that call, so javaparser's answer stands.
+	fn receiver_item(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> crate::java2rust::rust_item::RustItem;
+	/// /// D-DET: which error an unqualified call propagates, decided without javaparser.
+	/// /// javaparser’s most-applicable pass walks an overloaded call’s candidates in
+	/// /// identity-hash order, so one call site resolves to a throwing overload in one launch and
+	/// /// reports ambiguity in the next — and the printed `?` moves with the answer (measured
+	/// /// 2026-11-05 on an unchanged tree: `ArrayUtils.removeElement` and `addFirst` print
+	/// /// `remove(array, index)?` / `insert(0, array, element)?` in some launches and bare in
+	/// /// others). The call propagates when every candidate propagates — the answer any
+	/// /// plausible target gives; where they disagree, no `?`. Where nothing is registered to
+	/// /// decide between (a receiver this run never declared), javaparser’s answer is kept.
+	fn propagates(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, javaparser: &java::util::Set) -> java::util::Set;
 	/// /// How far up the composed superclass chain a field’s declaring class sits
 	/// /// from the class being printed: 0 for its own field, n for n `base.` hops,
 	/// /// -1 for a field of a class this one does not extend (printed bare).
@@ -1064,6 +1087,74 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			return false;
 		}
 		return !scope.find_all(java::lang::class_of::<Node>(), |node| (java::lang::instance_of::<AssignExpr>(node) && self.is_name_expr(&a.get_target(), name)) || (java::lang::instance_of::<UnaryExpr>(node) && (u.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::PREFIX_DECREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || u.get_operator() == UnaryExpr::Operator::POSTFIX_DECREMENT) && self.is_name_expr(&u.get_expression(), name)))?.isEmpty();
+	}
+	/// /// The methods this run registered that an unqualified call here could mean: every
+	/// /// method named here with this many arguments, declared by the enclosing member’s type
+	/// /// or one of its supertypes. javaparser’s own candidate list is walked in the JVM’s
+	/// /// identity-hash order, so which entry of it a launch reaches is not a fact that
+	/// /// survives two launches; this list is (see {@link propagates}, {@link report}).
+	fn candidates(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> java::util::List {
+		/* final */ let owner: RustItem = self.receiver_item(n);
+		if owner == null {
+			return ArrayList::new();
+		}
+		return owner.candidates(n, self.transpiler);
+	}
+	/// /// Which item a call's receiver belongs to: the type the call sits in when it is written
+	/// /// without a scope - or through `super`, whose chain already holds the composed supertypes
+	/// /// ({@link RustData.enclosingItem}) - else the item the scope's own type was registered as
+	/// /// ({@link NameRegistry.item}, keyed by qualified name; {@link RustItem}). A scope whose
+	/// /// type this run never declared - a JDK or dependency type - has no item: nothing here
+	/// /// can out-name that call, so javaparser's answer stands.
+	fn receiver_item(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> crate::java2rust::rust_item::RustItem {
+		/* final */ let scope: Expression = n.get_scope().orElse(null);
+		if scope == null || java::lang::instance_of::<SuperExpr>(scope) {
+			return RustData::enclosing_item(n)?;
+		}
+		let r0 = 'try0: {
+			/* final */ let r#type: ResolvedType = scope.calculate_resolved_type();
+			if r#type != null && r#type.is_reference_type() {
+				return self.transpiler.registry.item(&match r#type.as_reference_type() {
+					Err(e) => break 'try0 Err(e),
+					Ok(s) => s,
+				}.get_qualified_name());
+			}
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(_) if java::lang::instance_of::<Throwable>(_) => {
+				// The scope's type does not resolve either: nothing to out-name the call with.
+				unimplemented!();
+			},
+			Err(_) => {
+				// The scope's type does not resolve either: nothing to out-name the call with.
+				unimplemented!();
+			},
+			Ok(_) => (),
+		}
+		unimplemented!();
+	}
+	/// /// D-DET: which error an unqualified call propagates, decided without javaparser.
+	/// /// javaparser’s most-applicable pass walks an overloaded call’s candidates in
+	/// /// identity-hash order, so one call site resolves to a throwing overload in one launch and
+	/// /// reports ambiguity in the next — and the printed `?` moves with the answer (measured
+	/// /// 2026-11-05 on an unchanged tree: `ArrayUtils.removeElement` and `addFirst` print
+	/// /// `remove(array, index)?` / `insert(0, array, element)?` in some launches and bare in
+	/// /// others). The call propagates when every candidate propagates — the answer any
+	/// /// plausible target gives; where they disagree, no `?`. Where nothing is registered to
+	/// /// decide between (a receiver this run never declared), javaparser’s answer is kept.
+	fn propagates(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, javaparser: &java::util::Set) -> java::util::Set {
+		/* final */ let targets: List = self.candidates(n);
+		if targets.isEmpty() {
+			return javaparser;
+		}
+		for target in targets {
+			if target.thrown().isEmpty() {
+				// A plausible target that propagates nothing: the call is not a sure `?`.
+				unimplemented!();
+			}
+		}
+		return targets.get(0).thrown();
 	}
 	/// /// How far up the composed superclass chain a field’s declaring class sits
 	/// /// from the class being printed: 0 for its own field, n for n `base.` hops,

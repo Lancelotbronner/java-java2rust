@@ -635,7 +635,7 @@ impl<A> VoidVisitorAdapter {
 	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr, arg: A) /* thrown(java.lang.IllegalStateException) */ {
 		n.get_modifiers().forEach(|p| p.accept(self, arg));
 		n.get_pattern_list().forEach(|p| p.accept(self, arg));
-		n.get_type()?.accept(self, arg);
+		n.get_type().accept(self, arg);
 		n.get_comment().ifPresent(|l| l.accept(self, arg));
 	}
 

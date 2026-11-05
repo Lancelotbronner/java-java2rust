@@ -120,7 +120,7 @@ impl ExtendedMessageFormat {
 	/// @param pattern String
 	pub fn apply_pattern(&mut self, pattern: &java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ {
 		if self.registry == null {
-			self.base.applyPattern(pattern);
+			self.base.applyPattern(pattern)?;
 			self.to_pattern = self.base.toPattern();
 			return;
 		}
@@ -166,7 +166,7 @@ impl ExtendedMessageFormat {
 				}
 			}
 		}
-		self.base.applyPattern(&strip_custom.toString());
+		self.base.applyPattern(&strip_custom.toString())?;
 		self.to_pattern = self.insert_formats(&self.base.toPattern(), found_descriptions);
 		if self.contains_elements(found_formats) {
 			/* final */ let orig_formats: [Format; _] = self.getFormats();
@@ -179,7 +179,7 @@ impl ExtendedMessageFormat {
 				}
 				i += 1;
 			}
-			self.base.setFormats(orig_formats);
+			self.base.setFormats(orig_formats)?;
 		}
 	}
 

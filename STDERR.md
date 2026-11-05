@@ -51,6 +51,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after a record prints its components as fields (2026-11-05, 4 sources) | 1459 | 1459 |
 | after a record prints its interface impl-for blocks (2026-11-05, 4 sources) | 1458 | 1458 |
 | after an annotation prints as a trait with its members (2026-11-05, 4 sources) | 1558 | 1558 |
+| after an ambiguous call propagates from this run's candidates (2026-11-05, 4 sources) | 1085 | 1085 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
@@ -162,11 +163,29 @@ most frequent "lines" in the old log.
 > several window rows, because more of each message survives `MESSAGE_LIMIT`. Measuring the old 1,335-line log the same
 > way gives the pair of figures quick win 11 quotes. The 2026-11-04 shape (297 categories, `In <node class>:` prefixes)
 > is recorded in the counts table above; the categories below are what the log holds now.
+> **Re-measured on the 1,085-line log this build writes (2026-11-05, same 4 sources),** with whole-line `grep -c`
+> on the `stderr.log` two launches of the tree now write identically. Counts are given for the committed
+> `9238378` log (1,558 lines) beside two launches of HEAD's code (1,556 / 1,549) and two of this build (1,085 / 1,085):
+> `Cannot resolve this call of` **1,010 / 1,008 / 1,001 → 537**, of which `several overloads match` **242 / 240 / 233 → 8**,
+> `the solver reached <Kind>` **238 → 43** (42 still `JavaParserAnnotationDeclaration`, 1 a `com.github.javaparser.resolution…`
+> type), `the symbol solver gave up` **98 → 82**, `is unknown to the symbol solver` **510 → 495**,
+> `UnsupportedOperationException` **18 → 13** and the two `method reference` lines **2 → 0**. Every non-call family is
+> identical across all five logs: recursion **158** (81 name + 71 field access + 6), `Cannot resolve this type` **56**,
+> `no package` **94**, `Cannot analyze this` **28**, `Couldn't describe type` **19**, annotation defaults **100**,
+> initializer blocks **19**, `Cannot resolve the declared type` **1**, `scoped name` **9**. **The drop is entirely the call
+> family, and it is not better resolution:** `DeclVisitor`'s `addCallee` catch is silent (the members of this run are still
+> registering mid-preanalysis) and the printer reports a site only when `RustItem.candidates(n)` is empty, so a call whose
+> printed name and arity match a member of the receiver's own chain never reaches the report — `Failable.tryWithResources(…)`
+> at `Functions.java:632`, which HEAD reported as `UnsupportedOperationException: The type of a method reference expr
+> depends on the position and its return value`, now prints `Failable::try_with_resources(…)?` and says nothing. Fewer
+> lines therefore means fewer *reports* (and a `?` this run can justify), not a call the solver can suddenly bind.
+> **The launch-to-launch drift band the rows below keep re-measuring is closed:** the HEAD pair above differs in 5 `.rs`
+> files plus the log, while two launches of this build write byte-identical crates (`diff -rq` clean).
 | lines | message | shape / root cause | status |
 |---|---|---|---|
 | 404 | `Cannot resolve this call of '<name>' (N argument(s)): '<name>' is unknown to the symbol solver: nothing of that name is in scope here` | an unqualified method name the solver cannot bind — javaparser's own sources and its adapters' helpers | open |
 | 238 | `Cannot resolve this call of …: the solver reached <Kind>, which it cannot use here` | javaparser's context classes throw with only a class/declaration name in the message slot (quick win 10); 237 of the 238 are the same `JavaParserAnnotationDeclaration` (a **call** reaching an annotation declaration through the solver — the 237 are unchanged by the annotation-trait task, which only declares those types) | open, one root cause |
-| 238 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open (233 / 236 / 239 / 242 across the previous snapshots — the drift band; the whole `Cannot resolve this call of` family reads 1,001 → 1,007 → 1,006 across the record fixes, and the identical build re-ran at 1,455 then 1,458 lines) |
+| 238 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open — and now **8** where the HEAD pair read 240 / 233 (see the 1,085-line note above): `RustItem.candidates` matches the call against the members this run registered, so a call of an overloaded member this file can name is decided and reported by the printer, not by the solver's ambiguity throw |
 | 92 | `Cannot resolve this call of …: the symbol solver gave up: We are unable to find the method declaration corresponding to …` | the same overload gap, with `.class` literals: `findAncestor(ClassOrInterfaceDeclaration.class)` | open |
 | 158 | `Cannot resolve this name / field access / call …: the resolution recursed until the stack ran out` (81 + 71 + 6) | the `StackOverflowError` family — see the Recursion section | open |
 | 70 | `'<name>' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover` | anonymous-class bodies (`picocli`'s `render(Help help)`): `FunctionInfo.params()` is one stack, not a per-nested-declaration stack — the TODO in `RustVisitor.visit(NameExpr)` | open |

@@ -38,15 +38,15 @@ impl Providers {
 	}
 
 	pub fn provider(input: &java::io::InputStream) -> crate::com::github::javaparser::provider::Provider {
-		return crate::com::github::javaparser::providers::Providers::provider(input, self.UTF8)?;
+		return crate::com::github::javaparser::providers::Providers::provider(input, self.UTF8);
 	}
 
 	pub fn provider(file: &java::io::File, encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::provider::Provider {
-		return crate::com::github::javaparser::providers::Providers::provider(FileInputStream::new(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(file)?), &crate::com::github::javaparser::utils::utils::Utils::assert_not_null(encoding)?)?;
+		return crate::com::github::javaparser::providers::Providers::provider(FileInputStream::new(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(file)?), &crate::com::github::javaparser::utils::utils::Utils::assert_not_null(encoding)?);
 	}
 
 	pub fn provider(file: &java::io::File) -> crate::com::github::javaparser::provider::Provider {
-		return crate::com::github::javaparser::providers::Providers::provider(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(file)?, self.UTF8)?;
+		return crate::com::github::javaparser::providers::Providers::provider(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(file)?, self.UTF8);
 	}
 
 	pub fn provider(path: &java::nio::file::Path, encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::provider::Provider {

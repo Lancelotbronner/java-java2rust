@@ -109,7 +109,7 @@ impl JavaParserFacade {
 	}
 
 	pub fn solve(&self, explicit_constructor_invocation_stmt: &javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		return self.solve(explicit_constructor_invocation_stmt, true)?;
+		return self.solve(explicit_constructor_invocation_stmt, true);
 	}
 
 	pub fn solve(&self, explicit_constructor_invocation_stmt: &javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
@@ -168,7 +168,7 @@ impl JavaParserFacade {
 				}
 			}
 		}
-		return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::solved(&self.get_type_declaration(&self.find_containing_type_decl_or_object_creation_expr(node))?);
+		return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::solved(&self.get_type_declaration(&self.find_containing_type_decl_or_object_creation_expr(node)));
 	}
 
 	/// Given a constructor call find out to which constructor declaration it corresponds.

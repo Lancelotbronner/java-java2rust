@@ -291,10 +291,11 @@ public class DiagnosticsTest {
 		assertEquals(1, (int) generated, "expected the unit to be generated: " + log);
 	}
 
-	// The call graph (preanalyze) and the printer (generate) both resolve every call,
-	// so a call the solver cannot resolve is reported by both phases. They use the same
-	// wording on purpose: `error` deduplicates by its printed form, which keeps one line
-	// per unresolvable call in the log.
+	// Both phases resolve every call; only the printer reports one the solver cannot resolve
+	// (D-DET): mid-preanalysis this run's own members are still being registered, so a call of a
+	// member declared below its caller cannot be judged there, and javaparser's own answer for
+	// an overloaded call walks identity hashes and moves between launches. `error` still
+	// deduplicates by its printed form, so an unresolvable call keeps one line in the log.
 	@Test
 	public void anUnresolvableCallIsReportedOnce() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("call_src");
@@ -488,6 +489,60 @@ public class DiagnosticsTest {
 		assertTrue(
 			printed.contains("method: java::lang::String,"),
 			"expected the record's body field in " + printed);
+	}
+
+	// D-DET: an ambiguous call this run can name is no longer a diagnostic. javaparser's
+	// most-applicable pass walks `pick(String)` and `pick(Object)` in identity-hash order,
+	// so one launch refused `pick(null)` and the next resolved it - and the refused half printed
+	// a line into the tracked `stderr.log`. The enclosing type declares both members, so this
+	// run decides the call itself and says nothing about it.
+	@Test
+	public void anAmbiguousCallThisRunCanNameReportsNothing() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("ambiguous_src");
+		String java = """
+			package a;
+
+				public class A {
+					void n() {
+						pick(null);
+					}
+					void pick(String s) throws Exception { }
+					void pick(Object o) { }
+				}
+				"""
+			;
+		assertEquals("", logOf(source, java, new ByteArrayOutputStream()), "expected no diagnostic for a call this run can name");
+	}
+
+	// A call this run cannot name - no member of that name in the enclosing type or its
+	// supertypes - still gets exactly one line, now from the printer alone (the preanalyze
+	// report was the launch-dependent half of that pair). The wording and the node's position
+	// are unchanged, so the corpus's `Cannot resolve this call of` family stays countable.
+	@Test
+	public void anUnnameableCallIsStillReportedOnce() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("unnameable_src");
+		String java = """
+			package a;
+
+				public class A {
+					void n() {
+						nope(null);
+					}
+				}
+				"""
+			;
+		String log = logOf(source, java, new ByteArrayOutputStream());
+		int reported = 0;
+		for (String line : log.split("\\n"))
+			if (line.contains("this call of 'nope'"))
+				reported++;
+		assertEquals(1, reported, "expected one line for the unnameable call: " + log);
+		assertTrue(
+			log.contains("src/a/A.java:5:4 in A#n: Cannot resolve this call of 'nope' (1 argument(s))"),
+			"expected the printer's line with the node's position in " + log);
+		assertTrue(
+			Files.readString(source.resolve("out/unnameable_src/src/a/a.rs")).contains("self.nope(null);"),
+			"expected the call to keep printing through the fallback");
 	}
 
 }

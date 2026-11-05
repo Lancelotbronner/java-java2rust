@@ -1,7 +1,7 @@
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 // use org::jspecify::annotations::Nullable;  // no such package in this run
-use java::util::HashSet;
+use java::util::LinkedHashSet;
 use java::util::Set;
 
 /// /// Rust info for one Java function declaration (method, constructor, or

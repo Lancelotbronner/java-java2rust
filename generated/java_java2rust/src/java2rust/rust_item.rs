@@ -1,4 +1,5 @@
 use javaparser_core::com::github::javaparser::ast::body;
+use javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr;
 use javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
@@ -43,6 +44,13 @@ impl RustItem {
 		self_.java = java;
 		self_.anon = anon;
 		self_.resolved = resolved;
+		// mean ({@link RustData.enclosingItem}, used by {@link candidates}).
+		if java != null {
+			java.set_data(crate::java2rust::rust_data::RustData::ITEM, self_);
+		}
+		if anon != null {
+			anon.set_data(crate::java2rust::rust_data::RustData::ITEM, self_);
+		}
 		self_
 	}
 
@@ -133,6 +141,52 @@ impl RustItem {
 			self.methods.add(method);
 		}
 		return method;
+	}
+
+	/// /// D-DET: the methods a call written here could mean: every registered method with
+	/// /// this name and this arity, declared by this item or reachable through its
+	/// /// supertypes. javaparser's own candidate walk runs in the JVM's identity-hash order,
+	/// /// so which entry of it a launch settles on is not a fact that survives two launches;
+	/// /// this list is (see {@link RustVisitor.propagates}, {@link DeclVisitor}). The call's
+	/// /// own spelling goes through the naming its members were registered under - `MethodInfo`
+	/// /// snake_cases its declaration - so `appendDetail` matches `append_detail`.
+	pub fn candidates(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::util::List {
+		/* final */ let list: List = ArrayList::new();
+		/* final */ let name: String = Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&n.get_name_as_string()));
+		/* final */ let arity: i32 = n.get_arguments().size();
+		for sup in self.chain(transpiler) {
+			for method in sup.methods {
+				if method.name.equals(name) && method.params().size() == arity {
+					list.add(method);
+				}
+			}
+		}
+		return list;
+	}
+
+	/// /// This item plus the class items it composes, nearest first: the chain an inherited
+	/// /// call walks, which is also what a `base` hop counts (see {@link TypeInfo.supers}).
+	/// /// An item that is not class-like (an enum declaration, no `resolved` at all) leaves
+	/// /// the chain at itself.
+	fn chain(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::util::List {
+		/* final */ let chain: List = ArrayList::new();
+		chain.add(self);
+		let r0 = 'try0: {
+			if self.resolved != null {
+				chain.addAll(&TypeInfo::supers(&match self.resolved.as_class() {
+					Err(e) => break 'try0 Err(e),
+					Ok(s) => s,
+				}, transpiler));
+			}
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(_) if java::lang::instance_of::<Throwable>(_) => {// Not class-like: the chain is this item.
+			},
+			Err(_) => (),
+			Ok(_) => (),
+		}
+		return chain;
 	}
 
 	pub fn constructor(&self, java: &javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration) -> crate::java2rust::constructor_info::ConstructorInfo {

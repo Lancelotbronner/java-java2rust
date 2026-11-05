@@ -46,7 +46,7 @@ impl MethodResolutionLogic {
 		if !expected_type.is_reference_type() {
 			return false;
 		}
-		let maybe_functional_interface: Optional = FunctionalInterfaceLogic::get_functional_method(expected_type)?;
+		let maybe_functional_interface: Optional = FunctionalInterfaceLogic::get_functional_method(expected_type);
 		if maybe_functional_interface.isPresent() {
 			let functional_interface: MethodUsage = maybe_functional_interface.get();
 			// method, the lambda cannot implement that interface.
@@ -1028,7 +1028,7 @@ impl MethodResolutionLogic {
 	}
 
 	pub fn find_most_applicable_usage(methods: &java::util::List, name: &java::lang::String, arguments_types: &java::util::List, type_solver: &crate::com::github::javaparser::resolution::type_solver::TypeSolver) -> java::util::Optional {
-		let applicable_methods: List = methods.stream().filter(|m| crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_applicable(m, name, arguments_types, type_solver)?).collect(&Collectors::toList());
+		let applicable_methods: List = methods.stream().filter(|m| crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_applicable(m, name, arguments_types, type_solver)).collect(&Collectors::toList());
 		if applicable_methods.isEmpty() {
 			return Optional::empty();
 		}

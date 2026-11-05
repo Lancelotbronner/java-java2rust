@@ -252,10 +252,7 @@ impl TypeInfo {
 				// Registered traits print their implPath (`pub` → crate path,
 				// otherwise bare); unregistered ones fall back to describe.
 				let r#trait: RustItem = transpiler.registry.item(&i.get_id());
-				self.impls.add(&"impl%s %s for %s%s {}".formatted(&self.typarams.to_bounds(), if r#trait != null { r#trait.impl_path() } else { match transpiler.typeMapper.describe(i) {
-					Err(e) => break 'try0 Err(e),
-					Ok(s) => s,
-				} }, item.name, &self.typarams.to_impl()));
+				self.impls.add(&"impl%s %s for %s%s {}".formatted(&self.typarams.to_bounds(), if r#trait != null { r#trait.impl_path() } else { transpiler.typeMapper.describe(i) }, item.name, &self.typarams.to_impl()));
 				break 'try0 Ok(());
 			};
 			match r0 {
@@ -314,10 +311,7 @@ impl TypeInfo {
 				sb.append(": ");
 				let bounds: StringJoiner = StringJoiner::new("+");
 				for bound in param.get_bounds() {
-					bounds.add(&match transpiler.typeMapper.describe(&bound.get_type()) {
-						Err(e) => break 'try1 Err(e),
-						Ok(s) => s,
-					});
+					bounds.add(&transpiler.typeMapper.describe(&bound.get_type()));
 				}
 				sb.append(bounds);
 				self.type_params.add(&sb.toString());

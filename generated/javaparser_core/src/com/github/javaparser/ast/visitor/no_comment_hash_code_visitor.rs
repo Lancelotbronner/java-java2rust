@@ -421,7 +421,7 @@ impl NoCommentHashCodeVisitor {
 	}
 
 	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr, arg: &java::lang::Void) -> java::lang::Integer {
-		return (n.get_modifiers().accept(self, arg)) * 31 + (n.get_pattern_list().accept(self, arg)) * 31 + (n.get_type()?.accept(self, arg));
+		return (n.get_modifiers().accept(self, arg)) * 31 + (n.get_pattern_list().accept(self, arg)) * 31 + (n.get_type().accept(self, arg));
 	}
 
 	pub fn visit(&self, n: &crate::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr, arg: &java::lang::Void) -> java::lang::Integer {

@@ -252,10 +252,15 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			// Same wording as the printer uses for this very call (RustVisitor.visit(MethodCallExpr)
 			// — `error` deduplicates by printed form, so an unresolvable call costs one line
 			// in the log instead of one per phase.
-			transpiler.diagnostics.error(
-				"Cannot resolve this call of '%s' (%d argument(s)): %s".formatted(
-					n.getNameAsString(), n.getArguments().size(), Diagnostics.reason(e)),
-				n);
+			// D-DET: and not reported here. javaparser's refusal of an overloaded call
+			// follows the JVM's identity-hash order, so the same site refuses on one launch and
+			// resolves on the next, and this point cannot judge the call either: names are still
+			// being registered, so a member declared later in its own type is invisible (`ArrayUtils.addFirst`
+			// calls `insert` below it). The printer owns that line once every name is registered
+			// - same wording, and `error` deduplicates by printed form, so a site still costs one
+			// line (see {@link RustVisitor}, {@link RustItem.candidates}). A body the printer never
+			// prints - a member whose own analysis failed, already reported as such - loses its
+			// share of the line.
 		}
 		super.visit(n, arg);
 	}

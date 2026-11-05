@@ -1021,7 +1021,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extract
 		// We should find out which is the functional method (e.g., apply) and replace the params of the
 		// solveLambdas with it, to derive so the values. We should also consider the value returned by the
 		// lambdas
-		let functional_method: Optional = FunctionalInterfaceLogic::get_functional_method(result)?;
+		let functional_method: Optional = FunctionalInterfaceLogic::get_functional_method(result);
 		if functional_method.isPresent() {
 			let lambda_expr: LambdaExpr = node;
 			let lambda_ctx: InferenceContext = InferenceContext::new(self.type_solver);
