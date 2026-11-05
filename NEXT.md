@@ -1,15 +1,36 @@
 # Next Tasks
 
 
-## Bug: `/* Java */ <path> /**/` placeholders inside live signatures
+## Bug: A record whose body carries a field aborts the run
 
-32 files wrap an unresolvable type in a comment pair, which makes the member unreadable rather than merely unknown.
+`class TestParser { public record Where(String file, int line) { String method; } Where where; }` dies during
+`preanalyze`, so the whole snippet is lost — no item, no report, nothing written:
 
-- `generated/java_java2rust/src/java2rust/java_transpiler.rs:25`: `type_mapper: /* Java */ java2rust::TypeMapper /**/,`
-- `generated/java_java2rust/src/java2rust/rust_params.rs:10`: `r#self: /* Java */ java2rust::RustSelf /**/,`
+```
+Exception in thread "main" java.lang.IllegalStateException: Symbol resolution not configured: to configure consider setting a SymbolResolver in the ParserConfiguration
+	at com.github.javaparser.ast.body.ClassOrInterfaceDeclaration.resolve(ClassOrInterfaceDeclaration.java:485)
+	at java2rust.TranspilerTypeSolver.visit(TranspilerTypeSolver.java:63)
+	at java2rust.TranspilerTypeSolver.reload(TranspilerTypeSolver.java:56)
+	at java2rust.JavaTranspiler.preanalyze(JavaTranspiler.java:151)
+```
 
-Suspected site: `src/java2rust/TypeMapper.java` (lines 30, 124) and `RustRender.java` (line 230). stderr.log: yes
-(line 1346, `Unknown identifier (not related to type solving) 'java2rust.TypeMapper'`).
+Only the **body's** field triggers it: the same record with an empty body transpiles (`RecordTest.canPrintANestedRecordType`
+keeps its body empty for exactly this reason, and says so). Pre-existing — it reproduces with the record-registration
+fix reverted — and it smells like `TranspilerTypeSolver.reload` resolving the record's members through a node whose
+source unit lost the per-file symbol solver, since a class body holding the same field is fine.
+
+## Bug: An annotation type declaration is never transpiled, so its uses keep the unknown-type marker
+
+`DeclVisitor` has no visitor for `AnnotationTypeDeclaration` (no occurrence of that type anywhere in `src/`), so
+`@interface Command { String value(); }` nested in a class creates no item and no registered id. That is what the four
+remaining `Unknown identifier (not related to type solving)` lines are — picocli's nested `Command`/`Option`/`Parameters`/`ArgGroup`
+— and they leave 7 marker lines in one file:
+
+- `generated/picocli/src/picocli/command_line.rs:7141`: `cmd: &/* Java */ picocli::CommandLine::Command,`
+- `generated/picocli/src/picocli/command_line.rs:12195`: `group: &/* Java */ picocli::CommandLine::ArgGroup)`
+
+The marker is the right fallback for a type this run never compiles, but a *declared* annotation should print a path the
+way a nested interface does. stderr.log: yes (lines 1316, 1336-1338)
 
 
 ## Bug: A static member is printed as an instance member
@@ -434,3 +455,54 @@ Still open, recorded rather than fixed:
   applied on the failure path.
 - The launch-to-launch drift above is a bug in its own right, not noise to be tolerated: the ambiguous-overload
   set moves between launches, so `generated/` cannot be diffed as a fixed snapshot.
+
+
+## Finding: a declared record registers its item, and the empty `/**/` pair goes with it
+
+The bug was not in the placeholder's spelling but one layer up: `DeclVisitor.visit(RecordDeclaration)` built the
+record's `RustItem` — so the record's own `struct` rendered — and never called `registry.register(item)`. `nameOf`
+then returned null for the record's **id**, which sends every field, parameter and return of that type into
+`TypeMapper.describeViaId`: a stderr `Unknown identifier (not related to type solving) '<id>'` plus the printed placeholder.
+Rule to keep: **every declaration kind `DeclVisitor` creates registers its item** — `visit(TypeDeclaration)` and
+`visit(EnumDeclaration)` already did, records were the odd one out. The empty `/**/` that used to trail that placeholder
+carried no information and made the slot read as a broken comment pair, so `describeViaId` now prints the same
+`/* Java */ <name>` marker as the other two fallbacks (D-MSG).
+
+The file-order story in `STDERR.md` was wrong and this is the correction: the six non-picocli ids were records
+(`java2rust.RustSelf`, `RustVisibility`, `TypeMapper` at package level; `cli.TestParser.Where`, `Test`, `Snippet`
+nested), not classes declared later in the crate. The correlation was coincidence — misses were records, hits were
+classes (`module: &crate::java2rust::rust_package::RustPackage` in the same signature). Four corpus signatures fixed:
+
+```
+visibility: &crate::java2rust::rust_visibility::RustVisibility
+r#self: crate::java2rust::rust_self::RustSelf
+type_mapper: crate::java2rust::type_mapper::TypeMapper
+r#where: &crate::cli::test_parser::Where … -> crate::cli::test_parser::Snippet
+```
+
+Measured on one corpus build with the same four sources (HEAD → now):
+- `/**/` in `.rs`: **31 lines in 11 files → 0**. `/* Java */`: **53 lines in 29 files → 30 lines in 21 files** — the
+  21 are 16 files / 19 lines in `javaparser_symbol_solver_core` (1 each in 13 others, 2 each in the 2 javassist adapter
+  files) plus 4 files with 1 each in `java_java2rust` (`type_info.rs`, `rust_ty_params.rs`, `rust_render.rs`,
+  `name_registry.rs` — all transpiling the model's own string literals).
+- `Unknown identifier`: **10 → 4** lines, the 4 being picocli's nested annotation ids. `stderr.log` **1,464 → 1,462**
+  lines; inside the drift band `Cannot resolve this call of` sits at 1,010 and `several overloads match` moved 238 →
+  242. The sorted-set diff of the two logs is 34 one-sided HEAD lines / 32 now, all in the ambiguous-overload family
+  except the 6 record ids, which simply vanish.
+- `RustRender.accessor`'s bare `/* Java */` fallback (the item's third suspected site) has **0** call sites on the
+  corpus — `field.rustType` is never null where it prints — so it was left alone rather than guessed at.
+- `git diff --numstat generated/`: 13 files, +130/−132 (12 crate files carry only the signature fixes plus per-file
+  drift, e.g. `rust_package.rs` 11/11; `stderr.log` 89/91; `array_utils.rs` 4/4 is pure drift).
+- Suite: **203 run, 203 pass, 0 fail, 0 errors** (`RecordTest` 4 → 6: a record used as a field and parameter type,
+  a record nested in a class; `DiagnosticsTest` 18 → 19: a disk-source run asserting the record's path prints and
+  the crate's `stderr.log` keeps no `Unknown identifier` line). `cli.Main tests tests` **186 valid / 4 invalid**, the
+  same 4 preview-FE snippets.
+
+Still open, recorded rather than fixed:
+- **Annotation type declarations** — no `AnnotationTypeDeclaration` visitor at all, 4 ids / 7 marker lines in
+  `command_line.rs` (the new top-level item).
+- **A record body carrying a field** aborts `preanalyze` (the other new item); `RecordTest`'s nested pin keeps an
+  empty body until that is fixed.
+- An **annotation-typed** member in a class this run *does* compile still prints the marker: correct fallback, but
+  the path is now the only hint — no stderr line names the declared-but-untranspiled type separately from the
+  unknown-id line.

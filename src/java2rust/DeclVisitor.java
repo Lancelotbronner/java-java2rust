@@ -453,13 +453,19 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 
 	@Override
 	public void visit(RecordDeclaration n, Object arg) {
-		items.push(modules
+		RustItem item = modules
 			.peek()
 			.record(
 				n.getNameAsString(),
 				n,
 				n.resolve().asRecord(),
-				RustVisibility.pub(n.isPublic())));
+				RustVisibility.pub(n.isPublic()));
+		// An unregistered item prints every use of its type as an unknown-type placeholder:
+		// the record renders from its own item, but `NameRegistry.nameOf` has no id for it,
+		// so `TypeMapper.describeViaId` reports "Unknown identifier" instead of the path.
+		transpiler.registry.register(item);
+
+		items.push(item);
 		super.visit(n, arg);
 		items.pop();
 	}

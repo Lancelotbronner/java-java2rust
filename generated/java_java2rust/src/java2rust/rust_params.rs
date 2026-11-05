@@ -7,12 +7,12 @@ use java::util::StringJoiner;
 
 pub struct RustParams {
 	params: java::util::List,
-	r#self: /* Java */ java2rust::RustSelf /**/,
+	r#self: crate::java2rust::rust_self::RustSelf,
 	cache: java::lang::String,
 }
 
 impl RustParams {
-	pub fn new(r#self: &/* Java */ java2rust::RustSelf /**/, java: &java::util::List) -> crate::java2rust::rust_params::RustParams {
+	pub fn new(r#self: &crate::java2rust::rust_self::RustSelf, java: &java::util::List) -> crate::java2rust::rust_params::RustParams {
 		let mut self_ = RustParams {
 			params: null,
 			r#self: null,

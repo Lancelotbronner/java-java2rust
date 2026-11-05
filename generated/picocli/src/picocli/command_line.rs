@@ -147,7 +147,7 @@ impl CommandLine {
 		self_
 	}
 
-	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::CommandLine {
+	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::CommandLine {
 		let mut self_ = CommandLine {
 			command_spec: null,
 			interpreter: null,
@@ -7138,7 +7138,7 @@ impl CommandSpec {
 	/// @param cmd the {@code @Command} annotation to get attribute values from
 	/// @param factory factory used to instantiate classes
 	/// @since 3.7
-	pub fn update_command_attributes(&self, cmd: &/* Java */ picocli::CommandLine::Command /**/, factory: &crate::picocli::command_line::IFactory) {
+	pub fn update_command_attributes(&self, cmd: &/* Java */ picocli::CommandLine::Command, factory: &crate::picocli::command_line::IFactory) {
 		self.parser().update_separator(&self.interpolator.interpolate(&cmd.separator()));
 		self.update_exit_code_on_success(&cmd.exit_code_on_success());
 		self.update_exit_code_on_usage_help(&cmd.exit_code_on_usage_help());
@@ -8448,7 +8448,7 @@ impl UsageMessageSpec {
 		return self;
 	}
 
-	fn update_from_command(&mut self, cmd: &/* Java */ picocli::CommandLine::Command /**/, command_spec: &crate::picocli::command_line::CommandSpec, load_resource_bundle: bool) {
+	fn update_from_command(&mut self, cmd: &/* Java */ picocli::CommandLine::Command, command_spec: &crate::picocli::command_line::CommandSpec, load_resource_bundle: bool) {
 		if !self.empty(&cmd.resource_bundle()) {
 			// else preserve superclass bundle
 			if load_resource_bundle {
@@ -10275,7 +10275,7 @@ impl<T> Builder {
 		self_
 	}
 
-	fn new(option: &/* Java */ picocli::CommandLine::Option /**/, annotated_element: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
+	fn new(option: &/* Java */ picocli::CommandLine::Option, annotated_element: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
 		let mut self_ = Builder::new(annotated_element);
 
 		self_.arity = Range::option_arity(annotated_element);
@@ -10312,7 +10312,7 @@ impl<T> Builder {
 		self_
 	}
 
-	fn new(parameters: &/* Java */ picocli::CommandLine::Parameters /**/, annotated_element: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
+	fn new(parameters: &/* Java */ picocli::CommandLine::Parameters, annotated_element: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
 		let mut self_ = Builder::new(annotated_element);
 
 		self_.arity = Range::parameter_arity(annotated_element);
@@ -12192,7 +12192,7 @@ impl Builder {
 	/// Updates this builder from the specified annotation values.
 	/// @param group annotation values
 	/// @return this builder for method chaining
-	pub fn update_arg_group_attributes(&self, group: &/* Java */ picocli::CommandLine::ArgGroup /**/) -> crate::picocli::command_line::Builder {
+	pub fn update_arg_group_attributes(&self, group: &/* Java */ picocli::CommandLine::ArgGroup) -> crate::picocli::command_line::Builder {
 		return self.heading(&group.heading()).heading_key(&group.heading_key()).exclusive(&group.exclusive()).multiplicity(&group.multiplicity()).validate(&group.validate()).order(&group.order());
 	}
 
@@ -13028,7 +13028,7 @@ impl TypedMember {
 		return if crate::picocli::command_line::TypedMember::is_annotated(method) { TypedMember::new(method, scope, spec) } else { null };
 	}
 
-	fn new(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
 		let mut self_ = TypedMember {
 			accessible: null,
 			name: null,
@@ -13078,7 +13078,7 @@ impl TypedMember {
 		self_
 	}
 
-	fn new(param: &crate::picocli::command_line::MethodParam, scope: &crate::picocli::command_line::IScope) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(param: &crate::picocli::command_line::MethodParam, scope: &crate::picocli::command_line::IScope) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
 		let mut self_ = TypedMember {
 			accessible: null,
 			name: null,
@@ -13755,7 +13755,7 @@ impl CommandReflection {
 		return result;
 	}
 
-	fn inject_spec_into_version_provider(result: &crate::picocli::command_line::CommandSpec, cmd: &/* Java */ picocli::CommandLine::Command /**/, factory: &crate::picocli::command_line::IFactory) {
+	fn inject_spec_into_version_provider(result: &crate::picocli::command_line::CommandSpec, cmd: &/* Java */ picocli::CommandLine::Command, factory: &crate::picocli::command_line::IFactory) {
 		if result.version_provider() == null {
 			return;
 		}
@@ -13764,7 +13764,7 @@ impl CommandReflection {
 		});
 	}
 
-	fn init_subcommands(cmd: &/* Java */ picocli::CommandLine::Command /**/, cls: &java::lang::Class, parent: &crate::picocli::command_line::CommandSpec, factory: &crate::picocli::command_line::IFactory, hierarchy: &java::util::Set) /* thrown(java.lang.Exception | java.lang.UnsupportedOperationException | picocli.CommandLine.DuplicateNameException | picocli.CommandLine.InitializationException) */ {
+	fn init_subcommands(cmd: &/* Java */ picocli::CommandLine::Command, cls: &java::lang::Class, parent: &crate::picocli::command_line::CommandSpec, factory: &crate::picocli::command_line::IFactory, hierarchy: &java::util::Set) /* thrown(java.lang.Exception | java.lang.UnsupportedOperationException | picocli.CommandLine.DuplicateNameException | picocli.CommandLine.InitializationException) */ {
 		if cmd == null {
 			return;
 		}

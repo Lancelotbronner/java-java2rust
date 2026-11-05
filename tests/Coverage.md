@@ -4,8 +4,29 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 200 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 203 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **203 run, 203 pass, 0 fail, 0 errors** — no regressions.
+A record declaration now registers its `RustItem` the way the class, interface and enum visitors do (D-REC), so a use of a record's
+type prints the path its own item prints from — `r#self: crate::java2rust::rust_self::RustSelf,` — instead of an unknown-type
+placeholder. The gap was invisible from the record's own side: the struct rendered fine while only its **users** broke, in six corpus
+ids (`java2rust.RustSelf`/`RustVisibility`/`TypeMapper`, `cli.TestParser.Where`/`Test`/`Snippet`) at 32 sites in 11 files, and
+`STDERR.md` had blamed the file order of the crate because the misses turned out to be records rather than late files. `describeViaId`
+also stopped appending an empty `/**/` after the marker, which had made a slot read as a broken comment pair
+(`visibility: &/* Java */ java2rust::RustVisibility /**/,). Measured after the fix: `/**/` 31 lines in 11 files (32 occurrences) ->
+**0**; marker lines 53 in 29 files -> **30 in 21**: 16 javaparser-symbol-solver files carrying 19 of them (the unresolvable
+javassist/guava names), `command_line.rs`'s 7 annotation sites, and 4 files of this project transpiling the model's own
+marker text (`name_registry.rs`, `rust_render.rs`, `rust_ty_params.rs`, `type_info.rs`);
+`Unknown identifier` 10 -> **4** lines, all picocli nested annotation interfaces (`CommandLine.Command/Option/ArgGroup/Parameters`,
+7 marker lines in `command_line.rs` — an annotation declaration is never transpiled, so this run never declares it). `generated/`
+12 code files, 130 insertions / 132 deletions plus `stderr.log`; that log 1,464 -> **1,462** lines with `Cannot resolve this call
+of` 1,006 -> 1,010 and "several overloads match" 238 -> 242, inside the recorded band, and a sorted-set diff of the two logs leaves
+every one-sided line in the ambiguous-overload family except the six record ids that simply disappear. Covered by `RecordTest`:
+canPrintARecordUsedInSignatures, canPrintANestedRecordType (4 -> 6) and `DiagnosticsTest`: aRecordTypeInASignaturePrintsItsRegisteredPath
+(18 -> 19); `cli.Main tests tests` 184 -> **186 valid / 4 invalid** (the same four preview-FE snippets).
+Left open: an annotation type declaration is never registered (`STDERR.md` keeps the 4-id row); a record whose **body carries a field**
+aborts the run — `public record P(int a) { String b; }` throws `IllegalStateException: Symbol resolution not configured` from
+`TranspilerTypeSolver.reload`, measured the same on the pre-fix build.
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **200 run, 200 pass, 0 fail, 0 errors** — no regressions.
 An unresolvable type now prints the model's marker for an unknown type, `/* Java */ <name>`, instead of javaparser's
 own failure text (D-MSG): that message is a sentence (`Unsolved symbol : CtClass`), and in type position it stops being
@@ -189,14 +210,14 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | `LiteralTest.java` | 6 | numeric / boolean literals (int, double, boolean, char/byte/short/long), class literals (`X.class`, primitives, arrays) |
 | `GenericsTest.java` | 5 | generics bounds / wildcards, class type params, nested generics, JDK type arguments in source syntax, a bound the solver cannot resolve |
 | `PatternSwitchTest.java` | 6 | pattern-matching `switch`, guarded patterns, `instanceof` (plain and pattern), record patterns |
-| `RecordTest.java` | 4 | records (simple, explicit body, `implements`, custom `equals`/`hashCode`/`toString`) |
+| `RecordTest.java` | 6 | records (simple, explicit body, `implements`, custom `equals`/`hashCode`/`toString`), a record used as a field/parameter type, a record nested in a class |
 | `AnnotationTest.java` | 2 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings`, `@Test` → `#[test]` |
 | `BlockTest.java` | 2 | block / scope statements |
 | `InnerClassTest.java` | 4 | inner / member classes, anonymous class expressions (incl. ctor args), nested type members printed by path |
 | `AssertTest.java` | 2 | `assert` (plain, with message) |
 | `CollectionsFactoryTest.java` | 1 | `List.of` / `Map.of` / `Set.of` |
 | `ImportPackageTest.java` | 12 | `package` / `import` statements, module identifier sanitization and keyword escaping, crate-rooted type paths, member paths printed whole, `use` lines rooted at the module that prints their type (the per-file module), unresolved imports kept as comments |
-| `DiagnosticsTest.java` | 18 | diagnostics: every stderr message persisted to `stderr.log` beside the generated crates; one line per message, cut at `MESSAGE_LIMIT`, dedup keyed on the printed form; node diagnostics prefixed with `<file>:<line>:<col> in <Type>#<member>: ` (the path relative to its sources directory or `-sources.jar`, the longest matching root winning), failure kinds named by `Diagnostics.reason`; an initializer block reported and its translated body kept commented out in the crate; a failed type lookup reported with its reason while the crate keeps the unknown-type marker; corpus runs report instead of dying |
+| `DiagnosticsTest.java` | 19 | diagnostics: every stderr message persisted to `stderr.log` beside the generated crates; one line per message, cut at `MESSAGE_LIMIT`, dedup keyed on the printed form; node diagnostics prefixed with `<file>:<line>:<col> in <Type>#<member>: ` (the path relative to its sources directory or `-sources.jar`, the longest matching root winning), failure kinds named by `Diagnostics.reason`; an initializer block reported and its translated body kept commented out in the crate; a failed type lookup reported with its reason while the crate keeps the unknown-type marker; corpus runs report instead of dying |
 | `OptionalTest.java` | 1 | `Optional` / `isEmpty()` |
 | `SealedClassTest.java` | 1 | sealed / non-sealed classes |
 | `StreamTest.java` | 1 | streams |
@@ -325,6 +346,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | Corpus diagnostics kept survivable and honest (an unresolvable static field type reported not fatal, one line per unresolvable call, method-reference qualifier and `instanceof` pattern binding not reported, solver name dumps reduced to their kind) | — | `DiagnosticsTest`: anUnresolvableStaticFieldTypeIsReportedNotFatal, anUnresolvableCallIsReportedOnce, aMethodReferenceQualifierIsNotReportedAsAType, anInstanceOfPatternBindingPrintsWithoutADiagnostic, diagnosticsKeepTheKindOfASolverNameDump | Pass |
 | Diagnostic paths relative to where the unit was read from (the `--sources` directory, or the `-sources.jar` name for a jar entry; the longest matching root wins) | — | `DiagnosticsTest`: diagnosticsNameAJarEntryRelativeToItsSourcesJar, diagnosticsPreferTheLongestMatchingRoot, diagnosticsPointAtTheOffendingNode, anUnresolvableStaticFieldTypeIsReportedNotFatal | Pass |
 | An unresolvable type printing the model's `/* Java */` marker — never javaparser's failure message — with a type parameter whose bound cannot resolve printing unbounded | — | `ClassTest`: canPrintAnUnresolvableTypeInASignature, `GenericsTest`: canPrintAnUnresolvableTypeParameterUnbounded, `InheritanceTest`: canPrintAnUnresolvableSupertraitFromItsSourceText, `DiagnosticsTest`: aFailedTypeLookupReportsItsReasonNotItsOwnText | Pass |
+| A record registered when declared — its type printing the module path its item prints from, nested or top level — and an id this run never declares keeping one `/* Java */ <path>` marker with no empty `/**/ | — | `RecordTest`: canPrintARecordUsedInSignatures, canPrintANestedRecordType, `DiagnosticsTest`: aRecordTypeInASignaturePrintsItsRegisteredPath | Pass |
 | Snippet extraction with source positions (the `tests` subcommand) | — | `TestParserTest`: followsLocalSnippetsToTheirOwnTextBlocks, inlineSnippetsCarryTextAndPosition | Pass |
 | Annotation `@Test` (→ `#[test]`, no `&self`) | — | `AnnotationTest`: testTestAnnotation | Pass |
 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings` (dropped; varargs → `&[T]`) | 5 | `AnnotationTest`: canConvertMiscAnnotationsToRust | Pass |

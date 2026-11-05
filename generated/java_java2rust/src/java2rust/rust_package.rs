@@ -35,19 +35,19 @@ pub trait RustPackage: crate::java2rust::rust_item::RustItem {
 	fn items(&self) -> java::util::List;
 	fn qualified_name(&self) -> java::lang::String;
 	/// /// Creates and returns a directory new submodule.
-	fn submodule(&self, name: &java::lang::String, visibility: &/* Java */ java2rust::RustVisibility /**/) -> crate::java2rust::rust_package::RustPackage;
+	fn submodule(&self, name: &java::lang::String, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_package::RustPackage;
 	/// /// Creates and returns a local module.
-	fn r#mod(&self, name: &java::lang::String, visibility: &/* Java */ java2rust::RustVisibility /**/) -> crate::java2rust::rust_package::RustPackage;
+	fn r#mod(&self, name: &java::lang::String, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_package::RustPackage;
 	/// /// Declares and returns a new class.
-	fn clazz(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> crate::java2rust::rust_item::RustItem;
+	fn clazz(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_item::RustItem;
 	//	public <T extends RustItem> item(T item) {
 	//		items.add(item);
 	//		return item;
 	//	}
 	/// /// Declares and returns a new record.
-	fn record(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> crate::java2rust::rust_item::RustItem;
+	fn record(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_item::RustItem;
 	/// /// Declares and returns a new trait.
-	fn r#trait(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> crate::java2rust::rust_item::RustItem;
+	fn r#trait(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_item::RustItem;
 	/// /// Declares and returns a new enum.
 	fn enumeration(&self, java: &javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, semicolon: bool) -> crate::java2rust::rust_item::RustItem;
 	/// /// Declares and returns a new use.
@@ -244,7 +244,7 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 	fn items(&self) -> java::util::List { self.items }
 	fn qualified_name(&self) -> java::lang::String { StringUtils::join(&self.ancestors().skip(1).map(RustPackage::use).toList().reversed(), ".") }
 	/// /// Creates and returns a directory new submodule.
-	fn submodule(&self, name: &java::lang::String, visibility: &/* Java */ java2rust::RustVisibility /**/) -> crate::java2rust::rust_package::RustPackage {
+	fn submodule(&self, name: &java::lang::String, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_package::RustPackage {
 		let module: String = Java2Rust::module_name(name);
 		let existing: Optional = self.subpackages.stream().filter(|m| Objects::equals(m.name, module)).findFirst();
 		if existing.isPresent() {
@@ -255,13 +255,13 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 		return r#mod;
 	}
 	/// /// Creates and returns a local module.
-	fn r#mod(&self, name: &java::lang::String, visibility: &/* Java */ java2rust::RustVisibility /**/) -> crate::java2rust::rust_package::RustPackage {
+	fn r#mod(&self, name: &java::lang::String, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_package::RustPackage {
 		let r#mod: RustPackage = RustPackage::new(&Java2Rust::module_name(name), self, visibility, self.r#crate);
 		self.items.add(r#mod);
 		return r#mod;
 	}
 	/// /// Declares and returns a new class.
-	fn clazz(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> crate::java2rust::rust_item::RustItem {
+	fn clazz(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_item::RustItem {
 		//TODO: Ensure struct name is PascalCase
 		let item: RustItem = RustItem::new(name, self, visibility, java, null, decl);
 		self.items.add(item);
@@ -272,14 +272,14 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 	//		return item;
 	//	}
 	/// /// Declares and returns a new record.
-	fn record(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> crate::java2rust::rust_item::RustItem {
+	fn record(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_item::RustItem {
 		//TODO: Ensure struct name is PascalCase
 		let item: RustItem = RustItem::new(name, self, visibility, java, null, decl);
 		self.items.add(item);
 		return item;
 	}
 	/// /// Declares and returns a new trait.
-	fn r#trait(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration, visibility: &/* Java */ java2rust::RustVisibility /**/) -> crate::java2rust::rust_item::RustItem {
+	fn r#trait(&self, name: &java::lang::String, java: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration, visibility: &crate::java2rust::rust_visibility::RustVisibility) -> crate::java2rust::rust_item::RustItem {
 		//TODO: Ensure trait name is PascalCase
 		let item: RustItem = RustItem::new(name, self, visibility, java, null, decl);
 		self.items.add(item);
@@ -331,7 +331,7 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 }
 
 impl RustPackage {
-	fn new(name: &java::lang::String, module: &crate::java2rust::rust_package::RustPackage, visibility: &/* Java */ java2rust::RustVisibility /**/, r#crate: &crate::java2rust::rust_jar::RustJar) -> crate::java2rust::rust_package::RustPackage {
+	fn new(name: &java::lang::String, module: &crate::java2rust::rust_package::RustPackage, visibility: &crate::java2rust::rust_visibility::RustVisibility, r#crate: &crate::java2rust::rust_jar::RustJar) -> crate::java2rust::rust_package::RustPackage {
 		let mut self_ = RustPackage {
 			base: RustItem::new(name, module, visibility, null, null, null),
 			id: null,

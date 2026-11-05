@@ -11,7 +11,7 @@ pub struct FunctionInfo {
 	item: crate::java2rust::rust_item::RustItem,
 	id: java::lang::String,
 	name: java::lang::String,
-	visibility: /* Java */ java2rust::RustVisibility /**/,
+	visibility: crate::java2rust::rust_visibility::RustVisibility,
 	typarams: crate::java2rust::rust_ty_params::RustTyParams,
 	params: crate::java2rust::rust_params::RustParams,
 	thrown: java::util::Set,
@@ -21,7 +21,7 @@ pub struct FunctionInfo {
 }
 
 impl FunctionInfo {
-	fn new(item: &crate::java2rust::rust_item::RustItem, id: &java::lang::String, name: &java::lang::String, visibility: &/* Java */ java2rust::RustVisibility /**/, params: &crate::java2rust::rust_params::RustParams) -> crate::java2rust::function_info::FunctionInfo {
+	fn new(item: &crate::java2rust::rust_item::RustItem, id: &java::lang::String, name: &java::lang::String, visibility: &crate::java2rust::rust_visibility::RustVisibility, params: &crate::java2rust::rust_params::RustParams) -> crate::java2rust::function_info::FunctionInfo {
 		let mut self_ = FunctionInfo {
 			item: null,
 			id: null,

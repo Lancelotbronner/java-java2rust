@@ -35,8 +35,8 @@ impl RustTyParams {
 				for bound in param.get_bounds() {
 					// T3 (WS5, D13): class bounds (`C extends D` where `D` is a
 					// Rust struct/enum) are dropped; interface (trait) bounds and
-					// unresolvable bounds are kept (unresolvable ones print in
-					// the `/* Java */ ... /**/>` comment form).
+					// unresolvable bounds are kept (an unresolvable one prints the
+					// `/* Java */ <name>` marker, D-MSG).
 					let bt: ResolvedType = bound.get_type();
 					if bt.is_reference_type() {
 						let r#ref: ResolvedReferenceType = match bt.as_reference_type() {

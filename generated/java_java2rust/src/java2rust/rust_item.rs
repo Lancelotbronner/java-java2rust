@@ -12,7 +12,7 @@ use java::util::List;
 pub struct RustItem {
 	name: java::lang::String,
 	module: crate::java2rust::rust_package::RustPackage,
-	visibility: /* Java */ java2rust::RustVisibility /**/,
+	visibility: crate::java2rust::rust_visibility::RustVisibility,
 	java: javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration,
 	anon: javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr,
 	resolved: javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration,
@@ -23,7 +23,7 @@ pub struct RustItem {
 }
 
 impl RustItem {
-	pub fn new(name: &java::lang::String, module: &crate::java2rust::rust_package::RustPackage, visibility: &/* Java */ java2rust::RustVisibility /**/, java: &javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration, anon: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> crate::java2rust::rust_item::RustItem {
+	pub fn new(name: &java::lang::String, module: &crate::java2rust::rust_package::RustPackage, visibility: &crate::java2rust::rust_visibility::RustVisibility, java: &javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration, anon: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> crate::java2rust::rust_item::RustItem {
 		let mut self_ = RustItem {
 			name: null,
 			module: null,

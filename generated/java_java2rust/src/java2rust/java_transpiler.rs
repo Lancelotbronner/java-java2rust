@@ -24,7 +24,7 @@ use java::util;
 pub struct JavaTranspiler {
 	diagnostics: crate::java2rust::diagnostics::Diagnostics,
 	registry: crate::java2rust::name_registry::NameRegistry,
-	type_mapper: /* Java */ java2rust::TypeMapper /**/,
+	type_mapper: crate::java2rust::type_mapper::TypeMapper,
 	crates: java::util::List,
 	solver: javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::java_symbol_solver::JavaSymbolSolver,
 	external_type_solver: crate::java2rust::transpiler_type_solver::TranspilerTypeSolver,

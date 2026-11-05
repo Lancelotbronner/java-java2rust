@@ -14,7 +14,7 @@ use javaparser_core::com::github::javaparser::resolution::declarations::resolved
 
 /// /// A static field, stored on its {@link VariableDeclarator} node.
 pub struct StaticInfo {
-	visibility: /* Java */ java2rust::RustVisibility /**/,
+	visibility: crate::java2rust::rust_visibility::RustVisibility,
 	name: java::lang::String,
 	id: java::lang::String,
 	java: javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator,

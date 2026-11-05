@@ -440,4 +440,27 @@ public class DiagnosticsTest {
 			"expected javaparser's text not to reach the crate: " + printed);
 	}
 
+	// A record is the one declaration kind the preanalyze pass did not register: its own
+	// struct rendered while every field, parameter and return of its type printed the
+	// unknown-type placeholder and stderr called the name an "Unknown identifier".
+	@Test
+	public void aRecordTypeInASignaturePrintsItsRegisteredPath() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("record_src");
+		String log =
+			logOf(
+				source,
+				"package a;\n\npublic record Snippet(String text, int line) {\n}\n\npublic class A {\n\tSnippet snippet;\n}\n",
+				new ByteArrayOutputStream());
+		assertTrue(
+			!log.contains("Unknown identifier"),
+			"expected the record to be registered, log was: " + log);
+		String printed = Files.readString(source.resolve("out/record_src/src/a/a.rs"));
+		assertTrue(
+			printed.contains("snippet: crate::a::a::Snippet,"),
+			"expected the registered path in " + printed);
+		assertTrue(
+			!printed.contains("/* Java */"),
+			"expected no unknown-type placeholder in " + printed);
+	}
+
 }

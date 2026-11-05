@@ -126,7 +126,7 @@ impl Main {
 	}
 
 	/// /// Runs `input` through rustfmt, returning the formatted output or null on failure.
-	fn rustfmt(&self, input: &java::lang::String, test: &/* Java */ cli::TestParser::Test /**/) -> java::lang::String {
+	fn rustfmt(&self, input: &java::lang::String, test: &crate::cli::test_parser::Test) -> java::lang::String {
 		let rustfmt_path: String = Paths::get(&System::getProperty("user.home"), ".cargo", "bin", "rustfmt").toString();
 		let r0 = 'try0: {
 			let process: Process = ProcessBuilder::new(rustfmt_path, "+nightly", "--edition", "2024", "--emit", "stdout").start();

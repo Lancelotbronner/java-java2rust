@@ -45,6 +45,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after the slice-site array value (2026-11-05, 4 sources) | 1433 | 1433 |
 | after the initializer-block print (2026-11-05, 4 sources) | 1463 | 1463 |
 | after an unresolvable type keeps the unknown-type marker (2026-11-05, 4 sources) | 1464 | 1464 |
+| after a record registers its item (2026-11-05, 4 sources) | 1462 | 1462 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
@@ -167,7 +168,7 @@ most frequent "lines" in the old log.
 | 44 | `Cannot resolve this type '<name>'…` (39 unknown + 5 `which looks like a variable or a type parameter rather than a type`) | see the lowercase section; the 102 method-reference qualifiers are gone (quick win 9). The current 1,463-line log measures 56: the 12 new lines are one static block's body in `JavassistAnnotationMemberDeclaration#init`, whose `BooleanMemberValue`/`CharMemberValue`/… names are resolved for the first time now that the block's statements are analysed | open |
 | 28 | `Cannot analyze this method/constructor/initializer: '<X>' is unknown to the symbol solver` | `CtClass`, `CtMethod`, `CtBehavior`, `CtField`, `ClassPool`, `SignatureAttribute.*`, `com.google.common.cache.Cache` — javassist/guava types that symbol-solver-core's sources reference and that have no sources in the corpus | corpus gap |
 | 19 | `Couldn't describe type '<X>': '<X>' is unknown to the symbol solver` | the same javassist/guava names, reached through `TypeMapper`; since the solver-message fix their type position prints the model's `/* Java */ <name>` marker instead of the message | corpus gap |
-| 10 | `Unknown identifier (not related to type solving) '<id>'` | the 6 later-declared nested types (see the section) + 4 picocli nested annotations (`CommandLine.Command/Option/ArgGroup/Parameters`) | open / corpus gap |
+| 4 | `Unknown identifier (not related to type solving) '<id>'` | the 4 picocli nested annotations (`CommandLine.Command/Option/ArgGroup/Parameters`) — the other 6 ids were this project's own **records**, which the preanalyze pass never registered (resolved 2026-11-05, see the section) | open / corpus gap |
 | 25 | `Cannot resolve this call …: UnsupportedOperationException: Unknown node type: ObjectCreationExpr` (18) / `IllegalArgumentException …` (7) | javaparser's facade rejects node kinds it does not model in that position | open |
 | 9 | `Cannot resolve this scoped name '<a.b>' …` (6 gave up + 3 unknown) | a qualified name the solver cannot bind | open |
 | 5 | `No param with index N. Number of params: N` (3) + `Unable to resolve method reference …` (1) + `The type of a method reference expr depends on the position and its return value` (1) | method-reference arity and inference in the solver | open |
@@ -179,13 +180,11 @@ A few lines end in `…`: that is the 400-char cut from quick win 1, not a forma
 
 ## Open investigations
 
-### Parameter types of classes declared later in the crate print as `/* Java */`
+### Unresolvable type names inside live signatures — resolved 2026-11-05
 
-Six of the 10 `Unknown identifier (not related to type solving)` ids are `java2rust.RustSelf`, `java2rust.RustVisibility`,
-`java2rust.TypeMapper`, `cli.TestParser.Where`, `cli.TestParser.Snippet`, `cli.TestParser.Test` — and every one
-of them reaches `TypeMapper.describeViaId` from a **method parameter** (the other four are picocli's nested
-annotation interfaces `CommandLine.Command/Option/ArgGroup/Parameters`, used from picocli's own sources as
-annotations: a shape the registry never sees, not an ordering problem):
+`TypeMapper.describeViaId` prints the unknown-type marker for a type id `NameRegistry` has no entry for, and
+it used to trail an empty `/**/`. The 10 `Unknown identifier (not related to type solving)` lines on the
+corpus split into two causes, and only one of them was ever an ordering problem — none:
 
 ```
 src/java2rust/rust_item.rs:26:  pub fn new(name: &java::lang::String, module: &crate::java2rust::rust_package::RustPackage,
@@ -193,16 +192,34 @@ src/java2rust/rust_item.rs:26:  pub fn new(name: &java::lang::String, module: &c
 src/cli/main.rs:129:      fn rustfmt(&self, input: &java::lang::String, test: &/* Java */ cli::TestParser::Test /**/) -> java::lang::String {
 ```
 
-The types *are* registered — `rust_self.rs`, `rust_visibility.rs`, `type_mapper.rs`, `test_parser.rs` all exist in
-the generated crate — and the same crate prints a type fine when the referenced file sorts *earlier* (`module:
-&crate::java2rust::rust_package::RustPackage` in the first signature above). Every miss is a parameter whose
-type's file sorts *after* the file using it (`rust_item.rs` before `rust_self.rs`, `rust_visibility.rs`,
-`type_mapper.rs`; `main.rs` before `test_parser.rs`), which points at analysis order: parameter types are rendered
-by `RustParams.analyze` → `RustParam.analyze` inside the per-item pass, and a name not yet in `NameRegistry` falls
-to `describeViaId`'s `/* Java */ …` branch.
+The six non-picocli ids were **records**: `RustSelf`, `RustVisibility`, `TypeMapper` are records declared at
+package level, `Where`/`Test`/`Snippet` are records nested in `cli.TestParser`. `DeclVisitor.visit(RecordDeclaration)`
+built the item (so the record's own `struct` rendered) but never called `registry.register`, so `nameOf` returned
+null for every use of the type — a field, parameter or return of `RustSelf` fell to `describeViaId`. The
+file-order correlation was coincidence: the misses were records, the hits (e.g. `module: &crate::java2rust::rust_package::RustPackage`)
+were classes. `DeclVisitor` now registers every declaration kind it creates — records included (D-REC in `AGENTS.md`),
+and `describeViaId` prints the bare D-MSG marker instead of the comment pair. The four fixed corpus signatures:
 
-Not a quick win: it needs a registration/analysis pass over the whole crate before any signature renders.
-Reproduce with two files in one crate, user first: `src/a/A.java` referencing `W` declared in `src/a/W.java`.
+```
+visibility: &crate::java2rust::rust_visibility::RustVisibility
+r#self: crate::java2rust::rust_self::RustSelf
+type_mapper: crate::java2rust::type_mapper::TypeMapper
+r#where: &crate::cli::test_parser::Where … -> crate::cli::test_parser::Snippet
+```
+
+Measured over one corpus build with the same four sources: `/**/` 31 lines in 11 files → **0**; `/* Java */` 53
+lines in 29 files → **30 lines in 21 files** (16 files / 19 lines in `javaparser_symbol_solver_core`, 4 in
+`java_java2rust`); `Unknown identifier` 10 → **4**; `stderr.log` 1,464 → **1,462** lines, with `Cannot resolve this call
+of` at 1,010 and `several overloads match` 238 → 242 inside that family's launch-to-launch drift band.
+
+Two follow-ups stay open:
+
+- **Annotation type declarations are never transpiled or registered** — picocli's nested
+  `@interface Command { … }` types, 4 ids across 7 marker lines in `command_line.rs`; they now print
+  `cmd: &/* Java */ picocli::CommandLine::Command,` with the marker standing but no comment pair.
+- **A record whose body carries a field aborts the run**: `public record P(int a) { String b; }` throws
+  `IllegalStateException: Symbol resolution not configured` out of `TranspilerTypeSolver.reload` during
+  `preanalyze` — pre-existing, unrelated to the registration fix (proven by reverting it and reproducing).
 
 ### Lowercase names in a type position — 38 on the current corpus
 
@@ -310,6 +327,7 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | the slice-site array-value fix (an array value prints `&[…]` where the model declares a slice) | 1,433 | 1,006 | 51 |
 | the initializer-block fix (a block's body transpiled, then commented out) | 1,463 | 1,005 | 46 |
 | the solver-message fix (an unresolvable type prints its own text, never javaparser's message) | 1,464 | 1,006 | 46 |
+| the record-registration fix (a declared record keeps its registered path, its uses printing it) | 1,462 | 1,010 | 51 |
 
 The `::` row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 

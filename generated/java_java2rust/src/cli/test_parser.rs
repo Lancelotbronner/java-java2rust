@@ -132,7 +132,7 @@ impl TestParser {
 
 	/// /// Resolves a call argument to the snippet it holds, following a local variable back to the
 	/// /// literal its value came from.
-	fn arg_snippet(arg: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, r#where: &/* Java */ cli::TestParser::Where /**/, kind: &java::lang::String, vars: &java::util::Map, contents: &java::lang::String, line_start: &[i32]) -> /* Java */ cli::TestParser::Snippet /**/ {
+	fn arg_snippet(arg: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, r#where: &crate::cli::test_parser::Where, kind: &java::lang::String, vars: &java::util::Map, contents: &java::lang::String, line_start: &[i32]) -> crate::cli::test_parser::Snippet {
 		if java::lang::instance_of::<NameExpr>(arg) {
 			let v: Snippet = vars.get(&n.get_name_as_string());
 			if v == null {
@@ -153,7 +153,7 @@ impl TestParser {
 	/// /// Pairs a snippet with the range its literal occupies in the file: `start` is the offset of the
 	/// /// literal first character, `end` one past the last, so the raw literal with its delimiters is
 	/// /// `contents.substring(start, end)`.
-	fn snippet(text: &java::lang::String, literal: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, contents: &java::lang::String, line_start: &[i32]) -> /* Java */ cli::TestParser::Snippet /**/ {
+	fn snippet(text: &java::lang::String, literal: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, contents: &java::lang::String, line_start: &[i32]) -> crate::cli::test_parser::Snippet {
 		let range: Optional = literal.get_range();
 		if range.isEmpty() {
 			return Snippet::new(&crate::cli::test_parser::TestParser::canonical(text), 0, 0, -1, -1);

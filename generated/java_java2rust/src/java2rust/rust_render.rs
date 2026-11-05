@@ -103,7 +103,7 @@ impl RustRender {
 
 	/// /// Shared by interface items and the pre-rendered own-trait of classes
 	/// /// (which renders bodyless, without the class comment).
-	fn render_trait(name: &java::lang::String, visibility: &/* Java */ java2rust::RustVisibility /**/, supertraits: &java::util::List, type_params: &java::util::List, fields: &java::util::List, methods: &java::util::List, comment: &javaparser_core::com::github::javaparser::ast::comments::comment::Comment, class_trait: bool) -> java::lang::String {
+	fn render_trait(name: &java::lang::String, visibility: &crate::java2rust::rust_visibility::RustVisibility, supertraits: &java::util::List, type_params: &java::util::List, fields: &java::util::List, methods: &java::util::List, comment: &javaparser_core::com::github::javaparser::ast::comments::comment::Comment, class_trait: bool) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		// Class traits do not repeat the class comment.
 		if !class_trait {
