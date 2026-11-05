@@ -49,6 +49,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after a partly parsed unit keeps its solver (2026-11-05, 4 sources) | 1456 | 1456 |
 | after a record body renders its members (2026-11-05, 4 sources) | 1453 | 1453 |
 | after a record prints its components as fields (2026-11-05, 4 sources) | 1459 | 1459 |
+| after a record prints its interface impl-for blocks (2026-11-05, 4 sources) | 1458 | 1458 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
@@ -164,7 +165,7 @@ most frequent "lines" in the old log.
 |---|---|---|---|
 | 404 | `Cannot resolve this call of '<name>' (N argument(s)): '<name>' is unknown to the symbol solver: nothing of that name is in scope here` | an unqualified method name the solver cannot bind — javaparser's own sources and its adapters' helpers | open |
 | 238 | `Cannot resolve this call of …: the solver reached <Kind>, which it cannot use here` | javaparser's context classes throw with only a class/declaration name in the message slot (quick win 10); 237 of the 238 are the same `JavaParserAnnotationDeclaration` | open, one root cause |
-| 239 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open (233 at the previous snapshot, 236 / 242 before that — the drift band; the whole `Cannot resolve this call of` family is 1,001 → 1,007 lines across the record-component fix, all of the +6 in this sub-family) |
+| 238 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open (233 / 236 / 239 / 242 across the previous snapshots — the drift band; the whole `Cannot resolve this call of` family reads 1,001 → 1,007 → 1,006 across the record fixes, and the identical build re-ran at 1,455 then 1,458 lines) |
 | 92 | `Cannot resolve this call of …: the symbol solver gave up: We are unable to find the method declaration corresponding to …` | the same overload gap, with `.class` literals: `findAncestor(ClassOrInterfaceDeclaration.class)` | open |
 | 158 | `Cannot resolve this name / field access / call …: the resolution recursed until the stack ran out` (81 + 71 + 6) | the `StackOverflowError` family — see the Recursion section | open |
 | 70 | `'<name>' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover` | anonymous-class bodies (`picocli`'s `render(Help help)`): `FunctionInfo.params()` is one stack, not a per-nested-declaration stack — the TODO in `RustVisitor.visit(NameExpr)` | open |
@@ -234,10 +235,15 @@ Two follow-ups stay open:
   `DeclVisitor.visit(RecordDeclaration)` adds one `ComponentFieldInfo` per `getParameters()` entry to `RustItem.fields`,
   so those `self.a` reads match a printed field (`RustVisibility`'s `String in` → `r#in: java::lang::String,`) and
   `stderr.log` moves 1,453 → 1,459 — every one-sided line in the ambiguous-overload drift family, no new site. One gap
-  stays in the same construct: a record that implements an interface prints no
-  `impl <Interface> for <Record>` block — `canConvertRecordImplementsToRust` passes with that block absent — because
-  javaparser's `JavaParserRecordDeclaration.getAllInterfaces()` is `return null;` while its neighbour `getInterfaces()`
-  really walks `getImplementedTypes()` (the item at the top of `NEXT.md`).
+  A record's **interfaces** now print the impl-for blocks a class gets (resolved 2026-11-05): `TypeInfo.analyzeRecord`
+  reads `getInterfaces()` — `getAllInterfaces()` is javaparser's stub for a record declaration, `return null;` — inside
+  `analyzeClass`'s try/catch, so `record Q(int a) implements Small, Big` prints `impl Small for Q {}` and `impl crate::Big
+  for Q {}`, an unregistered JDK interface its path (`impl java::lang::Runnable for R {}`), and an unresolvable interface
+  reports `Cannot resolve the interfaces this type implements: …` (2 lines, measured by pointing that call at `asClass()`
+  — the family stays 0 on the corpus, where no record implements one: 7 record structs in 5 files). `stderr.log` only drifts
+  here: 1,459 → **1,458** with the same code re-running at 1,455, all of it the ambiguous-overload shuffle (238 / 1,006
+  now). The last record gap is a `CompactConstructorDeclaration` (`public P { }`): no `DeclVisitor` visitor, so it prints
+  nothing and reports nothing.
 
 ### A file javaparser cannot fully parse — 0 on the current corpus (resolved 2026-11-05)
 

@@ -92,9 +92,10 @@ public class RecordTest {
 				}""");
 	}
 
-	// The impl-for block is still missing for a record: javaparser resolves a record declaration's
-	// getAllInterfaces() to null (JavaParserRecordDeclaration#getAllInterfaces is a stub), so analyzeRecord
-	// gets no interface to render — while the body method now prints in the inherent impl block.
+	// Records implement interfaces exactly like classes (javac compiles it; javaparser keeps
+	// the list in getImplementedTypes), so analyzeRecord resolves them and the record gets the
+	// same pre-rendered impl-for block a class would — the bare name for a package-private trait,
+	// the crate-rooted path for a pub one.
 	@Test
 	public void canConvertRecordImplementsToRust() {
 		Java2Rust.assertConversion(
@@ -119,7 +120,45 @@ public class RecordTest {
 					pub fn big(&self) -> bool {
 						return self.a > 10;
 					}
-				}""");
+				}
+
+				impl crate::Big for P2 {}""");
+	}
+	// A record may implement several interfaces; the blocks print in javaparser's
+	// declaration order, and each is named the way the same-crate rule names a class's trait:
+	// bare for a package-private one, crate-rooted for a pub one.
+	@Test
+	public void canPrintRecordImplementsMultipleInterfaces() {
+		String java = """
+			interface Small { }
+			public interface Big { boolean big(); }
+			public record Q(int a) implements Small, Big {
+				public boolean big() { return a > 10; }
+			}
+			""";
+		String expected = """
+			trait Small {}
+
+			pub trait Big {
+				fn big(&self) -> bool;
+			}
+
+			#[derive(Debug, Hash, Eq, PartialEq)]
+			pub struct Q {
+				a: i32,
+			}
+
+			impl Q {
+				pub fn big(&self) -> bool {
+					return self.a > 10;
+				}
+			}
+
+			impl Small for Q {}
+
+			impl crate::Big for Q {}
+			""";
+		Java2Rust.assertConversion(java, expected);
 	}
 	// A record is a type like any other: declaring it must register it, or every
 	// field, parameter and return of its type prints as an unknown-type placeholder while

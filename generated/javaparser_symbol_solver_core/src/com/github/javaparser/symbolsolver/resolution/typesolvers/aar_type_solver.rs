@@ -25,7 +25,7 @@ impl AarTypeSolver {
 		self_
 	}
 
-	pub fn new(aar_file: &java::io::File) /* thrown(java.lang.IllegalArgumentException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::aar_type_solver::AarTypeSolver {
+	pub fn new(aar_file: &java::io::File) /* thrown(java.io.IOException | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::aar_type_solver::AarTypeSolver {
 		let mut self_ = AarTypeSolver {
 			delegate: null,
 		};

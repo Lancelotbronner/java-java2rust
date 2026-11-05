@@ -4,8 +4,39 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 206 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 207 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **207 run, 207 pass, 0 fail, 0 errors** — no regressions.
+A record resolves the interfaces it implements, so it gets the same pre-rendered `impl … for … {}` block a class
+gets. `TypeInfo.analyzeRecord` (`src/java2rust/TypeInfo.java:233`) asked `getAllInterfaces()` under the comment "As records
+cannot implement interfaces this is expected to always be null" — they can (`javac` compiles `record P(int a) implements I`)
+and that null is javaparser's own stub: `JavaParserRecordDeclaration.getAllInterfaces()` is `return null;` (javaparser-symbol
+solver-core 3.28.2, line 262) while its neighbour `getInterfaces()` (line 243) walks `wrappedNode.getImplementedTypes()`,
+the list `ResolvedRecordDeclaration` documents as "all the interfaces implemented directly by this class". The null came
+from a method rather than a failure, so the gap was silent: `analyzeImpls` returns early on null and neither
+`Cannot resolve this implemented interface` nor any sibling family fires — 0 lines of either in `stderr.log` before or
+after. The fix reads `getInterfaces()` inside the try/catch `analyzeClass` uses, which is measured rather than assumed
+decorative: pointing that call at `asClass()` logs 2 lines, `src/a.java:5:1 in P2: Cannot resolve the interfaces this
+type implements: UnsupportedOperationException: JavaParserClassDeclaration{…} is not a class` (and `:9:1 in R`).
+`record Q(int a) implements Small, Big` now prints, after its inherent impl block, `impl Small for Q {}` then
+`impl crate::Big for Q {}` — declaration order, the bare name for a package-private trait and the crate-rooted path for
+a `pub` one, exactly the naming rule a class's blocks get (D6); an unregistered interface falls back to `describe`, so
+a JDK one prints `impl java::lang::Runnable for R {}`. The parity probe `/tmp/probe_rec4` puts `class C implements Big2`
+and `record Rec implements Big2` in one file and rustc (`--edition 2024 --crate-type lib`) answers with the same 2
+errors, `error[E0046]: not all trait items implemented, missing: big2` — one per block: the empty impl-for shape is the
+pre-existing pattern for a trait with methods, so the record block is exactly as valid as the class's (both parse, both
+resolve `crate::a::Big`).
+Corpus (same 4 sources): 7 record structs in 5 files, none implementing an interface, so no block is added anywhere and
+the only substantive move is `java2rust/type_info.rs` **16/4** — `analyze_record`'s try/catch rendered with the
+labeled-block translation the 4 other try sites in that file already use. `stderr.log` 1,459 → **1,458**, and the same
+code re-ran at **1,455** then **1,458** with every one-sided line inside the recorded ambiguity shuffle
+(`several overloads match` 239 → 238, `Cannot resolve this call of` 1,007 → 1,006), so that delta is drift rather than
+this fix; 11 more files move in the noise band (`array_utils.rs` 4/4, `command_line.rs` 3/3, `jar_type_solver.rs` 2/2,
+8 × 1/1). Tests: `RecordTest.canPrintRecordImplementsMultipleInterfaces` (new: two traits with different visibility, the
+body method still in the inherent block) and `canConvertRecordImplementsToRust` re-pinned to gain `impl crate::Big for
+P2 {}`; with `getAllInterfaces()` restored the suite measures **207 run, 2 failures**, with `getInterfaces()` **207 run,
+0 failures**. `cli.Main tests tests` **189 valid, 4 invalid** (was 188). The one record gap left is the compact constructor.
+
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **206 run, 206 pass, 0 fail, 0 errors** — no regressions.
 A record's header components are its struct's fields. javaparser keeps them in `RecordDeclaration.getParameters()` —
 measured `members=0 parameters=2` for `record P(int a, String b)` — so `RustItem.fields` was always empty for a record:
@@ -34,8 +65,8 @@ self.template;`, `rust_visibility.rs:20` `"pub(in %s) ".formatted(self.r#in)`, `
 `self.diagnostics`/`self.registry`, `test_parser.rs:225` `formatted(self.file, self.line, self.suite, self.name,
 self.ordinal)`); the other 12 moves are the recorded `thrown(A | B)` order and `?`-propagation noise. `cli.Main tests
 tests` **188 valid, 4 invalid** (the same 4 preview-FE snippets). A `CompactConstructorDeclaration` (`public P { }`)
-still has no `DeclVisitor` visitor — measured again, it prints nothing and reports nothing, no throw — and a record
-implementing an interface still prints no `impl Big for P2`, now the first item of `NEXT.md`.
+still has no `DeclVisitor` visitor — measured again, it prints nothing and reports nothing, no throw. A record
+implementing an interface is resolved in the entry above.
 
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **205 run, 205 pass, 0 fail, 0 errors** — no regressions.
 A record body's members now render in the record's `impl` block. `RustRender.renderRecord` returned at the struct
@@ -55,8 +86,7 @@ preview-FE snippets). Corpus regenerated with the same four sources: `stderr.log
 band the parse-problem commit recorded (1,466 / 1,464 / 1,462 / 1,456). `generated/` moves 6 files: `rust_render.rs`
 24/23 (this fix transpiled), `rust_self.rs`/`type_mapper.rs`/`test_parser.rs` records printing their body members —
 in a corpus file that was the first visible proof of the fix — plus the usual 2/2 drift in `array_utils.rs` and
-`jar_type_solver.rs`. `impl Big for P2` still does not print: `canConvertRecordImplementsToRust` passes today with that
-block absent, which is the measurement keeping that gap open; the components-as-fields gap it shared is resolved in the entry above, so the impl-for block is the only record item left in `NEXT.md`.
+`jar_type_solver.rs`. `impl Big for P2` did not print then: `canConvertRecordImplementsToRust` passed with that block absent, which is the measurement that kept the gap open; both record items it shared with the entries above — components-as-fields and the impl-for block — are now resolved.
 
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **204 run, 204 pass, 0 fail, 0 errors** — no regressions.
 A source file javaparser cannot fully parse no longer takes the run down. javaparser attaches the configured symbol
@@ -277,7 +307,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | `LiteralTest.java` | 6 | numeric / boolean literals (int, double, boolean, char/byte/short/long), class literals (`X.class`, primitives, arrays) |
 | `GenericsTest.java` | 5 | generics bounds / wildcards, class type params, nested generics, JDK type arguments in source syntax, a bound the solver cannot resolve |
 | `PatternSwitchTest.java` | 6 | pattern-matching `switch`, guarded patterns, `instanceof` (plain and pattern), record patterns |
-| `RecordTest.java` | 8 | records (simple, explicit body, `implements`, custom `equals`/`hashCode`/`toString`), header components as struct fields, body statics and `const`, a record used as a field/parameter type, a record nested in a class |
+| `RecordTest.java` | 9 | records (simple, explicit body, `implements` with its impl-for blocks, custom `equals`/`hashCode`/`toString`), header components as struct fields, body statics and `const`, a record used as a field/parameter type, a record nested in a class |
 | `AnnotationTest.java` | 2 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings`, `@Test` → `#[test]` |
 | `BlockTest.java` | 2 | block / scope statements |
 | `InnerClassTest.java` | 4 | inner / member classes, anonymous class expressions (incl. ctor args), nested type members printed by path |
@@ -375,6 +405,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | Record (→ struct + derives) | 16 | `RecordTest`: canConvertRecordToRust | Pass |
 | Record with explicit body | 16 | `RecordTest`: canConvertRecordWithBodyToRust | Pass |
 | Record `implements` | 16 | `RecordTest`: canConvertRecordImplementsToRust | Pass |
+| A record's interfaces printed as impl-for blocks (declaration order, bare vs crate-rooted trait naming, a JDK interface by its path) | 16 | `RecordTest`: canPrintRecordImplementsMultipleInterfaces | Pass |
 | Inner / member classes | 1.0 | `InnerClassTest`: canConvertInnerClassesToRust | Pass (T12: member/local classes → top-level `struct` + `impl`, D-T12-1) |
 | Anonymous class expressions | 1.0 | `InnerClassTest`: canConvertAnonymousClassToRust, canConvertAnonClassWithCtorArgsToRust | Pass (both; Object prints as `&java::lang::Object`) |
 | Members of a nested type (`A.B.C.COUNT`, `A.B.E.FIRST`) printed by their registered path | 1.0 | `InnerClassTest`: canPrintNestedTypeMembersByTheirPath | Pass |

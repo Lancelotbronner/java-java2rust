@@ -1,17 +1,6 @@
 # Next Tasks
 
 
-## Bug: A record's interfaces resolve to nothing, so no `impl <Trait> for <Record>` block prints
-
-`TypeInfo.analyzeRecord` reads `getAllInterfaces()` under the comment "Note: As records cannot implement interfaces this
-is expected to always be null" — they can (`javac` compiles `record P(int a) implements I`, and javaparser parses it:
-measured `implTypes=[Big]`) — and that null is javaparser's own stub, `JavaParserRecordDeclaration.getAllInterfaces()
-{ return null; }` in javaparser-symbol-solver-core 3.28.2, whose neighbour `getInterfaces()` (line 243) really walks
-`getImplementedTypes()`. So `analyzeImpls` never runs for a record: measured, `public record P2(int a) implements Big`
-prints `pub trait Big`, `pub struct P2` and the freshly-rendered `impl P2 { pub fn big(&self) -> bool {…} }` but no
-`impl Big for P2 {}`, where a class implementing the same interface does print that block — and no diagnostic, since a
-`null` is not a failure. One-line candidate: `getInterfaces()` in `analyzeRecord`. stderr.log: no (no corpus record
-implements an interface).
 ## Bug: An annotation type declaration is never transpiled, so its uses keep the unknown-type marker
 
 `DeclVisitor` has no visitor for `AnnotationTypeDeclaration` (no occurrence of that type anywhere in `src/`), so
@@ -663,7 +652,34 @@ structs and 2 `PatternSwitchTest` ones (`Pair` → `a: i32, b: i32`) were re-pin
 `target/surefire-reports` output, every one of them a struct header that had gained its component lines. Suite **206 run,
 0 failures** (was 205), `cli.Main tests tests` **188 valid, 4 invalid** (was 187).
 
-Still open in the same construct: a `CompactConstructorDeclaration` (javaparser's node for `public P { }`) has no
-`DeclVisitor` visitor — measured again, it prints nothing and reports nothing — and a record implementing an interface
-still prints no `impl Big for P2` block, the item now at the top of this file.
+Still open in the same construct: a `CompactConstructorDeclaration` (javaparser's node for `public P { }`)
+has no `DeclVisitor` visitor — measured again, it prints nothing and reports nothing. A record implementing an interface
+is resolved — see the finding at the end of this file.
+
+## Finding: a record's interfaces were read from javaparser's own `return null;` stub
+
+`TypeInfo.analyzeRecord` asked `getAllInterfaces()`. For a record declaration that is `JavaParserRecordDeclaration.getAllInterfaces() { return null; }` (javaparser-symbol-solver-core 3.28.2, line 262) — a stub, not a verdict about the
+language: its neighbour `getInterfaces()` (line 243) walks `wrappedNode.getImplementedTypes()`, and `ResolvedRecordDeclaration` documents that list as "all the interfaces implemented directly by this class". Records do implement
+interfaces — `javac` compiles `record P(int a) implements I`, and javaparser puts the clause in the same `implementedTypes` slot a class uses. The null came from a method rather than a failure, so nothing reported it: `analyzeImpls` returns early on null and `Cannot resolve this implemented interface` never fires — 0 lines of either interface family in `stderr.log` before or after.
+
+The fix reads `getInterfaces()` inside the same try/catch `analyzeClass` uses, which turns an unresolvable interface into a report rather than a disappearance — measured by pointing that call at `asClass()`: 2 lines,
+
+```
+src/a.java:5:1 in P2: Cannot resolve the interfaces this type implements: UnsupportedOperationException: JavaParserClassDeclaration{wrappedNode=public record P2(int a) implements Small, Big { public boolean big() { return a > 10; } }} is not a class
+src/a.java:9:1 in R: Cannot resolve the interfaces this type implements: UnsupportedOperationException: … is not a class
+```
+
+and `record Q(int a) implements Small, Big` now prints, after its inherent impl block,
+
+```
+impl Small for Q {}
+
+impl crate::Big for Q {}
+```
+
+— declaration order, the bare name for a package-private trait and the crate-rooted path for a `pub` one, the same rule a class's blocks get (D6). An unregistered interface falls back to `describe`, so a JDK one prints `impl java::lang::Runnable for R {}`. The parity probe `/tmp/probe_rec4` puts `class C implements Big2` and `record Rec implements Big2` in one file: rustc (`--edition 2024 --crate-type lib`) gives each of them `error[E0046]: not all trait items implemented, missing: `big2`` — the pre-existing empty-block pattern, so the record block is exactly as valid as the class's, and both blocks parse and resolve (`crate::a::Big` finds the trait).
+
+Corpus: 7 record structs in 5 files, none implementing an interface, so no block is added anywhere; the only substantive move is `java2rust/type_info.rs` **16/4**, `analyze_record`'s try/catch rendered with the labeled-block translation the 4 other try sites in that file already use. `stderr.log` 1,459 → **1,458**, and the same code re-ran at **1,455** then **1,458** with every one-sided line inside the recorded ambiguity shuffle (`several overloads match` 239 → 238, `Cannot resolve this call of` 1,007 → 1,006) — drift, not this fix. 11 more files move in the noise band (`array_utils.rs` 4/4, `command_line.rs` 3/3, `jar_type_solver.rs` 2/2, 8 × 1/1).
+
+Tests: `RecordTest.canPrintRecordImplementsMultipleInterfaces` (new) and `canConvertRecordImplementsToRust` re-pinned to gain `impl crate::Big for P2 {}`; with `getAllInterfaces()` restored the suite measures **207 run, 2 failures**, with `getInterfaces()` **207 run, 0 failures**. `cli.Main tests tests` **189 valid, 4 invalid** (was 188). The one record gap left is the compact constructor.
 

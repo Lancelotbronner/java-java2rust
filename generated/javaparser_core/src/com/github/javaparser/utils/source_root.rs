@@ -40,7 +40,7 @@ pub struct SourceRoot {
 }
 
 impl SourceRoot {
-	pub fn new(root: &java::nio::file::Path) /* thrown(java.lang.IllegalArgumentException | java.lang.AssertionError) */ -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+	pub fn new(root: &java::nio::file::Path) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::utils::source_root::SourceRoot {
 		let mut self_ = SourceRoot {
 			root: null,
 			cache: null,

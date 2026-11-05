@@ -221,11 +221,23 @@ impl TypeInfo {
 	}
 
 	fn analyze_record(&mut self, item: &crate::java2rust::rust_item::RustItem, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
-		// Note: As records cannot implement interfaces this is expected to always be null
+		// Records do implement interfaces; getAllInterfaces is javaparser's own stub for a
+		// record declaration (it returns null, while its neighbour getInterfaces walks the
+		// declaration's implemented types), so the blocks went missing without any diagnostic.
 		self.typarams.analyze(&item.resolved.as_record()?, transpiler);
-		let interfaces: List = item.resolved.as_record()?.get_all_interfaces();
-		if interfaces != null {
-			self.analyze_impls(item, interfaces, transpiler);
+		let r0 = 'try0: {
+			self.analyze_impls(item, &match item.resolved.as_record() {
+				Err(e) => break 'try0 Err(e),
+				Ok(s) => s,
+			}.get_interfaces(), transpiler);
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(e) if java::lang::instance_of::<Throwable>(e) => {
+				transpiler.diagnostics.error(&"Cannot resolve the interfaces this type implements: %s".formatted(&Diagnostics::reason(e)), item.java);
+			},
+			Err(_) => (),
+			Ok(_) => (),
 		}
 	}
 

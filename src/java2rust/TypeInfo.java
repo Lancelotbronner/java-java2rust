@@ -228,11 +228,17 @@ public class TypeInfo {
 	}
 
 	private void analyzeRecord(RustItem item, JavaTranspiler transpiler) {
-		// Note: As records cannot implement interfaces this is expected to always be null
+		// Records do implement interfaces; getAllInterfaces is javaparser's own stub for a
+		// record declaration (it returns null, while its neighbour getInterfaces walks the
+		// declaration's implemented types), so the blocks went missing without any diagnostic.
 		typarams.analyze(item.resolved.asRecord(), transpiler);
-		List<ResolvedReferenceType> interfaces = item.resolved.asRecord().getAllInterfaces();
-		if (interfaces != null)
-			analyzeImpls(item, interfaces, transpiler);
+		try {
+			analyzeImpls(item, item.resolved.asRecord().getInterfaces(), transpiler);
+		} catch (Throwable e) {
+			transpiler.diagnostics.error(
+				"Cannot resolve the interfaces this type implements: %s".formatted(Diagnostics.reason(e)),
+				item.java);
+		}
 	}
 
 	/// Resolves implemented interfaces to pre-rendered `impl … for … {}`
