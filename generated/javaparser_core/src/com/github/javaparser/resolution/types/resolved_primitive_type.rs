@@ -100,7 +100,7 @@ impl ResolvedPrimitiveType {
 	     * Returns an array containing all numeric types
 	     */
 	pub fn get_numeric_primitive_types() -> &[ResolvedPrimitiveType] {
-		return [ResolvedPrimitiveType::Byte, ResolvedPrimitiveType::Short, ResolvedPrimitiveType::Int, ResolvedPrimitiveType::Long, ResolvedPrimitiveType::Float, ResolvedPrimitiveType::Double, ResolvedPrimitiveType::Char];
+		return &[ResolvedPrimitiveType::Byte, ResolvedPrimitiveType::Short, ResolvedPrimitiveType::Int, ResolvedPrimitiveType::Long, ResolvedPrimitiveType::Float, ResolvedPrimitiveType::Double, ResolvedPrimitiveType::Char];
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
@@ -195,15 +195,15 @@ impl ResolvedPrimitiveType {
 	pub fn unp(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		let is_unboxable: bool = r#type.is_reference_type() && r#type.as_reference_type()?.is_unboxable();
 		// conversion (§5.1.1).
-		if is_unboxable && r#type.as_reference_type()?.to_unboxed_type().get().r#in([ResolvedPrimitiveType::BYTE, ResolvedPrimitiveType::SHORT, ResolvedPrimitiveType::CHAR, ResolvedPrimitiveType::INT]) {
+		if is_unboxable && r#type.as_reference_type()?.to_unboxed_type().get().r#in(&[ResolvedPrimitiveType::BYTE, ResolvedPrimitiveType::SHORT, ResolvedPrimitiveType::CHAR, ResolvedPrimitiveType::INT]) {
 			return ResolvedPrimitiveType::INT;
 		}
 		// conversion (§5.1.8).
-		if is_unboxable && r#type.as_reference_type()?.to_unboxed_type().get().r#in([ResolvedPrimitiveType::LONG, ResolvedPrimitiveType::FLOAT, ResolvedPrimitiveType::DOUBLE]) {
+		if is_unboxable && r#type.as_reference_type()?.to_unboxed_type().get().r#in(&[ResolvedPrimitiveType::LONG, ResolvedPrimitiveType::FLOAT, ResolvedPrimitiveType::DOUBLE]) {
 			return r#type.as_reference_type()?.to_unboxed_type().get();
 		}
 		// by a widening primitive conversion (§5.1.2).
-		if r#type.is_primitive() && r#type.as_primitive()?.r#in([ResolvedPrimitiveType::BYTE, ResolvedPrimitiveType::CHAR, ResolvedPrimitiveType::SHORT]) {
+		if r#type.is_primitive() && r#type.as_primitive()?.r#in(&[ResolvedPrimitiveType::BYTE, ResolvedPrimitiveType::CHAR, ResolvedPrimitiveType::SHORT]) {
 			return ResolvedPrimitiveType::INT;
 		}
 		// Otherwise, a unary numeric operand remains as is and is not converted.

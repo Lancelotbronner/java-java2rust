@@ -40,7 +40,11 @@ impl FieldInfo {
 		/* final */ let initializer: Expression = self.java.get_initializer().orElse(null);
 		if initializer != null && !crate::java2rust::field_info::FieldInfo::is_call_initializer(initializer) {
 			if self.rust_initializer == null {
-				self.rust_initializer = transpiler.describe(initializer);
+				// An array field is declared `&[T]`, so its value in the constructor's struct
+				// literal prints as a reference (cf. RustVisitor's `sliceSite`). The type is read
+				// locally: a constructor renders its literal before the fields are analyzed.
+				/* final */ let r#type: String = if self.rust_type != null { self.rust_type } else { transpiler.typeMapper.describe(&self.java.get_type()) };
+				self.rust_initializer = transpiler.describe(initializer, &r#type.startsWith("&["));
 			}
 			return self.rust_initializer;
 		}

@@ -47,7 +47,10 @@ public class StaticInfo {
 	public void analyze(JavaTranspiler transpiler) {
 		this.rustType = describeType(transpiler);
 		if (java.getInitializer().isPresent())
-			this.rustInitializer = transpiler.describe(java.getInitializer().get());
+			// An array static is declared `&[T]`, so its initializer prints as a reference
+			// (cf. RustVisitor's `sliceSite`).
+			this.rustInitializer =
+				transpiler.describe(java.getInitializer().get(), rustType.startsWith("&["));
 		this.isConst = promotable(transpiler);
 	}
 

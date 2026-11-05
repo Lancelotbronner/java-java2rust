@@ -43,6 +43,15 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	/// still prints the `: <ty> = ` head, because that is where a reference element type gets its
 	/// {@code Option<…>} wrap. Cleared before the values, so a creation nested in them prints its value only.
 	private boolean arrayDeclaration = false;
+	/// True while printing a value at a site that declares a slice: {@link TypeMapper} maps every
+	/// array type to `&[T]`, so an array value landing there prints `&[…; N]` - one `&` per bracket
+	/// level, since a slice's element type is the component the model declares a slice of too.
+	/// Set by {@link printArguments}, a `return` of a slice-returning function,
+	/// {@link visit(AssignExpr)}'s slice-typed members and {@link JavaTranspiler.describe}'s
+	/// static/field initializers. A local declaration is the one bare site - that is where D4
+	/// prints the `[T; _]` head ({@link arrayDeclaration}) - and a `for` iterable stays bare,
+	/// because `&[…]` would make the loop variable a reference.
+	boolean sliceSite = false;
 
 	public RustVisitor(
 		JavaTranspiler transpiler
@@ -71,6 +80,10 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final ArrayCreationExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
+		// The slice reference belongs to the bracket this visit prints, so the site flag is
+		// taken here and handed on to that level ({@link sliceSite}).
+		final boolean slice = sliceSite;
+		sliceSite = false;
 		String type = acceptAndCut(n.getElementType(), arg);
 		String typeOrDefaultValue = defaultValue(type);
 		if (typeOrDefaultValue.equals("None"))
@@ -96,10 +109,18 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 
 		if (n.getInitializer().isPresent()) {
-			// The values carry the size: `new int[]{1, 2}` -> `[1, 2]`.
+			// The values carry the size: `new int[]{1, 2}` -> `[1, 2]`. The initializer prints
+			// the bracket, so that is the level that takes the `&`.
+			sliceSite = slice;
 			n.getInitializer().get().accept(this, null);
 		} else {
-			// Java's default element value, one bracket pair per level: `new int[2][3]` -> `[[0; 3]; 2]`.
+			// Java's default element value, one bracket pair per level: `new int[3]` -> `[0; 3]`,
+			// referenced at a slice site: `&[0; 3]`. Only the level that carries the size takes the
+			// `&`: a repeated inner level is not context-typed by rustc, so it cannot coerce (`&[&[0;
+			// 3]; 2]` is rejected, where the spelled `&[&[0; 3], &[0; 3]]` is accepted - see the
+			// multi-dimensional gap in NEXT).
+			if (slice)
+				printer.print("&");
 			printer.print(getArrayDeclaration(typeOrDefaultValue, dims));
 		}
 	}
@@ -108,6 +129,11 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	public void visit(final ArrayInitializerExpr n, final Object arg) {
 		Type t = arg instanceof Type ? (Type) arg : null;
 		printJavaComment(n.getComment().orElse(null), arg);
+		// A `Type` argument means a local declaration's D4 head, which declares the array
+		// form and so takes the value bare; anywhere else the level may sit at a slice site
+		// ({@link sliceSite}).
+		final boolean slice = sliceSite;
+		sliceSite = false;
 
 		if (!isNullOrEmpty(n.getValues())) {
 			if (t != null) {
@@ -117,11 +143,16 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				printer.print(": ");
 				printer.print(type);
 				printer.print(" = ");
+			} else if (slice) {
+				printer.print("&");
 			}
 			printer.print("[");
 
 			int mark = printer.push();
 			for (Expression val : n.getValues()) {
+				// A slice's element type is the component the model declares a slice of, so a
+				// nested array value carries its own `&`: `int[][]{{1, 2}}` -> `&[&[1, 2]]`.
+				sliceSite = slice;
 				val.accept(this, null);
 				printer.update(mark);
 				printer.print(", ");
@@ -150,7 +181,11 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		n.getTarget().accept(this, arg);
 		isMutating = false;
 		printer.print(" %s ".formatted(descriptionOf(n.getOperator())));
+		// An array value assigned to a member the model declares as a slice needs the
+		// reference too: `self.a = {1, 2}` -> `self.a = &[1, 2];`. See {@link sliceSite}.
+		sliceSite = sliceTarget(n.getTarget());
 		n.getValue().accept(this, arg);
+		sliceSite = false;
 	}
 
 	private static String descriptionOf(AssignExpr.Operator op) {
@@ -1364,7 +1399,11 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				//				if (idTracker.hasThrows()) {
 				//					printer.print("Ok(");
 				//				}
+				// A slice-returning function takes `&[…; N]`; the flag only matters to the array
+				// visitors, so it is set here and cleared again for what follows.
+				sliceSite = sliceReturn();
 				n.getExpression().get().accept(this, arg);
+				sliceSite = false;
 				//				if (idTracker.hasThrows()) {
 				//					printer.print(")");
 				//				}
@@ -2147,13 +2186,49 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				if (e instanceof MethodCallExpr) {
 					printer.print("&");
 				}
+				// A parameter of an array type is declared `&[T]`, so an array value that is a
+				// call argument prints as a reference; see {@link sliceSite}.
+				sliceSite = e instanceof ArrayCreationExpr || e instanceof ArrayInitializerExpr;
 				e.accept(this, arg);
+				sliceSite = false;
 				if (i.hasNext()) {
 					printer.print(", ");
 				}
 			}
 		}
 		printer.print(")");
+	}
+
+	/// Whether a `return` here hands back a slice: the rendered return type of the member
+	/// ({@link FunctionInfo.returnType}, which carries the ` -> ` prefix) names one. Void and
+	/// the thrown-comment form of it have no arrow, so they read as false.
+	private boolean sliceReturn() {
+		final String type = this.method != null ? this.method.returnType : null;
+		if (type == null)
+			return false;
+		final int arrow = type.lastIndexOf("-> ");
+		return arrow >= 0 && type.substring(arrow + 3).startsWith("&[");
+	}
+
+	/// Whether an array value assigned here lands in a slice: the target resolves to a
+	/// field, whose Java array type the model prints as `&[T]` ({@link TypeMapper.describe}).
+	/// A local array variable is D4's `[T; _]` and an element assignment (`a[i] = …`) has no
+	/// slice to land in, so both stay bare - as does a target the solver cannot answer.
+	private boolean sliceTarget(final Expression target) {
+		final @Nullable ResolvedValueDeclaration value;
+		try {
+			value = switch (target) {
+				case FieldAccessExpr fa -> fa.resolve();
+				case NameExpr ne -> ne.resolve();
+				default -> null;
+			};
+		} catch (Throwable e) {
+			// The target does not resolve: leave the value as printed.
+			return false;
+		}
+		if (value == null || !value.isField())
+			return false;
+		return value.asField().getType().isArray();
 	}
 
 	void printBodyUnwrapped(final Statement n, final Object arg) {
@@ -2240,6 +2315,10 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		};
 	}
 
+	/// One bracket pair per Java dimension, `typeOrDefaultValue` at the leaf: `new int[2][3]`
+	/// -> `[[0; 3]; 2]`. Used for both D4's declared type (with `_` sizes) and Java's default
+	/// element value; the slice reference a slice site wants belongs to the printing site, not
+	/// here ({@link sliceSite}).
 	private String getArrayDeclaration(String typeOrDefaultValue, List<String> dims) {
 		StringBuilder sb = new StringBuilder();
 		sb.append(typeOrDefaultValue);

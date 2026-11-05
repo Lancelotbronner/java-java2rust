@@ -884,4 +884,4 @@ impl ExceptionUtils {
 	}
 }
 
-static CAUSE_METHOD_NAMES: &[java::lang::String] = ["getCause", "getNextException", "getTargetException", "getException", "getSourceException", "getRootCause", "getCausedByException", "getNested", "getLinkedException", "getNestedException", "getLinkedCause", "getThrowable"];
+static CAUSE_METHOD_NAMES: &[java::lang::String] = &["getCause", "getNextException", "getTargetException", "getException", "getSourceException", "getRootCause", "getCausedByException", "getNested", "getLinkedException", "getNestedException", "getLinkedCause", "getThrowable"];

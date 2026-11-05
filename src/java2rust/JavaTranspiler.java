@@ -271,9 +271,17 @@ public final class JavaTranspiler {
 	}
 
 	public String describe(Expression expr) {
+		return describe(expr, false);
+	}
+
+	/// Describe an expression at a site that declares a slice (`&[T]`, the model's array type):
+	/// the expression prints `&[…; N]`. {@link FieldInfo} and {@link StaticInfo} know their own
+	/// declared type, so they pass that here; inside a body the sites set the flag themselves.
+	public String describe(Expression expr, boolean sliceSite) {
 		if (expr == null)
 			return "";
 		RustVisitor visitor = new RustVisitor(this);
+		visitor.sliceSite = sliceSite;
 		expr.accept(visitor, null);
 		return visitor.toString();
 	}

@@ -350,4 +350,4 @@ impl NormalCompletionVisitor {
 
 impl crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor for NormalCompletionVisitor {}
 
-static nonEnhancedSwitchTypes: &[java::lang::String] = ["java.lang.Byte", "java.lang.Character", "java.lang.Integer", "java.lang.Short", "java.lang.String"];
+static nonEnhancedSwitchTypes: &[java::lang::String] = &["java.lang.Byte", "java.lang.Character", "java.lang.Integer", "java.lang.Short", "java.lang.String"];

@@ -385,6 +385,6 @@ impl CharUtils {
 	}
 }
 
-static CHAR_STRING_ARRAY: &[java::lang::String] = ArrayUtils::set_all([None; 128], |i| String::valueOf(i as char));
+static CHAR_STRING_ARRAY: &[java::lang::String] = ArrayUtils::set_all(&[None; 128], |i| String::valueOf(i as char));
 
-static HEX_DIGITS: &[u16] = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+static HEX_DIGITS: &[u16] = &['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];

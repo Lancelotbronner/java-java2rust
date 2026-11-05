@@ -108,9 +108,9 @@ impl AbstractCharStream {
 		if self.buffer == null || n_buffer_size != self.buffer.length {
 			self.bufsize = n_buffer_size;
 			self.available = n_buffer_size;
-			self.buffer = [None; n_buffer_size];
-			self.m_a_buf_line = [0; n_buffer_size];
-			self.m_a_buf_column = [0; n_buffer_size];
+			self.buffer = &[None; n_buffer_size];
+			self.m_a_buf_line = &[0; n_buffer_size];
+			self.m_a_buf_column = &[0; n_buffer_size];
 		}
 		self.max_next_char_ind = 0;
 		self.in_buf = 0;

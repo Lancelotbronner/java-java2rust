@@ -41,7 +41,7 @@ impl EventUtils {
 	/// @param eventTypes   the event types (method names) from the listener interface (if none specified, all will be
 	/// supported).
 	pub fn bind_events_to_method<L>(target: &java::lang::Object, method_name: &java::lang::String, event_source: &java::lang::Object, listener_type: &java::lang::Class, event_types: &[java::lang::String]) /* thrown(java.lang.IllegalArgumentException) */ {
-		/* final */ let listener: L = listener_type.cast(&Proxy::newProxyInstance(&target.getClass().getClassLoader(), [listener_type], EventBindingInvocationHandler::new(target, method_name, event_types)));
+		/* final */ let listener: L = listener_type.cast(&Proxy::newProxyInstance(&target.getClass().getClassLoader(), &[listener_type], EventBindingInvocationHandler::new(target, method_name, event_types)));
 		crate::org::apache::commons::lang3::event::event_utils::EventUtils::add_event_listener(event_source, listener_type, listener)?;
 	}
 

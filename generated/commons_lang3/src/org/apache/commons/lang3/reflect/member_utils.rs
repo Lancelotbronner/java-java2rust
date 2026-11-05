@@ -249,7 +249,7 @@ impl MemberUtils {
 	}
 }
 
-static WIDENING_PRIMITIVE_TYPES: &[java::lang::Class] = [// byte
+static WIDENING_PRIMITIVE_TYPES: &[java::lang::Class] = &[// byte
 Byte::TYPE, // short
 Short::TYPE, // char
 Character::TYPE, // int

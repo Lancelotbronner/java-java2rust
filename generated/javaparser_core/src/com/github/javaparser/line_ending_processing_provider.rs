@@ -33,7 +33,7 @@ impl LineEndingProcessingProvider {
 		};
 
 		self_._input = input;
-		self_._data = [None; buffer_size];
+		self_._data = &[None; buffer_size];
 		self_
 	}
 

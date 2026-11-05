@@ -131,11 +131,24 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	fn to_snake_if_necessary(&self, n: &java::lang::String) -> java::lang::String;
 	fn encapsulate_if_not_block(&mut self, n: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement, arg: &java::lang::Object);
 	fn print_arguments(&mut self, args: &java::util::List, arg: &java::lang::Object);
+	/// /// Whether a `return` here hands back a slice: the rendered return type of the member
+	/// /// ({@link FunctionInfo.returnType}, which carries the ` -> ` prefix) names one. Void and
+	/// /// the thrown-comment form of it have no arrow, so they read as false.
+	fn slice_return(&self) -> bool;
+	/// /// Whether an array value assigned here lands in a slice: the target resolves to a
+	/// /// field, whose Java array type the model prints as `&[T]` ({@link TypeMapper.describe}).
+	/// /// A local array variable is D4's `[T; _]` and an element assignment (`a[i] = …`) has no
+	/// /// slice to land in, so both stay bare - as does a target the solver cannot answer.
+	fn slice_target(&self, target: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression) -> bool;
 	fn print_body_unwrapped(&mut self, n: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement, arg: &java::lang::Object);
 	fn print_orphan_comments_before_this_child_node(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) /* thrown(java.lang.RuntimeException) */;
 	fn print_orphan_comments_ending(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node);
 	fn accept_and_cut(&self, n: &javaparser_core::com::github::javaparser::ast::node::Node, arg: &java::lang::Object) -> java::lang::String;
 	fn default_value(&self, r#type: &java::lang::String) -> java::lang::String;
+	/// /// One bracket pair per Java dimension, `typeOrDefaultValue` at the leaf: `new int[2][3]`
+	/// /// -> `[[0; 3]; 2]`. Used for both D4's declared type (with `_` sizes) and Java's default
+	/// /// element value; the slice reference a slice site wants belongs to the printing site, not
+	/// /// here ({@link sliceSite}).
 	fn get_array_declaration(&self, type_or_default_value: &java::lang::String, dims: &java::util::List) -> java::lang::String;
 	fn print_java_comment(&self, javacomment: &javaparser_core::com::github::javaparser::ast::comments::comment::Comment, arg: &java::lang::Object);
 	fn stop_history_search(&self, n: &javaparser_core::com::github::javaparser::ast::node::Node) -> bool;
@@ -152,6 +165,7 @@ pub struct RustVisitor {
 	is_mutating: bool,
 	last_switch_entry: bool,
 	array_declaration: bool,
+	slice_site: bool,
 }
 
 impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for RustVisitor {
@@ -1286,7 +1300,11 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 					if java::lang::instance_of::<MethodCallExpr>(e) {
 						self.printer.print("&");
 					}
+					// A parameter of an array type is declared `&[T]`, so an array value that is a
+					// call argument prints as a reference; see {@link sliceSite}.
+					self.slice_site = java::lang::instance_of::<ArrayCreationExpr>(e) || java::lang::instance_of::<ArrayInitializerExpr>(e);
 					e.accept(self, arg);
+					self.slice_site = false;
 					if i.hasNext() {
 						self.printer.print(", ");
 					}
@@ -1294,6 +1312,52 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			}
 		}
 		self.printer.print(")");
+	}
+	/// /// Whether a `return` here hands back a slice: the rendered return type of the member
+	/// /// ({@link FunctionInfo.returnType}, which carries the ` -> ` prefix) names one. Void and
+	/// /// the thrown-comment form of it have no arrow, so they read as false.
+	fn slice_return(&self) -> bool {
+		/* final */ let r#type: String = if self.method != null { self.method.returnType } else { null };
+		if r#type == null {
+			return false;
+		}
+		/* final */ let arrow: i32 = r#type.lastIndexOf("-> ");
+		return arrow >= 0 && r#type.substring(arrow + 3).startsWith("&[");
+	}
+	/// /// Whether an array value assigned here lands in a slice: the target resolves to a
+	/// /// field, whose Java array type the model prints as `&[T]` ({@link TypeMapper.describe}).
+	/// /// A local array variable is D4's `[T; _]` and an element assignment (`a[i] = …`) has no
+	/// /// slice to land in, so both stay bare - as does a target the solver cannot answer.
+	fn slice_target(&self, target: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression) -> bool {
+		/* final */ let mut value: ResolvedValueDeclaration;
+		let r0 = 'try0: {
+			value = match target {
+			/* TypePatternExprFieldAccessExpr fa
+			*/  => fa.resolve(),
+			/* TypePatternExprNameExpr ne
+			*/  => ne.resolve(),
+			_ => null,
+			};
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(e) if java::lang::instance_of::<Throwable>(e) => {
+				// The target does not resolve: leave the value as printed.
+				return false;
+			},
+			Err(_) => {
+				// The target does not resolve: leave the value as printed.
+				return false;
+			},
+			Ok(_) => (),
+		}
+		if value == null || !value.is_field() {
+			return false;
+		}
+		return match value.as_field() {
+			Err(e) => break 'try0 Err(e),
+			Ok(s) => s,
+		}.get_type().is_array();
 	}
 	fn print_body_unwrapped(&mut self, n: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement, arg: &java::lang::Object) {
 		if java::lang::instance_of::<BlockStmt>(n) {
@@ -1376,6 +1440,10 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 	"bool" => "false",
 	_ => "None",
 	} }
+	/// /// One bracket pair per Java dimension, `typeOrDefaultValue` at the leaf: `new int[2][3]`
+	/// /// -> `[[0; 3]; 2]`. Used for both D4's declared type (with `_` sizes) and Java's default
+	/// /// element value; the slice reference a slice site wants belongs to the printing site, not
+	/// /// here ({@link sliceSite}).
 	fn get_array_declaration(&self, type_or_default_value: &java::lang::String, dims: &java::util::List) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		sb.append(type_or_default_value);
@@ -1408,6 +1476,7 @@ impl RustVisitor {
 			is_mutating: false,
 			last_switch_entry: false,
 			array_declaration: false,
+			slice_site: false,
 		};
 
 		self_.transpiler = transpiler;

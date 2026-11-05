@@ -271,10 +271,18 @@ impl JavaTranspiler {
 	}
 
 	pub fn describe(&self, expr: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression) -> java::lang::String {
+		return self.describe(expr, false);
+	}
+
+	/// /// Describe an expression at a site that declares a slice (`&[T]`, the model's array type):
+	/// /// the expression prints `&[…; N]`. {@link FieldInfo} and {@link StaticInfo} know their own
+	/// /// declared type, so they pass that here; inside a body the sites set the flag themselves.
+	pub fn describe(&self, expr: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, slice_site: bool) -> java::lang::String {
 		if expr == null {
 			return "";
 		}
 		let visitor: RustVisitor = RustVisitor::new(self);
+		visitor.sliceSite = slice_site;
 		expr.accept(visitor, null);
 		return visitor.to_string();
 	}

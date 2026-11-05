@@ -3543,8 +3543,8 @@ impl GeneratedJavaParserTokenManager {
 			jjmatched_pos: 0,
 			jjmatched_kind: 0,
 			input_stream: null,
-			jjrounds: [0; 160],
-			jjstate_set: [0; 2 * 160],
+			jjrounds: &[0; 160],
+			jjstate_set: &[0; 2 * 160],
 			jjimage: null,
 			image: jjimage,
 			jjimage_len: 0,
@@ -3574,8 +3574,8 @@ impl GeneratedJavaParserTokenManager {
 			jjmatched_pos: 0,
 			jjmatched_kind: 0,
 			input_stream: null,
-			jjrounds: [0; 160],
-			jjstate_set: [0; 2 * 160],
+			jjrounds: &[0; 160],
+			jjstate_set: &[0; 2 * 160],
 			jjimage: null,
 			image: jjimage,
 			jjimage_len: 0,
@@ -3624,204 +3624,204 @@ impl GeneratedJavaParserTokenManager {
 
 impl crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants for GeneratedJavaParserTokenManager {}
 
-static jjbitVec0: &[i64] = [0x0, 0x0, 0x100000020, 0x0];
+static jjbitVec0: &[i64] = &[0x0, 0x0, 0x100000020, 0x0];
 
-static jjbitVec1: &[i64] = [0x0, 0x0, 0x1, 0x0];
+static jjbitVec1: &[i64] = &[0x0, 0x0, 0x1, 0x0];
 
-static jjbitVec2: &[i64] = [0x4000, 0x0, 0x0, 0x0];
+static jjbitVec2: &[i64] = &[0x4000, 0x0, 0x0, 0x0];
 
-static jjbitVec3: &[i64] = [0x830000003fff, 0x180000000, 0x0, 0x0];
+static jjbitVec3: &[i64] = &[0x830000003fff, 0x180000000, 0x0, 0x0];
 
-static jjbitVec4: &[i64] = [0x1, 0x0, 0x0, 0x0];
+static jjbitVec4: &[i64] = &[0x1, 0x0, 0x0, 0x0];
 
-static jjbitVec5: &[i64] = [0x0, 0x0, 0x0, 0x8000000000000000];
+static jjbitVec5: &[i64] = &[0x0, 0x0, 0x0, 0x8000000000000000];
 
-static jjbitVec6: &[i64] = [0xfffffffffffffffe, 0xffffffffffffffff, 0xffffffffffffffff, 0xffffffffffffffff];
+static jjbitVec6: &[i64] = &[0xfffffffffffffffe, 0xffffffffffffffff, 0xffffffffffffffff, 0xffffffffffffffff];
 
-static jjbitVec8: &[i64] = [0x0, 0x0, 0xffffffffffffffff, 0xffffffffffffffff];
+static jjbitVec8: &[i64] = &[0x0, 0x0, 0xffffffffffffffff, 0xffffffffffffffff];
 
-static jjbitVec9: &[i64] = [0xfff0000040220002, 0xffffffffffffdfff, 0xfffff02f7fffffff, 0x12000000ff7fffff];
+static jjbitVec9: &[i64] = &[0xfff0000040220002, 0xffffffffffffdfff, 0xfffff02f7fffffff, 0x12000000ff7fffff];
 
-static jjbitVec10: &[i64] = [0x0, 0x0, 0x420043c00000000, 0xff7fffffff7fffff];
+static jjbitVec10: &[i64] = &[0x0, 0x0, 0x420043c00000000, 0xff7fffffff7fffff];
 
-static jjbitVec11: &[i64] = [0xffffffffffffffff, 0xffffffffffffffff, 0xffffffffffffffff, 0x501f0003ffc3];
+static jjbitVec11: &[i64] = &[0xffffffffffffffff, 0xffffffffffffffff, 0xffffffffffffffff, 0x501f0003ffc3];
 
-static jjbitVec12: &[i64] = [0x0, 0xbcdf000000000000, 0xfffffffbffffd740, 0xffbfffffffffffff];
+static jjbitVec12: &[i64] = &[0x0, 0xbcdf000000000000, 0xfffffffbffffd740, 0xffbfffffffffffff];
 
-static jjbitVec13: &[i64] = [0xffffffffffffffff, 0xffffffffffffffff, 0xfffffffffffffc03, 0xffffffffffffffff];
+static jjbitVec13: &[i64] = &[0xffffffffffffffff, 0xffffffffffffffff, 0xfffffffffffffc03, 0xffffffffffffffff];
 
-static jjbitVec14: &[i64] = [0xfffeffffffffffff, 0xfffffffe027fffff, 0x80ff, 0x707ffffff0000];
+static jjbitVec14: &[i64] = &[0xfffeffffffffffff, 0xfffffffe027fffff, 0x80ff, 0x707ffffff0000];
 
-static jjbitVec15: &[i64] = [0xffffffff00000800, 0xfffec000000007ff, 0xffffffffffffffff, 0x9c00c060002fffff];
+static jjbitVec15: &[i64] = &[0xffffffff00000800, 0xfffec000000007ff, 0xffffffffffffffff, 0x9c00c060002fffff];
 
-static jjbitVec16: &[i64] = [0xfffffffd0000, 0xffffffffffffe000, 0x2003fffffffff, 0x43007fffffffc00];
+static jjbitVec16: &[i64] = &[0xfffffffd0000, 0xffffffffffffe000, 0x2003fffffffff, 0x43007fffffffc00];
 
-static jjbitVec17: &[i64] = [0x110043fffff, 0x7ff01ffffff, 0x3fdfffff00000000, 0x0];
+static jjbitVec17: &[i64] = &[0x110043fffff, 0x7ff01ffffff, 0x3fdfffff00000000, 0x0];
 
-static jjbitVec18: &[i64] = [0x23fffffffffffff0, 0xfffe0003ff010000, 0x23c5fdfffff99fe1, 0x180f0003b0004000];
+static jjbitVec18: &[i64] = &[0x23fffffffffffff0, 0xfffe0003ff010000, 0x23c5fdfffff99fe1, 0x180f0003b0004000];
 
-static jjbitVec19: &[i64] = [0x36dfdfffff987e0, 0x1c00005e000000, 0x23edfdfffffbbfe0, 0x202000300010000];
+static jjbitVec19: &[i64] = &[0x36dfdfffff987e0, 0x1c00005e000000, 0x23edfdfffffbbfe0, 0x202000300010000];
 
-static jjbitVec20: &[i64] = [0x23edfdfffff99fe0, 0x20003b0000000, 0x3ffc718d63dc7e8, 0x200000000010000];
+static jjbitVec20: &[i64] = &[0x23edfdfffff99fe0, 0x20003b0000000, 0x3ffc718d63dc7e8, 0x200000000010000];
 
-static jjbitVec21: &[i64] = [0x23fffdfffffddfe0, 0x307000000, 0x23effdfffffddfe1, 0x6000340000000];
+static jjbitVec21: &[i64] = &[0x23fffdfffffddfe0, 0x307000000, 0x23effdfffffddfe1, 0x6000340000000];
 
-static jjbitVec22: &[i64] = [0x27fffffffffddfe0, 0xfc00000380704000, 0x2ffbfffffc7fffe0, 0x7f];
+static jjbitVec22: &[i64] = &[0x27fffffffffddfe0, 0xfc00000380704000, 0x2ffbfffffc7fffe0, 0x7f];
 
-static jjbitVec23: &[i64] = [0x800dfffffffffffe, 0x7f, 0x200decaefef02596, 0xf000005f];
+static jjbitVec23: &[i64] = &[0x800dfffffffffffe, 0x7f, 0x200decaefef02596, 0xf000005f];
 
-static jjbitVec24: &[i64] = [0x1, 0x1ffffffffeff, 0x1f00, 0x0];
+static jjbitVec24: &[i64] = &[0x1, 0x1ffffffffeff, 0x1f00, 0x0];
 
-static jjbitVec25: &[i64] = [0x800007ffffffffff, 0xffe1c0623c3f0000, 0xffffffff00004003, 0xf7ffffffffff20bf];
+static jjbitVec25: &[i64] = &[0x800007ffffffffff, 0xffe1c0623c3f0000, 0xffffffff00004003, 0xf7ffffffffff20bf];
 
-static jjbitVec26: &[i64] = [0xffffffffffffffff, 0xffffffff3d7f3dff, 0x7f3dffffffff3dff, 0xffffffffff7fff3d];
+static jjbitVec26: &[i64] = &[0xffffffffffffffff, 0xffffffff3d7f3dff, 0x7f3dffffffff3dff, 0xffffffffff7fff3d];
 
-static jjbitVec27: &[i64] = [0xffffffffff3dffff, 0x7ffffff, 0xffffffff0000ffff, 0x3f3fffffffffffff];
+static jjbitVec27: &[i64] = &[0xffffffffff3dffff, 0x7ffffff, 0xffffffff0000ffff, 0x3f3fffffffffffff];
 
-static jjbitVec28: &[i64] = [0xffffffffffffffff, 0xffff9fffffffffff, 0xffffffff07fffffe, 0x1ffc7ffffffffff];
+static jjbitVec28: &[i64] = &[0xffffffffffffffff, 0xffff9fffffffffff, 0xffffffff07fffffe, 0x1ffc7ffffffffff];
 
-static jjbitVec29: &[i64] = [0x3ffff0003dfff, 0x1dfff0003ffff, 0xfffffffffffff, 0x18800000];
+static jjbitVec29: &[i64] = &[0x3ffff0003dfff, 0x1dfff0003ffff, 0xfffffffffffff, 0x18800000];
 
-static jjbitVec30: &[i64] = [0xffffffff00000000, 0xffffffffffffff, 0xffff05ffffffff9f, 0x3fffffffffffff];
+static jjbitVec30: &[i64] = &[0xffffffff00000000, 0xffffffffffffff, 0xffff05ffffffff9f, 0x3fffffffffffff];
 
-static jjbitVec31: &[i64] = [0x7fffffff, 0x1f3fffffff0000, 0xffff0fffffffffff, 0x3ff];
+static jjbitVec31: &[i64] = &[0x7fffffff, 0x1f3fffffff0000, 0xffff0fffffffffff, 0x3ff];
 
-static jjbitVec32: &[i64] = [0xffffffff007fffff, 0x1fffff, 0x8000000000, 0x0];
+static jjbitVec32: &[i64] = &[0xffffffff007fffff, 0x1fffff, 0x8000000000, 0x0];
 
-static jjbitVec33: &[i64] = [0xfffffffffffe0, 0xfe0, 0xfc00c001fffffff8, 0x3fffffffff];
+static jjbitVec33: &[i64] = &[0xfffffffffffe0, 0xfe0, 0xfc00c001fffffff8, 0x3fffffffff];
 
-static jjbitVec34: &[i64] = [0xfffffffff, 0x3ffffffffc00e000, 0x1ff, 0x63de0000000000];
+static jjbitVec34: &[i64] = &[0xfffffffff, 0x3ffffffffc00e000, 0x1ff, 0x63de0000000000];
 
-static jjbitVec35: &[i64] = [0xffffffffffffffff, 0xffffffffffffffff, 0xffffffffffffffff, 0x0];
+static jjbitVec35: &[i64] = &[0xffffffffffffffff, 0xffffffffffffffff, 0xffffffffffffffff, 0x0];
 
-static jjbitVec36: &[i64] = [0xffffffff3f3fffff, 0x3fffffffaaff3f3f, 0x5fdfffffffffffff, 0x1fdc1fff0fcf1fdc];
+static jjbitVec36: &[i64] = &[0xffffffff3f3fffff, 0x3fffffffaaff3f3f, 0x5fdfffffffffffff, 0x1fdc1fff0fcf1fdc];
 
-static jjbitVec37: &[i64] = [0x8000000000000000, 0x8002000000100001, 0xffffffff1fff0000, 0x0];
+static jjbitVec37: &[i64] = &[0x8000000000000000, 0x8002000000100001, 0xffffffff1fff0000, 0x0];
 
-static jjbitVec38: &[i64] = [0xf3ffbd503e2ffc84, 0xffffffff000043e0, 0x1ff, 0x0];
+static jjbitVec38: &[i64] = &[0xf3ffbd503e2ffc84, 0xffffffff000043e0, 0x1ff, 0x0];
 
-static jjbitVec39: &[i64] = [0xffff7fffffffffff, 0xffffffff7fffffff, 0xffffffffffffffff, 0xc781fffffffff];
+static jjbitVec39: &[i64] = &[0xffff7fffffffffff, 0xffffffff7fffffff, 0xffffffffffffffff, 0xc781fffffffff];
 
-static jjbitVec40: &[i64] = [0xffff20bfffffffff, 0x80ffffffffff, 0x7f7f7f7f007fffff, 0x7f7f7f7f];
+static jjbitVec40: &[i64] = &[0xffff20bfffffffff, 0x80ffffffffff, 0x7f7f7f7f007fffff, 0x7f7f7f7f];
 
-static jjbitVec41: &[i64] = [0x800000000000, 0x0, 0x0, 0x0];
+static jjbitVec41: &[i64] = &[0x800000000000, 0x0, 0x0, 0x0];
 
-static jjbitVec42: &[i64] = [0x1f3e03fe000000e0, 0xfffffffffffffffe, 0xfffffffee07fffff, 0xf7ffffffffffffff];
+static jjbitVec42: &[i64] = &[0x1f3e03fe000000e0, 0xfffffffffffffffe, 0xfffffffee07fffff, 0xf7ffffffffffffff];
 
-static jjbitVec43: &[i64] = [0xfffe7fffffffffe0, 0xffffffffffffffff, 0x7ffffff00007fff, 0xffff000000000000];
+static jjbitVec43: &[i64] = &[0xfffe7fffffffffe0, 0xffffffffffffffff, 0x7ffffff00007fff, 0xffff000000000000];
 
-static jjbitVec44: &[i64] = [0xffffffffffffffff, 0xffffffffffffffff, 0x3fffffffffffff, 0x0];
+static jjbitVec44: &[i64] = &[0xffffffffffffffff, 0xffffffffffffffff, 0x3fffffffffffff, 0x0];
 
-static jjbitVec45: &[i64] = [0xffffffffffffffff, 0xffffffffffffffff, 0xffffffffffffffff, 0x7ffffffffff];
+static jjbitVec45: &[i64] = &[0xffffffffffffffff, 0xffffffffffffffff, 0xffffffffffffffff, 0x7ffffffffff];
 
-static jjbitVec46: &[i64] = [0xffffffffffffffff, 0xffffffffffffffff, 0x1fff, 0x3fffffffffff0000];
+static jjbitVec46: &[i64] = &[0xffffffffffffffff, 0xffffffffffffffff, 0x1fff, 0x3fffffffffff0000];
 
-static jjbitVec47: &[i64] = [0xc00ffff1fff, 0x80007fffffffffff, 0xffffffff3fffffff, 0xffffffffffff];
+static jjbitVec47: &[i64] = &[0xc00ffff1fff, 0x80007fffffffffff, 0xffffffff3fffffff, 0xffffffffffff];
 
-static jjbitVec48: &[i64] = [0xfffffffcff800000, 0xffffffffffffffff, 0xff7ffffffff9ff, 0xff80000000000000];
+static jjbitVec48: &[i64] = &[0xfffffffcff800000, 0xffffffffffffffff, 0xff7ffffffff9ff, 0xff80000000000000];
 
-static jjbitVec49: &[i64] = [0x1000007fffff7bb, 0xfffffffffffff, 0xffffffffffffc, 0x28fc000000000000];
+static jjbitVec49: &[i64] = &[0x1000007fffff7bb, 0xfffffffffffff, 0xffffffffffffc, 0x28fc000000000000];
 
-static jjbitVec50: &[i64] = [0xffff003ffffffc00, 0x1fffffff0000007f, 0x7fffffffffff0, 0x7c00ffdf00008000];
+static jjbitVec50: &[i64] = &[0xffff003ffffffc00, 0x1fffffff0000007f, 0x7fffffffffff0, 0x7c00ffdf00008000];
 
-static jjbitVec51: &[i64] = [0x1ffffffffff, 0xc47fffff00000ff7, 0x3e62ffffffffffff, 0x1c07ff38000005];
+static jjbitVec51: &[i64] = &[0x1ffffffffff, 0xc47fffff00000ff7, 0x3e62ffffffffffff, 0x1c07ff38000005];
 
-static jjbitVec52: &[i64] = [0xffff7f7f007e7e7e, 0xffff003ff7ffffff, 0xffffffffffffffff, 0x7ffffffff];
+static jjbitVec52: &[i64] = &[0xffff7f7f007e7e7e, 0xffff003ff7ffffff, 0xffffffffffffffff, 0x7ffffffff];
 
-static jjbitVec53: &[i64] = [0xffffffffffffffff, 0xffffffffffffffff, 0xffff000fffffffff, 0xffffffffffff87f];
+static jjbitVec53: &[i64] = &[0xffffffffffffffff, 0xffffffffffffffff, 0xffff000fffffffff, 0xffffffffffff87f];
 
-static jjbitVec54: &[i64] = [0xffffffffffffffff, 0xffff3fffffffffff, 0xffffffffffffffff, 0x3ffffff];
+static jjbitVec54: &[i64] = &[0xffffffffffffffff, 0xffff3fffffffffff, 0xffffffffffffffff, 0x3ffffff];
 
-static jjbitVec55: &[i64] = [0x5f7ffdffa0f8007f, 0xffffffffffffffdb, 0x3ffffffffffff, 0xfffffffffff80000];
+static jjbitVec55: &[i64] = &[0x5f7ffdffa0f8007f, 0xffffffffffffffdb, 0x3ffffffffffff, 0xfffffffffff80000];
 
-static jjbitVec56: &[i64] = [0x3fffffffffffffff, 0xffffffffffff0000, 0xfffffffffffcffff, 0x1fff0000000000ff];
+static jjbitVec56: &[i64] = &[0x3fffffffffffffff, 0xffffffffffff0000, 0xfffffffffffcffff, 0x1fff0000000000ff];
 
-static jjbitVec57: &[i64] = [0x18000000000000, 0xffdf02000000e000, 0xffffffffffffffff, 0x1fffffffffffffff];
+static jjbitVec57: &[i64] = &[0x18000000000000, 0xffdf02000000e000, 0xffffffffffffffff, 0x1fffffffffffffff];
 
-static jjbitVec58: &[i64] = [0x87fffffe00000010, 0xffffffc007fffffe, 0x7fffffffffffffff, 0x631cfcfcfc];
+static jjbitVec58: &[i64] = &[0x87fffffe00000010, 0xffffffc007fffffe, 0x7fffffffffffffff, 0x631cfcfcfc];
 
-static jjbitVec59: &[i64] = [0x0, 0x0, 0x420243cffffffff, 0xff7fffffff7fffff];
+static jjbitVec59: &[i64] = &[0x0, 0x0, 0x420243cffffffff, 0xff7fffffff7fffff];
 
-static jjbitVec60: &[i64] = [0xffffffffffffffff, 0xbcdfffffffffffff, 0xfffffffbffffd740, 0xffbfffffffffffff];
+static jjbitVec60: &[i64] = &[0xffffffffffffffff, 0xbcdfffffffffffff, 0xfffffffbffffd740, 0xffbfffffffffffff];
 
-static jjbitVec61: &[i64] = [0xffffffffffffffff, 0xffffffffffffffff, 0xfffffffffffffcfb, 0xffffffffffffffff];
+static jjbitVec61: &[i64] = &[0xffffffffffffffff, 0xffffffffffffffff, 0xfffffffffffffcfb, 0xffffffffffffffff];
 
-static jjbitVec62: &[i64] = [0xfffeffffffffffff, 0xfffffffe027fffff, 0xbffffffffffe80ff, 0x707ffffff00b6];
+static jjbitVec62: &[i64] = &[0xfffeffffffffffff, 0xfffffffe027fffff, 0xbffffffffffe80ff, 0x707ffffff00b6];
 
-static jjbitVec63: &[i64] = [0xffffffff17ff083f, 0xffffc3ffffffffff, 0xffffffffffffffff, 0x9ffffdffbfefffff];
+static jjbitVec63: &[i64] = &[0xffffffff17ff083f, 0xffffc3ffffffffff, 0xffffffffffffffff, 0x9ffffdffbfefffff];
 
-static jjbitVec64: &[i64] = [0xffffffffffff8000, 0xffffffffffffe7ff, 0x3ffffffffffff, 0x43fffffffffffff];
+static jjbitVec64: &[i64] = &[0xffffffffffff8000, 0xffffffffffffe7ff, 0x3ffffffffffff, 0x43fffffffffffff];
 
-static jjbitVec65: &[i64] = [0x3fffffffffff, 0x7ff0fffffff, 0x3fdfffff00000000, 0xfffffffffff00000];
+static jjbitVec65: &[i64] = &[0x3fffffffffff, 0x7ff0fffffff, 0x3fdfffff00000000, 0xfffffffffff00000];
 
-static jjbitVec66: &[i64] = [0xffffffffffffffff, 0xfffeffcfffffffff, 0xf3c5fdfffff99fef, 0x180fffcfb080799f];
+static jjbitVec66: &[i64] = &[0xffffffffffffffff, 0xfffeffcfffffffff, 0xf3c5fdfffff99fef, 0x180fffcfb080799f];
 
-static jjbitVec67: &[i64] = [0xd36dfdfffff987ee, 0x3fffc05e023987, 0xf3edfdfffffbbfee, 0xfe02ffcf00013bbf];
+static jjbitVec67: &[i64] = &[0xd36dfdfffff987ee, 0x3fffc05e023987, 0xf3edfdfffffbbfee, 0xfe02ffcf00013bbf];
 
-static jjbitVec68: &[i64] = [0xf3edfdfffff99fee, 0x2ffcfb0c0399f, 0xc3ffc718d63dc7ec, 0x200ffc000813dc7];
+static jjbitVec68: &[i64] = &[0xf3edfdfffff99fee, 0x2ffcfb0c0399f, 0xc3ffc718d63dc7ec, 0x200ffc000813dc7];
 
-static jjbitVec69: &[i64] = [0xe3fffdfffffddfef, 0xffcf07603ddf, 0xf3effdfffffddfef, 0x6ffcf40603ddf];
+static jjbitVec69: &[i64] = &[0xe3fffdfffffddfef, 0xffcf07603ddf, 0xf3effdfffffddfef, 0x6ffcf40603ddf];
 
-static jjbitVec70: &[i64] = [0xfffffffffffddfef, 0xfc00ffcf80f07ddf, 0x2ffbfffffc7fffec, 0xcffc0ff5f847f];
+static jjbitVec70: &[i64] = &[0xfffffffffffddfef, 0xfc00ffcf80f07ddf, 0x2ffbfffffc7fffec, 0xcffc0ff5f847f];
 
-static jjbitVec71: &[i64] = [0x87fffffffffffffe, 0x3ff7fff, 0x3bffecaefef02596, 0xf3ff3f5f];
+static jjbitVec71: &[i64] = &[0x87fffffffffffffe, 0x3ff7fff, 0x3bffecaefef02596, 0xf3ff3f5f];
 
-static jjbitVec72: &[i64] = [0xc2a003ff03000001, 0xfffe1ffffffffeff, 0x1ffffffffeffffdf, 0x40];
+static jjbitVec72: &[i64] = &[0xc2a003ff03000001, 0xfffe1ffffffffeff, 0x1ffffffffeffffdf, 0x40];
 
-static jjbitVec73: &[i64] = [0xffffffffffffffff, 0xffffffffffff03ff, 0xffffffff3fffffff, 0xf7ffffffffff20bf];
+static jjbitVec73: &[i64] = &[0xffffffffffffffff, 0xffffffffffff03ff, 0xffffffff3fffffff, 0xf7ffffffffff20bf];
 
-static jjbitVec74: &[i64] = [0xffffffffff3dffff, 0xe7ffffff, 0xffffffff0000ffff, 0x3f3fffffffffffff];
+static jjbitVec74: &[i64] = &[0xffffffffff3dffff, 0xe7ffffff, 0xffffffff0000ffff, 0x3f3fffffffffffff];
 
-static jjbitVec75: &[i64] = [0x1fffff001fdfff, 0xddfff000fffff, 0xffffffffffffffff, 0x3ff388fffff];
+static jjbitVec75: &[i64] = &[0x1fffff001fdfff, 0xddfff000fffff, 0xffffffffffffffff, 0x3ff388fffff];
 
-static jjbitVec76: &[i64] = [0xffffffff03ff7800, 0xffffffffffffff, 0xffff07ffffffffff, 0x3fffffffffffff];
+static jjbitVec76: &[i64] = &[0xffffffff03ff7800, 0xffffffffffffff, 0xffff07ffffffffff, 0x3fffffffffffff];
 
-static jjbitVec77: &[i64] = [0xfff0fff7fffffff, 0x1f3fffffffffc0, 0xffff0fffffffffff, 0x3ff03ff];
+static jjbitVec77: &[i64] = &[0xfff0fff7fffffff, 0x1f3fffffffffc0, 0xffff0fffffffffff, 0x3ff03ff];
 
-static jjbitVec78: &[i64] = [0xffffffff0fffffff, 0x9fffffff7fffffff, 0x3fff008003ff03ff, 0x0];
+static jjbitVec78: &[i64] = &[0xffffffff0fffffff, 0x9fffffff7fffffff, 0x3fff008003ff03ff, 0x0];
 
-static jjbitVec79: &[i64] = [0xffffffffffffffff, 0xff80003ff0fff, 0xffffffffffffffff, 0xfffffffffffff];
+static jjbitVec79: &[i64] = &[0xffffffffffffffff, 0xff80003ff0fff, 0xffffffffffffffff, 0xfffffffffffff];
 
-static jjbitVec80: &[i64] = [0xffffffffffffff, 0x3fffffffffffe3ff, 0x1ff, 0x3fffffffff70000];
+static jjbitVec80: &[i64] = &[0xffffffffffffff, 0x3fffffffffffe3ff, 0x1ff, 0x3fffffffff70000];
 
-static jjbitVec81: &[i64] = [0xffffffffffffffff, 0xffffffffffffffff, 0xffffffffffffffff, 0xfbffffffffffffff];
+static jjbitVec81: &[i64] = &[0xffffffffffffffff, 0xffffffffffffffff, 0xffffffffffffffff, 0xfbffffffffffffff];
 
-static jjbitVec82: &[i64] = [0x80007c000000f800, 0x8002ffdf00100001, 0xffffffff1fff0000, 0x1ffe21fff0000];
+static jjbitVec82: &[i64] = &[0x80007c000000f800, 0x8002ffdf00100001, 0xffffffff1fff0000, 0x1ffe21fff0000];
 
-static jjbitVec83: &[i64] = [0xffff7fffffffffff, 0xffffffff7fffffff, 0xffffffffffffffff, 0xff81fffffffff];
+static jjbitVec83: &[i64] = &[0xffff7fffffffffff, 0xffffffff7fffffff, 0xffffffffffffffff, 0xff81fffffffff];
 
-static jjbitVec84: &[i64] = [0xffff20bfffffffff, 0x800080ffffffffff, 0x7f7f7f7f007fffff, 0xffffffff7f7f7f7f];
+static jjbitVec84: &[i64] = &[0xffff20bfffffffff, 0x800080ffffffffff, 0x7f7f7f7f007fffff, 0xffffffff7f7f7f7f];
 
-static jjbitVec85: &[i64] = [0x1f3efffe000000e0, 0xfffffffffffffffe, 0xfffffffee67fffff, 0xf7ffffffffffffff];
+static jjbitVec85: &[i64] = &[0x1f3efffe000000e0, 0xfffffffffffffffe, 0xfffffffee67fffff, 0xf7ffffffffffffff];
 
-static jjbitVec86: &[i64] = [0xfffffff1fff, 0xbff0ffffffffffff, 0xffffffffffffffff, 0x3ffffffffffff];
+static jjbitVec86: &[i64] = &[0xfffffff1fff, 0xbff0ffffffffffff, 0xffffffffffffffff, 0x3ffffffffffff];
 
-static jjbitVec87: &[i64] = [0x10000ffffffffff, 0xfffffffffffff, 0xffffffffffffffff, 0x28ffffff03ff003f];
+static jjbitVec87: &[i64] = &[0x10000ffffffffff, 0xfffffffffffff, 0xffffffffffffffff, 0x28ffffff03ff003f];
 
-static jjbitVec88: &[i64] = [0xffff3fffffffffff, 0x1fffffff000fffff, 0xffffffffffffffff, 0x7fffffff03ff8001];
+static jjbitVec88: &[i64] = &[0xffff3fffffffffff, 0x1fffffff000fffff, 0xffffffffffffffff, 0x7fffffff03ff8001];
 
-static jjbitVec89: &[i64] = [0x7fffffffffffff, 0xfc7fffff03ff3fff, 0xffffffffffffffff, 0x7cffff38000007];
+static jjbitVec89: &[i64] = &[0x7fffffffffffff, 0xfc7fffff03ff3fff, 0xffffffffffffffff, 0x7cffff38000007];
 
-static jjbitVec90: &[i64] = [0xffff7f7f007e7e7e, 0xffff003ff7ffffff, 0xffffffffffffffff, 0x3ff37ffffffffff];
+static jjbitVec90: &[i64] = &[0xffff7f7f007e7e7e, 0xffff003ff7ffffff, 0xffffffffffffffff, 0x3ff37ffffffffff];
 
-static jjbitVec91: &[i64] = [0x5f7ffdffe0f8007f, 0xffffffffffffffdb, 0x3ffffffffffff, 0xfffffffffff80000];
+static jjbitVec91: &[i64] = &[0x5f7ffdffe0f8007f, 0xffffffffffffffdb, 0x3ffffffffffff, 0xfffffffffff80000];
 
-static jjbitVec92: &[i64] = [0x18ffff0000ffff, 0xffdf02000000e000, 0xffffffffffffffff, 0x9fffffffffffffff];
+static jjbitVec92: &[i64] = &[0x18ffff0000ffff, 0xffdf02000000e000, 0xffffffffffffffff, 0x9fffffffffffffff];
 
-static jjbitVec93: &[i64] = [0x87fffffe03ff0010, 0xffffffc007fffffe, 0x7fffffffffffffff, 0xe0000631cfcfcfc];
+static jjbitVec93: &[i64] = &[0x87fffffe03ff0010, 0xffffffc007fffffe, 0x7fffffffffffffff, 0xe0000631cfcfcfc];
 
-pub static jjstrLiteralImages: &[java::lang::String] = ["", null, null, null, null, null, null, null, null, null, null, "\141\142\163\164\162\141\143\164", "\141\163\163\145\162\164", "\142\157\157\154\145\141\156", "\142\162\145\141\153", "\142\171\164\145", "\143\141\163\145", "\143\141\164\143\150", "\143\150\141\162", "\143\154\141\163\163", "\143\157\156\163\164", "\143\157\156\164\151\156\165\145", "\144\145\146\141\165\154\164", "\144\157", "\144\157\165\142\154\145", "\145\154\163\145", "\145\156\165\155", "\145\170\164\145\156\144\163", "\146\141\154\163\145", "\146\151\156\141\154", "\146\151\156\141\154\154\171", "\146\154\157\141\164", "\146\157\162", "\147\157\164\157", "\151\146", "\151\155\160\154\145\155\145\156\164\163", "\151\155\160\157\162\164", "\151\156\163\164\141\156\143\145\157\146", "\151\156\164", "\151\156\164\145\162\146\141\143\145", "\154\157\156\147", "\156\141\164\151\166\145", "\156\145\167", "\156\157\156\55\163\145\141\154\145\144", "\156\165\154\154", "\160\141\143\153\141\147\145", "\160\145\162\155\151\164\163", "\160\162\151\166\141\164\145", "\160\162\157\164\145\143\164\145\144", "\160\165\142\154\151\143", "\162\145\143\157\162\144", "\162\145\164\165\162\156", "\163\145\141\154\145\144", "\163\150\157\162\164", "\163\164\141\164\151\143", "\163\164\162\151\143\164\146\160", "\163\165\160\145\162", "\163\167\151\164\143\150", "\163\171\156\143\150\162\157\156\151\172\145\144", "\164\150\151\163", "\164\150\162\157\167", "\164\150\162\157\167\163", "\164\162\141\156\163\151\145\156\164", "\164\162\165\145", "\164\162\171", "\166\157\151\144", "\166\157\154\141\164\151\154\145", "\167\150\151\154\145", "\171\151\145\154\144", "\162\145\161\165\151\162\145\163", "\164\157", "\167\151\164\150", "\157\160\145\156", "\157\160\145\156\163", "\165\163\145\163", "\155\157\144\165\154\145", "\145\170\160\157\162\164\163", "\160\162\157\166\151\144\145\163", "\164\162\141\156\163\151\164\151\166\145", "\167\150\145\156", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "\50", "\51", "\173", "\175", "\133", "\135", "\73", "\54", "\56", "\56\56\56", "\100", "\72\72", "\75", "\74", "\41", "\176", "\77", "\72", "\55\76", "\75\75", "\76\75", "\74\75", "\41\75", "\46\46", "\174\174", "\53\53", "\55\55", "\53", "\55", "\52", "\57", "\46", "\174", "\136", "\45", "\74\74", "\53\75", "\55\75", "\52\75", "\57\75", "\46\75", "\174\75", "\136\75", "\45\75", "\74\74\75", "\76\76\75", "\76\76\76\75", "\76\76\76", "\76\76", "\76", "\32", "\137"];
+pub static jjstrLiteralImages: &[java::lang::String] = &["", null, null, null, null, null, null, null, null, null, null, "\141\142\163\164\162\141\143\164", "\141\163\163\145\162\164", "\142\157\157\154\145\141\156", "\142\162\145\141\153", "\142\171\164\145", "\143\141\163\145", "\143\141\164\143\150", "\143\150\141\162", "\143\154\141\163\163", "\143\157\156\163\164", "\143\157\156\164\151\156\165\145", "\144\145\146\141\165\154\164", "\144\157", "\144\157\165\142\154\145", "\145\154\163\145", "\145\156\165\155", "\145\170\164\145\156\144\163", "\146\141\154\163\145", "\146\151\156\141\154", "\146\151\156\141\154\154\171", "\146\154\157\141\164", "\146\157\162", "\147\157\164\157", "\151\146", "\151\155\160\154\145\155\145\156\164\163", "\151\155\160\157\162\164", "\151\156\163\164\141\156\143\145\157\146", "\151\156\164", "\151\156\164\145\162\146\141\143\145", "\154\157\156\147", "\156\141\164\151\166\145", "\156\145\167", "\156\157\156\55\163\145\141\154\145\144", "\156\165\154\154", "\160\141\143\153\141\147\145", "\160\145\162\155\151\164\163", "\160\162\151\166\141\164\145", "\160\162\157\164\145\143\164\145\144", "\160\165\142\154\151\143", "\162\145\143\157\162\144", "\162\145\164\165\162\156", "\163\145\141\154\145\144", "\163\150\157\162\164", "\163\164\141\164\151\143", "\163\164\162\151\143\164\146\160", "\163\165\160\145\162", "\163\167\151\164\143\150", "\163\171\156\143\150\162\157\156\151\172\145\144", "\164\150\151\163", "\164\150\162\157\167", "\164\150\162\157\167\163", "\164\162\141\156\163\151\145\156\164", "\164\162\165\145", "\164\162\171", "\166\157\151\144", "\166\157\154\141\164\151\154\145", "\167\150\151\154\145", "\171\151\145\154\144", "\162\145\161\165\151\162\145\163", "\164\157", "\167\151\164\150", "\157\160\145\156", "\157\160\145\156\163", "\165\163\145\163", "\155\157\144\165\154\145", "\145\170\160\157\162\164\163", "\160\162\157\166\151\144\145\163", "\164\162\141\156\163\151\164\151\166\145", "\167\150\145\156", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "\50", "\51", "\173", "\175", "\133", "\135", "\73", "\54", "\56", "\56\56\56", "\100", "\72\72", "\75", "\74", "\41", "\176", "\77", "\72", "\55\76", "\75\75", "\76\75", "\74\75", "\41\75", "\46\46", "\174\174", "\53\53", "\55\55", "\53", "\55", "\52", "\57", "\46", "\174", "\136", "\45", "\74\74", "\53\75", "\55\75", "\52\75", "\57\75", "\46\75", "\174\75", "\136\75", "\45\75", "\74\74\75", "\76\76\75", "\76\76\76\75", "\76\76\76", "\76\76", "\76", "\32", "\137"];
 
-static jjnextStates: &[i32] = [39, 40, 47, 48, 81, 82, 83, 84, 85, 86, 87, 88, 10, 94, 95, 96, 102, 103, 104, 75, 79, 13, 15, 21, 115, 119, 122, 126, 130, 133, 137, 150, 3, 4, 5, 10, 8, 10, 11, 7, 8, 10, 11, 39, 40, 50, 47, 48, 91, 10, 93, 90, 91, 10, 93, 99, 10, 101, 98, 99, 10, 101, 105, 108, 10, 106, 107, 108, 10, 111, 10, 113, 110, 111, 10, 113, 117, 118, 83, 120, 121, 83, 124, 125, 83, 139, 140, 141, 143, 144, 145, 148, 149, 10, 152, 153, 154, 155, 158, 159, 10, 41, 49, 51, 3, 4, 6, 7, 8, 9, 16, 17, 19, 32, 33, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 94, 95, 97, 98, 99, 100, 102, 103, 106, 107, 109, 110, 111, 112, 120, 121, 124, 125, 131, 132, 135, 136, 146, 147, 148, 149, 156, 157, 158, 159];
+static jjnextStates: &[i32] = &[39, 40, 47, 48, 81, 82, 83, 84, 85, 86, 87, 88, 10, 94, 95, 96, 102, 103, 104, 75, 79, 13, 15, 21, 115, 119, 122, 126, 130, 133, 137, 150, 3, 4, 5, 10, 8, 10, 11, 7, 8, 10, 11, 39, 40, 50, 47, 48, 91, 10, 93, 90, 91, 10, 93, 99, 10, 101, 98, 99, 10, 101, 105, 108, 10, 106, 107, 108, 10, 111, 10, 113, 110, 111, 10, 113, 117, 118, 83, 120, 121, 83, 124, 125, 83, 139, 140, 141, 143, 144, 145, 148, 149, 10, 152, 153, 154, 155, 158, 159, 10, 41, 49, 51, 3, 4, 6, 7, 8, 9, 16, 17, 19, 32, 33, 81, 82, 84, 85, 86, 87, 89, 90, 91, 92, 94, 95, 97, 98, 99, 100, 102, 103, 106, 107, 109, 110, 111, 112, 120, 121, 124, 125, 131, 132, 135, 136, 146, 147, 148, 149, 156, 157, 158, 159];
 
-pub static lexStateNames: &[java::lang::String] = ["DEFAULT", "IN_JAVADOC_COMMENT", "IN_MULTI_LINE_COMMENT", "IN_TEXT_BLOCK"];
+pub static lexStateNames: &[java::lang::String] = &["DEFAULT", "IN_JAVADOC_COMMENT", "IN_MULTI_LINE_COMMENT", "IN_TEXT_BLOCK"];
 
-pub static jjnewLexState: &[i32] = [-1, -1, -1, -1, -1, -1, 1, 2, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1];
+pub static jjnewLexState: &[i32] = &[-1, -1, -1, -1, -1, -1, 1, 2, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1];
 
-static jjtoToken: &[i64] = [0xfffffffffffff801, 0xffffffe56043ffff, 0x1ffffff];
+static jjtoToken: &[i64] = &[0xfffffffffffff801, 0xffffffe56043ffff, 0x1ffffff];
 
-static jjtoSkip: &[i64] = [0x33e, 0x0, 0x0];
+static jjtoSkip: &[i64] = &[0x33e, 0x0, 0x0];
 
-static jjtoSpecial: &[i64] = [0x33e, 0x0, 0x0];
+static jjtoSpecial: &[i64] = &[0x33e, 0x0, 0x0];
 
-static jjtoMore: &[i64] = [0x4c0, 0x280000000, 0x0];
+static jjtoMore: &[i64] = &[0x4c0, 0x280000000, 0x0];

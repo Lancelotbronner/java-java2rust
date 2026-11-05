@@ -1,34 +1,6 @@
 # Next Tasks
 
 
-## Bug: An array value is printed by value where the model declares a slice
-
-An array member prints as a slice (`int[] p` -> `p: &[i32]`, the `T[]` -> `&[T]` mapping), but an array **value** prints
-bare, so no site that passes one compiles: measured `fn f(p: &[i32]) { }` with `f([1, 2]);` ->
-`error[E0308]: mismatched types … expected `&[i32]`, found `[{integer}; 2]``. The array-creation fix (the previous
-commit) is what put those values into argument, return and assignment positions for the first time: 97 of the 129 inserted
-lines in that 30-file `.rs` diff carry one (mostly `ArrayUtils::set_all([None; array.length], …)`).
-
-
-- A `[T; _]` **type** is real Rust (an inferrable array length): `let b: [i32; _] = [1, 2];` compiles and so does
-  `let s: [i32; 3] = [0; 3]; f(&s);`. D4’s sizes are not the blocker; the missing `&` on the value is.
-- A length that is not a constant cannot print at all: `new int[str.length()]` -> `[None; str.length()]`, and rustc
-  says `error[E0435]: attempt to use a non-constant value in a constant` (measured with `let n: usize = 3; let a: [i32; n] = [0; n];`).
-  708 such occurrences in 5 files (`picocli/command_line.rs`, `commons_lang3/string_utils.rs`, `text/str_builder.rs`,
-  `time/calendar_utils.rs`, `java_java2rust/cli/test_parser.rs`), counted with
-  `grep -rhoE '\[[^];]{1,60}; [a-z_][a-z_:.(0-9)*\]'` — a runtime size in a fixed-length bracket.
-- Element types wrap inconsistently: only `visit(ArrayCreationExpr)` wraps a reference element in `Option<…>` (51
-  `[Option<` occurrences in the corpus), so `String[] s = {"a"}` prints `let s: [String; _] = ["a"];` while
-  `String[] s = new String[1]` prints `let s: [Option<String>; 1] = [None; 1];` — one declared type, two element
-  types; `visit(ArrayType)` and `TypeMapper` never wrap.
-- Settle the design before coding: keep `&[T]` members and print `&[1, 2]` / a `Vec`-ish form for runtime lengths,
-  or make the model declare `[T; N]` (by reference) wherever Java had an array. Pin the shapes **with `rustc`**: `cli.Main
-  tests tests` parses all of these forms — rustfmt accepted the old `[i32; ]`, which is how the previous item’s damage
-  survived it.
-
-Suspected sites: `RustVisitor.visit(ArrayCreationExpr)` / `visit(ArrayInitializerExpr)` (value form), `TypeMapper.describe`
-(`&[T]` member form). stderr.log: 0 lines name `ArrayCreation` or `ArrayInitializer`.
-
 ## Bug: Static initializer blocks print as live raw Java
 
 19 `init {` blocks in 15 files, and their bodies are untranspiled Java (19 live `new X()` inside them).
@@ -355,3 +327,33 @@ imports resolved while `Cannot resolve this call of` moved +1 to 1,007, inside t
   is commented out (it is the one `no package picocli…` line left of the 94). Printing it as
   `use …::command_line::Model::*;` is the obvious shape; whether a class may be a wildcard
   namespace at all is a design question, hence this note rather than a fix.
+## Finding: an array value prints a reference where the model declares a slice
+
+The fix moved the `&` onto the printing site rather than `getArrayDeclaration`, because the model's
+declared type is what rustc checks: `m3(&[1, 2])` is accepted for `fn m3(v: &[i32])` while a bare value is
+`error[E0308]: expected &[i32], found [{integer}; 2]`. `RustVisitor.sliceSite` is set by `printArguments`, by a
+`return` from a member whose printed return type starts `&[` (`sliceReturn`), by an assignment to a slice-typed
+field (`sliceTarget`, resolving the target's `ResolvedValueDeclaration`), and — through the new
+`JavaTranspiler.describe(expr, sliceSite)` — by a static initializer (`StaticInfo.analyze`) and a constructor
+struct-literal entry (`FieldInfo.defaultValue`, which reads its own type because fields are analyzed after a
+constructor renders). Measured afterwards: 134 of the 179 array-typed statics gained the reference (0 bare values
+left), 22 argument positions, 10 `self.field = &[…]` and 11 `return &[…]` print one, 49 lines carry nested
+`&[&[…]]`, and no `let` binding or `for` iterable gained one; `stderr.log` 1,434 → 1,433 with 38 `.rs` files differing
+(584 insertions / 501 deletions, 343 lines gaining exactly one value reference and 153 that already had `&[` in
+their declared type).
+
+- **A named array variable at a `&[T]` parameter still needs `&a`.** A local prints D4's `[T; _] = [ … ]` and
+  passing it bare is the same E0308; pinned as `ArrayTest.cannotConvertAnArrayVariableAtASliceSite` instead of fixed,
+  because the coercion depends on the local's declared shape — a lookup of the argument's own binding, not the
+  context the value sites read.
+- **Field and return slice sites are pinned from the transpiler, never compiled.** A struct field declared `&[T]`
+  is rejected outright (`error[E0106]: missing lifetime specifier`), so nothing in the `&[T]`-field model can be
+  rustc-checked until lifetimes (or `Vec`/`span` shapes) are settled; that is why this fix's evidence is the call-argument
+  and static shapes only.
+- **A multi-dimensional default value has no accepted repeat form.** `new int[2][3]` at a slice site wants
+  `&[[0; 3]; 2]`; rustc rejects that and its own suggestion, accepting only the spelled `&[&[0; 3], &[0; 3]]`. The
+  corpus has 0 such sites (all 49 constant-size repeats are locals or fields), so `visit(ArrayCreationExpr)` puts
+  `&` on the level that carries the size and leaves the shape open.
+- Unrelated array gaps this touched but did not change: non-constant lengths in a repeat (`error[E0435]`), and the
+  element-wrap inconsistency — only a local wraps reference elements in `Option<…>`, so a local's element type differs
+  from the field/argument type the same value is passed to.

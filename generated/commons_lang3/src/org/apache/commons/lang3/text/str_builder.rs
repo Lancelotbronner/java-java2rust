@@ -88,7 +88,7 @@ impl StrBuilder {
 		if initial_capacity <= 0 {
 			initial_capacity = self_.CAPACITY;
 		}
-		self_.buffer = [None; initial_capacity];
+		self_.buffer = &[None; initial_capacity];
 		self_
 	}
 
@@ -101,9 +101,9 @@ impl StrBuilder {
 		};
 
 		if str == null {
-			self_.buffer = [None; self_.CAPACITY];
+			self_.buffer = &[None; self_.CAPACITY];
 		} else {
-			self_.buffer = [None; str.length() + self_.CAPACITY];
+			self_.buffer = &[None; str.length() + self_.CAPACITY];
 			self_.append(str);
 		}
 		self_

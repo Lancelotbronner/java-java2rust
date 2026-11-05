@@ -1443,7 +1443,7 @@ impl DateUtils {
 	}
 }
 
-static fields: &[&[i32]] = [[Calendar::MILLISECOND], [Calendar::SECOND], [Calendar::MINUTE], [Calendar::HOUR_OF_DAY, Calendar::HOUR], [Calendar::DATE, Calendar::DAY_OF_MONTH, Calendar::AM_PM], [Calendar::MONTH, SEMI_MONTH], [Calendar::YEAR], [Calendar::ERA]];
+static fields: &[&[i32]] = &[&[Calendar::MILLISECOND], &[Calendar::SECOND], &[Calendar::MINUTE], &[Calendar::HOUR_OF_DAY, Calendar::HOUR], &[Calendar::DATE, Calendar::DAY_OF_MONTH, Calendar::AM_PM], &[Calendar::MONTH, SEMI_MONTH], &[Calendar::YEAR], &[Calendar::ERA]];
 
 /// Date iterator.
 struct DateIterator {

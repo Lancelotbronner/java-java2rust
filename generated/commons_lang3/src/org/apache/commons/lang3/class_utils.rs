@@ -1158,7 +1158,7 @@ impl ClassUtils {
 		if classes.length == 0 {
 			return classes;
 		}
-		return ArrayUtils::set_all([None; classes.length], |i| crate::org::apache::commons::lang3::class_utils::ClassUtils::primitive_to_wrapper(classes[i]));
+		return ArrayUtils::set_all(&[None; classes.length], |i| crate::org::apache::commons::lang3::class_utils::ClassUtils::primitive_to_wrapper(classes[i]));
 	}
 
 	/// Converts the specified primitive Class object to its corresponding wrapper Class object.
@@ -1212,7 +1212,7 @@ impl ClassUtils {
 		if array.length == 0 {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_CLASS_ARRAY;
 		}
-		return ArrayUtils::set_all([None; array.length], |i| if array[i] == null { null } else { array[i].getClass() });
+		return ArrayUtils::set_all(&[None; array.length], |i| if array[i] == null { null } else { array[i].getClass() });
 	}
 
 	/// Decides if the part that was just copied to its destination location in the work array can be kept as it was copied
@@ -1252,7 +1252,7 @@ impl ClassUtils {
 		if classes.length == 0 {
 			return classes;
 		}
-		return ArrayUtils::set_all([None; classes.length], |i| crate::org::apache::commons::lang3::class_utils::ClassUtils::wrapper_to_primitive(classes[i]));
+		return ArrayUtils::set_all(&[None; classes.length], |i| crate::org::apache::commons::lang3::class_utils::ClassUtils::wrapper_to_primitive(classes[i]));
 	}
 
 	/// Converts the specified wrapper class to its corresponding primitive class.

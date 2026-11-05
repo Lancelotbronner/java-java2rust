@@ -899,7 +899,7 @@ impl crate::com::github::javaparser::ast::validator::language_level_validations:
 	fn remove_modifier_from_array(&self, m: &Keyword, allowed_modifiers: &mut [Keyword]) -> &[Keyword] {
 		/* final */ let new_modifiers: List = ArrayList::new(&java::util::Arrays::asList(allowed_modifiers));
 		new_modifiers.remove(m);
-		allowed_modifiers = new_modifiers.toArray([None; 0]);
+		allowed_modifiers = new_modifiers.toArray(&[None; 0]);
 		return allowed_modifiers;
 	}
 	fn array_contains(&self, items: &[java::lang::Object], search_item: &java::lang::Object) -> bool {
@@ -931,9 +931,9 @@ impl ModifierValidator {
 	pub fn new(has_strictfp: bool, has_default_and_static_interface_methods: bool, has_private_interface_methods: bool) -> crate::com::github::javaparser::ast::validator::language_level_validations::chunks::modifier_validator::ModifierValidator {
 		let mut self_ = ModifierValidator {
 			base: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator::new(),
-			interface_with_nothing_special: [Keyword::Public, Keyword::Protected, Keyword::Abstract, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp],
-			interface_with_static_and_default: [Keyword::Public, Keyword::Protected, Keyword::Abstract, Keyword::Static, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp, Keyword::Default],
-			interface_with_static_and_default_and_private: [Keyword::Public, Keyword::Protected, Keyword::Private, Keyword::Abstract, Keyword::Static, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp, Keyword::Default],
+			interface_with_nothing_special: &[Keyword::Public, Keyword::Protected, Keyword::Abstract, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp],
+			interface_with_static_and_default: &[Keyword::Public, Keyword::Protected, Keyword::Abstract, Keyword::Static, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp, Keyword::Default],
+			interface_with_static_and_default_and_private: &[Keyword::Public, Keyword::Protected, Keyword::Private, Keyword::Abstract, Keyword::Static, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp, Keyword::Default],
 			has_strictfp: false,
 			has_default_and_static_interface_methods: false,
 			has_private_interface_methods: false,

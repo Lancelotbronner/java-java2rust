@@ -1191,34 +1191,34 @@ impl Conversion {
 	}
 }
 
-static TTTT: &[bool] = [true, true, true, true];
+static TTTT: &[bool] = &[true, true, true, true];
 
-static FTTT: &[bool] = [false, true, true, true];
+static FTTT: &[bool] = &[false, true, true, true];
 
-static TFTT: &[bool] = [true, false, true, true];
+static TFTT: &[bool] = &[true, false, true, true];
 
-static FFTT: &[bool] = [false, false, true, true];
+static FFTT: &[bool] = &[false, false, true, true];
 
-static TTFT: &[bool] = [true, true, false, true];
+static TTFT: &[bool] = &[true, true, false, true];
 
-static FTFT: &[bool] = [false, true, false, true];
+static FTFT: &[bool] = &[false, true, false, true];
 
-static TFFT: &[bool] = [true, false, false, true];
+static TFFT: &[bool] = &[true, false, false, true];
 
-static FFFT: &[bool] = [false, false, false, true];
+static FFFT: &[bool] = &[false, false, false, true];
 
-static TTTF: &[bool] = [true, true, true, false];
+static TTTF: &[bool] = &[true, true, true, false];
 
-static FTTF: &[bool] = [false, true, true, false];
+static FTTF: &[bool] = &[false, true, true, false];
 
-static TFTF: &[bool] = [true, false, true, false];
+static TFTF: &[bool] = &[true, false, true, false];
 
-static FFTF: &[bool] = [false, false, true, false];
+static FFTF: &[bool] = &[false, false, true, false];
 
-static TTFF: &[bool] = [true, true, false, false];
+static TTFF: &[bool] = &[true, true, false, false];
 
-static FTFF: &[bool] = [false, true, false, false];
+static FTFF: &[bool] = &[false, true, false, false];
 
-static TFFF: &[bool] = [true, false, false, false];
+static TFFF: &[bool] = &[true, false, false, false];
 
-static FFFF: &[bool] = [false, false, false, false];
+static FFFF: &[bool] = &[false, false, false, false];

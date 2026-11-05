@@ -33,8 +33,13 @@ public class FieldInfo {
 	String defaultValue(JavaTranspiler transpiler) {
 		final Expression initializer = java.getInitializer().orElse(null);
 		if (initializer != null && !isCallInitializer(initializer)) {
-			if (rustInitializer == null)
-				rustInitializer = transpiler.describe(initializer);
+			if (rustInitializer == null) {
+				// An array field is declared `&[T]`, so its value in the constructor's struct
+				// literal prints as a reference (cf. RustVisitor's `sliceSite`). The type is read
+				// locally: a constructor renders its literal before the fields are analyzed.
+				final String type = rustType != null ? rustType : transpiler.typeMapper.describe(java.getType());
+				rustInitializer = transpiler.describe(initializer, type.startsWith("&["));
+			}
 			return rustInitializer;
 		}
 		String type = rustType != null ? rustType : transpiler.typeMapper.describe(java.getType());

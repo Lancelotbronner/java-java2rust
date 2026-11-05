@@ -518,4 +518,4 @@ impl crate::com::github::javaparser::resolution::types::parametrization::resolve
 
 impl crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameter_value_provider::ResolvedTypeParameterValueProvider for ReferenceTypeImpl {}
 
-static ASSIGNABLE_REFERENCE_TYPE: &[java::lang::String] = ["java.lang.Object", "java.lang.Cloneable", "java.io.Serializable"];
+static ASSIGNABLE_REFERENCE_TYPE: &[java::lang::String] = &["java.lang.Object", "java.lang.Cloneable", "java.io.Serializable"];

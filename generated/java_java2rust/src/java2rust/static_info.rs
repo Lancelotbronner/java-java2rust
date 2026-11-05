@@ -55,7 +55,9 @@ impl StaticInfo {
 	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		self.rustType = self.describe_type(transpiler);
 		if self.java.get_initializer().isPresent() {
-			self.rustInitializer = transpiler.describe(&self.java.get_initializer().get());
+			// An array static is declared `&[T]`, so its initializer prints as a reference
+			// (cf. RustVisitor's `sliceSite`).
+			self.rustInitializer = transpiler.describe(&self.java.get_initializer().get(), &self.rust_type.startsWith("&["));
 		}
 		self.isConst = self.promotable(transpiler);
 	}

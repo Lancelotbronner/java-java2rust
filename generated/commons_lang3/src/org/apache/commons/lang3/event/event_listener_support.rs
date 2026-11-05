@@ -121,7 +121,7 @@ impl<L> EventListenerSupport {
 	/// @param listenerInterface the class of the listener interface
 	/// @param classLoader the class loader to be used
 	fn create_proxy(&mut self, listener_interface: &java::lang::Class, class_loader: &java::lang::ClassLoader) {
-		self.proxy = listener_interface.cast(&Proxy::newProxyInstance(class_loader, [listener_interface], &self.create_invocation_handler()));
+		self.proxy = listener_interface.cast(&Proxy::newProxyInstance(class_loader, &[listener_interface], &self.create_invocation_handler()));
 	}
 
 	/// Returns a proxy object which can be used to call listener methods on all

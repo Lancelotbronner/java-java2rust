@@ -42,6 +42,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after relative paths (2026-11-05, 4 sources) | 1333 | 1333 |
 | after a member's path printed whole (2026-11-05, 4 sources) | 1332 | 1332 |
 | after Java `instanceof` printed as a java-crate call (2026-11-05, 4 sources) | 1343 | 1343 |
+| after the slice-site array value (2026-11-05, 4 sources) | 1433 | 1433 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
@@ -299,6 +300,7 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | the super-receiver fix (`super.<member>` -> `self.base.<member>`) | 1,443 | 1,007 | 46 |
 | the base-composition fix (a `base: <superclass>` half for every class superclass, in any declaration order) | 1,442 | 1,005 | 46 |
 | the constructor-literal fix (a constructor body building its value as a `self_` local from a struct literal) | 1,444 | 1,006 | 51 |
+| the slice-site array-value fix (an array value prints `&[…]` where the model declares a slice) | 1,433 | 1,006 | 51 |
 
 The `::` row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 

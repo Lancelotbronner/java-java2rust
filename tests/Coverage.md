@@ -4,9 +4,27 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 190 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 193 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
-- As of **2026-11-05** (`mvn test`, freshly re-verified): **190 run, 190 pass, 0 fail, 0 errors** — no regressions.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **193 run, 193 pass, 0 fail, 0 errors** — no regressions.
+An array **value** now prints as a slice where the model declares one (D-ARR, `RustVisitor.sliceSite`): a `&[T]` parameter
+rejects a bare array value (`error[E0308]: expected &[i32], found [{integer}; 2]`), so the level whose bracket prints at a
+slice-typed **site** takes one `&` — a call argument (`printArguments`), a `return` from a member whose printed return type
+starts `&[` (`sliceReturn`), an assignment to a slice-typed field (`sliceTarget`, resolving the target's `ResolvedValueDeclaration`), and
+— through `JavaTranspiler.describe(expr, sliceSite)` — a static initializer (`StaticInfo.analyze`) and a constructor
+struct-literal entry (`FieldInfo.defaultValue`, reading its own type because fields are analyzed after a constructor renders).
+A spooned nested element carries its own `&` (`&[&[1, 2], &[3, 4]]`); a repeated `[…; N]` level does not, because rustc
+never context-types it (`&[&[0; 3]; 2]` is rejected, as is rustc's own suggestion — only the spelled `&[&[0; 3], &[0; 3]]`
+is accepted, and the corpus has no such site). Locals and `for` iterables stay bare. Three tests added (`ArrayTest`:
+canConvertArrayValuesAtSliceSites, canConvertArrayFieldIntoTheConstructorLiteral, cannotConvertAnArrayVariableAtASliceSite
+— the last pinning the unfixed named-variable gap) and four pins re-pinned from measured output (`self.m(&[1, 2])`,
+`self.q(&[[0; 3]; 2])`, `return &[1, 2]`, `static F: &[i32] = &[3]`); `cli.Main tests tests` **179 valid / 4 invalid** (the
+same 4). Corpus: 38 `.rs` files differ, 584 insertions / 501 deletions, `stderr.log` 1,434 → **1,433** (`Cannot resolve
+this call of` 1,007 → 1,006, `no package` 94, `several overloads match` 238); of the 179 array-typed statics the 134 that
+carried a bare value now print `&[…]` (0 bare left), 22 argument positions, 10 `self.field = &[…]` and 11 `return &[…]`
+print a reference, 49 lines carry nested `&[&[…]]`, and 0 `let` binding and 0 `for` iterable gained one — the 19 `[T; N]
+= [ … ]` locals are untouched. Struct fields declared `&[T]` still need a lifetime (`error[E0106]: missing lifetime specifier`),
+so field and return slice sites are pinned from the transpiler's output rather than compiled — see the finding in `NEXT.md`.
 A `use` line now names the module that **prints** its type: `RustImport.analyze` looks the imported
 type up in `NameRegistry` (`RustImport.type` = `registry.item(typeId())`, `typeId()` dropping the
 member segments through `belowType()` — 0 for `import T;` and `import static T.*;`, 1 for
@@ -134,7 +152,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | `ClassTest.java` | 7 | classes, fields, method parameters, final fields, local variables, self/static, static fields, `&mut self` propagation |
 | `NameTest.java` | 9 | snake_case naming (calls, vars, method decls, fields) + an unresolved call's scope separator and receiver |
 | `SwitchTest.java` | 7 | switch statement + expression (incl. `default`/no-default) + blocks, switch on `String`, `yield` |
-| `ArrayTest.java` | 7 | arrays (access, init, multidim, declaration, a `new` creation in expression position, in a field/static, as a local declaration) |
+| `ArrayTest.java` | 10 | arrays (access, init, multidim, declaration, a `new` creation in expression position, in a field/static, as a local declaration, values at slice sites, an array field in the constructor literal, a named variable at a slice site) |
 | `CommentTest.java` | 4 | comments (javadoc, package javadoc, markdown javadoc, line) |
 | `LiteralTest.java` | 6 | numeric / boolean literals (int, double, boolean, char/byte/short/long), class literals (`X.class`, primitives, arrays) |
 | `GenericsTest.java` | 4 | generics bounds / wildcards, class type params, nested generics, JDK type arguments in source syntax |
@@ -177,7 +195,8 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | Array declaration / access | 1.0 | `ArrayTest`: canConvertArrayAccessToRust, canConvertArrayDeclaration | Pass |
 | Array initializer `{...}` | 1.0 | `ArrayTest`: canConvertArrayInitializationToRust | Pass |
 | Multidimensional arrays | 1.0 | `ArrayTest`: canConvertMultidimensionalArrayToRust | Pass |
-| Array creation (`new T[]{…}`, `new T[n][m]`, in a field/static/local) | 1.0 | `ArrayTest`: canConvertArrayCreationInExpressionPosition, canConvertArrayCreationInFieldAndStatic, canConvertArrayCreationLocalDeclaration | Pass (the value prints bare; only a local also prints its `: <ty> = ` head) |
+| Array creation (`new T[]{…}`, `new T[n][m]`, in a field/static/local) | 1.0 | `ArrayTest`: canConvertArrayCreationInExpressionPosition, canConvertArrayCreationInFieldAndStatic, canConvertArrayCreationLocalDeclaration | Pass (only a local also prints its `: <ty> = ` head; elsewhere the value is the whole print) |
+| Array value at a slice site (argument, `return`, static, field assignment, literal entry) | 1.0 | `ArrayTest`: canConvertArrayValuesAtSliceSites, canConvertArrayFieldIntoTheConstructorLiteral, cannotConvertAnArrayVariableAtASliceSite | Pass (the value takes one `&` per level; a **named** variable at a `&[T]` parameter still needs `&a`, pinned as the gap) |
 | Enum (simple, cases only) | 5 | `EnumTest`: canConvertSimpleEnumToRust | Pass |
 | Enum with constructor / values | 5 | `EnumTest`: canConvertEnumWithValuesToRust | Pass (T10: ctor fields → match accessor in `impl`) |
 | Nested enum inside class | 5 | `EnumTest`: enumDeclarationCreatesNewBlock | Pass (T10) |
