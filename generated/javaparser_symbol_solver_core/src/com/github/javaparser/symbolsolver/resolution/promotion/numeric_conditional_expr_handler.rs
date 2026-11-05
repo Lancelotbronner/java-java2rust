@@ -103,4 +103,4 @@ impl crate::com::github::javaparser::resolution::promotion::conditional_expr_han
 
 static NumericConverter: java::util::Map = HashMap::new();
 
-static resolvedPrimitiveTypeSubList: &[ResolvedPrimitiveType] = : [Option<ResolvedPrimitiveType>; ] = [None; ];
+static resolvedPrimitiveTypeSubList: &[ResolvedPrimitiveType] = [ResolvedPrimitiveType::BYTE, ResolvedPrimitiveType::SHORT, ResolvedPrimitiveType::CHAR];

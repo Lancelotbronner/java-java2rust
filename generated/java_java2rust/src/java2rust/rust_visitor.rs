@@ -140,6 +140,7 @@ pub struct RustVisitor {
 	is_var_decl_stmt: bool = true,
 	is_mutating: bool = false,
 	last_switch_entry: bool = false,
+	array_declaration: bool = false,
 }
 
 impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for RustVisitor {

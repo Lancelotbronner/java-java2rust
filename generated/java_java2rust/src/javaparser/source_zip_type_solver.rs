@@ -85,7 +85,7 @@ impl SourceZipTypeSolver {
 				Err(e) => break 'try0 Err(e),
 				Ok(s) => s,
 			};
-			self.common_prefix = StringUtils::get_common_prefix(&self.types.keySet().toArray(: [Option<String>; 0] = [None; 0]));
+			self.common_prefix = StringUtils::get_common_prefix(&self.types.keySet().toArray([None; 0]));
 			break 'try0 Ok(());
 		};
 		match r0 {

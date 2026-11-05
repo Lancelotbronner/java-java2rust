@@ -24,7 +24,7 @@ impl LineEndingProcessingProvider {
 
 	pub fn new(buffer_size: i32, input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider {
 		self._input = input;
-		self._data = : [Option<char>; buffer_size] = [None; buffer_size];
+		self._data = [None; buffer_size];
 	}
 
 	pub fn close(&self) /* thrown(java.io.IOException) */ {

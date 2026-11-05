@@ -39,6 +39,10 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	private boolean isVarDeclStmt = true;
 	private boolean isMutating = false;
 	private boolean lastSwitchEntry = false;
+	/// True while printing the initializer of a local array declaration: there {@link visit(ArrayCreationExpr)}
+	/// still prints the `: <ty> = ` head, because that is where a reference element type gets its
+	/// {@code Option<…>} wrap. Cleared before the values, so a creation nested in them prints its value only.
+	private boolean arrayDeclaration = false;
 
 	public RustVisitor(
 		JavaTranspiler transpiler
@@ -67,27 +71,36 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	@Override
 	public void visit(final ArrayCreationExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
-		if (!isNullOrEmpty(n.getLevels())) {
-			String type = acceptAndCut(n.getElementType(), arg);
-			String typeOrDefaultValue = defaultValue(type);
-			if (typeOrDefaultValue.equals("None"))
-				type = "Option<" + type + ">";
-			List<String> dims = n
-				.getLevels()
-				.stream()
-				.map(e -> acceptAndCut(e, arg))
-				.collect(Collectors.toList());
+		String type = acceptAndCut(n.getElementType(), arg);
+		String typeOrDefaultValue = defaultValue(type);
+		if (typeOrDefaultValue.equals("None"))
+			type = "Option<" + type + ">";
+		List<String> dims = n
+			.getLevels()
+			.stream()
+			.map(e -> acceptAndCut(e, arg))
+			// A level with no dimension is a size the model does not take (D4's `_`), never an empty one.
+			.map(e -> e.isEmpty() ? "_" : e)
+			.collect(Collectors.toList());
 
+		// An array creation is an expression: its value only, since the site that declares it printed
+		// the `<name>: <ty> = ` head already (a field, a static, a call or return argument). The one
+		// exception is a local declaration, where {@link visit(VariableDeclarator)} leaves the head to
+		// this visit because only here is the element type wrapped in `Option<…>` for reference elements
+		// ({@link visit(ArrayType)} does not do that, cf. D4).
+		if (arrayDeclaration) {
+			arrayDeclaration = false;
 			printer.print(": ");
 			printer.print(getArrayDeclaration(type, dims));
-
 			printer.print(" = ");
-			printer.print(getArrayDeclaration(typeOrDefaultValue, dims));
+		}
 
+		if (n.getInitializer().isPresent()) {
+			// The values carry the size: `new int[]{1, 2}` -> `[1, 2]`.
+			n.getInitializer().get().accept(this, null);
 		} else {
-			printer.print(" ");
-			if (n.getInitializer().isPresent())
-				n.getInitializer().get().accept(this, n.getElementType());
+			// Java's default element value, one bracket pair per level: `new int[2][3]` -> `[[0; 3]; 2]`.
+			printer.print(getArrayDeclaration(typeOrDefaultValue, dims));
 		}
 	}
 
@@ -1819,7 +1832,12 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		if (n.getInitializer().isPresent()) {
 			if (!isInitializedArray)
 				printer.print(" = ");
+			// The head (`: <ty> = `) of an array creation is this visit's own, only for a local:
+			// a field, a static and an expression position already have the declaring site's text in front
+			// of them. See {@link visit(ArrayCreationExpr)}.
+			arrayDeclaration = isInitializedArray && n.getInitializer().get() instanceof ArrayCreationExpr;
 			n.getInitializer().get().accept(this, arg);
+			arrayDeclaration = false;
 		}
 	}
 

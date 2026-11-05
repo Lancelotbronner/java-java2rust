@@ -95,7 +95,7 @@ impl ThreadUtils {
 		let mut thread_groups: [ThreadGroup; _];
 		loop {
 			//slightly grow the array size
-			thread_groups = : [Option<ThreadGroup>; count + count / 2 + 1] = [None; count + count / 2 + 1];
+			thread_groups = [None; count + count / 2 + 1];
 			count = thread_group.enumerate(thread_groups, recurse);
 			if !(count >= thread_groups.length) {
 				break;
@@ -164,7 +164,7 @@ impl ThreadUtils {
 		let mut threads: [Thread; _];
 		loop {
 			//slightly grow the array size
-			threads = : [Option<Thread>; count + count / 2 + 1] = [None; count + count / 2 + 1];
+			threads = [None; count + count / 2 + 1];
 			count = thread_group.enumerate(threads, recurse);
 			if !(count >= threads.length) {
 				break;

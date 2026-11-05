@@ -324,7 +324,7 @@ impl TypeUtils {
 	pub fn get_implicit_lower_bounds(wildcard_type: &java::lang::reflect::WildcardType) -> &[java::lang::reflect::Type] {
 		Objects::requireNonNull(wildcard_type, "wildcardType");
 		/* final */ let bounds: [Type; _] = wildcard_type.getLowerBounds();
-		return if bounds.length == 0 { : [Option<Type>; ] = [None; ] } else { bounds };
+		return if bounds.length == 0 { [null] } else { bounds };
 	}
 
 	/// Gets an array containing the sole value of {@link Object} if {@link WildcardType#getUpperBounds()} returns an empty array. Otherwise, it returns the
@@ -928,7 +928,7 @@ impl TypeUtils {
 	/// @return result from {@link #normalizeUpperBounds(Type[])} unless {@code bounds} is empty in which case return an array with the element
 	/// {@code Object.class}.
 	fn normalize_upper_to_object(bounds: &[java::lang::reflect::Type]) -> &[java::lang::reflect::Type] {
-		return if bounds.length == 0 { : [Option<Type>; ] = [None; ] } else { crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::normalize_upper_bounds(bounds)? };
+		return if bounds.length == 0 { [java::lang::class_of::<Object>()] } else { crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::normalize_upper_bounds(bounds)? };
 	}
 
 	/// Creates a parameterized type instance.

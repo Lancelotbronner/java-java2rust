@@ -31,7 +31,7 @@ impl CachedRandomBits {
 		if cache_size <= 0 {
 			return Err(IllegalArgumentException::new("cacheSize must be positive"));
 		}
-		self.cache = if cache_size <= self.MAX_CACHE_SIZE { : [i8; cache_size] = [0; cache_size] } else { : [i8; self.MAX_CACHE_SIZE] = [0; self.MAX_CACHE_SIZE] };
+		self.cache = if cache_size <= self.MAX_CACHE_SIZE { [0; cache_size] } else { [0; self.MAX_CACHE_SIZE] };
 		self.random = Objects::requireNonNull(random, "random");
 		self.random.nextBytes(self.cache);
 		self.bitIndex = 0;

@@ -80,14 +80,14 @@ impl StrBuilder {
 		if initial_capacity <= 0 {
 			initial_capacity = self.CAPACITY;
 		}
-		self.buffer = : [Option<char>; initial_capacity] = [None; initial_capacity];
+		self.buffer = [None; initial_capacity];
 	}
 
 	pub fn new(str: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if str == null {
-			self.buffer = : [Option<char>; self.CAPACITY] = [None; self.CAPACITY];
+			self.buffer = [None; self.CAPACITY];
 		} else {
-			self.buffer = : [Option<char>; str.length() + self.CAPACITY] = [None; str.length() + self.CAPACITY];
+			self.buffer = [None; str.length() + self.CAPACITY];
 			self.append(str);
 		}
 	}
@@ -1373,7 +1373,7 @@ impl StrBuilder {
 	/// @return this, to enable chaining
 	pub fn ensure_capacity(&mut self, capacity: i32) -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if capacity > self.buffer.length {
-			self.buffer = ArrayUtils::arraycopy(self.buffer, 0, 0, self.size, || : [Option<char>; capacity * 2] = [None; capacity * 2]);
+			self.buffer = ArrayUtils::arraycopy(self.buffer, 0, 0, self.size, || [None; capacity * 2]);
 		}
 		return self;
 	}
@@ -1447,7 +1447,7 @@ impl StrBuilder {
 	pub fn get_chars(&self, destination: &mut [u16]) -> &[u16] {
 		/* final */ let len: i32 = self.length();
 		if destination == null || destination.length < len {
-			destination = : [Option<char>; len] = [None; len];
+			destination = [None; len];
 		}
 		return ArrayUtils::arraycopy(self.buffer, 0, destination, 0, len);
 	}
@@ -1916,7 +1916,7 @@ impl StrBuilder {
 	/// @return this, to enable chaining
 	pub fn minimize_capacity(&mut self) -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if self.buffer.length > self.length() {
-			self.buffer = ArrayUtils::arraycopy(self.buffer, 0, 0, self.size, || : [Option<char>; self.length()] = [None; self.length()]);
+			self.buffer = ArrayUtils::arraycopy(self.buffer, 0, 0, self.size, || [None; self.length()]);
 		}
 		return self;
 	}

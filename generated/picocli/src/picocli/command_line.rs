@@ -145,7 +145,7 @@ impl CommandLine {
 		CommandLine::new(command, factory, true);
 	}
 
-	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::CommandLine {
+	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::CommandLine {
 		self.factory = Assert::not_null(factory, "factory")?;
 		self.interpreter = Interpreter::new();
 		self.command_spec = CommandSpec::for_annotated_object(command, factory);
@@ -229,7 +229,7 @@ impl CommandLine {
 	/// of the specified subcommand was already used by another subcommand.
 	/// @see #addSubcommand(String, Object)
 	pub fn add_subcommand(&self, command: &java::lang::Object) -> crate::picocli::command_line::CommandLine {
-		return self.add_subcommand(null, command, : [Option<String>; 0] = [None; 0]);
+		return self.add_subcommand(null, command, [None; 0]);
 	}
 
 	/// Registers a subcommand with the specified name. For example:
@@ -277,7 +277,7 @@ impl CommandLine {
 	/// or if another subcommand was already registered under the same name, or if one of the aliases
 	/// of the specified subcommand was already used by another subcommand.
 	pub fn add_subcommand(&self, name: &java::lang::String, command: &java::lang::Object) -> crate::picocli::command_line::CommandLine {
-		return self.add_subcommand(name, command, : [Option<String>; 0] = [None; 0]);
+		return self.add_subcommand(name, command, [None; 0]);
 	}
 
 	/// Registers a subcommand with the specified name and all specified aliases. See also {@link #addSubcommand(String, Object)}.
@@ -6602,7 +6602,7 @@ impl CommandSpec {
 	/// Returns the alias command names of this subcommand.
 	/// @since 3.1
 	pub fn aliases(&self) -> &[java::lang::String] {
-		return self.interpolator.interpolate(&self.aliases.toArray(: [Option<String>; 0] = [None; 0]));
+		return self.interpolator.interpolate(&self.aliases.toArray([None; 0]));
 	}
 
 	/// Returns all names of this command, including {@link #name()} and {@link #aliases()}.
@@ -6780,7 +6780,7 @@ impl CommandSpec {
 	/// @since 3.1
 	pub fn aliases(&mut self, aliases: &[java::lang::String]) -> crate::picocli::command_line::CommandSpec {
 		let previous_alias_set: Set = self.aliases;
-		self.aliases = LinkedHashSet::new(&Arrays::asList(if aliases == null { : [Option<String>; 0] = [None; 0] } else { aliases }));
+		self.aliases = LinkedHashSet::new(&Arrays::asList(if aliases == null { [None; 0] } else { aliases }));
 		if self.parent != null {
 			//remove & add aliases
 			let added_alias_set: Set = LinkedHashSet::new(self.aliases);
@@ -7581,7 +7581,7 @@ impl UsageMessageSpec {
 		let start: i64 = System::nanoTime();
 		/* final */ let tracer: Tracer = CommandLine::tracer();
 		/* final */ let size: AtomicInteger = AtomicInteger::new(-1);
-		/* final */ let cmd: [String; _] = if (Ansi::is_windows() && !Ansi::is_pseudo_t_t_y()) { : [Option<String>; ] = [None; ] } else { (if Ansi::is_mac() { : [Option<String>; ] = [None; ] } else { : [Option<String>; ] = [None; ] }) };
+		/* final */ let cmd: [String; _] = if (Ansi::is_windows() && !Ansi::is_pseudo_t_t_y()) { ["cmd.exe", "/c", "mode con"] } else { (if Ansi::is_mac() { ["tput", "cols"] } else { ["stty", "-a", "-F", "/dev/tty"] }) };
 		let t: Thread = Thread::new(|| {
 			let mut proc: Process = null;
 			let mut reader: BufferedReader = null;
@@ -8961,13 +8961,13 @@ impl ArgSpec {
 
 	fn new<T>(builder: &crate::picocli::command_line::Builder) /* thrown(picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::ArgSpec {
 		self.user_object = builder.userObject;
-		self.description = if builder.description == null { : [Option<String>; 0] = [None; 0] } else { builder.description };
+		self.description = if builder.description == null { [None; 0] } else { builder.description };
 		self.description_key = builder.descriptionKey;
 		self.split_regex = if builder.splitRegex == null { "" } else { builder.splitRegex };
 		self.split_regex_synopsis_label = if builder.splitRegexSynopsisLabel == null { "" } else { builder.splitRegexSynopsisLabel };
 		self.param_label = if crate::picocli::command_line::CommandLine::empty(builder.paramLabel) { "PARAM" } else { builder.paramLabel };
 		self.hide_param_syntax = builder.hideParamSyntax;
-		self.converters = if builder.converters == null { : [Option<ITypeConverter<?>>; 0] = [None; 0] } else { builder.converters };
+		self.converters = if builder.converters == null { [None; 0] } else { builder.converters };
 		self.parameter_consumer = builder.parameterConsumer;
 		self.preprocessor = if builder.preprocessor != null { builder.preprocessor } else { NoOpParameterPreprocessor::new() };
 		self.show_default_value = if builder.showDefaultValue == null { Help::Visibility::ON_DEMAND } else { builder.showDefaultValue };
@@ -9656,7 +9656,7 @@ impl ArgSpec {
 
 	fn split_value(&self, value: &java::lang::String, parser: &crate::picocli::command_line::ParserSpec, arity: &crate::picocli::command_line::Range, consumed: i32) -> &[java::lang::String] {
 		if self.split_regex().length() == 0 {
-			return : [Option<String>; ] = [None; ];
+			return [value];
 		}
 		let limit: i32 = if parser.limit_split() { Math::max(arity.max - consumed, 0) } else { 0 };
 		if parser.split_quoted_strings() {
@@ -11934,7 +11934,7 @@ impl UnmatchedArgsBinding {
 		return UnmatchedArgsBinding::new(getter, null);
 	}
 
-	fn new(getter: &crate::picocli::command_line::IGetter, setter: &crate::picocli::command_line::ISetter) /* thrown(java.lang.IllegalArgumentException | java.lang.Exception) */ -> crate::picocli::command_line::UnmatchedArgsBinding {
+	fn new(getter: &crate::picocli::command_line::IGetter, setter: &crate::picocli::command_line::ISetter) /* thrown(java.lang.Exception | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::UnmatchedArgsBinding {
 		if getter == null && setter == null {
 			return Err(IllegalArgumentException::new("Getter and setter cannot both be null"));
 		}
@@ -12176,7 +12176,7 @@ impl RuntimeTypeInfo {
 	}
 
 	fn create_for_aux_type(r#type: &java::lang::Class) -> crate::picocli::command_line::ITypeInfo {
-		return crate::picocli::command_line::RuntimeTypeInfo::create(r#type, : [Option<Class>; 0] = [None; 0], null as Type, &Range::value_of("1"), java::lang::class_of::<String>(), false);
+		return crate::picocli::command_line::RuntimeTypeInfo::create(r#type, [None; 0], null as Type, &Range::value_of("1"), java::lang::class_of::<String>(), false);
 	}
 
 	pub fn create(r#type: &java::lang::Class, annotation_types: &[java::lang::Class], generic_type: &java::lang::reflect::Type, arity: &crate::picocli::command_line::Range, default_type: &java::lang::Class, interactive: bool) -> crate::picocli::command_line::ITypeInfo {
@@ -12211,20 +12211,20 @@ impl RuntimeTypeInfo {
 			if r#type.isArray() {
 				if r#type.equals(java::lang::class_of::<[char; _]>()) {
 					// TODO is this still needed?
-					auxiliary_types = : [Option<Class>; ] = [None; ];
+					auxiliary_types = [java::lang::class_of::<[char; _]>()];
 				} else {
-					auxiliary_types = : [Option<Class>; ] = [None; ];
+					auxiliary_types = [r#type.getComponentType()];
 				}
 			} else if java::lang::class_of::<Collection>().isAssignableFrom(r#type) {
 				// type is a collection but element type is unspecified
 				// use String elements
-				auxiliary_types = : [Option<Class>; ] = [None; ];
+				auxiliary_types = [if interactive { java::lang::class_of::<[char; _]>() } else { java::lang::class_of::<String>() }];
 			} else if java::lang::class_of::<Map>().isAssignableFrom(r#type) {
 				// type is a map but element type is unspecified
 				// use String keys and String values
-				auxiliary_types = : [Option<Class>; ] = [None; ];
+				auxiliary_types = [java::lang::class_of::<String>(), java::lang::class_of::<String>()];
 			} else {
-				auxiliary_types = : [Option<Class>; ] = [None; ];
+				auxiliary_types = [r#type];
 			}
 		}
 		return RuntimeTypeInfo::new(r#type, auxiliary_types, actual_generic_type_arguments);
@@ -12244,7 +12244,7 @@ impl RuntimeTypeInfo {
 			//result.addAll(Arrays.asList(extractTypeParameters((ParameterizedType) genericComponentType.getGenericComponentType())));
 			//return result.toArray(new Class[0]);
 			}
-			return : [Option<Class>; ] = [None; ];
+			return [property_type.getComponentType()];
 		}
 		if CommandLine::is_multi_value(property_type) || CommandLine::is_optional(property_type) {
 			// #1108
@@ -12253,10 +12253,10 @@ impl RuntimeTypeInfo {
 				return crate::picocli::command_line::RuntimeTypeInfo::extract_type_parameters(generic_type as ParameterizedType)?;
 			}
 			// field is multi-value but not ParameterizedType
-			return : [Option<Class>; ] = [None; ];
+			return [java::lang::class_of::<String>(), java::lang::class_of::<String>()];
 		}
 		// not a multi-value field
-		return : [Option<Class>; ] = [None; ];
+		return [property_type];
 	}
 
 	fn extract_type_parameters(generic_type: &java::lang::reflect::ParameterizedType) -> &[java::lang::Class] {
@@ -12313,7 +12313,7 @@ impl RuntimeTypeInfo {
 		//                    break;
 		}
 		// we inferred all types from ParameterizedType
-		return result.toArray(: [Option<Class>; 0] = [None; 0]);
+		return result.toArray([None; 0]);
 	}
 
 	pub fn is_boolean(&self) -> bool {
@@ -12515,7 +12515,7 @@ impl TypedMember {
 		return if crate::picocli::command_line::TypedMember::is_annotated(method) { TypedMember::new(method, scope, spec) } else { null };
 	}
 
-	fn new(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
 		self.scope = scope;
 		self.accessible = Assert::not_null(method, "method")?;
 		self.accessible.setAccessible(true);
@@ -12554,7 +12554,7 @@ impl TypedMember {
 		}
 	}
 
-	fn new(param: &crate::picocli::command_line::MethodParam, scope: &crate::picocli::command_line::IScope) /* thrown(picocli.CommandLine.InitializationException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(param: &crate::picocli::command_line::MethodParam, scope: &crate::picocli::command_line::IScope) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
 		self.scope = scope;
 		self.accessible = Assert::not_null(param, "command method parameter")?;
 		self.accessible.setAccessible(true);
@@ -12736,7 +12736,7 @@ impl TypedMember {
 		if self.is_parameter() {
 			return self.get_annotation(java::lang::class_of::<Parameters>()).r#type();
 		}
-		return : [Option<Class>; 0] = [None; 0];
+		return [None; 0];
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
@@ -13023,7 +13023,7 @@ impl Messages {
 	fn get_string_array_for_exact_key(&mut self, key: &java::lang::String) -> &[java::lang::String] {
 		let result: List = crate::picocli::command_line::Messages::add_all_with_prefix(self.rb, key, self.keys, ArrayList::new());
 		if !result.isEmpty() {
-			return result.toArray(: [Option<String>; 0] = [None; 0]);
+			return result.toArray([None; 0]);
 		}
 		return if self.parent() == null { null } else { self.parent().get_string_array_for_exact_key(key) };
 	}
@@ -13894,7 +13894,7 @@ impl CommandUserObject {
 				Err(ex) if java::lang::instance_of::<InitializationException>(ex) => {
 					if self.r#type.isInterface() {
 						t.debug("%s. Creating Proxy for interface %s", &ex.getCause(), &self.r#type.getName());
-						self.instance = Proxy::newProxyInstance(&self.r#type.getClassLoader(), : [Option<Class>; ] = [None; ], PicocliInvocationHandler::new());
+						self.instance = Proxy::newProxyInstance(&self.r#type.getClassLoader(), [self.r#type], PicocliInvocationHandler::new());
 						t.debug("Created Proxy instance (%s)", &Integer::toHexString(&System::identityHashCode(self.instance)));
 					} else {
 						break 'try0 Err(ex);
@@ -15841,7 +15841,7 @@ impl Interpreter {
 			}
 		}
 		if !self.parse_result_builder.unmatched.isEmpty() {
-			let unmatched: [String; _] = self.parse_result_builder.unmatched.toArray(: [Option<String>; 0] = [None; 0]);
+			let unmatched: [String; _] = self.parse_result_builder.unmatched.toArray([None; 0]);
 			for unmatched_args_binding in self.get_command_spec().unmatched_args_bindings() {
 				unmatched_args_binding.add_all(&unmatched.clone());
 			}
@@ -17274,7 +17274,7 @@ impl Interpreter {
 		let r0 = 'try0: {
 			let console: Object = java::lang::class_of::<System>().getDeclaredMethod("console").invoke(null);
 			let method: Method = Class::forName("java.io.Console").getDeclaredMethod("readPassword", java::lang::class_of::<String>(), java::lang::class_of::<[Object; _]>());
-			return method.invoke(console, prompt, : [Option<Object>; 0] = [None; 0]) as [char; _];
+			return method.invoke(console, prompt, [None; 0]) as [char; _];
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -17291,7 +17291,7 @@ impl Interpreter {
 				};
 			},
 			Ok(_) => {
-				return method.invoke(console, prompt, : [Option<Object>; 0] = [None; 0]) as [char; _];
+				return method.invoke(console, prompt, [None; 0]) as [char; _];
 			}
 		}
 	}
@@ -17302,7 +17302,7 @@ impl Interpreter {
 		let r#in: BufferedReader = BufferedReader::new(isr);
 		let r0 = 'try0: {
 			let input: String = r#in.readLine();
-			return if input == null { : [Option<char>; 0] = [None; 0] } else { input.toCharArray() };
+			return if input == null { [None; 0] } else { input.toCharArray() };
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -17311,7 +17311,7 @@ impl Interpreter {
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return if input == null { : [Option<char>; 0] = [None; 0] } else { input.toCharArray() };
+				return if input == null { [None; 0] } else { input.toCharArray() };
 			}
 		}
 	}
@@ -17882,7 +17882,7 @@ impl ReflectionConverter {
 	pub fn convert(&self, s: &java::lang::String) -> java::lang::Object {
 		let r0 = 'try0: {
 			if self.param_types.length > 1 {
-				return self.method.invoke(null, s, : [Option<String>; 0] = [None; 0]);
+				return self.method.invoke(null, s, [None; 0]);
 			} else {
 				return self.method.invoke(null, s);
 			}
@@ -18832,7 +18832,7 @@ impl Help {
 	}
 
 	fn heading(ansi: &Ansi, usage_width: i32, adjust_c_j_k: bool, values: &java::lang::String, params: &[java::lang::Object]) -> java::lang::String {
-		let sb: StringBuilder = crate::picocli::command_line::Help::join(ansi, usage_width, adjust_c_j_k, : [Option<String>; ] = [None; ], StringBuilder::new(), params);
+		let sb: StringBuilder = crate::picocli::command_line::Help::join(ansi, usage_width, adjust_c_j_k, [values], StringBuilder::new(), params);
 		return crate::picocli::command_line::Help::trim_line_separator(&sb.toString()) + String::new(&crate::picocli::command_line::Help::spaces(&crate::picocli::command_line::Help::count_trailing_spaces(values)));
 	}
 
@@ -19280,18 +19280,18 @@ impl Help {
 
 	fn add_trailing_default_line(result: &java::util::List, arg: &crate::picocli::command_line::ArgSpec, scheme: &crate::picocli::command_line::ColorScheme) {
 		let EMPTY: Text = crate::picocli::command_line::Ansi::EMPTY_TEXT;
-		result.add(: [Option<Text>; ] = [None; ]);
+		result.add([EMPTY, EMPTY, EMPTY, EMPTY, scheme.ansi().Text::new("  Default: " + arg.default_value_string(true), scheme)]);
 	}
 
 	fn create_description_first_lines(scheme: &crate::picocli::command_line::ColorScheme, arg: &crate::picocli::command_line::ArgSpec, description: &[java::lang::String], show_default: &mut [bool]) -> &[crate::picocli::command_line::Text] {
 		let mut result: [Text; _] = scheme.ansi().Text::new(&crate::picocli::command_line::CommandLine::str(description, 0), scheme).split_lines();
 		if result.length == 0 || (result.length == 1 && result[0].plain.length() == 0) {
 			if show_default[0] {
-				result = : [Option<Text>; ] = [None; ];
+				result = [scheme.ansi().Text::new("  Default: " + arg.default_value_string(true), scheme)];
 				// don't show the default value twice
 				show_default[0] = false;
 			} else {
-				result = : [Option<Text>; ] = [None; ];
+				result = [crate::picocli::command_line::Ansi::EMPTY_TEXT];
 			}
 		}
 		return result;
@@ -19403,20 +19403,20 @@ impl DefaultOptionRenderer {
 		let result: List = ArrayList::new();
 		let description: [String; _] = option.description();
 		let description_first_lines: [Text; _] = crate::picocli::command_line::Help::create_description_first_lines(scheme, option, description, show_default);
-		result.add(: [Option<Text>; ] = [None; ]);
+		result.add([scheme.option_text(required_option), scheme.option_text(short_option), scheme.ansi().Text::new(self.sep, scheme), long_option_text, description_first_lines[0]]);
 		for i in 1..description_first_lines.length {
-			result.add(: [Option<Text>; ] = [None; ]);
+			result.add([EMPTY, EMPTY, EMPTY, EMPTY, description_first_lines[i]]);
 		}
 		for i in 1..description.length {
 			let description_next_lines: [Text; _] = scheme.ansi().Text::new(description[i], scheme).split_lines();
 			for line in description_next_lines {
-				result.add(: [Option<Text>; ] = [None; ]);
+				result.add([EMPTY, EMPTY, EMPTY, EMPTY, line]);
 			}
 		}
 		if show_default[0] {
 			crate::picocli::command_line::Help::add_trailing_default_line(result, option, scheme);
 		}
-		return result.toArray(: [[Option<Text>; ]; result.size()] = [[None; ]; result.size()]);
+		return result.toArray([[None; _]; result.size()]);
 	}
 }
 
@@ -19431,7 +19431,7 @@ impl MinimalOptionRenderer {
 		let mut option_text: Text = if option.negatable() { scheme.option_text(&option.commandSpec.negatable_option_transformer().make_synopsis(option.names()[0], option.commandSpec)) } else { scheme.option_text(option.names()[0]) };
 		let param_label_text: Text = parameter_label_renderer.render_parameter_label(option, &scheme.ansi(), scheme.optionParamStyles);
 		option_text = option_text.concat(param_label_text);
-		return : [[Option<Text>; ]; ] = [[None; ]; ];
+		return [[option_text, scheme.ansi().Text::new(if option.description().length == 0 { "" } else { option.description()[0] }, scheme)]];
 	}
 }
 
@@ -19443,7 +19443,7 @@ struct MinimalParameterRenderer;
 
 impl MinimalParameterRenderer {
 	pub fn render(&self, param: &crate::picocli::command_line::PositionalParamSpec, parameter_label_renderer: &crate::picocli::command_line::IParamLabelRenderer, scheme: &crate::picocli::command_line::ColorScheme) -> &[&[crate::picocli::command_line::Text]] {
-		return : [[Option<Text>; ]; ] = [[None; ]; ];
+		return [[parameter_label_renderer.render_parameter_label(param, &scheme.ansi(), scheme.parameterStyles), scheme.ansi().Text::new(if param.description().length == 0 { "" } else { param.description()[0] }, scheme)]];
 	}
 }
 
@@ -19493,20 +19493,20 @@ impl DefaultParameterRenderer {
 		let result: List = ArrayList::new();
 		let description: [String; _] = param.description();
 		let description_first_lines: [Text; _] = crate::picocli::command_line::Help::create_description_first_lines(scheme, param, description, show_default);
-		result.add(: [Option<Text>; ] = [None; ]);
+		result.add([required_parameter, EMPTY, EMPTY, label, description_first_lines[0]]);
 		for i in 1..description_first_lines.length {
-			result.add(: [Option<Text>; ] = [None; ]);
+			result.add([EMPTY, EMPTY, EMPTY, EMPTY, description_first_lines[i]]);
 		}
 		for i in 1..description.length {
 			let description_next_lines: [Text; _] = scheme.ansi().Text::new(description[i], scheme).split_lines();
 			for line in description_next_lines {
-				result.add(: [Option<Text>; ] = [None; ]);
+				result.add([EMPTY, EMPTY, EMPTY, EMPTY, line]);
 			}
 		}
 		if show_default[0] {
 			crate::picocli::command_line::Help::add_trailing_default_line(result, param, scheme);
 		}
-		return result.toArray(: [[Option<Text>; ]; result.size()] = [[None; ]; result.size()]);
+		return result.toArray([[None; _]; result.size()]);
 	}
 }
 
@@ -20031,10 +20031,10 @@ impl TextTable {
 	pub fn add_row_values(&mut self, values: &[java::lang::String]) /* thrown(java.lang.IllegalArgumentException) */ {
 		/* final */ let num_columns: i32 = values.length;
 		// an array of columns
-		let cells: [[Option<Text>; ]; num_columns] = [[None; ]; num_columns];
+		let cells: [[Option<Text>; _]; num_columns] = [[None; _]; num_columns];
 		let mut max_rows: i32 = 0;
 		for col in 0..num_columns {
-			cells[col] = if values[col] == null { : [Option<Text>; ] = [None; ] } else { self.color_scheme.text(values[col]).split_lines() };
+			cells[col] = if values[col] == null { [crate::picocli::command_line::Ansi::EMPTY_TEXT] } else { self.color_scheme.text(values[col]).split_lines() };
 			max_rows = Math::max(max_rows, cells[col].length);
 		}
 		let row_values: [Option<Text>; num_columns] = [None; num_columns];
@@ -20457,7 +20457,7 @@ impl ColorScheme {
 				styles.add(found);
 			}
 		}
-		return styles.toArray(: [Option<IStyle>; 0] = [None; 0]);
+		return styles.toArray([None; 0]);
 	}
 
 	/// Returns the style that "resets" the style state to neutral.
@@ -20510,7 +20510,7 @@ impl ColorScheme {
 		if plain_text.length() == 0 {
 			return result;
 		}
-		let all: [IStyle; _] = styles.toArray(: [Option<IStyle>; styles.size()] = [None; styles.size()]);
+		let all: [IStyle; _] = styles.toArray([None; styles.size()]);
 		result.sections.add(StyledSection::new(0, &plain_text.length(), &Style::on(all), Style::off(&crate::picocli::command_line::CommandLine::reverse_array(all)) + self.reset_style().off()));
 		result.plain.append(plain_text);
 		result.length = result.plain.length();
@@ -21114,7 +21114,7 @@ impl Text {
 		}
 		// add remainder (may be empty string)
 		result.add(&self.substring(start, &self.plain.length()));
-		return result.toArray(: [Option<Text>; result.size()] = [None; result.size()]);
+		return result.toArray([None; result.size()]);
 	}
 
 	/// Returns a new {@code Text} instance that is a substring of this Text. Does not modify this instance!

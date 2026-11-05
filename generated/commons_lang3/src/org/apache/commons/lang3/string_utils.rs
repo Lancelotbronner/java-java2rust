@@ -4384,7 +4384,7 @@ impl StringUtils {
 			min = first;
 		}
 		/* final */ let range: i32 = Math::max(max.length() / 2 - 1, 0);
-		/* final */ let match_indexes: [i32; _] = ArrayFill::fill(: [i32; min.length()] = [0; min.length()], -1);
+		/* final */ let match_indexes: [i32; _] = ArrayFill::fill([0; min.length()], -1);
 		/* final */ let match_flags: [bool; max.length()] = [false; max.length()];
 		let mut matches: i32 = 0;
 		for mi in 0..min.length() {
@@ -4440,7 +4440,7 @@ impl StringUtils {
 			}
 			prefix += 1;
 		}
-		return : [i32; ] = [0; ];
+		return [matches, transpositions / 2, prefix, max.length()];
 	}
 
 	/// Gets {@code len} characters from the middle of a String.
@@ -5072,7 +5072,7 @@ impl StringUtils {
 		if count <= 0 {
 			return self.EMPTY;
 		}
-		return String::new(&ArrayFill::fill(: [Option<char>; count] = [None; count], repeat));
+		return String::new(&ArrayFill::fill([None; count], repeat));
 	}
 
 	/// Repeats a String {@code repeat} times to form a new String.
@@ -6663,7 +6663,7 @@ impl StringUtils {
 		if strs_len == 0 {
 			return strs;
 		}
-		return ArrayUtils::set_all(: [Option<String>; strs_len] = [None; strs_len], |i| crate::org::apache::commons::lang3::string_utils::StringUtils::strip(strs[i], strip_chars));
+		return ArrayUtils::set_all([None; strs_len], |i| crate::org::apache::commons::lang3::string_utils::StringUtils::strip(strs[i], strip_chars));
 	}
 
 	/// Strips any of a set of characters from the end of a String.

@@ -901,7 +901,7 @@ impl MethodUtils {
 		}
 		// Construct a new array matching the method's declared parameter types.
 		// Copy the normal (non-varargs) parameters
-		/* final */ let new_args: [Object; _] = ArrayUtils::arraycopy(args, 0, 0, mpt_length - 1, || : [Option<Object>; mpt_length] = [None; mpt_length]);
+		/* final */ let new_args: [Object; _] = ArrayUtils::arraycopy(args, 0, 0, mpt_length - 1, || [None; mpt_length]);
 		// Construct a new array for the variadic parameters
 		/* final */ let var_arg_component_type: Class = method_parameter_types[mpt_length - 1].getComponentType();
 		/* final */ let var_arg_component_wrapped_type: Class = ClassUtils::primitive_to_wrapper(var_arg_component_type);

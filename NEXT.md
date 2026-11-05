@@ -40,22 +40,40 @@ level while the type is printed in the per-**file** module beneath it:
 `import com.github.javaparser.ast.body.VariableDeclarator;` into `use javaparser_core::com::github::javaparser::ast::body::VariableDeclarator;`, whereas the struct is declared in
 `src/com/github/javaparser/ast/body/variable_declarator.rs` — a run makes a `RustPackage` for every directory level
 **and** every `.java` file (`JavaTranspiler.addSubItem`, `RustJar.sources`), and `RustPackage.generate` writes a
-`mod.rs` that holds only `pub mod ™;` lines (38 `mod.rs` among that crate's 627 `.rs`), so nothing re-exports the
+`mod.rs` that holds only `pub mod …;` lines (38 `mod.rs` among that crate's 627 `.rs`), so nothing re-exports the
 type at package level. The type segment has to become the file module: `ast::body::variable_declarator::VariableDeclarator`,
 which means asking where the type's `RustItem` actually lives instead of echoing the import's segments — the same
 ownership `NameRegistry`'s registered path already knows, and what a body needs to print to agree with the import.
 The other live lines split as measured: 1,219 are on-demand imports of a module (`use crate::com::github::javaparser::ast;`) and
 74 really do name a type in the module they point at; 104 lines in 49 files are comments (the unresolved-import case, closed).
 
-## Bug: An array creation in expression position prints a declaration fragment
+## Bug: An array value is printed by value where the model declares a slice
 
-47 lines in 11 files: `visit(ArrayCreationExpr)` always prints `: <ty> = <fill>`, which is only legal in a `let`
-statement.
+An array member prints as a slice (`int[] p` -> `p: &[i32]`, the `T[]` -> `&[T]` mapping), but an array **value** prints
+bare, so no site that passes one compiles: measured `fn f(p: &[i32]) { }` with `f([1, 2]);` ->
+`error[E0308]: mismatched types … expected `&[i32]`, found `[{integer}; 2]``. The array-creation fix (the previous
+commit) is what put those values into argument, return and assignment positions for the first time: 97 of the 129 inserted
+lines in that 30-file `.rs` diff carry one (mostly `ArrayUtils::set_all([None; array.length], …)`).
 
-- `generated/commons_lang3/src/org/apache/commons/lang3/string_utils.rs:5075`: `return String::new(&ArrayFill::fill(: [Option<char>; count] = [None; count], repeat));`
-- `generated/javaparser_symbol_solver_core/src/com/github/javaparser/symbolsolver/cache/default_cache_stats.rs:184`: `return Arrays::hashCode(: [i64; ] = [0; ]);`
 
-Suspected site: `RustVisitor.visit(ArrayCreationExpr)` (lines 67-80). stderr.log: not reported.
+- A `[T; _]` **type** is real Rust (an inferrable array length): `let b: [i32; _] = [1, 2];` compiles and so does
+  `let s: [i32; 3] = [0; 3]; f(&s);`. D4’s sizes are not the blocker; the missing `&` on the value is.
+- A length that is not a constant cannot print at all: `new int[str.length()]` -> `[None; str.length()]`, and rustc
+  says `error[E0435]: attempt to use a non-constant value in a constant` (measured with `let n: usize = 3; let a: [i32; n] = [0; n];`).
+  708 such occurrences in 5 files (`picocli/command_line.rs`, `commons_lang3/string_utils.rs`, `text/str_builder.rs`,
+  `time/calendar_utils.rs`, `java_java2rust/cli/test_parser.rs`), counted with
+  `grep -rhoE '\[[^];]{1,60}; [a-z_][a-z_:.(0-9)*\]'` — a runtime size in a fixed-length bracket.
+- Element types wrap inconsistently: only `visit(ArrayCreationExpr)` wraps a reference element in `Option<…>` (51
+  `[Option<` occurrences in the corpus), so `String[] s = {"a"}` prints `let s: [String; _] = ["a"];` while
+  `String[] s = new String[1]` prints `let s: [Option<String>; 1] = [None; 1];` — one declared type, two element
+  types; `visit(ArrayType)` and `TypeMapper` never wrap.
+- Settle the design before coding: keep `&[T]` members and print `&[1, 2]` / a `Vec`-ish form for runtime lengths,
+  or make the model declare `[T; N]` (by reference) wherever Java had an array. Pin the shapes **with `rustc`**: `cli.Main
+  tests tests` parses all of these forms — rustfmt accepted the old `[i32; ]`, which is how the previous item’s damage
+  survived it.
+
+Suspected sites: `RustVisitor.visit(ArrayCreationExpr)` / `visit(ArrayInitializerExpr)` (value form), `TypeMapper.describe`
+(`&[T]` member form). stderr.log: 0 lines name `ArrayCreation` or `ArrayInitializer`.
 
 ## Bug: Static initializer blocks print as live raw Java
 
@@ -278,5 +296,17 @@ to the shape rustc treats as the intended one.
   `use …::utils::Utils::isNullOrEmpty;` — is a member, not a module), and remember a file module is `<pkg>/<file>.rs`,
   not `<pkg>/<file>/mod.rs`. Getting those wrong reported **5,130** dangling lines on a tree where 0 exist; the same
   checker, fixed, reported 220 before the change and 0 after.
+- `[T; _]` is real Rust, not a placeholder: `~/.cargo/bin/rustc --edition 2021` accepts `let b: [i32; _] = [1, 2];`
+  and `let s: [i32; 3] = [0; 3]; f(&s);`, rejects `f([1, 2])` against `fn f(p: &[i32])` with `error[E0308]:
+  mismatched types`, and rejects a runtime length with `error[E0435]: attempt to use a non-constant value in a
+  constant`. So D4’s `_` sizes were never the bug — and `cli.Main tests tests` only runs **rustfmt as a parser**:
+  it accepted the broken `[i32; ]`, which is how that damage reached a committed corpus. A snippet that has to *compile*
+  needs `rustc`, not that command.
+- A dead branch in a printer guard can hide the other half of a rewrite: `visit(ArrayCreationExpr)` wrapped its whole
+  body in `if (!isNullOrEmpty(n.getLevels()))`, but javaparser always carries one `ArrayCreationLevel` per bracket
+  pair (probed: `new int[]{1, 2}` → levels=1, dimensionless=1, initializer=true; `new int[2][]` → levels=2,
+  dimensionless=1), so the branch that would have printed the initializer was unreachable and the edit looked complete
+  after reading only the live branch. Probe a node’s own shape with `StaticJavaParser.parseExpression(String)` before
+  editing a printer that branches on it.
 
 

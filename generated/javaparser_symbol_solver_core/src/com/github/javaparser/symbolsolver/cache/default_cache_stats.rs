@@ -181,7 +181,7 @@ impl DefaultCacheStats {
 	}
 
 	pub fn hash_code(&self) -> i32 {
-		return Arrays::hashCode(: [i64; ] = [0; ]);
+		return Arrays::hashCode([self.hit_count, self.miss_count, self.load_success_count, self.load_exception_count, self.total_load_time, self.eviction_count]);
 	}
 
 	pub fn equals(&self, object: &java::lang::Object) -> bool {

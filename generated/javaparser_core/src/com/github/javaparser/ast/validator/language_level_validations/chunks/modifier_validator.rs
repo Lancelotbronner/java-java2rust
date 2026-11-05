@@ -25,9 +25,9 @@ pub trait ModifierValidator: crate::com::github::javaparser::ast::validator::vis
 }
 
 pub struct ModifierValidator {
-	interface_with_nothing_special: &[Keyword] = : [Option<Keyword>; ] = [None; ],
-	interface_with_static_and_default: &[Keyword] = : [Option<Keyword>; ] = [None; ],
-	interface_with_static_and_default_and_private: &[Keyword] = : [Option<Keyword>; ] = [None; ],
+	interface_with_nothing_special: &[Keyword] = [Keyword::Public, Keyword::Protected, Keyword::Abstract, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp],
+	interface_with_static_and_default: &[Keyword] = [Keyword::Public, Keyword::Protected, Keyword::Abstract, Keyword::Static, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp, Keyword::Default],
+	interface_with_static_and_default_and_private: &[Keyword] = [Keyword::Public, Keyword::Protected, Keyword::Private, Keyword::Abstract, Keyword::Static, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp, Keyword::Default],
 	has_strictfp: bool,
 	has_default_and_static_interface_methods: bool,
 	has_private_interface_methods: bool,
@@ -898,7 +898,7 @@ impl crate::com::github::javaparser::ast::validator::language_level_validations:
 	fn remove_modifier_from_array(&self, m: &Keyword, allowed_modifiers: &mut [Keyword]) -> &[Keyword] {
 		/* final */ let new_modifiers: List = ArrayList::new(&java::util::Arrays::asList(allowed_modifiers));
 		new_modifiers.remove(m);
-		allowed_modifiers = new_modifiers.toArray(: [Option<Keyword>; 0] = [None; 0]);
+		allowed_modifiers = new_modifiers.toArray([None; 0]);
 		return allowed_modifiers;
 	}
 	fn array_contains(&self, items: &[java::lang::Object], search_item: &java::lang::Object) -> bool {

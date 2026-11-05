@@ -77,7 +77,7 @@ impl BooleanUtils {
 	/// @return a new array of possible values (like an enum would).
 	/// @since 3.12.0
 	pub fn boolean_values() -> &[java::lang::Boolean] {
-		return : [Option<Boolean>; ] = [None; ];
+		return [Boolean::FALSE, Boolean::TRUE];
 	}
 
 	/// Compares two {@code boolean} values. This is the same functionality as provided in Java 7.
@@ -271,7 +271,7 @@ impl BooleanUtils {
 	/// @return a new array of possible values (like an enum would).
 	/// @since 3.12.0
 	pub fn primitive_values() -> &[bool] {
-		return : [bool; ] = [false; ];
+		return [false, true];
 	}
 
 	/// Converts a Boolean to a boolean handling {@code null}

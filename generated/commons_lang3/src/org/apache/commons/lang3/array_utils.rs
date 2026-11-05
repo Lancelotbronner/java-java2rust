@@ -4947,7 +4947,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[i8], element: i8) -> &[i8] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -7711,7 +7711,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_BOOLEAN_OBJECT_ARRAY;
 		}
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Boolean>; array.length] = [None; array.length], |i| if array[i] { Boolean::TRUE } else { Boolean::FALSE });
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all([None; array.length], |i| if array[i] { Boolean::TRUE } else { Boolean::FALSE });
 	}
 
 	/// Converts an array of primitive bytes to objects.
@@ -7725,7 +7725,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_BYTE_OBJECT_ARRAY;
 		}
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Byte>; array.length] = [None; array.length], |i| Byte::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all([None; array.length], |i| Byte::valueOf(array[i]));
 	}
 
 	/// Converts an array of primitive chars to objects.
@@ -7739,7 +7739,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_CHARACTER_OBJECT_ARRAY;
 		}
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Character>; array.length] = [None; array.length], |i| Character::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all([None; array.length], |i| Character::valueOf(array[i]));
 	}
 
 	/// Converts an array of primitive doubles to objects.
@@ -7753,7 +7753,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_DOUBLE_OBJECT_ARRAY;
 		}
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Double>; array.length] = [None; array.length], |i| Double::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all([None; array.length], |i| Double::valueOf(array[i]));
 	}
 
 	/// Converts an array of primitive floats to objects.
@@ -7767,7 +7767,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_FLOAT_OBJECT_ARRAY;
 		}
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Float>; array.length] = [None; array.length], |i| Float::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all([None; array.length], |i| Float::valueOf(array[i]));
 	}
 
 	/// Converts an array of primitive ints to objects.
@@ -7781,7 +7781,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_INTEGER_OBJECT_ARRAY;
 		}
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Integer>; array.length] = [None; array.length], |i| Integer::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all([None; array.length], |i| Integer::valueOf(array[i]));
 	}
 
 	/// Converts an array of primitive longs to objects.
@@ -7795,7 +7795,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_LONG_OBJECT_ARRAY;
 		}
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Long>; array.length] = [None; array.length], |i| Long::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all([None; array.length], |i| Long::valueOf(array[i]));
 	}
 
 	/// Converts an array of primitive shorts to objects.
@@ -7809,7 +7809,7 @@ impl ArrayUtils {
 		if array.length == 0 {
 			return self.EMPTY_SHORT_OBJECT_ARRAY;
 		}
-		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all(: [Option<Short>; array.length] = [None; array.length], |i| Short::valueOf(array[i]));
+		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::set_all([None; array.length], |i| Short::valueOf(array[i]));
 	}
 
 	/// Converts an array of object Booleans to primitives.

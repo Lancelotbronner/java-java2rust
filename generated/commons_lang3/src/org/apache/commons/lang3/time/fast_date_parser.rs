@@ -396,7 +396,7 @@ static JAPANESE_IMPERIAL: java::util::Locale = Locale::new("ja", "JP", "JP");
 
 static LONGER_FIRST_LOWERCASE: java::util::Comparator = Comparator::reverseOrder();
 
-static CACHES: &[java::util::concurrent::ConcurrentMap] = : [Option<ConcurrentMap>; Calendar::FIELD_COUNT] = [None; Calendar::FIELD_COUNT];
+static CACHES: &[java::util::concurrent::ConcurrentMap] = [None; Calendar::FIELD_COUNT];
 
 static ABBREVIATED_YEAR_STRATEGY: crate::org::apache::commons::lang3::time::fast_date_parser::Strategy = Anon::new(Calendar::YEAR);
 

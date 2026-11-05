@@ -30,7 +30,7 @@ impl UnicodeEscapeProcessingProvider {
 
 	pub fn new(buffer_size: i32, input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider {
 		self._input = input;
-		self._data = : [Option<char>; buffer_size] = [None; buffer_size];
+		self._data = [None; buffer_size];
 	}
 
 	/// The {@link LineCounter} of the input file.

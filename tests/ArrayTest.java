@@ -23,8 +23,7 @@ public class ArrayTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// D4: array sizes are always `_` (this pin's `[i32; 3]` conflicts with the
-	// re-pinned `[i32; _]` in canConvertArrayDeclaration — same syntax, cannot both hold)
+	// D4: array sizes are always `_` — no size is taken from the initializer
 	@Test
 	public void canConvertArrayInitializationToRust() {
 		String java = """
@@ -96,5 +95,80 @@ public class ArrayTest {
 			}
 			""";
 		Java2Rust.assertConversion(java2, expected2);
+	}
+
+	@Test
+	public void canConvertArrayCreationInExpressionPosition() {
+		String java = """
+			class A {
+				void m(int[] p, int[][] q) {
+					m(new int[]{1, 2});
+					q(new int[2][3]);
+					return2();
+				}
+				int[] return2() {
+					return new int[]{1, 2};
+				}
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn m(&self, p: &[i32], q: &[&[i32]]) {
+					self.m([1, 2]);
+					self.q([[0; 3]; 2]);
+					self.return2();
+				}
+
+				fn return2(&self) -> &[i32] {
+					return [1, 2];
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertArrayCreationInFieldAndStatic() {
+		String java = """
+			class A {
+				int[] f = new int[]{1, 2};
+				static final int[] F = new int[]{3};
+			}
+			""";
+		String expected = """
+			struct A {
+				f: &[i32] = [1, 2],
+			}
+
+			static F: &[i32] = [3];
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canConvertArrayCreationLocalDeclaration() {
+		String java = """
+			class A {
+				void m(String[] p) {
+					int[] b = new int[]{1, 2};
+					for (int x : new int[]{1, 2}) {}
+					String[] s = new String[1];
+				}
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				fn m(&self, p: &[java::lang::String]) {
+					let b: [i32; _] = [1, 2];
+					for x in [1, 2] {}
+					let s: [Option<String>; 1] = [None; 1];
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
 	}
 }

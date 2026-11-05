@@ -50,15 +50,15 @@ impl StringEscapeUtils {
 	}
 }
 
-static JAVA_CTRL_CHARS_UNESCAPE: crate::com::github::javaparser::utils::string_escape_utils::LookupTranslator = LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]);
+static JAVA_CTRL_CHARS_UNESCAPE: crate::com::github::javaparser::utils::string_escape_utils::LookupTranslator = LookupTranslator::new([["\\b", "\b"], ["\\n", "\n"], ["\\t", "\t"], ["\\f", "\f"], ["\\r", "\r"]]);
 
-static JAVA_CTRL_CHARS_ESCAPE: crate::com::github::javaparser::utils::string_escape_utils::LookupTranslator = LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]);
+static JAVA_CTRL_CHARS_ESCAPE: crate::com::github::javaparser::utils::string_escape_utils::LookupTranslator = LookupTranslator::new([["\b", "\\b"], ["\n", "\\n"], ["\t", "\\t"], ["\f", "\\f"], ["\r", "\\r"]]);
 
-static ESCAPE_JAVA: crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]), JAVA_CTRL_CHARS_ESCAPE);
+static ESCAPE_JAVA: crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new([["\"", "\\\""], ["\\", "\\\\"]]), JAVA_CTRL_CHARS_ESCAPE);
 
-static UNESCAPE_JAVA: crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(OctalUnescaper::new(), UnicodeUnescaper::new(), JAVA_CTRL_CHARS_UNESCAPE, LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]));
+static UNESCAPE_JAVA: crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(OctalUnescaper::new(), UnicodeUnescaper::new(), JAVA_CTRL_CHARS_UNESCAPE, LookupTranslator::new([["\\\\", "\\"], ["\\\"", "\""], ["\\'", "'"], ["\\", ""]]));
 
-static UNESCAPE_JAVA_TEXT_BLOCK: crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(OctalUnescaper::new(), UnicodeUnescaper::new(), JAVA_CTRL_CHARS_UNESCAPE, LookupTranslator::new(: [[Option<String>; ]; ] = [[None; ]; ]));
+static UNESCAPE_JAVA_TEXT_BLOCK: crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(OctalUnescaper::new(), UnicodeUnescaper::new(), JAVA_CTRL_CHARS_UNESCAPE, LookupTranslator::new([["\\\\", "\\"], ["\\\"", "\""], ["\\'", "'"], ["\\", ""], ["\\s", " "], ["\\\n", ""]]));
 
 /// Adapted from apache commons-lang3 project.
 /// <p>
