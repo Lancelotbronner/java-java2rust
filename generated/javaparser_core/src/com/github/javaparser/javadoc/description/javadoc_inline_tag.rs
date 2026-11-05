@@ -26,9 +26,16 @@ impl JavadocInlineTag {
 	}
 
 	pub fn new(tag_name: &java::lang::String, r#type: &Type, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::description::javadoc_inline_tag::JavadocInlineTag {
-		self.tagName = tag_name;
-		self.type = r#type;
-		self.content = content;
+		let mut self_ = JavadocInlineTag {
+			tag_name: null,
+			r#type: null,
+			content: null,
+		};
+
+		self_.tagName = tag_name;
+		self_.type = r#type;
+		self_.content = content;
+		self_
 	}
 
 	pub fn get_type(&self) -> Type {

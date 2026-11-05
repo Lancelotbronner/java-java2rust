@@ -1010,5 +1010,8 @@ impl Validate {
 		}
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::validate::Validate {}
+	pub fn new() -> crate::org::apache::commons::lang3::validate::Validate {
+		let mut self_ = Validate;
+		self_
+	}
 }

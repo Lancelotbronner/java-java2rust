@@ -739,26 +739,36 @@ impl crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter 
 
 impl TypeParameter {
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
-		TypeParameter::new(null, SimpleName::new(), NodeList::new(), NodeList::new());
+		let mut self_ = TypeParameter::new(null, SimpleName::new(), NodeList::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
-		TypeParameter::new(null, SimpleName::new(name), NodeList::new(), NodeList::new());
+		let mut self_ = TypeParameter::new(null, SimpleName::new(name), NodeList::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(name: &java::lang::String, type_bound: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
-		TypeParameter::new(null, SimpleName::new(name), type_bound, NodeList::new());
+		let mut self_ = TypeParameter::new(null, SimpleName::new(name), type_bound, NodeList::new());
+		self_
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_bound: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
-		TypeParameter::new(null, name, type_bound, annotations);
+		let mut self_ = TypeParameter::new(null, name, type_bound, annotations);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_bound: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
-		ReferenceType::new(token_range, annotations);
-		self.set_name(name);
-		self.set_type_bound(type_bound);
-		self.custom_initialization();
+		let mut self_ = TypeParameter {
+			base: ReferenceType::new(token_range, annotations),
+			name: null,
+			type_bound: null,
+		};
+
+		self_.set_name(name);
+		self_.set_type_bound(type_bound);
+		self_.custom_initialization();
+		self_
 	}
 }
 

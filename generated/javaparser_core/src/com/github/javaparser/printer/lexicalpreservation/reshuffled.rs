@@ -13,8 +13,14 @@ pub struct Reshuffled {
 
 impl Reshuffled {
 	fn new(previous_order: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix, next_order: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix) -> crate::com::github::javaparser::printer::lexicalpreservation::reshuffled::Reshuffled {
-		self.previousOrder = previous_order;
-		self.nextOrder = next_order;
+		let mut self_ = Reshuffled {
+			previous_order: null,
+			next_order: null,
+		};
+
+		self_.previousOrder = previous_order;
+		self_.nextOrder = next_order;
+		self_
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

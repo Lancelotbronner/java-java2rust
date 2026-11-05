@@ -38,22 +38,42 @@ impl ParseException {
 	const EOL: java::lang::String = "\n";
 
 	pub fn new(current_token_val: &crate::com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String]) -> crate::com::github::javaparser::parse_exception::ParseException {
-		ParseException::new(current_token_val, expected_token_sequences_val, token_image_val, null);
+		let mut self_ = ParseException::new(current_token_val, expected_token_sequences_val, token_image_val, null);
+		self_
 	}
 
 	pub fn new(current_token_val: &crate::com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String], lexical_state_name: &java::lang::String) -> crate::com::github::javaparser::parse_exception::ParseException {
-		Exception::new(&crate::com::github::javaparser::parse_exception::ParseException::_initialise(current_token_val, expected_token_sequences_val, token_image_val, lexical_state_name));
-		self.current_token = current_token_val;
-		self.expected_token_sequences = expected_token_sequences_val;
-		self.token_image = token_image_val;
+		let mut self_ = ParseException {
+			base: Exception::new(&crate::com::github::javaparser::parse_exception::ParseException::_initialise(current_token_val, expected_token_sequences_val, token_image_val, lexical_state_name)),
+			current_token: null,
+			expected_token_sequences: null,
+			token_image: null,
+		};
+
+		self_.current_token = current_token_val;
+		self_.expected_token_sequences = expected_token_sequences_val;
+		self_.token_image = token_image_val;
+		self_
 	}
 
 	pub fn new() -> crate::com::github::javaparser::parse_exception::ParseException {
-		Exception::new();
+		let mut self_ = ParseException {
+			base: Exception::new(),
+			current_token: null,
+			expected_token_sequences: null,
+			token_image: null,
+		};
+		self_
 	}
 
 	pub fn new(message: &java::lang::String) -> crate::com::github::javaparser::parse_exception::ParseException {
-		Exception::new(message);
+		let mut self_ = ParseException {
+			base: Exception::new(message),
+			current_token: null,
+			expected_token_sequences: null,
+			token_image: null,
+		};
+		self_
 	}
 
 	/// The following constructors are for use by you for whatever

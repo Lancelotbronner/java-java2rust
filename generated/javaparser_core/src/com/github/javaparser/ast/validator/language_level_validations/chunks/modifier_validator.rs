@@ -26,9 +26,9 @@ pub trait ModifierValidator: crate::com::github::javaparser::ast::validator::vis
 
 pub struct ModifierValidator {
 	base: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator,
-	interface_with_nothing_special: &[Keyword] = [Keyword::Public, Keyword::Protected, Keyword::Abstract, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp],
-	interface_with_static_and_default: &[Keyword] = [Keyword::Public, Keyword::Protected, Keyword::Abstract, Keyword::Static, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp, Keyword::Default],
-	interface_with_static_and_default_and_private: &[Keyword] = [Keyword::Public, Keyword::Protected, Keyword::Private, Keyword::Abstract, Keyword::Static, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp, Keyword::Default],
+	interface_with_nothing_special: &[Keyword],
+	interface_with_static_and_default: &[Keyword],
+	interface_with_static_and_default_and_private: &[Keyword],
 	has_strictfp: bool,
 	has_default_and_static_interface_methods: bool,
 	has_private_interface_methods: bool,
@@ -929,9 +929,20 @@ impl crate::com::github::javaparser::ast::validator::language_level_validations:
 
 impl ModifierValidator {
 	pub fn new(has_strictfp: bool, has_default_and_static_interface_methods: bool, has_private_interface_methods: bool) -> crate::com::github::javaparser::ast::validator::language_level_validations::chunks::modifier_validator::ModifierValidator {
-		self.hasStrictfp = has_strictfp;
-		self.hasDefaultAndStaticInterfaceMethods = has_default_and_static_interface_methods;
-		self.hasPrivateInterfaceMethods = has_private_interface_methods;
+		let mut self_ = ModifierValidator {
+			base: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator::new(),
+			interface_with_nothing_special: [Keyword::Public, Keyword::Protected, Keyword::Abstract, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp],
+			interface_with_static_and_default: [Keyword::Public, Keyword::Protected, Keyword::Abstract, Keyword::Static, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp, Keyword::Default],
+			interface_with_static_and_default_and_private: [Keyword::Public, Keyword::Protected, Keyword::Private, Keyword::Abstract, Keyword::Static, Keyword::Final, Keyword::Synchronized, Keyword::Native, Keyword::Strictfp, Keyword::Default],
+			has_strictfp: false,
+			has_default_and_static_interface_methods: false,
+			has_private_interface_methods: false,
+		};
+
+		self_.hasStrictfp = has_strictfp;
+		self_.hasDefaultAndStaticInterfaceMethods = has_default_and_static_interface_methods;
+		self_.hasPrivateInterfaceMethods = has_private_interface_methods;
+		self_
 	}
 }
 

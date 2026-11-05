@@ -900,20 +900,27 @@ impl crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiter
 
 impl DoubleLiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
-		DoubleLiteralExpr::new(null, "0");
+		let mut self_ = DoubleLiteralExpr::new(null, "0");
+		self_
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
-		DoubleLiteralExpr::new(null, value);
+		let mut self_ = DoubleLiteralExpr::new(null, value);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
-		LiteralStringValueExpr::new(token_range, value);
-		self.custom_initialization();
+		let mut self_ = DoubleLiteralExpr {
+			base: LiteralStringValueExpr::new(token_range, value),
+		};
+
+		self_.custom_initialization();
+		self_
 	}
 
 	pub fn new(value: f64) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
-		DoubleLiteralExpr::new(null, &String::valueOf(value));
+		let mut self_ = DoubleLiteralExpr::new(null, &String::valueOf(value));
+		self_
 	}
 }
 

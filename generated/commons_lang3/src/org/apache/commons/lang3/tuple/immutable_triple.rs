@@ -114,9 +114,17 @@ impl<L, M, R> ImmutableTriple {
 	}
 
 	pub fn new(left: L, middle: M, right: R) -> crate::org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
-		self.left = left;
-		self.middle = middle;
-		self.right = right;
+		let mut self_ = ImmutableTriple {
+			base: crate::org::apache::commons::lang3::tuple::triple::Triple::new(),
+			left: null,
+			middle: null,
+			right: null,
+		};
+
+		self_.left = left;
+		self_.middle = middle;
+		self_.right = right;
+		self_
 	}
 }
 

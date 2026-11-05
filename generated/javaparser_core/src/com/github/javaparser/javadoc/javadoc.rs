@@ -20,13 +20,22 @@ pub struct Javadoc {
 
 impl Javadoc {
 	pub fn new(description: &crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription) -> crate::com::github::javaparser::javadoc::javadoc::Javadoc {
-		self.description = description;
-		self.blockTags = LinkedList::new();
+		let mut self_ = Javadoc {
+			description: null,
+			block_tags: null,
+			is_markdown_comment: false,
+		};
+
+		self_.description = description;
+		self_.blockTags = LinkedList::new();
+		self_
 	}
 
 	pub fn new(description: &crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription, is_markdown_comment: bool) -> crate::com::github::javaparser::javadoc::javadoc::Javadoc {
-		Javadoc::new(description);
-		self.isMarkdownComment = is_markdown_comment;
+		let mut self_ = Javadoc::new(description);
+
+		self_.isMarkdownComment = is_markdown_comment;
+		self_
 	}
 
 	pub fn add_block_tag(&self, block_tag: &crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag) -> crate::com::github::javaparser::javadoc::javadoc::Javadoc {

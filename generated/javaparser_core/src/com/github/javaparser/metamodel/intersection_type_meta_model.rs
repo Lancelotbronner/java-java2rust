@@ -15,6 +15,10 @@ pub struct IntersectionTypeMetaModel {
 
 impl IntersectionTypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::intersection_type_meta_model::IntersectionTypeMetaModel {
-		TypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<IntersectionType>(), "IntersectionType", "com.github.javaparser.ast.type", false, false);
+		let mut self_ = IntersectionTypeMetaModel {
+			base: TypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<IntersectionType>(), "IntersectionType", "com.github.javaparser.ast.type", false, false),
+			elements_property_meta_model: null,
+		};
+		self_
 	}
 }

@@ -25,7 +25,7 @@ public class InnerClassTest {
 				}
 				""", """
 				pub struct A {
-					x: i32 = 1,
+					x: i32,
 				}
 
 				impl A {
@@ -39,17 +39,17 @@ public class InnerClassTest {
 						return x;
 					}
 				}
-				
+
 				struct Nested;
-				
+
 				impl Nested {
 					fn m(&self) -> i32 {
 						return 1;
 					}
 				}
-				
+
 				struct Local;
-				
+
 				impl Local {
 					fn m(&self) -> i32 {
 						return 2;

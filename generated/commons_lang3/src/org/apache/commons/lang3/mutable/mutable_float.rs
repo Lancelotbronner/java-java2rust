@@ -20,18 +20,42 @@ pub struct MutableFloat {
 impl MutableFloat {
 	const serialVersionUID: i64 = 5787169186;
 
-	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {}
+	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
+		let mut self_ = MutableFloat {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+		self_
+	}
 
 	pub fn new(value: f32) -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
-		self.value = value;
+		let mut self_ = MutableFloat {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = value;
+		self_
 	}
 
 	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
-		self.value = value.floatValue();
+		let mut self_ = MutableFloat {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = value.floatValue();
+		self_
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
-		self.value = Float::parseFloat(value);
+		let mut self_ = MutableFloat {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = Float::parseFloat(value);
+		self_
 	}
 
 	/// Adds a value to the value of this instance.

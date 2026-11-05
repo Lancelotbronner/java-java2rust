@@ -16,8 +16,14 @@ pub struct ReflectionConstructorDeclaration {
 
 impl ReflectionConstructorDeclaration {
 	pub fn new(constructor: &java::lang::reflect::Constructor, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_constructor_declaration::ReflectionConstructorDeclaration {
-		self.constructor = constructor;
-		self.typeSolver = type_solver;
+		let mut self_ = ReflectionConstructorDeclaration {
+			constructor: null,
+			type_solver: null,
+		};
+
+		self_.constructor = constructor;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {

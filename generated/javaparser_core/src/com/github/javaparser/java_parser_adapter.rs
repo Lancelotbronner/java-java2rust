@@ -33,7 +33,12 @@ impl JavaParserAdapter {
 	}
 
 	pub fn new(parser: &crate::com::github::javaparser::java_parser::JavaParser) -> crate::com::github::javaparser::java_parser_adapter::JavaParserAdapter {
-		self.parser = Objects::requireNonNull(parser, "A non-null parser should be provided.");
+		let mut self_ = JavaParserAdapter {
+			parser: null,
+		};
+
+		self_.parser = Objects::requireNonNull(parser, "A non-null parser should be provided.");
+		self_
 	}
 
 	pub fn get_parser(&self) -> crate::com::github::javaparser::java_parser::JavaParser {

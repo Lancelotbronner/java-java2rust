@@ -10,7 +10,10 @@ use java::util::Optional;
 pub struct ContextHelper;
 
 impl ContextHelper {
-	fn new() -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::context_helper::ContextHelper {// prevent instantiation
+	fn new() -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::context_helper::ContextHelper {
+		let mut self_ = ContextHelper;
+	// prevent instantiation
+		self_
 	}
 
 	pub fn solve_method_as_usage(type_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, name: &java::lang::String, arguments_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameters: &java::util::List) -> java::util::Optional {

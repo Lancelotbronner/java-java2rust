@@ -6,7 +6,10 @@ pub struct Java20Validator {
 
 impl Java20Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java20_validator::Java20Validator {
-		Java19Validator::new();
+		let mut self_ = Java20Validator {
+			base: Java19Validator::new(),
+		};
+		self_
 	}
 }
 

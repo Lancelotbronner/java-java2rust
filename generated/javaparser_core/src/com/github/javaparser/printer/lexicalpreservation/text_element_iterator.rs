@@ -17,9 +17,15 @@ pub struct TextElementIterator {
 
 impl TextElementIterator {
 	pub fn new(elements: &java::util::List, from_index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator {
-		self.delegate = elements.listIterator(from_index);
+		let mut self_ = TextElementIterator {
+			delegate: null,
+			current_index: 0,
+		};
+
+		self_.delegate = elements.listIterator(from_index);
 		// No element read yet
-		self.currentIndex = -1;
+		self_.currentIndex = -1;
+		self_
 	}
 
 	/// Returns the index of the element that was returned by the most recent call

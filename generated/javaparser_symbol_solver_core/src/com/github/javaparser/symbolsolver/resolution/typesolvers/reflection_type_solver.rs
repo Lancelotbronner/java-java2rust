@@ -98,22 +98,29 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typesolvers::refl
 
 impl ReflectionTypeSolver {
 	pub fn new(class_filter: &java::util::function::Predicate) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::reflection_type_solver::ReflectionTypeSolver {
-		ClassLoaderTypeSolver::new(&java::lang::class_of::<ReflectionTypeSolver>().getClassLoader());
-		self.classFilter = class_filter;
+		let mut self_ = ReflectionTypeSolver {
+			base: ClassLoaderTypeSolver::new(&java::lang::class_of::<ReflectionTypeSolver>().getClassLoader()),
+			class_filter: null,
+		};
+
+		self_.classFilter = class_filter;
 		let boot_module_layer: Optional = ModuleLayerHelper::get_boot_module_layer();
 		if boot_module_layer.isPresent() {
 			let module_layers: ArrayList = ArrayList::new(1);
 			module_layers.add(&boot_module_layer.get());
-			self.set_module_packages_from_layers(module_layers)?;
+			self_.set_module_packages_from_layers(module_layers)?;
 		}
+		self_
 	}
 
 	pub fn new(jre_only: bool) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::reflection_type_solver::ReflectionTypeSolver {
-		ReflectionTypeSolver::new(if jre_only { self.JRE_ONLY } else { self.ALL_CLASSES });
+		let mut self_ = ReflectionTypeSolver::new(if jre_only { self_.JRE_ONLY } else { self_.ALL_CLASSES });
+		self_
 	}
 
 	pub fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::reflection_type_solver::ReflectionTypeSolver {
-		ReflectionTypeSolver::new(true);
+		let mut self_ = ReflectionTypeSolver::new(true);
+		self_
 	}
 }
 

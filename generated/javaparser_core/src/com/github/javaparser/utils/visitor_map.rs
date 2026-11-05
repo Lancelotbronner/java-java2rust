@@ -18,8 +18,15 @@ pub struct VisitorMap<N, V> {
 
 impl<N, V> VisitorMap {
 	pub fn new(hashcode_visitor: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, equals_visitor: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor) -> crate::com::github::javaparser::utils::visitor_map::VisitorMap {
-		self.hashcodeVisitor = hashcode_visitor;
-		self.equalsVisitor = equals_visitor;
+		let mut self_ = VisitorMap {
+			inner_map: null,
+			hashcode_visitor: null,
+			equals_visitor: null,
+		};
+
+		self_.hashcodeVisitor = hashcode_visitor;
+		self_.equalsVisitor = equals_visitor;
+		self_
 	}
 
 	pub fn size(&self) -> i32 {
@@ -79,7 +86,12 @@ struct EqualsHashcodeOverridingFacade {
 
 impl EqualsHashcodeOverridingFacade {
 	fn new(overridden: N) -> crate::com::github::javaparser::utils::visitor_map::EqualsHashcodeOverridingFacade {
-		self.overridden = overridden;
+		let mut self_ = EqualsHashcodeOverridingFacade {
+			overridden: null,
+		};
+
+		self_.overridden = overridden;
+		self_
 	}
 
 	pub fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R {

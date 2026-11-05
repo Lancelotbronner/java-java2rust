@@ -613,22 +613,31 @@ impl crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePa
 
 impl MemberValuePair {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
-		MemberValuePair::new(null, SimpleName::new(), StringLiteralExpr::new());
+		let mut self_ = MemberValuePair::new(null, SimpleName::new(), StringLiteralExpr::new());
+		self_
 	}
 
 	pub fn new(name: &java::lang::String, value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
-		MemberValuePair::new(null, SimpleName::new(name), value);
+		let mut self_ = MemberValuePair::new(null, SimpleName::new(name), value);
+		self_
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
-		MemberValuePair::new(null, name, value);
+		let mut self_ = MemberValuePair::new(null, name, value);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::member_value_pair::MemberValuePair {
-		Node::new(token_range);
-		self.set_name(name);
-		self.set_value(value);
-		self.custom_initialization();
+		let mut self_ = MemberValuePair {
+			base: Node::new(token_range),
+			name: null,
+			value: null,
+		};
+
+		self_.set_name(name);
+		self_.set_value(value);
+		self_.custom_initialization();
+		self_
 	}
 }
 

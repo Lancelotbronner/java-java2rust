@@ -36,19 +36,30 @@ impl CsmList {
 	}
 
 	pub fn new(property: &ObservableProperty, separator: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_list::CsmList {
-		CsmList::new(property, CsmNone::new(), separator, CsmNone::new(), CsmNone::new());
+		let mut self_ = CsmList::new(property, CsmNone::new(), separator, CsmNone::new(), CsmNone::new());
+		self_
 	}
 
 	pub fn new(property: &ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_list::CsmList {
-		CsmList::new(property, CsmNone::new(), CsmNone::new(), CsmNone::new(), CsmNone::new());
+		let mut self_ = CsmList::new(property, CsmNone::new(), CsmNone::new(), CsmNone::new(), CsmNone::new());
+		self_
 	}
 
 	pub fn new(property: &ObservableProperty, separator_pre: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, separator_post: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, preceeding: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, following: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_list::CsmList {
-		self.property = property;
-		self.separatorPre = separator_pre;
-		self.separatorPost = separator_post;
-		self.preceeding = preceeding;
-		self.following = following;
+		let mut self_ = CsmList {
+			property: null,
+			separator_post: null,
+			separator_pre: null,
+			preceeding: null,
+			following: null,
+		};
+
+		self_.property = property;
+		self_.separatorPre = separator_pre;
+		self_.separatorPost = separator_post;
+		self_.preceeding = preceeding;
+		self_.following = following;
+		self_
 	}
 
 	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {

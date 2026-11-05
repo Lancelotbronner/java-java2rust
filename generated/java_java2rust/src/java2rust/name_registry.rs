@@ -20,7 +20,16 @@ pub struct NameRegistry {
 
 impl NameRegistry {
 	pub fn new(diagnostics: &crate::java2rust::diagnostics::Diagnostics) -> crate::java2rust::name_registry::NameRegistry {
-		self.diagnostics = diagnostics;
+		let mut self_ = NameRegistry {
+			diagnostics: null,
+			printing: null,
+			names: null,
+			items: null,
+			methods: null,
+		};
+
+		self_.diagnostics = diagnostics;
+		self_
 	}
 
 	pub fn register(&self, item: &crate::java2rust::rust_item::RustItem) {

@@ -15,8 +15,14 @@ pub struct JavaParserTypePatternDeclaration {
 
 impl JavaParserTypePatternDeclaration {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_type_pattern_declaration::JavaParserTypePatternDeclaration {
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
+		let mut self_ = JavaParserTypePatternDeclaration {
+			wrapped_node: null,
+			type_solver: null,
+		};
+
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn get_name(&self) -> java::lang::String {

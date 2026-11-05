@@ -23,9 +23,16 @@ struct ReflectionClassAdapter {
 
 impl ReflectionClassAdapter {
 	pub fn new(clazz: &java::lang::Class, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, type_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_class_adapter::ReflectionClassAdapter {
-		self.clazz = clazz;
-		self.typeSolver = type_solver;
-		self.typeDeclaration = type_declaration;
+		let mut self_ = ReflectionClassAdapter {
+			clazz: null,
+			type_solver: null,
+			type_declaration: null,
+		};
+
+		self_.clazz = clazz;
+		self_.typeSolver = type_solver;
+		self_.typeDeclaration = type_declaration;
+		self_
 	}
 
 	pub fn get_super_class(&self) -> java::util::Optional {

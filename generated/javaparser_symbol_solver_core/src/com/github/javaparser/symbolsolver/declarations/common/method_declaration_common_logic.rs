@@ -19,8 +19,14 @@ pub struct MethodDeclarationCommonLogic {
 
 impl MethodDeclarationCommonLogic {
 	pub fn new(method_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::declarations::common::method_declaration_common_logic::MethodDeclarationCommonLogic {
-		self.methodDeclaration = method_declaration;
-		self.typeSolver = type_solver;
+		let mut self_ = MethodDeclarationCommonLogic {
+			method_declaration: null,
+			type_solver: null,
+		};
+
+		self_.methodDeclaration = method_declaration;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn resolve_type_variables(&self, context: &javaparser_core::com::github::javaparser::resolution::context::Context, parameter_types: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {

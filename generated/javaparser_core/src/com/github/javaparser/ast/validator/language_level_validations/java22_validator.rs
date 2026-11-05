@@ -68,12 +68,19 @@ impl Java22Validator {
 	}
 
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java22_validator::Java22Validator {
-		Java21Validator::new();
-		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.underscore_keyword_validator)?;
-		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_multi_pattern_case_labels)?;
-		self.add(self.unnamed_var_only_where_allowed_by_jep456);
-		self.add(self.match_all_pattern_not_top_level);
-		self.add(self.no_named_vars_in_multi_pattern_case);
+		let mut self_ = Java22Validator {
+			base: Java21Validator::new(),
+			unnamed_var_only_where_allowed_by_jep456: null,
+			match_all_pattern_not_top_level: null,
+			no_named_vars_in_multi_pattern_case: null,
+		};
+
+		self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.underscore_keyword_validator)?;
+		self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_multi_pattern_case_labels)?;
+		self_.add(self_.unnamed_var_only_where_allowed_by_jep456);
+		self_.add(self_.match_all_pattern_not_top_level);
+		self_.add(self_.no_named_vars_in_multi_pattern_case);
+		self_
 	}
 }
 

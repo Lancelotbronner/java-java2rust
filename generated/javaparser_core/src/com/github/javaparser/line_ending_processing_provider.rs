@@ -8,8 +8,8 @@ use java::util::Optional;
 pub struct LineEndingProcessingProvider {
 	_input: crate::com::github::javaparser::provider::Provider,
 	_data: &[u16],
-	_len: i32 = 0,
-	_pos: i32 = 0,
+	_len: i32,
+	_pos: i32,
 	eol_counts: java::util::Map,
 }
 
@@ -19,12 +19,22 @@ impl LineEndingProcessingProvider {
 	const DEFAULT_BUFFER_SIZE: i32 = 2048;
 
 	pub fn new(input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider {
-		LineEndingProcessingProvider::new(self.DEFAULT_BUFFER_SIZE, input);
+		let mut self_ = LineEndingProcessingProvider::new(self_.DEFAULT_BUFFER_SIZE, input);
+		self_
 	}
 
 	pub fn new(buffer_size: i32, input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider {
-		self._input = input;
-		self._data = [None; buffer_size];
+		let mut self_ = LineEndingProcessingProvider {
+			_input: null,
+			_data: null,
+			_len: 0,
+			_pos: 0,
+			eol_counts: null,
+		};
+
+		self_._input = input;
+		self_._data = [None; buffer_size];
+		self_
 	}
 
 	pub fn close(&self) /* thrown(java.io.IOException) */ {

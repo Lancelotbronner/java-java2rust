@@ -782,38 +782,60 @@ impl crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry for Sw
 
 impl SwitchEntry {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry {
-		SwitchEntry::new(null, NodeList<Expression>::new(), Type::STATEMENT_GROUP, NodeList::new(), false, null);
+		let mut self_ = SwitchEntry::new(null, NodeList<Expression>::new(), Type::STATEMENT_GROUP, NodeList::new(), false, null);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, labels: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &Type, statements: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry {
-		SwitchEntry::new(token_range, labels, r#type, statements, false, null);
+		let mut self_ = SwitchEntry::new(token_range, labels, r#type, statements, false, null);
+		self_
 	}
 
 	pub fn new(labels: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &Type, statements: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry {
-		SwitchEntry::new(null, labels, r#type, statements, false, null);
+		let mut self_ = SwitchEntry::new(null, labels, r#type, statements, false, null);
+		self_
 	}
 
 	pub fn new(labels: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &Type, statements: &crate::com::github::javaparser::ast::node_list::NodeList, is_default: bool, guard: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry {
-		SwitchEntry::new(null, labels, r#type, statements, is_default, guard);
+		let mut self_ = SwitchEntry::new(null, labels, r#type, statements, is_default, guard);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, labels: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &Type, statements: &crate::com::github::javaparser::ast::node_list::NodeList, is_default: bool, guard: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry {
-		Node::new(token_range);
-		self.set_labels(labels);
-		self.set_type(r#type);
-		self.set_statements(statements);
-		self.set_default(is_default);
-		self.set_guard(guard);
-		self.custom_initialization();
+		let mut self_ = SwitchEntry {
+			base: Node::new(token_range),
+			labels: null,
+			statements: null,
+			r#type: null,
+			is_default: false,
+			guard: null,
+		};
+
+		self_.set_labels(labels);
+		self_.set_type(r#type);
+		self_.set_statements(statements);
+		self_.set_default(is_default);
+		self_.set_guard(guard);
+		self_.custom_initialization();
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, labels: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &Type, statements: &crate::com::github::javaparser::ast::node_list::NodeList, is_default: bool) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry {
-		Node::new(token_range);
-		self.set_labels(labels)?;
-		self.set_type(r#type)?;
-		self.set_statements(statements)?;
-		self.set_default(is_default);
-		self.custom_initialization();
+		let mut self_ = SwitchEntry {
+			base: Node::new(token_range),
+			labels: null,
+			statements: null,
+			r#type: null,
+			is_default: false,
+			guard: null,
+		};
+
+		self_.set_labels(labels)?;
+		self_.set_type(r#type)?;
+		self_.set_statements(statements)?;
+		self_.set_default(is_default);
+		self_.custom_initialization();
+		self_
 	}
 }
 

@@ -15,6 +15,10 @@ pub struct PrimitiveTypeMetaModel {
 
 impl PrimitiveTypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::primitive_type_meta_model::PrimitiveTypeMetaModel {
-		TypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<PrimitiveType>(), "PrimitiveType", "com.github.javaparser.ast.type", false, false);
+		let mut self_ = PrimitiveTypeMetaModel {
+			base: TypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<PrimitiveType>(), "PrimitiveType", "com.github.javaparser.ast.type", false, false),
+			type_property_meta_model: null,
+		};
+		self_
 	}
 }

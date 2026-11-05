@@ -372,8 +372,13 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::an
 
 impl AnonymousClassDeclarationContext {
 	pub fn new(node: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::anonymous_class_declaration_context::AnonymousClassDeclarationContext {
-		AbstractJavaParserContext::new(node, type_solver);
+		let mut self_ = AnonymousClassDeclarationContext {
+			base: AbstractJavaParserContext::new(node, type_solver),
+			my_declaration: null,
+		};
+
 		Preconditions.check_argument(&node.get_anonymous_class_body().isPresent(), "An anonymous class must have a body");
+		self_
 	}
 }
 

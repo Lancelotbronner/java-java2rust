@@ -1025,23 +1025,33 @@ impl crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreati
 
 impl ArrayCreationExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		ArrayCreationExpr::new(null, ClassOrInterfaceType::new(), NodeList::new(ArrayCreationLevel::new()), ArrayInitializerExpr::new());
+		let mut self_ = ArrayCreationExpr::new(null, ClassOrInterfaceType::new(), NodeList::new(ArrayCreationLevel::new()), ArrayInitializerExpr::new());
+		self_
 	}
 
 	pub fn new(element_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, levels: &crate::com::github::javaparser::ast::node_list::NodeList, initializer: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		ArrayCreationExpr::new(null, element_type, levels, initializer);
+		let mut self_ = ArrayCreationExpr::new(null, element_type, levels, initializer);
+		self_
 	}
 
 	pub fn new(element_type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		ArrayCreationExpr::new(null, element_type, NodeList::new(ArrayCreationLevel::new()), ArrayInitializerExpr::new());
+		let mut self_ = ArrayCreationExpr::new(null, element_type, NodeList::new(ArrayCreationLevel::new()), ArrayInitializerExpr::new());
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, element_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, levels: &crate::com::github::javaparser::ast::node_list::NodeList, initializer: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
-		Expression::new(token_range);
-		self.set_element_type(element_type);
-		self.set_levels(levels);
-		self.set_initializer(initializer);
-		self.custom_initialization();
+		let mut self_ = ArrayCreationExpr {
+			base: Expression::new(token_range),
+			levels: null,
+			element_type: null,
+			initializer: null,
+		};
+
+		self_.set_element_type(element_type);
+		self_.set_levels(levels);
+		self_.set_initializer(initializer);
+		self_.custom_initialization();
+		self_
 	}
 }
 

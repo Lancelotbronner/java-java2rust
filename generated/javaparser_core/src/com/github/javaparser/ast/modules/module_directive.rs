@@ -661,12 +661,17 @@ impl crate::com::github::javaparser::ast::modules::module_directive::ModuleDirec
 
 impl ModuleDirective {
 	pub fn new() -> crate::com::github::javaparser::ast::modules::module_directive::ModuleDirective {
-		ModuleDirective::new(null);
+		let mut self_ = ModuleDirective::new(null);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::modules::module_directive::ModuleDirective {
-		Node::new(token_range);
-		self.custom_initialization();
+		let mut self_ = ModuleDirective {
+			base: Node::new(token_range),
+		};
+
+		self_.custom_initialization();
+		self_
 	}
 }
 

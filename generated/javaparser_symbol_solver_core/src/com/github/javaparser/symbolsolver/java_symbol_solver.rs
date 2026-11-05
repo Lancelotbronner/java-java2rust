@@ -35,7 +35,12 @@ pub struct JavaSymbolSolver {
 
 impl JavaSymbolSolver {
 	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::java_symbol_solver::JavaSymbolSolver {
-		self.typeSolver = type_solver;
+		let mut self_ = JavaSymbolSolver {
+			type_solver: null,
+		};
+
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	/// Register this SymbolResolver into a CompilationUnit, so that symbol resolution becomes available to
@@ -334,7 +339,10 @@ impl crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver
 struct ArrayLengthValueDeclaration;
 
 impl ArrayLengthValueDeclaration {
-	fn new() -> crate::com::github::javaparser::symbolsolver::java_symbol_solver::ArrayLengthValueDeclaration {}
+	fn new() -> crate::com::github::javaparser::symbolsolver::java_symbol_solver::ArrayLengthValueDeclaration {
+		let mut self_ = ArrayLengthValueDeclaration;
+		self_
+	}
 
 	pub fn get_name(&self) -> java::lang::String {
 		return "length";

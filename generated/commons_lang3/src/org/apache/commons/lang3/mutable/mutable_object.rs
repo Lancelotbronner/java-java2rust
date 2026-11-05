@@ -16,10 +16,20 @@ pub struct MutableObject<T> {
 impl<T> MutableObject {
 	const serialVersionUID: i64 = 86241875189;
 
-	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_object::MutableObject {}
+	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_object::MutableObject {
+		let mut self_ = MutableObject {
+			value: null,
+		};
+		self_
+	}
 
 	pub fn new(value: T) -> crate::org::apache::commons::lang3::mutable::mutable_object::MutableObject {
-		self.value = value;
+		let mut self_ = MutableObject {
+			value: null,
+		};
+
+		self_.value = value;
+		self_
 	}
 
 	/// Compares this object against the specified object. The result is {@code true} if and only if the argument

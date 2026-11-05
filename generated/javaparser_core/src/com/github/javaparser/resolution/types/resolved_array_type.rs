@@ -9,7 +9,12 @@ pub struct ResolvedArrayType {
 
 impl ResolvedArrayType {
 	pub fn new(base_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_array_type::ResolvedArrayType {
-		self.baseType = base_type;
+		let mut self_ = ResolvedArrayType {
+			base_type: null,
+		};
+
+		self_.baseType = base_type;
+		self_
 	}
 
 	// /

@@ -318,7 +318,12 @@ struct CalculatedSyntaxModel {
 
 impl CalculatedSyntaxModel {
 	fn new(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
-		self.elements = elements;
+		let mut self_ = CalculatedSyntaxModel {
+			elements: null,
+		};
+
+		self_.elements = elements;
+		self_
 	}
 
 	pub fn from(&self, index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel {
@@ -362,7 +367,12 @@ impl CsmChild {
 	}
 
 	fn new(child: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CsmChild {
-		self.child = child;
+		let mut self_ = CsmChild {
+			child: null,
+		};
+
+		self_.child = child;
+		self_
 	}
 
 	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.UnsupportedOperationException) */ {

@@ -40,12 +40,19 @@ impl JavadocDescription {
 	}
 
 	pub fn new() -> crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
-		self.elements = LinkedList::new();
+		let mut self_ = JavadocDescription {
+			elements: null,
+		};
+
+		self_.elements = LinkedList::new();
+		self_
 	}
 
 	pub fn new(elements: &java::util::List) -> crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
-		JavadocDescription::new();
-		self.elements.addAll(elements);
+		let mut self_ = JavadocDescription::new();
+
+		self_.elements.addAll(elements);
+		self_
 	}
 
 	pub fn add_element(&self, element: &crate::com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement) -> bool {

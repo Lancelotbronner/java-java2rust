@@ -10,7 +10,12 @@ pub struct Validators {
 
 impl Validators {
 	pub fn new(validators: &[crate::com::github::javaparser::ast::validator::validator::Validator]) -> crate::com::github::javaparser::ast::validator::validators::Validators {
-		self.validators.addAll(&Arrays::asList(validators));
+		let mut self_ = Validators {
+			validators: null,
+		};
+
+		self_.validators.addAll(&Arrays::asList(validators));
+		self_
 	}
 
 	pub fn get_validators(&self) -> java::util::List {

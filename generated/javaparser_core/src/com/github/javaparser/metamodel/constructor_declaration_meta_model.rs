@@ -15,6 +15,10 @@ pub struct ConstructorDeclarationMetaModel {
 
 impl ConstructorDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::constructor_declaration_meta_model::ConstructorDeclarationMetaModel {
-		CallableDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ConstructorDeclaration>(), "ConstructorDeclaration", "com.github.javaparser.ast.body", false, false);
+		let mut self_ = ConstructorDeclarationMetaModel {
+			base: CallableDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ConstructorDeclaration>(), "ConstructorDeclaration", "com.github.javaparser.ast.body", false, false),
+			body_property_meta_model: null,
+		};
+		self_
 	}
 }

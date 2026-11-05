@@ -10,10 +10,15 @@ pub struct ResolvedUnionType {
 
 impl ResolvedUnionType {
 	pub fn new(elements: &java::util::List) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::resolution::types::resolved_union_type::ResolvedUnionType {
+		let mut self_ = ResolvedUnionType {
+			elements: null,
+		};
+
 		if elements.size() < 2 {
 			return Err(IllegalArgumentException::new("An union type should have at least two elements. This has " + elements.size()));
 		}
-		self.elements = LinkedList::new(elements);
+		self_.elements = LinkedList::new(elements);
+		self_
 	}
 
 	pub fn get_common_ancestor(&self) -> java::util::Optional {

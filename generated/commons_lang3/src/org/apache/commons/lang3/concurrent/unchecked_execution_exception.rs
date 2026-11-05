@@ -11,7 +11,10 @@ impl UncheckedExecutionException {
 	const serialVersionUID: i64 = 1;
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::unchecked_execution_exception::UncheckedExecutionException {
-		UncheckedException::new(cause);
+		let mut self_ = UncheckedExecutionException {
+			base: UncheckedException::new(cause),
+		};
+		self_
 	}
 }
 

@@ -147,28 +147,39 @@ impl FastDateParser {
 	}
 
 	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser {
-		FastDateParser::new(pattern, time_zone, locale, null);
+		let mut self_ = FastDateParser::new(pattern, time_zone, locale, null);
+		self_
 	}
 
 	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale, century_start: &java::util::Date) -> crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser {
-		self.pattern = Objects::requireNonNull(pattern, "pattern");
-		self.timeZone = Objects::requireNonNull(time_zone, "timeZone");
-		self.locale = LocaleUtils::to_locale(locale);
-		/* final */ let defining_calendar: Calendar = Calendar::getInstance(time_zone, self.locale);
+		let mut self_ = FastDateParser {
+			pattern: null,
+			time_zone: null,
+			locale: null,
+			century: 0,
+			start_year: 0,
+			patterns: null,
+		};
+
+		self_.pattern = Objects::requireNonNull(pattern, "pattern");
+		self_.timeZone = Objects::requireNonNull(time_zone, "timeZone");
+		self_.locale = LocaleUtils::to_locale(locale);
+		/* final */ let defining_calendar: Calendar = Calendar::getInstance(time_zone, self_.locale);
 		/* final */ let mut century_start_year: i32;
 		if century_start != null {
 			defining_calendar.setTime(century_start);
 			century_start_year = defining_calendar.get(Calendar::YEAR);
-		} else if self.locale.equals(self.JAPANESE_IMPERIAL) {
+		} else if self_.locale.equals(self_.JAPANESE_IMPERIAL) {
 			century_start_year = 0;
 		} else {
 			// from 80 years ago to 20 years from now
 			defining_calendar.setTime(Date::new());
 			century_start_year = defining_calendar.get(Calendar::YEAR) - 80;
 		}
-		self.century = century_start_year / 100 * 100;
-		self.start_year = century_start_year - self.century;
-		self.init(defining_calendar);
+		self_.century = century_start_year / 100 * 100;
+		self_.start_year = century_start_year - self_.century;
+		self_.init(defining_calendar);
+		self_
 	}
 
 	/// Adjusts dates to be within appropriate century
@@ -440,14 +451,22 @@ struct CaseInsensitiveTextStrategy {
 
 impl CaseInsensitiveTextStrategy {
 	fn new(field: i32, defining_calendar: &java::util::Calendar, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_parser::CaseInsensitiveTextStrategy {
-		self.field = field;
-		self.locale = LocaleUtils::to_locale(locale);
+		let mut self_ = CaseInsensitiveTextStrategy {
+			base: PatternStrategy::new(),
+			field: 0,
+			locale: null,
+			l_key_values: null,
+		};
+
+		self_.field = field;
+		self_.locale = LocaleUtils::to_locale(locale);
 		/* final */ let regex: StringBuilder = StringBuilder::new();
 		regex.append("((?iu)");
-		self.l_key_values = crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser::append_display_names(defining_calendar, locale, field, regex);
+		self_.l_key_values = crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser::append_display_names(defining_calendar, locale, field, regex);
 		regex.setLength(regex.length() - 1);
 		regex.append(")");
-		self.create_pattern(regex);
+		self_.create_pattern(regex);
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -479,7 +498,13 @@ struct CopyQuotedStrategy {
 
 impl CopyQuotedStrategy {
 	fn new(format_field: &java::lang::String) -> crate::org::apache::commons::lang3::time::fast_date_parser::CopyQuotedStrategy {
-		self.formatField = format_field;
+		let mut self_ = CopyQuotedStrategy {
+			base: Strategy::new(),
+			format_field: null,
+		};
+
+		self_.formatField = format_field;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -532,7 +557,12 @@ impl ISO8601TimeZoneStrategy {
 	}
 
 	fn new(pattern: &java::lang::String) -> crate::org::apache::commons::lang3::time::fast_date_parser::ISO8601TimeZoneStrategy {
-		self.create_pattern(pattern);
+		let mut self_ = ISO8601TimeZoneStrategy {
+			base: PatternStrategy::new(),
+		};
+
+		self_.create_pattern(pattern);
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -555,7 +585,13 @@ struct NumberStrategy {
 
 impl NumberStrategy {
 	fn new(field: i32) -> crate::org::apache::commons::lang3::time::fast_date_parser::NumberStrategy {
-		self.field = field;
+		let mut self_ = NumberStrategy {
+			base: Strategy::new(),
+			field: 0,
+		};
+
+		self_.field = field;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -680,8 +716,14 @@ struct StrategyAndWidth {
 
 impl StrategyAndWidth {
 	fn new(strategy: &crate::org::apache::commons::lang3::time::fast_date_parser::Strategy, width: i32) -> crate::org::apache::commons::lang3::time::fast_date_parser::StrategyAndWidth {
-		self.strategy = Objects::requireNonNull(strategy, "strategy");
-		self.width = width;
+		let mut self_ = StrategyAndWidth {
+			strategy: null,
+			width: 0,
+		};
+
+		self_.strategy = Objects::requireNonNull(strategy, "strategy");
+		self_.width = width;
+		self_
 	}
 
 	fn get_max_width(&self, lt: &java::util::ListIterator) -> i32 {
@@ -706,7 +748,13 @@ struct StrategyParser {
 
 impl StrategyParser {
 	fn new(defining_calendar: &java::util::Calendar) -> crate::org::apache::commons::lang3::time::fast_date_parser::StrategyParser {
-		self.definingCalendar = Objects::requireNonNull(defining_calendar, "definingCalendar");
+		let mut self_ = StrategyParser {
+			defining_calendar: null,
+			current_idx: 0,
+		};
+
+		self_.definingCalendar = Objects::requireNonNull(defining_calendar, "definingCalendar");
+		self_
 	}
 
 	fn get_next_strategy(&mut self) -> crate::org::apache::commons::lang3::time::fast_date_parser::StrategyAndWidth {
@@ -782,16 +830,22 @@ impl TimeZoneStrategy {
 	}
 
 	fn new(locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_parser::TimeZoneStrategy {
-		self.locale = LocaleUtils::to_locale(locale);
+		let mut self_ = TimeZoneStrategy {
+			base: PatternStrategy::new(),
+			locale: null,
+			tz_names: null,
+		};
+
+		self_.locale = LocaleUtils::to_locale(locale);
 		/* final */ let sb: StringBuilder = StringBuilder::new();
-		sb.append("((?iu)" + self.RFC_822_TIME_ZONE + "|" + self.GMT_OPTION);
+		sb.append("((?iu)" + self_.RFC_822_TIME_ZONE + "|" + self_.GMT_OPTION);
 		/* final */ let sorted: Set = TreeSet::new(LONGER_FIRST_LOWERCASE);
 		// Order is undefined.
 		// TODO Use of getZoneStrings() is discouraged per its Javadoc.
 		/* final */ let zones: [[String; _]; _] = DateFormatSymbols::getInstance(locale).getZoneStrings();
 		for /* final */ zone_names in zones {
 			// offset 0 is the time zone ID and is not localized
-			/* final */ let tz_id: String = zone_names[self.ID];
+			/* final */ let tz_id: String = zone_names[self_.ID];
 			if crate::org::apache::commons::lang3::time::fast_date_parser::TimeZoneStrategy::skip_time_zone(tz_id) {
 				continue;
 			}
@@ -817,7 +871,7 @@ impl TimeZoneStrategy {
 				/* final */ let zone_name: String = zone_names[i];
 				// ignore the data associated with duplicates supplied in the additional names
 				if zone_name != null && sorted.add(zone_name) {
-					self.tz_names.put(zone_name, tz_info);
+					self_.tz_names.put(zone_name, tz_info);
 				}
 			}
 		}
@@ -829,14 +883,15 @@ impl TimeZoneStrategy {
 			/* final */ let tz: TimeZone = TimeZones::get_time_zone(tz_id);
 			/* final */ let zone_name: String = tz.getDisplayName(locale);
 			if sorted.add(zone_name) {
-				self.tz_names.put(zone_name, TzInfo::new(tz, &tz.observesDaylightTime()));
+				self_.tz_names.put(zone_name, TzInfo::new(tz, &tz.observesDaylightTime()));
 			}
 		}
 		// order the regex alternatives with longer strings first, greedy
 		// match will ensure the longest string will be consumed
 		sorted.forEach(|zone_name| crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser::simple_quote(&sb.append('|'), zone_name));
 		sb.append(")");
-		self.create_pattern(sb);
+		self_.create_pattern(sb);
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -874,8 +929,14 @@ struct TzInfo {
 
 impl TzInfo {
 	fn new(tz: &java::util::TimeZone, use_dst: bool) -> crate::org::apache::commons::lang3::time::fast_date_parser::TzInfo {
-		self.zone = tz;
-		self.dst_offset = if use_dst { tz.getDSTSavings() } else { 0 };
+		let mut self_ = TzInfo {
+			zone: null,
+			dst_offset: 0,
+		};
+
+		self_.zone = tz;
+		self_.dst_offset = if use_dst { tz.getDSTSavings() } else { 0 };
+		self_
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

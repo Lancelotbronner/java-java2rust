@@ -68,7 +68,13 @@ impl crate::com::github::javaparser::printer::lexicalpreservation::child_text_el
 
 impl ChildTextElement {
 	fn new(child: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::printer::lexicalpreservation::child_text_element::ChildTextElement {
-		self.child = child;
+		let mut self_ = ChildTextElement {
+			base: crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement::new(),
+			child: null,
+		};
+
+		self_.child = child;
+		self_
 	}
 }
 

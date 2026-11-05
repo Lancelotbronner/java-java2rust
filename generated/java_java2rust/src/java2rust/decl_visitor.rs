@@ -832,9 +832,23 @@ impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 
 impl DeclVisitor {
 	pub fn new(transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, module: &crate::java2rust::rust_package::RustPackage, source: &java::lang::String) -> crate::java2rust::decl_visitor::DeclVisitor {
-		self.transpiler = transpiler;
-		self.source = source;
-		self.modules.push(module);
+		let mut self_ = DeclVisitor {
+			base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter::new(),
+			transpiler: null,
+			modules: null,
+			items: null,
+			fields: null,
+			functions: null,
+			orphan_cursors: null,
+			is_mutable_scope: false,
+			source: null,
+			anon_count: 0,
+		};
+
+		self_.transpiler = transpiler;
+		self_.source = source;
+		self_.modules.push(module);
+		self_
 	}
 
 	fn offset(source: &java::lang::String, p: &javaparser_core::com::github::javaparser::position::Position) -> i32 {

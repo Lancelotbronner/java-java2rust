@@ -23,11 +23,17 @@ pub struct ResolvedReferenceType {
 }
 
 impl ResolvedReferenceType {
-	pub fn new(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) /* thrown(java.lang.RuntimeException | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
-		ResolvedReferenceType::new(type_declaration, &crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType::derive_params(type_declaration)?);
+	pub fn new(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) /* thrown(java.lang.IllegalArgumentException | java.lang.RuntimeException) */ -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+		let mut self_ = ResolvedReferenceType::new(type_declaration, &crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType::derive_params(type_declaration)?);
+		self_
 	}
 
 	pub fn new(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_arguments: &java::util::List) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+		let mut self_ = ResolvedReferenceType {
+			type_declaration: null,
+			type_parameters_map: null,
+		};
+
 		if type_declaration == null {
 			return Err(IllegalArgumentException::new("TypeDeclaration is not expected to be null"));
 		}
@@ -41,8 +47,9 @@ impl ResolvedReferenceType {
 		for i in 0..type_arguments.size() {
 			type_parameters_map_builder.set_value(&type_declaration.get_type_parameters().get(i), &type_arguments.get(i));
 		}
-		self.typeParametersMap = type_parameters_map_builder.build();
-		self.typeDeclaration = type_declaration;
+		self_.typeParametersMap = type_parameters_map_builder.build();
+		self_.typeDeclaration = type_declaration;
+		self_
 	}
 
 	//

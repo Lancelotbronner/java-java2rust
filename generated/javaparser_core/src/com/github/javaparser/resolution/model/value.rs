@@ -10,8 +10,14 @@ pub struct Value {
 
 impl Value {
 	pub fn new(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, name: &java::lang::String) -> crate::com::github::javaparser::resolution::model::value::Value {
-		self.type = r#type;
-		self.name = name;
+		let mut self_ = Value {
+			r#type: null,
+			name: null,
+		};
+
+		self_.type = r#type;
+		self_.name = name;
+		self_
 	}
 
 	/// Create a Value from a ValueDeclaration.

@@ -22,11 +22,25 @@ pub struct FunctionInfo {
 
 impl FunctionInfo {
 	fn new(item: &crate::java2rust::rust_item::RustItem, id: &java::lang::String, name: &java::lang::String, visibility: &/* Java */ java2rust::RustVisibility /**/, params: &crate::java2rust::rust_params::RustParams) -> crate::java2rust::function_info::FunctionInfo {
-		self.item = item;
-		self.id = id;
-		self.name = name;
-		self.visibility = visibility;
-		self.params = params;
+		let mut self_ = FunctionInfo {
+			item: null,
+			id: null,
+			name: null,
+			visibility: null,
+			typarams: null,
+			params: null,
+			thrown: null,
+			calls: null,
+			return_type: null,
+			body: null,
+		};
+
+		self_.item = item;
+		self_.id = id;
+		self_.name = name;
+		self_.visibility = visibility;
+		self_.params = params;
+		self_
 	}
 
 	pub fn analyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {

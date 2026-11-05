@@ -79,7 +79,14 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 
 impl TypeSameAsType {
 	pub fn new(s: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, t: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::type_same_as_type::TypeSameAsType {
-		self.S = s;
-		self.T = t;
+		let mut self_ = TypeSameAsType {
+			base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula::new(),
+			s: null,
+			t: null,
+		};
+
+		self_.S = s;
+		self_.T = t;
+		self_
 	}
 }

@@ -32,8 +32,14 @@ pub struct PrettyPrintVisitor {
 
 impl PrettyPrintVisitor {
 	pub fn new(pretty_printer_configuration: &crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration) -> crate::com::github::javaparser::printer::pretty_print_visitor::PrettyPrintVisitor {
-		self.configuration = pretty_printer_configuration;
-		self.printer = SourcePrinter::new(self.configuration);
+		let mut self_ = PrettyPrintVisitor {
+			configuration: null,
+			printer: null,
+		};
+
+		self_.configuration = pretty_printer_configuration;
+		self_.printer = SourcePrinter::new(self_.configuration);
+		self_
 	}
 
 	pub fn set_configuration(&mut self, pretty_printer_configuration: &crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration) {

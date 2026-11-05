@@ -46,7 +46,7 @@ pub trait MultilineRecursiveToStringStyle: crate::org::apache::commons::lang3::b
 
 pub struct MultilineRecursiveToStringStyle {
 	base: crate::org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle,
-	spaces: i32 = 2,
+	spaces: i32,
 }
 
 impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle for MultilineRecursiveToStringStyle {
@@ -905,7 +905,13 @@ impl MultilineRecursiveToStringStyle {
 	const INDENT: i32 = 2;
 
 	pub fn new() -> crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle {
-		self.reset_indent();
+		let mut self_ = MultilineRecursiveToStringStyle {
+			base: crate::org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle::new(),
+			spaces: 2,
+		};
+
+		self_.reset_indent();
+		self_
 	}
 }
 

@@ -58,8 +58,14 @@ pub struct TypeLiteral<T> {
 
 impl<T> TypeLiteral {
 	fn new() /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::reflect::type_literal::TypeLiteral {
-		self.value = Validate::not_null(&TypeUtils::get_type_arguments(&self.getClass(), java::lang::class_of::<TypeLiteral>()).get(self.T), "%s does not assign type parameter %s", &self.getClass(), &TypeUtils::to_long_string(self.T));
-		self.toString = String::format("%s<%s>", &java::lang::class_of::<TypeLiteral>().getSimpleName(), &TypeUtils::to_string(self.value)?);
+		let mut self_ = TypeLiteral {
+			value: null,
+			to_string: null,
+		};
+
+		self_.value = Validate::not_null(&TypeUtils::get_type_arguments(&self_.getClass(), java::lang::class_of::<TypeLiteral>()).get(self_.T), "%s does not assign type parameter %s", &self_.getClass(), &TypeUtils::to_long_string(self_.T));
+		self_.toString = String::format("%s<%s>", &java::lang::class_of::<TypeLiteral>().getSimpleName(), &TypeUtils::to_string(self_.value)?);
+		self_
 	}
 
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {

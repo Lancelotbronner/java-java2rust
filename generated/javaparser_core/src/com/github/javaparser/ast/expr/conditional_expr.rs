@@ -949,19 +949,28 @@ impl crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExp
 
 impl ConditionalExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
-		ConditionalExpr::new(null, BooleanLiteralExpr::new(), StringLiteralExpr::new(), StringLiteralExpr::new());
+		let mut self_ = ConditionalExpr::new(null, BooleanLiteralExpr::new(), StringLiteralExpr::new(), StringLiteralExpr::new());
+		self_
 	}
 
 	pub fn new(condition: &crate::com::github::javaparser::ast::expr::expression::Expression, then_expr: &crate::com::github::javaparser::ast::expr::expression::Expression, else_expr: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
-		ConditionalExpr::new(null, condition, then_expr, else_expr);
+		let mut self_ = ConditionalExpr::new(null, condition, then_expr, else_expr);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, condition: &crate::com::github::javaparser::ast::expr::expression::Expression, then_expr: &crate::com::github::javaparser::ast::expr::expression::Expression, else_expr: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
-		Expression::new(token_range);
-		self.set_condition(condition);
-		self.set_then_expr(then_expr);
-		self.set_else_expr(else_expr);
-		self.custom_initialization();
+		let mut self_ = ConditionalExpr {
+			base: Expression::new(token_range),
+			condition: null,
+			then_expr: null,
+			else_expr: null,
+		};
+
+		self_.set_condition(condition);
+		self_.set_then_expr(then_expr);
+		self_.set_else_expr(else_expr);
+		self_.custom_initialization();
+		self_
 	}
 }
 

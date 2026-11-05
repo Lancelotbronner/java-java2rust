@@ -341,7 +341,10 @@ impl Streams {
 		return ArrayCollector::new(element_type);
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::stream::streams::Streams {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::stream::streams::Streams {
+		let mut self_ = Streams;
+	// empty
+		self_
 	}
 }
 
@@ -353,7 +356,12 @@ pub struct ArrayCollector<E> {
 
 impl<E> ArrayCollector {
 	pub fn new(element_type: &java::lang::Class) -> crate::org::apache::commons::lang3::stream::streams::ArrayCollector {
-		self.elementType = Objects::requireNonNull(element_type, "elementType");
+		let mut self_ = ArrayCollector {
+			element_type: null,
+		};
+
+		self_.elementType = Objects::requireNonNull(element_type, "elementType");
+		self_
 	}
 
 	pub fn accumulator(&self) -> java::util::function::BiConsumer {
@@ -393,8 +401,13 @@ struct EnumerationSpliterator<T> {
 
 impl<T> EnumerationSpliterator {
 	fn new(estimated_size: i64, additional_characteristics: i32, enumeration: &java::util::Enumeration) -> crate::org::apache::commons::lang3::stream::streams::EnumerationSpliterator {
-		AbstractSpliterator::new(estimated_size, additional_characteristics);
-		self.enumeration = Objects::requireNonNull(enumeration, "enumeration");
+		let mut self_ = EnumerationSpliterator {
+			base: AbstractSpliterator::new(estimated_size, additional_characteristics),
+			enumeration: null,
+		};
+
+		self_.enumeration = Objects::requireNonNull(enumeration, "enumeration");
+		self_
 	}
 
 	pub fn for_each_remaining(&self, action: &java::util::function::Consumer) {
@@ -424,7 +437,13 @@ pub struct FailableStream<T> {
 
 impl<T> FailableStream {
 	pub fn new(stream: &java::util::stream::Stream) -> crate::org::apache::commons::lang3::stream::streams::FailableStream {
-		self.stream = stream;
+		let mut self_ = FailableStream {
+			stream: null,
+			terminated: false,
+		};
+
+		self_.stream = stream;
+		self_
 	}
 
 	/// Returns whether all elements of this stream match the provided predicate. May not evaluate the predicate on all

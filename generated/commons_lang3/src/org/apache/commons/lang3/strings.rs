@@ -44,8 +44,14 @@ impl Strings {
 	}
 
 	fn new(ignore_case: bool, null_is_less: bool) -> crate::org::apache::commons::lang3::strings::Strings {
-		self.ignoreCase = ignore_case;
-		self.nullIsLess = null_is_less;
+		let mut self_ = Strings {
+			ignore_case: false,
+			null_is_less: false,
+		};
+
+		self_.ignoreCase = ignore_case;
+		self_.nullIsLess = null_is_less;
+		self_
 	}
 
 	/// Appends the suffix to the end of the string if the string does not already end with the suffix.
@@ -1022,7 +1028,14 @@ pub struct Builder {
 }
 
 impl Builder {
-	fn new() -> crate::org::apache::commons::lang3::strings::Builder {// empty
+	fn new() -> crate::org::apache::commons::lang3::strings::Builder {
+		let mut self_ = Builder {
+			base: crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier::new(),
+			ignore_case: false,
+			null_is_less: false,
+		};
+	// empty
+		self_
 	}
 
 	/// Gets a new {@link Strings} instance.
@@ -1056,7 +1069,10 @@ struct CiStrings {
 
 impl CiStrings {
 	fn new(null_is_less: bool) -> crate::org::apache::commons::lang3::strings::CiStrings {
-		Strings::new(true, null_is_less);
+		let mut self_ = CiStrings {
+			base: Strings::new(true, null_is_less),
+		};
+		self_
 	}
 
 	pub fn compare(&self, s1: &java::lang::String, s2: &java::lang::String) -> i32 {
@@ -1165,7 +1181,10 @@ struct CsStrings {
 
 impl CsStrings {
 	fn new(null_is_less: bool) -> crate::org::apache::commons::lang3::strings::CsStrings {
-		Strings::new(false, null_is_less);
+		let mut self_ = CsStrings {
+			base: Strings::new(false, null_is_less),
+		};
+		self_
 	}
 
 	pub fn compare(&self, s1: &java::lang::String, s2: &java::lang::String) -> i32 {

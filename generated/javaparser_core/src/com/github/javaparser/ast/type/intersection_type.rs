@@ -698,13 +698,19 @@ impl crate::com::github::javaparser::ast::r#type::intersection_type::Intersectio
 
 impl IntersectionType {
 	pub fn new(elements: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType {
-		IntersectionType::new(null, elements);
+		let mut self_ = IntersectionType::new(null, elements);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, elements: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::intersection_type::IntersectionType {
-		Type::new(token_range);
-		self.set_elements(elements);
-		self.custom_initialization();
+		let mut self_ = IntersectionType {
+			base: Type::new(token_range),
+			elements: null,
+		};
+
+		self_.set_elements(elements);
+		self_.custom_initialization();
+		self_
 	}
 }
 

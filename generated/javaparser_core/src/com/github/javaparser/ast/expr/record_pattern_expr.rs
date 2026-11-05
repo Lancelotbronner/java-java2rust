@@ -991,18 +991,26 @@ impl crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatte
 
 impl RecordPatternExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr {
-		RecordPatternExpr::new(NodeList::new(), ClassOrInterfaceType::new(), NodeList::new());
+		let mut self_ = RecordPatternExpr::new(NodeList::new(), ClassOrInterfaceType::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, pattern_list: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr {
-		RecordPatternExpr::new(null, modifiers, r#type, pattern_list);
+		let mut self_ = RecordPatternExpr::new(null, modifiers, r#type, pattern_list);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, pattern_list: &crate::com::github::javaparser::ast::node_list::NodeList) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr {
-		PatternExpr::new(token_range, r#type);
-		self.set_modifiers(modifiers)?;
-		self.set_pattern_list(pattern_list)?;
-		self.custom_initialization();
+		let mut self_ = RecordPatternExpr {
+			base: PatternExpr::new(token_range, r#type),
+			modifiers: null,
+			pattern_list: null,
+		};
+
+		self_.set_modifiers(modifiers)?;
+		self_.set_pattern_list(pattern_list)?;
+		self_.custom_initialization();
+		self_
 	}
 }
 

@@ -105,6 +105,9 @@ impl Functions {
 		return function;
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::function::functions::Functions {// no instances needed.
+	fn new() -> crate::org::apache::commons::lang3::function::functions::Functions {
+		let mut self_ = Functions;
+	// no instances needed.
+		self_
 	}
 }

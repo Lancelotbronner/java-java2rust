@@ -20,13 +20,20 @@ pub struct IndexTrackingIterator<T> {
 
 impl<T> IndexTrackingIterator {
 	pub fn new(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::index_tracking_iterator::IndexTrackingIterator {
-		IndexTrackingIterator::new(elements, 0);
+		let mut self_ = IndexTrackingIterator::new(elements, 0);
+		self_
 	}
 
 	pub fn new(elements: &java::util::List, from_index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::index_tracking_iterator::IndexTrackingIterator {
-		self.delegate = elements.listIterator(from_index);
+		let mut self_ = IndexTrackingIterator {
+			delegate: null,
+			current_index: 0,
+		};
+
+		self_.delegate = elements.listIterator(from_index);
 		// No element read yet
-		self.currentIndex = -1;
+		self_.currentIndex = -1;
+		self_
 	}
 
 	/// Returns the index of the element that was returned by the most recent call

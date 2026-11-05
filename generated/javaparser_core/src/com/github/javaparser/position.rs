@@ -17,6 +17,11 @@ impl Position {
 	pub const ABSOLUTE_END_LINE: i32 = -2;
 
 	pub fn new(line: i32, column: i32) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::position::Position {
+		let mut self_ = Position {
+			line: 0,
+			column: 0,
+		};
+
 		if line < crate::com::github::javaparser::position::Position::ABSOLUTE_END_LINE {
 			return Err(IllegalArgumentException::new("Can't position at line " + line));
 		}
@@ -24,8 +29,9 @@ impl Position {
 			// TODO: Maybe we need an "ABSOLUTE_BEGIN_LINE" and "ABSOLUTE_END_LINE"?
 			return Err(IllegalArgumentException::new("Can't position at column " + column));
 		}
-		self.line = line;
-		self.column = column;
+		self_.line = line;
+		self_.column = column;
+		self_
 	}
 
 	/// Convenient factory method.

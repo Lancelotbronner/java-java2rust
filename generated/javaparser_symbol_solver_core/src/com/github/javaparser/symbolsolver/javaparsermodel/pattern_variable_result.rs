@@ -9,13 +9,25 @@ pub struct PatternVariableResult {
 
 impl PatternVariableResult {
 	pub fn new(variables_introduced_if_true: &java::util::LinkedList, variables_introduced_if_false: &java::util::LinkedList) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		self.variablesIntroducedIfTrue = variables_introduced_if_true;
-		self.variablesIntroducedIfFalse = variables_introduced_if_false;
+		let mut self_ = PatternVariableResult {
+			variables_introduced_if_true: null,
+			variables_introduced_if_false: null,
+		};
+
+		self_.variablesIntroducedIfTrue = variables_introduced_if_true;
+		self_.variablesIntroducedIfFalse = variables_introduced_if_false;
+		self_
 	}
 
 	pub fn new() -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		self.variables_introduced_if_true = LinkedList::new();
-		self.variables_introduced_if_false = LinkedList::new();
+		let mut self_ = PatternVariableResult {
+			variables_introduced_if_true: null,
+			variables_introduced_if_false: null,
+		};
+
+		self_.variables_introduced_if_true = LinkedList::new();
+		self_.variables_introduced_if_false = LinkedList::new();
+		self_
 	}
 
 	pub fn get_variables_introduced_if_true(&self) -> java::util::List {

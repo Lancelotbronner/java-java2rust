@@ -42,27 +42,33 @@ impl JavaParserTypeSolver {
 	const CACHE_SIZE_UNSET: i32 = -1;
 
 	pub fn new(src_dir: &java::io::File) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		JavaParserTypeSolver::new(&src_dir.toPath());
+		let mut self_ = JavaParserTypeSolver::new(&src_dir.toPath());
+		self_
 	}
 
 	pub fn new(src_dir: &java::lang::String) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		JavaParserTypeSolver::new(File::new(src_dir));
+		let mut self_ = JavaParserTypeSolver::new(File::new(src_dir));
+		self_
 	}
 
 	pub fn new(src_dir: &java::nio::file::Path) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		JavaParserTypeSolver::new(src_dir, &ParserConfiguration::new().set_language_level(BLEEDING_EDGE));
+		let mut self_ = JavaParserTypeSolver::new(src_dir, &ParserConfiguration::new().set_language_level(BLEEDING_EDGE));
+		self_
 	}
 
 	pub fn new(src_dir: &java::io::File, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		JavaParserTypeSolver::new(&src_dir.toPath(), parser_configuration);
+		let mut self_ = JavaParserTypeSolver::new(&src_dir.toPath(), parser_configuration);
+		self_
 	}
 
 	pub fn new(src_dir: &java::lang::String, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		JavaParserTypeSolver::new(File::new(src_dir), parser_configuration);
+		let mut self_ = JavaParserTypeSolver::new(File::new(src_dir), parser_configuration);
+		self_
 	}
 
 	pub fn new(src_dir: &java::nio::file::Path, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		JavaParserTypeSolver::new(src_dir, parser_configuration, self.CACHE_SIZE_UNSET);
+		let mut self_ = JavaParserTypeSolver::new(src_dir, parser_configuration, self_.CACHE_SIZE_UNSET);
+		self_
 	}
 
 	fn build_cache<TKey, TValue>(&self, cache_size_limit: i64) -> javaparser_core::com::github::javaparser::resolution::cache::cache::Cache {
@@ -74,16 +80,27 @@ impl JavaParserTypeSolver {
 	}
 
 	pub fn new(src_dir: &java::nio::file::Path, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration, cache_size_limit: i64) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
+		let mut self_ = JavaParserTypeSolver {
+			src_dir: null,
+			java_parser: null,
+			parent: null,
+			parsed_files: null,
+			parsed_directories: null,
+			found_types: null,
+			modules_to_exported_packages: null,
+		};
+
 		if !Files::exists(src_dir) || !Files::isDirectory(src_dir) {
 			return Err(IllegalStateException::new("SrcDir does not exist or is not a directory: " + src_dir));
 		}
-		self.srcDir = src_dir;
-		self.java_parser = JavaParser::new(parser_configuration);
-		self.parsed_files = self.build_cache(cache_size_limit);
-		self.parsed_directories = self.build_cache(cache_size_limit);
-		self.found_types = self.build_cache(cache_size_limit);
-		self.modules_to_exported_packages = HashMap::new();
-		self.populate_module_info_cache(src_dir)?;
+		self_.srcDir = src_dir;
+		self_.java_parser = JavaParser::new(parser_configuration);
+		self_.parsed_files = self_.build_cache(cache_size_limit);
+		self_.parsed_directories = self_.build_cache(cache_size_limit);
+		self_.found_types = self_.build_cache(cache_size_limit);
+		self_.modules_to_exported_packages = HashMap::new();
+		self_.populate_module_info_cache(src_dir)?;
+		self_
 	}
 
 	fn populate_module_info_cache(&self, src_dir: &java::nio::file::Path) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException) */ {
@@ -113,6 +130,16 @@ impl JavaParserTypeSolver {
 	}
 
 	pub fn new(src_dir: &java::nio::file::Path, java_parser: &javaparser_core::com::github::javaparser::java_parser::JavaParser, parsed_files_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache, parsed_directories_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache, found_types_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
+		let mut self_ = JavaParserTypeSolver {
+			src_dir: null,
+			java_parser: null,
+			parent: null,
+			parsed_files: null,
+			parsed_directories: null,
+			found_types: null,
+			modules_to_exported_packages: null,
+		};
+
 		Objects::requireNonNull(src_dir, "The srcDir can't be null.");
 		Objects::requireNonNull(java_parser, "The javaParser can't be null.");
 		Objects::requireNonNull(parsed_files_cache, "The parsedFilesCache can't be null.");
@@ -121,13 +148,14 @@ impl JavaParserTypeSolver {
 		if !Files::exists(src_dir) || !Files::isDirectory(src_dir) {
 			return Err(IllegalStateException::new("SrcDir does not exist or is not a directory: " + src_dir));
 		}
-		self.srcDir = src_dir;
-		self.javaParser = java_parser;
-		self.parsedFiles = parsed_files_cache;
-		self.parsedDirectories = parsed_directories_cache;
-		self.foundTypes = found_types_cache;
-		self.modules_to_exported_packages = HashMap::new();
-		self.populate_module_info_cache(src_dir)?;
+		self_.srcDir = src_dir;
+		self_.javaParser = java_parser;
+		self_.parsedFiles = parsed_files_cache;
+		self_.parsedDirectories = parsed_directories_cache;
+		self_.foundTypes = found_types_cache;
+		self_.modules_to_exported_packages = HashMap::new();
+		self_.populate_module_info_cache(src_dir)?;
+		self_
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

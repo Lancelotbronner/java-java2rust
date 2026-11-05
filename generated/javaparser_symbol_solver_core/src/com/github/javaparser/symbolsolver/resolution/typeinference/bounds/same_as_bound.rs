@@ -93,10 +93,17 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bo
 
 impl SameAsBound {
 	pub fn new(s: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, t: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::same_as_bound::SameAsBound {
+		let mut self_ = SameAsBound {
+			base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound::new(),
+			s: null,
+			t: null,
+		};
+
 		if !s.is_inference_variable() && !t.is_inference_variable() {
 			return Err(IllegalArgumentException::new("One of S or T should be an inference variable"));
 		}
-		self.s = s;
-		self.t = t;
+		self_.s = s;
+		self_.t = t;
+		self_
 	}
 }

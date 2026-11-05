@@ -662,27 +662,38 @@ impl crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverPara
 
 impl ReceiverParameter {
 	pub fn new() -> crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		ReceiverParameter::new(null, NodeList::new(), ClassOrInterfaceType::new(), Name::new());
+		let mut self_ = ReceiverParameter::new(null, NodeList::new(), ClassOrInterfaceType::new(), Name::new());
+		self_
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		ReceiverParameter::new(null, NodeList::new(), r#type, name);
+		let mut self_ = ReceiverParameter::new(null, NodeList::new(), r#type, name);
+		self_
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		ReceiverParameter::new(null, NodeList::new(), r#type, Name::new(name));
+		let mut self_ = ReceiverParameter::new(null, NodeList::new(), r#type, Name::new(name));
+		self_
 	}
 
 	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		ReceiverParameter::new(null, annotations, r#type, name);
+		let mut self_ = ReceiverParameter::new(null, annotations, r#type, name);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter {
-		Node::new(token_range);
-		self.set_annotations(annotations);
-		self.set_type(r#type);
-		self.set_name(name);
-		self.custom_initialization();
+		let mut self_ = ReceiverParameter {
+			base: Node::new(token_range),
+			r#type: null,
+			annotations: null,
+			name: null,
+		};
+
+		self_.set_annotations(annotations);
+		self_.set_type(r#type);
+		self_.set_name(name);
+		self_.custom_initialization();
+		self_
 	}
 }
 

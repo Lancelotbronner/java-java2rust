@@ -18,8 +18,14 @@ pub struct JavaParserParameterDeclaration {
 
 impl JavaParserParameterDeclaration {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_parameter_declaration::JavaParserParameterDeclaration {
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
+		let mut self_ = JavaParserParameterDeclaration {
+			wrapped_node: null,
+			type_solver: null,
+		};
+
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn get_name(&self) -> java::lang::String {

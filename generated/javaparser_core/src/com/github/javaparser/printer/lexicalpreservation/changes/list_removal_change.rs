@@ -12,8 +12,14 @@ pub struct ListRemovalChange {
 
 impl ListRemovalChange {
 	pub fn new(observable_property: &ObservableProperty, index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::changes::list_removal_change::ListRemovalChange {
-		self.observableProperty = observable_property;
-		self.index = index;
+		let mut self_ = ListRemovalChange {
+			observable_property: null,
+			index: 0,
+		};
+
+		self_.observableProperty = observable_property;
+		self_.index = index;
+		self_
 	}
 
 	pub fn get_value(&self, property: &ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {

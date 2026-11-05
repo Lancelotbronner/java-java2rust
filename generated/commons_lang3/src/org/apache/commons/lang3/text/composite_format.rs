@@ -19,8 +19,15 @@ impl CompositeFormat {
 	const serialVersionUID: i64 = -4329119827877627683;
 
 	pub fn new(parser: &java::text::Format, formatter: &java::text::Format) -> crate::org::apache::commons::lang3::text::composite_format::CompositeFormat {
-		self.parser = parser;
-		self.formatter = formatter;
+		let mut self_ = CompositeFormat {
+			base: java::text::Format::new(),
+			parser: null,
+			formatter: null,
+		};
+
+		self_.parser = parser;
+		self_.formatter = formatter;
+		self_
 	}
 
 	/// Uses the formatter Format instance.

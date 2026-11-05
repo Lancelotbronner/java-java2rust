@@ -45,8 +45,14 @@ pub struct BitField {
 
 impl BitField {
 	pub fn new(mask: i32) -> crate::org::apache::commons::lang3::bit_field::BitField {
-		self.mask = mask;
-		self.shiftCount = if mask == 0 { 0 } else { Integer::numberOfTrailingZeros(mask) };
+		let mut self_ = BitField {
+			mask: 0,
+			shift_count: 0,
+		};
+
+		self_.mask = mask;
+		self_.shiftCount = if mask == 0 { 0 } else { Integer::numberOfTrailingZeros(mask) };
+		self_
 	}
 
 	/// Clears the bits.

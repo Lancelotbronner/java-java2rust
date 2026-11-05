@@ -12,29 +12,44 @@ pub struct SourcePrinter {
 	indentation: crate::com::github::javaparser::printer::configuration::indentation::Indentation,
 	indents: java::util::Deque,
 	reindented_indents: java::util::Deque,
-	last_printed_indent: java::lang::String = "",
+	last_printed_indent: java::lang::String,
 	buf: java::lang::StringBuilder,
 	cursor: crate::com::github::javaparser::position::Position,
-	indented: bool = false,
+	indented: bool,
 }
 
 impl SourcePrinter {
 	fn new() -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
-		SourcePrinter::new(DefaultPrinterConfiguration::new());
+		let mut self_ = SourcePrinter::new(DefaultPrinterConfiguration::new());
+		self_
 	}
 
 	fn new(configuration: &crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
-		SourcePrinter::new(&configuration.get_indentation(), &configuration.get_end_of_line_character());
+		let mut self_ = SourcePrinter::new(&configuration.get_indentation(), &configuration.get_end_of_line_character());
+		self_
 	}
 
 	fn new(configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
-		SourcePrinter::new(&configuration.get(DefaultConfigurationOption::new(ConfigOption::INDENTATION)).get().as_value(), &configuration.get(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER)).get().as_string());
+		let mut self_ = SourcePrinter::new(&configuration.get(DefaultConfigurationOption::new(ConfigOption::INDENTATION)).get().as_value(), &configuration.get(DefaultConfigurationOption::new(ConfigOption::END_OF_LINE_CHARACTER)).get().as_string());
+		self_
 	}
 
 	fn new(indentation: &crate::com::github::javaparser::printer::configuration::indentation::Indentation, eol: &java::lang::String) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
-		self.indentation = indentation;
-		self.endOfLineCharacter = eol;
-		self.indents.push("");
+		let mut self_ = SourcePrinter {
+			end_of_line_character: null,
+			indentation: null,
+			indents: null,
+			reindented_indents: null,
+			last_printed_indent: "",
+			buf: null,
+			cursor: null,
+			indented: false,
+		};
+
+		self_.indentation = indentation;
+		self_.endOfLineCharacter = eol;
+		self_.indents.push("");
+		self_
 	}
 
 	/// Add the default indentation to the current indentation and push it on the indentation stack.

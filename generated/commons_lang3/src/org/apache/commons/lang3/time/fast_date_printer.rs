@@ -179,10 +179,19 @@ impl FastDatePrinter {
 	}
 
 	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter {
-		self.pattern = pattern;
-		self.timeZone = time_zone;
-		self.locale = LocaleUtils::to_locale(locale);
-		self.init();
+		let mut self_ = FastDatePrinter {
+			pattern: null,
+			time_zone: null,
+			locale: null,
+			rules: null,
+			max_length_estimate: 0,
+		};
+
+		self_.pattern = pattern;
+		self_.timeZone = time_zone;
+		self_.locale = LocaleUtils::to_locale(locale);
+		self_.init();
+		self_
 	}
 
 	/// Performs the formatting by applying the rules to the
@@ -677,7 +686,12 @@ struct CharacterLiteral {
 
 impl CharacterLiteral {
 	fn new(value: u16) -> crate::org::apache::commons::lang3::time::fast_date_printer::CharacterLiteral {
-		self.value = value;
+		let mut self_ = CharacterLiteral {
+			value: 0,
+		};
+
+		self_.value = value;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -700,7 +714,12 @@ struct DayInWeekField {
 
 impl DayInWeekField {
 	fn new(rule: &crate::org::apache::commons::lang3::time::fast_date_printer::NumberRule) -> crate::org::apache::commons::lang3::time::fast_date_printer::DayInWeekField {
-		self.rule = rule;
+		let mut self_ = DayInWeekField {
+			rule: null,
+		};
+
+		self_.rule = rule;
+		self_
 	}
 
 	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
@@ -744,7 +763,12 @@ impl Iso8601_Rule {
 	}
 
 	fn new(length: i32) -> crate::org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule {
-		self.length = length;
+		let mut self_ = Iso8601_Rule {
+			length: 0,
+		};
+
+		self_.length = length;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -803,12 +827,18 @@ struct PaddedNumberField {
 
 impl PaddedNumberField {
 	fn new(field: i32, size: i32) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::time::fast_date_printer::PaddedNumberField {
+		let mut self_ = PaddedNumberField {
+			field: 0,
+			size: 0,
+		};
+
 		if size < 3 {
 			// Should use UnpaddedNumberField or TwoDigitNumberField.
 			return Err(IllegalArgumentException::new());
 		}
-		self.field = field;
-		self.size = size;
+		self_.field = field;
+		self_.size = size;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -852,7 +882,12 @@ struct StringLiteral {
 
 impl StringLiteral {
 	fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::time::fast_date_printer::StringLiteral {
-		self.value = value;
+		let mut self_ = StringLiteral {
+			value: null,
+		};
+
+		self_.value = value;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -876,8 +911,14 @@ struct TextField {
 
 impl TextField {
 	fn new(field: i32, values: &[java::lang::String]) -> crate::org::apache::commons::lang3::time::fast_date_printer::TextField {
-		self.field = field;
-		self.values = values;
+		let mut self_ = TextField {
+			field: 0,
+			values: null,
+		};
+
+		self_.field = field;
+		self_.values = values;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -912,13 +953,20 @@ struct TimeZoneDisplayKey {
 
 impl TimeZoneDisplayKey {
 	fn new(time_zone: &java::util::TimeZone, daylight: bool, style: i32, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneDisplayKey {
-		self.timeZone = time_zone;
+		let mut self_ = TimeZoneDisplayKey {
+			time_zone: null,
+			style: 0,
+			locale: null,
+		};
+
+		self_.timeZone = time_zone;
 		if daylight {
-			self.style = style | 0x80000000;
+			self_.style = style | 0x80000000;
 		} else {
-			self.style = style;
+			self_.style = style;
 		}
-		self.locale = LocaleUtils::to_locale(locale);
+		self_.locale = LocaleUtils::to_locale(locale);
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -949,10 +997,18 @@ struct TimeZoneNameRule {
 
 impl TimeZoneNameRule {
 	fn new(time_zone: &java::util::TimeZone, locale: &java::util::Locale, style: i32) -> crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNameRule {
-		self.locale = LocaleUtils::to_locale(locale);
-		self.style = style;
-		self.standard = crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::get_time_zone_display(time_zone, false, style, locale);
-		self.daylight = crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::get_time_zone_display(time_zone, true, style, locale);
+		let mut self_ = TimeZoneNameRule {
+			locale: null,
+			style: 0,
+			standard: null,
+			daylight: null,
+		};
+
+		self_.locale = LocaleUtils::to_locale(locale);
+		self_.style = style;
+		self_.standard = crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::get_time_zone_display(time_zone, false, style, locale);
+		self_.daylight = crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::get_time_zone_display(time_zone, true, style, locale);
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -979,7 +1035,12 @@ struct TimeZoneNumberRule {
 
 impl TimeZoneNumberRule {
 	fn new(colon: bool) -> crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule {
-		self.colon = colon;
+		let mut self_ = TimeZoneNumberRule {
+			colon: false,
+		};
+
+		self_.colon = colon;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -1019,7 +1080,12 @@ struct TwelveHourField {
 
 impl TwelveHourField {
 	fn new(rule: &crate::org::apache::commons::lang3::time::fast_date_printer::NumberRule) -> crate::org::apache::commons::lang3::time::fast_date_printer::TwelveHourField {
-		self.rule = rule;
+		let mut self_ = TwelveHourField {
+			rule: null,
+		};
+
+		self_.rule = rule;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -1053,7 +1119,12 @@ struct TwentyFourHourField {
 
 impl TwentyFourHourField {
 	fn new(rule: &crate::org::apache::commons::lang3::time::fast_date_printer::NumberRule) -> crate::org::apache::commons::lang3::time::fast_date_printer::TwentyFourHourField {
-		self.rule = rule;
+		let mut self_ = TwentyFourHourField {
+			rule: null,
+		};
+
+		self_.rule = rule;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -1084,7 +1155,10 @@ impl Rule for TwentyFourHourField {}
 struct TwoDigitMonthField;
 
 impl TwoDigitMonthField {
-	fn new() -> crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField {}
+	fn new() -> crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField {
+		let mut self_ = TwoDigitMonthField;
+		self_
+	}
 
 	/// {@inheritDoc}
 	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
@@ -1115,7 +1189,12 @@ struct TwoDigitNumberField {
 
 impl TwoDigitNumberField {
 	fn new(field: i32) -> crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitNumberField {
-		self.field = field;
+		let mut self_ = TwoDigitNumberField {
+			field: 0,
+		};
+
+		self_.field = field;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -1146,7 +1225,10 @@ impl Rule for TwoDigitNumberField {}
 struct TwoDigitYearField;
 
 impl TwoDigitYearField {
-	fn new() -> crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField {}
+	fn new() -> crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField {
+		let mut self_ = TwoDigitYearField;
+		self_
+	}
 
 	/// {@inheritDoc}
 	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
@@ -1174,7 +1256,10 @@ static INSTANCE: crate::org::apache::commons::lang3::time::fast_date_printer::Tw
 struct UnpaddedMonthField;
 
 impl UnpaddedMonthField {
-	fn new() -> crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField {}
+	fn new() -> crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField {
+		let mut self_ = UnpaddedMonthField;
+		self_
+	}
 
 	/// {@inheritDoc}
 	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {
@@ -1209,7 +1294,12 @@ struct UnpaddedNumberField {
 
 impl UnpaddedNumberField {
 	fn new(field: i32) -> crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedNumberField {
-		self.field = field;
+		let mut self_ = UnpaddedNumberField {
+			field: 0,
+		};
+
+		self_.field = field;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -1245,7 +1335,12 @@ struct WeekYear {
 
 impl WeekYear {
 	fn new(rule: &crate::org::apache::commons::lang3::time::fast_date_printer::NumberRule) -> crate::org::apache::commons::lang3::time::fast_date_printer::WeekYear {
-		self.rule = rule;
+		let mut self_ = WeekYear {
+			rule: null,
+		};
+
+		self_.rule = rule;
+		self_
 	}
 
 	pub fn append_to(&self, buffer: &java::lang::Appendable, calendar: &java::util::Calendar) /* thrown(java.io.IOException) */ {

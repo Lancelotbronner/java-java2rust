@@ -17,7 +17,13 @@ pub struct Java14Validator {
 
 impl Java14Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java14_validator::Java14Validator {
-		Java13Validator::new();
+		let mut self_ = Java14Validator {
+			base: Java13Validator::new(),
+			record_as_type_identifier_not_allowed: null,
+			record_declaration_validator: null,
+			switch_expr_validator: null,
+		};
+
 		// Released Language Features
 		{
 			/* 
@@ -28,11 +34,12 @@ impl Java14Validator {
 	             *     <li>Yield is now permitted within a switch expression.</li>
 	             * </ul>
 	             */ 
-			self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_switch_expressions)?;
-			self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.only_one_label_in_switch_case)?;
-			self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_yield)?;
-			self.add(self.switch_expr_validator);
+			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_switch_expressions)?;
+			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.only_one_label_in_switch_case)?;
+			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_yield)?;
+			self_.add(self_.switch_expr_validator);
 		}
+		self_
 	}
 }
 

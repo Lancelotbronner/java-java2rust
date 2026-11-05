@@ -1252,7 +1252,10 @@ impl TypeUtils {
 		return || r#type;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils {
+		let mut self_ = TypeUtils;
+	// empty
+		self_
 	}
 }
 
@@ -1271,7 +1274,12 @@ struct GenericArrayTypeImpl {
 
 impl GenericArrayTypeImpl {
 	fn new(component_type: &java::lang::reflect::Type) -> crate::org::apache::commons::lang3::reflect::type_utils::GenericArrayTypeImpl {
-		self.componentType = component_type;
+		let mut self_ = GenericArrayTypeImpl {
+			component_type: null,
+		};
+
+		self_.componentType = component_type;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -1310,9 +1318,16 @@ struct ParameterizedTypeImpl {
 
 impl ParameterizedTypeImpl {
 	fn new(raw_class: &java::lang::Class, use_owner: &java::lang::reflect::Type, type_arguments: &[java::lang::reflect::Type]) -> crate::org::apache::commons::lang3::reflect::type_utils::ParameterizedTypeImpl {
-		self.raw = raw_class;
-		self.useOwner = use_owner;
-		self.typeArguments = Arrays::copyOf(type_arguments, type_arguments.length, java::lang::class_of::<[Type; _]>());
+		let mut self_ = ParameterizedTypeImpl {
+			raw: null,
+			use_owner: null,
+			type_arguments: null,
+		};
+
+		self_.raw = raw_class;
+		self_.useOwner = use_owner;
+		self_.typeArguments = Arrays::copyOf(type_arguments, type_arguments.length, java::lang::class_of::<[Type; _]>());
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -1364,7 +1379,13 @@ pub struct WildcardTypeBuilder {
 }
 
 impl WildcardTypeBuilder {
-	fn new() -> crate::org::apache::commons::lang3::reflect::type_utils::WildcardTypeBuilder {}
+	fn new() -> crate::org::apache::commons::lang3::reflect::type_utils::WildcardTypeBuilder {
+		let mut self_ = WildcardTypeBuilder {
+			upper_bounds: null,
+			lower_bounds: null,
+		};
+		self_
+	}
 
 	/// {@inheritDoc}
 	pub fn build(&self) -> java::lang::reflect::WildcardType {
@@ -1398,8 +1419,14 @@ struct WildcardTypeImpl {
 
 impl WildcardTypeImpl {
 	fn new(upper_bounds: &[java::lang::reflect::Type], lower_bounds: &[java::lang::reflect::Type]) -> crate::org::apache::commons::lang3::reflect::type_utils::WildcardTypeImpl {
-		self.upperBounds = ObjectUtils::get_if_null(upper_bounds, crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_TYPE_ARRAY);
-		self.lowerBounds = ObjectUtils::get_if_null(lower_bounds, crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_TYPE_ARRAY);
+		let mut self_ = WildcardTypeImpl {
+			upper_bounds: null,
+			lower_bounds: null,
+		};
+
+		self_.upperBounds = ObjectUtils::get_if_null(upper_bounds, crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_TYPE_ARRAY);
+		self_.lowerBounds = ObjectUtils::get_if_null(lower_bounds, crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_TYPE_ARRAY);
+		self_
 	}
 
 	/// {@inheritDoc}

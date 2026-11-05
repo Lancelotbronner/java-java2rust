@@ -26,8 +26,14 @@ pub struct JavaParserTypeAdapter<T: javaparser_core::com::github::javaparser::as
 
 impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName+javaparser_core::com::github::javaparser::ast::node_types::node_with_members::NodeWithMembers+javaparser_core::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations> JavaParserTypeAdapter {
 	pub fn new(wrapped_node: T, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_type_adapter::JavaParserTypeAdapter {
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
+		let mut self_ = JavaParserTypeAdapter {
+			wrapped_node: null,
+			type_solver: null,
+		};
+
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn get_package_name(&self) -> java::lang::String {

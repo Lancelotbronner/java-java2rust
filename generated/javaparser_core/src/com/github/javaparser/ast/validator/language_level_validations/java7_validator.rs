@@ -12,12 +12,18 @@ pub struct Java7Validator {
 
 impl Java7Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java7_validator::Java7Validator {
-		Java6Validator::new();
-		self.remove(self.base.base.generics_without_diamond_operator)?;
-		self.replace(self.base.base.base.base.base.base.base.try_without_resources, self.try_with_limited_resources);
-		self.remove(self.base.base.base.base.base.base.base.no_binary_integer_literals)?;
-		self.remove(self.base.base.base.base.base.base.base.no_underscores_in_integer_literals)?;
-		self.replace(self.base.base.base.base.base.base.base.no_multi_catch, self.multi_catch);
+		let mut self_ = Java7Validator {
+			base: Java6Validator::new(),
+			try_with_limited_resources: null,
+			multi_catch: null,
+		};
+
+		self_.remove(self_.base.base.generics_without_diamond_operator)?;
+		self_.replace(self_.base.base.base.base.base.base.base.try_without_resources, self_.try_with_limited_resources);
+		self_.remove(self_.base.base.base.base.base.base.base.no_binary_integer_literals)?;
+		self_.remove(self_.base.base.base.base.base.base.base.no_underscores_in_integer_literals)?;
+		self_.replace(self_.base.base.base.base.base.base.base.no_multi_catch, self_.multi_catch);
+		self_
 	}
 }
 

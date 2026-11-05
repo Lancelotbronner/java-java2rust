@@ -892,24 +892,35 @@ impl crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt for TryStmt {
 
 impl TryStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt {
-		TryStmt::new(null, NodeList::new(), BlockStmt::new(), NodeList::new(), null);
+		let mut self_ = TryStmt::new(null, NodeList::new(), BlockStmt::new(), NodeList::new(), null);
+		self_
 	}
 
 	pub fn new(try_block: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, catch_clauses: &crate::com::github::javaparser::ast::node_list::NodeList, finally_block: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt {
-		TryStmt::new(null, NodeList::new(), try_block, catch_clauses, finally_block);
+		let mut self_ = TryStmt::new(null, NodeList::new(), try_block, catch_clauses, finally_block);
+		self_
 	}
 
 	pub fn new(resources: &crate::com::github::javaparser::ast::node_list::NodeList, try_block: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, catch_clauses: &crate::com::github::javaparser::ast::node_list::NodeList, finally_block: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt {
-		TryStmt::new(null, resources, try_block, catch_clauses, finally_block);
+		let mut self_ = TryStmt::new(null, resources, try_block, catch_clauses, finally_block);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, resources: &crate::com::github::javaparser::ast::node_list::NodeList, try_block: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, catch_clauses: &crate::com::github::javaparser::ast::node_list::NodeList, finally_block: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt {
-		Statement::new(token_range);
-		self.set_resources(resources);
-		self.set_try_block(try_block);
-		self.set_catch_clauses(catch_clauses);
-		self.set_finally_block(finally_block);
-		self.custom_initialization();
+		let mut self_ = TryStmt {
+			base: Statement::new(token_range),
+			resources: null,
+			try_block: null,
+			catch_clauses: null,
+			finally_block: null,
+		};
+
+		self_.set_resources(resources);
+		self_.set_try_block(try_block);
+		self_.set_catch_clauses(catch_clauses);
+		self_.set_finally_block(finally_block);
+		self_.custom_initialization();
+		self_
 	}
 }
 

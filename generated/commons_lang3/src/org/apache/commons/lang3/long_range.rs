@@ -266,7 +266,10 @@ impl LongRange {
 	}
 
 	fn new(number1: &java::lang::Long, number2: &java::lang::Long) -> crate::org::apache::commons::lang3::long_range::LongRange {
-		NumberRange::new(number1, number2, null);
+		let mut self_ = LongRange {
+			base: NumberRange::new(number1, number2, null),
+		};
+		self_
 	}
 }
 

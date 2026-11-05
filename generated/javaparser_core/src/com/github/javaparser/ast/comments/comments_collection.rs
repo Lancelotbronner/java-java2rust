@@ -11,10 +11,20 @@ pub struct CommentsCollection {
 }
 
 impl CommentsCollection {
-	pub fn new() -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {}
+	pub fn new() -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
+		let mut self_ = CommentsCollection {
+			comments: null,
+		};
+		self_
+	}
 
 	pub fn new(comments_to_copy: &java::util::Collection) -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
-		self.comments.addAll(comments_to_copy);
+		let mut self_ = CommentsCollection {
+			comments: null,
+		};
+
+		self_.comments.addAll(comments_to_copy);
+		self_
 	}
 
 	pub fn get_line_comments(&self) -> java::util::Set {

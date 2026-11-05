@@ -171,8 +171,15 @@ impl<L, R> ImmutablePair {
 	}
 
 	pub fn new(left: L, right: R) -> crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
-		self.left = left;
-		self.right = right;
+		let mut self_ = ImmutablePair {
+			base: crate::org::apache::commons::lang3::tuple::pair::Pair::new(),
+			left: null,
+			right: null,
+		};
+
+		self_.left = left;
+		self_.right = right;
+		self_
 	}
 }
 

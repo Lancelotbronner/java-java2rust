@@ -54,37 +54,72 @@ pub struct Java1_0Validator {
 
 impl Java1_0Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java1_0_validator::Java1_0Validator {
-		Validators::new(CommonValidators::new());
-		self.add(self.modifiers_without_strictfp_and_default_and_static_interface_methods_and_private_interface_methods);
-		self.add(self.no_assert_keyword);
-		self.add(self.no_inner_classes);
-		self.add(self.no_reflection);
-		self.add(self.no_generics);
-		self.add(self.try_without_resources);
-		self.add(self.no_annotations);
-		self.add(self.no_enums);
-		self.add(self.no_varargs);
-		self.add(self.no_for_each);
-		self.add(self.no_static_imports);
-		self.add(self.no_yield);
-		self.add(self.only_one_label_in_switch_case);
-		self.add(self.no_binary_integer_literals);
-		self.add(self.no_underscores_in_integer_literals);
-		self.add(self.no_multi_catch);
-		self.add(self.no_lambdas);
-		self.add(self.no_modules);
-		self.add(self.no_switch_expressions);
-		self.add(self.no_pattern_matching_instance_of);
-		self.add(self.no_text_block_literal);
-		self.add(self.no_record_declaration);
-		self.add(self.no_sealed_classes);
-		self.add(self.no_permits_list_in_classes);
-		self.add(self.no_switch_null_default);
-		self.add(self.no_switch_patterns);
-		self.add(self.no_multi_pattern_case_labels);
-		self.add(self.no_record_patterns);
-		self.add(self.no_module_imports);
-		self.add(self.explicit_constructor_invocation_must_be_first_statement);
+		let mut self_ = Java1_0Validator {
+			base: Validators::new(CommonValidators::new()),
+			modifiers_without_strictfp_and_default_and_static_interface_methods_and_private_interface_methods: null,
+			no_assert_keyword: null,
+			no_assert_identifer: null,
+			no_inner_classes: null,
+			no_reflection: null,
+			no_generics: null,
+			try_without_resources: null,
+			no_annotations: null,
+			no_enums: null,
+			no_varargs: null,
+			no_for_each: null,
+			no_static_imports: null,
+			only_one_label_in_switch_case: null,
+			no_yield: null,
+			no_binary_integer_literals: null,
+			no_underscores_in_integer_literals: null,
+			no_multi_catch: null,
+			no_lambdas: null,
+			no_modules: null,
+			no_switch_expressions: null,
+			no_pattern_matching_instance_of: null,
+			no_text_block_literal: null,
+			no_record_declaration: null,
+			no_sealed_classes: null,
+			no_permits_list_in_classes: null,
+			no_switch_null_default: null,
+			no_switch_patterns: null,
+			no_multi_pattern_case_labels: null,
+			no_record_patterns: null,
+			no_module_imports: null,
+			explicit_constructor_invocation_must_be_first_statement: null,
+		};
+
+		self_.add(self_.modifiers_without_strictfp_and_default_and_static_interface_methods_and_private_interface_methods);
+		self_.add(self_.no_assert_keyword);
+		self_.add(self_.no_inner_classes);
+		self_.add(self_.no_reflection);
+		self_.add(self_.no_generics);
+		self_.add(self_.try_without_resources);
+		self_.add(self_.no_annotations);
+		self_.add(self_.no_enums);
+		self_.add(self_.no_varargs);
+		self_.add(self_.no_for_each);
+		self_.add(self_.no_static_imports);
+		self_.add(self_.no_yield);
+		self_.add(self_.only_one_label_in_switch_case);
+		self_.add(self_.no_binary_integer_literals);
+		self_.add(self_.no_underscores_in_integer_literals);
+		self_.add(self_.no_multi_catch);
+		self_.add(self_.no_lambdas);
+		self_.add(self_.no_modules);
+		self_.add(self_.no_switch_expressions);
+		self_.add(self_.no_pattern_matching_instance_of);
+		self_.add(self_.no_text_block_literal);
+		self_.add(self_.no_record_declaration);
+		self_.add(self_.no_sealed_classes);
+		self_.add(self_.no_permits_list_in_classes);
+		self_.add(self_.no_switch_null_default);
+		self_.add(self_.no_switch_patterns);
+		self_.add(self_.no_multi_pattern_case_labels);
+		self_.add(self_.no_record_patterns);
+		self_.add(self_.no_module_imports);
+		self_.add(self_.explicit_constructor_invocation_must_be_first_statement);
+		self_
 	}
 }
 

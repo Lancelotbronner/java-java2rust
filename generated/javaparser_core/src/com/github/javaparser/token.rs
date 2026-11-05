@@ -58,15 +58,42 @@ impl crate::com::github::javaparser::token::Token for Token {
 impl Token {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new() -> crate::com::github::javaparser::token::Token {}
+	pub fn new() -> crate::com::github::javaparser::token::Token {
+		let mut self_ = Token {
+			base: TokenBase::new(),
+			kind: 0,
+			begin_line: 0,
+			begin_column: 0,
+			end_line: 0,
+			end_column: 0,
+			image: null,
+			next: null,
+			special_token: null,
+		};
+		self_
+	}
 
 	pub fn new(n_kind: i32) -> crate::com::github::javaparser::token::Token {
-		Token::new(n_kind, null);
+		let mut self_ = Token::new(n_kind, null);
+		self_
 	}
 
 	pub fn new(n_kind: i32, s_image: &java::lang::String) -> crate::com::github::javaparser::token::Token {
-		self.kind = n_kind;
-		self.image = s_image;
+		let mut self_ = Token {
+			base: TokenBase::new(),
+			kind: 0,
+			begin_line: 0,
+			begin_column: 0,
+			end_line: 0,
+			end_column: 0,
+			image: null,
+			next: null,
+			special_token: null,
+		};
+
+		self_.kind = n_kind;
+		self_.image = s_image;
+		self_
 	}
 
 	/// Returns a new Token object, by default. However, if you want, you

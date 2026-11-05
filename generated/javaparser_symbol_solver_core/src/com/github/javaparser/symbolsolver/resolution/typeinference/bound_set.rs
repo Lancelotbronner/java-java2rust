@@ -661,8 +661,14 @@ struct VariableDependency {
 
 impl VariableDependency {
 	pub fn new(depending: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable, depended_on: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::VariableDependency {
-		self.depending = depending;
-		self.dependedOn = depended_on;
+		let mut self_ = VariableDependency {
+			depending: null,
+			depended_on: null,
+		};
+
+		self_.depending = depending;
+		self_.dependedOn = depended_on;
+		self_
 	}
 
 	pub fn get_depending(&self) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable {

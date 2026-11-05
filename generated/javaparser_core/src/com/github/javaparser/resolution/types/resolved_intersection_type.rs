@@ -10,10 +10,15 @@ pub struct ResolvedIntersectionType {
 
 impl ResolvedIntersectionType {
 	pub fn new(elements: &java::util::Collection) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::resolution::types::resolved_intersection_type::ResolvedIntersectionType {
+		let mut self_ = ResolvedIntersectionType {
+			elements: null,
+		};
+
 		if elements.size() < 2 {
 			return Err(IllegalArgumentException::new("An intersection type should have at least two elements. This has " + elements.size()));
 		}
-		self.elements = LinkedList::new(elements);
+		self_.elements = LinkedList::new(elements);
+		self_
 	}
 
 	pub fn equals(&self, o: &java::lang::Object) -> bool {

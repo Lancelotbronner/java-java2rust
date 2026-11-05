@@ -92,8 +92,15 @@ impl ThresholdCircuitBreaker {
 	const INITIAL_COUNT: i64 = 0;
 
 	pub fn new(threshold: i64) -> crate::org::apache::commons::lang3::concurrent::threshold_circuit_breaker::ThresholdCircuitBreaker {
-		self.used = AtomicLong::new(self.INITIAL_COUNT);
-		self.threshold = threshold;
+		let mut self_ = ThresholdCircuitBreaker {
+			base: crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::new(),
+			threshold: 0,
+			used: null,
+		};
+
+		self_.used = AtomicLong::new(self_.INITIAL_COUNT);
+		self_.threshold = threshold;
+		self_
 	}
 }
 

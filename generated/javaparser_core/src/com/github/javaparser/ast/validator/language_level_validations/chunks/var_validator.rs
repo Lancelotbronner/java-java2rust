@@ -17,7 +17,12 @@ pub struct VarValidator {
 
 impl VarValidator {
 	pub fn new(var_allowed_in_lambda_parameters: bool) -> crate::com::github::javaparser::ast::validator::language_level_validations::chunks::var_validator::VarValidator {
-		self.varAllowedInLambdaParameters = var_allowed_in_lambda_parameters;
+		let mut self_ = VarValidator {
+			var_allowed_in_lambda_parameters: false,
+		};
+
+		self_.varAllowedInLambdaParameters = var_allowed_in_lambda_parameters;
+		self_
 	}
 
 	pub fn accept(&self, node: &crate::com::github::javaparser::ast::r#type::var_type::VarType, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {

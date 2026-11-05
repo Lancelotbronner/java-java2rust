@@ -921,22 +921,31 @@ impl crate::com::github::javaparser::ast::expr::name_expr::NameExpr for NameExpr
 
 impl NameExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::name_expr::NameExpr {
-		NameExpr::new(null, SimpleName::new());
+		let mut self_ = NameExpr::new(null, SimpleName::new());
+		self_
 	}
 
 	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name_expr::NameExpr {
-		NameExpr::new(null, SimpleName::new(name));
+		let mut self_ = NameExpr::new(null, SimpleName::new(name));
+		self_
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::name_expr::NameExpr {
-		NameExpr::new(&name.get_token_range().orElse(null), name);
-		self.set_range(&name.get_range().orElse(null));
+		let mut self_ = NameExpr::new(&name.get_token_range().orElse(null), name);
+
+		self_.set_range(&name.get_range().orElse(null));
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::name_expr::NameExpr {
-		Expression::new(token_range);
-		self.set_name(name);
-		self.custom_initialization();
+		let mut self_ = NameExpr {
+			base: Expression::new(token_range),
+			name: null,
+		};
+
+		self_.set_name(name);
+		self_.custom_initialization();
+		self_
 	}
 }
 

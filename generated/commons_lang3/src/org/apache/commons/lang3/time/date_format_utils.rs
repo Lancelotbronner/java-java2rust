@@ -173,7 +173,10 @@ impl DateFormatUtils {
 		return if calendar == null { null } else { calendar.getTimeZone() };
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::time::date_format_utils::DateFormatUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::time::date_format_utils::DateFormatUtils {
+		let mut self_ = DateFormatUtils;
+	// empty
+		self_
 	}
 }
 

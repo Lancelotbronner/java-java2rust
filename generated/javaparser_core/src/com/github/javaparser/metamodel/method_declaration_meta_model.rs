@@ -16,6 +16,11 @@ pub struct MethodDeclarationMetaModel {
 
 impl MethodDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::method_declaration_meta_model::MethodDeclarationMetaModel {
-		CallableDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<MethodDeclaration>(), "MethodDeclaration", "com.github.javaparser.ast.body", false, false);
+		let mut self_ = MethodDeclarationMetaModel {
+			base: CallableDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<MethodDeclaration>(), "MethodDeclaration", "com.github.javaparser.ast.body", false, false),
+			body_property_meta_model: null,
+			type_property_meta_model: null,
+		};
+		self_
 	}
 }

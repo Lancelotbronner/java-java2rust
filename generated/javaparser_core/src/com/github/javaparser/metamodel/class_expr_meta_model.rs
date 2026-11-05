@@ -15,6 +15,10 @@ pub struct ClassExprMetaModel {
 
 impl ClassExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::class_expr_meta_model::ClassExprMetaModel {
-		ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ClassExpr>(), "ClassExpr", "com.github.javaparser.ast.expr", false, false);
+		let mut self_ = ClassExprMetaModel {
+			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ClassExpr>(), "ClassExpr", "com.github.javaparser.ast.expr", false, false),
+			type_property_meta_model: null,
+		};
+		self_
 	}
 }

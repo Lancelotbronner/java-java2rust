@@ -232,12 +232,20 @@ impl FastDateFormat {
 	}
 
 	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
-		FastDateFormat::new(pattern, time_zone, locale, null);
+		let mut self_ = FastDateFormat::new(pattern, time_zone, locale, null);
+		self_
 	}
 
 	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale, century_start: &java::util::Date) -> crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat {
-		self.printer = FastDatePrinter::new(pattern, time_zone, locale);
-		self.parser = FastDateParser::new(pattern, time_zone, locale, century_start);
+		let mut self_ = FastDateFormat {
+			base: java::text::Format::new(),
+			printer: null,
+			parser: null,
+		};
+
+		self_.printer = FastDatePrinter::new(pattern, time_zone, locale);
+		self_.parser = FastDateParser::new(pattern, time_zone, locale, century_start);
+		self_
 	}
 
 	// Constructor

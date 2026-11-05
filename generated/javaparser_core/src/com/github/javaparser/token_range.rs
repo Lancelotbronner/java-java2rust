@@ -10,8 +10,14 @@ pub struct TokenRange {
 
 impl TokenRange {
 	pub fn new(begin: &crate::com::github::javaparser::java_token::JavaToken, end: &crate::com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::token_range::TokenRange {
-		self.begin = crate::com::github::javaparser::utils::utils::Utils::assert_not_null(begin)?;
-		self.end = crate::com::github::javaparser::utils::utils::Utils::assert_not_null(end)?;
+		let mut self_ = TokenRange {
+			begin: null,
+			end: null,
+		};
+
+		self_.begin = crate::com::github::javaparser::utils::utils::Utils::assert_not_null(begin)?;
+		self_.end = crate::com::github::javaparser::utils::utils::Utils::assert_not_null(end)?;
+		self_
 	}
 
 	pub fn get_begin(&self) -> crate::com::github::javaparser::java_token::JavaToken {

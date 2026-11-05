@@ -11,14 +11,21 @@ pub struct DefaultConfigurationOption {
 
 impl DefaultConfigurationOption {
 	pub fn new(config_option: &ConfigOption) -> crate::com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
-		DefaultConfigurationOption::new(config_option, null);
+		let mut self_ = DefaultConfigurationOption::new(config_option, null);
+		self_
 	}
 
 	pub fn new(config_option: &ConfigOption, value: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
-		self.configOption = config_option;
+		let mut self_ = DefaultConfigurationOption {
+			config_option: null,
+			current_value: null,
+		};
+
+		self_.configOption = config_option;
 		if value != null {
-			self.value(value)?;
+			self_.value(value)?;
 		}
+		self_
 	}
 
 	pub fn equals(&self, o: &java::lang::Object) -> bool {

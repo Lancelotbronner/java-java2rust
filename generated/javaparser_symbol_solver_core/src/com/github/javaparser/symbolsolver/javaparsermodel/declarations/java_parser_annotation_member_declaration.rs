@@ -21,8 +21,14 @@ impl JavaParserAnnotationMemberDeclaration {
 	}
 
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_annotation_member_declaration::JavaParserAnnotationMemberDeclaration {
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
+		let mut self_ = JavaParserAnnotationMemberDeclaration {
+			wrapped_node: null,
+			type_solver: null,
+		};
+
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn get_default_value(&self) -> javaparser_core::com::github::javaparser::ast::expr::expression::Expression {

@@ -90,7 +90,12 @@ impl CharSet {
 	}
 
 	fn new(set: &[java::lang::String]) -> crate::org::apache::commons::lang3::char_set::CharSet {
-		Stream::of(set).forEach(self::add);
+		let mut self_ = CharSet {
+			set: null,
+		};
+
+		Stream::of(set).forEach(self_::add);
+		self_
 	}
 
 	/// Add a set definition string to the {@link CharSet}.

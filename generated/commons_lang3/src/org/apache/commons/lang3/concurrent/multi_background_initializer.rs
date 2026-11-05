@@ -329,10 +329,20 @@ impl crate::org::apache::commons::lang3::concurrent::multi_background_initialize
 }
 
 impl MultiBackgroundInitializer {
-	pub fn new() -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer {}
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer {
+		let mut self_ = MultiBackgroundInitializer {
+			base: crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer::new(),
+			child_initializers: null,
+		};
+		self_
+	}
 
 	pub fn new(exec: &java::util::concurrent::ExecutorService) -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer {
-		BackgroundInitializer::new(exec);
+		let mut self_ = MultiBackgroundInitializer {
+			base: BackgroundInitializer::new(exec),
+			child_initializers: null,
+		};
+		self_
 	}
 }
 
@@ -356,9 +366,16 @@ pub struct MultiBackgroundInitializerResults {
 
 impl MultiBackgroundInitializerResults {
 	fn new(initializers: &java::util::Map, result_objects: &java::util::Map, exceptions: &java::util::Map) -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializerResults {
-		self.initializers = initializers;
-		self.resultObjects = result_objects;
-		self.exceptions = exceptions;
+		let mut self_ = MultiBackgroundInitializerResults {
+			initializers: null,
+			result_objects: null,
+			exceptions: null,
+		};
+
+		self_.initializers = initializers;
+		self_.resultObjects = result_objects;
+		self_.exceptions = exceptions;
+		self_
 	}
 
 	/// Checks whether an initializer with the given name exists. If not,

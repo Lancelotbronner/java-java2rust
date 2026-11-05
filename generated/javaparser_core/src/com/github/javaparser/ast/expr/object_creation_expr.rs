@@ -1140,25 +1140,37 @@ impl crate::com::github::javaparser::ast::expr::object_creation_expr::ObjectCrea
 
 impl ObjectCreationExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr {
-		ObjectCreationExpr::new(null, null, ClassOrInterfaceType::new(), NodeList::new(), NodeList::new(), null);
+		let mut self_ = ObjectCreationExpr::new(null, null, ClassOrInterfaceType::new(), NodeList::new(), NodeList::new(), null);
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, r#type: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr {
-		ObjectCreationExpr::new(null, scope, r#type, null, arguments, null);
+		let mut self_ = ObjectCreationExpr::new(null, scope, r#type, null, arguments, null);
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, r#type: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, arguments: &crate::com::github::javaparser::ast::node_list::NodeList, anonymous_class_body: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr {
-		ObjectCreationExpr::new(null, scope, r#type, type_arguments, arguments, anonymous_class_body);
+		let mut self_ = ObjectCreationExpr::new(null, scope, r#type, type_arguments, arguments, anonymous_class_body);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, scope: &crate::com::github::javaparser::ast::expr::expression::Expression, r#type: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, arguments: &crate::com::github::javaparser::ast::node_list::NodeList, anonymous_class_body: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr {
-		Expression::new(token_range);
-		self.set_scope(scope);
-		self.set_type(r#type);
-		self.set_type_arguments(type_arguments);
-		self.set_arguments(arguments);
-		self.set_anonymous_class_body(anonymous_class_body);
-		self.custom_initialization();
+		let mut self_ = ObjectCreationExpr {
+			base: Expression::new(token_range),
+			scope: null,
+			r#type: null,
+			type_arguments: null,
+			arguments: null,
+			anonymous_class_body: null,
+		};
+
+		self_.set_scope(scope);
+		self_.set_type(r#type);
+		self_.set_type_arguments(type_arguments);
+		self_.set_arguments(arguments);
+		self_.set_anonymous_class_body(anonymous_class_body);
+		self_.custom_initialization();
+		self_
 	}
 }
 

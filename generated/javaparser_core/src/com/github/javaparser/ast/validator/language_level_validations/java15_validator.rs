@@ -6,10 +6,14 @@ pub struct Java15Validator {
 
 impl Java15Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java15_validator::Java15Validator {
-		Java14Validator::new();
+		let mut self_ = Java15Validator {
+			base: Java14Validator::new(),
+		};
+
 		// Released Language Features
 		// Text Block Literals - released within Java 15 - https://openjdk.java.net/jeps/378
-		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_text_block_literal)?;
+		self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_text_block_literal)?;
+		self_
 	}
 }
 

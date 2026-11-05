@@ -789,18 +789,26 @@ impl crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt for Swit
 
 impl SwitchStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
-		SwitchStmt::new(null, NameExpr::new(), NodeList::new());
+		let mut self_ = SwitchStmt::new(null, NameExpr::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(selector: &crate::com::github::javaparser::ast::expr::expression::Expression, entries: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
-		SwitchStmt::new(null, selector, entries);
+		let mut self_ = SwitchStmt::new(null, selector, entries);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, selector: &crate::com::github::javaparser::ast::expr::expression::Expression, entries: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
-		Statement::new(token_range);
-		self.set_selector(selector);
-		self.set_entries(entries);
-		self.custom_initialization();
+		let mut self_ = SwitchStmt {
+			base: Statement::new(token_range),
+			selector: null,
+			entries: null,
+		};
+
+		self_.set_selector(selector);
+		self_.set_entries(entries);
+		self_.custom_initialization();
+		self_
 	}
 }
 

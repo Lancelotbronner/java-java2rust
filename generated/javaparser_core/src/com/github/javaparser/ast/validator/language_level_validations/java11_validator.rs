@@ -12,14 +12,19 @@ pub struct Java11Validator {
 
 impl Java11Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java11_validator::Java11Validator {
-		Java10Validator::new();
+		let mut self_ = Java11Validator {
+			base: Java10Validator::new(),
+			var_also_in_lambda_parameters: null,
+		};
+
 		{
 			/* 
 	             * Java 10 released local variable type inference in for and try-with (JEP286).
 	             * Java 11 released local variable type inference for lambda parameters also (JEP323)
 	             */ 
-			self.replace(self.base.var_only_on_local_variable_definition_and_for_and_try, self.var_also_in_lambda_parameters);
+			self_.replace(self_.base.var_only_on_local_variable_definition_and_for_and_try, self_.var_also_in_lambda_parameters);
 		}
+		self_
 	}
 }
 

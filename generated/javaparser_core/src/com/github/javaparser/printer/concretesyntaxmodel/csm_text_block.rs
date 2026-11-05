@@ -8,7 +8,12 @@ pub struct CsmTextBlock {
 
 impl CsmTextBlock {
 	pub fn new(property: &ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_text_block::CsmTextBlock {
-		self.property = property;
+		let mut self_ = CsmTextBlock {
+			property: null,
+		};
+
+		self_.property = property;
+		self_
 	}
 
 	pub fn get_property(&self) -> ObservableProperty {

@@ -704,18 +704,26 @@ impl crate::com::github::javaparser::ast::modules::module_requires_directive::Mo
 
 impl ModuleRequiresDirective {
 	pub fn new() -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
-		ModuleRequiresDirective::new(null, NodeList::new(), Name::new());
+		let mut self_ = ModuleRequiresDirective::new(null, NodeList::new(), Name::new());
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
-		ModuleRequiresDirective::new(null, modifiers, name);
+		let mut self_ = ModuleRequiresDirective::new(null, modifiers, name);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
-		ModuleDirective::new(token_range);
-		self.set_modifiers(modifiers);
-		self.set_name(name);
-		self.custom_initialization();
+		let mut self_ = ModuleRequiresDirective {
+			base: ModuleDirective::new(token_range),
+			modifiers: null,
+			name: null,
+		};
+
+		self_.set_modifiers(modifiers);
+		self_.set_name(name);
+		self_.custom_initialization();
+		self_
 	}
 }
 

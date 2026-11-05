@@ -877,7 +877,10 @@ impl ExceptionUtils {
 		return Err(UndeclaredThrowableException::new(&crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::throw_unchecked(throwable)?));
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils {
+		let mut self_ = ExceptionUtils;
+	// empty
+		self_
 	}
 }
 

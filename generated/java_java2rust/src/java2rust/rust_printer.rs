@@ -6,14 +6,24 @@ pub struct RustPrinter {
 	indentation: java::lang::String,
 	buf: java::lang::StringBuilder,
 	marks: java::util::List,
-	level: i32 = 0,
-	indented: bool = false,
-	is_within_comment: bool = false,
+	level: i32,
+	indented: bool,
+	is_within_comment: bool,
 }
 
 impl RustPrinter {
 	pub fn new(indentation: &java::lang::String) -> crate::java2rust::rust_printer::RustPrinter {
-		self.indentation = indentation;
+		let mut self_ = RustPrinter {
+			indentation: null,
+			buf: null,
+			marks: null,
+			level: 0,
+			indented: false,
+			is_within_comment: false,
+		};
+
+		self_.indentation = indentation;
+		self_
 	}
 
 	pub fn indent(&mut self) {

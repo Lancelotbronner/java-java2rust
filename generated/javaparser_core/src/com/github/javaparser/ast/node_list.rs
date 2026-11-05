@@ -27,15 +27,36 @@ pub struct NodeList<N> {
 
 impl<N> NodeList {
 	pub fn new() -> crate::com::github::javaparser::ast::node_list::NodeList {
-		self.parent_node = null;
+		let mut self_ = NodeList {
+			inner_list: null,
+			parent_node: null,
+			observers: null,
+		};
+
+		self_.parent_node = null;
+		self_
 	}
 
 	pub fn new(n: &java::util::Collection) -> crate::com::github::javaparser::ast::node_list::NodeList {
-		self.add_all(n);
+		let mut self_ = NodeList {
+			inner_list: null,
+			parent_node: null,
+			observers: null,
+		};
+
+		self_.add_all(n);
+		self_
 	}
 
 	pub fn new(n: &[N]) -> crate::com::github::javaparser::ast::node_list::NodeList {
-		self.add_all(&Arrays::asList(n));
+		let mut self_ = NodeList {
+			inner_list: null,
+			parent_node: null,
+			observers: null,
+		};
+
+		self_.add_all(&Arrays::asList(n));
+		self_
 	}
 
 	pub fn add(&self, node: N) -> bool {
@@ -451,16 +472,28 @@ impl<N> crate::com::github::javaparser::ast::observer::observable::Observable fo
 
 struct NodeListIterator {
 	iterator: java::util::ListIterator,
-	current: N = null,
+	current: N,
 }
 
 impl NodeListIterator {
 	pub fn new(list: &java::util::List) -> crate::com::github::javaparser::ast::node_list::NodeListIterator {
-		self.iterator = list.listIterator();
+		let mut self_ = NodeListIterator {
+			iterator: null,
+			current: null,
+		};
+
+		self_.iterator = list.listIterator();
+		self_
 	}
 
 	pub fn new(list: &java::util::List, index: i32) -> crate::com::github::javaparser::ast::node_list::NodeListIterator {
-		self.iterator = list.listIterator(index);
+		let mut self_ = NodeListIterator {
+			iterator: null,
+			current: null,
+		};
+
+		self_.iterator = list.listIterator(index);
+		self_
 	}
 
 	pub fn has_next(&self) -> bool {

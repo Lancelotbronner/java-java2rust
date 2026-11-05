@@ -38,26 +38,26 @@ use crate::org::apache::commons::lang3::Strings;
 /// </pre>
 /// @since 1.0
 pub struct ToStringStyle {
-	use_field_names: bool = true,
-	use_class_name: bool = true,
+	use_field_names: bool,
+	use_class_name: bool,
 	use_short_class_name: bool,
-	use_identity_hash_code: bool = true,
-	content_start: java::lang::String = "[",
-	content_end: java::lang::String = "]",
-	field_name_value_separator: java::lang::String = "=",
+	use_identity_hash_code: bool,
+	content_start: java::lang::String,
+	content_end: java::lang::String,
+	field_name_value_separator: java::lang::String,
 	field_separator_at_start: bool,
 	field_separator_at_end: bool,
-	field_separator: java::lang::String = ",",
-	array_start: java::lang::String = "{",
-	array_separator: java::lang::String = ",",
-	array_content_detail: bool = true,
-	array_end: java::lang::String = "}",
-	default_full_detail: bool = true,
-	null_text: java::lang::String = "<null>",
-	size_start_text: java::lang::String = "<size=",
-	size_end_text: java::lang::String = ">",
-	summary_object_start_text: java::lang::String = "<",
-	summary_object_end_text: java::lang::String = ">",
+	field_separator: java::lang::String,
+	array_start: java::lang::String,
+	array_separator: java::lang::String,
+	array_content_detail: bool,
+	array_end: java::lang::String,
+	default_full_detail: bool,
+	null_text: java::lang::String,
+	size_start_text: java::lang::String,
+	size_end_text: java::lang::String,
+	summary_object_start_text: java::lang::String,
+	summary_object_end_text: java::lang::String,
 }
 
 impl ToStringStyle {
@@ -106,7 +106,31 @@ impl ToStringStyle {
 		}
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle {}
+	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle {
+		let mut self_ = ToStringStyle {
+			use_field_names: true,
+			use_class_name: true,
+			use_short_class_name: false,
+			use_identity_hash_code: true,
+			content_start: "[",
+			content_end: "]",
+			field_name_value_separator: "=",
+			field_separator_at_start: false,
+			field_separator_at_end: false,
+			field_separator: ",",
+			array_start: "{",
+			array_separator: ",",
+			array_content_detail: true,
+			array_end: "}",
+			default_full_detail: true,
+			null_text: "<null>",
+			size_start_text: "<size=",
+			size_end_text: ">",
+			summary_object_start_text: "<",
+			summary_object_end_text: ">",
+		};
+		self_
+	}
 
 	/// Appends to the {@code toString} a {@code boolean} value.
 	/// @param buffer    the {@link StringBuffer} to populate.
@@ -1327,7 +1351,12 @@ struct DefaultToStringStyle {
 impl DefaultToStringStyle {
 	const serialVersionUID: i64 = 1;
 
-	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::DefaultToStringStyle {}
+	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::DefaultToStringStyle {
+		let mut self_ = DefaultToStringStyle {
+			base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::new(),
+		};
+		self_
+	}
 
 	/// Ensure Singleton after serialization.
 	/// @return the singleton.
@@ -1354,19 +1383,24 @@ impl JsonToStringStyle {
 	const FIELD_NAME_QUOTE: java::lang::String = "\"";
 
 	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::JsonToStringStyle {
-		self.set_use_class_name(false);
-		self.set_use_identity_hash_code(false);
-		self.set_content_start("{");
-		self.set_content_end("}");
-		self.set_array_start("[");
-		self.set_array_end("]");
-		self.set_field_separator(",");
-		self.set_field_name_value_separator(":");
-		self.set_null_text("null");
-		self.set_summary_object_start_text("\"<");
-		self.set_summary_object_end_text(">\"");
-		self.set_size_start_text("\"<size=");
-		self.set_size_end_text(">\"");
+		let mut self_ = JsonToStringStyle {
+			base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::new(),
+		};
+
+		self_.set_use_class_name(false);
+		self_.set_use_identity_hash_code(false);
+		self_.set_content_start("{");
+		self_.set_content_end("}");
+		self_.set_array_start("[");
+		self_.set_array_end("]");
+		self_.set_field_separator(",");
+		self_.set_field_name_value_separator(":");
+		self_.set_null_text("null");
+		self_.set_summary_object_start_text("\"<");
+		self_.set_summary_object_end_text(">\"");
+		self_.set_size_start_text("\"<size=");
+		self_.set_size_end_text(">\"");
+		self_
 	}
 
 	pub fn append(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool], full_detail: &java::lang::Boolean) {
@@ -1542,10 +1576,15 @@ impl MultiLineToStringStyle {
 	const serialVersionUID: i64 = 1;
 
 	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::MultiLineToStringStyle {
-		self.set_content_start("[");
-		self.set_field_separator(System::lineSeparator() + "  ");
-		self.set_field_separator_at_start(true);
-		self.set_content_end(System::lineSeparator() + "]");
+		let mut self_ = MultiLineToStringStyle {
+			base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::new(),
+		};
+
+		self_.set_content_start("[");
+		self_.set_field_separator(System::lineSeparator() + "  ");
+		self_.set_field_separator_at_start(true);
+		self_.set_content_end(System::lineSeparator() + "]");
+		self_
 	}
 
 	/// Ensure Singleton after serialization.
@@ -1569,8 +1608,13 @@ impl NoClassNameToStringStyle {
 	const serialVersionUID: i64 = 1;
 
 	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::NoClassNameToStringStyle {
-		self.set_use_class_name(false);
-		self.set_use_identity_hash_code(false);
+		let mut self_ = NoClassNameToStringStyle {
+			base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::new(),
+		};
+
+		self_.set_use_class_name(false);
+		self_.set_use_identity_hash_code(false);
+		self_
 	}
 
 	/// Ensure Singleton after serialization.
@@ -1594,7 +1638,12 @@ impl NoFieldNameToStringStyle {
 	const serialVersionUID: i64 = 1;
 
 	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::NoFieldNameToStringStyle {
-		self.set_use_field_names(false);
+		let mut self_ = NoFieldNameToStringStyle {
+			base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::new(),
+		};
+
+		self_.set_use_field_names(false);
+		self_
 	}
 
 	/// Ensure Singleton after serialization.
@@ -1618,8 +1667,13 @@ impl ShortPrefixToStringStyle {
 	const serialVersionUID: i64 = 1;
 
 	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::ShortPrefixToStringStyle {
-		self.set_use_short_class_name(true);
-		self.set_use_identity_hash_code(false);
+		let mut self_ = ShortPrefixToStringStyle {
+			base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::new(),
+		};
+
+		self_.set_use_short_class_name(true);
+		self_.set_use_identity_hash_code(false);
+		self_
 	}
 
 	/// Ensure {@code Singleton} after serialization.
@@ -1643,11 +1697,16 @@ impl SimpleToStringStyle {
 	const serialVersionUID: i64 = 1;
 
 	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::SimpleToStringStyle {
-		self.set_use_class_name(false);
-		self.set_use_identity_hash_code(false);
-		self.set_use_field_names(false);
-		self.set_content_start(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
-		self.set_content_end(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
+		let mut self_ = SimpleToStringStyle {
+			base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::new(),
+		};
+
+		self_.set_use_class_name(false);
+		self_.set_use_identity_hash_code(false);
+		self_.set_use_field_names(false);
+		self_.set_content_start(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
+		self_.set_content_end(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
+		self_
 	}
 
 	/// Ensure <code>Singleton</ode> after serialization.

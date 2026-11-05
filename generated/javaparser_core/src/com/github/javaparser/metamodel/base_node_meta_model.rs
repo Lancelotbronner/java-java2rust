@@ -24,12 +24,25 @@ pub struct BaseNodeMetaModel {
 
 impl BaseNodeMetaModel {
 	pub fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel {
-		self.superNodeMetaModel = super_node_meta_model;
-		self.type = r#type;
-		self.name = name;
-		self.packageName = package_name;
-		self.isAbstract = is_abstract;
-		self.hasWildcard = has_wildcard;
+		let mut self_ = BaseNodeMetaModel {
+			super_node_meta_model: null,
+			declared_property_meta_models: null,
+			derived_property_meta_models: null,
+			constructor_parameters: null,
+			r#type: null,
+			name: null,
+			package_name: null,
+			is_abstract: false,
+			has_wildcard: false,
+		};
+
+		self_.superNodeMetaModel = super_node_meta_model;
+		self_.type = r#type;
+		self_.name = name;
+		self_.packageName = package_name;
+		self_.isAbstract = is_abstract;
+		self_.hasWildcard = has_wildcard;
+		self_
 	}
 
 	/// @return is this the meta model for this node class?

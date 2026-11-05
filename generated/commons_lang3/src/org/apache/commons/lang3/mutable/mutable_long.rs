@@ -18,18 +18,42 @@ pub struct MutableLong {
 impl MutableLong {
 	const serialVersionUID: i64 = 62986528375;
 
-	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {}
+	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {
+		let mut self_ = MutableLong {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+		self_
+	}
 
 	pub fn new(value: i64) -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {
-		self.value = value;
+		let mut self_ = MutableLong {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = value;
+		self_
 	}
 
 	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {
-		self.value = value.longValue();
+		let mut self_ = MutableLong {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = value.longValue();
+		self_
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {
-		self.value = Long::parseLong(value);
+		let mut self_ = MutableLong {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = Long::parseLong(value);
+		self_
 	}
 
 	/// Adds a value to the value of this instance.

@@ -359,7 +359,10 @@ impl Functions {
 		crate::org::apache::commons::lang3::functions::Functions::try_with_resources(action, null, resources);
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::functions::Functions {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::functions::Functions {
+		let mut self_ = Functions;
+	// empty
+		self_
 	}
 }
 

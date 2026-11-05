@@ -35,11 +35,27 @@ impl<E> PeekingIterator {
 	}
 
 	pub fn new(iterator: &java::util::ListIterator) -> crate::com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
-		self.iterator = iterator;
+		let mut self_ = PeekingIterator {
+			iterator: null,
+			exhausted: false,
+			slot_filled: false,
+			slot: null,
+		};
+
+		self_.iterator = iterator;
+		self_
 	}
 
 	pub fn new(list: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
-		self.iterator = list.listIterator();
+		let mut self_ = PeekingIterator {
+			iterator: null,
+			exhausted: false,
+			slot_filled: false,
+			slot: null,
+		};
+
+		self_.iterator = list.listIterator();
+		self_
 	}
 
 	fn fill(&mut self) {

@@ -55,7 +55,7 @@ pub struct JavaParserAnonymousClassDeclaration {
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	wrapped_node: javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr,
 	super_type_declaration: javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration,
-	name: java::lang::String = "Anonymous-" + UUID::randomUUID(),
+	name: java::lang::String,
 }
 
 impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration for JavaParserAnonymousClassDeclaration {
@@ -195,15 +195,24 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 
 impl JavaParserAnonymousClassDeclaration {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_anonymous_class_declaration::JavaParserAnonymousClassDeclaration {
-		self.typeSolver = type_solver;
-		self.wrappedNode = wrapped_node;
+		let mut self_ = JavaParserAnonymousClassDeclaration {
+			base: crate::com::github::javaparser::symbolsolver::logic::abstract_class_declaration::AbstractClassDeclaration::new(),
+			type_solver: null,
+			wrapped_node: null,
+			super_type_declaration: null,
+			name: "Anonymous-" + UUID::randomUUID(),
+		};
+
+		self_.typeSolver = type_solver;
+		self_.wrappedNode = wrapped_node;
 		let super_type: ClassOrInterfaceType = wrapped_node.get_type();
 		let mut super_type_name: String = super_type.get_name().get_id();
 		if super_type.get_scope().isPresent() {
 			super_type_name = super_type.get_scope().get().as_string() + "." + super_type_name;
 		}
 		let context: Context = ObjectCreationContext::new(wrapped_node, type_solver);
-		self.super_type_declaration = context.solve_type(super_type_name).get_corresponding_declaration();
+		self_.super_type_declaration = context.solve_type(super_type_name).get_corresponding_declaration();
+		self_
 	}
 }
 

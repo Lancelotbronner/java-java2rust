@@ -17,13 +17,22 @@ pub struct ClassLoaderTypeSolver {
 
 impl ClassLoaderTypeSolver {
 	pub fn new(class_loader: &java::lang::ClassLoader) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::class_loader_type_solver::ClassLoaderTypeSolver {
-		self.classLoader = class_loader;
-		self.modulePackages = HashMap::new();
+		let mut self_ = ClassLoaderTypeSolver {
+			parent: null,
+			class_loader: null,
+			module_packages: null,
+		};
+
+		self_.classLoader = class_loader;
+		self_.modulePackages = HashMap::new();
+		self_
 	}
 
 	pub fn new(class_loader: &java::lang::ClassLoader, module_layers: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::class_loader_type_solver::ClassLoaderTypeSolver {
-		ClassLoaderTypeSolver::new(class_loader);
-		self.set_module_packages_from_layers(module_layers);
+		let mut self_ = ClassLoaderTypeSolver::new(class_loader);
+
+		self_.set_module_packages_from_layers(module_layers);
+		self_
 	}
 
 	fn set_module_packages_from_layers(&mut self, module_layers: &java::lang::Iterable) /* thrown(java.lang.IllegalArgumentException) */ {

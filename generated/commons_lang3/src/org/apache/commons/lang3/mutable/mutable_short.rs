@@ -18,18 +18,42 @@ pub struct MutableShort {
 impl MutableShort {
 	const serialVersionUID: i64 = -2135791679;
 
-	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_short::MutableShort {}
+	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_short::MutableShort {
+		let mut self_ = MutableShort {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+		self_
+	}
 
 	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_short::MutableShort {
-		self.value = value.shortValue();
+		let mut self_ = MutableShort {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = value.shortValue();
+		self_
 	}
 
 	pub fn new(value: i16) -> crate::org::apache::commons::lang3::mutable::mutable_short::MutableShort {
-		self.value = value;
+		let mut self_ = MutableShort {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = value;
+		self_
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::mutable::mutable_short::MutableShort {
-		self.value = Short::parseShort(value);
+		let mut self_ = MutableShort {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = Short::parseShort(value);
+		self_
 	}
 
 	/// Adds a value to the value of this instance.

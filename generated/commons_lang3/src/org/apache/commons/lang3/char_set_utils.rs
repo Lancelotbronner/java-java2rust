@@ -184,5 +184,8 @@ impl CharSetUtils {
 		return buffer.toString();
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::char_set_utils::CharSetUtils {}
+	pub fn new() -> crate::org::apache::commons::lang3::char_set_utils::CharSetUtils {
+		let mut self_ = CharSetUtils;
+		self_
+	}
 }

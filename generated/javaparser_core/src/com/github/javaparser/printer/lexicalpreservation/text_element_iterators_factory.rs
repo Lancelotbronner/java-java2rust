@@ -39,14 +39,23 @@ struct CascadingIterator<E> {
 	next_provider: crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::Provider,
 	current: java::util::Iterator,
 	next: java::util::Iterator,
-	last_returned_from_current: bool = false,
-	last_returned_from_next: bool = false,
+	last_returned_from_current: bool,
+	last_returned_from_next: bool,
 }
 
 impl<E> CascadingIterator {
 	pub fn new(current: &java::util::Iterator, next_provider: &crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::Provider) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::CascadingIterator {
-		self.nextProvider = next_provider;
-		self.current = current;
+		let mut self_ = CascadingIterator {
+			next_provider: null,
+			current: null,
+			next: null,
+			last_returned_from_current: false,
+			last_returned_from_next: false,
+		};
+
+		self_.nextProvider = next_provider;
+		self_.current = current;
+		self_
 	}
 
 	pub fn has_next(&mut self) -> bool {
@@ -113,7 +122,13 @@ struct SingleElementIterator<E> {
 
 impl<E> SingleElementIterator {
 	fn new(element: E) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::SingleElementIterator {
-		self.element = element;
+		let mut self_ = SingleElementIterator {
+			element: null,
+			returned: false,
+		};
+
+		self_.element = element;
+		self_
 	}
 
 	pub fn has_next(&self) -> bool {
@@ -137,8 +152,14 @@ struct ComposedIterator<E> {
 
 impl<E> ComposedIterator {
 	fn new(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::ComposedIterator {
-		self.elements = elements;
-		self.curr_index = 0;
+		let mut self_ = ComposedIterator {
+			elements: null,
+			curr_index: 0,
+		};
+
+		self_.elements = elements;
+		self_.curr_index = 0;
+		self_
 	}
 
 	pub fn has_next(&mut self) -> bool {

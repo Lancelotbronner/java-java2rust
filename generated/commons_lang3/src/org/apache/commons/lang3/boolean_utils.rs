@@ -939,7 +939,10 @@ impl BooleanUtils {
 		return if crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::xor(&ArrayUtils::to_primitive(array))? { Boolean::TRUE } else { Boolean::FALSE };
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::boolean_utils::BooleanUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::boolean_utils::BooleanUtils {
+		let mut self_ = BooleanUtils;
+	// empty
+		self_
 	}
 }
 

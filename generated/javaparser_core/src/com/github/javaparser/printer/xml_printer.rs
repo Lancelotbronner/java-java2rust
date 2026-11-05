@@ -20,7 +20,12 @@ pub struct XmlPrinter {
 
 impl XmlPrinter {
 	pub fn new(output_node_type: bool) -> crate::com::github::javaparser::printer::xml_printer::XmlPrinter {
-		self.outputNodeType = output_node_type;
+		let mut self_ = XmlPrinter {
+			output_node_type: false,
+		};
+
+		self_.outputNodeType = output_node_type;
+		self_
 	}
 
 	/// Generate a xml string for given AST Node. Tag name of root element in the result document will be "root".
@@ -247,7 +252,10 @@ struct RuntimeXMLStreamException {
 
 impl RuntimeXMLStreamException {
 	pub fn new(cause: &javax::xml::stream::XMLStreamException) -> crate::com::github::javaparser::printer::xml_printer::RuntimeXMLStreamException {
-		RuntimeException::new(cause);
+		let mut self_ = RuntimeXMLStreamException {
+			base: RuntimeException::new(cause),
+		};
+		self_
 	}
 
 	pub fn get_x_m_l_stream_cause(&self) -> javax::xml::stream::XMLStreamException {

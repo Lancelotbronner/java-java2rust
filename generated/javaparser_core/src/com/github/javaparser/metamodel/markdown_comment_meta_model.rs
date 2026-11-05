@@ -14,6 +14,9 @@ pub struct MarkdownCommentMetaModel {
 
 impl MarkdownCommentMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::markdown_comment_meta_model::MarkdownCommentMetaModel {
-		JavadocCommentMetaModel::new(super_base_node_meta_model, java::lang::class_of::<MarkdownComment>(), "MarkdownComment", "com.github.javaparser.ast.comments", false, false);
+		let mut self_ = MarkdownCommentMetaModel {
+			base: JavadocCommentMetaModel::new(super_base_node_meta_model, java::lang::class_of::<MarkdownComment>(), "MarkdownComment", "com.github.javaparser.ast.comments", false, false),
+		};
+		self_
 	}
 }

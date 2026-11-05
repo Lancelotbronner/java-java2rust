@@ -13,10 +13,18 @@ pub struct JavassistParameterDeclaration {
 
 impl JavassistParameterDeclaration {
 	pub fn new(r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, variadic: bool, name: &java::lang::String) -> crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_parameter_declaration::JavassistParameterDeclaration {
-		self.name = name;
-		self.type = r#type;
-		self.typeSolver = type_solver;
-		self.variadic = variadic;
+		let mut self_ = JavassistParameterDeclaration {
+			r#type: null,
+			type_solver: null,
+			variadic: false,
+			name: null,
+		};
+
+		self_.name = name;
+		self_.type = r#type;
+		self_.typeSolver = type_solver;
+		self_.variadic = variadic;
+		self_
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

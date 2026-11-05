@@ -909,17 +909,24 @@ impl crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayIni
 
 impl ArrayInitializerExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
-		ArrayInitializerExpr::new(null, NodeList::new());
+		let mut self_ = ArrayInitializerExpr::new(null, NodeList::new());
+		self_
 	}
 
 	pub fn new(values: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
-		ArrayInitializerExpr::new(null, values);
+		let mut self_ = ArrayInitializerExpr::new(null, values);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, values: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
-		Expression::new(token_range);
-		self.set_values(values);
-		self.custom_initialization();
+		let mut self_ = ArrayInitializerExpr {
+			base: Expression::new(token_range),
+			values: null,
+		};
+
+		self_.set_values(values);
+		self_.custom_initialization();
+		self_
 	}
 }
 

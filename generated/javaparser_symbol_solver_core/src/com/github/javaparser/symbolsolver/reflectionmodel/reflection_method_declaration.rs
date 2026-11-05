@@ -25,11 +25,17 @@ pub struct ReflectionMethodDeclaration {
 
 impl ReflectionMethodDeclaration {
 	pub fn new(method: &java::lang::reflect::Method, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_method_declaration::ReflectionMethodDeclaration {
-		self.method = method;
+		let mut self_ = ReflectionMethodDeclaration {
+			method: null,
+			type_solver: null,
+		};
+
+		self_.method = method;
 		if method.isSynthetic() || method.isBridge() {
 			return Err(IllegalArgumentException::new());
 		}
-		self.typeSolver = type_solver;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn get_name(&self) -> java::lang::String {

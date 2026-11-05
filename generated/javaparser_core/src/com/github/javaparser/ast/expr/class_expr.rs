@@ -899,17 +899,24 @@ impl crate::com::github::javaparser::ast::expr::class_expr::ClassExpr for ClassE
 
 impl ClassExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::class_expr::ClassExpr {
-		ClassExpr::new(null, ClassOrInterfaceType::new());
+		let mut self_ = ClassExpr::new(null, ClassOrInterfaceType::new());
+		self_
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::class_expr::ClassExpr {
-		ClassExpr::new(null, r#type);
+		let mut self_ = ClassExpr::new(null, r#type);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::class_expr::ClassExpr {
-		Expression::new(token_range);
-		self.set_type(r#type);
-		self.custom_initialization();
+		let mut self_ = ClassExpr {
+			base: Expression::new(token_range),
+			r#type: null,
+		};
+
+		self_.set_type(r#type);
+		self_.custom_initialization();
+		self_
 	}
 }
 

@@ -970,18 +970,26 @@ impl crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternEx
 
 impl TypePatternExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
-		TypePatternExpr::new(null, NodeList::new(), ClassOrInterfaceType::new(), SimpleName::new());
+		let mut self_ = TypePatternExpr::new(null, NodeList::new(), ClassOrInterfaceType::new(), SimpleName::new());
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
-		TypePatternExpr::new(null, modifiers, r#type, name);
+		let mut self_ = TypePatternExpr::new(null, modifiers, r#type, name);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
-		PatternExpr::new(token_range, r#type);
-		self.set_modifiers(modifiers);
-		self.set_name(name);
-		self.custom_initialization();
+		let mut self_ = TypePatternExpr {
+			base: PatternExpr::new(token_range, r#type),
+			modifiers: null,
+			name: null,
+		};
+
+		self_.set_modifiers(modifiers);
+		self_.set_name(name);
+		self_.custom_initialization();
+		self_
 	}
 }
 

@@ -15,6 +15,10 @@ pub struct ThrowStmtMetaModel {
 
 impl ThrowStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::throw_stmt_meta_model::ThrowStmtMetaModel {
-		StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ThrowStmt>(), "ThrowStmt", "com.github.javaparser.ast.stmt", false, false);
+		let mut self_ = ThrowStmtMetaModel {
+			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ThrowStmt>(), "ThrowStmt", "com.github.javaparser.ast.stmt", false, false),
+			expression_property_meta_model: null,
+		};
+		self_
 	}
 }

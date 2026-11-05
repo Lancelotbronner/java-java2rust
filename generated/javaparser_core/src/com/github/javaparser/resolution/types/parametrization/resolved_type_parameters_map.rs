@@ -35,10 +35,16 @@ impl ResolvedTypeParametersMap {
 	}
 
 	fn new(name_to_value: &java::util::Map, name_to_declaration: &java::util::Map) -> crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap {
-		self.nameToValue = HashMap::new();
-		self.nameToValue.putAll(name_to_value);
-		self.nameToDeclaration = HashMap::new();
-		self.nameToDeclaration.putAll(name_to_declaration);
+		let mut self_ = ResolvedTypeParametersMap {
+			name_to_value: null,
+			name_to_declaration: null,
+		};
+
+		self_.nameToValue = HashMap::new();
+		self_.nameToValue.putAll(name_to_value);
+		self_.nameToDeclaration = HashMap::new();
+		self_.nameToDeclaration.putAll(name_to_declaration);
+		self_
 	}
 
 	pub fn get_value(&self, type_parameter: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
@@ -88,15 +94,27 @@ pub struct Builder {
 
 impl Builder {
 	pub fn new() -> crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::Builder {
-		self.name_to_value = HashMap::new();
-		self.name_to_declaration = HashMap::new();
+		let mut self_ = Builder {
+			name_to_value: null,
+			name_to_declaration: null,
+		};
+
+		self_.name_to_value = HashMap::new();
+		self_.name_to_declaration = HashMap::new();
+		self_
 	}
 
 	fn new(name_to_value: &java::util::Map, name_to_declaration: &java::util::Map) -> crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::Builder {
-		self.nameToValue = HashMap::new();
-		self.nameToValue.putAll(name_to_value);
-		self.nameToDeclaration = HashMap::new();
-		self.nameToDeclaration.putAll(name_to_declaration);
+		let mut self_ = Builder {
+			name_to_value: null,
+			name_to_declaration: null,
+		};
+
+		self_.nameToValue = HashMap::new();
+		self_.nameToValue.putAll(name_to_value);
+		self_.nameToDeclaration = HashMap::new();
+		self_.nameToDeclaration.putAll(name_to_declaration);
+		self_
 	}
 
 	pub fn build(&self) -> crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap {

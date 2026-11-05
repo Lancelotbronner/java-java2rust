@@ -23,11 +23,17 @@ pub struct TypeInference {
 
 impl TypeInference {
 	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(com.github.javaparser.resolution.UnsolvedSymbolException | java.lang.NullPointerException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_inference::TypeInference {
+		let mut self_ = TypeInference {
+			object: null,
+			type_solver: null,
+		};
+
 		if type_solver == null {
 			return Err(NullPointerException::new());
 		}
-		self.typeSolver = type_solver;
-		self.object = ReferenceTypeImpl::new(&type_solver.get_solved_java_lang_object()?);
+		self_.typeSolver = type_solver;
+		self_.object = ReferenceTypeImpl::new(&type_solver.get_solved_java_lang_object()?);
+		self_
 	}
 
 	/// ///

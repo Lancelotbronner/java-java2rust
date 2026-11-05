@@ -156,8 +156,14 @@ struct ArrayKey {
 
 impl ArrayKey {
 	fn new(keys: &[java::lang::Object]) -> crate::org::apache::commons::lang3::time::abstract_format_cache::ArrayKey {
-		self.keys = keys;
-		self.hashCode = Objects::hash(keys);
+		let mut self_ = ArrayKey {
+			keys: null,
+			hash_code: 0,
+		};
+
+		self_.keys = keys;
+		self_.hashCode = Objects::hash(keys);
+		self_
 	}
 
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {

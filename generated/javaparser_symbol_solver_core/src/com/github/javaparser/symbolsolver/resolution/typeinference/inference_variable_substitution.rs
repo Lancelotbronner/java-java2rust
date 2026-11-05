@@ -14,8 +14,14 @@ impl InferenceVariableSubstitution {
 	}
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable_substitution::InferenceVariableSubstitution {
-		self.inferenceVariables = LinkedList::new();
-		self.types = LinkedList::new();
+		let mut self_ = InferenceVariableSubstitution {
+			inference_variables: null,
+			types: null,
+		};
+
+		self_.inferenceVariables = LinkedList::new();
+		self_.types = LinkedList::new();
+		self_
 	}
 
 	pub fn with_pair(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable_substitution::InferenceVariableSubstitution {

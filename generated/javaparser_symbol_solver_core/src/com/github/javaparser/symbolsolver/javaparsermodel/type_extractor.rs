@@ -1065,11 +1065,19 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extract
 
 impl TypeExtractor {
 	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, facade: &crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade) /* thrown(com.github.javaparser.resolution.UnsolvedSymbolException) */ -> crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extractor::TypeExtractor {
-		self.typeSolver = type_solver;
-		self.facade = facade;
+		let mut self_ = TypeExtractor {
+			base: crate::com::github::javaparser::symbolsolver::javaparsermodel::default_visitor_adapter::DefaultVisitorAdapter::new(),
+			string_reference_type: null,
+			type_solver: null,
+			facade: null,
+		};
+
+		self_.typeSolver = type_solver;
+		self_.facade = facade;
 		// pre-calculate the String reference (optimization)
 		// consider a LazyType to avoid having to systematically declare a ReflectionTypeSolver
-		self.string_reference_type = LazyType::new(|v| ReferenceTypeImpl::new(&type_solver.solve_type(self.JAVA_LANG_STRING)?));
+		self_.string_reference_type = LazyType::new(|v| ReferenceTypeImpl::new(&type_solver.solve_type(self_.JAVA_LANG_STRING)?));
+		self_
 	}
 
 	fn get_param_pos(node: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression) -> i32 {

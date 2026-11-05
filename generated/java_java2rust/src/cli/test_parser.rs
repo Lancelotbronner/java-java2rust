@@ -27,8 +27,14 @@ pub struct TestParser {
 
 impl TestParser {
 	pub fn new(language_level: &LanguageLevel) -> crate::cli::test_parser::TestParser {
+		let mut self_ = TestParser {
+			parser: null,
+			tests: null,
+		};
+
 		let config = ParserConfiguration::new().set_language_level(language_level);
-		self.parser = JavaParser::new(config);
+		self_.parser = JavaParser::new(config);
+		self_
 	}
 
 	/// /// Parses a Java snippet, returning the result (including any problems).

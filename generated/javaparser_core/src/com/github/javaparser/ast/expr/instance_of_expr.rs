@@ -1030,23 +1030,33 @@ impl crate::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr
 
 impl InstanceOfExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr {
-		InstanceOfExpr::new(null, NameExpr::new(), ClassOrInterfaceType::new(), null);
+		let mut self_ = InstanceOfExpr::new(null, NameExpr::new(), ClassOrInterfaceType::new(), null);
+		self_
 	}
 
 	pub fn new(expression: &crate::com::github::javaparser::ast::expr::expression::Expression, r#type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType) -> crate::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr {
-		InstanceOfExpr::new(null, expression, r#type, null);
+		let mut self_ = InstanceOfExpr::new(null, expression, r#type, null);
+		self_
 	}
 
 	pub fn new(expression: &crate::com::github::javaparser::ast::expr::expression::Expression, r#type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, pattern: &crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr) -> crate::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr {
-		InstanceOfExpr::new(null, expression, r#type, pattern);
+		let mut self_ = InstanceOfExpr::new(null, expression, r#type, pattern);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, expression: &crate::com::github::javaparser::ast::expr::expression::Expression, r#type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, pattern: &crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr) -> crate::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr {
-		Expression::new(token_range);
-		self.set_expression(expression);
-		self.set_type(r#type);
-		self.set_pattern(pattern);
-		self.custom_initialization();
+		let mut self_ = InstanceOfExpr {
+			base: Expression::new(token_range),
+			expression: null,
+			pattern: null,
+			r#type: null,
+		};
+
+		self_.set_expression(expression);
+		self_.set_type(r#type);
+		self_.set_pattern(pattern);
+		self_.custom_initialization();
+		self_
 	}
 }
 

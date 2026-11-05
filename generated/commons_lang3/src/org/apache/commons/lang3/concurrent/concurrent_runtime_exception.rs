@@ -16,14 +16,25 @@ pub struct ConcurrentRuntimeException {
 impl ConcurrentRuntimeException {
 	const serialVersionUID: i64 = -6582182735562919670;
 
-	fn new() -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {}
+	fn new() -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
+		let mut self_ = ConcurrentRuntimeException {
+			base: java::lang::RuntimeException::new(),
+		};
+		self_
+	}
 
 	pub fn new(msg: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
-		RuntimeException::new(msg, &ConcurrentUtils::checked_exception(cause));
+		let mut self_ = ConcurrentRuntimeException {
+			base: RuntimeException::new(msg, &ConcurrentUtils::checked_exception(cause)),
+		};
+		self_
 	}
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
-		RuntimeException::new(&ConcurrentUtils::checked_exception(cause));
+		let mut self_ = ConcurrentRuntimeException {
+			base: RuntimeException::new(&ConcurrentUtils::checked_exception(cause)),
+		};
+		self_
 	}
 }
 

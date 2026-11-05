@@ -326,6 +326,9 @@ impl CharSequenceUtils {
 		return array;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils {
+		let mut self_ = CharSequenceUtils;
+	// empty
+		self_
 	}
 }

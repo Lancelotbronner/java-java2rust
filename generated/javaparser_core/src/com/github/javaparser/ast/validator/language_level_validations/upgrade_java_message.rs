@@ -12,13 +12,21 @@ pub struct UpgradeJavaMessage {
 
 impl UpgradeJavaMessage {
 	fn new(reason: &java::lang::String, level: &LanguageLevel) -> crate::com::github::javaparser::ast::validator::language_level_validations::upgrade_java_message::UpgradeJavaMessage {
-		UpgradeJavaMessage::new(reason, level, true);
+		let mut self_ = UpgradeJavaMessage::new(reason, level, true);
+		self_
 	}
 
 	fn new(reason: &java::lang::String, level: &LanguageLevel, upgrade_needed: bool) -> crate::com::github::javaparser::ast::validator::language_level_validations::upgrade_java_message::UpgradeJavaMessage {
-		self.reason = reason;
-		self.level = level;
-		self.upgradeNeeded = upgrade_needed;
+		let mut self_ = UpgradeJavaMessage {
+			reason: null,
+			level: null,
+			upgrade_needed: false,
+		};
+
+		self_.reason = reason;
+		self_.level = level;
+		self_.upgradeNeeded = upgrade_needed;
+		self_
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

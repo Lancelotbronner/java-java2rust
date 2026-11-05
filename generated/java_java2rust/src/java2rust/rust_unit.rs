@@ -18,19 +18,37 @@ pub struct RustUnit {
 }
 
 impl RustUnit {
-	pub fn new(jar: &crate::java2rust::rust_jar::RustJar, pkg: &crate::java2rust::rust_package::RustPackage, path: &java::nio::file::Path) /* thrown(java.io.IOException | java.lang.AssertionError) */ -> crate::java2rust::rust_unit::RustUnit {
+	pub fn new(jar: &crate::java2rust::rust_jar::RustJar, pkg: &crate::java2rust::rust_package::RustPackage, path: &java::nio::file::Path) /* thrown(java.lang.AssertionError | java.io.IOException) */ -> crate::java2rust::rust_unit::RustUnit {
+		let mut self_ = RustUnit {
+			jar: null,
+			path: null,
+			pkg: null,
+			java: null,
+			source: null,
+		};
+
 		let parser: JavaParser = JavaParser::new(&StaticJavaParser::get_parser_configuration());
 		RustUnit::new(jar, path, pkg, &parser.parse(path)?);
+		self_
 	}
 
 	pub fn new(jar: &crate::java2rust::rust_jar::RustJar, path: &java::nio::file::Path, pkg: &crate::java2rust::rust_package::RustPackage, java: &javaparser_core::com::github::javaparser::parse_result::ParseResult) -> crate::java2rust::rust_unit::RustUnit {
-		self.jar = jar;
-		self.path = path;
-		self.pkg = pkg;
-		self.java = java;
+		let mut self_ = RustUnit {
+			jar: null,
+			path: null,
+			pkg: null,
+			java: null,
+			source: null,
+		};
+
+		self_.jar = jar;
+		self_.path = path;
+		self_.pkg = pkg;
+		self_.java = java;
 		// The parsed unit carries its file, so a diagnostic about any node in it
 		// can name the source the node was printed from.
 		java.get_result().ifPresent(|unit: &CompilationUnit| unit.set_data(crate::java2rust::rust_data::RustData::UNIT_PATH, path));
+		self_
 	}
 
 	pub fn preanalyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {

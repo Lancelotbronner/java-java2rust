@@ -300,12 +300,20 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 
 impl JavaParserInterfaceDeclaration {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_interface_declaration::JavaParserInterfaceDeclaration {
+		let mut self_ = JavaParserInterfaceDeclaration {
+			base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration::new(),
+			type_solver: null,
+			wrapped_node: null,
+			java_parser_type_adapter: null,
+		};
+
 		if !wrapped_node.is_interface() {
 			return Err(IllegalArgumentException::new());
 		}
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
-		self.javaParserTypeAdapter = JavaParserTypeAdapter::new(wrapped_node, type_solver);
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_.javaParserTypeAdapter = JavaParserTypeAdapter::new(wrapped_node, type_solver);
+		self_
 	}
 }
 

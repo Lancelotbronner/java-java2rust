@@ -728,21 +728,29 @@ impl PrimitiveType {
 	}
 
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		PrimitiveType::new(null, Primitive::INT, NodeList::new());
+		let mut self_ = PrimitiveType::new(null, Primitive::INT, NodeList::new());
+		self_
 	}
 
 	pub fn new(r#type: &Primitive) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		PrimitiveType::new(null, r#type, NodeList::new());
+		let mut self_ = PrimitiveType::new(null, r#type, NodeList::new());
+		self_
 	}
 
 	pub fn new(r#type: &Primitive, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		PrimitiveType::new(null, r#type, annotations);
+		let mut self_ = PrimitiveType::new(null, r#type, annotations);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &Primitive, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		Type::new(token_range, annotations);
-		self.set_type(r#type);
-		self.custom_initialization();
+		let mut self_ = PrimitiveType {
+			base: Type::new(token_range, annotations),
+			r#type: null,
+		};
+
+		self_.set_type(r#type);
+		self_.custom_initialization();
+		self_
 	}
 }
 

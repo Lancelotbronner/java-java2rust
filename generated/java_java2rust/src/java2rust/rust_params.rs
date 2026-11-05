@@ -13,8 +13,15 @@ pub struct RustParams {
 
 impl RustParams {
 	pub fn new(r#self: &/* Java */ java2rust::RustSelf /**/, java: &java::util::List) -> crate::java2rust::rust_params::RustParams {
-		self.self = r#self;
-		self.params = java.stream().map(RustParam::new).toList();
+		let mut self_ = RustParams {
+			params: null,
+			r#self: null,
+			cache: null,
+		};
+
+		self_.self = r#self;
+		self_.params = java.stream().map(RustParam::new).toList();
+		self_
 	}
 
 	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {

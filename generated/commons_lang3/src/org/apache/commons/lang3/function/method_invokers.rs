@@ -195,6 +195,9 @@ impl MethodInvokers {
 		}
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers {// noop
+	fn new() -> crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers {
+		let mut self_ = MethodInvokers;
+	// noop
+		self_
 	}
 }

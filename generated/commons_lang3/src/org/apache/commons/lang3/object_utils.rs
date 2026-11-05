@@ -1014,7 +1014,10 @@ impl ObjectUtils {
 		DurationUtils::accept(obj::wait, &DurationUtils::zero_if_null(duration));
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::object_utils::ObjectUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::object_utils::ObjectUtils {
+		let mut self_ = ObjectUtils;
+	// empty
+		self_
 	}
 }
 
@@ -1033,7 +1036,10 @@ pub struct Null;
 impl Null {
 	const serialVersionUID: i64 = 7092611880189329093;
 
-	fn new() -> crate::org::apache::commons::lang3::object_utils::Null {}
+	fn new() -> crate::org::apache::commons::lang3::object_utils::Null {
+		let mut self_ = Null;
+		self_
+	}
 
 	/// Ensures singleton after serialization.
 	/// @return the singleton value.

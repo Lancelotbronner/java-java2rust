@@ -28,8 +28,14 @@ pub struct JavaParserMethodDeclaration {
 
 impl JavaParserMethodDeclaration {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_method_declaration::JavaParserMethodDeclaration {
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
+		let mut self_ = JavaParserMethodDeclaration {
+			wrapped_node: null,
+			type_solver: null,
+		};
+
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

@@ -314,7 +314,10 @@ impl ThreadUtils {
 		}
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::thread_utils::ThreadUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::thread_utils::ThreadUtils {
+		let mut self_ = ThreadUtils;
+	// empty
+		self_
 	}
 }
 
@@ -325,7 +328,10 @@ pub static ALWAYS_TRUE_PREDICATE: crate::org::apache::commons::lang3::thread_uti
 struct AlwaysTruePredicate;
 
 impl AlwaysTruePredicate {
-	fn new() -> crate::org::apache::commons::lang3::thread_utils::AlwaysTruePredicate {}
+	fn new() -> crate::org::apache::commons::lang3::thread_utils::AlwaysTruePredicate {
+		let mut self_ = AlwaysTruePredicate;
+		self_
+	}
 
 	pub fn test(&self, thread: &java::lang::Thread) -> bool {
 		return true;
@@ -351,8 +357,13 @@ pub struct NamePredicate {
 
 impl NamePredicate {
 	pub fn new(name: &java::lang::String) -> crate::org::apache::commons::lang3::thread_utils::NamePredicate {
+		let mut self_ = NamePredicate {
+			name: null,
+		};
+
 		Objects::requireNonNull(name, "name");
-		self.name = name;
+		self_.name = name;
+		self_
 	}
 
 	pub fn test(&self, thread: &java::lang::Thread) -> bool {
@@ -385,10 +396,15 @@ pub struct ThreadIdPredicate {
 
 impl ThreadIdPredicate {
 	pub fn new(thread_id: i64) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::thread_utils::ThreadIdPredicate {
+		let mut self_ = ThreadIdPredicate {
+			thread_id: 0,
+		};
+
 		if thread_id <= 0 {
 			return Err(IllegalArgumentException::new("The thread id must be greater than zero"));
 		}
-		self.threadId = thread_id;
+		self_.threadId = thread_id;
+		self_
 	}
 
 	pub fn test(&self, thread: &java::lang::Thread) -> bool {

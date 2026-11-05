@@ -91,5 +91,8 @@ impl FormattableUtils {
 		return String::format(self.SIMPLEST_FORMAT, formattable);
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::text::formattable_utils::FormattableUtils {}
+	pub fn new() -> crate::org::apache::commons::lang3::text::formattable_utils::FormattableUtils {
+		let mut self_ = FormattableUtils;
+		self_
+	}
 }

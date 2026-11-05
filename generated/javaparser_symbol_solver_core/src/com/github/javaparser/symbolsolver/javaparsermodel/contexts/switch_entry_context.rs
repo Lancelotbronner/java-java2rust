@@ -325,7 +325,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::sw
 
 impl SwitchEntryContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::switch_entry_context::SwitchEntryContext {
-		AbstractJavaParserContext::new(wrapped_node, type_solver);
+		let mut self_ = SwitchEntryContext {
+			base: AbstractJavaParserContext::new(wrapped_node, type_solver),
+		};
+		self_
 	}
 }
 

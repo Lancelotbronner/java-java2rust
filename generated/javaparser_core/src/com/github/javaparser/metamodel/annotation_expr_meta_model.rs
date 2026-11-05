@@ -16,10 +16,18 @@ pub struct AnnotationExprMetaModel {
 
 impl AnnotationExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::annotation_expr_meta_model::AnnotationExprMetaModel {
-		ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<AnnotationExpr>(), "AnnotationExpr", "com.github.javaparser.ast.expr", true, false);
+		let mut self_ = AnnotationExprMetaModel {
+			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<AnnotationExpr>(), "AnnotationExpr", "com.github.javaparser.ast.expr", true, false),
+			name_property_meta_model: null,
+		};
+		self_
 	}
 
 	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::annotation_expr_meta_model::AnnotationExprMetaModel {
-		ExpressionMetaModel::new(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard);
+		let mut self_ = AnnotationExprMetaModel {
+			base: ExpressionMetaModel::new(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard),
+			name_property_meta_model: null,
+		};
+		self_
 	}
 }

@@ -20,18 +20,42 @@ pub struct MutableDouble {
 impl MutableDouble {
 	const serialVersionUID: i64 = 1587163916;
 
-	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_double::MutableDouble {}
+	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_double::MutableDouble {
+		let mut self_ = MutableDouble {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+		self_
+	}
 
 	pub fn new(value: f64) -> crate::org::apache::commons::lang3::mutable::mutable_double::MutableDouble {
-		self.value = value;
+		let mut self_ = MutableDouble {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = value;
+		self_
 	}
 
 	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_double::MutableDouble {
-		self.value = value.doubleValue();
+		let mut self_ = MutableDouble {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = value.doubleValue();
+		self_
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::mutable::mutable_double::MutableDouble {
-		self.value = Double::parseDouble(value);
+		let mut self_ = MutableDouble {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = Double::parseDouble(value);
+		self_
 	}
 
 	/// Adds a value to the value of this instance.

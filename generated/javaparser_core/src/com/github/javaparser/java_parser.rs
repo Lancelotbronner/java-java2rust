@@ -32,16 +32,23 @@ use java::util::function::Supplier;
 /// @see StaticJavaParser
 pub struct JavaParser {
 	configuration: crate::com::github::javaparser::parser_configuration::ParserConfiguration,
-	ast_parser: crate::com::github::javaparser::generated_java_parser::GeneratedJavaParser = null,
+	ast_parser: crate::com::github::javaparser::generated_java_parser::GeneratedJavaParser,
 }
 
 impl JavaParser {
 	pub fn new() -> crate::com::github::javaparser::java_parser::JavaParser {
-		JavaParser::new(ParserConfiguration::new());
+		let mut self_ = JavaParser::new(ParserConfiguration::new());
+		self_
 	}
 
 	pub fn new(configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::java_parser::JavaParser {
-		self.configuration = configuration;
+		let mut self_ = JavaParser {
+			configuration: null,
+			ast_parser: null,
+		};
+
+		self_.configuration = configuration;
+		self_
 	}
 
 	/// @return The configuration for this parser.

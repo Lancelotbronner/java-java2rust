@@ -18,18 +18,42 @@ pub struct MutableByte {
 impl MutableByte {
 	const serialVersionUID: i64 = -1585823265;
 
-	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_byte::MutableByte {}
+	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_byte::MutableByte {
+		let mut self_ = MutableByte {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+		self_
+	}
 
 	pub fn new(value: i8) -> crate::org::apache::commons::lang3::mutable::mutable_byte::MutableByte {
-		self.value = value;
+		let mut self_ = MutableByte {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = value;
+		self_
 	}
 
 	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_byte::MutableByte {
-		self.value = value.byteValue();
+		let mut self_ = MutableByte {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = value.byteValue();
+		self_
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::mutable::mutable_byte::MutableByte {
-		self.value = Byte::parseByte(value);
+		let mut self_ = MutableByte {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = Byte::parseByte(value);
+		self_
 	}
 
 	/// Adds a value to the value of this instance.

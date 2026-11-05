@@ -182,7 +182,10 @@ impl ConcreteSyntaxModel {
 	    }
 	}
 
-	fn new() -> crate::com::github::javaparser::printer::concrete_syntax_model::ConcreteSyntaxModel {}
+	fn new() -> crate::com::github::javaparser::printer::concrete_syntax_model::ConcreteSyntaxModel {
+		let mut self_ = ConcreteSyntaxModel;
+		self_
+	}
 
 	pub fn generic_pretty_print(node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.UnsupportedOperationException) */ {
 		crate::com::github::javaparser::printer::concrete_syntax_model::ConcreteSyntaxModel::for_class(&node.getClass())?.pretty_print(node, printer);

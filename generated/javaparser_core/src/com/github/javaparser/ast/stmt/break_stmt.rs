@@ -754,21 +754,29 @@ impl crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt for BreakS
 
 impl BreakStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt {
-		BreakStmt::new(null, null);
+		let mut self_ = BreakStmt::new(null, null);
+		self_
 	}
 
 	pub fn new(label: &java::lang::String) -> crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt {
-		BreakStmt::new(null, SimpleName::new(label));
+		let mut self_ = BreakStmt::new(null, SimpleName::new(label));
+		self_
 	}
 
 	pub fn new(label: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt {
-		BreakStmt::new(null, label);
+		let mut self_ = BreakStmt::new(null, label);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, label: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt {
-		Statement::new(token_range);
-		self.set_label(label);
-		self.custom_initialization();
+		let mut self_ = BreakStmt {
+			base: Statement::new(token_range),
+			label: null,
+		};
+
+		self_.set_label(label);
+		self_.custom_initialization();
+		self_
 	}
 }
 

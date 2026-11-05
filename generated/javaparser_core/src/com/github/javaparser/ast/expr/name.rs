@@ -640,22 +640,31 @@ impl crate::com::github::javaparser::ast::expr::name::Name for Name {
 
 impl Name {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::name::Name {
-		Name::new(null, null, "empty");
+		let mut self_ = Name::new(null, null, "empty");
+		self_
 	}
 
 	pub fn new(identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name::Name {
-		Name::new(null, null, identifier);
+		let mut self_ = Name::new(null, null, identifier);
+		self_
 	}
 
 	pub fn new(qualifier: &crate::com::github::javaparser::ast::expr::name::Name, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name::Name {
-		Name::new(null, qualifier, identifier);
+		let mut self_ = Name::new(null, qualifier, identifier);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, qualifier: &crate::com::github::javaparser::ast::expr::name::Name, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name::Name {
-		Node::new(token_range);
-		self.set_qualifier(qualifier);
-		self.set_identifier(identifier);
-		self.custom_initialization();
+		let mut self_ = Name {
+			base: Node::new(token_range),
+			identifier: null,
+			qualifier: null,
+		};
+
+		self_.set_qualifier(qualifier);
+		self_.set_identifier(identifier);
+		self_.custom_initialization();
+		self_
 	}
 }
 

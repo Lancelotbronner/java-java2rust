@@ -15,6 +15,10 @@ pub struct LocalRecordDeclarationStmtMetaModel {
 
 impl LocalRecordDeclarationStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::local_record_declaration_stmt_meta_model::LocalRecordDeclarationStmtMetaModel {
-		StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<LocalRecordDeclarationStmt>(), "LocalRecordDeclarationStmt", "com.github.javaparser.ast.stmt", false, false);
+		let mut self_ = LocalRecordDeclarationStmtMetaModel {
+			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<LocalRecordDeclarationStmt>(), "LocalRecordDeclarationStmt", "com.github.javaparser.ast.stmt", false, false),
+			record_declaration_property_meta_model: null,
+		};
+		self_
 	}
 }

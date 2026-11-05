@@ -751,18 +751,26 @@ impl crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt for DoStmt {
 
 impl DoStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt {
-		DoStmt::new(null, ReturnStmt::new(), BooleanLiteralExpr::new());
+		let mut self_ = DoStmt::new(null, ReturnStmt::new(), BooleanLiteralExpr::new());
+		self_
 	}
 
 	pub fn new(body: &crate::com::github::javaparser::ast::stmt::statement::Statement, condition: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt {
-		DoStmt::new(null, body, condition);
+		let mut self_ = DoStmt::new(null, body, condition);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, body: &crate::com::github::javaparser::ast::stmt::statement::Statement, condition: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt {
-		Statement::new(token_range);
-		self.set_body(body);
-		self.set_condition(condition);
-		self.custom_initialization();
+		let mut self_ = DoStmt {
+			base: Statement::new(token_range),
+			body: null,
+			condition: null,
+		};
+
+		self_.set_body(body);
+		self_.set_condition(condition);
+		self_.custom_initialization();
+		self_
 	}
 }
 

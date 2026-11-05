@@ -912,13 +912,19 @@ impl MatchAllPatternExpr {
 	pub const UNNAMED_PLACEHOLDER: java::lang::String = "_";
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr {
-		MatchAllPatternExpr::new(null, modifiers);
+		let mut self_ = MatchAllPatternExpr::new(null, modifiers);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr {
-		ComponentPatternExpr::new(token_range);
-		self.set_modifiers(modifiers);
-		self.custom_initialization();
+		let mut self_ = MatchAllPatternExpr {
+			base: ComponentPatternExpr::new(token_range),
+			modifiers: null,
+		};
+
+		self_.set_modifiers(modifiers);
+		self_.custom_initialization();
+		self_
 	}
 }
 

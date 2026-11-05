@@ -15,7 +15,13 @@ pub struct DotPrinter {
 
 impl DotPrinter {
 	pub fn new(output_node_type: bool) -> crate::com::github::javaparser::printer::dot_printer::DotPrinter {
-		self.outputNodeType = output_node_type;
+		let mut self_ = DotPrinter {
+			node_count: 0,
+			output_node_type: false,
+		};
+
+		self_.outputNodeType = output_node_type;
+		self_
 	}
 
 	pub fn output(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::String {

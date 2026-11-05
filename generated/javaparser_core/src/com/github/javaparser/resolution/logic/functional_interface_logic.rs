@@ -11,7 +11,10 @@ use java::util::stream::Collectors;
 pub struct FunctionalInterfaceLogic;
 
 impl FunctionalInterfaceLogic {
-	fn new() -> crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic {// prevent instantiation
+	fn new() -> crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic {
+		let mut self_ = FunctionalInterfaceLogic;
+	// prevent instantiation
+		self_
 	}
 
 	/// Get the functional method defined by the type, if any.

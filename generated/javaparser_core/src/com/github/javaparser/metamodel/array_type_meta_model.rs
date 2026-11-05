@@ -16,6 +16,11 @@ pub struct ArrayTypeMetaModel {
 
 impl ArrayTypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::array_type_meta_model::ArrayTypeMetaModel {
-		ReferenceTypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ArrayType>(), "ArrayType", "com.github.javaparser.ast.type", false, false);
+		let mut self_ = ArrayTypeMetaModel {
+			base: ReferenceTypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ArrayType>(), "ArrayType", "com.github.javaparser.ast.type", false, false),
+			component_type_property_meta_model: null,
+			origin_property_meta_model: null,
+		};
+		self_
 	}
 }

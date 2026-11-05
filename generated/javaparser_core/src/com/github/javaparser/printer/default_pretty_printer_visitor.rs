@@ -33,12 +33,19 @@ pub struct DefaultPrettyPrinterVisitor {
 
 impl DefaultPrettyPrinterVisitor {
 	pub fn new(configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::default_pretty_printer_visitor::DefaultPrettyPrinterVisitor {
-		DefaultPrettyPrinterVisitor::new(configuration, SourcePrinter::new(configuration));
+		let mut self_ = DefaultPrettyPrinterVisitor::new(configuration, SourcePrinter::new(configuration));
+		self_
 	}
 
 	pub fn new(configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) -> crate::com::github::javaparser::printer::default_pretty_printer_visitor::DefaultPrettyPrinterVisitor {
-		self.configuration = configuration;
-		self.printer = printer;
+		let mut self_ = DefaultPrettyPrinterVisitor {
+			configuration: null,
+			printer: null,
+		};
+
+		self_.configuration = configuration;
+		self_.printer = printer;
+		self_
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

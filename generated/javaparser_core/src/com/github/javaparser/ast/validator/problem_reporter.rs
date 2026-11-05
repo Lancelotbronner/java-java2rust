@@ -12,7 +12,12 @@ pub struct ProblemReporter {
 
 impl ProblemReporter {
 	pub fn new(problem_consumer: &java::util::function::Consumer) -> crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter {
-		self.problemConsumer = problem_consumer;
+		let mut self_ = ProblemReporter {
+			problem_consumer: null,
+		};
+
+		self_.problemConsumer = problem_consumer;
+		self_
 	}
 
 	/// Report a problem.

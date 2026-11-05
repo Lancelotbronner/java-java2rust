@@ -8,8 +8,14 @@ pub struct SingleNodeTypeValidator<N> {
 
 impl<N> SingleNodeTypeValidator {
 	pub fn new(r#type: &java::lang::Class, validator: &crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator) -> crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator {
-		self.type = r#type;
-		self.validator = validator;
+		let mut self_ = SingleNodeTypeValidator {
+			r#type: null,
+			validator: null,
+		};
+
+		self_.type = r#type;
+		self_.validator = validator;
+		self_
 	}
 
 	pub fn accept(&self, node: &crate::com::github::javaparser::ast::node::Node, problem_reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) /* thrown(java.lang.IllegalArgumentException) */ {

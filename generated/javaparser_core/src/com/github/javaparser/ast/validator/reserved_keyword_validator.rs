@@ -643,8 +643,15 @@ impl crate::com::github::javaparser::ast::validator::reserved_keyword_validator:
 
 impl ReservedKeywordValidator {
 	pub fn new(keyword: &java::lang::String) -> crate::com::github::javaparser::ast::validator::reserved_keyword_validator::ReservedKeywordValidator {
-		self.keyword = keyword;
-		self.error = crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("'%s' cannot be used as an identifier as it is a keyword.", keyword);
+		let mut self_ = ReservedKeywordValidator {
+			base: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator::new(),
+			keyword: null,
+			error: null,
+		};
+
+		self_.keyword = keyword;
+		self_.error = crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("'%s' cannot be used as an identifier as it is a keyword.", keyword);
+		self_
 	}
 }
 

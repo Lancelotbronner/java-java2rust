@@ -2468,6 +2468,9 @@ impl SystemProperties {
 		return ClassUtils::get_name(clazz, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, simple_key) + "." + key;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::system_properties::SystemProperties {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::system_properties::SystemProperties {
+		let mut self_ = SystemProperties;
+	// empty
+		self_
 	}
 }

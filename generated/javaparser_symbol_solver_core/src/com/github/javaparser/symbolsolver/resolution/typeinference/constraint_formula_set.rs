@@ -20,7 +20,12 @@ impl ConstraintFormulaSet {
 	}
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula_set::ConstraintFormulaSet {
-		self.constraint_formulas = LinkedList::new();
+		let mut self_ = ConstraintFormulaSet {
+			constraint_formulas: null,
+		};
+
+		self_.constraint_formulas = LinkedList::new();
+		self_
 	}
 
 	/// Takes a compatibility assertion about an expression or type, called a constraint formula, and reduces it to a

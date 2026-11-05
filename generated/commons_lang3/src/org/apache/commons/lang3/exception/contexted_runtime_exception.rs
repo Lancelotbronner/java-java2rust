@@ -69,30 +69,56 @@ impl ContextedRuntimeException {
 	const serialVersionUID: i64 = 20110706;
 
 	pub fn new() -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
-		self.exception_context = DefaultExceptionContext::new();
+		let mut self_ = ContextedRuntimeException {
+			base: java::lang::RuntimeException::new(),
+			exception_context: null,
+		};
+
+		self_.exception_context = DefaultExceptionContext::new();
+		self_
 	}
 
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
-		RuntimeException::new(message);
-		self.exception_context = DefaultExceptionContext::new();
+		let mut self_ = ContextedRuntimeException {
+			base: RuntimeException::new(message),
+			exception_context: null,
+		};
+
+		self_.exception_context = DefaultExceptionContext::new();
+		self_
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
-		RuntimeException::new(message, cause);
-		self.exception_context = DefaultExceptionContext::new();
+		let mut self_ = ContextedRuntimeException {
+			base: RuntimeException::new(message, cause),
+			exception_context: null,
+		};
+
+		self_.exception_context = DefaultExceptionContext::new();
+		self_
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable, context: &mut crate::org::apache::commons::lang3::exception::exception_context::ExceptionContext) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
-		RuntimeException::new(message, cause);
+		let mut self_ = ContextedRuntimeException {
+			base: RuntimeException::new(message, cause),
+			exception_context: null,
+		};
+
 		if context == null {
 			context = DefaultExceptionContext::new();
 		}
-		self.exception_context = context;
+		self_.exception_context = context;
+		self_
 	}
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::contexted_runtime_exception::ContextedRuntimeException {
-		RuntimeException::new(cause);
-		self.exception_context = DefaultExceptionContext::new();
+		let mut self_ = ContextedRuntimeException {
+			base: RuntimeException::new(cause),
+			exception_context: null,
+		};
+
+		self_.exception_context = DefaultExceptionContext::new();
+		self_
 	}
 
 	/// Adds information helpful to a developer in diagnosing and correcting the problem.

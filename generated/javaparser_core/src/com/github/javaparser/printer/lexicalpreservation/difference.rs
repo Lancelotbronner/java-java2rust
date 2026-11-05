@@ -25,22 +25,34 @@ pub struct Difference {
 	node: crate::com::github::javaparser::ast::node::Node,
 	diff_elements: java::util::List,
 	original_elements: java::util::List,
-	original_index: i32 = 0,
-	diff_index: i32 = 0,
+	original_index: i32,
+	diff_index: i32,
 	indentation: java::util::List,
-	added_indentation: bool = false,
+	added_indentation: bool,
 }
 
 impl Difference {
 	fn new(diff_elements: &java::util::List, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, node: &crate::com::github::javaparser::ast::node::Node) /* thrown(java.lang.NullPointerException) */ -> crate::com::github::javaparser::printer::lexicalpreservation::difference::Difference {
+		let mut self_ = Difference {
+			node_text: null,
+			node: null,
+			diff_elements: null,
+			original_elements: null,
+			original_index: 0,
+			diff_index: 0,
+			indentation: null,
+			added_indentation: false,
+		};
+
 		if node_text == null {
 			return Err(NullPointerException::new("nodeText can not be null"));
 		}
-		self.nodeText = node_text;
-		self.node = node;
-		self.diffElements = diff_elements;
-		self.originalElements = node_text.get_elements();
-		self.indentation = LexicalPreservingPrinter::find_indentation(node);
+		self_.nodeText = node_text;
+		self_.node = node;
+		self_.diffElements = diff_elements;
+		self_.originalElements = node_text.get_elements();
+		self_.indentation = LexicalPreservingPrinter::find_indentation(node);
+		self_
 	}
 
 	/*
@@ -928,11 +940,18 @@ struct EnforcingIndentationContext {
 
 impl EnforcingIndentationContext {
 	pub fn new(start: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::difference::EnforcingIndentationContext {
-		EnforcingIndentationContext::new(start, 0);
+		let mut self_ = EnforcingIndentationContext::new(start, 0);
+		self_
 	}
 
 	pub fn new(start: i32, extra_characters: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::difference::EnforcingIndentationContext {
-		self.start = start;
-		self.extraCharacters = extra_characters;
+		let mut self_ = EnforcingIndentationContext {
+			start: 0,
+			extra_characters: 0,
+		};
+
+		self_.start = start;
+		self_.extraCharacters = extra_characters;
+		self_
 	}
 }

@@ -138,12 +138,21 @@ impl UnicodeEscaper {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::translate::unicode_escaper::UnicodeEscaper {
-		UnicodeEscaper::new(0, Integer::MAX_VALUE, true);
+		let mut self_ = UnicodeEscaper::new(0, Integer::MAX_VALUE, true);
+		self_
 	}
 
 	fn new(below: i32, above: i32, between: bool) -> crate::org::apache::commons::lang3::text::translate::unicode_escaper::UnicodeEscaper {
-		self.below = below;
-		self.above = above;
-		self.between = between;
+		let mut self_ = UnicodeEscaper {
+			base: crate::org::apache::commons::lang3::text::translate::code_point_translator::CodePointTranslator::new(),
+			below: 0,
+			above: 0,
+			between: false,
+		};
+
+		self_.below = below;
+		self_.above = above;
+		self_.between = between;
+		self_
 	}
 }

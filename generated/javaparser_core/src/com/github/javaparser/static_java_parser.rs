@@ -407,7 +407,10 @@ impl StaticJavaParser {
 		return Err(ParseProblemException::new(&result.get_problems()));
 	}
 
-	fn new() -> crate::com::github::javaparser::static_java_parser::StaticJavaParser {}
+	fn new() -> crate::com::github::javaparser::static_java_parser::StaticJavaParser {
+		let mut self_ = StaticJavaParser;
+		self_
+	}
 }
 
 static localConfiguration: java::lang::ThreadLocal = ThreadLocal::withInitial(ParserConfiguration::new);

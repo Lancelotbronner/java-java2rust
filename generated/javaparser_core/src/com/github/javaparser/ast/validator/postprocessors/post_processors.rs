@@ -13,7 +13,12 @@ pub struct PostProcessors {
 
 impl PostProcessors {
 	pub fn new(post_processors: &[crate::com::github::javaparser::processor::Processor]) -> crate::com::github::javaparser::ast::validator::postprocessors::post_processors::PostProcessors {
-		self.postProcessors.addAll(&Arrays::asList(post_processors));
+		let mut self_ = PostProcessors {
+			post_processors: null,
+		};
+
+		self_.postProcessors.addAll(&Arrays::asList(post_processors));
+		self_
 	}
 
 	pub fn get_post_processors(&self) -> java::util::List {

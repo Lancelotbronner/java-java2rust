@@ -15,7 +15,12 @@ impl CsmAttribute {
 	}
 
 	pub fn new(property: &ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_attribute::CsmAttribute {
-		self.property = property;
+		let mut self_ = CsmAttribute {
+			property: null,
+		};
+
+		self_.property = property;
+		self_
 	}
 
 	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {

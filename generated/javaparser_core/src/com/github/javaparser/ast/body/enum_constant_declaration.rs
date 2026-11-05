@@ -768,23 +768,33 @@ impl crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumC
 
 impl EnumConstantDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
-		EnumConstantDeclaration::new(null, NodeList::new(), SimpleName::new(), NodeList::new(), NodeList::new());
+		let mut self_ = EnumConstantDeclaration::new(null, NodeList::new(), SimpleName::new(), NodeList::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
-		EnumConstantDeclaration::new(null, NodeList::new(), SimpleName::new(name), NodeList::new(), NodeList::new());
+		let mut self_ = EnumConstantDeclaration::new(null, NodeList::new(), SimpleName::new(name), NodeList::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, arguments: &crate::com::github::javaparser::ast::node_list::NodeList, class_body: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
-		EnumConstantDeclaration::new(null, annotations, name, arguments, class_body);
+		let mut self_ = EnumConstantDeclaration::new(null, annotations, name, arguments, class_body);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, arguments: &crate::com::github::javaparser::ast::node_list::NodeList, class_body: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration {
-		BodyDeclaration::new(token_range, annotations);
-		self.set_name(name);
-		self.set_arguments(arguments);
-		self.set_class_body(class_body);
-		self.custom_initialization();
+		let mut self_ = EnumConstantDeclaration {
+			base: BodyDeclaration::new(token_range, annotations),
+			name: null,
+			arguments: null,
+			class_body: null,
+		};
+
+		self_.set_name(name);
+		self_.set_arguments(arguments);
+		self_.set_class_body(class_body);
+		self_.custom_initialization();
+		self_
 	}
 }
 

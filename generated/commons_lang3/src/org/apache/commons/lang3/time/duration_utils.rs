@@ -187,7 +187,10 @@ impl DurationUtils {
 		return ObjectUtils::get_if_null(duration, Duration::ZERO);
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::time::duration_utils::DurationUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::time::duration_utils::DurationUtils {
+		let mut self_ = DurationUtils;
+	// empty
+		self_
 	}
 }
 

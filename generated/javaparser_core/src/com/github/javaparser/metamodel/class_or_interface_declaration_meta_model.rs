@@ -20,6 +20,15 @@ pub struct ClassOrInterfaceDeclarationMetaModel {
 
 impl ClassOrInterfaceDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::class_or_interface_declaration_meta_model::ClassOrInterfaceDeclarationMetaModel {
-		TypeDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ClassOrInterfaceDeclaration>(), "ClassOrInterfaceDeclaration", "com.github.javaparser.ast.body", false, false);
+		let mut self_ = ClassOrInterfaceDeclarationMetaModel {
+			base: TypeDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ClassOrInterfaceDeclaration>(), "ClassOrInterfaceDeclaration", "com.github.javaparser.ast.body", false, false),
+			extended_types_property_meta_model: null,
+			implemented_types_property_meta_model: null,
+			is_compact_property_meta_model: null,
+			is_interface_property_meta_model: null,
+			permitted_types_property_meta_model: null,
+			type_parameters_property_meta_model: null,
+		};
+		self_
 	}
 }

@@ -904,17 +904,24 @@ impl crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr for 
 
 impl EnclosedExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
-		EnclosedExpr::new(null, StringLiteralExpr::new());
+		let mut self_ = EnclosedExpr::new(null, StringLiteralExpr::new());
+		self_
 	}
 
 	pub fn new(inner: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
-		EnclosedExpr::new(null, inner);
+		let mut self_ = EnclosedExpr::new(null, inner);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, inner: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
-		Expression::new(token_range);
-		self.set_inner(inner);
-		self.custom_initialization();
+		let mut self_ = EnclosedExpr {
+			base: Expression::new(token_range),
+			inner: null,
+		};
+
+		self_.set_inner(inner);
+		self_.custom_initialization();
+		self_
 	}
 }
 

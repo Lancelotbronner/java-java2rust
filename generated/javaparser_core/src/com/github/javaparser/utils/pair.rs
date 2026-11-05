@@ -11,8 +11,14 @@ pub struct Pair<A, B> {
 
 impl<A, B> Pair {
 	pub fn new(a: A, b: B) -> crate::com::github::javaparser::utils::pair::Pair {
-		self.a = a;
-		self.b = b;
+		let mut self_ = Pair {
+			a: null,
+			b: null,
+		};
+
+		self_.a = a;
+		self_.b = b;
+		self_
 	}
 
 	pub fn equals(&self, o: &java::lang::Object) -> bool {

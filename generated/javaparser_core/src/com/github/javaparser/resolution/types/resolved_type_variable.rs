@@ -12,7 +12,12 @@ pub struct ResolvedTypeVariable {
 
 impl ResolvedTypeVariable {
 	pub fn new(type_parameter: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> crate::com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable {
-		self.typeParameter = type_parameter;
+		let mut self_ = ResolvedTypeVariable {
+			type_parameter: null,
+		};
+
+		self_.typeParameter = type_parameter;
+		self_
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

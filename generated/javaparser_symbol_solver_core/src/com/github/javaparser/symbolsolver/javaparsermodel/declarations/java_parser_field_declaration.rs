@@ -20,15 +20,22 @@ pub struct JavaParserFieldDeclaration {
 
 impl JavaParserFieldDeclaration {
 	pub fn new(variable_declarator: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalStateException | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_field_declaration::JavaParserFieldDeclaration {
+		let mut self_ = JavaParserFieldDeclaration {
+			variable_declarator: null,
+			wrapped_node: null,
+			type_solver: null,
+		};
+
 		if type_solver == null {
 			return Err(IllegalArgumentException::new("typeSolver should not be null"));
 		}
-		self.variableDeclarator = variable_declarator;
-		self.typeSolver = type_solver;
+		self_.variableDeclarator = variable_declarator;
+		self_.typeSolver = type_solver;
 		if !(java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(variable_declarator))) {
 			return Err(IllegalStateException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(variable_declarator).getClass().getCanonicalName()));
 		}
-		self.wrappedNode = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(variable_declarator) as FieldDeclaration;
+		self_.wrappedNode = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(variable_declarator) as FieldDeclaration;
+		self_
 	}
 
 	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {

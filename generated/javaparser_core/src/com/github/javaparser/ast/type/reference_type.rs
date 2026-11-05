@@ -667,16 +667,22 @@ impl crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType 
 
 impl ReferenceType {
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType {
-		ReferenceType::new(null, NodeList::new());
+		let mut self_ = ReferenceType::new(null, NodeList::new());
+		self_
 	}
 
 	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType {
-		ReferenceType::new(null, annotations);
+		let mut self_ = ReferenceType::new(null, annotations);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType {
-		Type::new(token_range, annotations);
-		self.custom_initialization();
+		let mut self_ = ReferenceType {
+			base: Type::new(token_range, annotations),
+		};
+
+		self_.custom_initialization();
+		self_
 	}
 }
 

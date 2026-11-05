@@ -13,7 +13,12 @@ impl CsmSingleReference {
 	}
 
 	pub fn new(property: &ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_single_reference::CsmSingleReference {
-		self.property = property;
+		let mut self_ = CsmSingleReference {
+			property: null,
+		};
+
+		self_.property = property;
+		self_
 	}
 
 	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {

@@ -952,20 +952,27 @@ impl IntegerLiteralExpr {
 	pub const MAX_31_BIT_UNSIGNED_VALUE_AS_LONG: i64 = 2147483648;
 
 	pub fn new() -> crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr {
-		IntegerLiteralExpr::new(null, "0");
+		let mut self_ = IntegerLiteralExpr::new(null, "0");
+		self_
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr {
-		IntegerLiteralExpr::new(null, value);
+		let mut self_ = IntegerLiteralExpr::new(null, value);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr {
-		LiteralStringValueExpr::new(token_range, value);
-		self.custom_initialization();
+		let mut self_ = IntegerLiteralExpr {
+			base: LiteralStringValueExpr::new(token_range, value),
+		};
+
+		self_.custom_initialization();
+		self_
 	}
 
 	pub fn new(value: i32) -> crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr {
-		IntegerLiteralExpr::new(null, &String::valueOf(value));
+		let mut self_ = IntegerLiteralExpr::new(null, &String::valueOf(value));
+		self_
 	}
 }
 

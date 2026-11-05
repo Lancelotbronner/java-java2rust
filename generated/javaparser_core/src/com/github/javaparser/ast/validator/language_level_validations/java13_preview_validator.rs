@@ -6,12 +6,15 @@ pub struct Java13PreviewValidator {
 
 impl Java13PreviewValidator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java13_preview_validator::Java13PreviewValidator {
-		Java13Validator::new();
+		let mut self_ = Java13PreviewValidator {
+			base: Java13Validator::new(),
+		};
+
 		// Incubator
 		// No new incubator language features added within Java 13
 		// Preview
 		// Text Block Literals - first preview within Java 13 - https://openjdk.java.net/jeps/355
-		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_text_block_literal)?;
+		self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_text_block_literal)?;
 		// 2nd Preview
 		{
 			/* 
@@ -22,10 +25,11 @@ impl Java13PreviewValidator {
 	             *     <li>Yield keyword -- introduced within Java 13 preview.</li>
 	             * </ul>
 	             */ 
-			self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_switch_expressions)?;
-			self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.only_one_label_in_switch_case)?;
-			self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_yield)?;
+			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_switch_expressions)?;
+			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.only_one_label_in_switch_case)?;
+			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_yield)?;
 		}
+		self_
 	}
 }
 

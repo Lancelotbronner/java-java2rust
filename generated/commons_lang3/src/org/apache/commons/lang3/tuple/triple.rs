@@ -53,7 +53,10 @@ impl<L, M, R> Triple {
 		return ImmutableTriple::of_non_null(left, middle, right);
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::tuple::triple::Triple {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::tuple::triple::Triple {
+		let mut self_ = Triple;
+	// empty
+		self_
 	}
 
 	/// Compares the triple based on the left element, followed by the middle element,

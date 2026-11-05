@@ -342,7 +342,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::do
 
 impl DoStatementContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::stmt::do_stmt::DoStmt, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::do_statement_context::DoStatementContext {
-		StatementContext::new(wrapped_node, type_solver);
+		let mut self_ = DoStatementContext {
+			base: StatementContext::new(wrapped_node, type_solver),
+		};
+		self_
 	}
 }
 

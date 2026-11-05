@@ -100,7 +100,10 @@ impl ArchUtils {
 		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Processor::Arch::BIT_64, Processor::Type::X86), "x86_64", "amd64", "em64t", "universal")?;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::arch_utils::ArchUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::arch_utils::ArchUtils {
+		let mut self_ = ArchUtils;
+	// empty
+		self_
 	}
 }
 

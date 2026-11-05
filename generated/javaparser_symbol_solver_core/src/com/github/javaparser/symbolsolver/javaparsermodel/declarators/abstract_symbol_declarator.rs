@@ -10,8 +10,14 @@ pub struct AbstractSymbolDeclarator<N> {
 
 impl<N> AbstractSymbolDeclarator {
 	pub fn new(wrapped_node: N, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::abstract_symbol_declarator::AbstractSymbolDeclarator {
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
+		let mut self_ = AbstractSymbolDeclarator {
+			wrapped_node: null,
+			type_solver: null,
+		};
+
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_
 	}
 }
 

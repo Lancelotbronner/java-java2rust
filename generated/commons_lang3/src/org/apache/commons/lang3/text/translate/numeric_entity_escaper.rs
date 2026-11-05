@@ -105,12 +105,21 @@ impl NumericEntityEscaper {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::translate::numeric_entity_escaper::NumericEntityEscaper {
-		NumericEntityEscaper::new(0, Integer::MAX_VALUE, true);
+		let mut self_ = NumericEntityEscaper::new(0, Integer::MAX_VALUE, true);
+		self_
 	}
 
 	fn new(below: i32, above: i32, between: bool) -> crate::org::apache::commons::lang3::text::translate::numeric_entity_escaper::NumericEntityEscaper {
-		self.below = below;
-		self.above = above;
-		self.between = between;
+		let mut self_ = NumericEntityEscaper {
+			base: crate::org::apache::commons::lang3::text::translate::code_point_translator::CodePointTranslator::new(),
+			below: 0,
+			above: 0,
+			between: false,
+		};
+
+		self_.below = below;
+		self_.above = above;
+		self_.between = between;
+		self_
 	}
 }

@@ -57,14 +57,22 @@ impl CharRange {
 	}
 
 	fn new(mut start: u16, mut end: u16, negated: bool) -> crate::org::apache::commons::lang3::char_range::CharRange {
+		let mut self_ = CharRange {
+			start: 0,
+			end: 0,
+			negated: false,
+			i_to_string: null,
+		};
+
 		if start > end {
 			/* final */ let temp: char = start;
 			start = end;
 			end = temp;
 		}
-		self.start = start;
-		self.end = end;
-		self.negated = negated;
+		self_.start = start;
+		self_.end = end;
+		self_.negated = negated;
+		self_
 	}
 
 	// Contains
@@ -180,22 +188,29 @@ struct CharacterIterator {
 
 impl CharacterIterator {
 	fn new(r: &crate::org::apache::commons::lang3::char_range::CharRange) -> crate::org::apache::commons::lang3::char_range::CharacterIterator {
-		self.range = r;
-		self.has_next = true;
-		if self.range.negated {
-			if self.range.start == 0 {
-				if self.range.end == Character::MAX_VALUE {
+		let mut self_ = CharacterIterator {
+			current: 0,
+			range: null,
+			has_next: false,
+		};
+
+		self_.range = r;
+		self_.has_next = true;
+		if self_.range.negated {
+			if self_.range.start == 0 {
+				if self_.range.end == Character::MAX_VALUE {
 					// This range is an empty set
-					self.has_next = false;
+					self_.has_next = false;
 				} else {
-					self.current = (self.range.end + 1) as char;
+					self_.current = (self_.range.end + 1) as char;
 				}
 			} else {
-				self.current = 0;
+				self_.current = 0;
 			}
 		} else {
-			self.current = self.range.start;
+			self_.current = self_.range.start;
 		}
+		self_
 	}
 
 	/// Has the iterator not reached the end character yet?

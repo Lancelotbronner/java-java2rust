@@ -108,14 +108,22 @@ impl crate::org::apache::commons::lang3::text::translate::lookup_translator::Loo
 
 impl LookupTranslator {
 	pub fn new(lookup: &[&[java::lang::CharSequence]]) -> crate::org::apache::commons::lang3::text::translate::lookup_translator::LookupTranslator {
-		self.lookup_map = HashMap::new();
-		self.prefix_set = HashSet::new();
+		let mut self_ = LookupTranslator {
+			base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::new(),
+			lookup_map: null,
+			prefix_set: null,
+			shortest: 0,
+			longest: 0,
+		};
+
+		self_.lookup_map = HashMap::new();
+		self_.prefix_set = HashSet::new();
 		let mut tmp_shortest: i32 = Integer::MAX_VALUE;
 		let mut tmp_longest: i32 = 0;
 		if lookup != null {
 			for /* final */ seq in lookup {
-				self.lookupMap.put(&seq[0].toString(), &seq[1].toString());
-				self.prefixSet.add(&seq[0].charAt(0));
+				self_.lookupMap.put(&seq[0].toString(), &seq[1].toString());
+				self_.prefixSet.add(&seq[0].charAt(0));
 				/* final */ let sz: i32 = seq[0].length();
 				if sz < tmp_shortest {
 					tmp_shortest = sz;
@@ -125,7 +133,8 @@ impl LookupTranslator {
 				}
 			}
 		}
-		self.shortest = tmp_shortest;
-		self.longest = tmp_longest;
+		self_.shortest = tmp_shortest;
+		self_.longest = tmp_longest;
+		self_
 	}
 }

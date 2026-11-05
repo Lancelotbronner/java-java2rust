@@ -18,18 +18,42 @@ pub struct MutableInt {
 impl MutableInt {
 	const serialVersionUID: i64 = 512176391864;
 
-	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt {}
+	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt {
+		let mut self_ = MutableInt {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+		self_
+	}
 
 	pub fn new(value: i32) -> crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt {
-		self.value = value;
+		let mut self_ = MutableInt {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = value;
+		self_
 	}
 
 	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt {
-		self.value = value.intValue();
+		let mut self_ = MutableInt {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = value.intValue();
+		self_
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt {
-		self.value = Integer::parseInt(value);
+		let mut self_ = MutableInt {
+			base: java::lang::Number::new(),
+			value: 0,
+		};
+
+		self_.value = Integer::parseInt(value);
+		self_
 	}
 
 	/// Adds a value to the value of this instance.

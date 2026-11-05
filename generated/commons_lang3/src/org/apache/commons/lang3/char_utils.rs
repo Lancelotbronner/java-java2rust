@@ -378,7 +378,10 @@ impl CharUtils {
 		return if ch != null { crate::org::apache::commons::lang3::char_utils::CharUtils::unicode_escaped(&ch.charValue()) } else { null };
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::char_utils::CharUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::char_utils::CharUtils {
+		let mut self_ = CharUtils;
+	// empty
+		self_
 	}
 }
 

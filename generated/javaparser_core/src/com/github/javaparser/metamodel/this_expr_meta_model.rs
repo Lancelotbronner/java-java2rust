@@ -15,6 +15,10 @@ pub struct ThisExprMetaModel {
 
 impl ThisExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::this_expr_meta_model::ThisExprMetaModel {
-		ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ThisExpr>(), "ThisExpr", "com.github.javaparser.ast.expr", false, false);
+		let mut self_ = ThisExprMetaModel {
+			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ThisExpr>(), "ThisExpr", "com.github.javaparser.ast.expr", false, false),
+			type_name_property_meta_model: null,
+		};
+		self_
 	}
 }

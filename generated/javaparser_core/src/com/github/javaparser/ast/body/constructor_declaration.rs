@@ -877,29 +877,39 @@ impl crate::com::github::javaparser::ast::body::constructor_declaration::Constru
 
 impl ConstructorDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
-		ConstructorDeclaration::new(null, NodeList::new(), NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new(), NodeList::new(), BlockStmt::new(), null);
+		let mut self_ = ConstructorDeclaration::new(null, NodeList::new(), NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new(), NodeList::new(), BlockStmt::new(), null);
+		self_
 	}
 
 	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
-		ConstructorDeclaration::new(null, NodeList::new(Modifier::new()), NodeList::new(), NodeList::new(), SimpleName::new(name), NodeList::new(), NodeList::new(), BlockStmt::new(), null);
+		let mut self_ = ConstructorDeclaration::new(null, NodeList::new(Modifier::new()), NodeList::new(), NodeList::new(), SimpleName::new(name), NodeList::new(), NodeList::new(), BlockStmt::new(), null);
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
-		ConstructorDeclaration::new(null, modifiers, NodeList::new(), NodeList::new(), SimpleName::new(name), NodeList::new(), NodeList::new(), BlockStmt::new(), null);
+		let mut self_ = ConstructorDeclaration::new(null, modifiers, NodeList::new(), NodeList::new(), SimpleName::new(name), NodeList::new(), NodeList::new(), BlockStmt::new(), null);
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
-		ConstructorDeclaration::new(null, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, body, null);
+		let mut self_ = ConstructorDeclaration::new(null, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, body, null);
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
-		ConstructorDeclaration::new(null, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, body, receiver_parameter);
+		let mut self_ = ConstructorDeclaration::new(null, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, body, receiver_parameter);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration {
-		CallableDeclaration::new(token_range, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, receiver_parameter);
-		self.set_body(body);
-		self.custom_initialization();
+		let mut self_ = ConstructorDeclaration {
+			base: CallableDeclaration::new(token_range, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, receiver_parameter),
+			body: null,
+		};
+
+		self_.set_body(body);
+		self_.custom_initialization();
+		self_
 	}
 }
 

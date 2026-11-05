@@ -879,13 +879,19 @@ impl crate::com::github::javaparser::ast::expr::literal_string_value_expr::Liter
 
 impl LiteralStringValueExpr {
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr {
-		LiteralStringValueExpr::new(null, value);
+		let mut self_ = LiteralStringValueExpr::new(null, value);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr {
-		LiteralExpr::new(token_range);
-		self.set_value(value);
-		self.custom_initialization();
+		let mut self_ = LiteralStringValueExpr {
+			base: LiteralExpr::new(token_range),
+			value: null,
+		};
+
+		self_.set_value(value);
+		self_.custom_initialization();
+		self_
 	}
 }
 

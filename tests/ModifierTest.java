@@ -38,7 +38,12 @@ public class ModifierTest {
 				
 				impl A {
 					pub fn new(x: i32) -> crate::A {
-						self.x = x;
+						let mut self_ = A {
+							x: 0,
+						};
+				
+						self_.x = x;
+						self_
 					}
 				
 					pub fn m(&self, y: i32) -> i32 {

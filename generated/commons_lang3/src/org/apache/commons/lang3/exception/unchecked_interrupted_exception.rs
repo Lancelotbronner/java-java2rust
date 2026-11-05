@@ -8,7 +8,10 @@ impl UncheckedInterruptedException {
 	const serialVersionUID: i64 = 1;
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::unchecked_interrupted_exception::UncheckedInterruptedException {
-		UncheckedException::new(cause);
+		let mut self_ = UncheckedInterruptedException {
+			base: UncheckedException::new(cause),
+		};
+		self_
 	}
 }
 

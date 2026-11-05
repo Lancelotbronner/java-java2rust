@@ -23,23 +23,35 @@ impl CsmToken {
 	}
 
 	pub fn new(token_type: i32) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken {
-		self.tokenType = token_type;
-		self.content = GeneratedJavaParserConstants.tokenImage[token_type];
-		if self.content.startsWith("\"") {
-			self.content = self.content.substring(1, self.content.length() - 1);
+		let mut self_ = CsmToken {
+			token_type: 0,
+			content: null,
+		};
+
+		self_.tokenType = token_type;
+		self_.content = GeneratedJavaParserConstants.tokenImage[token_type];
+		if self_.content.startsWith("\"") {
+			self_.content = self_.content.substring(1, self_.content.length() - 1);
 		}
 		// and "placeholder" values ({@code <SPACE>}) with their textual counterparts
 		if crate::com::github::javaparser::token_types::TokenTypes::is_end_of_line_token(token_type) {
 			// Use the unescaped version
-			self.content = LineSeparator::lookup_escaped(self.content).get().as_raw_string();
+			self_.content = LineSeparator::lookup_escaped(self_.content).get().as_raw_string();
 		} else if crate::com::github::javaparser::token_types::TokenTypes::is_whitespace_but_not_end_of_line(token_type) {
-			self.content = " ";
+			self_.content = " ";
 		}
+		self_
 	}
 
 	pub fn new(token_type: i32, content: &java::lang::String) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken {
-		self.tokenType = token_type;
-		self.content = content;
+		let mut self_ = CsmToken {
+			token_type: 0,
+			content: null,
+		};
+
+		self_.tokenType = token_type;
+		self_.content = content;
+		self_
 	}
 
 	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) {

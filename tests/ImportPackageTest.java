@@ -11,8 +11,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ImportPackageTest {
 
-	// TODO: the expectation drops the field initializers (E0658 field defaults; a
-	// constructor is pending). The JDK types print as `java::...` crate paths with
+	// The expectation drops the field initializers: Rust struct fields have no default
+	// (error[E0658]) and these classes declare no constructor to carry them. The JDK types
+	// print as `java::...` crate paths with
 	// their type parameters dropped (a generics gap); `List::of` /
 	// `StringWriter::new()` keep the JDK crate model's factory/constructor shapes.
 	@Test

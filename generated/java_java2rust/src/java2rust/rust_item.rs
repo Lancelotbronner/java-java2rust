@@ -24,12 +24,26 @@ pub struct RustItem {
 
 impl RustItem {
 	pub fn new(name: &java::lang::String, module: &crate::java2rust::rust_package::RustPackage, visibility: &/* Java */ java2rust::RustVisibility /**/, java: &javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration, anon: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> crate::java2rust::rust_item::RustItem {
-		self.name = name;
-		self.module = module;
-		self.visibility = visibility;
-		self.java = java;
-		self.anon = anon;
-		self.resolved = resolved;
+		let mut self_ = RustItem {
+			name: null,
+			module: null,
+			visibility: null,
+			java: null,
+			anon: null,
+			resolved: null,
+			info: null,
+			methods: null,
+			fields: null,
+			statics: null,
+		};
+
+		self_.name = name;
+		self_.module = module;
+		self_.visibility = visibility;
+		self_.java = java;
+		self_.anon = anon;
+		self_.resolved = resolved;
+		self_
 	}
 
 	/// /// Phase 1: this item’s statics, methods and fields.

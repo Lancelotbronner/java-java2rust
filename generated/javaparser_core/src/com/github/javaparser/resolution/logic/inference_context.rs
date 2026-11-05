@@ -9,7 +9,7 @@ use java::util::stream::Stream;
 
 /// @author Federico Tomassetti
 pub struct InferenceContext {
-	next_inference_variable_id: i32 = 0,
+	next_inference_variable_id: i32,
 	type_solver: crate::com::github::javaparser::resolution::type_solver::TypeSolver,
 	inference_variable_types: java::util::List,
 	inference_variable_type_map: java::util::Map,
@@ -17,7 +17,15 @@ pub struct InferenceContext {
 
 impl InferenceContext {
 	pub fn new(type_solver: &crate::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::resolution::logic::inference_context::InferenceContext {
-		self.typeSolver = type_solver;
+		let mut self_ = InferenceContext {
+			next_inference_variable_id: 0,
+			type_solver: null,
+			inference_variable_types: null,
+			inference_variable_type_map: null,
+		};
+
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	fn inference_variable_type_for_tp(&mut self, tp: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> crate::com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType {

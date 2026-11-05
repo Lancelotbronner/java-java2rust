@@ -5,9 +5,13 @@ pub struct Java1_4Validator {
 
 impl Java1_4Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java1_4_validator::Java1_4Validator {
-		Java1_3Validator::new();
-		self.remove(self.base.base.base.base.no_assert_keyword)?;
-		self.add(self.base.base.base.base.no_assert_identifer);
+		let mut self_ = Java1_4Validator {
+			base: Java1_3Validator::new(),
+		};
+
+		self_.remove(self_.base.base.base.base.no_assert_keyword)?;
+		self_.add(self_.base.base.base.base.no_assert_identifer);
+		self_
 	}
 }
 

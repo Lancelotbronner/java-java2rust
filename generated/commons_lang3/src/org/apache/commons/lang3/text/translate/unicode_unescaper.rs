@@ -127,6 +127,11 @@ impl crate::org::apache::commons::lang3::text::translate::unicode_unescaper::Uni
 }
 
 impl UnicodeUnescaper {
-	pub fn new() -> crate::org::apache::commons::lang3::text::translate::unicode_unescaper::UnicodeUnescaper {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::text::translate::unicode_unescaper::UnicodeUnescaper {
+		let mut self_ = UnicodeUnescaper {
+			base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::new(),
+		};
+	// empty
+		self_
 	}
 }

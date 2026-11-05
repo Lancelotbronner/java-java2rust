@@ -100,10 +100,10 @@ pub struct Node {
 	parent_node: crate::com::github::javaparser::ast::node::Node,
 	child_nodes: java::util::ArrayList,
 	orphan_comments: java::util::ArrayList,
-	data: java::util::IdentityHashMap = null,
+	data: java::util::IdentityHashMap,
 	comment: crate::com::github::javaparser::ast::comments::comment::Comment,
 	observers: java::util::ArrayList,
-	parsed: Parsedness = Parsedness::Parsed,
+	parsed: Parsedness,
 }
 
 impl Node {
@@ -114,7 +114,20 @@ impl Node {
 	pub const ABSOLUTE_END_LINE: i32 = crate::com::github::javaparser::position::Position::ABSOLUTE_END_LINE;
 
 	fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::node::Node {
-		self.set_token_range(token_range);
+		let mut self_ = Node {
+			range: null,
+			token_range: null,
+			parent_node: null,
+			child_nodes: null,
+			orphan_comments: null,
+			data: null,
+			comment: null,
+			observers: null,
+			parsed: Parsedness::Parsed,
+		};
+
+		self_.set_token_range(token_range);
+		self_
 	}
 
 	/// Called in every constructor for node specific code.
@@ -882,7 +895,12 @@ pub struct BreadthFirstIterator {
 
 impl BreadthFirstIterator {
 	pub fn new(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::BreadthFirstIterator {
-		self.queue.add(node);
+		let mut self_ = BreadthFirstIterator {
+			queue: null,
+		};
+
+		self_.queue.add(node);
+		self_
 	}
 
 	pub fn has_next(&self) -> bool {
@@ -905,7 +923,12 @@ pub struct DirectChildrenIterator {
 
 impl DirectChildrenIterator {
 	pub fn new(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::DirectChildrenIterator {
-		self.children_iterator = node.get_child_nodes().iterator();
+		let mut self_ = DirectChildrenIterator {
+			children_iterator: null,
+		};
+
+		self_.children_iterator = node.get_child_nodes().iterator();
+		self_
 	}
 
 	pub fn has_next(&self) -> bool {
@@ -927,7 +950,12 @@ pub struct ParentsVisitor {
 
 impl ParentsVisitor {
 	pub fn new(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::ParentsVisitor {
-		self.node = node;
+		let mut self_ = ParentsVisitor {
+			node: null,
+		};
+
+		self_.node = node;
+		self_
 	}
 
 	pub fn has_next(&self) -> bool {
@@ -950,7 +978,12 @@ pub struct PreOrderIterator {
 
 impl PreOrderIterator {
 	pub fn new(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::PreOrderIterator {
-		self.stack.add(node);
+		let mut self_ = PreOrderIterator {
+			stack: null,
+		};
+
+		self_.stack.add(node);
+		self_
 	}
 
 	pub fn has_next(&self) -> bool {
@@ -981,7 +1014,12 @@ pub struct PostOrderIterator {
 
 impl PostOrderIterator {
 	pub fn new(root: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::PostOrderIterator {
-		self.stack.push(Level::new(&Collections::singletonList(root)));
+		let mut self_ = PostOrderIterator {
+			stack: null,
+		};
+
+		self_.stack.push(Level::new(&Collections::singletonList(root)));
+		self_
 	}
 
 	pub fn has_next(&self) -> bool {
@@ -1027,13 +1065,20 @@ impl java::util::Iterator for PostOrderIterator {}
 /// has been expanded, i.e., if its children have been processed.
 struct Level {
 	nodes: java::util::List,
-	index: i32 = 0,
-	expanded: bool = false,
+	index: i32,
+	expanded: bool,
 }
 
 impl Level {
 	pub fn new(nodes: &java::util::List) -> crate::com::github::javaparser::ast::node::Level {
-		self.nodes = nodes;
+		let mut self_ = Level {
+			nodes: null,
+			index: 0,
+			expanded: false,
+		};
+
+		self_.nodes = nodes;
+		self_
 	}
 
 	/// Returns {@code true} if the last node was reached.

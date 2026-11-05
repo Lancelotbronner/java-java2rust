@@ -2,20 +2,28 @@
 pub struct Indentation {
 	r#type: IndentType,
 	size: i32,
-	formatted_indentation: java::lang::String = "",
+	formatted_indentation: java::lang::String,
 }
 
 impl Indentation {
 	const DEFAULT_SIZE: i32 = 4;
 
 	pub fn new(r#type: &IndentType, size: i32) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
-		self.type = r#type;
-		self.size = size;
-		self.format();
+		let mut self_ = Indentation {
+			r#type: null,
+			size: 0,
+			formatted_indentation: "",
+		};
+
+		self_.type = r#type;
+		self_.size = size;
+		self_.format();
+		self_
 	}
 
 	pub fn new(r#type: &IndentType) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
-		Indentation::new(r#type, self.DEFAULT_SIZE);
+		let mut self_ = Indentation::new(r#type, self_.DEFAULT_SIZE);
+		self_
 	}
 
 	/*

@@ -307,7 +307,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::co
 
 impl ConditionalExprContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::conditional_expr_context::ConditionalExprContext {
-		ExpressionContext::new(wrapped_node, type_solver);
+		let mut self_ = ConditionalExprContext {
+			base: ExpressionContext::new(wrapped_node, type_solver),
+		};
+		self_
 	}
 }
 

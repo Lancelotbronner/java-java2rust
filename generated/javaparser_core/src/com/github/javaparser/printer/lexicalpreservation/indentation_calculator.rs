@@ -18,7 +18,10 @@ pub struct IndentationCalculator;
 
 impl IndentationCalculator {
 	fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::printer::lexicalpreservation::indentation_calculator::IndentationCalculator {
+		let mut self_ = IndentationCalculator;
+
 		return Err(AssertionError::new("IndentationCalculator is a utility class and should not be instantiated"));
+		self_
 	}
 
 	/// Computes the indentation that should be used based on the elements preceding
@@ -237,8 +240,14 @@ pub struct EnforcingContext {
 
 impl EnforcingContext {
 	pub fn new(start_index: i32, extra_characters: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::indentation_calculator::EnforcingContext {
-		self.startIndex = start_index;
-		self.extraCharacters = extra_characters;
+		let mut self_ = EnforcingContext {
+			start_index: 0,
+			extra_characters: 0,
+		};
+
+		self_.startIndex = start_index;
+		self_.extraCharacters = extra_characters;
+		self_
 	}
 
 	/// Returns the starting index of the whitespace sequence to potentially remove.

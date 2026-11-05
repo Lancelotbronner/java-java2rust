@@ -43,7 +43,10 @@ impl ClassLoaderUtils {
 		return if class_loader != null { class_loader + Arrays::toString(&class_loader.getURLs()) } else { "null" };
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::class_loader_utils::ClassLoaderUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::class_loader_utils::ClassLoaderUtils {
+		let mut self_ = ClassLoaderUtils;
+	// empty
+		self_
 	}
 }
 

@@ -12,10 +12,17 @@ pub struct Problem {
 
 impl Problem {
 	pub fn new(message: &java::lang::String, location: &crate::com::github::javaparser::token_range::TokenRange, cause: &java::lang::Throwable) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::problem::Problem {
+		let mut self_ = Problem {
+			message: null,
+			location: null,
+			cause: null,
+		};
+
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(message)?;
-		self.message = message;
-		self.location = location;
-		self.cause = cause;
+		self_.message = message;
+		self_.location = location;
+		self_.cause = cause;
+		self_
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

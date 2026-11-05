@@ -12,9 +12,16 @@ pub struct ReflectionPatternDeclaration {
 
 impl ReflectionPatternDeclaration {
 	pub fn new(r#type: &java::lang::Class, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, name: &java::lang::String) -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_pattern_declaration::ReflectionPatternDeclaration {
-		self.type = r#type;
-		self.typeSolver = type_solver;
-		self.name = name;
+		let mut self_ = ReflectionPatternDeclaration {
+			r#type: null,
+			type_solver: null,
+			name: null,
+		};
+
+		self_.type = r#type;
+		self_.typeSolver = type_solver;
+		self_.name = name;
+		self_
 	}
 
 	pub fn get_name(&self) -> java::lang::String {

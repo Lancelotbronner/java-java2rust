@@ -811,24 +811,35 @@ impl crate::com::github::javaparser::ast::body::annotation_member_declaration::A
 
 impl AnnotationMemberDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
-		AnnotationMemberDeclaration::new(null, NodeList::new(), NodeList::new(), ClassOrInterfaceType::new(), SimpleName::new(), null);
+		let mut self_ = AnnotationMemberDeclaration::new(null, NodeList::new(), NodeList::new(), ClassOrInterfaceType::new(), SimpleName::new(), null);
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String, default_value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
-		AnnotationMemberDeclaration::new(null, modifiers, NodeList::new(), r#type, SimpleName::new(name), default_value);
+		let mut self_ = AnnotationMemberDeclaration::new(null, modifiers, NodeList::new(), r#type, SimpleName::new(name), default_value);
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, default_value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
-		AnnotationMemberDeclaration::new(null, modifiers, annotations, r#type, name, default_value);
+		let mut self_ = AnnotationMemberDeclaration::new(null, modifiers, annotations, r#type, name, default_value);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, default_value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration {
-		BodyDeclaration::new(token_range, annotations);
-		self.set_modifiers(modifiers);
-		self.set_type(r#type);
-		self.set_name(name);
-		self.set_default_value(default_value);
-		self.custom_initialization();
+		let mut self_ = AnnotationMemberDeclaration {
+			base: BodyDeclaration::new(token_range, annotations),
+			modifiers: null,
+			r#type: null,
+			name: null,
+			default_value: null,
+		};
+
+		self_.set_modifiers(modifiers);
+		self_.set_type(r#type);
+		self_.set_name(name);
+		self_.set_default_value(default_value);
+		self_.custom_initialization();
+		self_
 	}
 }
 

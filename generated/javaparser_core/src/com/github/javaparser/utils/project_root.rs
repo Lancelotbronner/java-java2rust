@@ -19,12 +19,20 @@ pub struct ProjectRoot {
 
 impl ProjectRoot {
 	pub fn new(root: &java::nio::file::Path) -> crate::com::github::javaparser::utils::project_root::ProjectRoot {
-		ProjectRoot::new(root, ParserConfiguration::new());
+		let mut self_ = ProjectRoot::new(root, ParserConfiguration::new());
+		self_
 	}
 
 	pub fn new(root: &java::nio::file::Path, parser_configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::utils::project_root::ProjectRoot {
-		self.root = root;
-		self.parserConfiguration = parser_configuration;
+		let mut self_ = ProjectRoot {
+			root: null,
+			cache: null,
+			parser_configuration: null,
+		};
+
+		self_.root = root;
+		self_.parserConfiguration = parser_configuration;
+		self_
 	}
 
 	pub fn get_source_root(&self, source_root: &java::nio::file::Path) -> java::util::Optional {

@@ -14,6 +14,9 @@ pub struct StringLiteralExprMetaModel {
 
 impl StringLiteralExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::string_literal_expr_meta_model::StringLiteralExprMetaModel {
-		LiteralStringValueExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<StringLiteralExpr>(), "StringLiteralExpr", "com.github.javaparser.ast.expr", false, false);
+		let mut self_ = StringLiteralExprMetaModel {
+			base: LiteralStringValueExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<StringLiteralExpr>(), "StringLiteralExpr", "com.github.javaparser.ast.expr", false, false),
+		};
+		self_
 	}
 }

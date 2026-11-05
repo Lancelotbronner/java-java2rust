@@ -634,16 +634,22 @@ impl crate::com::github::javaparser::ast::comments::block_comment::BlockComment 
 
 impl BlockComment {
 	pub fn new() -> crate::com::github::javaparser::ast::comments::block_comment::BlockComment {
-		BlockComment::new(null, "empty");
+		let mut self_ = BlockComment::new(null, "empty");
+		self_
 	}
 
 	pub fn new(content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::block_comment::BlockComment {
-		BlockComment::new(null, content);
+		let mut self_ = BlockComment::new(null, content);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::block_comment::BlockComment {
-		Comment::new(token_range, content);
-		self.custom_initialization();
+		let mut self_ = BlockComment {
+			base: Comment::new(token_range, content),
+		};
+
+		self_.custom_initialization();
+		self_
 	}
 }
 

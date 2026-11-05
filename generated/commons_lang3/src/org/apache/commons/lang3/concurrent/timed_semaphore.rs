@@ -109,28 +109,45 @@ impl TimedSemaphore {
 	}
 
 	fn new(builder: &crate::org::apache::commons::lang3::concurrent::timed_semaphore::Builder) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
+		let mut self_ = TimedSemaphore {
+			executor_service: null,
+			period: 0,
+			unit: null,
+			own_executor: false,
+			task: null,
+			total_acquire_count: 0,
+			period_count: 0,
+			limit: 0,
+			acquire_count: 0,
+			last_calls_per_period: 0,
+			shutdown: false,
+		};
+
 		Validate::inclusive_between(1, Long::MAX_VALUE, builder.period, "Time period must be greater than 0.")?;
-		self.period = builder.period;
-		self.unit = builder.timeUnit;
+		self_.period = builder.period;
+		self_.unit = builder.timeUnit;
 		if builder.service != null {
-			self.executor_service = builder.service;
-			self.own_executor = false;
+			self_.executor_service = builder.service;
+			self_.own_executor = false;
 		} else {
-			/* final */ let stpe: ScheduledThreadPoolExecutor = ScheduledThreadPoolExecutor::new(self.THREAD_POOL_SIZE);
+			/* final */ let stpe: ScheduledThreadPoolExecutor = ScheduledThreadPoolExecutor::new(self_.THREAD_POOL_SIZE);
 			stpe.setContinueExistingPeriodicTasksAfterShutdownPolicy(false);
 			stpe.setExecuteExistingDelayedTasksAfterShutdownPolicy(false);
-			self.executor_service = stpe;
-			self.own_executor = true;
+			self_.executor_service = stpe;
+			self_.own_executor = true;
 		}
-		self.set_limit(builder.limit);
+		self_.set_limit(builder.limit);
+		self_
 	}
 
 	pub fn new(time_period: i64, time_unit: &java::util::concurrent::TimeUnit, limit: i32) -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
-		TimedSemaphore::new(null, time_period, time_unit, limit);
+		let mut self_ = TimedSemaphore::new(null, time_period, time_unit, limit);
+		self_
 	}
 
 	pub fn new(service: &java::util::concurrent::ScheduledExecutorService, time_period: i64, time_unit: &java::util::concurrent::TimeUnit, limit: i32) -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {
-		TimedSemaphore::new(&crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore::builder().set_service(service).set_period(time_period).set_time_unit(time_unit).set_limit(limit));
+		let mut self_ = TimedSemaphore::new(&crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore::builder().set_service(service).set_period(time_period).set_time_unit(time_unit).set_limit(limit));
+		self_
 	}
 
 	/// A future object representing the timer task.
@@ -304,7 +321,15 @@ pub struct Builder {
 }
 
 impl Builder {
-	pub fn new() -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::Builder {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::Builder {
+		let mut self_ = Builder {
+			service: null,
+			period: 0,
+			time_unit: null,
+			limit: 0,
+		};
+	// empty
+		self_
 	}
 
 	pub fn get(&self) -> crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore {

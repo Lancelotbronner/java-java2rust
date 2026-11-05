@@ -69,6 +69,12 @@ impl crate::org::apache::commons::lang3::text::translate::aggregate_translator::
 
 impl AggregateTranslator {
 	pub fn new(translators: &[crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> crate::org::apache::commons::lang3::text::translate::aggregate_translator::AggregateTranslator {
-		self.translators = ArrayUtils::clone(translators);
+		let mut self_ = AggregateTranslator {
+			base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::new(),
+			translators: null,
+		};
+
+		self_.translators = ArrayUtils::clone(translators);
+		self_
 	}
 }

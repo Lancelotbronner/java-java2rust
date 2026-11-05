@@ -188,21 +188,31 @@ impl crate::java2rust::method_info::MethodInfo for MethodInfo {
 
 impl MethodInfo {
 	pub fn new(item: &crate::java2rust::rust_item::RustItem, java: &javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) /* thrown(java.lang.IllegalArgumentException) */ -> crate::java2rust::method_info::MethodInfo {
-		FunctionInfo::new(item, &(if resolved == null { java.resolve() } else { resolved }).get_qualified_signature(), &Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&java.get_name_as_string())), &RustVisibility::r#pub(&java.is_public()), // D9: static methods are associated functions — no `&self`.
-		RustParams::new(if java.is_static() { null } else { crate::java2rust::rust_self::RustSelf::REF }, &java.get_parameters()));
-		self.java = java;
-		self.resolved = if resolved == null { java.resolve() } else { resolved };
+		let mut self_ = MethodInfo {
+			base: FunctionInfo::new(item, &(if resolved == null { java.resolve() } else { resolved }).get_qualified_signature(), &Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&java.get_name_as_string())), &RustVisibility::r#pub(&java.is_public()), // D9: static methods are associated functions — no `&self`.
+	RustParams::new(if java.is_static() { null } else { crate::java2rust::rust_self::RustSelf::REF }, &java.get_parameters())),
+			java: null,
+			resolved: null,
+			orphans: null,
+			attributes: null,
+			is_gen: false,
+			inline: null,
+		};
+
+		self_.java = java;
+		self_.resolved = if resolved == null { java.resolve() } else { resolved };
 		for a in java.get_annotations() {
 			let attr: String = crate::java2rust::method_info::MethodInfo::to_rust_attribute(a);
 			if attr != null {
-				self.attributes.add(attr);
+				self_.attributes.add(attr);
 			}
 		}
 		// and `mutateSelf()` is a no-op when `self` is null.
-		if self.attributes.contains("#[test]") {
-			self.base.params.self = null;
+		if self_.attributes.contains("#[test]") {
+			self_.base.params.self = null;
 		}
-		self.is_gen = java.get_body().isPresent() && !java.get_body().get().find_all(java::lang::class_of::<YieldStmt>())?.isEmpty();
+		self_.is_gen = java.get_body().isPresent() && !java.get_body().get().find_all(java::lang::class_of::<YieldStmt>())?.isEmpty();
+		self_
 	}
 
 	/// /// Maps a Java annotation to its Rust attribute; null if it has no Rust counterpart.

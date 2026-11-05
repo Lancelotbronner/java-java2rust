@@ -20,9 +20,16 @@ pub struct JavaParserConstructorDeclaration<N: javaparser_core::com::github::jav
 
 impl<N: javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration> JavaParserConstructorDeclaration {
 	fn new(declaring_type: N, wrapped_node: &javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_constructor_declaration::JavaParserConstructorDeclaration {
-		self.declaringType = declaring_type;
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
+		let mut self_ = JavaParserConstructorDeclaration {
+			declaring_type: null,
+			wrapped_node: null,
+			type_solver: null,
+		};
+
+		self_.declaringType = declaring_type;
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn declaring_type(&self) -> N {

@@ -161,8 +161,15 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 
 impl JavaParserTypeVariableDeclaration {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::r#type::type_parameter::TypeParameter, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_type_variable_declaration::JavaParserTypeVariableDeclaration {
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
+		let mut self_ = JavaParserTypeVariableDeclaration {
+			base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration::new(),
+			wrapped_node: null,
+			type_solver: null,
+		};
+
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_
 	}
 }
 

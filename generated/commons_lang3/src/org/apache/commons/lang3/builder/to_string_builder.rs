@@ -134,24 +134,33 @@ impl ToStringBuilder {
 	}
 
 	pub fn new(object: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
-		ToStringBuilder::new(object, null, null);
+		let mut self_ = ToStringBuilder::new(object, null, null);
+		self_
 	}
 
 	pub fn new(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
-		ToStringBuilder::new(object, style, null);
+		let mut self_ = ToStringBuilder::new(object, style, null);
+		self_
 	}
 
 	pub fn new(object: &java::lang::Object, style: &mut crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &mut java::lang::StringBuffer) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+		let mut self_ = ToStringBuilder {
+			buffer: null,
+			object: null,
+			style: null,
+		};
+
 		if style == null {
 			style = crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder::get_default_style();
 		}
 		if buffer == null {
 			buffer = StringBuffer::new(512);
 		}
-		self.buffer = buffer;
-		self.style = style;
-		self.object = object;
+		self_.buffer = buffer;
+		self_.style = style;
+		self_.object = object;
 		style.append_start(buffer, object);
+		self_
 	}
 
 	/// Append to the {@code toString} a {@code boolean}

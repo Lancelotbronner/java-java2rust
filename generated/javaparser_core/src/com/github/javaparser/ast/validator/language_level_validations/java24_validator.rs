@@ -7,7 +7,10 @@ pub struct Java24Validator {
 
 impl Java24Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java24_validator::Java24Validator {
-		Java23Validator::new();
+		let mut self_ = Java24Validator {
+			base: Java23Validator::new(),
+		};
+		self_
 	}
 }
 

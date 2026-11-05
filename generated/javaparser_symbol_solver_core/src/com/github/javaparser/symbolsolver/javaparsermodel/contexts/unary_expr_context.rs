@@ -7,7 +7,10 @@ pub struct UnaryExprContext {
 
 impl UnaryExprContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::unary_expr::UnaryExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::unary_expr_context::UnaryExprContext {
-		ExpressionContext::new(wrapped_node, type_solver);
+		let mut self_ = UnaryExprContext {
+			base: ExpressionContext::new(wrapped_node, type_solver),
+		};
+		self_
 	}
 }
 

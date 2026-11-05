@@ -14,15 +14,31 @@ pub struct LambdaArgumentTypePlaceholder {
 
 impl LambdaArgumentTypePlaceholder {
 	pub fn new(pos: i32) -> crate::com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder {
-		self.pos = pos;
-		self.parameterCount = Optional::empty();
-		self.bodyBlockHasExplicitNonVoidReturn = Optional::empty();
+		let mut self_ = LambdaArgumentTypePlaceholder {
+			pos: 0,
+			parameter_count: null,
+			body_block_has_explicit_non_void_return: null,
+			method: null,
+		};
+
+		self_.pos = pos;
+		self_.parameterCount = Optional::empty();
+		self_.bodyBlockHasExplicitNonVoidReturn = Optional::empty();
+		self_
 	}
 
 	pub fn new(pos: i32, parameter_count: i32, body_block_has_explicit_non_void_return: &java::util::Optional) -> crate::com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder {
-		self.pos = pos;
-		self.parameterCount = Optional::of(parameter_count);
-		self.bodyBlockHasExplicitNonVoidReturn = body_block_has_explicit_non_void_return;
+		let mut self_ = LambdaArgumentTypePlaceholder {
+			pos: 0,
+			parameter_count: null,
+			body_block_has_explicit_non_void_return: null,
+			method: null,
+		};
+
+		self_.pos = pos;
+		self_.parameterCount = Optional::of(parameter_count);
+		self_.bodyBlockHasExplicitNonVoidReturn = body_block_has_explicit_non_void_return;
+		self_
 	}
 
 	pub fn get_parameter_count(&self) -> java::util::Optional {

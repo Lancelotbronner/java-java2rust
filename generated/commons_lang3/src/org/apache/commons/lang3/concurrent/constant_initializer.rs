@@ -22,7 +22,12 @@ impl<T> ConstantInitializer {
 	const FMT_TO_STRING: java::lang::String = "ConstantInitializer@%d [ object = %s ]";
 
 	pub fn new(obj: T) -> crate::org::apache::commons::lang3::concurrent::constant_initializer::ConstantInitializer {
-		self.object = obj;
+		let mut self_ = ConstantInitializer {
+			object: null,
+		};
+
+		self_.object = obj;
+		self_
 	}
 
 	/// Compares this object with another one. This implementation returns

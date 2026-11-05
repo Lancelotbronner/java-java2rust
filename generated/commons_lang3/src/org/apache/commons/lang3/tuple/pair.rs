@@ -61,7 +61,10 @@ impl<L, R> Pair {
 		return ImmutablePair::of_non_null(left, right);
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::tuple::pair::Pair {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::tuple::pair::Pair {
+		let mut self_ = Pair;
+	// empty
+		self_
 	}
 
 	/// Accepts this key and value as arguments to the given consumer.

@@ -13,9 +13,21 @@ pub struct RustParam {
 
 impl RustParam {
 	pub fn new(java: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter) -> crate::java2rust::rust_param::RustParam {
-		self.java = java;
-		self.name = Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&java.get_name_as_string()));
-		self.is_var_args = java.is_var_args();
+		let mut self_ = RustParam {
+			java: null,
+			is_mutable: false,
+			name: null,
+			r#type: null,
+			needs_ref: false,
+			is_array: false,
+			is_var_args: false,
+			cache: null,
+		};
+
+		self_.java = java;
+		self_.name = Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&java.get_name_as_string()));
+		self_.is_var_args = java.is_var_args();
+		self_
 	}
 
 	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {

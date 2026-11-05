@@ -818,6 +818,9 @@ impl FieldUtils {
 		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(field, null as Object, value, force_access)?;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils {
+		let mut self_ = FieldUtils;
+	// empty
+		self_
 	}
 }

@@ -42,11 +42,17 @@ impl<N> AbstractJavaParserContext {
 	}
 
 	pub fn new(wrapped_node: N, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.NullPointerException) */ -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::abstract_java_parser_context::AbstractJavaParserContext {
+		let mut self_ = AbstractJavaParserContext {
+			wrapped_node: null,
+			type_solver: null,
+		};
+
 		if wrapped_node == null {
 			return Err(NullPointerException::new());
 		}
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	/// ///

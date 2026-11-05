@@ -17,6 +17,12 @@ pub struct ForEachStmtMetaModel {
 
 impl ForEachStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::for_each_stmt_meta_model::ForEachStmtMetaModel {
-		StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ForEachStmt>(), "ForEachStmt", "com.github.javaparser.ast.stmt", false, false);
+		let mut self_ = ForEachStmtMetaModel {
+			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ForEachStmt>(), "ForEachStmt", "com.github.javaparser.ast.stmt", false, false),
+			body_property_meta_model: null,
+			iterable_property_meta_model: null,
+			variable_property_meta_model: null,
+		};
+		self_
 	}
 }

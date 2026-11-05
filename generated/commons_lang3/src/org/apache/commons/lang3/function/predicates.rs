@@ -19,7 +19,10 @@ impl Predicates {
 		return self.TRUE as Predicate;
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::function::predicates::Predicates {// empty
+	fn new() -> crate::org::apache::commons::lang3::function::predicates::Predicates {
+		let mut self_ = Predicates;
+	// empty
+		self_
 	}
 }
 

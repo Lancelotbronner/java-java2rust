@@ -963,7 +963,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[u16], element: u16) -> &[u16] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -1009,7 +1009,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[f32], element: f32) -> &[f32] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -1032,29 +1032,6 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[i32], element: i32) -> &[i32] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
-	}
-
-	/// Copies the given array and adds the given element at the beginning of the new array.
-	/// <p>
-	/// The new array contains the same elements of the input array plus the given element in the first position. The
-	/// component type of the new array is the same as that of the input array.
-	/// </p>
-	/// <p>
-	/// If the input array is {@code null}, a new one element array is returned whose component type is the same as the
-	/// element.
-	/// </p>
-	/// <pre>
-	/// ArrayUtils.addFirst(null, 1)   = [1]
-	/// ArrayUtils.addFirst([1], 0)    = [0, 1]
-	/// ArrayUtils.addFirst([1, 0], 1) = [1, 1, 0]
-	/// </pre>
-	/// @param array the array to "add" the element to, may be {@code null}.
-	/// @param element the object to add.
-	/// @return A new array containing the existing elements plus the new element The returned array type will be that of
-	/// the input array (unless null), in which case it will have the same type as the element.
-	/// @since 3.10
-	pub fn add_first(array: &[i64], element: i64) -> &[i64] {
 		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
@@ -1077,8 +1054,31 @@ impl ArrayUtils {
 	/// @return A new array containing the existing elements plus the new element The returned array type will be that of
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
-	pub fn add_first(array: &[i16], element: i16) -> &[i16] {
+	pub fn add_first(array: &[i64], element: i64) -> &[i64] {
 		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
+	}
+
+	/// Copies the given array and adds the given element at the beginning of the new array.
+	/// <p>
+	/// The new array contains the same elements of the input array plus the given element in the first position. The
+	/// component type of the new array is the same as that of the input array.
+	/// </p>
+	/// <p>
+	/// If the input array is {@code null}, a new one element array is returned whose component type is the same as the
+	/// element.
+	/// </p>
+	/// <pre>
+	/// ArrayUtils.addFirst(null, 1)   = [1]
+	/// ArrayUtils.addFirst([1], 0)    = [0, 1]
+	/// ArrayUtils.addFirst([1, 0], 1) = [1, 1, 0]
+	/// </pre>
+	/// @param array the array to "add" the element to, may be {@code null}.
+	/// @param element the object to add.
+	/// @return A new array containing the existing elements plus the new element The returned array type will be that of
+	/// the input array (unless null), in which case it will have the same type as the element.
+	/// @since 3.10
+	pub fn add_first(array: &[i16], element: i16) -> &[i16] {
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -4947,7 +4947,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[i8], element: i8) -> &[i8] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -8251,7 +8251,10 @@ impl ArrayUtils {
 		return crate::org::apache::commons::lang3::array_utils::ArrayUtils::map(array, java::lang::class_of::<String>(), |e| Objects::toString(e, value_for_null_elements))?;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::array_utils::ArrayUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::array_utils::ArrayUtils {
+		let mut self_ = ArrayUtils;
+	// empty
+		self_
 	}
 }
 

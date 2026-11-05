@@ -19,28 +19,40 @@ pub struct CombinedTypeSolver {
 
 impl CombinedTypeSolver {
 	pub fn new(elements: &[javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver]) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		CombinedTypeSolver::new(&Arrays::asList(elements));
+		let mut self_ = CombinedTypeSolver::new(&Arrays::asList(elements));
+		self_
 	}
 
 	pub fn new(exception_handler: &java::util::function::Predicate, elements: &[javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver]) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		CombinedTypeSolver::new(exception_handler, &Arrays::asList(elements));
+		let mut self_ = CombinedTypeSolver::new(exception_handler, &Arrays::asList(elements));
+		self_
 	}
 
 	pub fn new(elements: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		CombinedTypeSolver::new(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::IGNORE_NONE, elements);
+		let mut self_ = CombinedTypeSolver::new(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::IGNORE_NONE, elements);
+		self_
 	}
 
 	pub fn new(exception_handler: &java::util::function::Predicate, elements: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		CombinedTypeSolver::new(exception_handler, elements, &InMemoryCache::create());
+		let mut self_ = CombinedTypeSolver::new(exception_handler, elements, &InMemoryCache::create());
+		self_
 	}
 
 	pub fn new(exception_handler: &java::util::function::Predicate, elements: &java::lang::Iterable, type_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
+		let mut self_ = CombinedTypeSolver {
+			type_cache: null,
+			parent: null,
+			elements: null,
+			exception_handler: null,
+		};
+
 		Objects::requireNonNull(type_cache, "The typeCache can't be null.");
-		self.set_exception_handler(exception_handler);
-		self.typeCache = type_cache;
+		self_.set_exception_handler(exception_handler);
+		self_.typeCache = type_cache;
 		for el in elements {
-			self.add(el, false);
+			self_.add(el, false);
 		}
+		self_
 	}
 
 	/// @see #exceptionHandler

@@ -742,21 +742,29 @@ impl crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt for 
 
 impl ContinueStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt {
-		ContinueStmt::new(null, null);
+		let mut self_ = ContinueStmt::new(null, null);
+		self_
 	}
 
 	pub fn new(label: &java::lang::String) -> crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt {
-		ContinueStmt::new(null, SimpleName::new(label));
+		let mut self_ = ContinueStmt::new(null, SimpleName::new(label));
+		self_
 	}
 
 	pub fn new(label: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt {
-		ContinueStmt::new(null, label);
+		let mut self_ = ContinueStmt::new(null, label);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, label: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt {
-		Statement::new(token_range);
-		self.set_label(label);
-		self.custom_initialization();
+		let mut self_ = ContinueStmt {
+			base: Statement::new(token_range),
+			label: null,
+		};
+
+		self_.set_label(label);
+		self_.custom_initialization();
+		self_
 	}
 }
 

@@ -12,9 +12,16 @@ pub struct ListReplacementChange {
 
 impl ListReplacementChange {
 	pub fn new(observable_property: &ObservableProperty, index: i32, new_value: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::printer::lexicalpreservation::changes::list_replacement_change::ListReplacementChange {
-		self.observableProperty = observable_property;
-		self.index = index;
-		self.newValue = new_value;
+		let mut self_ = ListReplacementChange {
+			observable_property: null,
+			index: 0,
+			new_value: null,
+		};
+
+		self_.observableProperty = observable_property;
+		self_.index = index;
+		self_.newValue = new_value;
+		self_
 	}
 
 	pub fn get_value(&self, property: &ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {

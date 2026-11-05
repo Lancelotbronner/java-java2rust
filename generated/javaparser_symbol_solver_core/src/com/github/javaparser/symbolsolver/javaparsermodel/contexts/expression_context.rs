@@ -287,7 +287,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 
 impl<N> ExpressionContext {
 	pub fn new(wrapped_node: N, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::expression_context::ExpressionContext {
-		AbstractJavaParserContext::new(wrapped_node, type_solver);
+		let mut self_ = ExpressionContext {
+			base: AbstractJavaParserContext::new(wrapped_node, type_solver),
+		};
+		self_
 	}
 }
 

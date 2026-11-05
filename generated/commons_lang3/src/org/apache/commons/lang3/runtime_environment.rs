@@ -110,6 +110,9 @@ impl RuntimeEnvironment {
 		}
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment {
+		let mut self_ = RuntimeEnvironment;
+	// empty
+		self_
 	}
 }

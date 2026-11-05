@@ -726,21 +726,29 @@ impl crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaratio
 
 impl<T> BodyDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		BodyDeclaration::new(null, NodeList::new());
+		let mut self_ = BodyDeclaration::new(null, NodeList::new());
+		self_
 	}
 
 	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		BodyDeclaration::new(null, annotations);
+		let mut self_ = BodyDeclaration::new(null, annotations);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		Node::new(token_range);
-		self.set_annotations(annotations);
-		self.custom_initialization();
+		let mut self_ = BodyDeclaration {
+			base: Node::new(token_range),
+			annotations: null,
+		};
+
+		self_.set_annotations(annotations);
+		self_.custom_initialization();
+		self_
 	}
 
 	fn new(range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration {
-		BodyDeclaration::new(range, NodeList::new());
+		let mut self_ = BodyDeclaration::new(range, NodeList::new());
+		self_
 	}
 }
 

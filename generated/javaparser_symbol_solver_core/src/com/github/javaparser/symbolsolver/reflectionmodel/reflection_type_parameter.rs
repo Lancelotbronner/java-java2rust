@@ -23,16 +23,23 @@ pub struct ReflectionTypeParameter {
 
 impl ReflectionTypeParameter {
 	pub fn new(type_variable: &java::lang::reflect::TypeVariable, declared_on_class: bool, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_type_parameter::ReflectionTypeParameter {
+		let mut self_ = ReflectionTypeParameter {
+			type_variable: null,
+			type_solver: null,
+			container: null,
+		};
+
 		let generic_declaration: GenericDeclaration = type_variable.getGenericDeclaration();
 		if java::lang::instance_of::<Class>(generic_declaration) {
-			self.container = ReflectionFactory::type_declaration_for(generic_declaration as Class, type_solver)?;
+			self_.container = ReflectionFactory::type_declaration_for(generic_declaration as Class, type_solver)?;
 		} else if java::lang::instance_of::<Method>(generic_declaration) {
-			self.container = ReflectionMethodDeclaration::new(generic_declaration as Method, type_solver);
+			self_.container = ReflectionMethodDeclaration::new(generic_declaration as Method, type_solver);
 		} else if java::lang::instance_of::<Constructor>(generic_declaration) {
-			self.container = ReflectionConstructorDeclaration::new(generic_declaration as Constructor, type_solver);
+			self_.container = ReflectionConstructorDeclaration::new(generic_declaration as Constructor, type_solver);
 		}
-		self.typeVariable = type_variable;
-		self.typeSolver = type_solver;
+		self_.typeVariable = type_variable;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn equals(&self, o: &java::lang::Object) -> bool {

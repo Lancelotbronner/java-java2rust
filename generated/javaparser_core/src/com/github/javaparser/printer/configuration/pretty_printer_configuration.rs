@@ -15,7 +15,12 @@ pub struct PrettyPrinterConfiguration {
 
 impl PrettyPrinterConfiguration {
 	pub fn new() -> crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration {
-		self.wrappedConfiguration = DefaultPrinterConfiguration::new();
+		let mut self_ = PrettyPrinterConfiguration {
+			wrapped_configuration: null,
+		};
+
+		self_.wrappedConfiguration = DefaultPrinterConfiguration::new();
+		self_
 	}
 
 	/*

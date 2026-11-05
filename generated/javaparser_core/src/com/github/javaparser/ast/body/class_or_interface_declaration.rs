@@ -957,40 +957,64 @@ impl crate::com::github::javaparser::ast::body::class_or_interface_declaration::
 
 impl ClassOrInterfaceDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		ClassOrInterfaceDeclaration::new(null, NodeList::new(), NodeList::new(), false, SimpleName::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new());
+		let mut self_ = ClassOrInterfaceDeclaration::new(null, NodeList::new(), NodeList::new(), false, SimpleName::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		ClassOrInterfaceDeclaration::new(null, modifiers, NodeList::new(), is_interface, SimpleName::new(name), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new());
+		let mut self_ = ClassOrInterfaceDeclaration::new(null, modifiers, NodeList::new(), is_interface, SimpleName::new(name), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList, is_compact: bool) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		ClassOrInterfaceDeclaration::new(null, modifiers, annotations, is_interface, name, type_parameters, extended_types, implemented_types, permitted_types, members, is_compact);
+		let mut self_ = ClassOrInterfaceDeclaration::new(null, modifiers, annotations, is_interface, name, type_parameters, extended_types, implemented_types, permitted_types, members, is_compact);
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		ClassOrInterfaceDeclaration::new(null, modifiers, annotations, is_interface, name, type_parameters, extended_types, implemented_types, permitted_types, members, false);
+		let mut self_ = ClassOrInterfaceDeclaration::new(null, modifiers, annotations, is_interface, name, type_parameters, extended_types, implemented_types, permitted_types, members, false);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList, is_compact: bool) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		TypeDeclaration::new(token_range, modifiers, annotations, name, members);
-		self.set_interface(is_interface);
-		self.set_type_parameters(type_parameters);
-		self.set_extended_types(extended_types);
-		self.set_implemented_types(implemented_types);
-		self.set_permitted_types(permitted_types);
-		self.set_compact(is_compact);
-		self.custom_initialization();
+		let mut self_ = ClassOrInterfaceDeclaration {
+			base: TypeDeclaration::new(token_range, modifiers, annotations, name, members),
+			is_interface: false,
+			is_compact: false,
+			type_parameters: null,
+			extended_types: null,
+			implemented_types: null,
+			permitted_types: null,
+		};
+
+		self_.set_interface(is_interface);
+		self_.set_type_parameters(type_parameters);
+		self_.set_extended_types(extended_types);
+		self_.set_implemented_types(implemented_types);
+		self_.set_permitted_types(permitted_types);
+		self_.set_compact(is_compact);
+		self_.custom_initialization();
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, is_interface: bool, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, extended_types: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, permitted_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {
-		TypeDeclaration::new(token_range, modifiers, annotations, name, members);
-		self.set_interface(is_interface);
-		self.set_type_parameters(type_parameters);
-		self.set_extended_types(extended_types);
-		self.set_implemented_types(implemented_types);
-		self.set_permitted_types(permitted_types);
-		self.custom_initialization();
+		let mut self_ = ClassOrInterfaceDeclaration {
+			base: TypeDeclaration::new(token_range, modifiers, annotations, name, members),
+			is_interface: false,
+			is_compact: false,
+			type_parameters: null,
+			extended_types: null,
+			implemented_types: null,
+			permitted_types: null,
+		};
+
+		self_.set_interface(is_interface);
+		self_.set_type_parameters(type_parameters);
+		self_.set_extended_types(extended_types);
+		self_.set_implemented_types(implemented_types);
+		self_.set_permitted_types(permitted_types);
+		self_.custom_initialization();
+		self_
 	}
 }
 

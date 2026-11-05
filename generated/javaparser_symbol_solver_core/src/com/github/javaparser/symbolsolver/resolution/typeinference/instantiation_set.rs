@@ -17,7 +17,12 @@ impl InstantiationSet {
 	}
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation_set::InstantiationSet {
-		self.instantiations = LinkedList::new();
+		let mut self_ = InstantiationSet {
+			instantiations: null,
+		};
+
+		self_.instantiations = LinkedList::new();
+		self_
 	}
 
 	pub fn with_instantiation(&self, instantiation: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation::Instantiation) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation_set::InstantiationSet {

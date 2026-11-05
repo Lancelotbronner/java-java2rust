@@ -23,18 +23,26 @@ pub struct Java5Validator {
 
 impl Java5Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java5_validator::Java5Validator {
-		Java1_4Validator::new();
-		self.replace(self.base.base.base.base.base.no_generics, self.generics_without_diamond_operator);
-		self.add(self.no_primitive_generic_arguments);
-		self.add(self.enum_not_allowed);
-		self.add(self.for_each_stmt);
+		let mut self_ = Java5Validator {
+			base: Java1_4Validator::new(),
+			generics_without_diamond_operator: null,
+			no_primitive_generic_arguments: null,
+			for_each_stmt: null,
+			enum_not_allowed: null,
+		};
+
+		self_.replace(self_.base.base.base.base.base.no_generics, self_.generics_without_diamond_operator);
+		self_.add(self_.no_primitive_generic_arguments);
+		self_.add(self_.enum_not_allowed);
+		self_.add(self_.for_each_stmt);
 		// TODO validate annotations on classes, fields and methods but nowhere else
 		// The following is probably too simple.
-		self.remove(self.base.base.base.base.base.no_annotations)?;
-		self.remove(self.base.base.base.base.base.no_enums)?;
-		self.remove(self.base.base.base.base.base.no_varargs)?;
-		self.remove(self.base.base.base.base.base.no_for_each)?;
-		self.remove(self.base.base.base.base.base.no_static_imports)?;
+		self_.remove(self_.base.base.base.base.base.no_annotations)?;
+		self_.remove(self_.base.base.base.base.base.no_enums)?;
+		self_.remove(self_.base.base.base.base.base.no_varargs)?;
+		self_.remove(self_.base.base.base.base.base.no_for_each)?;
+		self_.remove(self_.base.base.base.base.base.no_static_imports)?;
+		self_
 	}
 }
 

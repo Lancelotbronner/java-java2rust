@@ -26,7 +26,7 @@ public class SuperThisTest {
 				}
 
 				pub struct B {
-					x: i32 = 1,
+					x: i32,
 				}
 
 				impl crate::B for B {
@@ -39,7 +39,7 @@ public class SuperThisTest {
 
 				pub struct A {
 					base: crate::B,
-					y: i32 = 2,
+					y: i32,
 				}
 
 				impl crate::B for A {
@@ -198,8 +198,12 @@ public class SuperThisTest {
 
 				impl Blown {
 					fn new(message: &java::lang::String) -> crate::Blown {
-						RuntimeException::new(message);
-						self.hashCode();
+						let mut self_ = Blown {
+							base: RuntimeException::new(message),
+						};
+
+						self_.hashCode();
+						self_
 					}
 				}
 

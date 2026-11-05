@@ -21,16 +21,24 @@ impl DefaultPrettyPrinter {
 	}
 
 	pub fn new() -> crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
-		DefaultPrettyPrinter::new(&crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter::create_default_configuration());
+		let mut self_ = DefaultPrettyPrinter::new(&crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter::create_default_configuration());
+		self_
 	}
 
 	pub fn new(configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
-		DefaultPrettyPrinter::new(&crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter::create_default_visitor(), configuration);
+		let mut self_ = DefaultPrettyPrinter::new(&crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter::create_default_visitor(), configuration);
+		self_
 	}
 
 	pub fn new(visitor_factory: &java::util::function::Function, configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
-		self.configuration = configuration;
-		self.visitorFactory = visitor_factory;
+		let mut self_ = DefaultPrettyPrinter {
+			configuration: null,
+			visitor_factory: null,
+		};
+
+		self_.configuration = configuration;
+		self_.visitorFactory = visitor_factory;
+		self_
 	}
 
 	// Constructors

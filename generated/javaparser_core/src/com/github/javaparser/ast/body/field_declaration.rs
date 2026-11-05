@@ -866,30 +866,41 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 
 impl FieldDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		FieldDeclaration::new(null, NodeList::new(), NodeList::new(), NodeList::new());
+		let mut self_ = FieldDeclaration::new(null, NodeList::new(), NodeList::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, variable: &crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		FieldDeclaration::new(null, modifiers, NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(variable));
+		let mut self_ = FieldDeclaration::new(null, modifiers, NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(variable));
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		FieldDeclaration::new(null, modifiers, NodeList::new(), variables);
+		let mut self_ = FieldDeclaration::new(null, modifiers, NodeList::new(), variables);
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		FieldDeclaration::new(null, modifiers, annotations, variables);
+		let mut self_ = FieldDeclaration::new(null, modifiers, annotations, variables);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		BodyDeclaration::new(token_range, annotations);
-		self.set_modifiers(modifiers);
-		self.set_variables(variables);
-		self.custom_initialization();
+		let mut self_ = FieldDeclaration {
+			base: BodyDeclaration::new(token_range, annotations),
+			modifiers: null,
+			variables: null,
+		};
+
+		self_.set_modifiers(modifiers);
+		self_.set_variables(variables);
+		self_.custom_initialization();
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration {
-		FieldDeclaration::new(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?, VariableDeclarator::new(r#type, &crate::com::github::javaparser::utils::utils::Utils::assert_not_null(name)?));
+		let mut self_ = FieldDeclaration::new(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(modifiers)?, VariableDeclarator::new(r#type, &crate::com::github::javaparser::utils::utils::Utils::assert_not_null(name)?));
+		self_
 	}
 }
 

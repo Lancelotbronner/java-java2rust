@@ -30,6 +30,9 @@ impl IntStreams {
 		return IntStream::rangeClosed(0, end_inclusive);
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::stream::int_streams::IntStreams {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::stream::int_streams::IntStreams {
+		let mut self_ = IntStreams;
+	// empty
+		self_
 	}
 }

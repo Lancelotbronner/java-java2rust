@@ -950,18 +950,29 @@ impl crate::com::github::javaparser::ast::body::callable_declaration::CallableDe
 
 impl<T> CallableDeclaration {
 	fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
-		CallableDeclaration::new(null, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, receiver_parameter);
+		let mut self_ = CallableDeclaration::new(null, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, receiver_parameter);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
-		BodyDeclaration::new(token_range, annotations);
-		self.set_modifiers(modifiers);
-		self.set_type_parameters(type_parameters);
-		self.set_name(name);
-		self.set_parameters(parameters);
-		self.set_thrown_exceptions(thrown_exceptions);
-		self.set_receiver_parameter(receiver_parameter);
-		self.custom_initialization();
+		let mut self_ = CallableDeclaration {
+			base: BodyDeclaration::new(token_range, annotations),
+			modifiers: null,
+			type_parameters: null,
+			name: null,
+			parameters: null,
+			thrown_exceptions: null,
+			receiver_parameter: null,
+		};
+
+		self_.set_modifiers(modifiers);
+		self_.set_type_parameters(type_parameters);
+		self_.set_name(name);
+		self_.set_parameters(parameters);
+		self_.set_thrown_exceptions(thrown_exceptions);
+		self_.set_receiver_parameter(receiver_parameter);
+		self_.custom_initialization();
+		self_
 	}
 }
 
@@ -1031,8 +1042,14 @@ pub struct Signature {
 
 impl Signature {
 	fn new(name: &java::lang::String, parameter_types: &java::util::List) -> crate::com::github::javaparser::ast::body::callable_declaration::Signature {
-		self.name = name;
-		self.parameterTypes = parameter_types;
+		let mut self_ = Signature {
+			name: null,
+			parameter_types: null,
+		};
+
+		self_.name = name;
+		self_.parameterTypes = parameter_types;
+		self_
 	}
 
 	pub fn get_name(&self) -> java::lang::String {

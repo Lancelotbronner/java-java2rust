@@ -73,23 +73,40 @@ impl StrBuilder {
 	const serialVersionUID: i64 = 7628716375283629643;
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {
-		StrBuilder::new(self.CAPACITY);
+		let mut self_ = StrBuilder::new(self_.CAPACITY);
+		self_
 	}
 
 	pub fn new(mut initial_capacity: i32) -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {
+		let mut self_ = StrBuilder {
+			buffer: null,
+			size: 0,
+			new_line: null,
+			null_text: null,
+		};
+
 		if initial_capacity <= 0 {
-			initial_capacity = self.CAPACITY;
+			initial_capacity = self_.CAPACITY;
 		}
-		self.buffer = [None; initial_capacity];
+		self_.buffer = [None; initial_capacity];
+		self_
 	}
 
 	pub fn new(str: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {
+		let mut self_ = StrBuilder {
+			buffer: null,
+			size: 0,
+			new_line: null,
+			null_text: null,
+		};
+
 		if str == null {
-			self.buffer = [None; self.CAPACITY];
+			self_.buffer = [None; self_.CAPACITY];
 		} else {
-			self.buffer = [None; str.length() + self.CAPACITY];
-			self.append(str);
+			self_.buffer = [None; str.length() + self_.CAPACITY];
+			self_.append(str);
 		}
+		self_
 	}
 
 	/// Internal data storage.
@@ -2430,7 +2447,14 @@ struct StrBuilderReader {
 }
 
 impl StrBuilderReader {
-	fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilderReader {}
+	fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilderReader {
+		let mut self_ = StrBuilderReader {
+			base: java::io::Reader::new(),
+			pos: 0,
+			mark: 0,
+		};
+		self_
+	}
 
 	/// {@inheritDoc}
 	pub fn close(&self) {// do nothing
@@ -2508,7 +2532,12 @@ struct StrBuilderTokenizer {
 }
 
 impl StrBuilderTokenizer {
-	fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilderTokenizer {}
+	fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilderTokenizer {
+		let mut self_ = StrBuilderTokenizer {
+			base: crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::new(),
+		};
+		self_
+	}
 
 	/// {@inheritDoc}
 	pub fn get_content(&self) -> java::lang::String {
@@ -2540,7 +2569,12 @@ struct StrBuilderWriter {
 }
 
 impl StrBuilderWriter {
-	fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilderWriter {}
+	fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilderWriter {
+		let mut self_ = StrBuilderWriter {
+			base: java::io::Writer::new(),
+		};
+		self_
+	}
 
 	/// {@inheritDoc}
 	pub fn close(&self) {// do nothing

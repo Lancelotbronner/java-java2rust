@@ -4,7 +4,12 @@ pub struct ResolvedLambdaConstraintType {
 
 impl ResolvedLambdaConstraintType {
 	fn new(bound: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_lambda_constraint_type::ResolvedLambdaConstraintType {
-		self.bound = bound;
+		let mut self_ = ResolvedLambdaConstraintType {
+			bound: null,
+		};
+
+		self_.bound = bound;
+		self_
 	}
 
 	pub fn describe(&self) -> java::lang::String {

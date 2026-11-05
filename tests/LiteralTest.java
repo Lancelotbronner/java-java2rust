@@ -91,10 +91,10 @@ public class LiteralTest {
 				}
 				""", """
 				pub struct A {
-					c: u16 = 'a',
-					b: i8 = 1 as i8,
-					s: i16 = 1 as i16,
-					l: i64 = 123,
+					c: u16,
+					b: i8,
+					s: i16,
+					l: i64,
 				}
 
 				impl A {

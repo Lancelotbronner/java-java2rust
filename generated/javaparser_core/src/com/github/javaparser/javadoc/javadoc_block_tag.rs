@@ -20,18 +20,28 @@ pub struct JavadocBlockTag {
 
 impl JavadocBlockTag {
 	pub fn new(r#type: &Type, content: &mut java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
-		self.type = r#type;
-		self.tagName = r#type.keyword;
+		let mut self_ = JavadocBlockTag {
+			r#type: null,
+			content: null,
+			name: null,
+			tag_name: null,
+		};
+
+		self_.type = r#type;
+		self_.tagName = r#type.keyword;
 		if r#type.has_name() {
-			self.name = Optional::of(&crate::com::github::javaparser::utils::utils::Utils::next_word(content));
-			content = content.substring(&self.name.get().length()).trim();
+			self_.name = Optional::of(&crate::com::github::javaparser::utils::utils::Utils::next_word(content));
+			content = content.substring(&self_.name.get().length()).trim();
 		}
-		self.content = JavadocDescription::parse_text(content)?;
+		self_.content = JavadocDescription::parse_text(content)?;
+		self_
 	}
 
 	pub fn new(tag_name: &java::lang::String, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
-		JavadocBlockTag::new(&Type::from_name(tag_name), content);
-		self.tagName = tag_name;
+		let mut self_ = JavadocBlockTag::new(&Type::from_name(tag_name), content);
+
+		self_.tagName = tag_name;
+		self_
 	}
 
 	pub fn create_param_block_tag(param_name: &java::lang::String, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {

@@ -924,18 +924,26 @@ impl crate::com::github::javaparser::ast::expr::cast_expr::CastExpr for CastExpr
 
 impl CastExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
-		CastExpr::new(null, ClassOrInterfaceType::new(), NameExpr::new());
+		let mut self_ = CastExpr::new(null, ClassOrInterfaceType::new(), NameExpr::new());
+		self_
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
-		CastExpr::new(null, r#type, expression);
+		let mut self_ = CastExpr::new(null, r#type, expression);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
-		Expression::new(token_range);
-		self.set_type(r#type);
-		self.set_expression(expression);
-		self.custom_initialization();
+		let mut self_ = CastExpr {
+			base: Expression::new(token_range),
+			r#type: null,
+			expression: null,
+		};
+
+		self_.set_type(r#type);
+		self_.set_expression(expression);
+		self_.custom_initialization();
+		self_
 	}
 }
 

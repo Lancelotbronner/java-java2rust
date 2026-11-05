@@ -14,6 +14,9 @@ pub struct VoidTypeMetaModel {
 
 impl VoidTypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::void_type_meta_model::VoidTypeMetaModel {
-		TypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<VoidType>(), "VoidType", "com.github.javaparser.ast.type", false, false);
+		let mut self_ = VoidTypeMetaModel {
+			base: TypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<VoidType>(), "VoidType", "com.github.javaparser.ast.type", false, false),
+		};
+		self_
 	}
 }

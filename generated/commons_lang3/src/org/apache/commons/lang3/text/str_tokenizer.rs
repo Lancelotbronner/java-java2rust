@@ -79,7 +79,7 @@ pub struct StrTokenizer {
 	ignored_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
 	trimmer_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
 	empty_as_null: bool,
-	ignore_empty_tokens: bool = true,
+	ignore_empty_tokens: bool,
 }
 
 impl StrTokenizer {
@@ -167,69 +167,128 @@ impl StrTokenizer {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		self.chars = null;
+		let mut self_ = StrTokenizer {
+			chars: null,
+			tokens: null,
+			token_pos: 0,
+			delim_matcher: null,
+			quote_matcher: null,
+			ignored_matcher: null,
+			trimmer_matcher: null,
+			empty_as_null: false,
+			ignore_empty_tokens: true,
+		};
+
+		self_.chars = null;
+		self_
 	}
 
 	pub fn new(input: &[u16]) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		self.chars = ArrayUtils::clone(input);
+		let mut self_ = StrTokenizer {
+			chars: null,
+			tokens: null,
+			token_pos: 0,
+			delim_matcher: null,
+			quote_matcher: null,
+			ignored_matcher: null,
+			trimmer_matcher: null,
+			empty_as_null: false,
+			ignore_empty_tokens: true,
+		};
+
+		self_.chars = ArrayUtils::clone(input);
+		self_
 	}
 
 	pub fn new(input: &[u16], delim: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		StrTokenizer::new(input);
-		self.set_delimiter_char(delim);
+		let mut self_ = StrTokenizer::new(input);
+
+		self_.set_delimiter_char(delim);
+		self_
 	}
 
 	pub fn new(input: &[u16], delim: u16, quote: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		StrTokenizer::new(input, delim);
-		self.set_quote_char(quote);
+		let mut self_ = StrTokenizer::new(input, delim);
+
+		self_.set_quote_char(quote);
+		self_
 	}
 
 	pub fn new(input: &[u16], delim: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		StrTokenizer::new(input);
-		self.set_delimiter_string(delim);
+		let mut self_ = StrTokenizer::new(input);
+
+		self_.set_delimiter_string(delim);
+		self_
 	}
 
 	pub fn new(input: &[u16], delim: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		StrTokenizer::new(input);
-		self.set_delimiter_matcher(delim);
+		let mut self_ = StrTokenizer::new(input);
+
+		self_.set_delimiter_matcher(delim);
+		self_
 	}
 
 	pub fn new(input: &[u16], delim: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, quote: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		StrTokenizer::new(input, delim);
-		self.set_quote_matcher(quote);
+		let mut self_ = StrTokenizer::new(input, delim);
+
+		self_.set_quote_matcher(quote);
+		self_
 	}
 
 	pub fn new(input: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
+		let mut self_ = StrTokenizer {
+			chars: null,
+			tokens: null,
+			token_pos: 0,
+			delim_matcher: null,
+			quote_matcher: null,
+			ignored_matcher: null,
+			trimmer_matcher: null,
+			empty_as_null: false,
+			ignore_empty_tokens: true,
+		};
+
 		if input != null {
-			self.chars = input.toCharArray();
+			self_.chars = input.toCharArray();
 		} else {
-			self.chars = null;
+			self_.chars = null;
 		}
+		self_
 	}
 
 	pub fn new(input: &java::lang::String, delim: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		StrTokenizer::new(input);
-		self.set_delimiter_char(delim);
+		let mut self_ = StrTokenizer::new(input);
+
+		self_.set_delimiter_char(delim);
+		self_
 	}
 
 	pub fn new(input: &java::lang::String, delim: u16, quote: u16) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		StrTokenizer::new(input, delim);
-		self.set_quote_char(quote);
+		let mut self_ = StrTokenizer::new(input, delim);
+
+		self_.set_quote_char(quote);
+		self_
 	}
 
 	pub fn new(input: &java::lang::String, delim: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		StrTokenizer::new(input);
-		self.set_delimiter_string(delim);
+		let mut self_ = StrTokenizer::new(input);
+
+		self_.set_delimiter_string(delim);
+		self_
 	}
 
 	pub fn new(input: &java::lang::String, delim: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		StrTokenizer::new(input);
-		self.set_delimiter_matcher(delim);
+		let mut self_ = StrTokenizer::new(input);
+
+		self_.set_delimiter_matcher(delim);
+		self_
 	}
 
 	pub fn new(input: &java::lang::String, delim: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, quote: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		StrTokenizer::new(input, delim);
-		self.set_quote_matcher(quote);
+		let mut self_ = StrTokenizer::new(input, delim);
+
+		self_.set_quote_matcher(quote);
+		self_
 	}
 
 	/// Unsupported ListIterator operation.

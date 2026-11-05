@@ -21,12 +21,23 @@ pub struct RustJar {
 
 impl RustJar {
 	pub fn new(id: &java::lang::String, name: &java::lang::String, path: &java::nio::file::Path, diagnostics: &crate::java2rust::diagnostics::Diagnostics) -> crate::java2rust::rust_jar::RustJar {
-		self.id = id;
-		self.name = Java2Rust::camel_case_to_snake_case(name).replace("-", "_");
-		self.path = path;
-		self.diagnostics = diagnostics;
-		self.lib = RustPackage::new(self.name, null, crate::java2rust::rust_visibility::RustVisibility::INFERRED, self);
-		self.main = RustPackage::new(self.name, null, crate::java2rust::rust_visibility::RustVisibility::INFERRED, self);
+		let mut self_ = RustJar {
+			id: null,
+			name: null,
+			path: null,
+			units: null,
+			lib: null,
+			main: null,
+			diagnostics: null,
+		};
+
+		self_.id = id;
+		self_.name = Java2Rust::camel_case_to_snake_case(name).replace("-", "_");
+		self_.path = path;
+		self_.diagnostics = diagnostics;
+		self_.lib = RustPackage::new(self_.name, null, crate::java2rust::rust_visibility::RustVisibility::INFERRED, self_);
+		self_.main = RustPackage::new(self_.name, null, crate::java2rust::rust_visibility::RustVisibility::INFERRED, self_);
+		self_
 	}
 
 	/// /// Parses a source jar, creating units for each source file within.

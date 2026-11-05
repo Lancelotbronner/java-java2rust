@@ -59,11 +59,20 @@ impl JavaParserFacade {
 	}
 
 	fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade {
-		self.typeSolver = type_solver.get_root();
-		self.symbolSolver = SymbolSolver::new(type_solver);
-		self.typeExtractor = TypeExtractor::new(self.typeSolver, self);
-		self.failureHandler = FailureHandler::new();
-		self.symbolResolver = JavaSymbolSolver::new(self.typeSolver);
+		let mut self_ = JavaParserFacade {
+			type_solver: null,
+			type_extractor: null,
+			symbol_solver: null,
+			symbol_resolver: null,
+			failure_handler: null,
+		};
+
+		self_.typeSolver = type_solver.get_root();
+		self_.symbolSolver = SymbolSolver::new(type_solver);
+		self_.typeExtractor = TypeExtractor::new(self_.typeSolver, self_);
+		self_.failureHandler = FailureHandler::new();
+		self_.symbolResolver = JavaSymbolSolver::new(self_.typeSolver);
+		self_
 	}
 
 	// End of static class

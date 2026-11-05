@@ -5,7 +5,10 @@ use crate::com::github::javaparser::resolution::types::ResolvedType;
 pub struct NullType;
 
 impl NullType {
-	fn new() -> crate::com::github::javaparser::resolution::model::typesystem::null_type::NullType {// prevent instantiation
+	fn new() -> crate::com::github::javaparser::resolution::model::typesystem::null_type::NullType {
+		let mut self_ = NullType;
+	// prevent instantiation
+		self_
 	}
 
 	pub fn is_array(&self) -> bool {

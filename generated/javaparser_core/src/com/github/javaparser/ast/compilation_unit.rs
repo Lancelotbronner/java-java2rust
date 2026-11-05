@@ -1188,24 +1188,36 @@ impl CompilationUnit {
 	const JAVA_LANG: java::lang::String = "java.lang";
 
 	pub fn new() -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		CompilationUnit::new(null, null, NodeList::new(), NodeList::new(), null);
+		let mut self_ = CompilationUnit::new(null, null, NodeList::new(), NodeList::new(), null);
+		self_
 	}
 
 	pub fn new(package_declaration: &java::lang::String) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		CompilationUnit::new(null, PackageDeclaration::new(Name::new(package_declaration)), NodeList::new(), NodeList::new(), null);
+		let mut self_ = CompilationUnit::new(null, PackageDeclaration::new(Name::new(package_declaration)), NodeList::new(), NodeList::new(), null);
+		self_
 	}
 
 	pub fn new(package_declaration: &crate::com::github::javaparser::ast::package_declaration::PackageDeclaration, imports: &crate::com::github::javaparser::ast::node_list::NodeList, types: &crate::com::github::javaparser::ast::node_list::NodeList, module: &crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		CompilationUnit::new(null, package_declaration, imports, types, module);
+		let mut self_ = CompilationUnit::new(null, package_declaration, imports, types, module);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, package_declaration: &crate::com::github::javaparser::ast::package_declaration::PackageDeclaration, imports: &crate::com::github::javaparser::ast::node_list::NodeList, types: &crate::com::github::javaparser::ast::node_list::NodeList, module: &crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		Node::new(token_range);
-		self.set_package_declaration(package_declaration);
-		self.set_imports(imports);
-		self.set_types(types);
-		self.set_module(module);
-		self.custom_initialization();
+		let mut self_ = CompilationUnit {
+			base: Node::new(token_range),
+			package_declaration: null,
+			imports: null,
+			types: null,
+			module: null,
+			storage: null,
+		};
+
+		self_.set_package_declaration(package_declaration);
+		self_.set_imports(imports);
+		self_.set_types(types);
+		self_.set_module(module);
+		self_.custom_initialization();
+		self_
 	}
 
 	fn get_import_package_name(import_declaration: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> java::util::Optional {
@@ -1236,13 +1248,21 @@ pub struct Storage {
 
 impl Storage {
 	fn new(compilation_unit: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, path: &java::nio::file::Path) -> crate::com::github::javaparser::ast::compilation_unit::Storage {
-		Storage::new(compilation_unit, path, UTF8);
+		let mut self_ = Storage::new(compilation_unit, path, UTF8);
+		self_
 	}
 
 	fn new(compilation_unit: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, path: &java::nio::file::Path, encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::ast::compilation_unit::Storage {
-		self.compilationUnit = compilation_unit;
-		self.path = path.toAbsolutePath();
-		self.encoding = encoding;
+		let mut self_ = Storage {
+			compilation_unit: null,
+			path: null,
+			encoding: null,
+		};
+
+		self_.compilationUnit = compilation_unit;
+		self_.path = path.toAbsolutePath();
+		self_.encoding = encoding;
+		self_
 	}
 
 	/// @return the path to the source for this CompilationUnit

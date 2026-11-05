@@ -7,7 +7,12 @@ pub struct TreeVisitorValidator {
 
 impl TreeVisitorValidator {
 	pub fn new(validator: &crate::com::github::javaparser::ast::validator::validator::Validator) -> crate::com::github::javaparser::ast::validator::tree_visitor_validator::TreeVisitorValidator {
-		self.validator = validator;
+		let mut self_ = TreeVisitorValidator {
+			validator: null,
+		};
+
+		self_.validator = validator;
+		self_
 	}
 
 	pub fn accept(&self, node: &crate::com::github::javaparser::ast::node::Node, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {

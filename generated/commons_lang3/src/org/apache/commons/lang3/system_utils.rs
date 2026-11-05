@@ -343,7 +343,10 @@ impl SystemUtils {
 		return true;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::system_utils::SystemUtils {}
+	pub fn new() -> crate::org::apache::commons::lang3::system_utils::SystemUtils {
+		let mut self_ = SystemUtils;
+		self_
+	}
 }
 
 pub static FILE_ENCODING: java::lang::String = SystemProperties::get_file_encoding();

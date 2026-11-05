@@ -1,7 +1,10 @@
 pub struct Preconditions;
 
 impl Preconditions {
-	fn new() -> crate::com::github::javaparser::quality::preconditions::Preconditions {// This constructor hide the public one.
+	fn new() -> crate::com::github::javaparser::quality::preconditions::Preconditions {
+		let mut self_ = Preconditions;
+	// This constructor hide the public one.
+		self_
 	}
 
 	/// Ensures the truth of an expression involving one or more parameters to the calling method.

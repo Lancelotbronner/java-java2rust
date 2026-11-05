@@ -384,16 +384,32 @@ impl<T> BackgroundInitializer {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
-		BackgroundInitializer::new(null);
+		let mut self_ = BackgroundInitializer::new(null);
+		self_
 	}
 
 	fn new(exec: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
-		self.set_external_executor(exec)?;
+		let mut self_ = BackgroundInitializer {
+			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer::new(),
+			external_executor: null,
+			executor: null,
+			future: null,
+		};
+
+		self_.set_external_executor(exec)?;
+		self_
 	}
 
 	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer, exec: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
-		AbstractConcurrentInitializer::new(initializer, closer);
-		self.set_external_executor(exec)?;
+		let mut self_ = BackgroundInitializer {
+			base: AbstractConcurrentInitializer::new(initializer, closer),
+			external_executor: null,
+			executor: null,
+			future: null,
+		};
+
+		self_.set_external_executor(exec)?;
+		self_
 	}
 }
 
@@ -411,7 +427,13 @@ pub struct Builder<I, T> {
 }
 
 impl<I, T> Builder {
-	pub fn new() -> crate::org::apache::commons::lang3::concurrent::background_initializer::Builder {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::background_initializer::Builder {
+		let mut self_ = Builder {
+			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder::new(),
+			external_executor: null,
+		};
+	// empty
+		self_
 	}
 
 	pub fn get(&self) -> I {
@@ -436,7 +458,12 @@ struct InitializationTask {
 
 impl InitializationTask {
 	fn new(exec: &java::util::concurrent::ExecutorService) -> crate::org::apache::commons::lang3::concurrent::background_initializer::InitializationTask {
-		self.exec_finally = exec;
+		let mut self_ = InitializationTask {
+			exec_finally: null,
+		};
+
+		self_.exec_finally = exec;
+		self_
 	}
 
 	/// Initiates initialization and returns the result.

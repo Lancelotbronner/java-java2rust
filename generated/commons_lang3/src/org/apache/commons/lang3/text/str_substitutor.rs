@@ -188,55 +188,95 @@ impl StrSubstitutor {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		StrSubstitutor::new(null, self.DEFAULT_PREFIX, self.DEFAULT_SUFFIX, self.DEFAULT_ESCAPE);
+		let mut self_ = StrSubstitutor::new(null, self_.DEFAULT_PREFIX, self_.DEFAULT_SUFFIX, self_.DEFAULT_ESCAPE);
+		self_
 	}
 
 	pub fn new<V>(value_map: &java::util::Map) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		StrSubstitutor::new(&StrLookup::map_lookup(value_map), self.DEFAULT_PREFIX, self.DEFAULT_SUFFIX, self.DEFAULT_ESCAPE);
+		let mut self_ = StrSubstitutor::new(&StrLookup::map_lookup(value_map), self_.DEFAULT_PREFIX, self_.DEFAULT_SUFFIX, self_.DEFAULT_ESCAPE);
+		self_
 	}
 
 	pub fn new<V>(value_map: &java::util::Map, prefix: &java::lang::String, suffix: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		StrSubstitutor::new(&StrLookup::map_lookup(value_map), prefix, suffix, self.DEFAULT_ESCAPE);
+		let mut self_ = StrSubstitutor::new(&StrLookup::map_lookup(value_map), prefix, suffix, self_.DEFAULT_ESCAPE);
+		self_
 	}
 
 	pub fn new<V>(value_map: &java::util::Map, prefix: &java::lang::String, suffix: &java::lang::String, escape: u16) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		StrSubstitutor::new(&StrLookup::map_lookup(value_map), prefix, suffix, escape);
+		let mut self_ = StrSubstitutor::new(&StrLookup::map_lookup(value_map), prefix, suffix, escape);
+		self_
 	}
 
 	pub fn new<V>(value_map: &java::util::Map, prefix: &java::lang::String, suffix: &java::lang::String, escape: u16, value_delimiter: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		StrSubstitutor::new(&StrLookup::map_lookup(value_map), prefix, suffix, escape, value_delimiter);
+		let mut self_ = StrSubstitutor::new(&StrLookup::map_lookup(value_map), prefix, suffix, escape, value_delimiter);
+		self_
 	}
 
 	pub fn new(variable_resolver: &crate::org::apache::commons::lang3::text::str_lookup::StrLookup) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		StrSubstitutor::new(variable_resolver, self.DEFAULT_PREFIX, self.DEFAULT_SUFFIX, self.DEFAULT_ESCAPE);
+		let mut self_ = StrSubstitutor::new(variable_resolver, self_.DEFAULT_PREFIX, self_.DEFAULT_SUFFIX, self_.DEFAULT_ESCAPE);
+		self_
 	}
 
 	pub fn new(variable_resolver: &crate::org::apache::commons::lang3::text::str_lookup::StrLookup, prefix: &java::lang::String, suffix: &java::lang::String, escape: u16) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		self.set_variable_resolver(variable_resolver);
-		self.set_variable_prefix(prefix);
-		self.set_variable_suffix(suffix);
-		self.set_escape_char(escape);
-		self.set_value_delimiter_matcher(self.DEFAULT_VALUE_DELIMITER);
+		let mut self_ = StrSubstitutor {
+			escape_char: 0,
+			prefix_matcher: null,
+			suffix_matcher: null,
+			value_delimiter_matcher: null,
+			variable_resolver: null,
+			enable_substitution_in_variables: false,
+			preserve_escapes: false,
+		};
+
+		self_.set_variable_resolver(variable_resolver);
+		self_.set_variable_prefix(prefix);
+		self_.set_variable_suffix(suffix);
+		self_.set_escape_char(escape);
+		self_.set_value_delimiter_matcher(self_.DEFAULT_VALUE_DELIMITER);
+		self_
 	}
 
 	pub fn new(variable_resolver: &crate::org::apache::commons::lang3::text::str_lookup::StrLookup, prefix: &java::lang::String, suffix: &java::lang::String, escape: u16, value_delimiter: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		self.set_variable_resolver(variable_resolver);
-		self.set_variable_prefix(prefix);
-		self.set_variable_suffix(suffix);
-		self.set_escape_char(escape);
-		self.set_value_delimiter(value_delimiter);
+		let mut self_ = StrSubstitutor {
+			escape_char: 0,
+			prefix_matcher: null,
+			suffix_matcher: null,
+			value_delimiter_matcher: null,
+			variable_resolver: null,
+			enable_substitution_in_variables: false,
+			preserve_escapes: false,
+		};
+
+		self_.set_variable_resolver(variable_resolver);
+		self_.set_variable_prefix(prefix);
+		self_.set_variable_suffix(suffix);
+		self_.set_escape_char(escape);
+		self_.set_value_delimiter(value_delimiter);
+		self_
 	}
 
 	pub fn new(variable_resolver: &crate::org::apache::commons::lang3::text::str_lookup::StrLookup, prefix_matcher: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, suffix_matcher: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, escape: u16) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		StrSubstitutor::new(variable_resolver, prefix_matcher, suffix_matcher, escape, self.DEFAULT_VALUE_DELIMITER);
+		let mut self_ = StrSubstitutor::new(variable_resolver, prefix_matcher, suffix_matcher, escape, self_.DEFAULT_VALUE_DELIMITER);
+		self_
 	}
 
 	pub fn new(variable_resolver: &crate::org::apache::commons::lang3::text::str_lookup::StrLookup, prefix_matcher: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, suffix_matcher: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, escape: u16, value_delimiter_matcher: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		self.set_variable_resolver(variable_resolver);
-		self.set_variable_prefix_matcher(prefix_matcher);
-		self.set_variable_suffix_matcher(suffix_matcher);
-		self.set_escape_char(escape);
-		self.set_value_delimiter_matcher(value_delimiter_matcher);
+		let mut self_ = StrSubstitutor {
+			escape_char: 0,
+			prefix_matcher: null,
+			suffix_matcher: null,
+			value_delimiter_matcher: null,
+			variable_resolver: null,
+			enable_substitution_in_variables: false,
+			preserve_escapes: false,
+		};
+
+		self_.set_variable_resolver(variable_resolver);
+		self_.set_variable_prefix_matcher(prefix_matcher);
+		self_.set_variable_suffix_matcher(suffix_matcher);
+		self_.set_escape_char(escape);
+		self_.set_value_delimiter_matcher(value_delimiter_matcher);
+		self_
 	}
 
 	/// Checks if the specified variable is already in the stack (list) of variables.

@@ -13,7 +13,12 @@ impl ReshuffledDiffElementExtractor {
 	}
 
 	fn new(node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> crate::com::github::javaparser::printer::lexicalpreservation::reshuffled_diff_element_extractor::ReshuffledDiffElementExtractor {
-		self.nodeText = node_text;
+		let mut self_ = ReshuffledDiffElementExtractor {
+			node_text: null,
+		};
+
+		self_.nodeText = node_text;
+		self_
 	}
 
 	pub fn extract(&self, diff_elements: &java::util::List) /* thrown(java.util.NoSuchElementException) */ {

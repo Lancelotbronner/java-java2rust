@@ -811,23 +811,33 @@ impl crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaratio
 
 impl<T> TypeDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-		TypeDeclaration::new(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new());
+		let mut self_ = TypeDeclaration::new(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-		TypeDeclaration::new(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new());
+		let mut self_ = TypeDeclaration::new(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new());
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-		TypeDeclaration::new(null, modifiers, annotations, name, members);
+		let mut self_ = TypeDeclaration::new(null, modifiers, annotations, name, members);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
-		BodyDeclaration::new(token_range, annotations);
-		self.set_modifiers(modifiers);
-		self.set_name(name);
-		self.set_members(members);
-		self.custom_initialization();
+		let mut self_ = TypeDeclaration {
+			base: BodyDeclaration::new(token_range, annotations),
+			name: null,
+			modifiers: null,
+			members: null,
+		};
+
+		self_.set_modifiers(modifiers);
+		self_.set_name(name);
+		self_.set_members(members);
+		self_.custom_initialization();
+		self_
 	}
 }
 

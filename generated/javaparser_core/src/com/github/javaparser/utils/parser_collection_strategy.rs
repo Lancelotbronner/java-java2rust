@@ -17,11 +17,17 @@ pub struct ParserCollectionStrategy {
 
 impl ParserCollectionStrategy {
 	pub fn new() -> crate::com::github::javaparser::utils::parser_collection_strategy::ParserCollectionStrategy {
-		ParserCollectionStrategy::new(ParserConfiguration::new());
+		let mut self_ = ParserCollectionStrategy::new(ParserConfiguration::new());
+		self_
 	}
 
 	pub fn new(parser_configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::utils::parser_collection_strategy::ParserCollectionStrategy {
-		self.parserConfiguration = parser_configuration;
+		let mut self_ = ParserCollectionStrategy {
+			parser_configuration: null,
+		};
+
+		self_.parserConfiguration = parser_configuration;
+		self_
 	}
 
 	pub fn get_parser_configuration(&self) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {

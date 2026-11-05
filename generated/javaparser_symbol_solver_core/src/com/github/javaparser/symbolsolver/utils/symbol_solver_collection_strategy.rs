@@ -22,15 +22,22 @@ pub struct SymbolSolverCollectionStrategy {
 
 impl SymbolSolverCollectionStrategy {
 	pub fn new() -> crate::com::github::javaparser::symbolsolver::utils::symbol_solver_collection_strategy::SymbolSolverCollectionStrategy {
-		SymbolSolverCollectionStrategy::new(ParserConfiguration::new());
+		let mut self_ = SymbolSolverCollectionStrategy::new(ParserConfiguration::new());
+		self_
 	}
 
 	pub fn new(parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::utils::symbol_solver_collection_strategy::SymbolSolverCollectionStrategy {
+		let mut self_ = SymbolSolverCollectionStrategy {
+			parser_configuration: null,
+			type_solver: null,
+		};
+
 		// Allow the symbol resolver to be set via the given parser configuration
-		self.parserConfiguration = parser_configuration;
+		self_.parserConfiguration = parser_configuration;
 		if !parser_configuration.get_symbol_resolver().isPresent() {
-			self.parserConfiguration.set_symbol_resolver(JavaSymbolSolver::new(self.type_solver));
+			self_.parserConfiguration.set_symbol_resolver(JavaSymbolSolver::new(self_.type_solver));
 		}
+		self_
 	}
 
 	pub fn get_parser_configuration(&self) -> javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration {

@@ -21,7 +21,13 @@ impl<T> AbstractCircuitBreaker {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker {
-		self.change_support = PropertyChangeSupport::new(self);
+		let mut self_ = AbstractCircuitBreaker {
+			state: null,
+			change_support: null,
+		};
+
+		self_.change_support = PropertyChangeSupport::new(self_);
+		self_
 	}
 
 	/// Adds a change listener to this circuit breaker. This listener is notified whenever

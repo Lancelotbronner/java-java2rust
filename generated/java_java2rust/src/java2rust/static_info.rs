@@ -28,14 +28,28 @@ pub struct StaticInfo {
 
 impl StaticInfo {
 	fn new(field: &javaparser_core::com::github::javaparser::ast::body::field_declaration::FieldDeclaration, declarator: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) /* thrown(java.lang.UnsupportedOperationException) */ -> crate::java2rust::static_info::StaticInfo {
-		self.visibility = RustVisibility::r#pub(&field.is_public());
-		self.name = declarator.get_name_as_string();
-		self.java_final = field.is_final();
+		let mut self_ = StaticInfo {
+			visibility: null,
+			name: null,
+			id: null,
+			java: null,
+			resolved: null,
+			java_final: false,
+			rust_type: null,
+			rust_initializer: null,
+			is_const: false,
+			promoted: null,
+		};
+
+		self_.visibility = RustVisibility::r#pub(&field.is_public());
+		self_.name = declarator.get_name_as_string();
+		self_.java_final = field.is_final();
 		//TODO: Pass other modifiers from FieldDeclaration
-		self.java = declarator;
-		self.resolved = declarator.resolve().as_field()?;
-		self.rust_type = declarator.get_type_as_string();
-		self.id = self.resolved.declaring_type().get_id() + "." + declarator.get_name_as_string();
+		self_.java = declarator;
+		self_.resolved = declarator.resolve().as_field()?;
+		self_.rust_type = declarator.get_type_as_string();
+		self_.id = self_.resolved.declaring_type().get_id() + "." + declarator.get_name_as_string();
+		self_
 	}
 
 	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {

@@ -27,6 +27,9 @@ impl InheritanceUtils {
 		return if d > 0 { d + 1 } else { -1 };
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::reflect::inheritance_utils::InheritanceUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::reflect::inheritance_utils::InheritanceUtils {
+		let mut self_ = InheritanceUtils;
+	// empty
+		self_
 	}
 }

@@ -216,12 +216,20 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_a
 
 impl ReflectionAnnotationDeclaration {
 	pub fn new(clazz: &java::lang::Class, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_annotation_declaration::ReflectionAnnotationDeclaration {
+		let mut self_ = ReflectionAnnotationDeclaration {
+			base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration::new(),
+			clazz: null,
+			type_solver: null,
+			reflection_class_adapter: null,
+		};
+
 		if !clazz.isAnnotation() {
 			return Err(IllegalArgumentException::new("The given type is not an annotation."));
 		}
-		self.clazz = clazz;
-		self.typeSolver = type_solver;
-		self.reflectionClassAdapter = ReflectionClassAdapter::new(clazz, type_solver, self);
+		self_.clazz = clazz;
+		self_.typeSolver = type_solver;
+		self_.reflectionClassAdapter = ReflectionClassAdapter::new(clazz, type_solver, self_);
+		self_
 	}
 }
 

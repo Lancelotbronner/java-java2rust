@@ -788,20 +788,27 @@ impl crate::com::github::javaparser::ast::body::annotation_declaration::Annotati
 
 impl AnnotationDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		AnnotationDeclaration::new(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new());
+		let mut self_ = AnnotationDeclaration::new(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		AnnotationDeclaration::new(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new());
+		let mut self_ = AnnotationDeclaration::new(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new());
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		AnnotationDeclaration::new(null, modifiers, annotations, name, members);
+		let mut self_ = AnnotationDeclaration::new(null, modifiers, annotations, name, members);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, members: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration {
-		TypeDeclaration::new(token_range, modifiers, annotations, name, members);
-		self.custom_initialization();
+		let mut self_ = AnnotationDeclaration {
+			base: TypeDeclaration::new(token_range, modifiers, annotations, name, members),
+		};
+
+		self_.custom_initialization();
+		self_
 	}
 }
 

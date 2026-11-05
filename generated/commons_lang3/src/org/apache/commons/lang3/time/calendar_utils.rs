@@ -61,12 +61,19 @@ impl CalendarUtils {
 	}
 
 	pub fn new(calendar: &java::util::Calendar) -> crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils {
-		CalendarUtils::new(calendar, &Locale::getDefault());
+		let mut self_ = CalendarUtils::new(calendar, &Locale::getDefault());
+		self_
 	}
 
 	fn new(calendar: &java::util::Calendar, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::calendar_utils::CalendarUtils {
-		self.calendar = Objects::requireNonNull(calendar, "calendar");
-		self.locale = Objects::requireNonNull(locale, "locale");
+		let mut self_ = CalendarUtils {
+			calendar: null,
+			locale: null,
+		};
+
+		self_.calendar = Objects::requireNonNull(calendar, "calendar");
+		self_.locale = Objects::requireNonNull(locale, "locale");
+		self_
 	}
 
 	/// Gets the current day of month.

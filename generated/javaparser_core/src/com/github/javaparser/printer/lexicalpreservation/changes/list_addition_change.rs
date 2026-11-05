@@ -12,9 +12,16 @@ pub struct ListAdditionChange {
 
 impl ListAdditionChange {
 	pub fn new(observable_property: &ObservableProperty, index: i32, node_added: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::printer::lexicalpreservation::changes::list_addition_change::ListAdditionChange {
-		self.observableProperty = observable_property;
-		self.index = index;
-		self.nodeAdded = node_added;
+		let mut self_ = ListAdditionChange {
+			observable_property: null,
+			index: 0,
+			node_added: null,
+		};
+
+		self_.observableProperty = observable_property;
+		self_.index = index;
+		self_.nodeAdded = node_added;
+		self_
 	}
 
 	pub fn get_value(&self, property: &ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {

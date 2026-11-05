@@ -24,7 +24,10 @@ impl CharSequenceTranslator {
 		return Integer::toHexString(code_point).toUpperCase(Locale::ENGLISH);
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
+		let mut self_ = CharSequenceTranslator;
+	// empty
+		self_
 	}
 
 	/// Helper for non-Writer usage.

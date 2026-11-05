@@ -14,15 +14,15 @@ public class ClassTest {
 			""";
 		Java2Rust.assertConversion(java, expected);
 
-		// TODO: field initializers have no stable Rust equivalent (E0658 field defaults);
-		// pending a design decision (Default impl / constructor / const) the expectation
-		// omits the initializer — the generator currently emits `i: i32 = 1,`.
+		// A field initializer has no Rust struct-field default (error[E0658]); the constructor
+		// carries it in the `self_` literal (see ConstructorTest), so a class without one
+		// drops the value and prints the field bare.
 		String java2 = """
 			class A { int i = 1; }
 			""";
 		String expected2 = """
 			struct A {
-				i: i32 = 1,
+				i: i32,
 			}
 			""";
 		Java2Rust.assertConversion(java2, expected2);
@@ -43,9 +43,8 @@ public class ClassTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// TODO: `final int a = 10;` — the initializer has no stable Rust equivalent (E0658
-	// field defaults); pending a design decision (Default impl / constructor / const)
-	// the expectation omits it — the generator currently emits `a: i32 = 10,`.
+	// As above: `final int a = 10;` prints its field bare, the initializer belonging to a
+	// constructor this class does not declare.
 	@Test
 	public void canConvertClassWithFinalVariables() {
 		String java = """
@@ -53,7 +52,7 @@ public class ClassTest {
 			""";
 		String expected = """
 			struct A {
-				a: i32 = 10,
+				a: i32,
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);

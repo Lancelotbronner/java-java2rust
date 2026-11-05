@@ -6,19 +6,23 @@ pub struct Java16Validator {
 
 impl Java16Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java16_validator::Java16Validator {
-		Java15Validator::new();
+		let mut self_ = Java16Validator {
+			base: Java15Validator::new(),
+		};
+
 		// Released Language Features
 		// Pattern Matching for instanceof released within Java 16 - https://openjdk.java.net/jeps/305
-		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_pattern_matching_instance_of)?;
+		self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_pattern_matching_instance_of)?;
 		{
 			// Records released within Java 16 - https://openjdk.java.net/jeps/395
-			self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_record_declaration)?;
+			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_record_declaration)?;
 			// local interface released within Java 16 -
 			// https://docs.oracle.com/javase/specs/jls/se16/html/jls-14.html#jls-14.3
-			self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.inner_classes)?;
-			self.add(self.base.base.record_as_type_identifier_not_allowed);
-			self.add(self.base.base.record_declaration_validator);
+			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.inner_classes)?;
+			self_.add(self_.base.base.record_as_type_identifier_not_allowed);
+			self_.add(self_.base.base.record_declaration_validator);
 		}
+		self_
 	}
 }
 

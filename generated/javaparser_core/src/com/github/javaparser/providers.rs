@@ -9,7 +9,10 @@ use java::nio::file::Path;
 pub struct Providers;
 
 impl Providers {
-	fn new() -> crate::com::github::javaparser::providers::Providers {}
+	fn new() -> crate::com::github::javaparser::providers::Providers {
+		let mut self_ = Providers;
+		self_
+	}
 
 	pub fn provider(reader: &java::io::Reader) -> crate::com::github::javaparser::provider::Provider {
 		return StreamProvider::new(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(reader)?);

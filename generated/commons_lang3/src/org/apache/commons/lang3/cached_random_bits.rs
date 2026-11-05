@@ -28,13 +28,20 @@ impl CachedRandomBits {
 	const BITS_PER_BYTE: i32 = 8;
 
 	fn new(cache_size: i32, random: &java::util::Random) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::cached_random_bits::CachedRandomBits {
+		let mut self_ = CachedRandomBits {
+			random: null,
+			cache: null,
+			bit_index: 0,
+		};
+
 		if cache_size <= 0 {
 			return Err(IllegalArgumentException::new("cacheSize must be positive"));
 		}
-		self.cache = if cache_size <= self.MAX_CACHE_SIZE { [0; cache_size] } else { [0; self.MAX_CACHE_SIZE] };
-		self.random = Objects::requireNonNull(random, "random");
-		self.random.nextBytes(self.cache);
-		self.bitIndex = 0;
+		self_.cache = if cache_size <= self_.MAX_CACHE_SIZE { [0; cache_size] } else { [0; self_.MAX_CACHE_SIZE] };
+		self_.random = Objects::requireNonNull(random, "random");
+		self_.random.nextBytes(self_.cache);
+		self_.bitIndex = 0;
+		self_
 	}
 
 	/// Generates a random integer with the specified number of bits.

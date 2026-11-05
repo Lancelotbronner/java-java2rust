@@ -24,7 +24,12 @@ pub struct DefaultExceptionContext {
 impl DefaultExceptionContext {
 	const serialVersionUID: i64 = 20110706;
 
-	pub fn new() -> crate::org::apache::commons::lang3::exception::default_exception_context::DefaultExceptionContext {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::exception::default_exception_context::DefaultExceptionContext {
+		let mut self_ = DefaultExceptionContext {
+			context_values: null,
+		};
+	// empty
+		self_
 	}
 
 	/// {@inheritDoc}

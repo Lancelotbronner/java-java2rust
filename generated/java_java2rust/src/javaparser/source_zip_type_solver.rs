@@ -18,7 +18,7 @@ pub struct SourceZipTypeSolver {
 	sources: javaparser_core::com::github::javaparser::utils::source_zip::SourceZip,
 	paths: java::util::List,
 	types: java::util::HashMap,
-	common_prefix: java::lang::String = "",
+	common_prefix: java::lang::String,
 	parent: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 }
 
@@ -26,12 +26,22 @@ impl SourceZipTypeSolver {
 	const CACHE_SIZE_UNSET: i32 = -1;
 
 	pub fn new(sources: &javaparser_core::com::github::javaparser::utils::source_zip::SourceZip) -> crate::javaparser::source_zip_type_solver::SourceZipTypeSolver {
-		SourceZipTypeSolver::new(sources, self.CACHE_SIZE_UNSET);
+		let mut self_ = SourceZipTypeSolver::new(sources, self_.CACHE_SIZE_UNSET);
+		self_
 	}
 
 	pub fn new(sources: &javaparser_core::com::github::javaparser::utils::source_zip::SourceZip, cache_size_limit: i32) /* thrown(java.lang.RuntimeException) */ -> crate::javaparser::source_zip_type_solver::SourceZipTypeSolver {
-		self.sources = sources;
-		self.parse_if_necessary()?;
+		let mut self_ = SourceZipTypeSolver {
+			sources: null,
+			paths: null,
+			types: null,
+			common_prefix: "",
+			parent: null,
+		};
+
+		self_.sources = sources;
+		self_.parse_if_necessary()?;
+		self_
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

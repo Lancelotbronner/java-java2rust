@@ -29,10 +29,15 @@ pub struct SymbolSolver {
 
 impl SymbolSolver {
 	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::resolution::symbol_solver::SymbolSolver {
+		let mut self_ = SymbolSolver {
+			type_solver: null,
+		};
+
 		if type_solver == null {
 			return Err(IllegalArgumentException::new("Missing Parameter - Cannot initialise a SymbolSolver, without a way to solve types."));
 		}
-		self.typeSolver = type_solver;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn solve_symbol(&self, name: &java::lang::String, context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {

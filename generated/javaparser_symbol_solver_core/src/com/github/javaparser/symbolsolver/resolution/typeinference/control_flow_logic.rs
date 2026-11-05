@@ -20,7 +20,10 @@ impl ControlFlowLogic {
 		return self.instance;
 	}
 
-	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::control_flow_logic::ControlFlowLogic {}
+	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::control_flow_logic::ControlFlowLogic {
+		let mut self_ = ControlFlowLogic;
+		self_
+	}
 
 	/// A break statement with no label attempts to transfer control to the innermost enclosing switch, while, do, or
 	/// for statement of the immediately enclosing method or initializer; this statement, which is called the break

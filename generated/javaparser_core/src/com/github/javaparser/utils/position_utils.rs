@@ -15,7 +15,10 @@ use java::util::List;
 pub struct PositionUtils;
 
 impl PositionUtils {
-	fn new() -> crate::com::github::javaparser::utils::position_utils::PositionUtils {// prevent instantiation
+	fn new() -> crate::com::github::javaparser::utils::position_utils::PositionUtils {
+		let mut self_ = PositionUtils;
+	// prevent instantiation
+		self_
 	}
 
 	pub fn sort_by_begin_position<T>(nodes: &java::util::List) {

@@ -431,9 +431,17 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 
 impl JavaParserRecordDeclaration {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_record_declaration::JavaParserRecordDeclaration {
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
-		self.javaParserTypeAdapter = JavaParserTypeAdapter::new(wrapped_node, type_solver);
+		let mut self_ = JavaParserRecordDeclaration {
+			base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration::new(),
+			type_solver: null,
+			wrapped_node: null,
+			java_parser_type_adapter: null,
+		};
+
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_.javaParserTypeAdapter = JavaParserTypeAdapter::new(wrapped_node, type_solver);
+		self_
 	}
 }
 
@@ -537,9 +545,16 @@ pub struct ImplicitGetterMethod {
 
 impl ImplicitGetterMethod {
 	pub fn new(corresponding_parameter: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter, record_declaration: &javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_record_declaration::ImplicitGetterMethod {
-		self.correspondingParameter = corresponding_parameter;
-		self.recordDeclaration = record_declaration;
-		self.typeSolver = type_solver;
+		let mut self_ = ImplicitGetterMethod {
+			corresponding_parameter: null,
+			record_declaration: null,
+			type_solver: null,
+		};
+
+		self_.correspondingParameter = corresponding_parameter;
+		self_.recordDeclaration = record_declaration;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn access_specifier(&self) -> AccessSpecifier {
@@ -624,8 +639,14 @@ pub struct CanonicalRecordConstructor {
 
 impl CanonicalRecordConstructor {
 	pub fn new(record_declaration: &javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_record_declaration::CanonicalRecordConstructor {
-		self.recordDeclaration = record_declaration;
-		self.typeSolver = type_solver;
+		let mut self_ = CanonicalRecordConstructor {
+			record_declaration: null,
+			type_solver: null,
+		};
+
+		self_.recordDeclaration = record_declaration;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn access_specifier(&self) -> AccessSpecifier {

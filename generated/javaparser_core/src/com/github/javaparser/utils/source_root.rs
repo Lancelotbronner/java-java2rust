@@ -36,22 +36,32 @@ pub struct SourceRoot {
 	root: java::nio::file::Path,
 	cache: java::util::Map,
 	parser_configuration: crate::com::github::javaparser::parser_configuration::ParserConfiguration,
-	printer: java::util::function::Function = DefaultPrettyPrinter::new()::print,
+	printer: java::util::function::Function,
 }
 
 impl SourceRoot {
-	pub fn new(root: &java::nio::file::Path) /* thrown(java.lang.IllegalArgumentException | java.lang.AssertionError) */ -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+	pub fn new(root: &java::nio::file::Path) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+		let mut self_ = SourceRoot {
+			root: null,
+			cache: null,
+			parser_configuration: null,
+			printer: DefaultPrettyPrinter::new()::print,
+		};
+
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(root)?;
 		if !Files::isDirectory(root) {
 			return Err(IllegalArgumentException::new("Only directories are allowed as root path: " + root));
 		}
-		self.root = root.normalize();
-		Log::info("New source root at \"%s\"", || self.root);
+		self_.root = root.normalize();
+		Log::info("New source root at \"%s\"", || self_.root);
+		self_
 	}
 
 	pub fn new(root: &java::nio::file::Path, parser_configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
-		SourceRoot::new(root);
-		self.set_parser_configuration(parser_configuration);
+		let mut self_ = SourceRoot::new(root);
+
+		self_.set_parser_configuration(parser_configuration);
+		self_
 	}
 
 	/// Tries to parse a .java files under the source root and returns the ParseResult. It keeps track of the parsed file
@@ -513,8 +523,15 @@ impl ParallelParse {
 	const serialVersionUID: i64 = 1;
 
 	fn new(path: &java::nio::file::Path, callback: &crate::com::github::javaparser::utils::source_root::VisitFileCallback) -> crate::com::github::javaparser::utils::source_root::ParallelParse {
-		self.root = SourceRoot::new(path);
-		self.callback = callback;
+		let mut self_ = ParallelParse {
+			base: java::util::concurrent::RecursiveAction::new(),
+			root: null,
+			callback: null,
+		};
+
+		self_.root = SourceRoot::new(path);
+		self_.callback = callback;
+		self_
 	}
 
 	fn compute(&self) {

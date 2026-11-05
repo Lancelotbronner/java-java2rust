@@ -13,7 +13,12 @@ pub struct AbstractFutureProxy<V> {
 
 impl<V> AbstractFutureProxy {
 	pub fn new(future: &java::util::concurrent::Future) -> crate::org::apache::commons::lang3::concurrent::abstract_future_proxy::AbstractFutureProxy {
-		self.future = Objects::requireNonNull(future, "future");
+		let mut self_ = AbstractFutureProxy {
+			future: null,
+		};
+
+		self_.future = Objects::requireNonNull(future, "future");
+		self_
 	}
 
 	pub fn cancel(&self, may_interrupt_if_running: bool) -> bool {

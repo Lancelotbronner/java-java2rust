@@ -24,8 +24,14 @@ impl Substitution {
 	}
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::substitution::Substitution {
-		self.typeParameterDeclarations = LinkedList::new();
-		self.types = LinkedList::new();
+		let mut self_ = Substitution {
+			type_parameter_declarations: null,
+			types: null,
+		};
+
+		self_.typeParameterDeclarations = LinkedList::new();
+		self_.types = LinkedList::new();
+		self_
 	}
 
 	pub fn apply(&self, original_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {

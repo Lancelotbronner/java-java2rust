@@ -114,7 +114,10 @@ impl StrMatcher {
 		return self.TRIM_MATCHER;
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {}
+	fn new() -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
+		let mut self_ = StrMatcher;
+		self_
+	}
 
 	/// Tests whether the number of matching characters, zero for no match.
 	/// <p>
@@ -195,7 +198,13 @@ struct CharMatcher {
 
 impl CharMatcher {
 	fn new(ch: u16) -> crate::org::apache::commons::lang3::text::str_matcher::CharMatcher {
-		self.ch = ch;
+		let mut self_ = CharMatcher {
+			base: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher::new(),
+			ch: 0,
+		};
+
+		self_.ch = ch;
+		self_
 	}
 
 	/// Tests whether or not the given character matches.
@@ -217,7 +226,13 @@ struct CharSetMatcher {
 
 impl CharSetMatcher {
 	fn new(chars: &[u16]) -> crate::org::apache::commons::lang3::text::str_matcher::CharSetMatcher {
-		self.chars = ArraySorter::sort(&chars.clone());
+		let mut self_ = CharSetMatcher {
+			base: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher::new(),
+			chars: null,
+		};
+
+		self_.chars = ArraySorter::sort(&chars.clone());
+		self_
 	}
 
 	/// Returns whether or not the given character matches.
@@ -237,7 +252,12 @@ struct NoMatcher {
 }
 
 impl NoMatcher {
-	fn new() -> crate::org::apache::commons::lang3::text::str_matcher::NoMatcher {}
+	fn new() -> crate::org::apache::commons::lang3::text::str_matcher::NoMatcher {
+		let mut self_ = NoMatcher {
+			base: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher::new(),
+		};
+		self_
+	}
 
 	/// Always returns {@code false}.
 	/// @param buffer  the text content to match against, do not change.
@@ -258,7 +278,13 @@ struct StringMatcher {
 
 impl StringMatcher {
 	fn new(str: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_matcher::StringMatcher {
-		self.chars = str.toCharArray();
+		let mut self_ = StringMatcher {
+			base: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher::new(),
+			chars: null,
+		};
+
+		self_.chars = str.toCharArray();
+		self_
 	}
 
 	/// Tests whether or not the given text matches the stored string.
@@ -296,7 +322,12 @@ struct TrimMatcher {
 }
 
 impl TrimMatcher {
-	fn new() -> crate::org::apache::commons::lang3::text::str_matcher::TrimMatcher {}
+	fn new() -> crate::org::apache::commons::lang3::text::str_matcher::TrimMatcher {
+		let mut self_ = TrimMatcher {
+			base: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher::new(),
+		};
+		self_
+	}
 
 	/// Tests whether or not the given character matches.
 	/// @param buffer  the text content to match against, do not change.

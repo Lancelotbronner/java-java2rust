@@ -14,6 +14,9 @@ pub struct TraditionalJavadocCommentMetaModel {
 
 impl TraditionalJavadocCommentMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::traditional_javadoc_comment_meta_model::TraditionalJavadocCommentMetaModel {
-		JavadocCommentMetaModel::new(super_base_node_meta_model, java::lang::class_of::<TraditionalJavadocComment>(), "TraditionalJavadocComment", "com.github.javaparser.ast.comments", false, false);
+		let mut self_ = TraditionalJavadocCommentMetaModel {
+			base: JavadocCommentMetaModel::new(super_base_node_meta_model, java::lang::class_of::<TraditionalJavadocComment>(), "TraditionalJavadocComment", "com.github.javaparser.ast.comments", false, false),
+		};
+		self_
 	}
 }

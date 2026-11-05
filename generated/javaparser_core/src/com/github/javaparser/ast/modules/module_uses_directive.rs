@@ -662,17 +662,24 @@ impl crate::com::github::javaparser::ast::modules::module_uses_directive::Module
 
 impl ModuleUsesDirective {
 	pub fn new() -> crate::com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective {
-		ModuleUsesDirective::new(null, Name::new());
+		let mut self_ = ModuleUsesDirective::new(null, Name::new());
+		self_
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective {
-		ModuleUsesDirective::new(null, name);
+		let mut self_ = ModuleUsesDirective::new(null, name);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::modules::module_uses_directive::ModuleUsesDirective {
-		ModuleDirective::new(token_range);
-		self.set_name(name);
-		self.custom_initialization();
+		let mut self_ = ModuleUsesDirective {
+			base: ModuleDirective::new(token_range),
+			name: null,
+		};
+
+		self_.set_name(name);
+		self_.custom_initialization();
+		self_
 	}
 }
 

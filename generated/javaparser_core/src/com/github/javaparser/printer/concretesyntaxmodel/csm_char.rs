@@ -8,7 +8,12 @@ pub struct CsmChar {
 
 impl CsmChar {
 	pub fn new(property: &ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_char::CsmChar {
-		self.property = property;
+		let mut self_ = CsmChar {
+			property: null,
+		};
+
+		self_.property = property;
+		self_
 	}
 
 	pub fn get_property(&self) -> ObservableProperty {

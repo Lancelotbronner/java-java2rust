@@ -363,7 +363,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::fo
 
 impl ForEachStatementContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::for_each_statement_context::ForEachStatementContext {
-		StatementContext::new(wrapped_node, type_solver);
+		let mut self_ = ForEachStatementContext {
+			base: StatementContext::new(wrapped_node, type_solver),
+		};
+		self_
 	}
 }
 

@@ -7761,7 +7761,10 @@ impl StringUtils {
 		return builder.toString();
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::string_utils::StringUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::string_utils::StringUtils {
+		let mut self_ = StringUtils;
+	// empty
+		self_
 	}
 }
 

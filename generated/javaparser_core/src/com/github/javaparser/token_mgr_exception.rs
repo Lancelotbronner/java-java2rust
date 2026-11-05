@@ -116,15 +116,27 @@ impl TokenMgrException {
 		return self.base.getMessage();
 	}
 
-	pub fn new() -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {}
+	pub fn new() -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {
+		let mut self_ = TokenMgrException {
+			base: java::lang::RuntimeException::new(),
+			error_code: 0,
+		};
+		self_
+	}
 
 	pub fn new(message: &java::lang::String, reason: i32) -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {
-		RuntimeException::new(message);
-		self.error_code = reason;
+		let mut self_ = TokenMgrException {
+			base: RuntimeException::new(message),
+			error_code: 0,
+		};
+
+		self_.error_code = reason;
+		self_
 	}
 
 	pub fn new(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: &java::lang::String, cur_char: i32, reason: i32) -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {
-		TokenMgrException::new(&crate::com::github::javaparser::token_mgr_exception::TokenMgrException::lexical_err(e_o_f_seen, lex_state, error_line, error_column, error_after, cur_char), reason);
+		let mut self_ = TokenMgrException::new(&crate::com::github::javaparser::token_mgr_exception::TokenMgrException::lexical_err(e_o_f_seen, lex_state, error_line, error_column, error_after, cur_char), reason);
+		self_
 	}
 }
 

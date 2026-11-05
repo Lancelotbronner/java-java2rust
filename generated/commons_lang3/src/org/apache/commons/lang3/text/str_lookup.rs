@@ -56,7 +56,10 @@ impl<V> StrLookup {
 		return self.SYSTEM_PROPERTIES_LOOKUP;
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::text::str_lookup::StrLookup {}
+	fn new() -> crate::org::apache::commons::lang3::text::str_lookup::StrLookup {
+		let mut self_ = StrLookup;
+		self_
+	}
 
 	/// Looks up a String key to a String value.
 	/// <p>
@@ -98,7 +101,13 @@ struct MapStrLookup<V> {
 
 impl<V> MapStrLookup {
 	fn new(map: &java::util::Map) -> crate::org::apache::commons::lang3::text::str_lookup::MapStrLookup {
-		self.map = map;
+		let mut self_ = MapStrLookup {
+			base: crate::org::apache::commons::lang3::text::str_lookup::StrLookup::new(),
+			map: null,
+		};
+
+		self_.map = map;
+		self_
 	}
 
 	/// Looks up a String key to a String value using the map.

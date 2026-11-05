@@ -116,20 +116,29 @@ impl<T> Range {
 	}
 
 	fn new(element1: T, element2: T, comp: &java::util::Comparator) -> crate::org::apache::commons::lang3::range::Range {
+		let mut self_ = Range {
+			comparator: null,
+			hash_code: 0,
+			maximum: null,
+			minimum: null,
+			to_string: null,
+		};
+
 		Objects::requireNonNull(element1, "element1");
 		Objects::requireNonNull(element2, "element2");
 		if comp == null {
-			self.comparator = ComparableComparator::INSTANCE;
+			self_.comparator = ComparableComparator::INSTANCE;
 		} else {
-			self.comparator = comp;
+			self_.comparator = comp;
 		}
-		if self.comparator.compare(element1, element2) < 1 {
-			self.minimum = element1;
-			self.maximum = element2;
+		if self_.comparator.compare(element1, element2) < 1 {
+			self_.minimum = element1;
+			self_.maximum = element2;
 		} else {
-			self.minimum = element2;
-			self.maximum = element1;
+			self_.minimum = element2;
+			self_.maximum = element1;
 		}
+		self_
 	}
 
 	/// Checks whether the specified element occurs within this range.

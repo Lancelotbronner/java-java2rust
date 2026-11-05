@@ -9,7 +9,13 @@ struct RangedList<T> {
 
 impl<T> RangedList {
 	fn new(list: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ranged_list::RangedList {
-		self.list = list;
+		let mut self_ = RangedList {
+			range: null,
+			list: null,
+		};
+
+		self_.list = list;
+		self_
 	}
 
 	fn begin_at(&mut self, begin: &crate::com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ {

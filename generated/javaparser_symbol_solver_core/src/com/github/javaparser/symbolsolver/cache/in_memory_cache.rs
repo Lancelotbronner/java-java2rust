@@ -24,7 +24,12 @@ impl<K, V> InMemoryCache {
 	}
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::cache::in_memory_cache::InMemoryCache {
-		self.mapped_values = Collections::synchronizedMap(WeakHashMap::new());
+		let mut self_ = InMemoryCache {
+			mapped_values: null,
+		};
+
+		self_.mapped_values = Collections::synchronizedMap(WeakHashMap::new());
+		self_
 	}
 
 	pub fn put(&self, key: K, value: V) {

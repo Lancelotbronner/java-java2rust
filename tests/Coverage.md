@@ -4,8 +4,34 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 32 test files, 182 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 188 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **188 run, 188 pass, 0 fail, 0 errors** — no regressions.
+A constructor now builds its value as a local and yields it: `ConstructorInfo.render` describes the body, then splices
+`let mut self_ = <Class> { <one entry per field> };` in after the block’s `{` and ends the body with `self_` as the function’s value
+(`ConstructorInfo.RECEIVER`), because Rust has no binding for `self` before the value exists — `let mut self = …` is rejected outright
+(`error: `mut` must be followed by a named binding`). `RustVisitor.receiver()` prints `self_` in every `self` position inside a
+constructor body — an implied or explicit `this`, a field read, `super.<member>` (so `self_.base`) — and `RustVisitor.valuelessReturn`
+turns a bare `return;` into `return self_` while an inner lambda’s / anonymous class’s bare return stays bare. A struct field never
+prints an initializer (`error[E0658]: default values on fields are experimental`), so `FieldInfo.toString` is bare and `FieldInfo.defaultValue`
+moves the value into the literal — the initializer when it prints, otherwise Java’s zero for the type (`false` / `0` / the model’s `null`).
+`BaseFieldInfo.defaultValue` supplies `base: <superclass>::new()` for Java’s implicit `super()`, a real `super(<args>)` replaces that entry
+with the printed call and its own statement is suppressed through `ConstructorInfo.consumed` (node identity) so the composed half is built
+once, and a `this(<args>)` call becomes the whole binding instead (`let mut self_ = A::new(5);`). `ConstructorInfo.modeled` leaves
+interfaces, enum constants and anonymous classes on the old body-only form. `tests/ConstructorTest.java` (6 tests: the local binding,
+a defaulted entry per field, a unit struct’s bare name, `return self_`, a bare return kept inside a lambda, an initializer with no
+constructor) plus **14 pins re-pinned from measured output** (ArrayTest 1, ClassTest 2, InheritanceTest 4, InnerClassTest 1, LambdaTest
+2, LiteralTest 1, ModifierTest 1, SuperThisTest 2 — each one a struct field losing its `= value` or a `fn new` body gaining the binding).
+`cli.Main tests tests` 170 -> **176 valid / 4 invalid** (the same 4: two `PatternSwitchTest` previews, `let b: i32 = +20;`,
+`synchronized (self)`). Corpus: 725 `.rs` files differ, **10,324 insertions / 3,203 deletions**, `stderr.log` 1,442 -> **1,444** with the
+families at 1,006 / 238 / 105 (from 1,005 / 237 / 104) — the `no package` +1 is this change’s own
+`src/java2rust/ConstructorInfo.java:13:1: no package org.jspecify.annotations in this run` import line — and an identical second launch
+landed at 1,444 with the same family counts (90 one-sided lines, all the ambiguous-overload pair), so the +2 sits inside the band. Measured
+shapes: 1,495 `let mut self_` bindings (97 the unit-struct `let mut self_ = ExitCode;` form), 497 `base: <T>::new(` literal entries, 159
+struct-field defaults gone from the tree (130 carried into a literal, 29 landing nowhere in 6 structs that declare no constructor),
+**82 fielded structs print no `fn new` at all**, and 832 of the 1,495 bodies never mention `self_.` — the `unused_mut` noise of always
+binding `mut` — both tracked as findings below.
+
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **182 run, 182 pass, 0 fail, 0 errors** — no regressions.
 The composed `base: <superclass>` half stopped depending on declaration order. `DeclVisitor` added `BaseFieldInfo` while
 visiting the *subclass*, gated on `!composed.fields.isEmpty()`, so a superclass declared later in the crate contributed no
@@ -202,6 +228,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | `super.` / `this.` qualified member access (→ `self.base.<member>`) | 1.0 | `SuperThisTest`: canConvertSuperThisAccessToRust, canPrintSuperFieldsAndCallsOnTheSameBase, canDropTheTypeNameOfAQualifiedSuperCall | Pass (T9 contradiction resolved by a later re-pin; `super.<member>` lowers to the D7 composed base, `<Type>.super.<member>` keeps that form and drops its type name) |
 | `&mut self` propagated through a call on `super` (D-MUT) | 1.0 | `SuperThisTest`: canMakeAMutatingSuperCallTakeMutSelf | Pass (a super receiver counts as the instance, so the caller and the re-printed superclass method both take `&mut self`) |
 | Constructor-delegation statements (`this(…)` / `super(…)`) | 1.4 | `SuperThisTest`: canPrintConstructorDelegationAsANewCall, `InheritanceTest`: canConvertConstructorDelegationToRust | Pass (both; `this` calls the item struct's `new`, `super` the declared superclass's — a `super()` of a class with no `extends` clause prints nothing) |
+| Constructor bodies (the value built as a `self_` local from a struct literal) | 1.0 | `ConstructorTest`: canBindTheInstanceAsALocal, canDefaultEveryFieldInTheLiteral, canYieldAUnitStruct, canReturnTheValueFromABareReturn, canKeepABareReturnInsideALambda, canDropAnInitializerWithNoConstructor | Pass (the literal carries one entry per field — the initializer when it prints, Java's zero otherwise, since a Rust struct field cannot hold a default (`error[E0658]`); a `super(args)` fills the composed `base:` entry, a `this(args)` call becomes the whole binding, a bare `return;` yields `self_`, and with no constructor the initializer lands nowhere) |
 | `abstract` / `final` / `synchronized` / `native` / `strictfp` | 1.0 | `ModifierTest`: all 6 | Pass |
 | `assert` | 1.4 | `AssertTest`: canConvertAssertToRust, canConvertAssertWithMessageToRust | Pass |
 | Pattern matching `switch` (guarded) | 21 | `PatternSwitchTest`: canConvertPatternSwitchToRust, canConvertGuardedPatternsToRust | Pass (both) |

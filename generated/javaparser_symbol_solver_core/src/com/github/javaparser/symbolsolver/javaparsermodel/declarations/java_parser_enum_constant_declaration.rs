@@ -15,8 +15,14 @@ pub struct JavaParserEnumConstantDeclaration {
 
 impl JavaParserEnumConstantDeclaration {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_constant_declaration::JavaParserEnumConstantDeclaration {
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
+		let mut self_ = JavaParserEnumConstantDeclaration {
+			type_solver: null,
+			wrapped_node: null,
+		};
+
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {

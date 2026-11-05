@@ -135,9 +135,17 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 
 impl JavaParserAnnotationDeclaration {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_annotation_declaration::JavaParserAnnotationDeclaration {
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
-		self.javaParserTypeAdapter = JavaParserTypeAdapter::new(wrapped_node, type_solver);
+		let mut self_ = JavaParserAnnotationDeclaration {
+			base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration::new(),
+			wrapped_node: null,
+			type_solver: null,
+			java_parser_type_adapter: null,
+		};
+
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_.javaParserTypeAdapter = JavaParserTypeAdapter::new(wrapped_node, type_solver);
+		self_
 	}
 }
 

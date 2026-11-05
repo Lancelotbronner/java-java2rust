@@ -1269,7 +1269,10 @@ impl ClassUtils {
 		return self.WRAPPER_PRIMITIVE_MAP.get(cls);
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::class_utils::ClassUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::class_utils::ClassUtils {
+		let mut self_ = ClassUtils;
+	// empty
+		self_
 	}
 }
 

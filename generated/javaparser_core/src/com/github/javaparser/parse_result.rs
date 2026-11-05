@@ -15,9 +15,17 @@ pub struct ParseResult<T> {
 
 impl<T> ParseResult {
 	pub fn new(result: T, problems: &java::util::List, comments_collection: &crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection) -> crate::com::github::javaparser::parse_result::ParseResult {
-		self.commentsCollection = comments_collection;
-		self.result = result;
-		self.problems = problems;
+		let mut self_ = ParseResult {
+			result: null,
+			problems: null,
+			comments_collection: null,
+			source_path: null,
+		};
+
+		self_.commentsCollection = comments_collection;
+		self_.result = result;
+		self_.problems = problems;
+		self_
 	}
 
 	/// @return if parsing was successful, meaning no errors of any kind were encountered.

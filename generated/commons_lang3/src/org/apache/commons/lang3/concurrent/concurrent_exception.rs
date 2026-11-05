@@ -14,18 +14,32 @@ pub struct ConcurrentException {
 impl ConcurrentException {
 	const serialVersionUID: i64 = 6622707671812226130;
 
-	fn new() -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {}
+	fn new() -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
+		let mut self_ = ConcurrentException {
+			base: java::lang::Exception::new(),
+		};
+		self_
+	}
 
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
-		Exception::new(message);
+		let mut self_ = ConcurrentException {
+			base: Exception::new(message),
+		};
+		self_
 	}
 
 	pub fn new(msg: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
-		Exception::new(msg, &ConcurrentUtils::checked_exception(cause));
+		let mut self_ = ConcurrentException {
+			base: Exception::new(msg, &ConcurrentUtils::checked_exception(cause)),
+		};
+		self_
 	}
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
-		Exception::new(&ConcurrentUtils::checked_exception(cause));
+		let mut self_ = ConcurrentException {
+			base: Exception::new(&ConcurrentUtils::checked_exception(cause)),
+		};
+		self_
 	}
 }
 

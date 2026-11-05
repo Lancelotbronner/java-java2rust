@@ -17,6 +17,12 @@ pub struct InstanceOfExprMetaModel {
 
 impl InstanceOfExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::instance_of_expr_meta_model::InstanceOfExprMetaModel {
-		ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<InstanceOfExpr>(), "InstanceOfExpr", "com.github.javaparser.ast.expr", false, false);
+		let mut self_ = InstanceOfExprMetaModel {
+			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<InstanceOfExpr>(), "InstanceOfExpr", "com.github.javaparser.ast.expr", false, false),
+			expression_property_meta_model: null,
+			pattern_property_meta_model: null,
+			type_property_meta_model: null,
+		};
+		self_
 	}
 }

@@ -2572,18 +2572,18 @@ struct GeneratedJavaParser {
 	jj_scanpos: crate::com::github::javaparser::token::Token,
 	jj_lastpos: crate::com::github::javaparser::token::Token,
 	jj_la: i32,
-	jj_looking_ahead: bool = false,
+	jj_looking_ahead: bool,
 	jj_sem_l_a: bool,
 	jj_gen: i32,
-	jj_la1: &[i32] = [0; 191],
-	jj_2_rtns: &[crate::com::github::javaparser::generated_java_parser::JJCalls] = [None; 80],
-	jj_rescan: bool = false,
-	jj_gc: i32 = 0,
+	jj_la1: &[i32],
+	jj_2_rtns: &[crate::com::github::javaparser::generated_java_parser::JJCalls],
+	jj_rescan: bool,
+	jj_gc: i32,
 	jj_ls: crate::com::github::javaparser::generated_java_parser::LookaheadSuccess,
 	jj_expentries: java::util::List,
 	jj_expentry: &[i32],
-	jj_kind: i32 = -1,
-	jj_lasttokens: &[i32] = [0; 100],
+	jj_kind: i32,
+	jj_lasttokens: &[i32],
 	jj_endpos: i32,
 }
 
@@ -22908,34 +22908,87 @@ impl GeneratedJavaParser {
 	}
 
 	pub fn new(stream: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::generated_java_parser::GeneratedJavaParser {
-		self.jj_input_stream = SimpleCharStream::new(stream, 1, 1);
-		self.token_source = GeneratedJavaParserTokenManager::new(self.jj_input_stream);
-		self.token = Token::new();
-		self.jj_ntk = -1;
-		self.jj_gen = 0;
+		let mut self_ = GeneratedJavaParser {
+			base: GeneratedJavaParserBase::new(),
+			token_source: null,
+			jj_input_stream: null,
+			token: null,
+			jj_nt: null,
+			jj_ntk: 0,
+			jj_scanpos: null,
+			jj_lastpos: null,
+			jj_la: 0,
+			jj_looking_ahead: false,
+			jj_sem_l_a: false,
+			jj_gen: 0,
+			jj_la1: [0; 191],
+			jj_2_rtns: [None; 80],
+			jj_rescan: false,
+			jj_gc: 0,
+			jj_ls: null,
+			jj_expentries: null,
+			jj_expentry: null,
+			jj_kind: -1,
+			jj_lasttokens: [0; 100],
+			jj_endpos: 0,
+		};
+
+		self_.jj_input_stream = SimpleCharStream::new(stream, 1, 1);
+		self_.token_source = GeneratedJavaParserTokenManager::new(self_.jj_input_stream);
+		self_.token = Token::new();
+		self_.jj_ntk = -1;
+		self_.jj_gen = 0;
 		for i in 0..191 {
-			self.jj_la1[i] = -1;
+			self_.jj_la1[i] = -1;
 		}
-		for i in 0..self.jj_2_rtns.length {
-			self.jj_2_rtns[i] = JJCalls::new();
+		for i in 0..self_.jj_2_rtns.length {
+			self_.jj_2_rtns[i] = JJCalls::new();
 		}
+		self_
 	}
 
 	pub fn new(s_d_s_l: &java::lang::String) -> crate::com::github::javaparser::generated_java_parser::GeneratedJavaParser {
-		GeneratedJavaParser::new(StringProvider::new(s_d_s_l));
+		let mut self_ = GeneratedJavaParser::new(StringProvider::new(s_d_s_l));
+		self_
 	}
 
 	pub fn new(tm: &crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager) -> crate::com::github::javaparser::generated_java_parser::GeneratedJavaParser {
-		self.token_source = tm;
-		self.token = Token::new();
-		self.jj_ntk = -1;
-		self.jj_gen = 0;
+		let mut self_ = GeneratedJavaParser {
+			base: GeneratedJavaParserBase::new(),
+			token_source: null,
+			jj_input_stream: null,
+			token: null,
+			jj_nt: null,
+			jj_ntk: 0,
+			jj_scanpos: null,
+			jj_lastpos: null,
+			jj_la: 0,
+			jj_looking_ahead: false,
+			jj_sem_l_a: false,
+			jj_gen: 0,
+			jj_la1: [0; 191],
+			jj_2_rtns: [None; 80],
+			jj_rescan: false,
+			jj_gc: 0,
+			jj_ls: null,
+			jj_expentries: null,
+			jj_expentry: null,
+			jj_kind: -1,
+			jj_lasttokens: [0; 100],
+			jj_endpos: 0,
+		};
+
+		self_.token_source = tm;
+		self_.token = Token::new();
+		self_.jj_ntk = -1;
+		self_.jj_gen = 0;
 		for i in 0..191 {
-			self.jj_la1[i] = -1;
+			self_.jj_la1[i] = -1;
 		}
-		for i in 0..self.jj_2_rtns.length {
-			self.jj_2_rtns[i] = JJCalls::new();
+		for i in 0..self_.jj_2_rtns.length {
+			self_.jj_2_rtns[i] = JJCalls::new();
 		}
+		self_
 	}
 }
 

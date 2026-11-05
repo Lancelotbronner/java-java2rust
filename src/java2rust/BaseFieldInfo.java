@@ -41,4 +41,15 @@ public class BaseFieldInfo extends FieldInfo {
 		// path for a `pub` superclass, bare name for a package-private one.
 		rustType = superclass != null ? superclass.implPath() : assumed;
 	}
+
+	@Override
+	String defaultValue(JavaTranspiler transpiler) {
+		// The half Java builds with the implicit no-argument `super()` - the superclass
+		// constructor this transpiler prints for it. Recomputed rather than read from
+		// rustType: {@link RustItem.analyzeMembers} renders a constructor before it
+		// analyzes the fields. A real `super(<args>)` replaces this entry instead, see
+		// {@link ConstructorInfo}.
+		final String type = superclass != null ? superclass.implPath() : assumed;
+		return type + "::new()";
+	}
 }

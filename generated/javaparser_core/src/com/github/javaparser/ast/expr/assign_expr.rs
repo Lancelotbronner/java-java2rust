@@ -939,19 +939,28 @@ impl crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr for Assi
 
 impl AssignExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		AssignExpr::new(null, NameExpr::new(), StringLiteralExpr::new(), Operator::ASSIGN);
+		let mut self_ = AssignExpr::new(null, NameExpr::new(), StringLiteralExpr::new(), Operator::ASSIGN);
+		self_
 	}
 
 	pub fn new(target: &crate::com::github::javaparser::ast::expr::expression::Expression, value: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		AssignExpr::new(null, target, value, operator);
+		let mut self_ = AssignExpr::new(null, target, value, operator);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, target: &crate::com::github::javaparser::ast::expr::expression::Expression, value: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &Operator) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		Expression::new(token_range);
-		self.set_target(target);
-		self.set_value(value);
-		self.set_operator(operator);
-		self.custom_initialization();
+		let mut self_ = AssignExpr {
+			base: Expression::new(token_range),
+			target: null,
+			value: null,
+			operator: null,
+		};
+
+		self_.set_target(target);
+		self_.set_value(value);
+		self_.set_operator(operator);
+		self_.custom_initialization();
+		self_
 	}
 }
 

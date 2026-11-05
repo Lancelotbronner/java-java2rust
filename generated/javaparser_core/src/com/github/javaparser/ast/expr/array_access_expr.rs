@@ -921,18 +921,26 @@ impl crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessEx
 
 impl ArrayAccessExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
-		ArrayAccessExpr::new(null, NameExpr::new(), IntegerLiteralExpr::new());
+		let mut self_ = ArrayAccessExpr::new(null, NameExpr::new(), IntegerLiteralExpr::new());
+		self_
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::expression::Expression, index: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
-		ArrayAccessExpr::new(null, name, index);
+		let mut self_ = ArrayAccessExpr::new(null, name, index);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::expression::Expression, index: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
-		Expression::new(token_range);
-		self.set_name(name);
-		self.set_index(index);
-		self.custom_initialization();
+		let mut self_ = ArrayAccessExpr {
+			base: Expression::new(token_range),
+			name: null,
+			index: null,
+		};
+
+		self_.set_name(name);
+		self_.set_index(index);
+		self_.custom_initialization();
+		self_
 	}
 }
 

@@ -90,6 +90,9 @@ impl ClassPathUtils {
 		return crate::org::apache::commons::lang3::class_path_utils::ClassPathUtils::package_to_path(&context.getName()) + "/" + resource_name;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::class_path_utils::ClassPathUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::class_path_utils::ClassPathUtils {
+		let mut self_ = ClassPathUtils;
+	// empty
+		self_
 	}
 }

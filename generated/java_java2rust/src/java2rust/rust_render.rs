@@ -281,5 +281,8 @@ impl RustRender {
 		return if rendered.isEmpty() { "" } else { rendered + "\n" };
 	}
 
-	fn new() -> crate::java2rust::rust_render::RustRender {}
+	fn new() -> crate::java2rust::rust_render::RustRender {
+		let mut self_ = RustRender;
+		self_
+	}
 }

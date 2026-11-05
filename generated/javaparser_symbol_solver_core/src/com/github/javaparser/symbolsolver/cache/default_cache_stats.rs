@@ -36,21 +36,41 @@ pub struct DefaultCacheStats {
 
 impl DefaultCacheStats {
 	pub fn new() -> crate::com::github::javaparser::symbolsolver::cache::default_cache_stats::DefaultCacheStats {
-		self.hitCount = 0;
-		self.missCount = 0;
-		self.loadSuccessCount = 0;
-		self.loadExceptionCount = 0;
-		self.totalLoadTime = 0;
-		self.evictionCount = 0;
+		let mut self_ = DefaultCacheStats {
+			hit_count: 0,
+			miss_count: 0,
+			load_success_count: 0,
+			load_exception_count: 0,
+			total_load_time: 0,
+			eviction_count: 0,
+		};
+
+		self_.hitCount = 0;
+		self_.missCount = 0;
+		self_.loadSuccessCount = 0;
+		self_.loadExceptionCount = 0;
+		self_.totalLoadTime = 0;
+		self_.evictionCount = 0;
+		self_
 	}
 
 	pub fn new(hit_count: i64, miss_count: i64, load_success_count: i64, load_exception_count: i64, total_load_time: i64, eviction_count: i64) -> crate::com::github::javaparser::symbolsolver::cache::default_cache_stats::DefaultCacheStats {
-		self.hitCount = hit_count;
-		self.missCount = miss_count;
-		self.loadSuccessCount = load_success_count;
-		self.loadExceptionCount = load_exception_count;
-		self.totalLoadTime = total_load_time;
-		self.evictionCount = eviction_count;
+		let mut self_ = DefaultCacheStats {
+			hit_count: 0,
+			miss_count: 0,
+			load_success_count: 0,
+			load_exception_count: 0,
+			total_load_time: 0,
+			eviction_count: 0,
+		};
+
+		self_.hitCount = hit_count;
+		self_.missCount = miss_count;
+		self_.loadSuccessCount = load_success_count;
+		self_.loadExceptionCount = load_exception_count;
+		self_.totalLoadTime = total_load_time;
+		self_.evictionCount = eviction_count;
+		self_
 	}
 
 	/// Returns the number of times {@link Cache} lookup methods have returned either a cached or

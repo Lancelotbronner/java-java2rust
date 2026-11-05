@@ -23,15 +23,22 @@ pub struct SourceZip {
 
 impl SourceZip {
 	pub fn new(zip_path: &java::nio::file::Path) -> crate::com::github::javaparser::utils::source_zip::SourceZip {
-		SourceZip::new(zip_path, ParserConfiguration::new());
+		let mut self_ = SourceZip::new(zip_path, ParserConfiguration::new());
+		self_
 	}
 
 	pub fn new(zip_path: &java::nio::file::Path, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::utils::source_zip::SourceZip {
+		let mut self_ = SourceZip {
+			zip_path: null,
+			parser_configuration: null,
+		};
+
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(zip_path)?;
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(configuration)?;
-		self.zipPath = zip_path.normalize();
-		self.parserConfiguration = configuration;
-		Log::info("New source zip at \"%s\"", || self.zipPath);
+		self_.zipPath = zip_path.normalize();
+		self_.parserConfiguration = configuration;
+		Log::info("New source zip at \"%s\"", || self_.zipPath);
+		self_
 	}
 
 	/// Tries to parse all '.java' files in the ZIP located at this <i>SourceZip</i>'s path and returns the parse

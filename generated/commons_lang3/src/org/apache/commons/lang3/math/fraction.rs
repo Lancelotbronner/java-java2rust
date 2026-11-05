@@ -357,8 +357,18 @@ impl Fraction {
 	}
 
 	fn new(numerator: i32, denominator: i32) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
-		self.numerator = numerator;
-		self.denominator = denominator;
+		let mut self_ = Fraction {
+			base: java::lang::Number::new(),
+			numerator: 0,
+			denominator: 0,
+			hash_code: 0,
+			to_string: null,
+			to_proper_string: null,
+		};
+
+		self_.numerator = numerator;
+		self_.denominator = denominator;
+		self_
 	}
 
 	/// Gets a fraction that is the positive equivalent of this one.

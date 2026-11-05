@@ -900,17 +900,24 @@ impl crate::com::github::javaparser::ast::expr::type_expr::TypeExpr for TypeExpr
 
 impl TypeExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::type_expr::TypeExpr {
-		TypeExpr::new(null, ClassOrInterfaceType::new());
+		let mut self_ = TypeExpr::new(null, ClassOrInterfaceType::new());
+		self_
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::type_expr::TypeExpr {
-		TypeExpr::new(null, r#type);
+		let mut self_ = TypeExpr::new(null, r#type);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::type_expr::TypeExpr {
-		Expression::new(token_range);
-		self.set_type(r#type);
-		self.custom_initialization();
+		let mut self_ = TypeExpr {
+			base: Expression::new(token_range),
+			r#type: null,
+		};
+
+		self_.set_type(r#type);
+		self_.custom_initialization();
+		self_
 	}
 }
 

@@ -14,7 +14,10 @@ use crate::com::github::javaparser::ast::r#type;
 pub struct HashCodeVisitor;
 
 impl HashCodeVisitor {
-	fn new() -> crate::com::github::javaparser::ast::visitor::hash_code_visitor::HashCodeVisitor {// hide constructor
+	fn new() -> crate::com::github::javaparser::ast::visitor::hash_code_visitor::HashCodeVisitor {
+		let mut self_ = HashCodeVisitor;
+	// hide constructor
+		self_
 	}
 
 	pub fn hash_code(node: &crate::com::github::javaparser::ast::node::Node) -> i32 {

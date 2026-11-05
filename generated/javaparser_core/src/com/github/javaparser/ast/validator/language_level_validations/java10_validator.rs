@@ -12,15 +12,20 @@ pub struct Java10Validator {
 
 impl Java10Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java10_validator::Java10Validator {
-		Java9Validator::new();
+		let mut self_ = Java10Validator {
+			base: Java9Validator::new(),
+			var_only_on_local_variable_definition_and_for_and_try: null,
+		};
+
 		// Released Language Features
 		{
 			/* 
 	             * Java 10 released local variable type inference in for and try-with (JEP286).
 	             * Java 11 released local variable type inference for lambda parameters also (JEP323)
 	             */ 
-			self.add(self.var_only_on_local_variable_definition_and_for_and_try);
+			self_.add(self_.var_only_on_local_variable_definition_and_for_and_try);
 		}
+		self_
 	}
 }
 

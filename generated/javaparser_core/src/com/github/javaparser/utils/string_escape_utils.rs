@@ -10,7 +10,10 @@ use java::util::HashSet;
 pub struct StringEscapeUtils;
 
 impl StringEscapeUtils {
-	fn new() -> crate::com::github::javaparser::utils::string_escape_utils::StringEscapeUtils {}
+	fn new() -> crate::com::github::javaparser::utils::string_escape_utils::StringEscapeUtils {
+		let mut self_ = StringEscapeUtils;
+		self_
+	}
 
 	/// <p>Escapes the characters in a {@code String} using Java String rules.</p>
 	/// <p>
@@ -160,14 +163,22 @@ struct LookupTranslator {
 
 impl LookupTranslator {
 	fn new(lookup: &[&[java::lang::CharSequence]]) -> crate::com::github::javaparser::utils::string_escape_utils::LookupTranslator {
-		self.lookup_map = HashMap::new();
-		self.prefix_set = HashSet::new();
+		let mut self_ = LookupTranslator {
+			base: CharSequenceTranslator::new(),
+			lookup_map: null,
+			prefix_set: null,
+			shortest: 0,
+			longest: 0,
+		};
+
+		self_.lookup_map = HashMap::new();
+		self_.prefix_set = HashSet::new();
 		let mut _shortest: i32 = Integer::MAX_VALUE;
 		let mut _longest: i32 = 0;
 		if lookup != null {
 			for /* final */ seq in lookup {
-				self.lookupMap.put(&seq[0].toString(), &seq[1].toString());
-				self.prefixSet.add(&seq[0].charAt(0));
+				self_.lookupMap.put(&seq[0].toString(), &seq[1].toString());
+				self_.prefixSet.add(&seq[0].charAt(0));
 				/* final */ let sz: i32 = seq[0].length();
 				if sz < _shortest {
 					_shortest = sz;
@@ -177,8 +188,9 @@ impl LookupTranslator {
 				}
 			}
 		}
-		self.shortest = _shortest;
-		self.longest = _longest;
+		self_.shortest = _shortest;
+		self_.longest = _longest;
+		self_
 	}
 
 	/// {@inheritDoc}
@@ -219,7 +231,13 @@ struct AggregateTranslator {
 
 impl AggregateTranslator {
 	fn new(translators: &[crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator]) -> crate::com::github::javaparser::utils::string_escape_utils::AggregateTranslator {
-		self.translators = if translators == null { null } else { translators.clone() };
+		let mut self_ = AggregateTranslator {
+			base: CharSequenceTranslator::new(),
+			translators: null,
+		};
+
+		self_.translators = if translators == null { null } else { translators.clone() };
+		self_
 	}
 
 	/// The first translator to consume codepoints from the input is the 'winner'.

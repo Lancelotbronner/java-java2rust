@@ -13,13 +13,19 @@ pub struct Java17Validator {
 
 impl Java17Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java17_validator::Java17Validator {
-		Java16Validator::new();
+		let mut self_ = Java17Validator {
+			base: Java16Validator::new(),
+			sealed_not_allowed_as_identifier: null,
+			permits_not_allowed_as_identifier: null,
+		};
+
 		// Released Language Features
 		// Sealed Classes - https://openjdk.java.net/jeps/409
-		self.add(self.sealed_not_allowed_as_identifier);
-		self.add(self.permits_not_allowed_as_identifier);
-		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_sealed_classes)?;
-		self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_permits_list_in_classes)?;
+		self_.add(self_.sealed_not_allowed_as_identifier);
+		self_.add(self_.permits_not_allowed_as_identifier);
+		self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_sealed_classes)?;
+		self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_permits_list_in_classes)?;
+		self_
 	}
 }
 

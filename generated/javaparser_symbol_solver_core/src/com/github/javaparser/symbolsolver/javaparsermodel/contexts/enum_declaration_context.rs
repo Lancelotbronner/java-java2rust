@@ -305,8 +305,13 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::en
 
 impl EnumDeclarationContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::enum_declaration_context::EnumDeclarationContext {
-		AbstractJavaParserContext::new(wrapped_node, type_solver);
-		self.javaParserTypeDeclarationAdapter = JavaParserTypeDeclarationAdapter::new(wrapped_node, type_solver, &self.get_declaration(), self);
+		let mut self_ = EnumDeclarationContext {
+			base: AbstractJavaParserContext::new(wrapped_node, type_solver),
+			java_parser_type_declaration_adapter: null,
+		};
+
+		self_.javaParserTypeDeclarationAdapter = JavaParserTypeDeclarationAdapter::new(wrapped_node, type_solver, &self_.get_declaration(), self_);
+		self_
 	}
 }
 

@@ -16,6 +16,11 @@ pub struct EnumDeclarationMetaModel {
 
 impl EnumDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::enum_declaration_meta_model::EnumDeclarationMetaModel {
-		TypeDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<EnumDeclaration>(), "EnumDeclaration", "com.github.javaparser.ast.body", false, false);
+		let mut self_ = EnumDeclarationMetaModel {
+			base: TypeDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<EnumDeclaration>(), "EnumDeclaration", "com.github.javaparser.ast.body", false, false),
+			entries_property_meta_model: null,
+			implemented_types_property_meta_model: null,
+		};
+		self_
 	}
 }

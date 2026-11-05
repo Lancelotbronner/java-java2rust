@@ -15,15 +15,29 @@ pub struct ReflectionFieldDeclaration {
 
 impl ReflectionFieldDeclaration {
 	pub fn new(field: &java::lang::reflect::Field, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_field_declaration::ReflectionFieldDeclaration {
-		self.field = field;
-		self.typeSolver = type_solver;
-		self.type = self.calc_type();
+		let mut self_ = ReflectionFieldDeclaration {
+			field: null,
+			type_solver: null,
+			r#type: null,
+		};
+
+		self_.field = field;
+		self_.typeSolver = type_solver;
+		self_.type = self_.calc_type();
+		self_
 	}
 
 	fn new(field: &java::lang::reflect::Field, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_field_declaration::ReflectionFieldDeclaration {
-		self.field = field;
-		self.typeSolver = type_solver;
-		self.type = r#type;
+		let mut self_ = ReflectionFieldDeclaration {
+			field: null,
+			type_solver: null,
+			r#type: null,
+		};
+
+		self_.field = field;
+		self_.typeSolver = type_solver;
+		self_.type = r#type;
+		self_
 	}
 
 	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {

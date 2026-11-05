@@ -9,7 +9,12 @@ pub struct Removed {
 
 impl Removed {
 	fn new(element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed {
-		self.element = element;
+		let mut self_ = Removed {
+			element: null,
+		};
+
+		self_.element = element;
+		self_
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

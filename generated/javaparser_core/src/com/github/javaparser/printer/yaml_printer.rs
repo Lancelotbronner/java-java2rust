@@ -15,7 +15,12 @@ impl YamlPrinter {
 	const NUM_SPACES_FOR_INDENT: i32 = 4;
 
 	pub fn new(output_node_type: bool) -> crate::com::github::javaparser::printer::yaml_printer::YamlPrinter {
-		self.outputNodeType = output_node_type;
+		let mut self_ = YamlPrinter {
+			output_node_type: false,
+		};
+
+		self_.outputNodeType = output_node_type;
+		self_
 	}
 
 	pub fn output(&self, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::String {

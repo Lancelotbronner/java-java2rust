@@ -37,24 +37,41 @@ impl CsmConditional {
 	}
 
 	pub fn new(property: &ObservableProperty, condition: &Condition, then_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, else_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
-		self.properties = Arrays::asList(property);
-		self.condition = condition;
-		self.thenElement = then_element;
-		self.elseElement = else_element;
+		let mut self_ = CsmConditional {
+			condition: null,
+			properties: null,
+			then_element: null,
+			else_element: null,
+		};
+
+		self_.properties = Arrays::asList(property);
+		self_.condition = condition;
+		self_.thenElement = then_element;
+		self_.elseElement = else_element;
+		self_
 	}
 
 	pub fn new(properties: &java::util::List, condition: &Condition, then_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, else_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
+		let mut self_ = CsmConditional {
+			condition: null,
+			properties: null,
+			then_element: null,
+			else_element: null,
+		};
+
 		if properties.size() < 1 {
 			return Err(IllegalArgumentException::new());
 		}
-		self.properties = properties;
-		self.condition = condition;
-		self.thenElement = then_element;
-		self.elseElement = else_element;
+		self_.properties = properties;
+		self_.condition = condition;
+		self_.thenElement = then_element;
+		self_.elseElement = else_element;
+		self_
 	}
 
 	pub fn new(property: &ObservableProperty, condition: &Condition, then_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
-		CsmConditional::new(property, condition, then_element, CsmNone::new());
+		let mut self_ = CsmConditional::new(property, condition, then_element, CsmNone::new());
+		self_
 	}
 
 	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) {

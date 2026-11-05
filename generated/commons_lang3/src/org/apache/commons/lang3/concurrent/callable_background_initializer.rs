@@ -253,14 +253,25 @@ impl crate::org::apache::commons::lang3::concurrent::callable_background_initial
 
 impl<T> CallableBackgroundInitializer {
 	pub fn new(call: &java::util::concurrent::Callable) -> crate::org::apache::commons::lang3::concurrent::callable_background_initializer::CallableBackgroundInitializer {
-		self.check_callable(call);
-		self.callable = call;
+		let mut self_ = CallableBackgroundInitializer {
+			base: crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer::new(),
+			callable: null,
+		};
+
+		self_.check_callable(call);
+		self_.callable = call;
+		self_
 	}
 
 	pub fn new(call: &java::util::concurrent::Callable, exec: &java::util::concurrent::ExecutorService) -> crate::org::apache::commons::lang3::concurrent::callable_background_initializer::CallableBackgroundInitializer {
-		BackgroundInitializer::new(exec);
-		self.check_callable(call);
-		self.callable = call;
+		let mut self_ = CallableBackgroundInitializer {
+			base: BackgroundInitializer::new(exec),
+			callable: null,
+		};
+
+		self_.check_callable(call);
+		self_.callable = call;
+		self_
 	}
 }
 

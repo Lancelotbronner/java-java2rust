@@ -5,7 +5,12 @@ pub struct Range {
 }
 
 impl Range {
-	pub fn new(begin: &crate::com::github::javaparser::position::Position, end: &crate::com::github::javaparser::position::Position) /* thrown(java.lang.IllegalArgumentException | java.lang.AssertionError) */ -> crate::com::github::javaparser::range::Range {
+	pub fn new(begin: &crate::com::github::javaparser::position::Position, end: &crate::com::github::javaparser::position::Position) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::range::Range {
+		let mut self_ = Range {
+			begin: null,
+			end: null,
+		};
+
 		if begin == null {
 			return Err(IllegalArgumentException::new("begin can't be null"));
 		}
@@ -14,12 +19,13 @@ impl Range {
 		}
 		// Force `begin` to be the position that is earliest within the document:
 		if begin.is_before(end)? {
-			self.begin = begin;
-			self.end = end;
+			self_.begin = begin;
+			self_.end = end;
 		} else {
-			self.begin = end;
-			self.end = begin;
+			self_.begin = end;
+			self_.end = begin;
 		}
+		self_
 	}
 
 	/// Create a new `Range` object using the given begin and end position.

@@ -15,6 +15,10 @@ pub struct ReturnStmtMetaModel {
 
 impl ReturnStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::return_stmt_meta_model::ReturnStmtMetaModel {
-		StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ReturnStmt>(), "ReturnStmt", "com.github.javaparser.ast.stmt", false, false);
+		let mut self_ = ReturnStmtMetaModel {
+			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ReturnStmt>(), "ReturnStmt", "com.github.javaparser.ast.stmt", false, false),
+			expression_property_meta_model: null,
+		};
+		self_
 	}
 }

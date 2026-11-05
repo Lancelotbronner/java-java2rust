@@ -634,17 +634,24 @@ impl Modifier {
 	}
 
 	pub fn new() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		Modifier::new(Keyword::PUBLIC);
+		let mut self_ = Modifier::new(Keyword::PUBLIC);
+		self_
 	}
 
 	pub fn new(keyword: &Keyword) -> crate::com::github::javaparser::ast::modifier::Modifier {
-		Modifier::new(null, keyword);
+		let mut self_ = Modifier::new(null, keyword);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, keyword: &Keyword) -> crate::com::github::javaparser::ast::modifier::Modifier {
-		Node::new(token_range);
-		self.set_keyword(keyword);
-		self.custom_initialization();
+		let mut self_ = Modifier {
+			base: Node::new(token_range),
+			keyword: null,
+		};
+
+		self_.set_keyword(keyword);
+		self_.custom_initialization();
+		self_
 	}
 
 	/// Utility method that instantiaties "Modifier"s for the keywords,

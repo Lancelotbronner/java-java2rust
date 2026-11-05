@@ -125,13 +125,27 @@ impl<T> Diff {
 	const serialVersionUID: i64 = 1;
 
 	fn new(field_name: &java::lang::String) -> crate::org::apache::commons::lang3::builder::diff::Diff {
-		self.fieldName = Objects::requireNonNull(field_name);
-		self.type = ObjectUtils::get_if_null(&TypeUtils::get_type_arguments(&self.getClass(), java::lang::class_of::<Diff>()).get(java::lang::class_of::<Diff>().getTypeParameters()[0]), java::lang::class_of::<Object>());
+		let mut self_ = Diff {
+			base: crate::org::apache::commons::lang3::tuple::pair::Pair::new(),
+			r#type: null,
+			field_name: null,
+		};
+
+		self_.fieldName = Objects::requireNonNull(field_name);
+		self_.type = ObjectUtils::get_if_null(&TypeUtils::get_type_arguments(&self_.getClass(), java::lang::class_of::<Diff>()).get(java::lang::class_of::<Diff>().getTypeParameters()[0]), java::lang::class_of::<Object>());
+		self_
 	}
 
 	fn new(field_name: &java::lang::String, r#type: &java::lang::reflect::Type) -> crate::org::apache::commons::lang3::builder::diff::Diff {
-		self.fieldName = Objects::requireNonNull(field_name);
-		self.type = Objects::requireNonNull(r#type);
+		let mut self_ = Diff {
+			base: crate::org::apache::commons::lang3::tuple::pair::Pair::new(),
+			r#type: null,
+			field_name: null,
+		};
+
+		self_.fieldName = Objects::requireNonNull(field_name);
+		self_.type = Objects::requireNonNull(r#type);
+		self_
 	}
 }
 

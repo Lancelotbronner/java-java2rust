@@ -933,7 +933,10 @@ impl MethodUtils {
 		return new_args;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils {
+		let mut self_ = MethodUtils;
+	// empty
+		self_
 	}
 }
 

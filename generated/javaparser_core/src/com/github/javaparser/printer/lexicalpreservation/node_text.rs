@@ -16,11 +16,17 @@ impl NodeText {
 	pub const NOT_FOUND: i32 = -1;
 
 	fn new(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
-		self.elements = TextElementList::new(elements);
+		let mut self_ = NodeText {
+			elements: null,
+		};
+
+		self_.elements = TextElementList::new(elements);
+		self_
 	}
 
 	fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
-		NodeText::new(LinkedList::new());
+		let mut self_ = NodeText::new(LinkedList::new());
+		self_
 	}
 
 	//

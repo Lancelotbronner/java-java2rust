@@ -701,18 +701,26 @@ impl crate::com::github::javaparser::ast::r#type::array_type::ArrayType for Arra
 
 impl ArrayType {
 	pub fn new(component_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, origin: &Origin, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayType {
-		ArrayType::new(null, component_type, origin, annotations);
+		let mut self_ = ArrayType::new(null, component_type, origin, annotations);
+		self_
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, annotations: &[crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr]) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayType {
-		ArrayType::new(r#type, Origin::TYPE, &crate::com::github::javaparser::ast::node_list::NodeList::node_list(annotations));
+		let mut self_ = ArrayType::new(r#type, Origin::TYPE, &crate::com::github::javaparser::ast::node_list::NodeList::node_list(annotations));
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, component_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, origin: &Origin, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayType {
-		ReferenceType::new(token_range, annotations);
-		self.set_component_type(component_type);
-		self.set_origin(origin);
-		self.custom_initialization();
+		let mut self_ = ArrayType {
+			base: ReferenceType::new(token_range, annotations),
+			component_type: null,
+			origin: null,
+		};
+
+		self_.set_component_type(component_type);
+		self_.set_origin(origin);
+		self_.custom_initialization();
+		self_
 	}
 
 	/// Takes lists of arrayBracketPairs, assumes the lists are ordered outer to inner and the pairs are ordered left to
@@ -810,9 +818,16 @@ pub struct ArrayBracketPair {
 
 impl ArrayBracketPair {
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, origin: &Origin, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayBracketPair {
-		self.set_token_range(token_range);
-		self.set_annotations(annotations);
-		self.set_origin(origin);
+		let mut self_ = ArrayBracketPair {
+			token_range: null,
+			annotations: null,
+			origin: null,
+		};
+
+		self_.set_token_range(token_range);
+		self_.set_annotations(annotations);
+		self_.set_origin(origin);
+		self_
 	}
 
 	pub fn get_annotations(&self) -> crate::com::github::javaparser::ast::node_list::NodeList {

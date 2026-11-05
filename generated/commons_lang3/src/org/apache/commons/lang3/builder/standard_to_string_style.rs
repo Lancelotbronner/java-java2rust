@@ -792,7 +792,12 @@ impl crate::org::apache::commons::lang3::builder::standard_to_string_style::Stan
 impl StandardToStringStyle {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new() -> crate::org::apache::commons::lang3::builder::standard_to_string_style::StandardToStringStyle {}
+	pub fn new() -> crate::org::apache::commons::lang3::builder::standard_to_string_style::StandardToStringStyle {
+		let mut self_ = StandardToStringStyle {
+			base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::new(),
+		};
+		self_
+	}
 }
 
 impl java::io::Serializable for StandardToStringStyle {}

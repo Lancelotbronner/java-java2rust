@@ -24,7 +24,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators:
 
 impl TypePatternSymbolDeclarator {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::type_pattern_symbol_declarator::TypePatternSymbolDeclarator {
-		AbstractSymbolDeclarator::new(wrapped_node, type_solver);
+		let mut self_ = TypePatternSymbolDeclarator {
+			base: AbstractSymbolDeclarator::new(wrapped_node, type_solver),
+		};
+		self_
 	}
 }
 

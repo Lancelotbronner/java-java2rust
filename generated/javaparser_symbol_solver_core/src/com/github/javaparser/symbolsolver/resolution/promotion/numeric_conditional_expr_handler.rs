@@ -30,8 +30,14 @@ impl NumericConditionalExprHandler {
 	}
 
 	pub fn new(then_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, else_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::NumericConditionalExprHandler {
-		self.thenExpr = then_expr;
-		self.elseExpr = else_expr;
+		let mut self_ = NumericConditionalExprHandler {
+			then_expr: null,
+			else_expr: null,
+		};
+
+		self_.thenExpr = then_expr;
+		self_.elseExpr = else_expr;
+		self_
 	}
 
 	pub fn resolve_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {

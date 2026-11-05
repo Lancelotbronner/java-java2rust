@@ -19,27 +19,47 @@ pub struct MethodUsage {
 
 impl MethodUsage {
 	pub fn new(declaration: &crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
-		self.typeParametersMap = ResolvedTypeParametersMap::empty();
-		self.declaration = declaration;
-		self.param_types.addAll(&declaration.formal_parameter_types());
-		self.exception_types.addAll(&declaration.get_specified_exceptions());
-		self.return_type = declaration.get_return_type();
+		let mut self_ = MethodUsage {
+			declaration: null,
+			param_types: null,
+			exception_types: null,
+			return_type: null,
+			type_parameters_map: null,
+		};
+
+		self_.typeParametersMap = ResolvedTypeParametersMap::empty();
+		self_.declaration = declaration;
+		self_.param_types.addAll(&declaration.formal_parameter_types());
+		self_.exception_types.addAll(&declaration.get_specified_exceptions());
+		self_.return_type = declaration.get_return_type();
+		self_
 	}
 
 	pub fn new(declaration: &crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, param_types: &java::util::List, return_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
-		MethodUsage::new(declaration, param_types, return_type, &declaration.get_specified_exceptions(), &ResolvedTypeParametersMap::empty());
+		let mut self_ = MethodUsage::new(declaration, param_types, return_type, &declaration.get_specified_exceptions(), &ResolvedTypeParametersMap::empty());
+		self_
 	}
 
 	pub fn new(declaration: &crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, param_types: &java::util::List, return_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, exception_types: &java::util::List) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
-		MethodUsage::new(declaration, param_types, return_type, exception_types, &ResolvedTypeParametersMap::empty());
+		let mut self_ = MethodUsage::new(declaration, param_types, return_type, exception_types, &ResolvedTypeParametersMap::empty());
+		self_
 	}
 
 	fn new(declaration: &crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, param_types: &java::util::List, return_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, exception_types: &java::util::List, type_parameters_map: &crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
-		self.declaration = declaration;
-		self.paramTypes = param_types;
-		self.returnType = return_type;
-		self.exceptionTypes = exception_types;
-		self.typeParametersMap = type_parameters_map;
+		let mut self_ = MethodUsage {
+			declaration: null,
+			param_types: null,
+			exception_types: null,
+			return_type: null,
+			type_parameters_map: null,
+		};
+
+		self_.declaration = declaration;
+		self_.paramTypes = param_types;
+		self_.returnType = return_type;
+		self_.exceptionTypes = exception_types;
+		self_.typeParametersMap = type_parameters_map;
+		self_
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

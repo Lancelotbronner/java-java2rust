@@ -562,7 +562,10 @@ impl DurationFormatUtils {
 		return if pad_with_zeros { StringUtils::left_pad(long_string, count, '0') } else { long_string };
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils {
+		let mut self_ = DurationFormatUtils;
+	// empty
+		self_
 	}
 }
 
@@ -570,7 +573,7 @@ impl DurationFormatUtils {
 struct Token {
 	value: java::lang::CharSequence,
 	count: i32,
-	optional_index: i32 = -1,
+	optional_index: i32,
 }
 
 impl Token {
@@ -583,11 +586,18 @@ impl Token {
 	}
 
 	fn new(value: &java::lang::CharSequence, optional: bool, optional_index: i32) -> crate::org::apache::commons::lang3::time::duration_format_utils::Token {
-		self.value = Objects::requireNonNull(value, "value");
-		self.count = 1;
+		let mut self_ = Token {
+			value: null,
+			count: 0,
+			optional_index: -1,
+		};
+
+		self_.value = Objects::requireNonNull(value, "value");
+		self_.count = 1;
 		if optional {
-			self.optionalIndex = optional_index;
+			self_.optionalIndex = optional_index;
 		}
+		self_
 	}
 
 	/// Supports equality of this Token to another Token.

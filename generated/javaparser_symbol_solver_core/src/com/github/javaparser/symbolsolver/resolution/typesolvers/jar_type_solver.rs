@@ -66,19 +66,37 @@ impl JarTypeSolver {
 	}
 
 	pub fn new(path_to_jar_or_class_file_hierarchy: &java::nio::file::Path) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
-		JarTypeSolver::new(&path_to_jar_or_class_file_hierarchy.toFile());
+		let mut self_ = JarTypeSolver::new(&path_to_jar_or_class_file_hierarchy.toFile());
+		self_
 	}
 
 	pub fn new(path_to_jar_or_class_file_hierarchy: &java::io::File) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
-		JarTypeSolver::new(&path_to_jar_or_class_file_hierarchy.getAbsolutePath());
+		let mut self_ = JarTypeSolver::new(&path_to_jar_or_class_file_hierarchy.getAbsolutePath());
+		self_
 	}
 
 	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
-		self.add_path_to_jar(path_to_jar_or_class_file_hierarchy)?;
+		let mut self_ = JarTypeSolver {
+			class_pool: null,
+			known_classes: null,
+			module_to_exported_packages: null,
+			parent: null,
+		};
+
+		self_.add_path_to_jar(path_to_jar_or_class_file_hierarchy)?;
+		self_
 	}
 
 	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.IOException | java.io.FileNotFoundException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
-		self.add_path_to_jar(&self.dump_to_temp_file(jar_input_stream).getAbsolutePath())?;
+		let mut self_ = JarTypeSolver {
+			class_pool: null,
+			known_classes: null,
+			module_to_exported_packages: null,
+			parent: null,
+		};
+
+		self_.add_path_to_jar(&self_.dump_to_temp_file(jar_input_stream).getAbsolutePath())?;
+		self_
 	}
 
 	/// Utility function to dump the input stream into a temporary file.

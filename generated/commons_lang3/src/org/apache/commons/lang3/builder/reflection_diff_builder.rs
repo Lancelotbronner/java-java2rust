@@ -70,12 +70,19 @@ impl<T> ReflectionDiffBuilder {
 	}
 
 	fn new(diff_builder: &crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder, exclude_field_names: &[java::lang::String]) -> crate::org::apache::commons::lang3::builder::reflection_diff_builder::ReflectionDiffBuilder {
-		self.diffBuilder = diff_builder;
-		self.excludeFieldNames = exclude_field_names;
+		let mut self_ = ReflectionDiffBuilder {
+			diff_builder: null,
+			exclude_field_names: null,
+		};
+
+		self_.diffBuilder = diff_builder;
+		self_.excludeFieldNames = exclude_field_names;
+		self_
 	}
 
 	pub fn new(left: T, right: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::reflection_diff_builder::ReflectionDiffBuilder {
-		ReflectionDiffBuilder::new(&DiffBuilder<T>::builder().set_left(left).set_right(right).set_style(style).build(), null);
+		let mut self_ = ReflectionDiffBuilder::new(&DiffBuilder<T>::builder().set_left(left).set_right(right).set_style(style).build(), null);
+		self_
 	}
 
 	fn accept(&self, field: &java::lang::reflect::Field) -> bool {
@@ -172,12 +179,18 @@ impl<T> crate::org::apache::commons::lang3::builder::builder::Builder for Reflec
 /// @param <T> type of the left and right object.
 /// @since 3.15.0
 pub struct Builder<T> {
-	exclude_field_names: &[java::lang::String] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY,
+	exclude_field_names: &[java::lang::String],
 	diff_builder: crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder,
 }
 
 impl<T> Builder {
-	pub fn new() -> crate::org::apache::commons::lang3::builder::reflection_diff_builder::Builder {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::builder::reflection_diff_builder::Builder {
+		let mut self_ = Builder {
+			exclude_field_names: crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY,
+			diff_builder: null,
+		};
+	// empty
+		self_
 	}
 
 	/// Builds a new configured {@link ReflectionDiffBuilder}.

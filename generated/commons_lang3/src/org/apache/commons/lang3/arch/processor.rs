@@ -8,8 +8,14 @@ pub struct Processor {
 
 impl Processor {
 	pub fn new(arch: &Arch, r#type: &Type) -> crate::org::apache::commons::lang3::arch::processor::Processor {
-		self.arch = arch;
-		self.type = r#type;
+		let mut self_ = Processor {
+			arch: null,
+			r#type: null,
+		};
+
+		self_.arch = arch;
+		self_.type = r#type;
+		self_
 	}
 
 	/// Gets the processor architecture as an {@link Arch} enum.

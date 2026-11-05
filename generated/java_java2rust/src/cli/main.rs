@@ -14,7 +14,7 @@ use java::nio::file::Paths;
 use java::util::Arrays;
 
 pub struct Main {
-	language_level: LanguageLevel = ParserConfiguration::LanguageLevel::JAVA_25,
+	language_level: LanguageLevel,
 }
 
 impl Main {

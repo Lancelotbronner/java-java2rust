@@ -66,21 +66,33 @@ impl<T> DiffBuilder {
 	}
 
 	pub fn new(left: T, right: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		DiffBuilder::new(left, right, style, true);
+		let mut self_ = DiffBuilder::new(left, right, style, true);
+		self_
 	}
 
 	pub fn new(left: T, right: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, test_objects_equals: bool) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		DiffBuilder::new(left, right, style, test_objects_equals, self.TO_STRING_FORMAT);
+		let mut self_ = DiffBuilder::new(left, right, style, test_objects_equals, self_.TO_STRING_FORMAT);
+		self_
 	}
 
 	fn new(left: T, right: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, test_objects_equals: bool, to_string_format: &java::lang::String) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		self.left = Objects::requireNonNull(left, "left");
-		self.right = Objects::requireNonNull(right, "right");
-		self.diffs = ArrayList::new();
-		self.toStringFormat = to_string_format;
-		self.style = if style != null { style } else { crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::DEFAULT_STYLE };
+		let mut self_ = DiffBuilder {
+			diffs: null,
+			equals: false,
+			left: null,
+			right: null,
+			style: null,
+			to_string_format: null,
+		};
+
+		self_.left = Objects::requireNonNull(left, "left");
+		self_.right = Objects::requireNonNull(right, "right");
+		self_.diffs = ArrayList::new();
+		self_.toStringFormat = to_string_format;
+		self_.style = if style != null { style } else { crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::DEFAULT_STYLE };
 		// Don't compare any fields if objects equal
-		self.equals = test_objects_equals && Objects::equals(left, right);
+		self_.equals = test_objects_equals && Objects::equals(left, right);
+		self_
 	}
 
 	fn add<F>(&self, field_name: &java::lang::String, left: &crate::org::apache::commons::lang3::builder::diff_builder::SerializableSupplier, right: &crate::org::apache::commons::lang3::builder::diff_builder::SerializableSupplier, r#type: &java::lang::Class) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
@@ -361,12 +373,21 @@ pub struct Builder<T> {
 	left: T,
 	right: T,
 	style: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
-	test_objects_equals: bool = true,
-	to_string_format: java::lang::String = TO_STRING_FORMAT,
+	test_objects_equals: bool,
+	to_string_format: java::lang::String,
 }
 
 impl<T> Builder {
-	pub fn new() -> crate::org::apache::commons::lang3::builder::diff_builder::Builder {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::builder::diff_builder::Builder {
+		let mut self_ = Builder {
+			left: null,
+			right: null,
+			style: null,
+			test_objects_equals: true,
+			to_string_format: TO_STRING_FORMAT,
+		};
+	// empty
+		self_
 	}
 
 	/// Builds a new configured {@link DiffBuilder}.
@@ -430,9 +451,15 @@ impl<T> SDiff {
 	const serialVersionUID: i64 = 1;
 
 	fn new(field_name: &java::lang::String, left_supplier: &crate::org::apache::commons::lang3::builder::diff_builder::SerializableSupplier, right_supplier: &crate::org::apache::commons::lang3::builder::diff_builder::SerializableSupplier, r#type: &java::lang::Class) -> crate::org::apache::commons::lang3::builder::diff_builder::SDiff {
-		Diff::new(field_name, r#type);
-		self.leftSupplier = Objects::requireNonNull(left_supplier);
-		self.rightSupplier = Objects::requireNonNull(right_supplier);
+		let mut self_ = SDiff {
+			base: Diff::new(field_name, r#type),
+			left_supplier: null,
+			right_supplier: null,
+		};
+
+		self_.leftSupplier = Objects::requireNonNull(left_supplier);
+		self_.rightSupplier = Objects::requireNonNull(right_supplier);
+		self_
 	}
 
 	pub fn get_left(&self) -> T {

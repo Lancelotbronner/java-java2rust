@@ -771,29 +771,44 @@ impl crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType fo
 
 impl WildcardType {
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType {
-		WildcardType::new(null, null, null, NodeList::new());
+		let mut self_ = WildcardType::new(null, null, null, NodeList::new());
+		self_
 	}
 
 	pub fn new(extended_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType) -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType {
-		WildcardType::new(null, extended_type, null, NodeList::new());
+		let mut self_ = WildcardType::new(null, extended_type, null, NodeList::new());
+		self_
 	}
 
 	pub fn new(extended_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, super_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType {
-		WildcardType::new(null, extended_type, super_type, annotations);
+		let mut self_ = WildcardType::new(null, extended_type, super_type, annotations);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, extended_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, super_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType {
-		Type::new(token_range, annotations);
-		self.set_extended_type(extended_type);
-		self.set_super_type(super_type);
-		self.custom_initialization();
+		let mut self_ = WildcardType {
+			base: Type::new(token_range, annotations),
+			extended_type: null,
+			super_type: null,
+		};
+
+		self_.set_extended_type(extended_type);
+		self_.set_super_type(super_type);
+		self_.custom_initialization();
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, extended_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType, super_type: &crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType) -> crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType {
-		Type::new(token_range);
-		self.set_extended_type(extended_type);
-		self.set_super_type(super_type);
-		self.custom_initialization();
+		let mut self_ = WildcardType {
+			base: Type::new(token_range),
+			extended_type: null,
+			super_type: null,
+		};
+
+		self_.set_extended_type(extended_type);
+		self_.set_super_type(super_type);
+		self_.custom_initialization();
+		self_
 	}
 }
 

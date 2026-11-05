@@ -36,8 +36,14 @@ impl ReflectionAnnotationMemberDeclaration {
 	}
 
 	pub fn new(annotation_member: &java::lang::reflect::Method, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_annotation_member_declaration::ReflectionAnnotationMemberDeclaration {
-		self.annotationMember = annotation_member;
-		self.typeSolver = type_solver;
+		let mut self_ = ReflectionAnnotationMemberDeclaration {
+			annotation_member: null,
+			type_solver: null,
+		};
+
+		self_.annotationMember = annotation_member;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn get_default_value(&self) -> javaparser_core::com::github::javaparser::ast::expr::expression::Expression {

@@ -6,7 +6,10 @@ pub struct MethodAmbiguityException {
 
 impl MethodAmbiguityException {
 	pub fn new(description: &java::lang::String) -> crate::com::github::javaparser::resolution::method_ambiguity_exception::MethodAmbiguityException {
-		RuntimeException::new(description);
+		let mut self_ = MethodAmbiguityException {
+			base: RuntimeException::new(description),
+		};
+		self_
 	}
 }
 

@@ -45,8 +45,8 @@ use crate::org::apache::commons::lang3::tuple::ImmutablePair;
 /// @since 2.0
 pub struct StopWatch {
 	message: java::lang::String,
-	running_state: State = State::UNSTARTED,
-	split_state: SplitState = SplitState::UNSPLIT,
+	running_state: State,
+	split_state: SplitState,
 	start_time_nanos: i64,
 	start_instant: java::time::Instant,
 	stop_instant: java::time::Instant,
@@ -74,11 +74,24 @@ impl StopWatch {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::time::stop_watch::StopWatch {
-		StopWatch::new(null);
+		let mut self_ = StopWatch::new(null);
+		self_
 	}
 
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::time::stop_watch::StopWatch {
-		self.message = message;
+		let mut self_ = StopWatch {
+			message: null,
+			running_state: State::UNSTARTED,
+			split_state: SplitState::UNSPLIT,
+			start_time_nanos: 0,
+			start_instant: null,
+			stop_instant: null,
+			stop_time_nanos: 0,
+			splits: null,
+		};
+
+		self_.message = message;
+		self_
 	}
 
 	/// Formats the split time with {@link DurationFormatUtils#formatDurationHMS}.
@@ -537,7 +550,10 @@ pub struct Split {
 
 impl Split {
 	pub fn new(label: &java::lang::String, duration: &java::time::Duration) -> crate::org::apache::commons::lang3::time::stop_watch::Split {
-		ImmutablePair::new(label, duration);
+		let mut self_ = Split {
+			base: ImmutablePair::new(label, duration),
+		};
+		self_
 	}
 
 	/// Gets the label of this split.

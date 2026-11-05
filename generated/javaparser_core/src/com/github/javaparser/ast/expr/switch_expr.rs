@@ -950,18 +950,26 @@ impl crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr for Swit
 
 impl SwitchExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr {
-		SwitchExpr::new(null, NameExpr::new(), NodeList::new());
+		let mut self_ = SwitchExpr::new(null, NameExpr::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(selector: &crate::com::github::javaparser::ast::expr::expression::Expression, entries: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr {
-		SwitchExpr::new(null, selector, entries);
+		let mut self_ = SwitchExpr::new(null, selector, entries);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, selector: &crate::com::github::javaparser::ast::expr::expression::Expression, entries: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr {
-		Expression::new(token_range);
-		self.set_selector(selector);
-		self.set_entries(entries);
-		self.custom_initialization();
+		let mut self_ = SwitchExpr {
+			base: Expression::new(token_range),
+			selector: null,
+			entries: null,
+		};
+
+		self_.set_selector(selector);
+		self_.set_entries(entries);
+		self_.custom_initialization();
+		self_
 	}
 }
 

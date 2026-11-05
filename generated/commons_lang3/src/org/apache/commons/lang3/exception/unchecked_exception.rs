@@ -11,7 +11,10 @@ impl UncheckedException {
 	const serialVersionUID: i64 = 1;
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::unchecked_exception::UncheckedException {
-		RuntimeException::new(cause);
+		let mut self_ = UncheckedException {
+			base: RuntimeException::new(cause),
+		};
+		self_
 	}
 }
 

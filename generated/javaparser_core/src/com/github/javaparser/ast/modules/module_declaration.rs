@@ -686,24 +686,35 @@ impl crate::com::github::javaparser::ast::modules::module_declaration::ModuleDec
 
 impl ModuleDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
-		ModuleDeclaration::new(null, NodeList::new(), Name::new(), false, NodeList::new());
+		let mut self_ = ModuleDeclaration::new(null, NodeList::new(), Name::new(), false, NodeList::new());
+		self_
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, is_open: bool) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
-		ModuleDeclaration::new(null, NodeList::new(), name, is_open, NodeList::new());
+		let mut self_ = ModuleDeclaration::new(null, NodeList::new(), name, is_open, NodeList::new());
+		self_
 	}
 
 	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name, is_open: bool, directives: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
-		ModuleDeclaration::new(null, annotations, name, is_open, directives);
+		let mut self_ = ModuleDeclaration::new(null, annotations, name, is_open, directives);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name, is_open: bool, directives: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
-		Node::new(token_range);
-		self.set_annotations(annotations);
-		self.set_name(name);
-		self.set_open(is_open);
-		self.set_directives(directives);
-		self.custom_initialization();
+		let mut self_ = ModuleDeclaration {
+			base: Node::new(token_range),
+			name: null,
+			annotations: null,
+			is_open: false,
+			directives: null,
+		};
+
+		self_.set_annotations(annotations);
+		self_.set_name(name);
+		self_.set_open(is_open);
+		self_.set_directives(directives);
+		self_.custom_initialization();
+		self_
 	}
 }
 

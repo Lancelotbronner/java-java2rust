@@ -23,10 +23,18 @@ impl MethodType {
 	}
 
 	pub fn new(type_parameters: &java::util::List, formal_argument_types: &java::util::List, return_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, exception_types: &java::util::List) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::method_type::MethodType {
-		self.typeParameters = type_parameters;
-		self.formalArgumentTypes = formal_argument_types;
-		self.returnType = return_type;
-		self.exceptionTypes = exception_types;
+		let mut self_ = MethodType {
+			type_parameters: null,
+			formal_argument_types: null,
+			return_type: null,
+			exception_types: null,
+		};
+
+		self_.typeParameters = type_parameters;
+		self_.formalArgumentTypes = formal_argument_types;
+		self_.returnType = return_type;
+		self_.exceptionTypes = exception_types;
+		self_
 	}
 
 	pub fn get_type_parameters(&self) -> java::util::List {

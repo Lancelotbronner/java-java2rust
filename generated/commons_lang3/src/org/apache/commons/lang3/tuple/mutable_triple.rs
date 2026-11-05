@@ -116,12 +116,28 @@ impl<L, M, R> MutableTriple {
 		return crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple::of(&Objects::requireNonNull(left, "left"), &Objects::requireNonNull(middle, "middle"), &Objects::requireNonNull(right, "right"));
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple {}
+	pub fn new() -> crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple {
+		let mut self_ = MutableTriple {
+			base: crate::org::apache::commons::lang3::tuple::triple::Triple::new(),
+			left: null,
+			middle: null,
+			right: null,
+		};
+		self_
+	}
 
 	pub fn new(left: L, middle: M, right: R) -> crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple {
-		self.left = left;
-		self.middle = middle;
-		self.right = right;
+		let mut self_ = MutableTriple {
+			base: crate::org::apache::commons::lang3::tuple::triple::Triple::new(),
+			left: null,
+			middle: null,
+			right: null,
+		};
+
+		self_.left = left;
+		self_.middle = middle;
+		self_.right = right;
+		self_
 	}
 }
 

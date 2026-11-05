@@ -15,6 +15,10 @@ pub struct BlockStmtMetaModel {
 
 impl BlockStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::block_stmt_meta_model::BlockStmtMetaModel {
-		StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<BlockStmt>(), "BlockStmt", "com.github.javaparser.ast.stmt", false, false);
+		let mut self_ = BlockStmtMetaModel {
+			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<BlockStmt>(), "BlockStmt", "com.github.javaparser.ast.stmt", false, false),
+			statements_property_meta_model: null,
+		};
+		self_
 	}
 }

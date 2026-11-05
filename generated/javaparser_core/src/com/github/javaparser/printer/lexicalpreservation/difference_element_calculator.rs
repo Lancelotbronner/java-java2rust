@@ -66,7 +66,12 @@ impl DifferenceElementCalculator {
 	}
 
 	pub fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element_calculator::DifferenceElementCalculator {
-		self.cache = HashMap::new();
+		let mut self_ = DifferenceElementCalculator {
+			cache: null,
+		};
+
+		self_.cache = HashMap::new();
+		self_
 	}
 
 	fn replacement(&self, a: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, b: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> bool {
@@ -293,8 +298,14 @@ pub struct ChildPositionInfo {
 
 impl ChildPositionInfo {
 	fn new(node: &crate::com::github::javaparser::ast::node::Node, position: &java::lang::Integer) -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element_calculator::ChildPositionInfo {
-		self.node = node;
-		self.position = position;
+		let mut self_ = ChildPositionInfo {
+			node: null,
+			position: null,
+		};
+
+		self_.node = node;
+		self_.position = position;
+		self_
 	}
 
 	pub fn equals(&self, other: &java::lang::Object) -> bool {

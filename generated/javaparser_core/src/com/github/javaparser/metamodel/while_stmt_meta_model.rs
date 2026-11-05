@@ -16,6 +16,11 @@ pub struct WhileStmtMetaModel {
 
 impl WhileStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::while_stmt_meta_model::WhileStmtMetaModel {
-		StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<WhileStmt>(), "WhileStmt", "com.github.javaparser.ast.stmt", false, false);
+		let mut self_ = WhileStmtMetaModel {
+			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<WhileStmt>(), "WhileStmt", "com.github.javaparser.ast.stmt", false, false),
+			body_property_meta_model: null,
+			condition_property_meta_model: null,
+		};
+		self_
 	}
 }

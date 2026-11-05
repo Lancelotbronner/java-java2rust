@@ -25,34 +25,58 @@ impl NotImplementedException {
 	const serialVersionUID: i64 = 20131021;
 
 	pub fn new() -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		self.code = null;
+		let mut self_ = NotImplementedException {
+			base: java::lang::UnsupportedOperationException::new(),
+			code: null,
+		};
+
+		self_.code = null;
+		self_
 	}
 
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		NotImplementedException::new(message, null as String);
+		let mut self_ = NotImplementedException::new(message, null as String);
+		self_
 	}
 
 	pub fn new(message: &java::lang::String, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		UnsupportedOperationException::new(message);
-		self.code = code;
+		let mut self_ = NotImplementedException {
+			base: UnsupportedOperationException::new(message),
+			code: null,
+		};
+
+		self_.code = code;
+		self_
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		NotImplementedException::new(message, cause, null);
+		let mut self_ = NotImplementedException::new(message, cause, null);
+		self_
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		UnsupportedOperationException::new(message, cause);
-		self.code = code;
+		let mut self_ = NotImplementedException {
+			base: UnsupportedOperationException::new(message, cause),
+			code: null,
+		};
+
+		self_.code = code;
+		self_
 	}
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		NotImplementedException::new(cause, null);
+		let mut self_ = NotImplementedException::new(cause, null);
+		self_
 	}
 
 	pub fn new(cause: &java::lang::Throwable, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		UnsupportedOperationException::new(cause);
-		self.code = code;
+		let mut self_ = NotImplementedException {
+			base: UnsupportedOperationException::new(cause),
+			code: null,
+		};
+
+		self_.code = code;
+		self_
 	}
 
 	/// Obtain the not implemented code. This is an unformatted piece of text intended to point to

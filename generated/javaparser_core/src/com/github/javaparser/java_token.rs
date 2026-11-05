@@ -12,20 +12,30 @@ pub struct JavaToken {
 	range: crate::com::github::javaparser::range::Range,
 	kind: i32,
 	text: java::lang::String,
-	previous_token: crate::com::github::javaparser::java_token::JavaToken = null,
-	next_token: crate::com::github::javaparser::java_token::JavaToken = null,
+	previous_token: crate::com::github::javaparser::java_token::JavaToken,
+	next_token: crate::com::github::javaparser::java_token::JavaToken,
 }
 
 impl JavaToken {
 	fn new() -> crate::com::github::javaparser::java_token::JavaToken {
-		JavaToken::new(null, 0, "INVALID", null, null);
+		let mut self_ = JavaToken::new(null, 0, "INVALID", null, null);
+		self_
 	}
 
 	pub fn new(kind: i32, text: &java::lang::String) -> crate::com::github::javaparser::java_token::JavaToken {
-		JavaToken::new(null, kind, text, null, null);
+		let mut self_ = JavaToken::new(null, kind, text, null, null);
+		self_
 	}
 
 	fn new(token: &crate::com::github::javaparser::token::Token, tokens: &java::util::List) -> crate::com::github::javaparser::java_token::JavaToken {
+		let mut self_ = JavaToken {
+			range: null,
+			kind: 0,
+			text: null,
+			previous_token: null,
+			next_token: null,
+		};
+
 		// You could be puzzled by the following lines
 		//
 		// The reason why these lines are necessary is the fact that Java is ambiguous. There are cases where the
@@ -66,19 +76,28 @@ impl JavaToken {
 			range = Range::range(token.beginLine, token.beginColumn, token.endLine, token.beginColumn + 1);
 			text = ">>";
 		}
-		self.range = range;
-		self.kind = token.kind;
-		self.text = text;
+		self_.range = range;
+		self_.kind = token.kind;
+		self_.text = text;
 		if !tokens.isEmpty() {
 			/* final */ let previous_token: JavaToken = tokens.get(tokens.size() - 1);
-			self.previousToken = previous_token;
-			previous_token.nextToken = self;
+			self_.previousToken = previous_token;
+			previous_token.nextToken = self_;
 		} else {
-			self.previous_token = null;
+			self_.previous_token = null;
 		}
+		self_
 	}
 
 	pub fn new(kind: i32) -> crate::com::github::javaparser::java_token::JavaToken {
+		let mut self_ = JavaToken {
+			range: null,
+			kind: 0,
+			text: null,
+			previous_token: null,
+			next_token: null,
+		};
+
 		let mut content: String = GeneratedJavaParserConstants.tokenImage[kind];
 		if content.startsWith("\"") {
 			content = content.substring(1, content.length() - 1);
@@ -88,17 +107,27 @@ impl JavaToken {
 		} else if TokenTypes::is_whitespace(kind) {
 			content = " ";
 		}
-		self.kind = kind;
-		self.text = content;
+		self_.kind = kind;
+		self_.text = content;
+		self_
 	}
 
 	pub fn new(range: &crate::com::github::javaparser::range::Range, kind: i32, text: &java::lang::String, previous_token: &crate::com::github::javaparser::java_token::JavaToken, next_token: &crate::com::github::javaparser::java_token::JavaToken) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::java_token::JavaToken {
+		let mut self_ = JavaToken {
+			range: null,
+			kind: 0,
+			text: null,
+			previous_token: null,
+			next_token: null,
+		};
+
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(text)?;
-		self.range = range;
-		self.kind = kind;
-		self.text = text;
-		self.previousToken = previous_token;
-		self.nextToken = next_token;
+		self_.range = range;
+		self_.kind = kind;
+		self_.text = text;
+		self_.previousToken = previous_token;
+		self_.nextToken = next_token;
+		self_
 	}
 
 	pub fn get_range(&self) -> java::util::Optional {

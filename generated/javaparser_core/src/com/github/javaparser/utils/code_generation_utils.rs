@@ -9,7 +9,10 @@ use java::nio::file::Paths;
 pub struct CodeGenerationUtils;
 
 impl CodeGenerationUtils {
-	fn new() -> crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils {}
+	fn new() -> crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils {
+		let mut self_ = CodeGenerationUtils;
+		self_
+	}
 
 	pub fn getter_name(r#type: &java::lang::Class, name: &java::lang::String) -> java::lang::String {
 		if name.startsWith("is") && java::lang::class_of::<bool>().equals(r#type) {

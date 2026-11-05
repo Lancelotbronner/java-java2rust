@@ -813,23 +813,33 @@ impl crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt for F
 
 impl ForEachStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt {
-		ForEachStmt::new(null, VariableDeclarationExpr::new(), NameExpr::new(), ReturnStmt::new());
+		let mut self_ = ForEachStmt::new(null, VariableDeclarationExpr::new(), NameExpr::new(), ReturnStmt::new());
+		self_
 	}
 
 	pub fn new(variable: &crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, iterable: &crate::com::github::javaparser::ast::expr::expression::Expression, body: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt {
-		ForEachStmt::new(null, variable, iterable, body);
+		let mut self_ = ForEachStmt::new(null, variable, iterable, body);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, variable: &crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, iterable: &crate::com::github::javaparser::ast::expr::expression::Expression, body: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt {
-		Statement::new(token_range);
-		self.set_variable(variable);
-		self.set_iterable(iterable);
-		self.set_body(body);
-		self.custom_initialization();
+		let mut self_ = ForEachStmt {
+			base: Statement::new(token_range),
+			variable: null,
+			iterable: null,
+			body: null,
+		};
+
+		self_.set_variable(variable);
+		self_.set_iterable(iterable);
+		self_.set_body(body);
+		self_.custom_initialization();
+		self_
 	}
 
 	pub fn new(variable: &crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, iterable: &java::lang::String, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt {
-		ForEachStmt::new(null, variable, NameExpr::new(iterable), body);
+		let mut self_ = ForEachStmt::new(null, variable, NameExpr::new(iterable), body);
+		self_
 	}
 }
 

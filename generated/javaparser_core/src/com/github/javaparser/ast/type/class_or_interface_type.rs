@@ -842,31 +842,43 @@ impl crate::com::github::javaparser::ast::r#type::class_or_interface_type::Class
 
 impl ClassOrInterfaceType {
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType {
-		ClassOrInterfaceType::new(null, null, SimpleName::new(), null, NodeList::new());
+		let mut self_ = ClassOrInterfaceType::new(null, null, SimpleName::new(), null, NodeList::new());
+		self_
 	}
 
 	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType {
-		ClassOrInterfaceType::new(null, null, SimpleName::new(name), null, NodeList::new());
+		let mut self_ = ClassOrInterfaceType::new(null, null, SimpleName::new(name), null, NodeList::new());
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, name: &java::lang::String) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType {
-		ClassOrInterfaceType::new(null, scope, SimpleName::new(name), null, NodeList::new());
+		let mut self_ = ClassOrInterfaceType::new(null, scope, SimpleName::new(name), null, NodeList::new());
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType {
-		ClassOrInterfaceType::new(null, scope, name, type_arguments, NodeList::new());
+		let mut self_ = ClassOrInterfaceType::new(null, scope, name, type_arguments, NodeList::new());
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType {
-		ClassOrInterfaceType::new(null, scope, name, type_arguments, annotations);
+		let mut self_ = ClassOrInterfaceType::new(null, scope, name, type_arguments, annotations);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, scope: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType {
-		ReferenceType::new(token_range, annotations);
-		self.set_scope(scope);
-		self.set_name(name);
-		self.set_type_arguments(type_arguments);
-		self.custom_initialization();
+		let mut self_ = ClassOrInterfaceType {
+			base: ReferenceType::new(token_range, annotations),
+			scope: null,
+			name: null,
+			type_arguments: null,
+		};
+
+		self_.set_scope(scope);
+		self_.set_name(name);
+		self_.set_type_arguments(type_arguments);
+		self_.custom_initialization();
+		self_
 	}
 }
 

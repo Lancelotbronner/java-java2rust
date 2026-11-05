@@ -981,24 +981,35 @@ impl crate::com::github::javaparser::ast::body::record_declaration::RecordDeclar
 
 impl RecordDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
-		RecordDeclaration::new(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), null);
+		let mut self_ = RecordDeclaration::new(null, NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), null);
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
-		RecordDeclaration::new(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), null);
+		let mut self_ = RecordDeclaration::new(null, modifiers, NodeList::new(), SimpleName::new(name), NodeList::new(), NodeList::new(), NodeList::new(), NodeList::new(), null);
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
-		RecordDeclaration::new(null, modifiers, annotations, name, parameters, type_parameters, implemented_types, members, receiver_parameter);
+		let mut self_ = RecordDeclaration::new(null, modifiers, annotations, name, parameters, type_parameters, implemented_types, members, receiver_parameter);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, implemented_types: &crate::com::github::javaparser::ast::node_list::NodeList, members: &crate::com::github::javaparser::ast::node_list::NodeList, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration {
-		TypeDeclaration::new(token_range, modifiers, annotations, name, members);
-		self.set_parameters(parameters);
-		self.set_type_parameters(type_parameters);
-		self.set_implemented_types(implemented_types);
-		self.set_receiver_parameter(receiver_parameter);
-		self.custom_initialization();
+		let mut self_ = RecordDeclaration {
+			base: TypeDeclaration::new(token_range, modifiers, annotations, name, members),
+			type_parameters: null,
+			implemented_types: null,
+			receiver_parameter: null,
+			parameters: null,
+		};
+
+		self_.set_parameters(parameters);
+		self_.set_type_parameters(type_parameters);
+		self_.set_implemented_types(implemented_types);
+		self_.set_receiver_parameter(receiver_parameter);
+		self_.custom_initialization();
+		self_
 	}
 }
 

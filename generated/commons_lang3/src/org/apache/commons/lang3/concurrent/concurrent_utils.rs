@@ -247,7 +247,10 @@ impl ConcurrentUtils {
 		return if result != null { result } else { value };
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils {}
+	fn new() -> crate::org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils {
+		let mut self_ = ConcurrentUtils;
+		self_
+	}
 }
 
 /// A specialized {@link Future} implementation which wraps a constant value.
@@ -258,7 +261,12 @@ struct ConstantFuture<T> {
 
 impl<T> ConstantFuture {
 	fn new(value: T) -> crate::org::apache::commons::lang3::concurrent::concurrent_utils::ConstantFuture {
-		self.value = value;
+		let mut self_ = ConstantFuture {
+			value: null,
+		};
+
+		self_.value = value;
+		self_
 	}
 
 	/// {@inheritDoc} The cancel operation is not supported. This

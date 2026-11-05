@@ -26,8 +26,14 @@ impl InferenceVariable {
 	}
 
 	pub fn new(name: &java::lang::String, type_parameter_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable {
-		self.name = name;
-		self.typeParameterDeclaration = type_parameter_declaration;
+		let mut self_ = InferenceVariable {
+			name: null,
+			type_parameter_declaration: null,
+		};
+
+		self_.name = name;
+		self_.typeParameterDeclaration = type_parameter_declaration;
+		self_
 	}
 
 	pub fn is_inference_variable(&self) -> bool {

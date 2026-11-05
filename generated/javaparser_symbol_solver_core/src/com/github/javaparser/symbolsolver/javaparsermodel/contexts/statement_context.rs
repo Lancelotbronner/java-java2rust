@@ -346,7 +346,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::st
 
 impl<N> StatementContext {
 	pub fn new(wrapped_node: N, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::statement_context::StatementContext {
-		AbstractJavaParserContext::new(wrapped_node, type_solver);
+		let mut self_ = StatementContext {
+			base: AbstractJavaParserContext::new(wrapped_node, type_solver),
+		};
+		self_
 	}
 
 	pub fn solve_in_block(name: &java::lang::String, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, stmt: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {

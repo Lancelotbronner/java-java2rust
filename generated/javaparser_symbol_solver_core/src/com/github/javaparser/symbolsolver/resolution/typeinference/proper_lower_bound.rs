@@ -8,8 +8,14 @@ pub struct ProperLowerBound {
 
 impl ProperLowerBound {
 	pub fn new(inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable, proper_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::proper_lower_bound::ProperLowerBound {
-		self.inferenceVariable = inference_variable;
-		self.properType = proper_type;
+		let mut self_ = ProperLowerBound {
+			inference_variable: null,
+			proper_type: null,
+		};
+
+		self_.inferenceVariable = inference_variable;
+		self_.properType = proper_type;
+		self_
 	}
 
 	pub fn equals(&self, o: &java::lang::Object) -> bool {

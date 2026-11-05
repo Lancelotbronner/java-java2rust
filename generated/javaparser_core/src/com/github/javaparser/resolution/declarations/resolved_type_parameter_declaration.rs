@@ -195,8 +195,14 @@ struct Bound {
 
 impl Bound {
 	fn new(extends_bound: bool, r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::Bound {
-		self.extendsBound = extends_bound;
-		self.type = r#type;
+		let mut self_ = Bound {
+			extends_bound: false,
+			r#type: null,
+		};
+
+		self_.extendsBound = extends_bound;
+		self_.type = r#type;
+		self_
 	}
 
 	/// Create an extends bound with the given type:

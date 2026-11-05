@@ -40,6 +40,9 @@ impl JavaParserSymbolDeclaration {
 		return pos;
 	}
 
-	fn new() -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_symbol_declaration::JavaParserSymbolDeclaration {// This private constructor is used to hide the public one
+	fn new() -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_symbol_declaration::JavaParserSymbolDeclaration {
+		let mut self_ = JavaParserSymbolDeclaration;
+	// This private constructor is used to hide the public one
+		self_
 	}
 }

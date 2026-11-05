@@ -10,9 +10,16 @@ pub struct PropertyChange {
 
 impl PropertyChange {
 	pub fn new(property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) -> crate::com::github::javaparser::printer::lexicalpreservation::changes::property_change::PropertyChange {
-		self.property = property;
-		self.oldValue = old_value;
-		self.newValue = new_value;
+		let mut self_ = PropertyChange {
+			property: null,
+			old_value: null,
+			new_value: null,
+		};
+
+		self_.property = property;
+		self_.oldValue = old_value;
+		self_.newValue = new_value;
+		self_
 	}
 
 	pub fn get_property(&self) -> ObservableProperty {

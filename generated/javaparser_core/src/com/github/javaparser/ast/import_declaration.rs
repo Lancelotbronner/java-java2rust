@@ -631,42 +631,63 @@ impl crate::com::github::javaparser::ast::import_declaration::ImportDeclaration 
 
 impl ImportDeclaration {
 	fn new() -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
-		ImportDeclaration::new(null, Name::new(), false, false, false);
+		let mut self_ = ImportDeclaration::new(null, Name::new(), false, false, false);
+		self_
 	}
 
 	pub fn new(name: &java::lang::String, is_static: bool, is_asterisk: bool, is_module: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
-		// create an import declaration of the form ‘x.*’.
-		ImportDeclaration::new(null, &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::get_name_from_string(name), is_static, if is_asterisk { is_asterisk } else { crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::has_asterisk(name) }, is_module);
+		let mut self_ = // create an import declaration of the form ‘x.*’.
+	ImportDeclaration::new(null, &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::get_name_from_string(name), is_static, if is_asterisk { is_asterisk } else { crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::has_asterisk(name) }, is_module);
+		self_
 	}
 
 	pub fn new(name: &java::lang::String, is_static: bool, is_asterisk: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
-		// create an import declaration of the form ‘x.*’.
-		ImportDeclaration::new(null, &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::get_name_from_string(name), is_static, if is_asterisk { is_asterisk } else { crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::has_asterisk(name) });
+		let mut self_ = // create an import declaration of the form ‘x.*’.
+	ImportDeclaration::new(null, &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::get_name_from_string(name), is_static, if is_asterisk { is_asterisk } else { crate::com::github::javaparser::ast::import_declaration::ImportDeclaration::has_asterisk(name) });
+		self_
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, is_static: bool, is_asterisk: bool, is_module: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
-		ImportDeclaration::new(null, name, is_static, is_asterisk, is_module);
+		let mut self_ = ImportDeclaration::new(null, name, is_static, is_asterisk, is_module);
+		self_
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, is_static: bool, is_asterisk: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
-		ImportDeclaration::new(null, name, is_static, is_asterisk);
+		let mut self_ = ImportDeclaration::new(null, name, is_static, is_asterisk);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name, is_static: bool, is_asterisk: bool, is_module: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
-		Node::new(token_range);
-		self.set_name(name);
-		self.set_static(is_static);
-		self.set_asterisk(is_asterisk);
-		self.set_module(is_module);
-		self.custom_initialization();
+		let mut self_ = ImportDeclaration {
+			base: Node::new(token_range),
+			name: null,
+			is_static: false,
+			is_asterisk: false,
+			is_module: false,
+		};
+
+		self_.set_name(name);
+		self_.set_static(is_static);
+		self_.set_asterisk(is_asterisk);
+		self_.set_module(is_module);
+		self_.custom_initialization();
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name, is_static: bool, is_asterisk: bool) -> crate::com::github::javaparser::ast::import_declaration::ImportDeclaration {
-		Node::new(token_range);
-		self.set_name(name);
-		self.set_static(is_static);
-		self.set_asterisk(is_asterisk);
-		self.custom_initialization();
+		let mut self_ = ImportDeclaration {
+			base: Node::new(token_range),
+			name: null,
+			is_static: false,
+			is_asterisk: false,
+			is_module: false,
+		};
+
+		self_.set_name(name);
+		self_.set_static(is_static);
+		self_.set_asterisk(is_asterisk);
+		self_.custom_initialization();
+		self_
 	}
 
 	/// Returns true if the specified name is qualified

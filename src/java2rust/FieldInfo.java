@@ -23,26 +23,48 @@ public class FieldInfo {
 		//TODO: use item's module to shorten the type via the imports
 		//TODO: that means the transpiler needs something that can convert a type to an ID path?
 		rustType = transpiler.typeMapper.describe(java.getType());
-		Expression initializer = java.getInitializer().orElse(null);
-		if (initializer != null && !isCallInitializer(initializer))
-			rustInitializer = transpiler.describe(initializer);
 	}
 
-	/// D3: call initializers (factory calls like `java.util.List.of("a")`
-	/// and object creation) are dropped because Rust struct fields have no
-	/// default values. Lambda/method-reference/literal initializers still
-	/// print (e.g. `s: Supplier = || "x"`).
+	/// The value a constructor's struct literal gives this field: its initializer when that
+	/// prints, otherwise Java's own default for the type - `false` for a boolean, `0` for a
+	/// number or a char (a Rust `u16`), the model's `null` for a reference. See {@link
+	/// ConstructorInfo}, which renders a literal before the fields are analyzed - hence the
+	/// local fallback for the type.
+	String defaultValue(JavaTranspiler transpiler) {
+		final Expression initializer = java.getInitializer().orElse(null);
+		if (initializer != null && !isCallInitializer(initializer)) {
+			if (rustInitializer == null)
+				rustInitializer = transpiler.describe(initializer);
+			return rustInitializer;
+		}
+		String type = rustType != null ? rustType : transpiler.typeMapper.describe(java.getType());
+		return javaDefault(type);
+	}
+
+	/// Java's zero value for a field whose initializer cannot print.
+	private static String javaDefault(String rustType) {
+		return switch (rustType) {
+			case "bool" -> "false";
+			case "i8", "i16", "u16", "i32", "i64", "f32", "f64" -> "0";
+			default -> "null";
+		};
+	}
+
+	/// D3: a call initializer (a factory call like `java.util.List.of("a")` or an object
+	/// creation) has no printable Rust form, so {@link defaultValue} falls back to Java's
+	/// own default; a lambda/method-reference/literal initializer prints there (a
+	/// `Supplier` field fed `|| "x"` in the constructor's literal).
 	private static boolean isCallInitializer(@NotNull Expression e) {
 		return e.isMethodCallExpr() || e.isObjectCreationExpr();
 	}
 
+	/// A struct field is only `name: type`: a Rust field cannot carry a default value
+	/// (`error[E0658]: default values on fields are experimental`). Its value lives in the
+	/// constructor's struct literal instead - see {@link defaultValue}; a class with no
+	/// constructor prints no literal, so its initializer lands nowhere.
 	@Override
 	public String toString() {
 		String type = rustType != null ? rustType : java.getType().toString();
-		Expression initializer = java.getInitializer().orElse(null);
-		if (initializer == null || isCallInitializer(initializer))
-			return "%s: %s".formatted(name, type);
-		String init = rustInitializer == null ? initializer.toString() : rustInitializer;
-		return "%s: %s = %s".formatted(name, type, init);
+		return "%s: %s".formatted(name, type);
 	}
 }

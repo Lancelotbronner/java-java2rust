@@ -29,21 +29,37 @@ pub struct Memoizer<I, O> {
 
 impl<I, O> Memoizer {
 	pub fn new(computable: &crate::org::apache::commons::lang3::concurrent::computable::Computable) -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
-		Memoizer::new(computable, false);
+		let mut self_ = Memoizer::new(computable, false);
+		self_
 	}
 
 	pub fn new(computable: &crate::org::apache::commons::lang3::concurrent::computable::Computable, recalculate: bool) /* thrown(java.lang.InterruptedException) */ -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
-		self.recalculate = recalculate;
-		self.mappingFunction = |k| FutureTasks::run(|| computable.compute(k)?);
+		let mut self_ = Memoizer {
+			cache: null,
+			mapping_function: null,
+			recalculate: false,
+		};
+
+		self_.recalculate = recalculate;
+		self_.mappingFunction = |k| FutureTasks::run(|| computable.compute(k)?);
+		self_
 	}
 
 	pub fn new(function: &java::util::function::Function) -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
-		Memoizer::new(function, false);
+		let mut self_ = Memoizer::new(function, false);
+		self_
 	}
 
 	pub fn new(function: &java::util::function::Function, recalculate: bool) -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
-		self.recalculate = recalculate;
-		self.mappingFunction = |k| FutureTasks::run(|| function.apply(k));
+		let mut self_ = Memoizer {
+			cache: null,
+			mapping_function: null,
+			recalculate: false,
+		};
+
+		self_.recalculate = recalculate;
+		self_.mappingFunction = |k| FutureTasks::run(|| function.apply(k));
+		self_
 	}
 
 	/// This method will return the result of the calculation and cache it, if it has not previously been calculated.

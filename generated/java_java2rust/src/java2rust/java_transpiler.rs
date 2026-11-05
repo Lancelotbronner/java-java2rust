@@ -34,11 +34,23 @@ pub struct JavaTranspiler {
 
 impl JavaTranspiler {
 	pub fn new() -> crate::java2rust::java_transpiler::JavaTranspiler {
-		self.solver = JavaSymbolSolver::new(self.solvers);
-		self.solvers.set_exception_handler(javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::IGNORE_ALL);
-		self.solvers.add(ReflectionTypeSolver::new());
-		self.external_type_solver = TranspilerTypeSolver::new(self);
-		self.solvers.add(self.external_type_solver);
+		let mut self_ = JavaTranspiler {
+			diagnostics: null,
+			registry: null,
+			type_mapper: null,
+			crates: null,
+			solver: null,
+			external_type_solver: null,
+			solvers: null,
+			directories: null,
+		};
+
+		self_.solver = JavaSymbolSolver::new(self_.solvers);
+		self_.solvers.set_exception_handler(javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::IGNORE_ALL);
+		self_.solvers.add(ReflectionTypeSolver::new());
+		self_.external_type_solver = TranspilerTypeSolver::new(self_);
+		self_.solvers.add(self_.external_type_solver);
+		self_
 	}
 
 	/// /// Finds the generated package a Java package path names, matching {@link RustPackage#id} exactly.

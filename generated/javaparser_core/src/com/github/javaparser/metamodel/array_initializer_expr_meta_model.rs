@@ -15,6 +15,10 @@ pub struct ArrayInitializerExprMetaModel {
 
 impl ArrayInitializerExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::array_initializer_expr_meta_model::ArrayInitializerExprMetaModel {
-		ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ArrayInitializerExpr>(), "ArrayInitializerExpr", "com.github.javaparser.ast.expr", false, false);
+		let mut self_ = ArrayInitializerExprMetaModel {
+			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ArrayInitializerExpr>(), "ArrayInitializerExpr", "com.github.javaparser.ast.expr", false, false),
+			values_property_meta_model: null,
+		};
+		self_
 	}
 }

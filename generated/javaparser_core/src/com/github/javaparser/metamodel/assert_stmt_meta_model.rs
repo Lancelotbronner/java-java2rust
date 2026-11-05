@@ -16,6 +16,11 @@ pub struct AssertStmtMetaModel {
 
 impl AssertStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::assert_stmt_meta_model::AssertStmtMetaModel {
-		StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<AssertStmt>(), "AssertStmt", "com.github.javaparser.ast.stmt", false, false);
+		let mut self_ = AssertStmtMetaModel {
+			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<AssertStmt>(), "AssertStmt", "com.github.javaparser.ast.stmt", false, false),
+			check_property_meta_model: null,
+			message_property_meta_model: null,
+		};
+		self_
 	}
 }

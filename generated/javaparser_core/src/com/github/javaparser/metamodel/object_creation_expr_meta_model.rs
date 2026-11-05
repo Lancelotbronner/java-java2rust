@@ -20,6 +20,15 @@ pub struct ObjectCreationExprMetaModel {
 
 impl ObjectCreationExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::object_creation_expr_meta_model::ObjectCreationExprMetaModel {
-		ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ObjectCreationExpr>(), "ObjectCreationExpr", "com.github.javaparser.ast.expr", false, false);
+		let mut self_ = ObjectCreationExprMetaModel {
+			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ObjectCreationExpr>(), "ObjectCreationExpr", "com.github.javaparser.ast.expr", false, false),
+			anonymous_class_body_property_meta_model: null,
+			arguments_property_meta_model: null,
+			scope_property_meta_model: null,
+			type_property_meta_model: null,
+			type_arguments_property_meta_model: null,
+			using_diamond_operator_property_meta_model: null,
+		};
+		self_
 	}
 }

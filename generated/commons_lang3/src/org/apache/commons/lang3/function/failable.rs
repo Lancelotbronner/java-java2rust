@@ -615,6 +615,9 @@ impl Failable {
 		crate::org::apache::commons::lang3::function::failable::Failable::try_with_resources(action, null, resources)?;
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::function::failable::Failable {// empty
+	fn new() -> crate::org::apache::commons::lang3::function::failable::Failable {
+		let mut self_ = Failable;
+	// empty
+		self_
 	}
 }

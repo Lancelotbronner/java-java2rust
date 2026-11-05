@@ -16,11 +16,21 @@ pub struct IndentationContext {
 
 impl IndentationContext {
 	pub fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::indentation_context::IndentationContext {
-		self.elements = ArrayList::new();
+		let mut self_ = IndentationContext {
+			elements: null,
+		};
+
+		self_.elements = ArrayList::new();
+		self_
 	}
 
 	pub fn new(initial_indentation: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::indentation_context::IndentationContext {
-		self.elements = ArrayList::new(initial_indentation);
+		let mut self_ = IndentationContext {
+			elements: null,
+		};
+
+		self_.elements = ArrayList::new(initial_indentation);
+		self_
 	}
 
 	/// Increases indentation by one level.

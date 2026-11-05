@@ -61,18 +61,28 @@ impl<L> EventListenerSupport {
 		return EventListenerSupport::new(listener_interface);
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {}
+	fn new() -> crate::org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
+		let mut self_ = EventListenerSupport {
+			listeners: null,
+			proxy: null,
+			prototype_array: null,
+		};
+		self_
+	}
 
 	pub fn new(listener_interface: &java::lang::Class) -> crate::org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
-		EventListenerSupport::new(listener_interface, &Thread::currentThread().getContextClassLoader());
+		let mut self_ = EventListenerSupport::new(listener_interface, &Thread::currentThread().getContextClassLoader());
+		self_
 	}
 
 	pub fn new(listener_interface: &java::lang::Class, class_loader: &java::lang::ClassLoader) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
-		EventListenerSupport::new();
+		let mut self_ = EventListenerSupport::new();
+
 		Objects::requireNonNull(listener_interface, "listenerInterface");
 		Objects::requireNonNull(class_loader, "classLoader");
 		Validate::is_true(&listener_interface.isInterface(), "Class %s is not an interface", &listener_interface.getName())?;
-		self.initialize_transient_fields(listener_interface, class_loader);
+		self_.initialize_transient_fields(listener_interface, class_loader);
+		self_
 	}
 
 	/// Adds an event listener.
@@ -202,11 +212,17 @@ struct ProxyInvocationHandler {
 
 impl ProxyInvocationHandler {
 	pub fn new() -> crate::org::apache::commons::lang3::event::event_listener_support::ProxyInvocationHandler {
-		ProxyInvocationHandler::new(ExceptionUtils::rethrow);
+		let mut self_ = ProxyInvocationHandler::new(ExceptionUtils::rethrow);
+		self_
 	}
 
 	pub fn new(handler: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::event::event_listener_support::ProxyInvocationHandler {
-		self.handler = Objects::requireNonNull(handler);
+		let mut self_ = ProxyInvocationHandler {
+			handler: null,
+		};
+
+		self_.handler = Objects::requireNonNull(handler);
+		self_
 	}
 
 	/// Handles an exception thrown by a listener. By default rethrows the given Throwable.

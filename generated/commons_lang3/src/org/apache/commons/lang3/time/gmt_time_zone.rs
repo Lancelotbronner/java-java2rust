@@ -24,17 +24,24 @@ impl GmtTimeZone {
 	}
 
 	fn new(negate: bool, hours: i32, minutes: i32) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone {
-		if hours >= self.HOURS_PER_DAY {
+		let mut self_ = GmtTimeZone {
+			base: java::util::TimeZone::new(),
+			offset: 0,
+			zone_id: null,
+		};
+
+		if hours >= self_.HOURS_PER_DAY {
 			return Err(IllegalArgumentException::new(hours + " hours out of range"));
 		}
-		if minutes >= self.MINUTES_PER_HOUR {
+		if minutes >= self_.MINUTES_PER_HOUR {
 			return Err(IllegalArgumentException::new(minutes + " minutes out of range"));
 		}
-		/* final */ let milliseconds: i32 = (minutes + hours * self.MINUTES_PER_HOUR) * self.MILLISECONDS_PER_MINUTE;
-		self.offset = if negate { -milliseconds } else { milliseconds };
+		/* final */ let milliseconds: i32 = (minutes + hours * self_.MINUTES_PER_HOUR) * self_.MILLISECONDS_PER_MINUTE;
+		self_.offset = if negate { -milliseconds } else { milliseconds };
 		// @formatter:off
-		self.zone_id = crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&StringBuilder::new(9).append(crate::org::apache::commons::lang3::time::time_zones::TimeZones::GMT_ID).append(if negate { '-' } else { '+' }), hours).append(':'), minutes).toString();
+		self_.zone_id = crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&StringBuilder::new(9).append(crate::org::apache::commons::lang3::time::time_zones::TimeZones::GMT_ID).append(if negate { '-' } else { '+' }), hours).append(':'), minutes).toString();
 	// @formatter:on
+		self_
 	}
 
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {

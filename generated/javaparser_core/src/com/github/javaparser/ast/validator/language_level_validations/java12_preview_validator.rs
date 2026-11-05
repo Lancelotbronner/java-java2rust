@@ -6,7 +6,10 @@ pub struct Java12PreviewValidator {
 
 impl Java12PreviewValidator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java12_preview_validator::Java12PreviewValidator {
-		Java12Validator::new();
+		let mut self_ = Java12PreviewValidator {
+			base: Java12Validator::new(),
+		};
+
 		// Incubator
 		// No new incubator language features added within Java 12
 		// Preview
@@ -19,11 +22,12 @@ impl Java12PreviewValidator {
 	             *     <li>Yield keyword is NOT YET PERMITTED -- introduced within Java 13 preview.</li>
 	             * </ul>
 	             */ 
-			self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.no_switch_expressions)?;
-			self.remove(self.base.base.base.base.base.base.base.base.base.base.base.base.base.only_one_label_in_switch_case)?;
+			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.no_switch_expressions)?;
+			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.only_one_label_in_switch_case)?;
 		}
 	// 2nd Preview
 	// No new 2nd preview language features added within Java 12
+		self_
 	}
 }
 

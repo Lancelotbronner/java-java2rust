@@ -83,8 +83,16 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 
 impl TypeCompatibleWithType {
 	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, s: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, t: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::type_compatible_with_type::TypeCompatibleWithType {
-		self.typeSolver = type_solver;
-		self.s = s;
-		self.t = t;
+		let mut self_ = TypeCompatibleWithType {
+			base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula::new(),
+			s: null,
+			t: null,
+			type_solver: null,
+		};
+
+		self_.typeSolver = type_solver;
+		self_.s = s;
+		self_.t = t;
+		self_
 	}
 }

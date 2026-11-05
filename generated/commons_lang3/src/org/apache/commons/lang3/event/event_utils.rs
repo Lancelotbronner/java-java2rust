@@ -45,7 +45,10 @@ impl EventUtils {
 		crate::org::apache::commons::lang3::event::event_utils::EventUtils::add_event_listener(event_source, listener_type, listener)?;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::event::event_utils::EventUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::event::event_utils::EventUtils {
+		let mut self_ = EventUtils;
+	// empty
+		self_
 	}
 }
 
@@ -57,9 +60,16 @@ struct EventBindingInvocationHandler {
 
 impl EventBindingInvocationHandler {
 	fn new(target: &java::lang::Object, method_name: &java::lang::String, event_types: &[java::lang::String]) -> crate::org::apache::commons::lang3::event::event_utils::EventBindingInvocationHandler {
-		self.target = target;
-		self.methodName = method_name;
-		self.eventTypes = HashSet::new(&Arrays::asList(event_types));
+		let mut self_ = EventBindingInvocationHandler {
+			target: null,
+			method_name: null,
+			event_types: null,
+		};
+
+		self_.target = target;
+		self_.methodName = method_name;
+		self_.eventTypes = HashSet::new(&Arrays::asList(event_types));
+		self_
 	}
 
 	/// Checks whether a method for the passed in parameters can be found.

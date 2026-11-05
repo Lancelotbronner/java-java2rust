@@ -751,18 +751,26 @@ impl crate::com::github::javaparser::ast::stmt::while_stmt::WhileStmt for WhileS
 
 impl WhileStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::while_stmt::WhileStmt {
-		WhileStmt::new(null, BooleanLiteralExpr::new(), ReturnStmt::new());
+		let mut self_ = WhileStmt::new(null, BooleanLiteralExpr::new(), ReturnStmt::new());
+		self_
 	}
 
 	pub fn new(condition: &crate::com::github::javaparser::ast::expr::expression::Expression, body: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::while_stmt::WhileStmt {
-		WhileStmt::new(null, condition, body);
+		let mut self_ = WhileStmt::new(null, condition, body);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, condition: &crate::com::github::javaparser::ast::expr::expression::Expression, body: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::while_stmt::WhileStmt {
-		Statement::new(token_range);
-		self.set_condition(condition);
-		self.set_body(body);
-		self.custom_initialization();
+		let mut self_ = WhileStmt {
+			base: Statement::new(token_range),
+			condition: null,
+			body: null,
+		};
+
+		self_.set_condition(condition);
+		self_.set_body(body);
+		self_.custom_initialization();
+		self_
 	}
 }
 

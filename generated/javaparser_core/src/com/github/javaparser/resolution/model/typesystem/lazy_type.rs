@@ -10,7 +10,13 @@ pub struct LazyType {
 
 impl LazyType {
 	pub fn new(provider: &java::util::function::Function) -> crate::com::github::javaparser::resolution::model::typesystem::lazy_type::LazyType {
-		self.provider = provider;
+		let mut self_ = LazyType {
+			concrete: null,
+			provider: null,
+		};
+
+		self_.provider = provider;
+		self_
 	}
 
 	pub fn get_type(&mut self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {

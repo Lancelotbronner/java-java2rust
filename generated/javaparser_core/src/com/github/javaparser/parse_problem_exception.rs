@@ -11,12 +11,18 @@ pub struct ParseProblemException {
 
 impl ParseProblemException {
 	pub fn new(problems: &java::util::List) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::parse_problem_exception::ParseProblemException {
-		RuntimeException::new(&crate::com::github::javaparser::parse_problem_exception::ParseProblemException::create_message(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(problems)?));
-		self.problems = problems;
+		let mut self_ = ParseProblemException {
+			base: RuntimeException::new(&crate::com::github::javaparser::parse_problem_exception::ParseProblemException::create_message(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(problems)?)),
+			problems: null,
+		};
+
+		self_.problems = problems;
+		self_
 	}
 
 	pub fn new(throwable: &java::lang::Throwable) -> crate::com::github::javaparser::parse_problem_exception::ParseProblemException {
-		ParseProblemException::new(&java::util::Collections::singletonList(Problem::new(&throwable.getMessage(), null, throwable)));
+		let mut self_ = ParseProblemException::new(&java::util::Collections::singletonList(Problem::new(&throwable.getMessage(), null, throwable)));
+		self_
 	}
 
 	fn create_message(problems: &java::util::List) -> java::lang::String {

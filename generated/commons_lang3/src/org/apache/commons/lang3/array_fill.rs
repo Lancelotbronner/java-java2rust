@@ -140,6 +140,9 @@ impl ArrayFill {
 		return a;
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::array_fill::ArrayFill {// no instances
+	fn new() -> crate::org::apache::commons::lang3::array_fill::ArrayFill {
+		let mut self_ = ArrayFill;
+	// no instances
+		self_
 	}
 }

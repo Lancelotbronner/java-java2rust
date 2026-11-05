@@ -1102,44 +1102,60 @@ impl crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr
 
 impl MethodCallExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		MethodCallExpr::new(null, null, null, SimpleName::new(), NodeList::new());
+		let mut self_ = MethodCallExpr::new(null, null, null, SimpleName::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(name: &java::lang::String, arguments: &[crate::com::github::javaparser::ast::expr::expression::Expression]) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		MethodCallExpr::new(null, null, null, SimpleName::new(name), NodeList::new(arguments));
+		let mut self_ = MethodCallExpr::new(null, null, null, SimpleName::new(name), NodeList::new(arguments));
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, name: &java::lang::String) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		MethodCallExpr::new(null, scope, null, SimpleName::new(name), NodeList::new());
+		let mut self_ = MethodCallExpr::new(null, scope, null, SimpleName::new(name), NodeList::new());
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		MethodCallExpr::new(null, scope, null, name, NodeList::new());
+		let mut self_ = MethodCallExpr::new(null, scope, null, name, NodeList::new());
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, name: &java::lang::String, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		MethodCallExpr::new(null, scope, null, SimpleName::new(name), arguments);
+		let mut self_ = MethodCallExpr::new(null, scope, null, SimpleName::new(name), arguments);
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		MethodCallExpr::new(null, scope, type_arguments, SimpleName::new(name), arguments);
+		let mut self_ = MethodCallExpr::new(null, scope, type_arguments, SimpleName::new(name), arguments);
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		MethodCallExpr::new(null, scope, null, name, arguments);
+		let mut self_ = MethodCallExpr::new(null, scope, null, name, arguments);
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		MethodCallExpr::new(null, scope, type_arguments, name, arguments);
+		let mut self_ = MethodCallExpr::new(null, scope, type_arguments, name, arguments);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		Expression::new(token_range);
-		self.set_scope(scope);
-		self.set_type_arguments(type_arguments);
-		self.set_name(name);
-		self.set_arguments(arguments);
-		self.custom_initialization();
+		let mut self_ = MethodCallExpr {
+			base: Expression::new(token_range),
+			scope: null,
+			type_arguments: null,
+			name: null,
+			arguments: null,
+		};
+
+		self_.set_scope(scope);
+		self_.set_type_arguments(type_arguments);
+		self_.set_name(name);
+		self_.set_arguments(arguments);
+		self_.custom_initialization();
+		self_
 	}
 }
 

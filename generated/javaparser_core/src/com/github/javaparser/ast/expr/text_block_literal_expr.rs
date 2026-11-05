@@ -951,16 +951,22 @@ impl crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlo
 
 impl TextBlockLiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr {
-		TextBlockLiteralExpr::new(null, "empty");
+		let mut self_ = TextBlockLiteralExpr::new(null, "empty");
+		self_
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr {
-		TextBlockLiteralExpr::new(null, value);
+		let mut self_ = TextBlockLiteralExpr::new(null, value);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr {
-		LiteralStringValueExpr::new(token_range, value);
-		self.custom_initialization();
+		let mut self_ = TextBlockLiteralExpr {
+			base: LiteralStringValueExpr::new(token_range, value),
+		};
+
+		self_.custom_initialization();
+		self_
 	}
 }
 

@@ -723,17 +723,24 @@ impl crate::com::github::javaparser::ast::stmt::local_record_declaration_stmt::L
 
 impl LocalRecordDeclarationStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt {
-		LocalRecordDeclarationStmt::new(null, RecordDeclaration::new());
+		let mut self_ = LocalRecordDeclarationStmt::new(null, RecordDeclaration::new());
+		self_
 	}
 
 	pub fn new(record_declaration: &crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration) -> crate::com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt {
-		LocalRecordDeclarationStmt::new(null, record_declaration);
+		let mut self_ = LocalRecordDeclarationStmt::new(null, record_declaration);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, record_declaration: &crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration) -> crate::com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt {
-		Statement::new(token_range);
-		self.set_record_declaration(record_declaration);
-		self.custom_initialization();
+		let mut self_ = LocalRecordDeclarationStmt {
+			base: Statement::new(token_range),
+			record_declaration: null,
+		};
+
+		self_.set_record_declaration(record_declaration);
+		self_.custom_initialization();
+		self_
 	}
 }
 

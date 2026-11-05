@@ -16,7 +16,12 @@ pub struct DefaultConstructorDeclaration<N: javaparser_core::com::github::javapa
 
 impl<N: javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration> DefaultConstructorDeclaration {
 	fn new(declaring_type: N) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::default_constructor_declaration::DefaultConstructorDeclaration {
-		self.declaringType = declaring_type;
+		let mut self_ = DefaultConstructorDeclaration {
+			declaring_type: null,
+		};
+
+		self_.declaringType = declaring_type;
+		self_
 	}
 
 	pub fn declaring_type(&self) -> N {

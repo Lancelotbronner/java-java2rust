@@ -48,8 +48,17 @@ impl InferenceVariableType {
 	}
 
 	pub fn new(id: i32, type_solver: &crate::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType {
-		self.id = id;
-		self.typeSolver = type_solver;
+		let mut self_ = InferenceVariableType {
+			id: 0,
+			corresponding_tp: null,
+			equivalent_types: null,
+			type_solver: null,
+			super_types: null,
+		};
+
+		self_.id = id;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn describe(&self) -> java::lang::String {

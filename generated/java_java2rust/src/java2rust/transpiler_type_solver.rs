@@ -14,7 +14,14 @@ pub struct TranspilerTypeSolver {
 
 impl TranspilerTypeSolver {
 	pub fn new(transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> crate::java2rust::transpiler_type_solver::TranspilerTypeSolver {
-		self.transpiler = transpiler;
+		let mut self_ = TranspilerTypeSolver {
+			transpiler: null,
+			types: null,
+			parent: null,
+		};
+
+		self_.transpiler = transpiler;
+		self_
 	}
 
 	pub fn get_parent(&self) -> javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver {

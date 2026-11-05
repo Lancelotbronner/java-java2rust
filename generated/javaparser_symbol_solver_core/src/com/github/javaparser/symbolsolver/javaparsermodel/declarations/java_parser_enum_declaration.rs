@@ -274,9 +274,17 @@ impl JavaParserEnumDeclaration {
 	const VALUE_OF: java::lang::String = "valueOf";
 
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration {
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
-		self.javaParserTypeAdapter = JavaParserTypeAdapter::new(wrapped_node, type_solver);
+		let mut self_ = JavaParserEnumDeclaration {
+			base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration::new(),
+			type_solver: null,
+			wrapped_node: null,
+			java_parser_type_adapter: null,
+		};
+
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_.javaParserTypeAdapter = JavaParserTypeAdapter::new(wrapped_node, type_solver);
+		self_
 	}
 }
 
@@ -323,8 +331,14 @@ pub struct ValuesMethod {
 
 impl ValuesMethod {
 	pub fn new(enum_declaration: &crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::ValuesMethod {
-		self.enumDeclaration = enum_declaration;
-		self.typeSolver = type_solver;
+		let mut self_ = ValuesMethod {
+			enum_declaration: null,
+			type_solver: null,
+		};
+
+		self_.enumDeclaration = enum_declaration;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
@@ -419,8 +433,14 @@ pub struct ValueOfMethod {
 
 impl ValueOfMethod {
 	pub fn new(enum_declaration: &crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::ValueOfMethod {
-		self.enumDeclaration = enum_declaration;
-		self.typeSolver = type_solver;
+		let mut self_ = ValueOfMethod {
+			enum_declaration: null,
+			type_solver: null,
+		};
+
+		self_.enumDeclaration = enum_declaration;
+		self_.typeSolver = type_solver;
+		self_
 	}
 
 	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {

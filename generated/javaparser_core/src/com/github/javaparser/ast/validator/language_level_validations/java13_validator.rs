@@ -6,9 +6,12 @@ pub struct Java13Validator {
 
 impl Java13Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java13_validator::Java13Validator {
-		Java12Validator::new();
+		let mut self_ = Java13Validator {
+			base: Java12Validator::new(),
+		};
 	// Released Language Features
 	// No new released language features added in Java 13
+		self_
 	}
 }
 

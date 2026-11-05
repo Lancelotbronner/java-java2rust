@@ -45,7 +45,10 @@ impl CharEncoding {
 		}
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::char_encoding::CharEncoding {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::char_encoding::CharEncoding {
+		let mut self_ = CharEncoding;
+	// empty
+		self_
 	}
 }
 

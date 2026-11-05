@@ -14,12 +14,18 @@ pub struct Java8Validator {
 
 impl Java8Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java8_validator::Java8Validator {
-		Java7Validator::new();
-		self.replace(self.base.base.base.base.base.base.modifiers_without_default_and_static_interface_methods_and_private_interface_methods, self.modifiers_without_private_interface_methods);
-		self.add(self.default_methods_in_interface);
-		self.remove(self.base.base.base.base.base.base.base.base.no_lambdas)?;
+		let mut self_ = Java8Validator {
+			base: Java7Validator::new(),
+			modifiers_without_private_interface_methods: null,
+			default_methods_in_interface: null,
+		};
+
+		self_.replace(self_.base.base.base.base.base.base.modifiers_without_default_and_static_interface_methods_and_private_interface_methods, self_.modifiers_without_private_interface_methods);
+		self_.add(self_.default_methods_in_interface);
+		self_.remove(self_.base.base.base.base.base.base.base.base.no_lambdas)?;
 	// TODO validate more annotation locations http://openjdk.java.net/jeps/104
 	// TODO validate repeating annotations http://openjdk.java.net/jeps/120
+		self_
 	}
 }
 

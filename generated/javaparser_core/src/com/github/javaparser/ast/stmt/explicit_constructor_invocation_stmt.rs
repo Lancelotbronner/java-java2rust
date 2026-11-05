@@ -880,24 +880,35 @@ impl crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_
 
 impl ExplicitConstructorInvocationStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
-		ExplicitConstructorInvocationStmt::new(null, null, true, null, NodeList::new());
+		let mut self_ = ExplicitConstructorInvocationStmt::new(null, null, true, null, NodeList::new());
+		self_
 	}
 
 	pub fn new(is_this: bool, expression: &crate::com::github::javaparser::ast::expr::expression::Expression, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
-		ExplicitConstructorInvocationStmt::new(null, null, is_this, expression, arguments);
+		let mut self_ = ExplicitConstructorInvocationStmt::new(null, null, is_this, expression, arguments);
+		self_
 	}
 
 	pub fn new(type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, is_this: bool, expression: &crate::com::github::javaparser::ast::expr::expression::Expression, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
-		ExplicitConstructorInvocationStmt::new(null, type_arguments, is_this, expression, arguments);
+		let mut self_ = ExplicitConstructorInvocationStmt::new(null, type_arguments, is_this, expression, arguments);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, is_this: bool, expression: &crate::com::github::javaparser::ast::expr::expression::Expression, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
-		Statement::new(token_range);
-		self.set_type_arguments(type_arguments);
-		self.set_this(is_this);
-		self.set_expression(expression);
-		self.set_arguments(arguments);
-		self.custom_initialization();
+		let mut self_ = ExplicitConstructorInvocationStmt {
+			base: Statement::new(token_range),
+			type_arguments: null,
+			is_this: false,
+			expression: null,
+			arguments: null,
+		};
+
+		self_.set_type_arguments(type_arguments);
+		self_.set_this(is_this);
+		self_.set_expression(expression);
+		self_.set_arguments(arguments);
+		self_.custom_initialization();
+		self_
 	}
 }
 

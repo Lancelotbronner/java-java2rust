@@ -11,7 +11,12 @@ pub struct Kept {
 
 impl Kept {
 	fn new(element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::kept::Kept {
-		self.element = element;
+		let mut self_ = Kept {
+			element: null,
+		};
+
+		self_.element = element;
+		self_
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

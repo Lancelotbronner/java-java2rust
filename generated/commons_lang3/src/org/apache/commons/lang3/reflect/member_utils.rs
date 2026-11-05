@@ -275,13 +275,25 @@ impl Executable {
 	}
 
 	fn new(constructor: &java::lang::reflect::Constructor) -> crate::org::apache::commons::lang3::reflect::member_utils::Executable {
-		self.parameter_types = constructor.getParameterTypes();
-		self.is_var_args = constructor.isVarArgs();
+		let mut self_ = Executable {
+			parameter_types: null,
+			is_var_args: false,
+		};
+
+		self_.parameter_types = constructor.getParameterTypes();
+		self_.is_var_args = constructor.isVarArgs();
+		self_
 	}
 
 	fn new(method: &java::lang::reflect::Method) -> crate::org::apache::commons::lang3::reflect::member_utils::Executable {
-		self.parameter_types = method.getParameterTypes();
-		self.is_var_args = method.isVarArgs();
+		let mut self_ = Executable {
+			parameter_types: null,
+			is_var_args: false,
+		};
+
+		self_.parameter_types = method.getParameterTypes();
+		self_.is_var_args = method.isVarArgs();
+		self_
 	}
 
 	pub fn get_parameter_types(&self) -> &[java::lang::Class] {

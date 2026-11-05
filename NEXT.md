@@ -1,20 +1,6 @@
 # Next Tasks
 
 
-## Bug: a constructor body still assembles its value through `self`
-
-`ConstructorInfo.render` keeps its TODO — body should start with `let mut self = MyType {}` and end with `self` — so
-`fn new(x: i32) -> crate::A { self.x = x; }` has no binding for `self`, and a field the constructor never assigns has
-no entry at all. Measured blockers on the current corpus:
-
-- 72 struct fields print a Java initializer as a Rust default (`generated/java_java2rust/src/java2rust/rust_visitor.rs:140`
-  `is_var_decl_stmt: bool = true,`): rustfmt parses it, rustc says `error[E0658]: default values on fields are experimental`
-  (rust-lang issue #132162). Those defaults belong in the constructor literal, not the struct.
-- Every unassigned field needs its Java default (`0` / `false` / `null`) in the literal, which needs the class field list
-  (`RustItem.fields`) at the print site.
-- Closing delegation made this more visible, not less: 879 `<Name>::new(args)` calls now sit inside bodies that never bind
-  `self`, and a call to a `new` a struct does not declare is `error[E0599]: no associated function or constant named
-  `new` found for struct `A`` (measured against `A::new(5);`).
 ## Bug: a live `use` line names its type one module too high
 
 The crate root is right, but 3,616 of the 5,130 live `use` lines in `generated/` still name a type at the **package**
@@ -323,3 +309,26 @@ After `composeSupers`, 219 corpus files read `self.base` and **2** declare no `b
 `composeSupers` skips because it only handles `ClassOrInterfaceDeclaration`. Both want one decision: an interface default hop
 (`I.super.m()`) and an implicit-`Object` `super.` have no composed half to reach, so either such a call keeps a `/* Java …
 */` comment or the superclass the assumed crate owns gets a field, as a JDK superclass now does.
+
+## Finding: the constructor literal carries field values only where a constructor exists
+
+Measured on the regenerated corpus: **1,495** `let mut self_` bindings (97 of them the unit-struct
+`let mut self_ = ExitCode;` form) and **497** `base: <T>::new(` literal entries, against **159**
+struct-field defaults removed from 40 files. Of those defaults, **130** move into a literal and
+**29 land nowhere**: their class declares no constructor, so `ConstructorInfo.literal` never runs and
+`FieldInfo.toString` prints the field bare. The owners are `Main`, `DefaultImportOrderingStrategy`,
+`EclipseImportOrderingStrategy`, `IntelliJImportOrderingStrategy`, `TokenBase` and `ParserSpec`, plus
+`CommandLine`'s `out`/`err` `PrintStream` pair — Java gives those classes an implicit no-arg constructor
+that runs every field initializer, Rust gives them none.
+
+Same cause, harder edge: **82** of the 812 structs with a body print **no `fn new` at all**, so a subclass
+of one cannot reach the field values its own `base: <T>::new()` entry asks for — `error[E0599]: no associated
+function or constant named `new` found for struct …`, the class of bug the delegation item opened. `ConstructorInfo.modeled`
+deliberately keeps enum, interface and anonymous-class constructors in the old body-only form, which is
+why those three print no literal.
+
+Cheaper than either: the binding is always `let mut`, and **832** of the 1,495 bodies never mention `self_.`,
+so they emit `unused_mut` warnings. A constructor's receiver mutability is knowable the way `propagateSelfMut`
+settles a method's — over `RustCalls` minus the calls made on the `self_` local — and printing a no-arg `fn
+new()` for a fielded class that declares no constructor would carry the 29 lost defaults and answer the 82
+`new` lookups in one move.

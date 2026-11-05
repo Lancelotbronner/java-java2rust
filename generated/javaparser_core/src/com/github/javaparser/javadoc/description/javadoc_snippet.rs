@@ -8,10 +8,15 @@ pub struct JavadocSnippet {
 
 impl JavadocSnippet {
 	pub fn new(text: &java::lang::String) /* thrown(java.lang.NullPointerException) */ -> crate::com::github::javaparser::javadoc::description::javadoc_snippet::JavadocSnippet {
+		let mut self_ = JavadocSnippet {
+			text: null,
+		};
+
 		if text == null {
 			return Err(NullPointerException::new());
 		}
-		self.text = text;
+		self_.text = text;
+		self_
 	}
 
 	pub fn to_text(&self) -> java::lang::String {

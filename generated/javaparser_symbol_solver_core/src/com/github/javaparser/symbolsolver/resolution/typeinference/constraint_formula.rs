@@ -49,8 +49,14 @@ impl ReductionResult {
 	}
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
-		self.boundSet = BoundSet::empty();
-		self.constraintFormulas = LinkedList::new();
+		let mut self_ = ReductionResult {
+			bound_set: null,
+			constraint_formulas: null,
+		};
+
+		self_.boundSet = BoundSet::empty();
+		self_.constraintFormulas = LinkedList::new();
+		self_
 	}
 
 	pub fn true_result() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {

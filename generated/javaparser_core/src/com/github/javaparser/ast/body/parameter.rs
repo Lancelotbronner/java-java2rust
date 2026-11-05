@@ -789,34 +789,49 @@ impl crate::com::github::javaparser::ast::body::parameter::Parameter for Paramet
 
 impl Parameter {
 	pub fn new() -> crate::com::github::javaparser::ast::body::parameter::Parameter {
-		Parameter::new(null, NodeList::new(), NodeList::new(), ClassOrInterfaceType::new(), false, NodeList::new(), SimpleName::new());
+		let mut self_ = Parameter::new(null, NodeList::new(), NodeList::new(), ClassOrInterfaceType::new(), false, NodeList::new(), SimpleName::new());
+		self_
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
-		Parameter::new(null, NodeList::new(), NodeList::new(), r#type, false, NodeList::new(), name);
+		let mut self_ = Parameter::new(null, NodeList::new(), NodeList::new(), r#type, false, NodeList::new(), name);
+		self_
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
-		Parameter::new(null, NodeList::new(), NodeList::new(), r#type, false, NodeList::new(), SimpleName::new(name));
+		let mut self_ = Parameter::new(null, NodeList::new(), NodeList::new(), r#type, false, NodeList::new(), SimpleName::new(name));
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
-		Parameter::new(null, modifiers, NodeList::new(), r#type, false, NodeList::new(), name);
+		let mut self_ = Parameter::new(null, modifiers, NodeList::new(), r#type, false, NodeList::new(), name);
+		self_
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, is_var_args: bool, var_args_annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
-		Parameter::new(null, modifiers, annotations, r#type, is_var_args, var_args_annotations, name);
+		let mut self_ = Parameter::new(null, modifiers, annotations, r#type, is_var_args, var_args_annotations, name);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, is_var_args: bool, var_args_annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::parameter::Parameter {
-		Node::new(token_range);
-		self.set_modifiers(modifiers);
-		self.set_annotations(annotations);
-		self.set_type(r#type);
-		self.set_var_args(is_var_args);
-		self.set_var_args_annotations(var_args_annotations);
-		self.set_name(name);
-		self.custom_initialization();
+		let mut self_ = Parameter {
+			base: Node::new(token_range),
+			r#type: null,
+			is_var_args: false,
+			var_args_annotations: null,
+			modifiers: null,
+			annotations: null,
+			name: null,
+		};
+
+		self_.set_modifiers(modifiers);
+		self_.set_annotations(annotations);
+		self_.set_type(r#type);
+		self_.set_var_args(is_var_args);
+		self_.set_var_args_annotations(var_args_annotations);
+		self_.set_name(name);
+		self_.custom_initialization();
+		self_
 	}
 }
 

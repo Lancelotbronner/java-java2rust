@@ -14,11 +14,20 @@ pub struct ReflectionParameterDeclaration {
 
 impl ReflectionParameterDeclaration {
 	pub fn new(r#type: &java::lang::Class, generic_type: &java::lang::reflect::Type, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, variadic: bool, name: &java::lang::String) -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_parameter_declaration::ReflectionParameterDeclaration {
-		self.type = r#type;
-		self.genericType = generic_type;
-		self.typeSolver = type_solver;
-		self.variadic = variadic;
-		self.name = name;
+		let mut self_ = ReflectionParameterDeclaration {
+			r#type: null,
+			generic_type: null,
+			type_solver: null,
+			variadic: false,
+			name: null,
+		};
+
+		self_.type = r#type;
+		self_.genericType = generic_type;
+		self_.typeSolver = type_solver;
+		self_.variadic = variadic;
+		self_.name = name;
+		self_
 	}
 
 	/// @return the name, which can be potentially null

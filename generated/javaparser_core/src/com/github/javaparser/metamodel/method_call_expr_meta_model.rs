@@ -19,6 +19,14 @@ pub struct MethodCallExprMetaModel {
 
 impl MethodCallExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::method_call_expr_meta_model::MethodCallExprMetaModel {
-		ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<MethodCallExpr>(), "MethodCallExpr", "com.github.javaparser.ast.expr", false, false);
+		let mut self_ = MethodCallExprMetaModel {
+			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<MethodCallExpr>(), "MethodCallExpr", "com.github.javaparser.ast.expr", false, false),
+			arguments_property_meta_model: null,
+			name_property_meta_model: null,
+			scope_property_meta_model: null,
+			type_arguments_property_meta_model: null,
+			using_diamond_operator_property_meta_model: null,
+		};
+		self_
 	}
 }

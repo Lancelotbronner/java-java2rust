@@ -62,6 +62,11 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// old value" — `let v = x; x += 1; v` — because Rust's `x += 1` is `()`.
 	fn print_ternary_branch(&mut self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, arg: &java::lang::Object);
 	fn remove_plus_and_suffix(&self, value: &mut java::lang::String, search_strings: &[java::lang::CharSequence]) -> java::lang::String;
+	/// /// The name of the instance a member body reads `self` through. A constructor has no
+	/// /// `self` - Rust has no binding for the value before it exists - so its body works on the
+	/// /// local {@link ConstructorInfo.RECEIVER} that {@link ConstructorInfo.render} builds from
+	/// /// a struct literal.
+	fn receiver(&self) -> java::lang::String;
 	/// /// The class a delegation statement constructs: the item itself for `this(…)`, the
 	/// /// declared superclass for `super(…)` — the same name the subclass struct and its
 	/// /// `base` field carry. Null when there is no such name (`java.lang.Object`, an
@@ -95,6 +100,11 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// D-T12-2: renders a single-abstract-method anonymous class as a
 	/// /// closure; the SAM method's body statements become the closure body.
 	fn print_anon_closure(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, arg: &java::lang::Object);
+	/// /// Whether a `return;` here belongs to a constructor, which must yield the value it is
+	/// /// building. Walking out to the constructor declaration - stopping at an inner function
+	/// /// first, whose `return;` still belongs to a `-> ()` - keeps a lambda's or an anonymous
+	/// /// class's bare return bare.
+	fn valueless_return(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt) -> bool;
 	/// /// Prints a tail-position switch expression as `match …` (arms indented
 	/// /// one level), with a `return` prefix only when `withReturn`.
 	fn print_tail_match(&mut self, se: &javaparser_core::com::github::javaparser::ast::expr::switch_expr::SwitchExpr, arg: &java::lang::Object, with_return: bool);
@@ -138,10 +148,10 @@ pub struct RustVisitor {
 	try_block: java::util::Stack,
 	item: crate::java2rust::rust_item::RustItem,
 	method: crate::java2rust::function_info::FunctionInfo,
-	is_var_decl_stmt: bool = true,
-	is_mutating: bool = false,
-	last_switch_entry: bool = false,
-	array_declaration: bool = false,
+	is_var_decl_stmt: bool,
+	is_mutating: bool,
+	last_switch_entry: bool,
+	array_declaration: bool,
 }
 
 impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for RustVisitor {
@@ -986,6 +996,11 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		value = value.replace("d.", ".");
 		return value;
 	}
+	/// /// The name of the instance a member body reads `self` through. A constructor has no
+	/// /// `self` - Rust has no binding for the value before it exists - so its body works on the
+	/// /// local {@link ConstructorInfo.RECEIVER} that {@link ConstructorInfo.render} builds from
+	/// /// a struct literal.
+	fn receiver(&self) -> java::lang::String { if java::lang::instance_of::<ConstructorInfo>(self.method) { crate::java2rust::constructor_info::ConstructorInfo::RECEIVER } else { "self" } }
 	/// /// The class a delegation statement constructs: the item itself for `this(…)`, the
 	/// /// declared superclass for `super(…)` — the same name the subclass struct and its
 	/// /// `base` field carry. Null when there is no such name (`java.lang.Object`, an
@@ -1115,6 +1130,32 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		}
 		self.printer.unindent();
 		self.printer.print("}");
+	}
+	/// /// Whether a `return;` here belongs to a constructor, which must yield the value it is
+	/// /// building. Walking out to the constructor declaration - stopping at an inner function
+	/// /// first, whose `return;` still belongs to a `-> ()` - keeps a lambda's or an anonymous
+	/// /// class's bare return bare.
+	fn valueless_return(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt) -> bool {
+		if n.get_expression().isPresent() {
+			return false;
+		}
+		/* final */ let ctor: ConstructorInfo = if java::lang::instance_of::<ConstructorInfo>(self.method) { info } else { null };
+		if ctor == null {
+			return false;
+		}
+		{
+			let mut parent: Node = n.get_parent_node().orElse(null);
+			while parent != null {
+				if parent == ctor.java {
+					return true;
+				}
+				if java::lang::instance_of::<LambdaExpr>(parent) || java::lang::instance_of::<ObjectCreationExpr>(parent) || java::lang::instance_of::<MethodDeclaration>(parent) || java::lang::instance_of::<InitializerDeclaration>(parent) {
+					return false;
+				}
+				parent = parent.get_parent_node().orElse(null);
+			}
+		}
+		return false;
 	}
 	/// /// Prints a tail-position switch expression as `match …` (arms indented
 	/// /// one level), with a `return` prefix only when `withReturn`.
@@ -1356,7 +1397,21 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 
 impl RustVisitor {
 	pub fn new(transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> crate::java2rust::rust_visitor::RustVisitor {
-		self.transpiler = transpiler;
+		let mut self_ = RustVisitor {
+			base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter::new(),
+			transpiler: null,
+			printer: null,
+			try_block: null,
+			item: null,
+			method: null,
+			is_var_decl_stmt: true,
+			is_mutating: false,
+			last_switch_entry: false,
+			array_declaration: false,
+		};
+
+		self_.transpiler = transpiler;
+		self_
 	}
 
 	fn description_of(op: &Operator) -> java::lang::String {

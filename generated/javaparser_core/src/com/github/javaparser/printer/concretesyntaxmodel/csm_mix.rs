@@ -10,14 +10,19 @@ pub struct CsmMix {
 }
 
 impl CsmMix {
-	pub fn new(elements: &java::util::List) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix {
+	pub fn new(elements: &java::util::List) /* thrown(java.lang.NullPointerException | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix {
+		let mut self_ = CsmMix {
+			elements: null,
+		};
+
 		if elements == null {
 			return Err(NullPointerException::new());
 		}
 		if elements.stream().anyMatch(Objects::isNull) {
 			return Err(IllegalArgumentException::new("Null element in the mix"));
 		}
-		self.elements = elements;
+		self_.elements = elements;
+		self_
 	}
 
 	pub fn get_elements(&self) -> java::util::List {

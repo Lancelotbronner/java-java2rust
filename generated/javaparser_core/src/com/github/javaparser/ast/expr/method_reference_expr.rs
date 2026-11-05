@@ -999,19 +999,28 @@ impl crate::com::github::javaparser::ast::expr::method_reference_expr::MethodRef
 
 impl MethodReferenceExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr {
-		MethodReferenceExpr::new(null, ClassExpr::new(), null, "empty");
+		let mut self_ = MethodReferenceExpr::new(null, ClassExpr::new(), null, "empty");
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr {
-		MethodReferenceExpr::new(null, scope, type_arguments, identifier);
+		let mut self_ = MethodReferenceExpr::new(null, scope, type_arguments, identifier);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr {
-		Expression::new(token_range);
-		self.set_scope(scope);
-		self.set_type_arguments(type_arguments);
-		self.set_identifier(identifier);
-		self.custom_initialization();
+		let mut self_ = MethodReferenceExpr {
+			base: Expression::new(token_range),
+			scope: null,
+			type_arguments: null,
+			identifier: null,
+		};
+
+		self_.set_scope(scope);
+		self_.set_type_arguments(type_arguments);
+		self_.set_identifier(identifier);
+		self_.custom_initialization();
+		self_
 	}
 }
 

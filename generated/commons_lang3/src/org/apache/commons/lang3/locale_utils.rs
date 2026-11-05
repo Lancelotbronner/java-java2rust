@@ -305,7 +305,10 @@ impl LocaleUtils {
 		return crate::org::apache::commons::lang3::locale_utils::LocaleUtils::parse_locale(str)?;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::locale_utils::LocaleUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::locale_utils::LocaleUtils {
+		let mut self_ = LocaleUtils;
+	// empty
+		self_
 	}
 }
 

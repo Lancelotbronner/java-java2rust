@@ -308,7 +308,10 @@ impl StringEscapeUtils {
 		return self.UNESCAPE_XML.translate(input)?;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::string_escape_utils::StringEscapeUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::string_escape_utils::StringEscapeUtils {
+		let mut self_ = StringEscapeUtils;
+	// empty
+		self_
 	}
 }
 

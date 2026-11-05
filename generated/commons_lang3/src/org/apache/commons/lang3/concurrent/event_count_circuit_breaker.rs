@@ -327,19 +327,31 @@ impl EventCountCircuitBreaker {
 	}
 
 	pub fn new(threshold: i32, check_interval: i64, check_unit: &java::util::concurrent::TimeUnit) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker {
-		EventCountCircuitBreaker::new(threshold, check_interval, check_unit, threshold);
+		let mut self_ = EventCountCircuitBreaker::new(threshold, check_interval, check_unit, threshold);
+		self_
 	}
 
 	pub fn new(opening_threshold: i32, check_interval: i64, check_unit: &java::util::concurrent::TimeUnit, closing_threshold: i32) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker {
-		EventCountCircuitBreaker::new(opening_threshold, check_interval, check_unit, closing_threshold, check_interval, check_unit);
+		let mut self_ = EventCountCircuitBreaker::new(opening_threshold, check_interval, check_unit, closing_threshold, check_interval, check_unit);
+		self_
 	}
 
 	pub fn new(opening_threshold: i32, opening_interval: i64, opening_unit: &java::util::concurrent::TimeUnit, closing_threshold: i32, closing_interval: i64, closing_unit: &java::util::concurrent::TimeUnit) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker {
-		self.check_interval_data = AtomicReference::new(CheckIntervalData::new(0, 0));
-		self.openingThreshold = opening_threshold;
-		self.openingInterval = opening_unit.toNanos(opening_interval);
-		self.closingThreshold = closing_threshold;
-		self.closingInterval = closing_unit.toNanos(closing_interval);
+		let mut self_ = EventCountCircuitBreaker {
+			base: crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::new(),
+			check_interval_data: null,
+			opening_threshold: 0,
+			opening_interval: 0,
+			closing_threshold: 0,
+			closing_interval: 0,
+		};
+
+		self_.check_interval_data = AtomicReference::new(CheckIntervalData::new(0, 0));
+		self_.openingThreshold = opening_threshold;
+		self_.openingInterval = opening_unit.toNanos(opening_interval);
+		self_.closingThreshold = closing_threshold;
+		self_.closingInterval = closing_unit.toNanos(closing_interval);
+		self_
 	}
 }
 
@@ -388,8 +400,14 @@ struct CheckIntervalData {
 
 impl CheckIntervalData {
 	fn new(count: i32, interval_start: i64) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::CheckIntervalData {
-		self.event_count = count;
-		self.check_interval_start = interval_start;
+		let mut self_ = CheckIntervalData {
+			event_count: 0,
+			check_interval_start: 0,
+		};
+
+		self_.event_count = count;
+		self_.check_interval_start = interval_start;
+		self_
 	}
 
 	/// Gets the start time of the current check interval.

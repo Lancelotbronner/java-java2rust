@@ -58,7 +58,7 @@ use crate::org::apache::commons::lang3::tuple::Pair;
 /// used by the {@code reflectionEquals} methods.</p>
 /// @since 1.0
 pub struct EqualsBuilder {
-	is_equals: bool = true,
+	is_equals: bool,
 	test_transients: bool,
 	test_recursive: bool,
 	bypass_reflection_classes: java::util::List,
@@ -264,10 +264,20 @@ impl EqualsBuilder {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+		let mut self_ = EqualsBuilder {
+			is_equals: true,
+			test_transients: false,
+			test_recursive: false,
+			bypass_reflection_classes: null,
+			reflect_up_to_class: null,
+			exclude_fields: null,
+		};
+
 		// set up default classes to bypass reflection for
-		self.bypass_reflection_classes = ArrayList::new(1);
+		self_.bypass_reflection_classes = ArrayList::new(1);
 		//hashCode field being lazy but not transient
-		self.bypass_reflection_classes.add(java::lang::class_of::<String>());
+		self_.bypass_reflection_classes.add(java::lang::class_of::<String>());
+		self_
 	}
 
 	/// Test if two {@code booleans}s are equal.

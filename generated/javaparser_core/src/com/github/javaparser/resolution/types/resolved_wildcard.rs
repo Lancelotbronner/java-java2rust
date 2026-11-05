@@ -16,14 +16,20 @@ pub struct ResolvedWildcard {
 
 impl ResolvedWildcard {
 	fn new(r#type: &BoundType, bounded_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
+		let mut self_ = ResolvedWildcard {
+			r#type: null,
+			bounded_type: null,
+		};
+
 		if r#type == null && bounded_type != null {
 			return Err(IllegalArgumentException::new());
 		}
 		if r#type != null && bounded_type == null {
 			return Err(IllegalArgumentException::new());
 		}
-		self.type = r#type;
-		self.boundedType = bounded_type;
+		self_.type = r#type;
+		self_.boundedType = bounded_type;
+		self_
 	}
 
 	pub fn super_bound(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {

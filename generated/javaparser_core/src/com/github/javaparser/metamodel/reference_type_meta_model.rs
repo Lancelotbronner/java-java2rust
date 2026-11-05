@@ -15,10 +15,16 @@ pub struct ReferenceTypeMetaModel {
 
 impl ReferenceTypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::reference_type_meta_model::ReferenceTypeMetaModel {
-		TypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ReferenceType>(), "ReferenceType", "com.github.javaparser.ast.type", true, false);
+		let mut self_ = ReferenceTypeMetaModel {
+			base: TypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ReferenceType>(), "ReferenceType", "com.github.javaparser.ast.type", true, false),
+		};
+		self_
 	}
 
 	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::reference_type_meta_model::ReferenceTypeMetaModel {
-		TypeMetaModel::new(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard);
+		let mut self_ = ReferenceTypeMetaModel {
+			base: TypeMetaModel::new(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard),
+		};
+		self_
 	}
 }

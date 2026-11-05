@@ -9,22 +9,32 @@ pub struct UnsolvedSymbolException {
 
 impl UnsolvedSymbolException {
 	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
-		UnsolvedSymbolException::new(name, null, null);
+		let mut self_ = UnsolvedSymbolException::new(name, null, null);
+		self_
 	}
 
 	pub fn new(name: &java::lang::String, context: &java::lang::String) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
-		UnsolvedSymbolException::new(name, context, null);
+		let mut self_ = UnsolvedSymbolException::new(name, context, null);
+		self_
 	}
 
 	pub fn new(name: &java::lang::String, cause: &java::lang::Throwable) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
-		UnsolvedSymbolException::new(name, null, cause);
+		let mut self_ = UnsolvedSymbolException::new(name, null, cause);
+		self_
 	}
 
 	pub fn new(name: &java::lang::String, context: &java::lang::String, cause: &java::lang::Throwable) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
-		RuntimeException::new("Unsolved symbol" + (if context != null { " in " + context } else { "" }) + " : " + name, cause);
-		self.name = name;
-		self.context = context;
-		self.cause = cause;
+		let mut self_ = UnsolvedSymbolException {
+			base: RuntimeException::new("Unsolved symbol" + (if context != null { " in " + context } else { "" }) + " : " + name, cause),
+			name: null,
+			context: null,
+			cause: null,
+		};
+
+		self_.name = name;
+		self_.context = context;
+		self_.cause = cause;
+		self_
 	}
 
 	pub fn get_name(&self) -> java::lang::String {

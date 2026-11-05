@@ -116,7 +116,10 @@ impl LangCollectors {
 		return SimpleCollector::new(|| StringJoiner::new(delimiter, prefix, suffix), |a, t| a.add(&to_string.apply(t)), StringJoiner::merge, StringJoiner::toString, self.CH_NOID);
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::stream::lang_collectors::LangCollectors {// No instance
+	fn new() -> crate::org::apache::commons::lang3::stream::lang_collectors::LangCollectors {
+		let mut self_ = LangCollectors;
+	// No instance
+		self_
 	}
 }
 
@@ -135,11 +138,20 @@ struct SimpleCollector<T, A, R> {
 
 impl<T, A, R> SimpleCollector {
 	fn new(supplier: &java::util::function::Supplier, accumulator: &java::util::function::BiConsumer, combiner: &java::util::function::BinaryOperator, finisher: &java::util::function::Function, characteristics: &java::util::Set) -> crate::org::apache::commons::lang3::stream::lang_collectors::SimpleCollector {
-		self.supplier = supplier;
-		self.accumulator = accumulator;
-		self.combiner = combiner;
-		self.finisher = finisher;
-		self.characteristics = characteristics;
+		let mut self_ = SimpleCollector {
+			accumulator: null,
+			characteristics: null,
+			combiner: null,
+			finisher: null,
+			supplier: null,
+		};
+
+		self_.supplier = supplier;
+		self_.accumulator = accumulator;
+		self_.combiner = combiner;
+		self_.finisher = finisher;
+		self_.characteristics = characteristics;
+		self_
 	}
 
 	pub fn accumulator(&self) -> java::util::function::BiConsumer {

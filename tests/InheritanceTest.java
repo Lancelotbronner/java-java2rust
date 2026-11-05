@@ -24,7 +24,7 @@ public class InheritanceTest {
 
 			struct B {
 				base: A,
-				c: i32 = 5,
+				c: i32,
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -38,12 +38,12 @@ public class InheritanceTest {
 			""";
 		String expected = """
 			struct A {
-				x: i32 = 10,
+				x: i32,
 			}
 
 			struct B {
 				base: A,
-				y: i32 = 20,
+				y: i32,
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -381,24 +381,33 @@ public class InheritanceTest {
 		struct A {
 			x: i32,
 		}
-		
+
 		impl A {
 			fn new() -> crate::A {
-				A::new(5);
+				let mut self_ = A::new(5);
+				self_
 			}
 
 			fn new(x: i32) -> crate::A {
-				self.x = x;
+				let mut self_ = A {
+					x: 0,
+				};
+
+				self_.x = x;
+				self_
 			}
 		}
-		
+
 		struct B {
 			base: A,
 		}
 
 		impl B {
 			fn new() -> crate::B {
-				A::new(3);
+				let mut self_ = B {
+					base: A::new(3),
+				};
+				self_
 			}
 		}
 		""";
@@ -436,7 +445,7 @@ public class InheritanceTest {
 			}
 
 			struct A {
-				x: i32 = 1,
+				x: i32,
 			}
 
 			impl A for A {

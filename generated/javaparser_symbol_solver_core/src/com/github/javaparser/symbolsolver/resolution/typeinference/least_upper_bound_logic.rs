@@ -25,7 +25,12 @@ impl LeastUpperBoundLogic {
 		return LeastUpperBoundLogic::new();
 	}
 
-	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::LeastUpperBoundLogic {}
+	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::LeastUpperBoundLogic {
+		let mut self_ = LeastUpperBoundLogic {
+			lub_cache: null,
+		};
+		self_
+	}
 
 	/// See JLS 4.10.4. Least Upper Bound.
 	pub fn lub(&self, types: &java::util::Set) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
@@ -458,8 +463,14 @@ impl TypeSubstitution {
 	}
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::TypeSubstitution {
-		self.typeParameterDeclarations = LinkedList::new();
-		self.types = LinkedList::new();
+		let mut self_ = TypeSubstitution {
+			type_parameter_declarations: null,
+			types: null,
+		};
+
+		self_.typeParameterDeclarations = LinkedList::new();
+		self_.types = LinkedList::new();
+		self_
 	}
 
 	pub fn is_empty(&self) -> bool {

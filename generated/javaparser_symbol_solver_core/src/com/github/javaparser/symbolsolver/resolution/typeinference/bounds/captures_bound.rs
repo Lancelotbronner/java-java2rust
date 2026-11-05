@@ -91,7 +91,14 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bo
 
 impl CapturesBound {
 	pub fn new(inference_variables: &java::util::List, types_or_wildcards: &java::util::List) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::captures_bound::CapturesBound {
-		self.inferenceVariables = inference_variables;
-		self.typesOrWildcards = types_or_wildcards;
+		let mut self_ = CapturesBound {
+			base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound::new(),
+			inference_variables: null,
+			types_or_wildcards: null,
+		};
+
+		self_.inferenceVariables = inference_variables;
+		self_.typesOrWildcards = types_or_wildcards;
+		self_
 	}
 }

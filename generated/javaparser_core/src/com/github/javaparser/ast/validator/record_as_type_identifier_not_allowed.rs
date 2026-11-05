@@ -651,7 +651,13 @@ impl crate::com::github::javaparser::ast::validator::record_as_type_identifier_n
 
 impl RecordAsTypeIdentifierNotAllowed {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::record_as_type_identifier_not_allowed::RecordAsTypeIdentifierNotAllowed {
-		self.error = "'record' is a restricted identifier and cannot be used for type declarations";
+		let mut self_ = RecordAsTypeIdentifierNotAllowed {
+			base: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator::new(),
+			error: null,
+		};
+
+		self_.error = "'record' is a restricted identifier and cannot be used for type declarations";
+		self_
 	}
 }
 

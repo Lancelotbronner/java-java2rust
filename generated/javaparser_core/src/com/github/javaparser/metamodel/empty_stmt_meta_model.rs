@@ -14,6 +14,9 @@ pub struct EmptyStmtMetaModel {
 
 impl EmptyStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::empty_stmt_meta_model::EmptyStmtMetaModel {
-		StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<EmptyStmt>(), "EmptyStmt", "com.github.javaparser.ast.stmt", false, false);
+		let mut self_ = EmptyStmtMetaModel {
+			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<EmptyStmt>(), "EmptyStmt", "com.github.javaparser.ast.stmt", false, false),
+		};
+		self_
 	}
 }

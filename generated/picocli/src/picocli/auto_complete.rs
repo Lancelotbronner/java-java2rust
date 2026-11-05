@@ -45,7 +45,10 @@ impl AutoComplete {
 
 	const SCRIPT_FOOTER: java::lang::String = "" + "\n" + "# Define a completion specification (a compspec) for the\n" + "# `%1$s`, `%1$s.sh`, and `%1$s.bash` commands.\n" + "# Uses the bash `complete` builtin (see [6]) to specify that shell function\n" + "# `_complete_%1$s` is responsible for generating possible completions for the\n" + "# current word on the command line.\n" + "# The `-o default` option means that if the function generated no matches, the\n" + "# default Bash completions and the Readline default filename completions are performed.\n" + "complete -F _complete_%1$s -o default %1$s %1$s.sh %1$s.bash\n";
 
-	fn new() -> crate::picocli::auto_complete::AutoComplete {}
+	fn new() -> crate::picocli::auto_complete::AutoComplete {
+		let mut self_ = AutoComplete;
+		self_
+	}
 
 	/// Generates a bash completion script for the specified command class.
 	/// @param args command line options. Specify at least the {@code commandLineFQCN} mandatory parameter, which is
@@ -827,10 +830,19 @@ struct CommandDescriptor {
 
 impl CommandDescriptor {
 	fn new(function_name: &java::lang::String, parent_function_name: &java::lang::String, parent_without_top_level_command: &java::lang::String, command_name: &java::lang::String, command_line: &crate::picocli::command_line::CommandLine) -> crate::picocli::auto_complete::CommandDescriptor {
-		self.functionName = function_name;
-		self.parentFunctionName = parent_function_name;
-		self.parentWithoutTopLevelCommand = parent_without_top_level_command;
-		self.commandName = command_name;
-		self.commandLine = command_line;
+		let mut self_ = CommandDescriptor {
+			function_name: null,
+			parent_function_name: null,
+			parent_without_top_level_command: null,
+			command_name: null,
+			command_line: null,
+		};
+
+		self_.functionName = function_name;
+		self_.parentFunctionName = parent_function_name;
+		self_.parentWithoutTopLevelCommand = parent_without_top_level_command;
+		self_.commandName = command_name;
+		self_.commandLine = command_line;
+		self_
 	}
 }

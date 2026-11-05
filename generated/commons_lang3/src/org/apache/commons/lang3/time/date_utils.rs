@@ -1436,7 +1436,10 @@ impl DateUtils {
 		Objects::requireNonNull(date, "date");
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::time::date_utils::DateUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::time::date_utils::DateUtils {
+		let mut self_ = DateUtils;
+	// empty
+		self_
 	}
 }
 
@@ -1450,9 +1453,15 @@ struct DateIterator {
 
 impl DateIterator {
 	fn new(start_final: &java::util::Calendar, end_final: &java::util::Calendar) -> crate::org::apache::commons::lang3::time::date_utils::DateIterator {
-		self.endFinal = end_final;
-		self.spot = start_final;
-		self.spot.add(Calendar::DATE, -1);
+		let mut self_ = DateIterator {
+			end_final: null,
+			spot: null,
+		};
+
+		self_.endFinal = end_final;
+		self_.spot = start_final;
+		self_.spot.add(Calendar::DATE, -1);
+		self_
 	}
 
 	/// Has the iterator not reached the end date yet?

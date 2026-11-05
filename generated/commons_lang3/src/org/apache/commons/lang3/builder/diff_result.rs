@@ -25,11 +25,20 @@ impl<T> DiffResult {
 	pub const OBJECTS_SAME_STRING: java::lang::String = crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 
 	fn new(lhs: T, rhs: T, diff_list: &java::util::List, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, to_string_format: &java::lang::String) -> crate::org::apache::commons::lang3::builder::diff_result::DiffResult {
-		self.diffList = Objects::requireNonNull(diff_list, "diffList");
-		self.lhs = Objects::requireNonNull(lhs, "lhs");
-		self.rhs = Objects::requireNonNull(rhs, "rhs");
-		self.style = Objects::requireNonNull(style, "style");
-		self.toStringFormat = Objects::requireNonNull(to_string_format, "toStringFormat");
+		let mut self_ = DiffResult {
+			diff_list: null,
+			lhs: null,
+			rhs: null,
+			style: null,
+			to_string_format: null,
+		};
+
+		self_.diffList = Objects::requireNonNull(diff_list, "diffList");
+		self_.lhs = Objects::requireNonNull(lhs, "lhs");
+		self_.rhs = Objects::requireNonNull(rhs, "rhs");
+		self_.style = Objects::requireNonNull(style, "style");
+		self_.toStringFormat = Objects::requireNonNull(to_string_format, "toStringFormat");
+		self_
 	}
 
 	/// Gets an unmodifiable list of {@link Diff}s. The list may be empty if

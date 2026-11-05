@@ -702,18 +702,26 @@ impl crate::com::github::javaparser::ast::body::initializer_declaration::Initial
 
 impl InitializerDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
-		InitializerDeclaration::new(null, false, BlockStmt::new());
+		let mut self_ = InitializerDeclaration::new(null, false, BlockStmt::new());
+		self_
 	}
 
 	pub fn new(is_static: bool, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
-		InitializerDeclaration::new(null, is_static, body);
+		let mut self_ = InitializerDeclaration::new(null, is_static, body);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, is_static: bool, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration {
-		BodyDeclaration::new(token_range);
-		self.set_static(is_static);
-		self.set_body(body);
-		self.custom_initialization();
+		let mut self_ = InitializerDeclaration {
+			base: BodyDeclaration::new(token_range),
+			is_static: false,
+			body: null,
+		};
+
+		self_.set_static(is_static);
+		self_.set_body(body);
+		self_.custom_initialization();
+		self_
 	}
 }
 

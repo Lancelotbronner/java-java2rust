@@ -4,15 +4,23 @@
 pub struct SeparatedItemStringBuilder {
 	separator: java::lang::String,
 	postfix: java::lang::String,
-	has_items: bool = false,
+	has_items: bool,
 	builder: java::lang::StringBuilder,
 }
 
 impl SeparatedItemStringBuilder {
 	pub fn new(prefix: &java::lang::String, separator: &java::lang::String, postfix: &java::lang::String) -> crate::com::github::javaparser::utils::separated_item_string_builder::SeparatedItemStringBuilder {
-		self.builder = StringBuilder::new(prefix);
-		self.separator = separator;
-		self.postfix = postfix;
+		let mut self_ = SeparatedItemStringBuilder {
+			separator: null,
+			postfix: null,
+			has_items: false,
+			builder: null,
+		};
+
+		self_.builder = StringBuilder::new(prefix);
+		self_.separator = separator;
+		self_.postfix = postfix;
+		self_
 	}
 
 	/// Add one item. Either pass a string, or a format for String.format and corresponding arguments.

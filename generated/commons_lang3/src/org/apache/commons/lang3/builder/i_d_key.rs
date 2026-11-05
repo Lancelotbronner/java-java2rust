@@ -7,12 +7,18 @@ struct IDKey {
 
 impl IDKey {
 	fn new(value: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::i_d_key::IDKey {
+		let mut self_ = IDKey {
+			value: null,
+			id: 0,
+		};
+
 		// This is the Object hash code
-		self.id = System::identityHashCode(value);
+		self_.id = System::identityHashCode(value);
 		// There have been some cases (LANG-459) that return the
 		// same identity hash code for different objects. So
 		// the value is also added to disambiguate these cases.
-		self.value = value;
+		self_.value = value;
+		self_
 	}
 
 	/// Tests if instances are equal.

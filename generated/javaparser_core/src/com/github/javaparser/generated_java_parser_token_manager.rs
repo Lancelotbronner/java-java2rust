@@ -47,21 +47,21 @@ pub struct GeneratedJavaParserTokenManager {
 	home_token: crate::com::github::javaparser::java_token::JavaToken,
 	token_work_stack: java::util::Stack,
 	store_tokens: bool,
-	yield_supported: bool = false,
+	yield_supported: bool,
 	markdown_comment_tokens: java::util::ArrayDeque,
 	expect_markdown_comment: bool,
 	expect_end_of_markdown_line: bool,
-	cur_lex_state: i32 = 0,
-	default_lex_state: i32 = 0,
+	cur_lex_state: i32,
+	default_lex_state: i32,
 	jjnew_state_cnt: i32,
 	jjround: i32,
 	jjmatched_pos: i32,
 	jjmatched_kind: i32,
 	input_stream: crate::com::github::javaparser::simple_char_stream::SimpleCharStream,
-	jjrounds: &[i32] = [0; 160],
-	jjstate_set: &[i32] = [0; 2 * 160],
+	jjrounds: &[i32],
+	jjstate_set: &[i32],
 	jjimage: java::lang::StringBuilder,
-	image: java::lang::StringBuilder = jjimage,
+	image: java::lang::StringBuilder,
 	jjimage_len: i32,
 	length_of_match: i32,
 	cur_char: i32,
@@ -3526,12 +3526,66 @@ impl GeneratedJavaParserTokenManager {
 	}
 
 	pub fn new(stream: &crate::com::github::javaparser::simple_char_stream::SimpleCharStream) -> crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager {
-		self.input_stream = stream;
+		let mut self_ = GeneratedJavaParserTokenManager {
+			tokens: null,
+			comments_collection: null,
+			home_token: null,
+			token_work_stack: null,
+			store_tokens: false,
+			yield_supported: false,
+			markdown_comment_tokens: null,
+			expect_markdown_comment: false,
+			expect_end_of_markdown_line: false,
+			cur_lex_state: 0,
+			default_lex_state: 0,
+			jjnew_state_cnt: 0,
+			jjround: 0,
+			jjmatched_pos: 0,
+			jjmatched_kind: 0,
+			input_stream: null,
+			jjrounds: [0; 160],
+			jjstate_set: [0; 2 * 160],
+			jjimage: null,
+			image: jjimage,
+			jjimage_len: 0,
+			length_of_match: 0,
+			cur_char: 0,
+		};
+
+		self_.input_stream = stream;
+		self_
 	}
 
 	pub fn new(stream: &crate::com::github::javaparser::simple_char_stream::SimpleCharStream, lex_state: i32) /* thrown(com.github.javaparser.TokenMgrException) */ -> crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager {
-		self.re_init(stream);
-		self.switch_to(lex_state)?;
+		let mut self_ = GeneratedJavaParserTokenManager {
+			tokens: null,
+			comments_collection: null,
+			home_token: null,
+			token_work_stack: null,
+			store_tokens: false,
+			yield_supported: false,
+			markdown_comment_tokens: null,
+			expect_markdown_comment: false,
+			expect_end_of_markdown_line: false,
+			cur_lex_state: 0,
+			default_lex_state: 0,
+			jjnew_state_cnt: 0,
+			jjround: 0,
+			jjmatched_pos: 0,
+			jjmatched_kind: 0,
+			input_stream: null,
+			jjrounds: [0; 160],
+			jjstate_set: [0; 2 * 160],
+			jjimage: null,
+			image: jjimage,
+			jjimage_len: 0,
+			length_of_match: 0,
+			cur_char: 0,
+		};
+
+		self_.re_init(stream);
+		self_.switch_to(lex_state)?;
+		self_
 	}
 
 	/// Reinitialise parser.

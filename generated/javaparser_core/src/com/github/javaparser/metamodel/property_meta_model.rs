@@ -18,14 +18,26 @@ pub struct PropertyMetaModel {
 
 impl PropertyMetaModel {
 	pub fn new(containing_node_meta_model: &crate::com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel, name: &java::lang::String, r#type: &java::lang::Class, node_reference: &java::util::Optional, is_optional: bool, is_non_empty: bool, is_node_list: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel {
-		self.containingNodeMetaModel = containing_node_meta_model;
-		self.name = name;
-		self.type = r#type;
-		self.nodeReference = node_reference;
-		self.isOptional = is_optional;
-		self.isNonEmpty = is_non_empty;
-		self.isNodeList = is_node_list;
-		self.hasWildcard = has_wildcard;
+		let mut self_ = PropertyMetaModel {
+			containing_node_meta_model: null,
+			name: null,
+			r#type: null,
+			node_reference: null,
+			is_optional: false,
+			is_non_empty: false,
+			is_node_list: false,
+			has_wildcard: false,
+		};
+
+		self_.containingNodeMetaModel = containing_node_meta_model;
+		self_.name = name;
+		self_.type = r#type;
+		self_.nodeReference = node_reference;
+		self_.isOptional = is_optional;
+		self_.isNonEmpty = is_non_empty;
+		self_.isNodeList = is_node_list;
+		self_.hasWildcard = has_wildcard;
+		self_
 	}
 
 	/// @return is this the field fieldName on class c?

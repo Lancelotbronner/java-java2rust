@@ -634,16 +634,22 @@ impl crate::com::github::javaparser::ast::comments::traditional_javadoc_comment:
 
 impl TraditionalJavadocComment {
 	pub fn new() -> crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment {
-		TraditionalJavadocComment::new(null, "empty");
+		let mut self_ = TraditionalJavadocComment::new(null, "empty");
+		self_
 	}
 
 	pub fn new(content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment {
-		TraditionalJavadocComment::new(null, content);
+		let mut self_ = TraditionalJavadocComment::new(null, content);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::traditional_javadoc_comment::TraditionalJavadocComment {
-		JavadocComment::new(token_range, content);
-		self.custom_initialization();
+		let mut self_ = TraditionalJavadocComment {
+			base: JavadocComment::new(token_range, content),
+		};
+
+		self_.custom_initialization();
+		self_
 	}
 }
 

@@ -15,17 +15,24 @@ pub struct Java9Validator {
 
 impl Java9Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java9_validator::Java9Validator {
-		Java8Validator::new();
+		let mut self_ = Java9Validator {
+			base: Java8Validator::new(),
+			underscore_keyword_validator: null,
+			modifiers: null,
+			try_with_resources: null,
+		};
+
 		// Released Language Features
 		/* 
 	         * Note there is no validator that validates that "var" is not used in Java 9 and lower, since
 	         * the parser will never create a VarType node (that is done by the Java 10 post-processor).
 	         * You can add the node by hand, but that is obscure enough to ignore.
 	         */ 
-		self.add(self.underscore_keyword_validator);
-		self.remove(self.base.base.base.base.base.base.base.base.base.no_modules)?;
-		self.replace(self.base.modifiers_without_private_interface_methods, self.modifiers);
-		self.replace(self.base.base.try_with_limited_resources, self.try_with_resources);
+		self_.add(self_.underscore_keyword_validator);
+		self_.remove(self_.base.base.base.base.base.base.base.base.base.no_modules)?;
+		self_.replace(self_.base.modifiers_without_private_interface_methods, self_.modifiers);
+		self_.replace(self_.base.base.try_with_limited_resources, self_.try_with_resources);
+		self_
 	}
 }
 

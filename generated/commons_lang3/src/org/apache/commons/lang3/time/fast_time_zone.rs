@@ -55,7 +55,10 @@ impl FastTimeZone {
 		return group != null && group.charAt(0) == '-';
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::time::fast_time_zone::FastTimeZone {}
+	fn new() -> crate::org::apache::commons::lang3::time::fast_time_zone::FastTimeZone {
+		let mut self_ = FastTimeZone;
+		self_
+	}
 }
 
 static GMT_PATTERN: java::util::regex::Pattern = Pattern::compile("^(?:(?i)GMT)?([+-])?(\\d\\d?)?(:?(\\d\\d?))?$");

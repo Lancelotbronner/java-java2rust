@@ -8,8 +8,14 @@ pub struct Instantiation {
 
 impl Instantiation {
 	pub fn new(inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable, proper_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation::Instantiation {
-		self.inferenceVariable = inference_variable;
-		self.properType = proper_type;
+		let mut self_ = Instantiation {
+			inference_variable: null,
+			proper_type: null,
+		};
+
+		self_.inferenceVariable = inference_variable;
+		self_.properType = proper_type;
+		self_
 	}
 
 	pub fn get_inference_variable(&self) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable {

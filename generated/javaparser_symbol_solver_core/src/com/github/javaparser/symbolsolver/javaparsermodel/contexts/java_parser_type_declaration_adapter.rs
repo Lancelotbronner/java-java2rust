@@ -35,10 +35,18 @@ pub struct JavaParserTypeDeclarationAdapter {
 
 impl JavaParserTypeDeclarationAdapter {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, type_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::java_parser_type_declaration_adapter::JavaParserTypeDeclarationAdapter {
-		self.wrappedNode = wrapped_node;
-		self.typeSolver = type_solver;
-		self.typeDeclaration = type_declaration;
-		self.context = context;
+		let mut self_ = JavaParserTypeDeclarationAdapter {
+			wrapped_node: null,
+			type_solver: null,
+			context: null,
+			type_declaration: null,
+		};
+
+		self_.wrappedNode = wrapped_node;
+		self_.typeSolver = type_solver;
+		self_.typeDeclaration = type_declaration;
+		self_.context = context;
+		self_
 	}
 
 	/// @deprecated Consider using {@link #solveType(String, List)} to consider type arguments.

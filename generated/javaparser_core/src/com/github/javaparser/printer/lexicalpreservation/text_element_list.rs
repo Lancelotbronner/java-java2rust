@@ -17,7 +17,12 @@ pub struct TextElementList {
 
 impl TextElementList {
 	pub fn new(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
-		self.elements = Objects::requireNonNull(elements, "elements cannot be null");
+		let mut self_ = TextElementList {
+			elements: null,
+		};
+
+		self_.elements = Objects::requireNonNull(elements, "elements cannot be null");
+		self_
 	}
 
 	/// Creates a new TextElementList containing the given elements.

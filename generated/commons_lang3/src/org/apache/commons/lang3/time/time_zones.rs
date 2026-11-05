@@ -41,7 +41,10 @@ impl TimeZones {
 		return ObjectUtils::get_if_null(time_zone, TimeZone::getDefault);
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::time::time_zones::TimeZones {}
+	fn new() -> crate::org::apache::commons::lang3::time::time_zones::TimeZones {
+		let mut self_ = TimeZones;
+		self_
+	}
 }
 
 pub static GMT: java::util::TimeZone = TimeZones::get_time_zone(GMT_ID);

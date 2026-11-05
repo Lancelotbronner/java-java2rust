@@ -15,6 +15,10 @@ pub struct BooleanLiteralExprMetaModel {
 
 impl BooleanLiteralExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::boolean_literal_expr_meta_model::BooleanLiteralExprMetaModel {
-		LiteralExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<BooleanLiteralExpr>(), "BooleanLiteralExpr", "com.github.javaparser.ast.expr", false, false);
+		let mut self_ = BooleanLiteralExprMetaModel {
+			base: LiteralExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<BooleanLiteralExpr>(), "BooleanLiteralExpr", "com.github.javaparser.ast.expr", false, false),
+			value_property_meta_model: null,
+		};
+		self_
 	}
 }

@@ -836,7 +836,12 @@ impl crate::org::apache::commons::lang3::builder::recursive_to_string_style::Rec
 impl RecursiveToStringStyle {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new() -> crate::org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle {}
+	pub fn new() -> crate::org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle {
+		let mut self_ = RecursiveToStringStyle {
+			base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::new(),
+		};
+		self_
+	}
 }
 
 impl java::io::Serializable for RecursiveToStringStyle {}

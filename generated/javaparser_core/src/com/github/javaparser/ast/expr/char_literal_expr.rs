@@ -904,20 +904,27 @@ impl crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralEx
 
 impl CharLiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
-		CharLiteralExpr::new(null, "?");
+		let mut self_ = CharLiteralExpr::new(null, "?");
+		self_
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
-		CharLiteralExpr::new(null, value);
+		let mut self_ = CharLiteralExpr::new(null, value);
+		self_
 	}
 
 	pub fn new(value: u16) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
-		CharLiteralExpr::new(null, &StringEscapeUtils::escape_java(&String::valueOf(value)));
+		let mut self_ = CharLiteralExpr::new(null, &StringEscapeUtils::escape_java(&String::valueOf(value)));
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
-		LiteralStringValueExpr::new(token_range, value);
-		self.custom_initialization();
+		let mut self_ = CharLiteralExpr {
+			base: LiteralStringValueExpr::new(token_range, value),
+		};
+
+		self_.custom_initialization();
+		self_
 	}
 
 	/// Utility method that creates a new StringLiteralExpr. Escapes EOL characters.

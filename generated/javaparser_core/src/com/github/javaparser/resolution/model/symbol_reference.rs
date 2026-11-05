@@ -47,7 +47,12 @@ impl<S: crate::com::github::javaparser::resolution::declarations::resolved_decla
 	}
 
 	fn new(corresponding_declaration: S) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		self.correspondingDeclaration = corresponding_declaration;
+		let mut self_ = SymbolReference {
+			corresponding_declaration: null,
+		};
+
+		self_.correspondingDeclaration = corresponding_declaration;
+		self_
 	}
 
 	/// Get the declaration associated with the Symbol.

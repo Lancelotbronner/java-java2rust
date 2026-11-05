@@ -81,6 +81,12 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bo
 
 impl ThrowsBound {
 	pub fn new(inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::throws_bound::ThrowsBound {
-		self.inferenceVariable = inference_variable;
+		let mut self_ = ThrowsBound {
+			base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound::new(),
+			inference_variable: null,
+		};
+
+		self_.inferenceVariable = inference_variable;
+		self_
 	}
 }

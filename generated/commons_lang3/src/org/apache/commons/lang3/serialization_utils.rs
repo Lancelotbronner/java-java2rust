@@ -159,7 +159,10 @@ impl SerializationUtils {
 		}
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::serialization_utils::SerializationUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::serialization_utils::SerializationUtils {
+		let mut self_ = SerializationUtils;
+	// empty
+		self_
 	}
 }
 
@@ -180,8 +183,13 @@ struct ClassLoaderAwareObjectInputStream {
 
 impl ClassLoaderAwareObjectInputStream {
 	fn new(r#in: &java::io::InputStream, class_loader: &java::lang::ClassLoader) /* thrown(java.io.IOException) */ -> crate::org::apache::commons::lang3::serialization_utils::ClassLoaderAwareObjectInputStream {
-		ObjectInputStream::new(r#in);
-		self.classLoader = class_loader;
+		let mut self_ = ClassLoaderAwareObjectInputStream {
+			base: ObjectInputStream::new(r#in),
+			class_loader: null,
+		};
+
+		self_.classLoader = class_loader;
+		self_
 	}
 
 	/// Overridden version that uses the parameterized {@link ClassLoader} or the {@link ClassLoader}

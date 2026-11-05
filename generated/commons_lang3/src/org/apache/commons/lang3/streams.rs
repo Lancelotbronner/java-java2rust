@@ -134,7 +134,10 @@ impl Streams {
 		return ArrayCollector::new(element_type);
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::streams::Streams {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::streams::Streams {
+		let mut self_ = Streams;
+	// empty
+		self_
 	}
 }
 
@@ -147,7 +150,12 @@ pub struct ArrayCollector<O> {
 
 impl<O> ArrayCollector {
 	pub fn new(element_type: &java::lang::Class) -> crate::org::apache::commons::lang3::streams::ArrayCollector {
-		self.elementType = element_type;
+		let mut self_ = ArrayCollector {
+			element_type: null,
+		};
+
+		self_.elementType = element_type;
+		self_
 	}
 
 	pub fn accumulator(&self) -> java::util::function::BiConsumer {
@@ -189,7 +197,13 @@ pub struct FailableStream<O> {
 
 impl<O> FailableStream {
 	pub fn new(stream: &java::util::stream::Stream) -> crate::org::apache::commons::lang3::streams::FailableStream {
-		self.stream = stream;
+		let mut self_ = FailableStream {
+			stream: null,
+			terminated: false,
+		};
+
+		self_.stream = stream;
+		self_
 	}
 
 	/// Returns whether all elements of this stream match the provided predicate.

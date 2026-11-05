@@ -221,11 +221,17 @@ impl crate::org::apache::commons::lang3::text::translate::numeric_entity_unescap
 
 impl NumericEntityUnescaper {
 	pub fn new(options: &[OPTION]) -> crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::NumericEntityUnescaper {
+		let mut self_ = NumericEntityUnescaper {
+			base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::new(),
+			options: null,
+		};
+
 		if options.length > 0 {
-			self.options = EnumSet::copyOf(&Arrays::asList(options));
+			self_.options = EnumSet::copyOf(&Arrays::asList(options));
 		} else {
-			self.options = EnumSet::copyOf(&Collections::singletonList(OPTION::semiColonRequired));
+			self_.options = EnumSet::copyOf(&Collections::singletonList(OPTION::semiColonRequired));
 		}
+		self_
 	}
 }
 

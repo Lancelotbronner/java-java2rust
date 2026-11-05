@@ -382,15 +382,27 @@ impl HashCodeBuilder {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
-		self.i_constant = 37;
-		self.i_total = 17;
+		let mut self_ = HashCodeBuilder {
+			i_constant: 0,
+			i_total: 0,
+		};
+
+		self_.i_constant = 37;
+		self_.i_total = 17;
+		self_
 	}
 
 	pub fn new(initial_odd_number: i32, multiplier_odd_number: i32) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder {
+		let mut self_ = HashCodeBuilder {
+			i_constant: 0,
+			i_total: 0,
+		};
+
 		Validate::is_true(initial_odd_number % 2 != 0, "HashCodeBuilder requires an odd initial value")?;
 		Validate::is_true(multiplier_odd_number % 2 != 0, "HashCodeBuilder requires an odd multiplier")?;
-		self.i_constant = multiplier_odd_number;
-		self.i_total = initial_odd_number;
+		self_.i_constant = multiplier_odd_number;
+		self_.i_total = initial_odd_number;
+		self_
 	}
 
 	/// Append a {@code hashCode} for a {@code boolean}.

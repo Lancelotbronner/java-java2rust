@@ -900,11 +900,20 @@ impl crate::com::github::javaparser::ast::expr::component_pattern_expr::Componen
 }
 
 impl ComponentPatternExpr {
-	pub fn new() -> crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {}
+	pub fn new() -> crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {
+		let mut self_ = ComponentPatternExpr {
+			base: crate::com::github::javaparser::ast::expr::expression::Expression::new(),
+		};
+		self_
+	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {
-		Expression::new(token_range);
-		self.custom_initialization();
+		let mut self_ = ComponentPatternExpr {
+			base: Expression::new(token_range),
+		};
+
+		self_.custom_initialization();
+		self_
 	}
 }
 

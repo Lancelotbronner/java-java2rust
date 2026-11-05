@@ -16,10 +16,18 @@ pub struct PatternExprMetaModel {
 
 impl PatternExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::pattern_expr_meta_model::PatternExprMetaModel {
-		ComponentPatternExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<PatternExpr>(), "PatternExpr", "com.github.javaparser.ast.expr", true, false);
+		let mut self_ = PatternExprMetaModel {
+			base: ComponentPatternExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<PatternExpr>(), "PatternExpr", "com.github.javaparser.ast.expr", true, false),
+			type_property_meta_model: null,
+		};
+		self_
 	}
 
 	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::pattern_expr_meta_model::PatternExprMetaModel {
-		ComponentPatternExprMetaModel::new(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard);
+		let mut self_ = PatternExprMetaModel {
+			base: ComponentPatternExprMetaModel::new(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard),
+			type_property_meta_model: null,
+		};
+		self_
 	}
 }

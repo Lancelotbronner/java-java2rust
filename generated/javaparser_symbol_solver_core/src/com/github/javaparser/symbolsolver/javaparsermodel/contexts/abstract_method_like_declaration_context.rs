@@ -343,7 +343,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 
 impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_parameters::NodeWithParameters+javaparser_core::com::github::javaparser::ast::node_types::node_with_type_parameters::NodeWithTypeParameters> AbstractMethodLikeDeclarationContext {
 	pub fn new(wrapped_node: T, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::abstract_method_like_declaration_context::AbstractMethodLikeDeclarationContext {
-		AbstractJavaParserContext::new(wrapped_node, type_solver);
+		let mut self_ = AbstractMethodLikeDeclarationContext {
+			base: AbstractJavaParserContext::new(wrapped_node, type_solver),
+		};
+		self_
 	}
 }
 

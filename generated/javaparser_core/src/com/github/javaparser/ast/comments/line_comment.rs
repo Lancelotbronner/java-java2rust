@@ -633,16 +633,22 @@ impl crate::com::github::javaparser::ast::comments::line_comment::LineComment fo
 
 impl LineComment {
 	pub fn new() -> crate::com::github::javaparser::ast::comments::line_comment::LineComment {
-		LineComment::new(null, "empty");
+		let mut self_ = LineComment::new(null, "empty");
+		self_
 	}
 
 	pub fn new(content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::line_comment::LineComment {
-		LineComment::new(null, content);
+		let mut self_ = LineComment::new(null, content);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::line_comment::LineComment {
-		Comment::new(token_range, content);
-		self.custom_initialization();
+		let mut self_ = LineComment {
+			base: Comment::new(token_range, content),
+		};
+
+		self_.custom_initialization();
+		self_
 	}
 }
 

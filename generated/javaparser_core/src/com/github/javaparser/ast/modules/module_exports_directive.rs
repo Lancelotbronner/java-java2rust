@@ -690,18 +690,26 @@ impl crate::com::github::javaparser::ast::modules::module_exports_directive::Mod
 
 impl ModuleExportsDirective {
 	pub fn new() -> crate::com::github::javaparser::ast::modules::module_exports_directive::ModuleExportsDirective {
-		ModuleExportsDirective::new(null, Name::new(), NodeList::new());
+		let mut self_ = ModuleExportsDirective::new(null, Name::new(), NodeList::new());
+		self_
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, module_names: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_exports_directive::ModuleExportsDirective {
-		ModuleExportsDirective::new(null, name, module_names);
+		let mut self_ = ModuleExportsDirective::new(null, name, module_names);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name, module_names: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_exports_directive::ModuleExportsDirective {
-		ModuleDirective::new(token_range);
-		self.set_name(name);
-		self.set_module_names(module_names);
-		self.custom_initialization();
+		let mut self_ = ModuleExportsDirective {
+			base: ModuleDirective::new(token_range),
+			name: null,
+			module_names: null,
+		};
+
+		self_.set_name(name);
+		self_.set_module_names(module_names);
+		self_.custom_initialization();
+		self_
 	}
 }
 

@@ -96,7 +96,10 @@ impl ComparableUtils {
 		return if ObjectUtils::compare(comparable1, comparable2, true) < 0 { comparable1 } else { comparable2 };
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::compare::comparable_utils::ComparableUtils {// empty
+	fn new() -> crate::org::apache::commons::lang3::compare::comparable_utils::ComparableUtils {
+		let mut self_ = ComparableUtils;
+	// empty
+		self_
 	}
 }
 
@@ -108,7 +111,12 @@ pub struct ComparableCheckBuilder<A: java::lang::Comparable> {
 
 impl<A: java::lang::Comparable> ComparableCheckBuilder {
 	fn new(a: A) -> crate::org::apache::commons::lang3::compare::comparable_utils::ComparableCheckBuilder {
-		self.a = a;
+		let mut self_ = ComparableCheckBuilder {
+			a: null,
+		};
+
+		self_.a = a;
+		self_
 	}
 
 	/// Tests if {@code [b <= a <= c]} or {@code [b >= a >= c]} where the {@code a} is object passed to {@link #is}.

@@ -37,6 +37,11 @@ impl crate::org::apache::commons::lang3::text::translate::unicode_unpaired_surro
 }
 
 impl UnicodeUnpairedSurrogateRemover {
-	pub fn new() -> crate::org::apache::commons::lang3::text::translate::unicode_unpaired_surrogate_remover::UnicodeUnpairedSurrogateRemover {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::text::translate::unicode_unpaired_surrogate_remover::UnicodeUnpairedSurrogateRemover {
+		let mut self_ = UnicodeUnpairedSurrogateRemover {
+			base: crate::org::apache::commons::lang3::text::translate::code_point_translator::CodePointTranslator::new(),
+		};
+	// empty
+		self_
 	}
 }

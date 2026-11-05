@@ -16,20 +16,27 @@ pub struct AarTypeSolver {
 
 impl AarTypeSolver {
 	pub fn new(aar_file: &java::lang::String) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::aar_type_solver::AarTypeSolver {
-		AarTypeSolver::new(File::new(aar_file));
+		let mut self_ = AarTypeSolver::new(File::new(aar_file));
+		self_
 	}
 
 	pub fn new(aar_file: &java::nio::file::Path) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::aar_type_solver::AarTypeSolver {
-		AarTypeSolver::new(&aar_file.toFile());
+		let mut self_ = AarTypeSolver::new(&aar_file.toFile());
+		self_
 	}
 
 	pub fn new(aar_file: &java::io::File) /* thrown(java.io.IOException | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::aar_type_solver::AarTypeSolver {
+		let mut self_ = AarTypeSolver {
+			delegate: null,
+		};
+
 		let jar_file: JarFile = JarFile::new(aar_file);
 		let classes_jar_entry: ZipEntry = jar_file.getEntry("classes.jar");
 		if classes_jar_entry == null {
 			return Err(IllegalArgumentException::new(&String::format("The given file (%s) is malformed: entry classes.jar was not found", &aar_file.getAbsolutePath())));
 		}
-		self.delegate = JarTypeSolver::new(&jar_file.getInputStream(classes_jar_entry));
+		self_.delegate = JarTypeSolver::new(&jar_file.getInputStream(classes_jar_entry));
+		self_
 	}
 
 	pub fn get_parent(&self) -> javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver {

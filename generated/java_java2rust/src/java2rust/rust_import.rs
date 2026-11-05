@@ -13,14 +13,24 @@ pub struct RustImport {
 
 impl RustImport {
 	pub fn new(java: &javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration, r#mod: &crate::java2rust::rust_package::RustPackage) -> crate::java2rust::rust_import::RustImport {
-		self.java = java;
-		self.module = r#mod;
+		let mut self_ = RustImport {
+			java: null,
+			module: null,
+			path: null,
+			pkg: null,
+			jdk: false,
+			diagnostics: null,
+		};
+
+		self_.java = java;
+		self_.module = r#mod;
 		// Keyword collisions are escaped per segment (`type.Holder` -> `r#type::Holder`).
 		let segments: StringJoiner = StringJoiner::new("::");
 		for segment in java.get_name_as_string().split("\\.") {
 			segments.add(&Java2Rust::escape_keyword(segment));
 		}
-		self.path = segments.toString();
+		self_.path = segments.toString();
+		self_
 	}
 
 	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {

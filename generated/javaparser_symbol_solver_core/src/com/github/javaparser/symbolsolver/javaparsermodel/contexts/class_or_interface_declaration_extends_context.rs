@@ -281,7 +281,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::cl
 
 impl ClassOrInterfaceDeclarationExtendsContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::class_or_interface_declaration_extends_context::ClassOrInterfaceDeclarationExtendsContext {
-		AbstractJavaParserContext::new(wrapped_node, type_solver);
+		let mut self_ = ClassOrInterfaceDeclarationExtendsContext {
+			base: AbstractJavaParserContext::new(wrapped_node, type_solver),
+		};
+		self_
 	}
 }
 

@@ -20,7 +20,12 @@ struct CommentsInserter {
 
 impl CommentsInserter {
 	fn new(configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::comments_inserter::CommentsInserter {
-		self.configuration = configuration;
+		let mut self_ = CommentsInserter {
+			configuration: null,
+		};
+
+		self_.configuration = configuration;
+		self_
 	}
 
 	/// Comments are attributed to the thing they comment and are removed from

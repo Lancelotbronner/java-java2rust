@@ -699,12 +699,17 @@ impl crate::com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt for EmptyS
 
 impl EmptyStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt {
-		EmptyStmt::new(null);
+		let mut self_ = EmptyStmt::new(null);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt {
-		Statement::new(token_range);
-		self.custom_initialization();
+		let mut self_ = EmptyStmt {
+			base: Statement::new(token_range),
+		};
+
+		self_.custom_initialization();
+		self_
 	}
 }
 

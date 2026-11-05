@@ -15,6 +15,10 @@ pub struct NormalAnnotationExprMetaModel {
 
 impl NormalAnnotationExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::normal_annotation_expr_meta_model::NormalAnnotationExprMetaModel {
-		AnnotationExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<NormalAnnotationExpr>(), "NormalAnnotationExpr", "com.github.javaparser.ast.expr", false, false);
+		let mut self_ = NormalAnnotationExprMetaModel {
+			base: AnnotationExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<NormalAnnotationExpr>(), "NormalAnnotationExpr", "com.github.javaparser.ast.expr", false, false),
+			pairs_property_meta_model: null,
+		};
+		self_
 	}
 }

@@ -6,8 +6,8 @@ use java::util::List;
 /// {@link Provider} un-escaping unicode escape sequences in the input sequence.
 pub struct UnicodeEscapeProcessingProvider {
 	_data: &[u16],
-	_len: i32 = 0,
-	_pos: i32 = 0,
+	_len: i32,
+	_pos: i32,
 	_backslash_seen: bool,
 	_input_line: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter,
 	_output_line: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter,
@@ -25,12 +25,25 @@ impl UnicodeEscapeProcessingProvider {
 	const EOF: i32 = -1;
 
 	pub fn new(input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider {
-		UnicodeEscapeProcessingProvider::new(2048, input);
+		let mut self_ = UnicodeEscapeProcessingProvider::new(2048, input);
+		self_
 	}
 
 	pub fn new(buffer_size: i32, input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider {
-		self._input = input;
-		self._data = [None; buffer_size];
+		let mut self_ = UnicodeEscapeProcessingProvider {
+			_data: null,
+			_len: 0,
+			_pos: 0,
+			_backslash_seen: false,
+			_input_line: null,
+			_output_line: null,
+			_mapping_builder: null,
+			_input: null,
+		};
+
+		self_._input = input;
+		self_._data = [None; buffer_size];
+		self_
 	}
 
 	/// The {@link LineCounter} of the input file.
@@ -250,7 +263,12 @@ pub struct PositionMapping {
 }
 
 impl PositionMapping {
-	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping {}
+	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping {
+		let mut self_ = PositionMapping {
+			_deltas: null,
+		};
+		self_
+	}
 
 	/// Whether this is the identity transformation.
 	pub fn is_empty(&self) -> bool {
@@ -319,9 +337,15 @@ struct DeltaInfo {
 
 impl DeltaInfo {
 	pub fn new(line: i32, column: i32, line_delta: i32, column_delta: i32) -> crate::com::github::javaparser::unicode_escape_processing_provider::DeltaInfo {
-		Position::new(line, column);
-		self._lineDelta = line_delta;
-		self._columnDelta = column_delta;
+		let mut self_ = DeltaInfo {
+			base: Position::new(line, column),
+			_line_delta: 0,
+			_column_delta: 0,
+		};
+
+		self_._lineDelta = line_delta;
+		self_._columnDelta = column_delta;
+		self_
 	}
 
 	pub fn transform_line(&self, source_line: i32) -> i32 {
@@ -345,15 +369,24 @@ struct PositionMappingBuilder {
 	_left: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter,
 	_right: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter,
 	_mapping: crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping,
-	_line_delta: i32 = 0,
-	_column_delta: i32 = 0,
+	_line_delta: i32,
+	_column_delta: i32,
 }
 
 impl PositionMappingBuilder {
 	pub fn new(left: &crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter, right: &crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter) -> crate::com::github::javaparser::unicode_escape_processing_provider::PositionMappingBuilder {
-		self._left = left;
-		self._right = right;
-		self.update();
+		let mut self_ = PositionMappingBuilder {
+			_left: null,
+			_right: null,
+			_mapping: null,
+			_line_delta: 0,
+			_column_delta: 0,
+		};
+
+		self_._left = left;
+		self_._right = right;
+		self_.update();
+		self_
 	}
 
 	/// The built {@link PositionMapping}.
@@ -377,12 +410,19 @@ impl PositionMappingBuilder {
 /// @see #process(int)
 pub struct LineCounter {
 	_cr_seen: bool,
-	_line: i32 = 1,
-	_column: i32 = 1,
+	_line: i32,
+	_column: i32,
 }
 
 impl LineCounter {
-	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter {}
+	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter {
+		let mut self_ = LineCounter {
+			_cr_seen: false,
+			_line: 1,
+			_column: 1,
+		};
+		self_
+	}
 
 	/// The line of the currently processed input character.
 	pub fn get_line(&self) -> i32 {

@@ -137,6 +137,9 @@ impl JavaUnicodeEscaper {
 	}
 
 	pub fn new(below: i32, above: i32, between: bool) -> crate::org::apache::commons::lang3::text::translate::java_unicode_escaper::JavaUnicodeEscaper {
-		UnicodeEscaper::new(below, above, between);
+		let mut self_ = JavaUnicodeEscaper {
+			base: UnicodeEscaper::new(below, above, between),
+		};
+		self_
 	}
 }

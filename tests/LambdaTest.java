@@ -84,11 +84,11 @@ public class LambdaTest {
 				}
 				""", """
 				pub struct A {
-					s: java::util::function::Supplier = || "x",
-					c: java::util::function::Consumer = |v| System::out.println(v),
-					p: java::util::function::Predicate = |x| x.isEmpty(),
-					b: java::util::function::BiFunction = |x, y| x + y,
-					conv: crate::Converter = |x| "n" + x,
+					s: java::util::function::Supplier,
+					c: java::util::function::Consumer,
+					p: java::util::function::Predicate,
+					b: java::util::function::BiFunction,
+					conv: crate::Converter,
 				}
 
 				trait Converter {
@@ -111,9 +111,9 @@ public class LambdaTest {
 				}
 				""", """
 					pub struct A {
-						r1: java::lang::Runnable = self::m,
-						r2: java::lang::Runnable = A::n,
-						s: java::util::function::Supplier = String::new,
+						r1: java::lang::Runnable,
+						r2: java::lang::Runnable,
+						s: java::util::function::Supplier,
 					}
 
 					impl A {

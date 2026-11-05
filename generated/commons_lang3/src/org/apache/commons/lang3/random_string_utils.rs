@@ -496,11 +496,17 @@ impl RandomStringUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils {
-		RandomStringUtils::new(self.SECURE_SUPPLIER);
+		let mut self_ = RandomStringUtils::new(self_.SECURE_SUPPLIER);
+		self_
 	}
 
 	fn new(random: &java::util::function::Supplier) -> crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils {
-		self.random = random;
+		let mut self_ = RandomStringUtils {
+			random: null,
+		};
+
+		self_.random = random;
+		self_
 	}
 
 	/// Creates a random string whose length is the number of characters specified.

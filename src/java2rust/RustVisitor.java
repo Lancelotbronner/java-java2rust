@@ -526,8 +526,22 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.print(")");
 	}
 
+	/// The name of the instance a member body reads `self` through. A constructor has no
+	/// `self` - Rust has no binding for the value before it exists - so its body works on the
+	/// local {@link ConstructorInfo.RECEIVER} that {@link ConstructorInfo.render} builds from
+	/// a struct literal.
+	private String receiver() {
+		return this.method instanceof ConstructorInfo ? ConstructorInfo.RECEIVER : "self";
+	}
+
 	@Override
 	public void visit(final ExplicitConstructorInvocationStmt n, final Object arg) {
+		final ConstructorInfo ctor = this.method instanceof ConstructorInfo info ? info : null;
+		if (ctor != null && ctor.consumed == n)
+			// {@link ConstructorInfo.binding} already put this call in the struct literal it
+			// builds - the `base` entry for a `super(…)`, the whole value for a `this(…)` - so
+			// printing it here would construct the composed half twice.
+			return;
 		printJavaComment(n.getComment().orElse(null), arg);
 		// A constructor prints as `fn new(…) -> <class>`, so both delegation forms are calls
 		// of that `new`: neither `this` nor `super` is a Rust name (`super` is a keyword), so
@@ -925,7 +939,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				isMutating = method.params().isMutSelf();
 
 			if (n.getScope().isEmpty())
-				scope = resolved.isStatic() ? transpiler.typeMapper.describe(resolved.declaringType()) : "self";
+				scope = resolved.isStatic() ? transpiler.typeMapper.describe(resolved.declaringType()) : receiver();
 		} catch (Throwable e) {
 			transpiler.diagnostics.error(
 				"Cannot resolve this call of '%s' (%d argument(s)): %s".formatted(
@@ -963,7 +977,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 					access = "";
 				else {
 					staticCall = method.isStatic();
-					scope = staticCall ? typeReceiver(method.item()) : "self";
+					scope = staticCall ? typeReceiver(method.item()) : receiver();
 					if (scope == null) {
 						staticCall = false;
 						access = "";
@@ -1026,7 +1040,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				// rollback); a field of an unrelated class stays bare (D-T12-1).
 				int depth = baseDepth(resolved.asField().declaringType().getId());
 				if (depth >= 0) {
-					printer.print("self.");
+					printer.print(receiver() + ".");
 						printer.print("base.".repeat(depth));
 				}
 				printer.print(name);
@@ -1354,10 +1368,36 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				//				if (idTracker.hasThrows()) {
 				//					printer.print(")");
 				//				}
-			}
+			} else if (valuelessReturn(n))
+				// A bare `return;` in a constructor hands back the value under construction,
+				// named {@link ConstructorInfo.RECEIVER}.
+				printer.print(" " + receiver());
 		}
 		if (!enumReturn)
 			printer.print(";");
+	}
+
+	/// Whether a `return;` here belongs to a constructor, which must yield the value it is
+	/// building. Walking out to the constructor declaration - stopping at an inner function
+	/// first, whose `return;` still belongs to a `-> ()` - keeps a lambda's or an anonymous
+	/// class's bare return bare.
+	private boolean valuelessReturn(final ReturnStmt n) {
+		if (n.getExpression().isPresent())
+			return false;
+		final ConstructorInfo ctor = this.method instanceof ConstructorInfo info ? info : null;
+		if (ctor == null)
+			return false;
+		for (Node parent = n.getParentNode().orElse(null); parent != null;
+			parent = parent.getParentNode().orElse(null)) {
+			if (parent == ctor.java)
+				return true;
+			if (parent instanceof LambdaExpr
+				|| parent instanceof ObjectCreationExpr
+				|| parent instanceof MethodDeclaration
+				|| parent instanceof InitializerDeclaration)
+				return false;
+		}
+		return false;
 	}
 
 	/// Prints a tail-position switch expression as `match …` (arms indented
@@ -1396,7 +1436,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		// would instead select the hierarchy-trait block `impl <Super> for <Sub>`, which holds the
 		// override, so it recurses. The optional type name of `<Type>.super.<member>` (an outer
 		// instance, an interface hop) is dropped, as the outer instance of `outer.super(…)` there is.
-		printer.print("self.base");
+		printer.print(receiver() + ".base");
 	}
 
 	@Override
@@ -1498,7 +1538,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		if (n.getTypeName().isPresent()) {
 			n.getTypeName().get().accept(this, arg);
 		} else {
-			printer.print("self");
+			printer.print(receiver());
 			//			if (idTracker.isOutsideConstructor())
 			//				printer.print("self");
 			//			else {

@@ -139,7 +139,7 @@ public class ArrayTest {
 			""";
 		String expected = """
 			struct A {
-				f: &[i32] = [1, 2],
+				f: &[i32],
 			}
 
 			static F: &[i32] = [3];

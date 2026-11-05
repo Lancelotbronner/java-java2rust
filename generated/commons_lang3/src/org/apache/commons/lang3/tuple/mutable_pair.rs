@@ -168,11 +168,25 @@ impl<L, R> MutablePair {
 		return crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair::of(&Objects::requireNonNull(pair, "pair"));
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair {}
+	pub fn new() -> crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair {
+		let mut self_ = MutablePair {
+			base: crate::org::apache::commons::lang3::tuple::pair::Pair::new(),
+			left: null,
+			right: null,
+		};
+		self_
+	}
 
 	pub fn new(left: L, right: R) -> crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair {
-		self.left = left;
-		self.right = right;
+		let mut self_ = MutablePair {
+			base: crate::org::apache::commons::lang3::tuple::pair::Pair::new(),
+			left: null,
+			right: null,
+		};
+
+		self_.left = left;
+		self_.right = right;
+		self_
 	}
 }
 

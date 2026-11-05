@@ -35,20 +35,32 @@ use java::util::List;
 /// @author Federico Tomassetti
 pub struct SourceFileInfoExtractor {
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	successes: i32 = 0,
-	failures: i32 = 0,
-	unsupported: i32 = 0,
-	print_file_name: bool = true,
-	out: java::io::PrintStream = System::out,
-	err: java::io::PrintStream = System::err,
-	verbose: bool = false,
+	successes: i32,
+	failures: i32,
+	unsupported: i32,
+	print_file_name: bool,
+	out: java::io::PrintStream,
+	err: java::io::PrintStream,
+	verbose: bool,
 }
 
 impl SourceFileInfoExtractor {
 	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::source_file_info_extractor::SourceFileInfoExtractor {
-		self.typeSolver = type_solver;
+		let mut self_ = SourceFileInfoExtractor {
+			type_solver: null,
+			successes: 0,
+			failures: 0,
+			unsupported: 0,
+			print_file_name: true,
+			out: System::out,
+			err: System::err,
+			verbose: false,
+		};
+
+		self_.typeSolver = type_solver;
 		// We must initialise the symbol resolver in the parser configuration in order to resolve expressions.
 		StaticJavaParser::get_parser_configuration().set_symbol_resolver(JavaSymbolSolver::new(type_solver));
+		self_
 	}
 
 	pub fn set_verbose(&mut self, verbose: bool) {

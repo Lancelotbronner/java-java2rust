@@ -1015,23 +1015,33 @@ impl crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessEx
 
 impl FieldAccessExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr {
-		FieldAccessExpr::new(null, ThisExpr::new(), null, SimpleName::new());
+		let mut self_ = FieldAccessExpr::new(null, ThisExpr::new(), null, SimpleName::new());
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, name: &java::lang::String) -> crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr {
-		FieldAccessExpr::new(null, scope, null, SimpleName::new(name));
+		let mut self_ = FieldAccessExpr::new(null, scope, null, SimpleName::new(name));
+		self_
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr {
-		FieldAccessExpr::new(null, scope, type_arguments, name);
+		let mut self_ = FieldAccessExpr::new(null, scope, type_arguments, name);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr {
-		Expression::new(token_range);
-		self.set_scope(scope);
-		self.set_type_arguments(type_arguments);
-		self.set_name(name);
-		self.custom_initialization();
+		let mut self_ = FieldAccessExpr {
+			base: Expression::new(token_range),
+			scope: null,
+			type_arguments: null,
+			name: null,
+		};
+
+		self_.set_scope(scope);
+		self_.set_type_arguments(type_arguments);
+		self_.set_name(name);
+		self_.custom_initialization();
+		self_
 	}
 }
 

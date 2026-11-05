@@ -175,6 +175,9 @@ impl IEEE754rUtils {
 		return crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(&crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils::min(a, b), c);
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils {
+		let mut self_ = IEEE754rUtils;
+	// empty
+		self_
 	}
 }

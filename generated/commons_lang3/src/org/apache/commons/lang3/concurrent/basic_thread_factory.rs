@@ -83,12 +83,22 @@ impl BasicThreadFactory {
 	}
 
 	fn new(builder: &crate::org::apache::commons::lang3::concurrent::basic_thread_factory::Builder) -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::BasicThreadFactory {
-		self.wrapped_factory = if builder.factory != null { builder.factory } else { Executors::defaultThreadFactory() };
-		self.naming_pattern = builder.namingPattern;
-		self.priority = builder.priority;
-		self.daemon = builder.daemon;
-		self.uncaught_exception_handler = builder.exceptionHandler;
-		self.thread_counter = AtomicLong::new();
+		let mut self_ = BasicThreadFactory {
+			thread_counter: null,
+			wrapped_factory: null,
+			uncaught_exception_handler: null,
+			naming_pattern: null,
+			priority: null,
+			daemon: null,
+		};
+
+		self_.wrapped_factory = if builder.factory != null { builder.factory } else { Executors::defaultThreadFactory() };
+		self_.naming_pattern = builder.namingPattern;
+		self_.priority = builder.priority;
+		self_.daemon = builder.daemon;
+		self_.uncaught_exception_handler = builder.exceptionHandler;
+		self_.thread_counter = AtomicLong::new();
+		self_
 	}
 
 	/// Gets the daemon flag. This flag determines whether newly created
@@ -191,7 +201,16 @@ pub struct Builder {
 }
 
 impl Builder {
-	pub fn new() -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::Builder {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::Builder {
+		let mut self_ = Builder {
+			factory: null,
+			exception_handler: null,
+			naming_pattern: null,
+			priority: null,
+			daemon: null,
+		};
+	// empty
+		self_
 	}
 
 	/// Creates a new {@link BasicThreadFactory} with all configuration

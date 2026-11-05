@@ -151,10 +151,18 @@ impl<T> AppendableJoiner {
 	}
 
 	fn new(prefix: &java::lang::CharSequence, suffix: &java::lang::CharSequence, delimiter: &java::lang::CharSequence, appender: &crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer) -> crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner {
-		self.prefix = crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner::non_null(prefix);
-		self.suffix = crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner::non_null(suffix);
-		self.delimiter = crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner::non_null(delimiter);
-		self.appender = if appender != null { appender } else { |a, e| a.append(&String::value_of(e)) };
+		let mut self_ = AppendableJoiner {
+			prefix: null,
+			suffix: null,
+			delimiter: null,
+			appender: null,
+		};
+
+		self_.prefix = crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner::non_null(prefix);
+		self_.suffix = crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner::non_null(suffix);
+		self_.delimiter = crate::org::apache::commons::lang3::appendable_joiner::AppendableJoiner::non_null(delimiter);
+		self_.appender = if appender != null { appender } else { |a, e| a.append(&String::value_of(e)) };
+		self_
 	}
 
 	/// Joins stringified objects from the given Iterable into a StringBuilder.
@@ -204,7 +212,15 @@ pub struct Builder<T> {
 }
 
 impl<T> Builder {
-	fn new() -> crate::org::apache::commons::lang3::appendable_joiner::Builder {// empty
+	fn new() -> crate::org::apache::commons::lang3::appendable_joiner::Builder {
+		let mut self_ = Builder {
+			prefix: null,
+			suffix: null,
+			delimiter: null,
+			appender: null,
+		};
+	// empty
+		self_
 	}
 
 	/// Gets a new instance of {@link AppendableJoiner}.

@@ -16,15 +16,22 @@ impl FluentBitSet {
 	const serialVersionUID: i64 = 1;
 
 	pub fn new() -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
-		FluentBitSet::new(BitSet::new());
+		let mut self_ = FluentBitSet::new(BitSet::new());
+		self_
 	}
 
 	pub fn new(set: &java::util::BitSet) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
-		self.bitSet = Objects::requireNonNull(set, "set");
+		let mut self_ = FluentBitSet {
+			bit_set: null,
+		};
+
+		self_.bitSet = Objects::requireNonNull(set, "set");
+		self_
 	}
 
 	pub fn new(nbits: i32) -> crate::org::apache::commons::lang3::util::fluent_bit_set::FluentBitSet {
-		FluentBitSet::new(BitSet::new(nbits));
+		let mut self_ = FluentBitSet::new(BitSet::new(nbits));
+		self_
 	}
 
 	/// Performs a logical <strong>AND</strong> of this target bit set with the argument bit set. This bit set is modified so that each

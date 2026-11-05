@@ -79,8 +79,16 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 
 impl TypeSubtypeOfType {
 	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, s: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, t: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::type_subtype_of_type::TypeSubtypeOfType {
-		self.typeSolver = type_solver;
-		self.S = s;
-		self.T = t;
+		let mut self_ = TypeSubtypeOfType {
+			base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula::new(),
+			s: null,
+			t: null,
+			type_solver: null,
+		};
+
+		self_.typeSolver = type_solver;
+		self_.S = s;
+		self_.T = t;
+		self_
 	}
 }

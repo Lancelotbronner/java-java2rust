@@ -6,11 +6,17 @@ pub struct LexicalPreservingVisitor {
 
 impl LexicalPreservingVisitor {
 	pub fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor {
-		LexicalPreservingVisitor::new(StringWriter::new());
+		let mut self_ = LexicalPreservingVisitor::new(StringWriter::new());
+		self_
 	}
 
 	pub fn new(writer: &java::io::StringWriter) -> crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor {
-		self.writer = writer;
+		let mut self_ = LexicalPreservingVisitor {
+			writer: null,
+		};
+
+		self_.writer = writer;
+		self_
 	}
 
 	pub fn visit(&self, child: &crate::com::github::javaparser::printer::lexicalpreservation::child_text_element::ChildTextElement) {

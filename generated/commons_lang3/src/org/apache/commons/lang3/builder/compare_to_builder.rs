@@ -240,7 +240,12 @@ impl CompareToBuilder {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
-		self.comparison = 0;
+		let mut self_ = CompareToBuilder {
+			comparison: 0,
+		};
+
+		self_.comparison = 0;
+		self_
 	}
 
 	/// Appends to the {@code builder} the comparison of

@@ -107,6 +107,11 @@ impl crate::org::apache::commons::lang3::text::translate::octal_unescaper::Octal
 }
 
 impl OctalUnescaper {
-	pub fn new() -> crate::org::apache::commons::lang3::text::translate::octal_unescaper::OctalUnescaper {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::text::translate::octal_unescaper::OctalUnescaper {
+		let mut self_ = OctalUnescaper {
+			base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::new(),
+		};
+	// empty
+		self_
 	}
 }

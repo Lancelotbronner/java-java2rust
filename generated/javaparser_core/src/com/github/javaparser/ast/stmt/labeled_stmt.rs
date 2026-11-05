@@ -747,22 +747,31 @@ impl crate::com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt for La
 
 impl LabeledStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt {
-		LabeledStmt::new(null, SimpleName::new(), ReturnStmt::new());
+		let mut self_ = LabeledStmt::new(null, SimpleName::new(), ReturnStmt::new());
+		self_
 	}
 
 	pub fn new(label: &java::lang::String, statement: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt {
-		LabeledStmt::new(null, SimpleName::new(label), statement);
+		let mut self_ = LabeledStmt::new(null, SimpleName::new(label), statement);
+		self_
 	}
 
 	pub fn new(label: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, statement: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt {
-		LabeledStmt::new(null, label, statement);
+		let mut self_ = LabeledStmt::new(null, label, statement);
+		self_
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, label: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, statement: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt {
-		Statement::new(token_range);
-		self.set_label(label);
-		self.set_statement(statement);
-		self.custom_initialization();
+		let mut self_ = LabeledStmt {
+			base: Statement::new(token_range),
+			label: null,
+			statement: null,
+		};
+
+		self_.set_label(label);
+		self_.set_statement(statement);
+		self_.custom_initialization();
+		self_
 	}
 }
 

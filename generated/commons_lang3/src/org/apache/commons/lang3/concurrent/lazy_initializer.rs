@@ -52,7 +52,7 @@ pub trait LazyInitializer: crate::org::apache::commons::lang3::concurrent::abstr
 
 pub struct LazyInitializer<T> {
 	base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer,
-	object: T = NO_INIT as T,
+	object: T,
 }
 
 impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for LazyInitializer {
@@ -156,11 +156,21 @@ impl<T> LazyInitializer {
 		return Builder::new();
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::concurrent::lazy_initializer::LazyInitializer {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::lazy_initializer::LazyInitializer {
+		let mut self_ = LazyInitializer {
+			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer::new(),
+			object: NO_INIT as T,
+		};
+	// empty
+		self_
 	}
 
 	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::concurrent::lazy_initializer::LazyInitializer {
-		AbstractConcurrentInitializer::new(initializer, closer);
+		let mut self_ = LazyInitializer {
+			base: AbstractConcurrentInitializer::new(initializer, closer),
+			object: NO_INIT as T,
+		};
+		self_
 	}
 }
 
@@ -179,7 +189,12 @@ pub struct Builder<I, T> {
 }
 
 impl<I, T> Builder {
-	pub fn new() -> crate::org::apache::commons::lang3::concurrent::lazy_initializer::Builder {// empty
+	pub fn new() -> crate::org::apache::commons::lang3::concurrent::lazy_initializer::Builder {
+		let mut self_ = Builder {
+			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder::new(),
+		};
+	// empty
+		self_
 	}
 
 	pub fn get(&self) -> I {

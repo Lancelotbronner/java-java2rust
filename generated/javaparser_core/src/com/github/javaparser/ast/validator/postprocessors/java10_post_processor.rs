@@ -21,7 +21,13 @@ impl Java10PostProcessor {
 	}
 
 	pub fn new() -> crate::com::github::javaparser::ast::validator::postprocessors::java10_post_processor::Java10PostProcessor {
-		self.add(self.var_node_creator);
+		let mut self_ = Java10PostProcessor {
+			base: crate::com::github::javaparser::ast::validator::postprocessors::post_processors::PostProcessors::new(),
+			var_node_creator: null,
+		};
+
+		self_.add(self_.var_node_creator);
+		self_
 	}
 }
 
