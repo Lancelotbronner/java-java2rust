@@ -143,17 +143,17 @@ impl BoundSet {
 	}
 
 	fn find_pairs_of_common_ancestors(&self, r1: &javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType, r2: &javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType) -> java::util::List {
-		let set1: List<ResolvedReferenceType> = LinkedList::new();
+		let set1: List = LinkedList::new();
 		set1.add(r1);
 		set1.addAll(&r1.get_all_ancestors());
-		let set2: List<ResolvedReferenceType> = LinkedList::new();
+		let set2: List = LinkedList::new();
 		set2.add(r2);
 		set2.addAll(&r2.get_all_ancestors());
-		let pairs: List<Pair<ResolvedReferenceType, ResolvedReferenceType>> = LinkedList::new();
+		let pairs: List = LinkedList::new();
 		for rt_from1 in set1 {
 			for rt_from2 in set2 {
-				let rt_from1_type_declaration: Optional<ResolvedReferenceTypeDeclaration> = rt_from1.get_type_declaration();
-				let rt_from2_type_declaration: Optional<ResolvedReferenceTypeDeclaration> = rt_from2.get_type_declaration();
+				let rt_from1_type_declaration: Optional = rt_from1.get_type_declaration();
+				let rt_from2_type_declaration: Optional = rt_from2.get_type_declaration();
 				if rt_from1_type_declaration.isPresent() && rt_from2_type_declaration.isPresent() {
 					if rt_from1_type_declaration.get().equals(&rt_from2_type_declaration.get()) {
 						pairs.add(Pair::new(rt_from1, rt_from2));
@@ -315,7 +315,7 @@ impl BoundSet {
 				if a.get_t().is_reference_type() && b.get_t().is_reference_type() {
 					let S: ResolvedReferenceType = a.get_t().as_reference_type()?;
 					let T: ResolvedReferenceType = b.get_t().as_reference_type()?;
-					let pairs: List<Pair<ResolvedReferenceType, ResolvedReferenceType>> = self.find_pairs_of_common_ancestors(S, T);
+					let pairs: List = self.find_pairs_of_common_ancestors(S, T);
 					for pair in pairs {
 						for i in 0..Math::min(&pair.a.type_parameters_values().size(), &pair.b.type_parameters_values().size()) {
 							let si: ResolvedType = pair.a.type_parameters_values().get(i);
@@ -387,7 +387,7 @@ impl BoundSet {
 	}
 
 	fn all_inference_variables(&self) -> java::util::Set {
-		let variables: Set<InferenceVariable> = HashSet::new();
+		let variables: Set = HashSet::new();
 		for b in self.bounds {
 			variables.addAll(&b.used_inference_variables());
 		}
@@ -433,9 +433,9 @@ impl BoundSet {
 		if desired_size == all_elements.size() {
 			return Arrays::asList(all_elements);
 		} else {
-			let res: List<Set<T>> = LinkedList::new();
+			let res: List = LinkedList::new();
 			for element in all_elements {
-				let subset: Set<T> = self.all_but_one(all_elements, element);
+				let subset: Set = self.all_but_one(all_elements, element);
 				res.addAll(&self.build_all_subsets_of_size(subset, desired_size));
 			}
 			return res;
@@ -443,7 +443,7 @@ impl BoundSet {
 	}
 
 	fn all_but_one<T>(&self, elements: &java::util::Set, element: T) -> java::util::Set {
-		let set: Set<T> = HashSet<T>::new(elements);
+		let set: Set = HashSet::new(elements);
 		set.remove(element);
 		return set;
 	}
@@ -484,7 +484,7 @@ impl BoundSet {
 		if self.contains_false() {
 			return Optional::empty();
 		}
-		let dependencies: List<VariableDependency> = LinkedList::new();
+		let dependencies: List = LinkedList::new();
 		for b in self.bounds {
 			if java::lang::instance_of::<CapturesBound>(b) {
 				return Err(UnsupportedOperationException::new());
@@ -509,7 +509,7 @@ impl BoundSet {
 		}
 		// Given a set of inference variables to resolve, let V be the union of this set and all variables upon which
 		// the resolution of at least one variable in this set depends.
-		let V: Set<InferenceVariable> = HashSet::new();
+		let V: Set = HashSet::new();
 		V.addAll(variables_to_resolve);
 		for dependency in dependencies {
 			if variables_to_resolve.contains(dependency.depending) {
@@ -534,7 +534,7 @@ impl BoundSet {
 		// for all i (1 ≤ i ≤ n), if αi depends on the resolution of a variable β, then either β has an instantiation
 		// or there is some j such that β = αj; and ii) there exists no non-empty proper subset of { α1, ..., αn }
 		// with this property.
-		let uninstantiated_portion_of_v: Set<InferenceVariable> = HashSet::new();
+		let uninstantiated_portion_of_v: Set = HashSet::new();
 		for v in V {
 			if !self.has_instantiation_for(v) {
 				uninstantiated_portion_of_v.add(v);
@@ -547,7 +547,7 @@ impl BoundSet {
 			if !has_some_capture_for_alphas {
 				let mut new_bounds: BoundSet = BoundSet::empty();
 				for alpha_i in alphas {
-					let proper_lower_bounds: Set<ResolvedType> = self.bounds.stream().filter(|b| b.is_proper_lower_bound_for(alpha_i).isPresent()).map(|b| b.is_proper_lower_bound_for(alpha_i).get().get_proper_type()).collect(&Collectors::toSet());
+					let proper_lower_bounds: Set = self.bounds.stream().filter(|b| b.is_proper_lower_bound_for(alpha_i).isPresent()).map(|b| b.is_proper_lower_bound_for(alpha_i).get().get_proper_type()).collect(&Collectors::toSet());
 					let mut Ti: ResolvedType = null;
 					if proper_lower_bounds.size() > 0 {
 						Ti = crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::least_upper_bound(proper_lower_bounds);
@@ -560,7 +560,7 @@ impl BoundSet {
 						Ti = ReferenceTypeImpl::new(&type_solver.solve_type(self.JAVA_LANG_RUNTIME_EXCEPTION)?);
 					}
 					if Ti == null {
-						let proper_upper_bounds: Set<ResolvedType> = self.bounds.stream().filter(|b| b.is_proper_upper_bound_for(alpha_i).isPresent()).map(|b| b.is_proper_upper_bound_for(alpha_i).get().get_proper_type()).collect(&Collectors::toSet());
+						let proper_upper_bounds: Set = self.bounds.stream().filter(|b| b.is_proper_upper_bound_for(alpha_i).isPresent()).map(|b| b.is_proper_upper_bound_for(alpha_i).get().get_proper_type()).collect(&Collectors::toSet());
 						if proper_upper_bounds.size() == 0 {
 							return Err(IllegalStateException::new());
 						}
@@ -584,7 +584,7 @@ impl BoundSet {
 	}
 
 	fn all_possible_sets_with_property(&self, all_elements: &java::util::Set, dependencies: &java::util::List) -> java::util::Set {
-		let result: Set<Set<InferenceVariable>> = HashSet::new();
+		let result: Set = HashSet::new();
 		{
 			let mut i: i32 = 1;
 			while i <= all_elements.size() {
@@ -615,8 +615,8 @@ impl BoundSet {
 	}
 
 	fn all_sets_with_property(&self, all_elements: &java::util::Set, dependencies: &java::util::List) -> java::util::Set {
-		let all_possible_sets: Set<Set<InferenceVariable>> = self.all_possible_sets_with_property(all_elements, dependencies);
-		let selected: Set<Set<InferenceVariable>> = HashSet::new();
+		let all_possible_sets: Set = self.all_possible_sets_with_property(all_elements, dependencies);
+		let selected: Set = HashSet::new();
 		for a_set in all_possible_sets {
 			if !self.there_are_proper_subsets(a_set, all_possible_sets) {
 				selected.add(a_set);

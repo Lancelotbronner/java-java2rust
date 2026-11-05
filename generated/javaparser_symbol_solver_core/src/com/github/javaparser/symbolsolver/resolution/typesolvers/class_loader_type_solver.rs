@@ -55,7 +55,7 @@ impl ClassLoaderTypeSolver {
 				return Err(RuntimeException::new("The ClassLoaderTypeSolver has been probably loaded through the bootstrap class loader. This usage is not supported by the JavaSymbolSolver"));
 			}
 			if self.module_packages.containsKey(qualified_module_name) {
-				let packages: Set<String> = self.module_packages.get(qualified_module_name);
+				let packages: Set = self.module_packages.get(qualified_module_name);
 				for package_name in packages {
 					let class_name: String = package_name + "." + simple_type_name;
 					let maybe_solved: SymbolReference<ResolvedReferenceTypeDeclaration> = self.try_to_solve_type(class_name)?;
@@ -76,7 +76,7 @@ impl ClassLoaderTypeSolver {
 				if self.class_loader == null {
 					break 'try0 Err(RuntimeException::new("The ClassLoaderTypeSolver has been probably loaded through the bootstrap class loader. This usage is not supported by the JavaSymbolSolver"));
 				}
-				let clazz: Class<?> = self.class_loader.loadClass(name);
+				let clazz: Class = self.class_loader.loadClass(name);
 				return SymbolReference::solved(&ReflectionFactory::type_declaration_for(clazz, &self.get_root())?);
 				break 'try0 Ok(());
 			};
@@ -95,7 +95,7 @@ impl ClassLoaderTypeSolver {
 					let child_name: String = name.substring(last_dot + 1);
 					let parent: SymbolReference<ResolvedReferenceTypeDeclaration> = self.try_to_solve_type(parent_name)?;
 					if parent.is_solved() {
-						let inner_class: Optional<ResolvedReferenceTypeDeclaration> = parent.get_corresponding_declaration().internal_types()?.stream().filter(|it| it.get_name().equals(child_name)).findFirst();
+						let inner_class: Optional = parent.get_corresponding_declaration().internal_types()?.stream().filter(|it| it.get_name().equals(child_name)).findFirst();
 						return inner_class.map(SymbolReference::solved).orElseGet(|| SymbolReference::unsolved());
 					}
 					return SymbolReference::unsolved();

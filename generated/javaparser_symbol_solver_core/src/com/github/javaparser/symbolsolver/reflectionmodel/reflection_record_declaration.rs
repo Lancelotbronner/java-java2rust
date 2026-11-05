@@ -90,8 +90,8 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	     * signature (based on method name and qualified parameter types)
 	     */
 	fn get_all_methods(&self) -> java::util::Set {
-		let methods: Set<MethodUsage> = HashSet::new();
-		let methods_signatures: Set<String> = HashSet::new();
+		let methods: Set = HashSet::new();
+		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
 			let method_usage: MethodUsage = MethodUsage::new(method_declaration);
 			methods.add(method_usage);
@@ -101,7 +101,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 			methods_signatures.add(enhanced_signature);
 		}
 		for ancestor in self.get_all_ancestors() {
-			let type_parameters_map: List<Pair<ResolvedTypeParameterDeclaration, ResolvedType>> = ancestor.get_type_parameters_map();
+			let type_parameters_map: List = ancestor.get_type_parameters_map();
 			for mu in ancestor.get_declared_methods() {
 				// replace type parameters to be able to filter away overridden generified methods
 				let mut method_usage: MethodUsage = mu;
@@ -163,10 +163,10 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 	}
 	fn get_qualified_name(&self) -> java::lang::String { self.clazz.getCanonicalName() }
 	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let static_filter: Predicate<Method> = |m| !static_only || (static_only && Modifier::isStatic(&m.getModifiers()));
-		let candidate_solved_methods: List<ResolvedMethodDeclaration> = ArrayList::new();
+		let static_filter: Predicate = |m| !static_only || (static_only && Modifier::isStatic(&m.getModifiers()));
+		let candidate_solved_methods: List = ArrayList::new();
 		// First consider the directly-declared methods.
-		let methods: List<Method> = Arrays::stream(&self.clazz.getDeclaredMethods()).filter(|m| m.getName().equals(name)).filter(static_filter).filter(|method| !method.isBridge()).filter(|method| !method.isSynthetic()).sorted(MethodComparator::new()).collect(&Collectors::toList());
+		let methods: List = Arrays::stream(&self.clazz.getDeclaredMethods()).filter(|m| m.getName().equals(name)).filter(static_filter).filter(|method| !method.isBridge()).filter(|method| !method.isSynthetic()).sorted(MethodComparator::new()).collect(&Collectors::toList());
 		// Transform into resolved method declarations
 		for method in methods {
 			let method_declaration: ResolvedMethodDeclaration = ReflectionMethodDeclaration::new(method, self.type_solver);
@@ -201,8 +201,8 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 	fn to_string(&self) -> java::lang::String { self.getClass().getSimpleName() + "{" + "clazz=" + self.get_id() + '}' }
 	fn get_usage(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType { ReferenceTypeImpl::new(self) }
 	fn solve_method_as_usage(&self, name: &java::lang::String, arguments_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameter_values: &java::util::List) -> java::util::Optional {
-		let method_usages: List<MethodUsage> = ArrayList::new();
-		let all_methods: List<Method> = Arrays::stream(&self.clazz.getDeclaredMethods()).filter(|m| m.getName().equals(name)).sorted(MethodComparator::new()).collect(&Collectors::toList());
+		let method_usages: List = ArrayList::new();
+		let all_methods: List = Arrays::stream(&self.clazz.getDeclaredMethods()).filter(|m| m.getName().equals(name)).sorted(MethodComparator::new()).collect(&Collectors::toList());
 		for method in all_methods {
 			if method.isBridge() || method.isSynthetic() {
 				continue;
@@ -232,7 +232,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 		for interface_declaration in self.get_interfaces() {
 			interface_declaration.get_type_declaration().flatMap(|super_class_type_declaration| interface_declaration.get_type_declaration()).flatMap(|interface_type_declaration| ContextHelper::solve_method_as_usage(interface_type_declaration, name, arguments_types, invokation_context, type_parameter_values)?).ifPresent(methodUsages::add);
 		}
-		let r#ref: Optional<MethodUsage> = MethodResolutionLogic::find_most_applicable_usage(method_usages, name, arguments_types, self.type_solver)?;
+		let r#ref: Optional = MethodResolutionLogic::find_most_applicable_usage(method_usages, name, arguments_types, self.type_solver)?;
 		return r#ref;
 	}
 	fn can_be_assigned_to(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool {
@@ -279,7 +279,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 		return Optional::of(&self.reflection_class_adapter.get_super_class()?.get());
 	}
 	fn get_all_super_classes(&self) -> java::util::List {
-		let superclasses: List<ResolvedReferenceType> = ArrayList::new();
+		let superclasses: List = ArrayList::new();
 		self.get_super_class()?.ifPresent(|super_class| {
 			superclasses.add(super_class);
 			superclasses.addAll(&super_class.get_all_classes_ancestors());
@@ -291,7 +291,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 	}
 	fn get_interfaces(&self) -> java::util::List { self.reflection_class_adapter.get_interfaces()? }
 	fn get_all_interfaces(&self) -> java::util::List {
-		let interfaces: List<ResolvedReferenceType> = ArrayList::new();
+		let interfaces: List = ArrayList::new();
 		for interface_declaration in self.get_interfaces()? {
 			interfaces.add(interface_declaration);
 			interfaces.addAll(&interface_declaration.get_all_interfaces_ancestors());

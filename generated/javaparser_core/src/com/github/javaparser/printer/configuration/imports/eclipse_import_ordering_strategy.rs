@@ -38,7 +38,7 @@ impl EclipseImportOrderingStrategy {
 			}
 		}
 		if self.sort_imports_alphabetically {
-			let sort_logic: Comparator<ImportDeclaration> = Comparator::comparing(NodeWithName::getNameAsString);
+			let sort_logic: Comparator = Comparator::comparing(NodeWithName::getNameAsString);
 			static_imports.sort(sort_logic);
 			java_imports.sort(sort_logic);
 			java_x_imports.sort(sort_logic);

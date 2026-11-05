@@ -612,7 +612,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 			return self.get_style().get_null_text();
 		}
 		self.validate()?;
-		let mut clazz: Class<?> = self.get_object().getClass();
+		let mut clazz: Class = self.get_object().getClass();
 		self.append_fields_in(clazz)?;
 		while clazz.getSuperclass() != null && clazz != self.get_up_to_class() {
 			clazz = clazz.getSuperclass();

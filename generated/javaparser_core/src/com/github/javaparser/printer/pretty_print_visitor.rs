@@ -91,7 +91,7 @@ impl PrettyPrintVisitor {
 		if !crate::com::github::javaparser::utils::utils::Utils::is_null_or_empty(type_arguments) {
 			self.printer.print("<");
 			{
-				/* final */ let mut i: Iterator<Type> = type_arguments.iterator();
+				/* final */ let mut i: Iterator = type_arguments.iterator();
 				while i.hasNext() {
 					/* final */ let t: Type = i.next();
 					t.accept(self, arg);
@@ -108,7 +108,7 @@ impl PrettyPrintVisitor {
 		if !crate::com::github::javaparser::utils::utils::Utils::is_null_or_empty(args) {
 			self.printer.print("<");
 			{
-				/* final */ let mut i: Iterator<TypeParameter> = args.iterator();
+				/* final */ let mut i: Iterator = args.iterator();
 				while i.hasNext() {
 					/* final */ let t: TypeParameter = i.next();
 					t.accept(self, arg);
@@ -129,7 +129,7 @@ impl PrettyPrintVisitor {
 				self.printer.indent_with_align_to(self.printer.get_cursor().column);
 			}
 			{
-				/* final */ let mut i: Iterator<T> = args.iterator();
+				/* final */ let mut i: Iterator = args.iterator();
 				while i.hasNext() {
 					/* final */ let e: T = i.next();
 					e.accept(self, arg);
@@ -154,7 +154,7 @@ impl PrettyPrintVisitor {
 		if !args.is_empty() {
 			self.printer.print(prefix);
 			{
-				/* final */ let mut i: Iterator<? extends Visitable> = args.iterator();
+				/* final */ let mut i: Iterator = args.iterator();
 				while i.hasNext() {
 					/* final */ let v: Visitable = i.next();
 					v.accept(self, arg);
@@ -171,7 +171,7 @@ impl PrettyPrintVisitor {
 		self.printer.print(prefix);
 		if !args.is_empty() {
 			{
-				/* final */ let mut i: Iterator<? extends Visitable> = args.iterator();
+				/* final */ let mut i: Iterator = args.iterator();
 				while i.hasNext() {
 					/* final */ let v: Visitable = i.next();
 					v.accept(self, arg);
@@ -203,7 +203,7 @@ impl PrettyPrintVisitor {
 			self.printer.println();
 		}
 		{
-			/* final */ let mut i: Iterator<TypeDeclaration<?>> = n.get_types().iterator();
+			/* final */ let mut i: Iterator = n.get_types().iterator();
 			while i.hasNext() {
 				i.next().accept(self, arg);
 				self.printer.println();
@@ -265,7 +265,7 @@ impl PrettyPrintVisitor {
 			if !n.get_extended_types().is_empty() {
 				self.printer.print(" extends ");
 				{
-					/* final */ let mut i: Iterator<ClassOrInterfaceType> = n.get_extended_types().iterator();
+					/* final */ let mut i: Iterator = n.get_extended_types().iterator();
 					while i.hasNext() {
 						/* final */ let c: ClassOrInterfaceType = i.next();
 						c.accept(self, arg);
@@ -278,7 +278,7 @@ impl PrettyPrintVisitor {
 			if !n.get_implemented_types().is_empty() {
 				self.printer.print(" implements ");
 				{
-					/* final */ let mut i: Iterator<ClassOrInterfaceType> = n.get_implemented_types().iterator();
+					/* final */ let mut i: Iterator = n.get_implemented_types().iterator();
 					while i.hasNext() {
 						/* final */ let c: ClassOrInterfaceType = i.next();
 						c.accept(self, arg);
@@ -291,7 +291,7 @@ impl PrettyPrintVisitor {
 			if !n.get_permitted_types().is_empty() {
 				self.printer.print(" permits ");
 				{
-					/* final */ let mut i: Iterator<ClassOrInterfaceType> = n.get_permitted_types().iterator();
+					/* final */ let mut i: Iterator = n.get_permitted_types().iterator();
 					while i.hasNext() {
 						/* final */ let c: ClassOrInterfaceType = i.next();
 						c.accept(self, arg);
@@ -347,7 +347,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("(");
 		if !crate::com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_parameters()) {
 			{
-				/* final */ let mut i: Iterator<Parameter> = n.get_parameters().iterator();
+				/* final */ let mut i: Iterator = n.get_parameters().iterator();
 				while i.hasNext() {
 					/* final */ let p: Parameter = i.next();
 					p.accept(self, arg);
@@ -362,7 +362,7 @@ impl PrettyPrintVisitor {
 		if !n.get_implemented_types().is_empty() {
 			self.printer.print(" implements ");
 			{
-				/* final */ let mut i: Iterator<ClassOrInterfaceType> = n.get_implemented_types().iterator();
+				/* final */ let mut i: Iterator = n.get_implemented_types().iterator();
 				while i.hasNext() {
 					/* final */ let c: ClassOrInterfaceType = i.next();
 					c.accept(self, arg);
@@ -388,7 +388,7 @@ impl PrettyPrintVisitor {
 			self.printer.println(&n.get_header());
 			/* final */ let comment_content: String = crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&n.get_content(), &self.configuration.get_end_of_line_character());
 			let lines: [String; _] = comment_content.split("\\R");
-			let stripped_lines: List<String> = ArrayList::new();
+			let stripped_lines: List = ArrayList::new();
 			for line in lines {
 				/* final */ let trimmed_line: String = line.trim();
 				if trimmed_line.startsWith("*") {
@@ -446,7 +446,7 @@ impl PrettyPrintVisitor {
 		if !crate::com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_type_bound()) {
 			self.printer.print(" extends ");
 			{
-				/* final */ let mut i: Iterator<ClassOrInterfaceType> = n.get_type_bound().iterator();
+				/* final */ let mut i: Iterator = n.get_type_bound().iterator();
 				while i.hasNext() {
 					/* final */ let c: ClassOrInterfaceType = i.next();
 					c.accept(self, arg);
@@ -466,7 +466,7 @@ impl PrettyPrintVisitor {
 	}
 
 	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::r#type::array_type::ArrayType, arg: &java::lang::Void) {
-		/* final */ let array_type_buffer: List<ArrayType> = LinkedList::new();
+		/* final */ let array_type_buffer: List = LinkedList::new();
 		let mut r#type: Type = n;
 		while java::lang::instance_of::<ArrayType>(r#type) {
 			/* final */ let array_type: ArrayType = r#type as ArrayType;
@@ -543,7 +543,7 @@ impl PrettyPrintVisitor {
 		self.print_member_annotations(&n.get_annotations(), arg);
 		self.print_modifiers(&n.get_modifiers());
 		if !n.get_variables().is_empty() {
-			let maximum_common_type: Optional<Type> = n.get_maximum_common_type();
+			let maximum_common_type: Optional = n.get_maximum_common_type();
 			maximum_common_type.ifPresent(|t| t.accept(self, arg));
 			if !maximum_common_type.isPresent() {
 				self.printer.print("???");
@@ -551,7 +551,7 @@ impl PrettyPrintVisitor {
 		}
 		self.printer.print(" ");
 		{
-			/* final */ let mut i: Iterator<VariableDeclarator> = n.get_variables().iterator();
+			/* final */ let mut i: Iterator = n.get_variables().iterator();
 			while i.hasNext() {
 				/* final */ let var: VariableDeclarator = i.next();
 				var.accept(self, arg);
@@ -593,7 +593,7 @@ impl PrettyPrintVisitor {
 		if !crate::com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_values()) {
 			self.printer.print(" ");
 			{
-				/* final */ let mut i: Iterator<Expression> = n.get_values().iterator();
+				/* final */ let mut i: Iterator = n.get_values().iterator();
 				while i.hasNext() {
 					/* final */ let expr: Expression = i.next();
 					expr.accept(self, arg);
@@ -845,7 +845,7 @@ impl PrettyPrintVisitor {
 			if n.find_ancestor(java::lang::class_of::<Statement>()).map(|p| p.is_return_stmt() || p.is_throw_stmt() || p.is_assert_stmt() || p.is_expression_stmt()).or_else(false) {
 				// search for first parent that does not have its child as scope
 				let mut c: Node = n;
-				let mut p: Optional<Node> = c.get_parent_node();
+				let mut p: Optional = c.get_parent_node();
 				while p.isPresent() && p.filter(java::lang::class_of::<NodeWithTraversableScope>()::isInstance).map(java::lang::class_of::<NodeWithTraversableScope>()::cast).flatMap(NodeWithTraversableScope::traverseScope).map(c::equals).orElse(false) {
 					c = p.get();
 					p = c.get_parent_node();
@@ -871,9 +871,9 @@ impl PrettyPrintVisitor {
 		// this means that we probably started reindenting for alignment there
 		let method_call_with_scope_in_scope: AtomicBoolean = AtomicBoolean::new();
 		if column_align_first_method_chain.get() {
-			let mut s: Optional<Expression> = n.get_scope();
+			let mut s: Optional = n.get_scope();
 			while s.filter(java::lang::class_of::<NodeWithTraversableScope>()::isInstance).isPresent() {
-				let parent_scope: Optional<Expression> = s.map(java::lang::class_of::<NodeWithTraversableScope>()::cast).flatMap(NodeWithTraversableScope::traverseScope);
+				let parent_scope: Optional = s.map(java::lang::class_of::<NodeWithTraversableScope>()::cast).flatMap(NodeWithTraversableScope::traverseScope);
 				if s.filter(java::lang::class_of::<MethodCallExpr>()::isInstance).isPresent() && parent_scope.isPresent() {
 					method_call_with_scope_in_scope.set(true);
 					break;
@@ -964,7 +964,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("(");
 		if !n.get_parameters().is_empty() {
 			{
-				/* final */ let mut i: Iterator<Parameter> = n.get_parameters().iterator();
+				/* final */ let mut i: Iterator = n.get_parameters().iterator();
 				while i.hasNext() {
 					/* final */ let p: Parameter = i.next();
 					p.accept(self, arg);
@@ -978,7 +978,7 @@ impl PrettyPrintVisitor {
 		if !crate::com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_thrown_exceptions()) {
 			self.printer.print(" throws ");
 			{
-				/* final */ let mut i: Iterator<ReferenceType> = n.get_thrown_exceptions().iterator();
+				/* final */ let mut i: Iterator = n.get_thrown_exceptions().iterator();
 				while i.hasNext() {
 					/* final */ let name: ReferenceType = i.next();
 					name.accept(self, arg);
@@ -1005,7 +1005,7 @@ impl PrettyPrintVisitor {
 		if !crate::com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_thrown_exceptions()) {
 			self.printer.print(" throws ");
 			{
-				/* final */ let mut i: Iterator<ReferenceType> = n.get_thrown_exceptions().iterator();
+				/* final */ let mut i: Iterator = n.get_thrown_exceptions().iterator();
 				while i.hasNext() {
 					/* final */ let name: ReferenceType = i.next();
 					name.accept(self, arg);
@@ -1040,7 +1040,7 @@ impl PrettyPrintVisitor {
 		});
 		if !crate::com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_parameters()) {
 			{
-				/* final */ let mut i: Iterator<Parameter> = n.get_parameters().iterator();
+				/* final */ let mut i: Iterator = n.get_parameters().iterator();
 				while i.hasNext() {
 					/* final */ let p: Parameter = i.next();
 					p.accept(self, arg);
@@ -1054,7 +1054,7 @@ impl PrettyPrintVisitor {
 		if !crate::com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_thrown_exceptions()) {
 			self.printer.print(" throws ");
 			{
-				/* final */ let mut i: Iterator<ReferenceType> = n.get_thrown_exceptions().iterator();
+				/* final */ let mut i: Iterator = n.get_thrown_exceptions().iterator();
 				while i.hasNext() {
 					/* final */ let name: ReferenceType = i.next();
 					name.accept(self, arg);
@@ -1129,7 +1129,7 @@ impl PrettyPrintVisitor {
 		}
 		self.printer.print(" ");
 		{
-			/* final */ let mut i: Iterator<VariableDeclarator> = n.get_variables().iterator();
+			/* final */ let mut i: Iterator = n.get_variables().iterator();
 			while i.hasNext() {
 				/* final */ let v: VariableDeclarator = i.next();
 				v.accept(self, arg);
@@ -1236,7 +1236,7 @@ impl PrettyPrintVisitor {
 		} else {
 			self.printer.print("case ");
 			{
-				/* final */ let mut i: Iterator<Expression> = n.get_labels().iterator();
+				/* final */ let mut i: Iterator = n.get_labels().iterator();
 				while i.hasNext() {
 					/* final */ let label: Expression = i.next();
 					label.accept(self, arg);
@@ -1303,7 +1303,7 @@ impl PrettyPrintVisitor {
 		if !n.get_implemented_types().is_empty() {
 			self.printer.print(" implements ");
 			{
-				/* final */ let mut i: Iterator<ClassOrInterfaceType> = n.get_implemented_types().iterator();
+				/* final */ let mut i: Iterator = n.get_implemented_types().iterator();
 				while i.hasNext() {
 					/* final */ let c: ClassOrInterfaceType = i.next();
 					c.accept(self, arg);
@@ -1320,7 +1320,7 @@ impl PrettyPrintVisitor {
 			/* final */ let align_vertically: bool = n.get_entries().size() > self.configuration.get_max_enum_constants_to_align_horizontally() || n.get_entries().stream().anyMatch(|e| e.get_comment().isPresent());
 			self.printer.println();
 			{
-				/* final */ let mut i: Iterator<EnumConstantDeclaration> = n.get_entries().iterator();
+				/* final */ let mut i: Iterator = n.get_entries().iterator();
 				while i.hasNext() {
 					/* final */ let e: EnumConstantDeclaration = i.next();
 					e.accept(self, arg);
@@ -1456,7 +1456,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("for (");
 		if n.get_initialization() != null {
 			{
-				/* final */ let mut i: Iterator<Expression> = n.get_initialization().iterator();
+				/* final */ let mut i: Iterator = n.get_initialization().iterator();
 				while i.hasNext() {
 					/* final */ let e: Expression = i.next();
 					e.accept(self, arg);
@@ -1473,7 +1473,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("; ");
 		if n.get_update() != null {
 			{
-				/* final */ let mut i: Iterator<Expression> = n.get_update().iterator();
+				/* final */ let mut i: Iterator = n.get_update().iterator();
 				while i.hasNext() {
 					/* final */ let e: Expression = i.next();
 					e.accept(self, arg);
@@ -1510,7 +1510,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("try ");
 		if !n.get_resources().is_empty() {
 			self.printer.print("(");
-			let resources: Iterator<Expression> = n.get_resources().iterator();
+			let resources: Iterator = n.get_resources().iterator();
 			let mut first: bool = true;
 			while resources.hasNext() {
 				resources.next().accept(self, arg);
@@ -1604,7 +1604,7 @@ impl PrettyPrintVisitor {
 		self.printer.print("(");
 		if n.get_pairs() != null {
 			{
-				/* final */ let mut i: Iterator<MemberValuePair> = n.get_pairs().iterator();
+				/* final */ let mut i: Iterator = n.get_pairs().iterator();
 				while i.hasNext() {
 					/* final */ let m: MemberValuePair = i.next();
 					m.accept(self, arg);
@@ -1678,7 +1678,7 @@ impl PrettyPrintVisitor {
 			self.printer.print("(");
 		}
 		{
-			let mut i: Iterator<Parameter> = parameters.iterator();
+			let mut i: Iterator = parameters.iterator();
 			while i.hasNext() {
 				let p: Parameter = i.next();
 				p.accept(self, arg);
@@ -1817,7 +1817,7 @@ impl PrettyPrintVisitor {
 		if parent == null {
 			return;
 		}
-		let everything: List<Node> = ArrayList::new(&parent.get_child_nodes());
+		let everything: List = ArrayList::new(&parent.get_child_nodes());
 		crate::com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
 		let mut position_of_the_child: i32 = -1;
 		for i in 0..everything.size() {
@@ -1854,7 +1854,7 @@ impl PrettyPrintVisitor {
 			return;
 		}
 		// extract all nodes for which the position/range is indicated to avoid to skip orphan comments
-		let everything: List<Node> = node.get_child_nodes().stream().filter(|n| n.has_range()).collect(&Collectors::toList());
+		let everything: List = node.get_child_nodes().stream().filter(|n| n.has_range()).collect(&Collectors::toList());
 		crate::com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
 		if everything.isEmpty() {
 			return;

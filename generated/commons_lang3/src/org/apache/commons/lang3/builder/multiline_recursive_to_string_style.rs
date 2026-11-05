@@ -442,17 +442,17 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 		}
 		crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::register(value);
 		let r0 = 'try0: {
-			if java::lang::instance_of::<Collection<?>>(value) {
+			if java::lang::instance_of::<Collection>(value) {
 				if detail {
-					self.append_detail(buffer, field_name, value as Collection<?>);
+					self.append_detail(buffer, field_name, value as Collection);
 				} else {
-					self.append_summary_size(buffer, field_name, &(value as Collection<?>).size());
+					self.append_summary_size(buffer, field_name, &(value as Collection).size());
 				}
-			} else if java::lang::instance_of::<Map<?, ?>>(value) {
+			} else if java::lang::instance_of::<Map>(value) {
 				if detail {
-					self.append_detail(buffer, field_name, value as Map<?, ?>);
+					self.append_detail(buffer, field_name, value as Map);
 				} else {
-					self.append_summary_size(buffer, field_name, &(value as Map<?, ?>).size());
+					self.append_summary_size(buffer, field_name, &(value as Map).size());
 				}
 			} else if java::lang::instance_of::<[i64; _]>(value) {
 				if detail {

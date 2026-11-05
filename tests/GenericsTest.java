@@ -4,8 +4,9 @@ public class GenericsTest {
 
 	// The generator prints a JDK type as its crate path and drops the type
 	// arguments (`l: java::util::List`, `-> java::util::Map`) — the generics
-	// gap tracked with D-JDK. `Optional<Integer>` keeps its arguments because it
-	// never resolves, so the printer falls back to the source form. Java
+	// gap tracked with D-JDK — and it also drops them where the type prints from
+	// source syntax (`let o: Optional = ...`), because the assumed `java` crate
+	// declares no Rust generic parameters. Java
 	// `return null` has no Rust equivalent; the expectation uses
 	// `unimplemented!()` (a design decision).
 	@Test
@@ -40,7 +41,7 @@ public class GenericsTest {
 
 					fn calls(&self) {
 						self.id(1);
-						let o: Optional<Integer> = Optional::of(1);
+						let o: Optional = Optional::of(1);
 					}
 				}""");
 	}
@@ -77,6 +78,39 @@ public class GenericsTest {
 				""", """
 				pub struct A {
 					m: java::util::Map,
+				}""");
+	}
+
+	// D-JDK: a JDK type printed from source syntax (a local's annotation, a
+	// `new` receiver) prints without its type arguments too — the assumed `java`
+	// crate declares no Rust generic parameters, so Rust reads `List<String>` as a
+	// comparison. A generic class from the sources keeps them: `pub struct Box<T>`
+	// really does declare a parameter.
+	@Test
+	public void canDropTypeArgumentsOfJdkTypesPrintedFromSourceSyntax() {
+		Java2Rust.assertConversion(
+			"""
+				class Box<T> { T value; }
+				class A {
+					void m() {
+						java.util.List<String> q = new java.util.ArrayList<String>();
+						java.util.Map<String, java.util.List<Integer>> n = new java.util.HashMap<String, java.util.List<Integer>>();
+						Box<String> b = new Box<>();
+					}
+				}
+				""", """
+				struct Box<T> {
+					value: T,
+				}
+
+				struct A;
+
+				impl A {
+					fn m(&self) {
+						let q: List = ArrayList::new();
+						let n: Map = HashMap::new();
+						let b: Box<String> = Box::new();
+					}
 				}""");
 	}
 

@@ -21,7 +21,7 @@ impl ListAdditionChange {
 		if property == self.observable_property {
 			let mut current_raw_value: Object = NoChange::new().get_value(property, node);
 			if java::lang::instance_of::<Optional>(current_raw_value) {
-				let optional: Optional<?> = current_raw_value as Optional<?>;
+				let optional: Optional = current_raw_value as Optional;
 				current_raw_value = optional.orElse(null);
 			}
 			if !(java::lang::instance_of::<NodeList>(current_raw_value)) {

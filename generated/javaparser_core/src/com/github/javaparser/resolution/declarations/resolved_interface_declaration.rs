@@ -14,7 +14,7 @@ pub trait ResolvedInterfaceDeclaration: crate::com::github::javaparser::resoluti
 
 	/// Return the list of interfaces extended directly or indirectly by this one.
 	fn get_all_interfaces_extended(&self) -> java::util::List {
-		let interfaces: List<ResolvedReferenceType> = ArrayList::new();
+		let interfaces: List = ArrayList::new();
 		for interface_declaration in self.get_interfaces_extended() {
 			interfaces.add(interface_declaration);
 			interfaces.addAll(&interface_declaration.get_all_interfaces_ancestors());

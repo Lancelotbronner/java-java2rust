@@ -65,8 +65,8 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	     * signature (based on method name and qualified parameter types)
 	     */
 	fn get_all_methods(&self) -> java::util::Set {
-		let methods: Set<MethodUsage> = HashSet::new();
-		let methods_signatures: Set<String> = HashSet::new();
+		let methods: Set = HashSet::new();
+		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
 			let method_usage: MethodUsage = MethodUsage::new(method_declaration);
 			methods.add(method_usage);
@@ -76,7 +76,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 			methods_signatures.add(enhanced_signature);
 		}
 		for ancestor in self.get_all_ancestors() {
-			let type_parameters_map: List<Pair<ResolvedTypeParameterDeclaration, ResolvedType>> = ancestor.get_type_parameters_map();
+			let type_parameters_map: List = ancestor.get_type_parameters_map();
 			for mu in ancestor.get_declared_methods() {
 				// replace type parameters to be able to filter away overridden generified methods
 				let mut method_usage: MethodUsage = mu;
@@ -103,7 +103,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_class_declara
 	/// ///
 	fn has_name(&self) -> bool { self.get_qualified_name() != null }
 	fn get_all_super_classes(&self) -> java::util::List {
-		let superclasses: List<ResolvedReferenceType> = ArrayList::new();
+		let superclasses: List = ArrayList::new();
 		self.get_super_class().ifPresent(|super_class| {
 			superclasses.add(super_class);
 			superclasses.addAll(&super_class.get_all_classes_ancestors());
@@ -114,7 +114,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_class_declara
 		return superclasses;
 	}
 	fn get_all_interfaces(&self) -> java::util::List {
-		let interfaces: List<ResolvedReferenceType> = ArrayList::new();
+		let interfaces: List = ArrayList::new();
 		for interface_declaration in self.get_interfaces() {
 			interfaces.add(interface_declaration);
 			interfaces.addAll(&interface_declaration.get_all_interfaces_ancestors());
@@ -163,11 +163,11 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		return builder.build();
 	}
 	fn get_all_fields(&self) -> java::util::List {
-		let my_fields: List<JavaParserFieldDeclaration> = self.find_members_of_kind(java::lang::class_of::<FieldDeclaration>()).stream().flatMap(|field| field.get_variables().stream().map(|variable| JavaParserFieldDeclaration::new(variable, self.type_solver))).collect(&Collectors::toList());
+		let my_fields: List = self.find_members_of_kind(java::lang::class_of::<FieldDeclaration>()).stream().flatMap(|field| field.get_variables().stream().map(|variable| JavaParserFieldDeclaration::new(variable, self.type_solver))).collect(&Collectors::toList());
 		// TODO: Figure out if it is appropriate to remove the orElseThrow() -- if so, how...
-		let super_class_fields: List<ResolvedFieldDeclaration> = self.get_super_class()?.orElseThrow(|| RuntimeException::new("super class unexpectedly empty")).get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")).get_all_fields();
+		let super_class_fields: List = self.get_super_class()?.orElseThrow(|| RuntimeException::new("super class unexpectedly empty")).get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")).get_all_fields();
 		// TODO: Figure out if it is appropriate to remove the orElseThrow() -- if so, how...
-		let interface_fields: List<ResolvedFieldDeclaration> = self.get_interfaces()?.stream().flatMap(|interface_reference_type| interface_reference_type.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")).get_all_fields().stream()).collect(&Collectors::toList());
+		let interface_fields: List = self.get_interfaces()?.stream().flatMap(|interface_reference_type| interface_reference_type.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")).get_all_fields().stream()).collect(&Collectors::toList());
 		return ImmutableList<ResolvedFieldDeclaration>.builder().add_all(my_fields).add_all(super_class_fields).add_all(interface_fields).build();
 	}
 	fn get_declared_methods(&self) -> java::util::Set { self.find_members_of_kind(java::lang::class_of::<MethodDeclaration>()).stream().map(|method| JavaParserMethodDeclaration::new(method, self.type_solver)).collect(&Collectors::toSet()) }

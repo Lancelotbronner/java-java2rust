@@ -310,7 +310,7 @@ impl Node {
 	/// around inside the Node
 	/// @return all Comments within the node as a list
 	pub fn get_all_contained_comments(&self) -> java::util::List {
-		let comments: List<Comment> = LinkedList::new(self.orphan_comments);
+		let comments: List = LinkedList::new(self.orphan_comments);
 		for child in self.get_child_nodes() {
 			child.get_comment().ifPresent(comments::add);
 			comments.addAll(&child.get_all_contained_comments());
@@ -328,7 +328,7 @@ impl Node {
 		self.observers.forEach(|o| o.parent_change(self, self.parent_node, new_parent_node));
 		// remove from old parent, if any
 		if self.parent_node != null {
-			/* final */ let parent_child_nodes: ArrayList<Node> = self.parent_node.childNodes;
+			/* final */ let parent_child_nodes: ArrayList = self.parent_node.childNodes;
 			for i in 0..parent_child_nodes.size() {
 				if parent_child_nodes.get(i) == self {
 					parent_child_nodes.remove(i);
@@ -358,7 +358,7 @@ impl Node {
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
 	pub fn get_child_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List {
-		let nodes: List<N> = ArrayList::new();
+		let nodes: List = ArrayList::new();
 		for child in self.get_child_nodes() {
 			if clazz.isInstance(child) {
 				nodes.add(&clazz.cast(child));
@@ -697,14 +697,14 @@ impl Node {
 
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
 	pub fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
-		/* final */ let found: List<T> = ArrayList::new();
+		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
 	}
 
 	/// Walks the AST with specified traversal order, returning all nodes of type "nodeType".
 	pub fn find_all<T>(&self, node_type: &java::lang::Class, traversal: &TreeTraversal) -> java::util::List {
-		/* final */ let found: List<T> = ArrayList::new();
+		/* final */ let found: List = ArrayList::new();
 		self.walk(traversal, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				found.add(&node_type.cast(node));
@@ -715,7 +715,7 @@ impl Node {
 
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType" that match the predicate.
 	pub fn find_all<T>(&self, node_type: &java::lang::Class, predicate: &java::util::function::Predicate) -> java::util::List {
-		/* final */ let found: List<T> = ArrayList::new();
+		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, |n| {
 			if predicate.test(n) {
 				found.add(n);
@@ -729,7 +729,7 @@ impl Node {
 	/// most general findFirst method. All other findFirst methods are based on this.
 	pub fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
-			/* final */ let result: Optional<T> = consumer.apply(node);
+			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
 				return result;
 			}
@@ -775,7 +775,7 @@ impl Node {
 			return Optional::empty();
 		}
 		for child in self.get_child_nodes() {
-			let found: Optional<Node> = child.find_by_range(range);
+			let found: Optional = child.find_by_range(range);
 			if found.isPresent() {
 				return found;
 			}
@@ -959,7 +959,7 @@ impl PreOrderIterator {
 
 	pub fn next(&self) -> crate::com::github::javaparser::ast::node::Node {
 		let next: Node = self.stack.pop();
-		let children: List<Node> = next.get_child_nodes();
+		let children: List = next.get_child_nodes();
 		{
 			let mut i: i32 = children.size() - 1;
 			while i >= 0 {
@@ -1012,7 +1012,7 @@ impl PostOrderIterator {
 	}
 
 	fn expand(&self, state: &crate::com::github::javaparser::ast::node::Level) {
-		let children: List<Node> = state.get_current().get_child_nodes();
+		let children: List = state.get_current().get_child_nodes();
 		if !children.isEmpty() {
 			self.stack.push(Level::new(children));
 		}

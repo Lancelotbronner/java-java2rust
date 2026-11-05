@@ -67,7 +67,7 @@ impl BaseNodeMetaModel {
 	/// @return a list of all properties in this node and its parents. Note that a new list is created every time this
 	/// method is called.
 	pub fn get_all_property_meta_models(&self) -> java::util::List {
-		let all_property_meta_models: List<PropertyMetaModel> = ArrayList::new(&self.get_declared_property_meta_models());
+		let all_property_meta_models: List = ArrayList::new(&self.get_declared_property_meta_models());
 		let mut walk_node: BaseNodeMetaModel = self;
 		while walk_node.get_super_node_meta_model().isPresent() {
 			walk_node = walk_node.get_super_node_meta_model().get();

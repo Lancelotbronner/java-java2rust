@@ -174,7 +174,7 @@ impl PropertyMetaModel {
 	pub fn get_value(&self, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {
 		let r0 = 'try0: {
 			{
-				let mut c: Class<?> = node.getClass();
+				let mut c: Class = node.getClass();
 				while c != null {
 					let fields: [Field; _] = c.getDeclaredFields();
 					for class_field in fields {

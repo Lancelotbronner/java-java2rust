@@ -66,8 +66,8 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	     * signature (based on method name and qualified parameter types)
 	     */
 	fn get_all_methods(&self) -> java::util::Set {
-		let methods: Set<MethodUsage> = HashSet::new();
-		let methods_signatures: Set<String> = HashSet::new();
+		let methods: Set = HashSet::new();
+		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
 			let method_usage: MethodUsage = MethodUsage::new(method_declaration);
 			methods.add(method_usage);
@@ -77,7 +77,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 			methods_signatures.add(enhanced_signature);
 		}
 		for ancestor in self.get_all_ancestors() {
-			let type_parameters_map: List<Pair<ResolvedTypeParameterDeclaration, ResolvedType>> = ancestor.get_type_parameters_map();
+			let type_parameters_map: List = ancestor.get_type_parameters_map();
 			for mu in ancestor.get_declared_methods() {
 				// replace type parameters to be able to filter away overridden generified methods
 				let mut method_usage: MethodUsage = mu;
@@ -154,13 +154,13 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_e
 	fn get_type_parameters(&self) -> java::util::List { self.reflection_class_adapter.get_type_parameters() }
 	fn solve_method(&self, name: &java::lang::String, parameter_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { ReflectionMethodResolutionLogic::solve_method(name, parameter_types, static_only, self.type_solver, self, self.clazz) }
 	fn solve_method_as_usage(&self, name: &java::lang::String, parameter_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameter_values: &java::util::List) -> java::util::Optional {
-		let res: Optional<MethodUsage> = ReflectionMethodResolutionLogic::solve_method_as_usage(name, parameter_types, self.type_solver, invokation_context, type_parameter_values, self, self.clazz);
+		let res: Optional = ReflectionMethodResolutionLogic::solve_method_as_usage(name, parameter_types, self.type_solver, invokation_context, type_parameter_values, self, self.clazz);
 		if res.isPresent() {
 			// We have to replace method type typeParametersValues here
 			let inference_context: InferenceContext = InferenceContext::new(self.type_solver);
 			let mut method_usage: MethodUsage = res.get();
 			let mut i: i32 = 0;
-			let parameters: List<ResolvedType> = LinkedList::new();
+			let parameters: List = LinkedList::new();
 			for actual_type in parameter_types {
 				let formal_type: ResolvedType = method_usage.get_param_type(i);
 				// We need to replace the class type typeParametersValues (while we derive the method ones)

@@ -17,8 +17,8 @@ impl ResolvedUnionType {
 	}
 
 	pub fn get_common_ancestor(&self) -> java::util::Optional {
-		let reduce: Optional<List<ResolvedReferenceType>> = self.elements.stream().map(ResolvedType::asReferenceType).map(|rt| rt.get_all_ancestors(ResolvedReferenceTypeDeclaration.breadthFirstFunc)).reduce(|a, b| {
-			let common: ArrayList<ResolvedReferenceType> = ArrayList::new(a);
+		let reduce: Optional = self.elements.stream().map(ResolvedType::asReferenceType).map(|rt| rt.get_all_ancestors(ResolvedReferenceTypeDeclaration.breadthFirstFunc)).reduce(|a, b| {
+			let common: ArrayList = ArrayList::new(a);
 			common.retainAll(b);
 			return common;
 		});

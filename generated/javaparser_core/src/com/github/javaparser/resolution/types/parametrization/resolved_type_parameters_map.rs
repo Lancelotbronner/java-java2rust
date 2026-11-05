@@ -73,7 +73,7 @@ impl ResolvedTypeParametersMap {
 	}
 
 	pub fn replace_all(&self, r#type: &mut crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		let inferred_types: Map<ResolvedTypeParameterDeclaration, ResolvedType> = HashMap::new();
+		let inferred_types: Map = HashMap::new();
 		for type_parameter_declaration in self.nameToDeclaration.values() {
 			r#type = r#type.replace_type_variables(type_parameter_declaration, &self.get_value(type_parameter_declaration), inferred_types);
 		}

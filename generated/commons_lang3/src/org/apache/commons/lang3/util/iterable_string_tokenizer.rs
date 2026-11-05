@@ -37,7 +37,7 @@ impl IterableStringTokenizer {
 	/// Returns a new {@link List} containing the tokenizer elements.
 	/// @return a new {@link List}.
 	pub fn to_list(&self) -> java::util::List {
-		/* final */ let list: List<String> = ArrayList::new();
+		/* final */ let list: List = ArrayList::new();
 		self.forEach(list::add);
 		return list;
 	}

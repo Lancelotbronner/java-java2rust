@@ -39,7 +39,7 @@ impl TokenOwnerDetector {
 		}
 		// Try each strategy in order
 		for strategy in self.STRATEGIES {
-			let owner: Optional<Node> = strategy.detect(node);
+			let owner: Optional = strategy.detect(node);
 			if owner.isPresent() && owner.get() != node {
 				return owner.get();
 			}

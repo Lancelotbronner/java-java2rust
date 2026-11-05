@@ -46,7 +46,7 @@ impl JavassistUtils {
 	}
 
 	fn get_generic_parameter_by_name(type_name: &java::lang::String, type_parametrizable: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		let r#type: Optional<ResolvedType> = type_parametrizable.find_type_parameter(type_name).map(ResolvedTypeVariable::new);
+		let r#type: Optional = type_parametrizable.find_type_parameter(type_name).map(ResolvedTypeVariable::new);
 		return r#type.orElseGet(|| ReferenceTypeImpl::new(&type_solver.solve_type(&crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_utils::JavassistUtils::remove_type_arguments(&crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_utils::JavassistUtils::internal_name_to_canonical_name(type_name)))?));
 	}
 }

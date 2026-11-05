@@ -36,7 +36,7 @@ impl<S: crate::com::github::javaparser::resolution::declarations::resolved_decla
 	/// @param <I> The Symbol Reference before adapting.
 	/// @param <O> The Symbol Reference after adapting.
 	pub fn adapt<I: crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration, O: crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration>(r#ref: &crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference, clazz: &java::lang::Class) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let declaration: Optional<I> = r#ref.get_declaration();
+		let declaration: Optional = r#ref.get_declaration();
 		if declaration.isPresent() {
 			let symbol: I = declaration.get();
 			if clazz.isInstance(symbol) {

@@ -204,11 +204,11 @@ impl JavaParserTypeDeclarationAdapter {
 
 	pub fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		// Begin by locating methods declared "here"
-		let candidate_methods: List<ResolvedMethodDeclaration> = self.type_declaration.get_declared_methods().stream().filter(|m| m.get_name().equals(name)).filter(|m| !static_only || m.is_static()).collect(&Collectors::toList());
+		let candidate_methods: List = self.type_declaration.get_declared_methods().stream().filter(|m| m.get_name().equals(name)).filter(|m| !static_only || m.is_static()).collect(&Collectors::toList());
 		// recursion).
 		if !self.type_declaration.is_java_lang_object() {
 			for ancestor in self.type_declaration.get_ancestors(true) {
-				let ancestor_type_declaration: Optional<ResolvedReferenceTypeDeclaration> = ancestor.get_type_declaration();
+				let ancestor_type_declaration: Optional = ancestor.get_type_declaration();
 				// Avoid recursion on self
 				if ancestor.get_type_declaration().isPresent() && self.type_declaration != ancestor_type_declaration.get() {
 					// Consider methods declared on self

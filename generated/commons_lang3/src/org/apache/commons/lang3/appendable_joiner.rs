@@ -112,7 +112,7 @@ impl<T> AppendableJoiner {
 	fn join_iterable<A: java::lang::Appendable, T>(appendable: A, prefix: &java::lang::CharSequence, suffix: &java::lang::CharSequence, delimiter: &java::lang::CharSequence, appender: &crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer, elements: &java::lang::Iterable) -> A {
 		appendable.append(prefix);
 		if elements != null {
-			/* final */ let iterator: Iterator<T> = elements.iterator();
+			/* final */ let iterator: Iterator = elements.iterator();
 			if iterator.hasNext() {
 				appender.accept(appendable, &iterator.next());
 			}

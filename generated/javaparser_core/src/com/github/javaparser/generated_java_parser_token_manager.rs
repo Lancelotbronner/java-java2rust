@@ -69,7 +69,7 @@ pub struct GeneratedJavaParserTokenManager {
 
 impl GeneratedJavaParserTokenManager {
 	fn reset(&mut self) {
-		self.tokens = ArrayList<JavaToken>::new();
+		self.tokens = ArrayList::new();
 		self.comments_collection = CommentsCollection::new();
 		self.home_token = null;
 	}

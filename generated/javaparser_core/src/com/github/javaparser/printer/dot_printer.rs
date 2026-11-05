@@ -30,10 +30,10 @@ impl DotPrinter {
 	pub fn output(&mut self, node: &crate::com::github::javaparser::ast::node::Node, parent_node_name: &java::lang::String, name: &java::lang::String, builder: &java::lang::StringBuilder) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(node)?;
 		let meta_model: NodeMetaModel = node.get_meta_model();
-		let all_property_meta_models: List<PropertyMetaModel> = meta_model.get_all_property_meta_models();
-		let attributes: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isAttribute).filter(PropertyMetaModel::isSingular).collect(&java::util::stream::Collectors::toList());
-		let sub_nodes: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isNode).filter(PropertyMetaModel::isSingular).collect(&java::util::stream::Collectors::toList());
-		let sub_lists: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isNodeList).collect(&java::util::stream::Collectors::toList());
+		let all_property_meta_models: List = meta_model.get_all_property_meta_models();
+		let attributes: List = all_property_meta_models.stream().filter(PropertyMetaModel::isAttribute).filter(PropertyMetaModel::isSingular).collect(&java::util::stream::Collectors::toList());
+		let sub_nodes: List = all_property_meta_models.stream().filter(PropertyMetaModel::isNode).filter(PropertyMetaModel::isSingular).collect(&java::util::stream::Collectors::toList());
+		let sub_lists: List = all_property_meta_models.stream().filter(PropertyMetaModel::isNodeList).collect(&java::util::stream::Collectors::toList());
 		let nd_name: String = self.next_node_name();
 		if self.output_node_type {
 			builder.append(LineSeparator::SYSTEM + nd_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(name) + " (" + meta_model.get_type_name() + ")\"];");

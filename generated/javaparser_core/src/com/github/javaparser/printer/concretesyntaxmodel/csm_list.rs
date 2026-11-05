@@ -73,7 +73,7 @@ impl CsmList {
 				self.following.pretty_print(node, printer);
 			}
 		} else {
-			let values: Collection<?> = self.property.get_value_as_collection(node)?;
+			let values: Collection = self.property.get_value_as_collection(node)?;
 			if values == null {
 				return;
 			}
@@ -81,7 +81,7 @@ impl CsmList {
 				self.preceeding.pretty_print(node, printer);
 			}
 			{
-				let mut it: Iterator<?> = values.iterator();
+				let mut it: Iterator = values.iterator();
 				while it.hasNext() {
 					if self.separator_pre != null && it.hasNext() {
 						self.separator_pre.pretty_print(node, printer);

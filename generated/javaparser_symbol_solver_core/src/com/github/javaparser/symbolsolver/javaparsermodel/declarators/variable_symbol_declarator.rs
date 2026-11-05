@@ -18,7 +18,7 @@ pub struct VariableSymbolDeclarator {
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::variable_symbol_declarator::VariableSymbolDeclarator for VariableSymbolDeclarator {
 	fn get_symbol_declarations(&self) -> java::util::List {
-		let variables: List<ResolvedValueDeclaration> = self.base.wrapped_node.get_variables().stream().map(|v| JavaParserSymbolDeclaration::local_var(v, self.base.type_solver)).collect(&Collectors::toCollection(ArrayList::new));
+		let variables: List = self.base.wrapped_node.get_variables().stream().map(|v| JavaParserSymbolDeclaration::local_var(v, self.base.type_solver)).collect(&Collectors::toCollection(ArrayList::new));
 		//        // FIXME: This returns ALL PatternExpr, regardless of whether it is in scope or not.
 		//        List<JavaParserSymbolDeclaration> patterns = wrappedNode.getVariables()
 		//                .stream()
@@ -28,7 +28,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators:
 		//                .flatMap(Collection::stream)
 		//                .map(v -> JavaParserSymbolDeclaration.patternVar(v, typeSolver))
 		//                .collect(Collectors.toCollection(ArrayList::new));
-		let all: List<ResolvedValueDeclaration> = ArrayList::new(variables);
+		let all: List = ArrayList::new(variables);
 		return all;
 	}
 }

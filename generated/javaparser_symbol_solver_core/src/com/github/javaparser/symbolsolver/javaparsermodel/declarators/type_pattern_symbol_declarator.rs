@@ -16,7 +16,7 @@ pub struct TypePatternSymbolDeclarator {
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::type_pattern_symbol_declarator::TypePatternSymbolDeclarator for TypePatternSymbolDeclarator {
 	fn get_symbol_declarations(&self) -> java::util::List {
-		let symbols: List<ResolvedValueDeclaration> = LinkedList::new();
+		let symbols: List = LinkedList::new();
 		symbols.add(&JavaParserSymbolDeclaration::pattern_var(self.base.wrapped_node, self.base.type_solver));
 		return symbols;
 	}

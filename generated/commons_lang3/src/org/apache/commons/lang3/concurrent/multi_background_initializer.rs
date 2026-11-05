@@ -131,7 +131,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 	/// @return the results object.
 	/// @throws Exception if an error occurs.
 	fn initialize(&self) -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializerResults {
-		/* final */ let mut inits: Map<String, BackgroundInitializer<?>>;
+		/* final */ let mut inits: Map;
 		synchronized (self) {
 			// create a snapshot to operate on
 			inits = HashMap::new(self.child_initializers);
@@ -146,8 +146,8 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 			bi.start();
 		});
 		// collect the results
-		/* final */ let results: Map<String, Object> = HashMap::new();
-		/* final */ let excepts: Map<String, ConcurrentException> = HashMap::new();
+		/* final */ let results: Map = HashMap::new();
+		/* final */ let excepts: Map = HashMap::new();
 		inits.forEach(|k, v| {
 			let r0 = 'try0: {
 				results.put(k, &match v.get() {

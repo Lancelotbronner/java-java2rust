@@ -239,7 +239,7 @@ impl ExceptionUtils {
 	/// @return the root cause of the {@link Throwable},
 	/// {@code null} if null throwable input.
 	pub fn get_root_cause(throwable: &java::lang::Throwable) -> java::lang::Throwable {
-		/* final */ let list: List<Throwable> = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable);
+		/* final */ let list: List = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable);
 		return if list.isEmpty() { null } else { list.get(list.size() - 1) };
 	}
 
@@ -283,12 +283,12 @@ impl ExceptionUtils {
 		}
 		/* final */ let throwables: [Throwable; _] = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwables(throwable);
 		/* final */ let count: i32 = throwables.length;
-		/* final */ let frames: List<String> = ArrayList::new();
-		let mut next_trace: List<String> = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_frame_list(throwables[count - 1]);
+		/* final */ let frames: List = ArrayList::new();
+		let mut next_trace: List = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_frame_list(throwables[count - 1]);
 		{
 			let mut i: i32 = count;
 			while { i -= 1; i } >= 0 {
-				/* final */ let trace: List<String> = next_trace;
+				/* final */ let trace: List = next_trace;
 				if i != 0 {
 					next_trace = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_frame_list(throwables[i - 1]);
 					crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::remove_common_frames(trace, next_trace);
@@ -315,7 +315,7 @@ impl ExceptionUtils {
 		/* final */ let stack_trace: String = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_trace(throwable);
 		/* final */ let linebreak: String = System::lineSeparator();
 		/* final */ let frames: StringTokenizer = StringTokenizer::new(stack_trace, linebreak);
-		/* final */ let list: List<String> = ArrayList::new();
+		/* final */ let list: List = ArrayList::new();
 		let mut trace_started: bool = false;
 		while frames.hasMoreTokens() {
 			/* final */ let token: String = frames.nextToken();
@@ -402,7 +402,7 @@ impl ExceptionUtils {
 	/// @return the list of throwables, never null.
 	/// @since 2.2
 	pub fn get_throwable_list(throwable: &mut java::lang::Throwable) -> java::util::List {
-		/* final */ let list: List<Throwable> = ArrayList::new();
+		/* final */ let list: List = ArrayList::new();
 		while throwable != null && !list.contains(throwable) {
 			list.add(throwable);
 			throwable = throwable.getCause();

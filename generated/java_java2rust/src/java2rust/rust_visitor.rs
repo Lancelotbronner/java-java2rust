@@ -18,6 +18,7 @@ use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javapa
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::reflectionmodel::ReflectionEnumConstantDeclaration;
 use commons_lang3::org::apache::commons::lang3::StringUtils;
 use commons_lang3::org::apache::commons::lang3::Strings;
+use commons_lang3::org::jspecify::annotations::NonNull;
 use commons_lang3::org::jspecify::annotations::Nullable;
 use java::util;
 use java::util::stream::Collectors;
@@ -29,6 +30,14 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	fn to_string(&self) -> java::lang::String;
 	fn get_source(&self) -> java::lang::String;
 	fn print_type_args(&mut self, args: &java::util::List, arg: &java::lang::Object);
+	/// /// The type arguments of a type printed from source syntax: none for a JDK type — the
+	/// /// assumed `java` crate mirrors JDK classes without Rust generic parameters, so
+	/// /// `List<String>` there reads as a comparison (a declared position already prints
+	/// /// `l: java::util::List` for the same reason) — and the source list for a class from
+	/// /// the sources being transpiled, which really does declare a parameter (`pub struct
+	/// /// Box<T>`). The qualified name decides: the resolved one when the solver answered,
+	/// /// the written one ({@link ClassOrInterfaceType.getNameWithScope}) when it did not.
+	fn print_type_args_unless_jdk(&mut self, n: &javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, qualified: &java::lang::String, arg: &java::lang::Object);
 	/// /// How an item prints as a static call receiver: its D-PATH type path (`crate::p::A`),
 	/// /// the same description a resolved static call gets from
 	/// /// {@link TypeMapper.describe} of `resolved.declaringType()`. Null when the owner has
@@ -845,7 +854,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		if !javaparser_core::com::github::javaparser::utils::utils::Utils::is_null_or_empty(args) {
 			self.printer.print("<");
 			{
-				/* final */ let mut i: Iterator<Type> = args.iterator();
+				/* final */ let mut i: Iterator = args.iterator();
 				while i.hasNext() {
 					/* final */ let t: Type = i.next();
 					t.accept(self, arg);
@@ -855,6 +864,21 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 				}
 			}
 			self.printer.print(">");
+		}
+	}
+	/// /// The type arguments of a type printed from source syntax: none for a JDK type — the
+	/// /// assumed `java` crate mirrors JDK classes without Rust generic parameters, so
+	/// /// `List<String>` there reads as a comparison (a declared position already prints
+	/// /// `l: java::util::List` for the same reason) — and the source list for a class from
+	/// /// the sources being transpiled, which really does declare a parameter (`pub struct
+	/// /// Box<T>`). The qualified name decides: the resolved one when the solver answered,
+	/// /// the written one ({@link ClassOrInterfaceType.getNameWithScope}) when it did not.
+	fn print_type_args_unless_jdk(&mut self, n: &javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, qualified: &java::lang::String, arg: &java::lang::Object) {
+		if self.transpiler.typeMapper.is_jdk(qualified) || n.is_using_diamond_operator() {
+			return;
+		}
+		if n.get_type_arguments().isPresent() {
+			self.print_type_args(&n.get_type_arguments().get(), arg);
 		}
 	}
 	/// /// How an item prints as a static call receiver: its D-PATH type path (`crate::p::A`),
@@ -1142,7 +1166,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		self.printer.print("(");
 		if !javaparser_core::com::github::javaparser::utils::utils::Utils::is_null_or_empty(args) {
 			{
-				/* final */ let mut i: Iterator<Expression> = args.iterator();
+				/* final */ let mut i: Iterator = args.iterator();
 				while i.hasNext() {
 					/* final */ let e: Expression = i.next();
 					if java::lang::instance_of::<MethodCallExpr>(e) {
@@ -1176,7 +1200,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			return;
 		}
 		let parent: Node = node.get_parent_node().get();
-		let everything: List<Node> = LinkedList<Node>::new();
+		let everything: List = LinkedList::new();
 		everything.addAll(&parent.get_child_nodes());
 		javaparser_core::com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
 		let mut position_of_the_child: i32 = -1;
@@ -1207,7 +1231,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		}
 	}
 	fn print_orphan_comments_ending(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) {
-		let everything: List<Node> = LinkedList<Node>::new(&node.get_child_nodes());
+		let everything: List = LinkedList::new(&node.get_child_nodes());
 		javaparser_core::com::github::javaparser::utils::position_utils::PositionUtils::sort_by_begin_position(everything);
 		if everything.isEmpty() {
 			return;

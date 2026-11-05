@@ -43,7 +43,7 @@ impl PatternVariableResult {
 	}
 
 	pub fn swap_true_and_false(&mut self) {
-		let temp: List<TypePatternExpr> = self.variables_introduced_if_true;
+		let temp: List = self.variables_introduced_if_true;
 		self.variables_introduced_if_true = self.variables_introduced_if_false;
 		self.variables_introduced_if_false = temp;
 	}

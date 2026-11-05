@@ -118,7 +118,7 @@ impl<N> VisitorList {
 	pub fn retain_all(&self, col: &java::util::Collection) -> bool {
 		let old_size: i32 = self.size();
 		self.clear();
-		self.add_all(col as Collection<? extends N>);
+		self.add_all(col as Collection);
 		return self.size() != old_size;
 	}
 

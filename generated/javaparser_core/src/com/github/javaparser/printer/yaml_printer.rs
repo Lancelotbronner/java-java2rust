@@ -29,10 +29,10 @@ impl YamlPrinter {
 	pub fn output(&self, node: &crate::com::github::javaparser::ast::node::Node, name: &java::lang::String, mut level: i32, builder: &java::lang::StringBuilder) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(node)?;
 		let meta_model: NodeMetaModel = node.get_meta_model();
-		let all_property_meta_models: List<PropertyMetaModel> = meta_model.get_all_property_meta_models();
-		let attributes: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isAttribute).filter(PropertyMetaModel::isSingular).collect(&java::util::stream::Collectors::toList());
-		let sub_nodes: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isNode).filter(PropertyMetaModel::isSingular).collect(&java::util::stream::Collectors::toList());
-		let sub_lists: List<PropertyMetaModel> = all_property_meta_models.stream().filter(PropertyMetaModel::isNodeList).collect(&java::util::stream::Collectors::toList());
+		let all_property_meta_models: List = meta_model.get_all_property_meta_models();
+		let attributes: List = all_property_meta_models.stream().filter(PropertyMetaModel::isAttribute).filter(PropertyMetaModel::isSingular).collect(&java::util::stream::Collectors::toList());
+		let sub_nodes: List = all_property_meta_models.stream().filter(PropertyMetaModel::isNode).filter(PropertyMetaModel::isSingular).collect(&java::util::stream::Collectors::toList());
+		let sub_lists: List = all_property_meta_models.stream().filter(PropertyMetaModel::isNodeList).collect(&java::util::stream::Collectors::toList());
 		if self.output_node_type {
 			builder.append(System::lineSeparator() + self.indent(level) + name + "(Type=" + meta_model.get_type_name() + "): ");
 		}else {builder.append(System::lineSeparator() + self.indent(level) + name + ": ");

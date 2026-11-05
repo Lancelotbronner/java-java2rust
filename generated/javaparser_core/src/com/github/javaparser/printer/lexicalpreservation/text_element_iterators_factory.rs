@@ -23,7 +23,7 @@ impl TextElementIteratorsFactory {
 	}
 
 	pub fn partial_reverse_iterator(node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, from_index: i32) -> java::util::Iterator {
-		let elements: List<Iterator<TokenTextElement>> = LinkedList::new();
+		let elements: List = LinkedList::new();
 		{
 			let mut i: i32 = from_index;
 			while i >= 0 {

@@ -97,7 +97,7 @@ impl LexicalPreservingPrinter {
 	/// and what should be preserved during printing.
 	/// @param cu The root node to process
 	fn store_initial_text(root: &crate::com::github::javaparser::ast::node::Node) {
-		let tokens_by_node: Map<Node, List<JavaToken>> = IdentityHashMap::new();
+		let tokens_by_node: Map = IdentityHashMap::new();
 		// We go over tokens and find to which nodes they belong. Note that we do not traverse the tokens as they were
 		// on a list but as they were organized in a tree. At each time we select only the branch corresponding to the
 		// range of interest and ignore all other branches
@@ -124,7 +124,7 @@ impl LexicalPreservingPrinter {
 		if node_tokens == null {
 			node_tokens = Collections::emptyList();
 		}
-		let elements: List<Pair<Range, TextElement>> = LinkedList::new();
+		let elements: List = LinkedList::new();
 		for child in node.get_child_nodes() {
 			if !child.is_phantom() {
 				if !child.has_range() {
@@ -211,7 +211,7 @@ impl LexicalPreservingPrinter {
 	/// TODO: Process CsmIndent and CsmUnindent before reaching this point
 	fn interpret(node: &crate::com::github::javaparser::ast::node::Node, csm: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
 		let calculated_syntax_model: CalculatedSyntaxModel = LexicalDifferenceCalculator::new().calculated_syntax_model_for_node(csm, node)?;
-		let initial_indentation: List<TextElement> = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_indentation(node);
+		let initial_indentation: List = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_indentation(node);
 		let indentation_context: IndentationContext = IndentationContext::new(initial_indentation);
 		let mut pending_indentation: bool = false;
 		// Add a comment and line separator if necessary
@@ -280,8 +280,8 @@ impl LexicalPreservingPrinter {
 
 	// Visible for testing
 	fn find_indentation(node: &crate::com::github::javaparser::ast::node::Node) -> java::util::List {
-		let following_newlines: List<TextElement> = LinkedList::new();
-		let it: Iterator<TokenTextElement> = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::tokens_preceeding(node);
+		let following_newlines: List = LinkedList::new();
+		let it: Iterator = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::tokens_preceeding(node);
 		while it.hasNext() {
 			let tte: TokenTextElement = it.next();
 			if tte.get_token_kind() == SINGLE_LINE_COMMENT || tte.is_newline() {
@@ -341,7 +341,7 @@ impl LexicalPreservingPrinter {
 				}
 			} else if m.getParameterCount() == 0 && crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::is_returning_optional_node_list(m) {
 				let r0 = 'try0: {
-					let raw: Optional<NodeList<?>> = m.invoke(parent) as Optional<NodeList<?>>;
+					let raw: Optional = m.invoke(parent) as Optional;
 					if raw.isPresent() && raw.get() == node_list {
 						let mut name: String = m.getName();
 						if name.startsWith("get") {
@@ -406,7 +406,7 @@ impl Observer {
 			}
 		}
 		if property == ObservableProperty::COMMENT {
-			let parent_node: Optional<Node> = observed_node.get_parent_node();
+			let parent_node: Optional = observed_node.get_parent_node();
 			let mut node_text: NodeText = parent_node.map(|parent| crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(&parent_node.get())?).orElseGet(|| crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(observed_node)?);
 			if old_value == null {
 				// this case corresponds to the addition of a comment
@@ -433,8 +433,8 @@ impl Observer {
 	                     * }
 	                     */ 
 				// Extract the existing indentation of the line where we'll insert the comment
-				let preceding_elements: List<TextElement> = node_text.get_elements().subList(0, index);
-				let existing_indent: List<TextElement> = IndentationCalculator::compute_from_preceding_elements(preceding_elements);
+				let preceding_elements: List = node_text.get_elements().subList(0, index);
+				let existing_indent: List = IndentationCalculator::compute_from_preceding_elements(preceding_elements);
 				// Insert the comment (WITHOUT adding indentation before, we'll add it after the EOL)
 				let line_separator: LineSeparator = observed_node.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 				for element in self.make_comment_tokens(new_value as Comment)? {
@@ -471,7 +471,7 @@ impl Observer {
 				}
 			} else {
 				// this is a replacement of a comment
-				let matching_tokens: List<TokenTextElement> = self.find_token_text_element_for_comment(old_value as Comment, node_text);
+				let matching_tokens: List = self.find_token_text_element_for_comment(old_value as Comment, node_text);
 				if (java::lang::instance_of::<MarkdownComment>(old_value) && matching_tokens.isEmpty()) || (!(java::lang::instance_of::<MarkdownComment>(old_value)) && matching_tokens.size() != 1) {
 					return Err(IllegalStateException::new("The matching comment to be replaced could not be found"));
 				}
@@ -499,7 +499,7 @@ impl Observer {
 			return false;
 		}
 		let mut is_complete_line: bool = true;
-		let mut iterator: ListIterator<TextElement> = elements.listIterator(index);
+		let mut iterator: ListIterator = elements.listIterator(index);
 		// verify if elements after the index are only spaces or tabs
 		while iterator.hasNext() {
 			let text_element: TextElement = iterator.next();
@@ -572,7 +572,7 @@ impl Observer {
 	/// MarkdownComment is made up of a sequence of whitespace and line comment tokens. This sequence is therefore
 	/// manually reconstructed from the comment content.
 	fn convert_markdown_comment_content_to_tokens(&self, comment: &crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment) -> java::util::List {
-		let tokens: ArrayList<TokenTextElement> = ArrayList::new();
+		let tokens: ArrayList = ArrayList::new();
 		let content: String = comment.get_content();
 		for i in 0..content.length() {
 			if content.charAt(i) == '/' {
@@ -601,7 +601,7 @@ impl Observer {
 	}
 
 	fn make_comment_tokens(&self, new_comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> java::util::List {
-		let tokens: List<TokenTextElement> = ArrayList::new();
+		let tokens: List = ArrayList::new();
 		if new_comment.is_javadoc_comment() {
 			let t: TokenTextElement = TokenTextElement::new(JAVADOC_COMMENT, new_comment.get_header() + new_comment.get_content() + new_comment.get_footer());
 			tokens.add(t);
@@ -620,13 +620,13 @@ impl Observer {
 	}
 
 	fn get_index_and_count_of_comment_tokens(&self, old_value: &crate::com::github::javaparser::ast::comments::comment::Comment, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> crate::com::github::javaparser::utils::pair::Pair {
-		let matching_tokens: List<TokenTextElement> = self.find_token_text_element_for_comment(old_value, node_text);
+		let matching_tokens: List = self.find_token_text_element_for_comment(old_value, node_text);
 		if !matching_tokens.isEmpty() {
 			let matching_element: TextElement = matching_tokens.get(0);
 			return Pair::new(&node_text.find_element(&matching_element.and(&matching_element.match_by_range())), &matching_tokens.size());
 		}
 		// If no matching TokenTextElements were found, we try searching through ChildTextElements as well
-		let matching_childs: List<ChildTextElement> = self.find_child_text_element_for_comment(old_value, node_text)?;
+		let matching_childs: List = self.find_child_text_element_for_comment(old_value, node_text)?;
 		let matching_child: ChildTextElement = matching_childs.get(0);
 		return Pair::new(&node_text.find_element(&matching_child.and(&matching_child.match_by_range())), &matching_childs.size());
 	}
@@ -635,7 +635,7 @@ impl Observer {
 	         * Comment
 	         */
 	fn find_child_text_element_for_comment(&self, old_value: &crate::com::github::javaparser::ast::comments::comment::Comment, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
-		let mut matching_child_elements: List<ChildTextElement>;
+		let mut matching_child_elements: List;
 		matching_child_elements = self.select_matching_child_elements(old_value, node_text);
 		if matching_child_elements.size() > 1 {
 			// Duplicate child nodes found, refine the result
@@ -648,9 +648,9 @@ impl Observer {
 	}
 
 	fn select_matching_child_elements(&self, old_value: &crate::com::github::javaparser::ast::comments::comment::Comment, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
-		let result: List<ChildTextElement> = ArrayList::new();
-		let child_text_elements: List<ChildTextElement> = node_text.get_elements().stream().filter(|e| e.is_child()).map(|c| c as ChildTextElement).collect(&java::util::stream::Collectors::toList());
-		let iterator: ListIterator<ChildTextElement> = child_text_elements.listIterator();
+		let result: List = ArrayList::new();
+		let child_text_elements: List = node_text.get_elements().stream().filter(|e| e.is_child()).map(|c| c as ChildTextElement).collect(&java::util::stream::Collectors::toList());
+		let iterator: ListIterator = child_text_elements.listIterator();
 		while iterator.hasNext() {
 			let text_element: ChildTextElement = iterator.next();
 			if text_element.is_comment() && self.is_same_comment((text_element.get_child() as Comment), old_value) {
@@ -671,7 +671,7 @@ impl Observer {
 	}
 
 	fn find_token_text_element_for_comment(&self, old_value: &crate::com::github::javaparser::ast::comments::comment::Comment, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
-		let mut matching_tokens: List<TokenTextElement>;
+		let mut matching_tokens: List;
 		if java::lang::instance_of::<TraditionalJavadocComment>(old_value) {
 			matching_tokens = node_text.get_elements().stream().filter(|e| e.is_token(JAVADOC_COMMENT)).map(|e| e as TokenTextElement).filter(|t| t.get_text().equals(&old_value.as_string())).collect(&java::util::stream::Collectors::toList());
 		} else if java::lang::instance_of::<BlockComment>(old_value) {
@@ -681,10 +681,10 @@ impl Observer {
 			// which consist of a single token), all the tokens making up the MarkdownComment need to be found to
 			// be able to correctly replace or delete it.
 			matching_tokens = ArrayList::new();
-			let maybe_matching_tokens: ArrayList<TextElement> = ArrayList::new();
+			let maybe_matching_tokens: ArrayList = ArrayList::new();
 			let mut in_match: bool = false;
 			let old_content: String = old_value.as_markdown_comment()?.get_content();
-			let text_elements: List<TextElement> = node_text.get_elements();
+			let text_elements: List = node_text.get_elements();
 			for text_element in text_elements {
 				if in_match {
 					// If a matching start has been found, then add all following tokens to maybeMatchingTokens
@@ -733,7 +733,7 @@ impl Observer {
 			return;
 		}
 		// finds the existing indentation
-		let existing_indent: List<TextElement> = IndentationCalculator::compute_from_preceding_elements(&node_text.get_elements().subList(0, index + 1));
+		let existing_indent: List = IndentationCalculator::compute_from_preceding_elements(&node_text.get_elements().subList(0, index + 1));
 		if existing_indent.isEmpty() {
 			return;
 		}
@@ -764,7 +764,7 @@ impl Observer {
 
 	pub fn concrete_list_change(&self, changed_list: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &ListChangeType, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
 		let node_text: NodeText = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(&changed_list.get_parent_node_for_children())?;
-		/* final */ let mut difference_elements: List<DifferenceElement>;
+		/* final */ let mut difference_elements: List;
 		if r#type == AstObserver::ListChangeType::REMOVAL {
 			difference_elements = LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_removal_difference(&crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index)?;
 		} else if r#type == AstObserver::ListChangeType::ADDITION {
@@ -778,7 +778,7 @@ impl Observer {
 
 	pub fn concrete_list_replacement(&self, changed_list: &crate::com::github::javaparser::ast::node_list::NodeList, index: i32, old_value: &crate::com::github::javaparser::ast::node::Node, new_value: &crate::com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
 		let node_text: NodeText = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(&changed_list.get_parent_node_for_children())?;
-		let difference_elements: List<DifferenceElement> = LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_replacement_difference(&crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index, new_value)?;
+		let difference_elements: List = LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_replacement_difference(&crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index, new_value)?;
 		let difference: Difference = Difference::new(difference_elements, node_text, &changed_list.get_parent_node_for_children());
 		difference.apply()?;
 	}

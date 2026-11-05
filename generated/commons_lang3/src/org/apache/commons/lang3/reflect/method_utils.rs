@@ -56,8 +56,8 @@ impl MethodUtils {
 		}
 		for offset in 0..from_class_array.length {
 			// Note InheritanceUtils.distance() uses different scoring system.
-			/* final */ let a_class: Class<?> = from_class_array[offset];
-			/* final */ let to_class: Class<?> = to_class_array[offset];
+			/* final */ let a_class: Class = from_class_array[offset];
+			/* final */ let to_class: Class = to_class_array[offset];
 			if a_class == null || a_class.equals(to_class) {
 				continue;
 			}
@@ -85,7 +85,7 @@ impl MethodUtils {
 			return method;
 		}
 		/* final */ let method_name: String = method.getName();
-		/* final */ let parameter_types: [Class<?>; _] = method.getParameterTypes();
+		/* final */ let parameter_types: [Class; _] = method.getParameterTypes();
 		// Check the implemented interfaces and subinterfaces
 		/* final */ let method2: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_accessible_method_from_interface_nest(cls, method_name, parameter_types);
 		// Check the superclass chain
@@ -128,7 +128,7 @@ impl MethodUtils {
 		{
 			while cls != null {
 				// Check the implemented interfaces of the parent class
-				/* final */ let interfaces: [Class<?>; _] = cls.getInterfaces();
+				/* final */ let interfaces: [Class; _] = cls.getInterfaces();
 				for /* final */ an_interface in interfaces {
 					// Is this interface public?
 					if !ClassUtils::is_public(an_interface) {
@@ -169,7 +169,7 @@ impl MethodUtils {
 	/// @param parameterTypes The parameter type signatures.
 	/// @return the accessible method or {@code null} if not found.
 	fn get_accessible_method_from_superclass(cls: &java::lang::Class, method_name: &java::lang::String, parameter_types: &[java::lang::Class]) -> java::lang::reflect::Method {
-		let mut parent_class: Class<?> = cls.getSuperclass();
+		let mut parent_class: Class = cls.getSuperclass();
 		while parent_class != null {
 			if ClassUtils::is_public(parent_class) {
 				return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_method_object(parent_class, method_name, parameter_types);
@@ -187,13 +187,13 @@ impl MethodUtils {
 		if cls == null {
 			unimplemented!();
 		}
-		/* final */ let all_super_classes_and_interfaces: List<Class<?>> = ArrayList::new();
-		/* final */ let all_superclasses: List<Class<?>> = ClassUtils::get_all_superclasses(cls);
+		/* final */ let all_super_classes_and_interfaces: List = ArrayList::new();
+		/* final */ let all_superclasses: List = ClassUtils::get_all_superclasses(cls);
 		let mut super_class_index: i32 = 0;
-		/* final */ let all_interfaces: List<Class<?>> = ClassUtils::get_all_interfaces(cls);
+		/* final */ let all_interfaces: List = ClassUtils::get_all_interfaces(cls);
 		let mut interface_index: i32 = 0;
 		while interface_index < all_interfaces.size() || super_class_index < all_superclasses.size() {
-			/* final */ let mut acls: Class<?>;
+			/* final */ let mut acls: Class;
 			if interface_index >= all_interfaces.size() || super_class_index < all_superclasses.size() && super_class_index < interface_index {
 				acls = all_superclasses.get({ let super_class_index_ = super_class_index; super_class_index += 1; super_class_index_ });
 			} else {
@@ -229,8 +229,8 @@ impl MethodUtils {
 		}
 		let mut annotation: A = method.getAnnotation(annotation_cls);
 		if annotation == null && search_supers {
-			/* final */ let mcls: Class<?> = method.getDeclaringClass();
-			/* final */ let classes: List<Class<?>> = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_all_superclasses_and_interfaces(mcls);
+			/* final */ let mcls: Class = method.getDeclaringClass();
+			/* final */ let classes: List = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_all_superclasses_and_interfaces(mcls);
 			for /* final */ acls in classes {
 				/* final */ let equivalent_method: Method = if ignore_access { crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_matching_method(acls, &method.getName(), &method.getParameterTypes())? } else { crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_matching_accessible_method(acls, &method.getName(), &method.getParameterTypes()) };
 				if equivalent_method != null {
@@ -276,7 +276,7 @@ impl MethodUtils {
 		}
 		// search through all methods
 		/* final */ let methods: [Method; _] = cls.getMethods();
-		/* final */ let matching_methods: List<Method> = Stream::of(methods).filter(|method| method.getName().equals(method_name) && MemberUtils::is_matching_method(method, request_types)).collect(&Collectors::toList());
+		/* final */ let matching_methods: List = Stream::of(methods).filter(|method| method.getName().equals(method_name) && MemberUtils::is_matching_method(method, request_types)).collect(&Collectors::toList());
 		// Sort methods by signature to force deterministic result
 		matching_methods.sort(self.METHOD_BY_SIGNATURE);
 		let mut best_match: Method = null;
@@ -290,10 +290,10 @@ impl MethodUtils {
 		if best_match != null {
 			MemberUtils::set_accessible_workaround(best_match);
 			if best_match.isVarArgs() {
-				/* final */ let best_match_parameter_types: [Class<?>; _] = best_match.getParameterTypes();
-				/* final */ let var_arg_type: Class<?> = best_match_parameter_types[best_match_parameter_types.length - 1].getComponentType();
+				/* final */ let best_match_parameter_types: [Class; _] = best_match.getParameterTypes();
+				/* final */ let var_arg_type: Class = best_match_parameter_types[best_match_parameter_types.length - 1].getComponentType();
 				for paramIdx in best_match_parameter_types.length - 1..request_types.length {
-					/* final */ let parameter_type: Class<?> = request_types[param_idx];
+					/* final */ let parameter_type: Class = request_types[param_idx];
 					if !ClassUtils::is_assignable(parameter_type, var_arg_type, true) {
 						unimplemented!();
 					}
@@ -314,8 +314,8 @@ impl MethodUtils {
 	pub fn get_matching_method(cls: &java::lang::Class, method_name: &java::lang::String, parameter_types: &[java::lang::Class]) -> java::lang::reflect::Method {
 		Objects::requireNonNull(cls, "cls");
 		Validate::not_empty(method_name, "methodName")?;
-		/* final */ let methods: List<Method> = Stream::of(&cls.getDeclaredMethods()).filter(|method| method.getName().equals(method_name)).collect(&Collectors::toList());
-		/* final */ let all_superclasses_and_interfaces: List<Class<?>> = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_all_superclasses_and_interfaces(cls);
+		/* final */ let methods: List = Stream::of(&cls.getDeclaredMethods()).filter(|method| method.getName().equals(method_name)).collect(&Collectors::toList());
+		/* final */ let all_superclasses_and_interfaces: List = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_all_superclasses_and_interfaces(cls);
 		Collections::reverse(all_superclasses_and_interfaces);
 		all_superclasses_and_interfaces.stream().map(Class::getDeclaredMethods).flatMap(Stream::of).filter(|method| method.get_name().equals(method_name)).for_each(methods::add);
 		for /* final */ method in methods {
@@ -323,16 +323,16 @@ impl MethodUtils {
 				return method;
 			}
 		}
-		/* final */ let candidates: TreeMap<Integer, List<Method>> = TreeMap::new();
+		/* final */ let candidates: TreeMap = TreeMap::new();
 		methods.stream().filter(|method| ClassUtils::is_assignable(parameter_types, &method.getParameterTypes(), true)).forEach(|method| {
 			/* final */ let distance: i32 = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::distance(parameter_types, &method.getParameterTypes());
-			/* final */ let candidates_at_distance: List<Method> = candidates.computeIfAbsent(distance, |k| ArrayList::new());
+			/* final */ let candidates_at_distance: List = candidates.computeIfAbsent(distance, |k| ArrayList::new());
 			candidates_at_distance.add(method);
 		});
 		if candidates.isEmpty() {
 			unimplemented!();
 		}
-		/* final */ let best_candidates: List<Method> = candidates.values().iterator().next();
+		/* final */ let best_candidates: List = candidates.values().iterator().next();
 		if best_candidates.size() == 1 || !Objects::equals(&best_candidates.get(0).getDeclaringClass(), &best_candidates.get(1).getDeclaringClass()) {
 			return best_candidates.get(0);
 		}
@@ -386,9 +386,9 @@ impl MethodUtils {
 	pub fn get_methods_list_with_annotation(cls: &java::lang::Class, annotation_cls: &java::lang::Class, search_supers: bool, ignore_access: bool) -> java::util::List {
 		Objects::requireNonNull(cls, "cls");
 		Objects::requireNonNull(annotation_cls, "annotationCls");
-		/* final */ let classes: List<Class<?>> = if search_supers { crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_all_superclasses_and_interfaces(cls) } else { ArrayList::new() };
+		/* final */ let classes: List = if search_supers { crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_all_superclasses_and_interfaces(cls) } else { ArrayList::new() };
 		classes.add(0, cls);
-		/* final */ let annotated_methods: List<Method> = ArrayList::new();
+		/* final */ let annotated_methods: List = ArrayList::new();
 		classes.forEach(|acls| {
 			/* final */ let methods: [Method; _] = if ignore_access { acls.getDeclaredMethods() } else { acls.getMethods() };
 			Stream::of(methods).filter(|method| method.isAnnotationPresent(annotation_cls)).forEachOrdered(annotatedMethods::add);
@@ -428,15 +428,15 @@ impl MethodUtils {
 	/// @since 3.2
 	pub fn get_override_hierarchy(method: &java::lang::reflect::Method, interfaces_behavior: &Interfaces) -> java::util::Set {
 		Objects::requireNonNull(method, "method");
-		/* final */ let result: Set<Method> = LinkedHashSet::new();
+		/* final */ let result: Set = LinkedHashSet::new();
 		result.add(method);
-		/* final */ let parameter_types: [Class<?>; _] = method.getParameterTypes();
-		/* final */ let declaring_class: Class<?> = method.getDeclaringClass();
-		/* final */ let hierarchy: Iterator<Class<?>> = ClassUtils::hierarchy(declaring_class, interfaces_behavior).iterator();
+		/* final */ let parameter_types: [Class; _] = method.getParameterTypes();
+		/* final */ let declaring_class: Class = method.getDeclaringClass();
+		/* final */ let hierarchy: Iterator = ClassUtils::hierarchy(declaring_class, interfaces_behavior).iterator();
 		//skip the declaring class :P
 		hierarchy.next();
 		'hierarchyTraversal: while hierarchy.hasNext() {
-			/* final */ let c: Class<?> = hierarchy.next();
+			/* final */ let c: Class = hierarchy.next();
 			/* final */ let m: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_matching_accessible_method(c, &method.getName(), parameter_types);
 			if m == null {
 				continue;
@@ -447,7 +447,7 @@ impl MethodUtils {
 				continue;
 			}
 			// necessary to get arguments every time in the case that we are including interfaces
-			/* final */ let type_arguments: Map<TypeVariable<?>, Type> = TypeUtils::get_type_arguments(declaring_class, &m.getDeclaringClass());
+			/* final */ let type_arguments: Map = TypeUtils::get_type_arguments(declaring_class, &m.getDeclaringClass());
 			for i in 0..parameter_types.length {
 				/* final */ let child_type: Type = TypeUtils::unroll_variables(type_arguments, method.getGenericParameterTypes()[i]);
 				/* final */ let parent_type: Type = TypeUtils::unroll_variables(type_arguments, m.getGenericParameterTypes()[i]);
@@ -537,8 +537,8 @@ impl MethodUtils {
 	/// @throws NullPointerException        Thrown if the specified {@code object} is null.
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
 	pub fn invoke_exact_method(object: &java::lang::Object, method_name: &java::lang::String, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> java::lang::Object {
-		/* final */ let cls: Class<?> = Objects::requireNonNull(object, "object").getClass();
-		/* final */ let param_types: [Class<?>; _] = ArrayUtils::null_to_empty(parameter_types);
+		/* final */ let cls: Class = Objects::requireNonNull(object, "object").getClass();
+		/* final */ let param_types: [Class; _] = ArrayUtils::null_to_empty(parameter_types);
 		/* final */ let method: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_accessible_method(cls, method_name, param_types);
 		crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::require_non_null(method, cls, method_name, param_types)?;
 		return method.invoke(object, &ArrayUtils::null_to_empty(args));
@@ -595,7 +595,7 @@ impl MethodUtils {
 	/// @throws InvocationTargetException   Thrown if the underlying method throws an exception.
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
 	pub fn invoke_exact_static_method(cls: &java::lang::Class, method_name: &java::lang::String, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> java::lang::Object {
-		/* final */ let param_types: [Class<?>; _] = ArrayUtils::null_to_empty(parameter_types);
+		/* final */ let param_types: [Class; _] = ArrayUtils::null_to_empty(parameter_types);
 		/* final */ let method: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_accessible_method(cls, method_name, &ArrayUtils::null_to_empty(param_types));
 		crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::require_non_null(method, cls, method_name, param_types)?;
 		return method.invoke(null, &ArrayUtils::null_to_empty(args));
@@ -698,8 +698,8 @@ impl MethodUtils {
 	/// @see SecurityManager#checkPermission
 	/// @since 3.5
 	pub fn invoke_method(object: &java::lang::Object, force_access: bool, method_name: &java::lang::String, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> java::lang::Object {
-		/* final */ let cls: Class<? extends Object> = Objects::requireNonNull(object, "object").getClass();
-		/* final */ let param_types: [Class<?>; _] = ArrayUtils::null_to_empty(parameter_types);
+		/* final */ let cls: Class = Objects::requireNonNull(object, "object").getClass();
+		/* final */ let param_types: [Class; _] = ArrayUtils::null_to_empty(parameter_types);
 		/* final */ let method: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_invoke_method(force_access, method_name, param_types, cls)?;
 		crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::require_non_null(method, cls, method_name, param_types)?;
 		return method.invoke(object, &crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::to_var_args(method, &ArrayUtils::null_to_empty(args)));
@@ -855,7 +855,7 @@ impl MethodUtils {
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
 	/// @see SecurityManager#checkPermission
 	pub fn invoke_static_method(cls: &java::lang::Class, method_name: &java::lang::String, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> java::lang::Object {
-		/* final */ let param_types: [Class<?>; _] = ArrayUtils::null_to_empty(parameter_types);
+		/* final */ let param_types: [Class; _] = ArrayUtils::null_to_empty(parameter_types);
 		/* final */ let method: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_matching_accessible_method(cls, method_name, param_types);
 		crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::require_non_null(method, cls, method_name, param_types)?;
 		return method.invoke(null, &crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::to_var_args(method, &ArrayUtils::null_to_empty(args)));
@@ -903,8 +903,8 @@ impl MethodUtils {
 		// Copy the normal (non-varargs) parameters
 		/* final */ let new_args: [Object; _] = ArrayUtils::arraycopy(args, 0, 0, mpt_length - 1, || : [Option<Object>; mpt_length] = [None; mpt_length]);
 		// Construct a new array for the variadic parameters
-		/* final */ let var_arg_component_type: Class<?> = method_parameter_types[mpt_length - 1].getComponentType();
-		/* final */ let var_arg_component_wrapped_type: Class<?> = ClassUtils::primitive_to_wrapper(var_arg_component_type);
+		/* final */ let var_arg_component_type: Class = method_parameter_types[mpt_length - 1].getComponentType();
+		/* final */ let var_arg_component_wrapped_type: Class = ClassUtils::primitive_to_wrapper(var_arg_component_type);
 		/* final */ let var_arg_length: i32 = args.length - mpt_length + 1;
 		// Copy the variadic arguments into the varargs array, converting types if needed.
 		let mut var_args_array: Object = Array::newInstance(var_arg_component_wrapped_type, var_arg_length);

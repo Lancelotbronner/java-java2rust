@@ -57,7 +57,7 @@ impl<I, O> Memoizer {
 	/// @throws InterruptedException thrown if the calculation is interrupted
 	pub fn compute(&self, arg: I) -> O {
 		while true {
-			/* final */ let future: Future<O> = self.cache.computeIfAbsent(arg, self.mapping_function);
+			/* final */ let future: Future = self.cache.computeIfAbsent(arg, self.mapping_function);
 			let r0 = 'try0: {
 				return future.get();
 				break 'try0 Ok(());

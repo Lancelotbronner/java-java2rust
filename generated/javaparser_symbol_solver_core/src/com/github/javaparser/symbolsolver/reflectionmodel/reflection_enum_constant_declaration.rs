@@ -24,7 +24,7 @@ impl ReflectionEnumConstantDeclaration {
 	}
 
 	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		let enum_class: Class<?> = self.enum_constant.getDeclaringClass();
+		let enum_class: Class = self.enum_constant.getDeclaringClass();
 		let type_declaration: ResolvedReferenceTypeDeclaration = ReflectionEnumDeclaration::new(enum_class, self.type_solver);
 		return ReferenceTypeImpl::new(type_declaration);
 	}

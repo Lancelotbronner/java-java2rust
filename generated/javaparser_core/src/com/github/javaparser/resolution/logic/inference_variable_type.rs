@@ -62,7 +62,7 @@ impl InferenceVariableType {
 
 	fn concrete_equivalent_types_also_indirectly(&self, considered: &java::util::Set, inference_variable_type: &crate::com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType) -> java::util::Set {
 		considered.add(inference_variable_type);
-		let result: Set<ResolvedType> = HashSet::new();
+		let result: Set = HashSet::new();
 		result.addAll(&inference_variable_type.equivalentTypes.stream().filter(|t| !t.is_type_variable() && !(java::lang::instance_of::<InferenceVariableType>(t))).collect(&Collectors::toSet()));
 		inference_variable_type.equivalentTypes.stream().filter(|t| java::lang::instance_of::<InferenceVariableType>(t)).forEach(|t| {
 			let ivt: InferenceVariableType = t as InferenceVariableType;
@@ -74,7 +74,7 @@ impl InferenceVariableType {
 	}
 
 	pub fn equivalent_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		let concrete_equivalent: Set<ResolvedType> = self.concrete_equivalent_types_also_indirectly(HashSet::new(), self);
+		let concrete_equivalent: Set = self.concrete_equivalent_types_also_indirectly(HashSet::new(), self);
 		if concrete_equivalent.isEmpty() {
 			if self.corresponding_tp == null {
 				return ReferenceTypeImpl::new(&self.type_solver.get_solved_java_lang_object());
@@ -84,7 +84,7 @@ impl InferenceVariableType {
 		if concrete_equivalent.size() == 1 {
 			return concrete_equivalent.iterator().next();
 		}
-		let not_type_variables: Set<ResolvedType> = self.equivalent_types.stream().filter(|t| !t.is_type_variable() && !self.has_inference_variables(t)).collect(&Collectors::toSet());
+		let not_type_variables: Set = self.equivalent_types.stream().filter(|t| !t.is_type_variable() && !self.has_inference_variables(t)).collect(&Collectors::toSet());
 		if not_type_variables.size() == 1 {
 			return not_type_variables.iterator().next();
 		}

@@ -1078,8 +1078,8 @@ impl<A> ModifierVisitor {
 		if n.is_empty() {
 			return n;
 		}
-		/* final */ let change_list: List<Pair<Node, Node>> = ArrayList::new();
-		/* final */ let list_copy: List<Node> = ArrayList::new(n);
+		/* final */ let change_list: List = ArrayList::new();
+		/* final */ let list_copy: List = ArrayList::new(n);
 		for node in list_copy {
 			/* final */ let new_node: Node = node.accept(self, arg) as Node;
 			change_list.add(Pair::new(node, new_node));

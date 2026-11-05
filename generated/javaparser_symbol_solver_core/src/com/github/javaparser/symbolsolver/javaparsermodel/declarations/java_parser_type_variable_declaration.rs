@@ -58,8 +58,8 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	     * signature (based on method name and qualified parameter types)
 	     */
 	fn get_all_methods(&self) -> java::util::Set {
-		let methods: Set<MethodUsage> = HashSet::new();
-		let methods_signatures: Set<String> = HashSet::new();
+		let methods: Set = HashSet::new();
+		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
 			let method_usage: MethodUsage = MethodUsage::new(method_declaration);
 			methods.add(method_usage);
@@ -69,7 +69,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 			methods_signatures.add(enhanced_signature);
 		}
 		for ancestor in self.get_all_ancestors() {
-			let type_parameters_map: List<Pair<ResolvedTypeParameterDeclaration, ResolvedType>> = ancestor.get_type_parameters_map();
+			let type_parameters_map: List = ancestor.get_type_parameters_map();
 			for mu in ancestor.get_declared_methods() {
 				// replace type parameters to be able to filter away overridden generified methods
 				let mut method_usage: MethodUsage = mu;
@@ -117,7 +117,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 			// https://docs.oracle.com/javase/specs/jls/se8/html/jls-4.html#jls-4.4
 			return Collections::singletonList(ReferenceTypeImpl::new(&self.type_solver.get_solved_java_lang_object()?));
 		}
-		let ancestors: List<ResolvedReferenceType> = ArrayList::new();
+		let ancestors: List = ArrayList::new();
 		for r#type in self.wrapped_node.get_type_bound() {
 			let r0 = 'try0: {
 				let resolved_type: ResolvedType = JavaParserFacade::get(self.type_solver).convert_to_usage(r#type);

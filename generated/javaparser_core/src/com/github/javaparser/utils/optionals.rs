@@ -28,7 +28,7 @@ impl Optionals {
 	/// @return the first present Optional, or empty if all are empty
 	pub fn or<T>(suppliers: &[java::util::function::Supplier]) -> java::util::Optional {
 		for supplier in suppliers {
-			let result: Optional<T> = supplier.get();
+			let result: Optional = supplier.get();
 			if result.isPresent() {
 				return result;
 			}

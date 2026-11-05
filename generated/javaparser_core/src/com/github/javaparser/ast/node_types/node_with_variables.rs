@@ -100,7 +100,7 @@ pub trait NodeWithVariables<N: crate::com::github::javaparser::ast::node::Node> 
 			// the pretty-printed string got for a node. We just check all them are the same and if they
 			// are we just just is not null
 			let values: [Object; _] = types.stream().map(|v| {
-				let t: Optional<Type> = helper.to_array_level(v, current_level);
+				let t: Optional = helper.to_array_level(v, current_level);
 				return t.map(Node::toString).orElse(null);
 			}).distinct().toArray();
 			if values.length == 1 && values[0] != null {

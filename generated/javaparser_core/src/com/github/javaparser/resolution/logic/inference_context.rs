@@ -47,16 +47,16 @@ impl InferenceContext {
 			let formal_type_as_reference: ResolvedReferenceType = formal_type.as_reference_type()?;
 			let mut actual_type_as_reference: ResolvedReferenceType = actual_type.as_reference_type()?;
 			if !formal_type_as_reference.get_qualified_name().equals(&actual_type_as_reference.get_qualified_name()) {
-				let mut ancestors: List<ResolvedReferenceType> = actual_type_as_reference.get_all_ancestors();
+				let mut ancestors: List = actual_type_as_reference.get_all_ancestors();
 				/* final */ let formal_param_type_q_name: String = formal_type_as_reference.get_qualified_name();
 				// Interfaces do not extend the class Object,
 				// which means that if the formal parameter is of type Object,
 				// all types can match including the actual type.
-				let mut corresponding_formal_type: List<ResolvedType> = if "java.lang.Object".equals(formal_param_type_q_name) { Stream::concat(&ArrayList<ResolvedType>::new(&Arrays::asList(actual_type)).stream(), &ancestors.stream().map(|ancestor| ancestor.as_reference_type()).collect(&Collectors::toList()).stream()).collect(&Collectors::toList()) } else { ancestors.stream().filter(|a| a.get_qualified_name().equals(formal_param_type_q_name)).collect(&Collectors::toList()) };
+				let mut corresponding_formal_type: List = if "java.lang.Object".equals(formal_param_type_q_name) { Stream::concat(&ArrayList::new(&Arrays::asList(actual_type)).stream(), &ancestors.stream().map(|ancestor| ancestor.as_reference_type()).collect(&Collectors::toList()).stream()).collect(&Collectors::toList()) } else { ancestors.stream().filter(|a| a.get_qualified_name().equals(formal_param_type_q_name)).collect(&Collectors::toList()) };
 				if corresponding_formal_type.isEmpty() {
 					ancestors = formal_type_as_reference.get_all_ancestors();
 					/* final */ let actual_param_type_qname: String = actual_type_as_reference.get_qualified_name();
-					let corresponding_actual_type: List<ResolvedType> = ancestors.stream().filter(|a| a.get_qualified_name().equals(actual_param_type_qname)).collect(&Collectors::toList());
+					let corresponding_actual_type: List = ancestors.stream().filter(|a| a.get_qualified_name().equals(actual_param_type_qname)).collect(&Collectors::toList());
 					if corresponding_actual_type.isEmpty() {
 						return Err(ConflictingGenericTypesException::new(formal_type, actual_type));
 					}

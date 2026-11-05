@@ -43,14 +43,14 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bo
 	/// proper lower bound.
 	fn is_proper_lower_bound(&self) -> java::util::Optional { Optional::empty() }
 	fn is_proper_lower_bound_for(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> java::util::Optional {
-		let partial: Optional<ProperLowerBound> = self.is_proper_lower_bound();
+		let partial: Optional = self.is_proper_lower_bound();
 		if partial.isPresent() && partial.get().get_inference_variable().equals(inference_variable) {
 			return partial;
 		}
 		return Optional::empty();
 	}
 	fn is_proper_upper_bound_for(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> java::util::Optional {
-		let partial: Optional<ProperUpperBound> = self.is_proper_upper_bound();
+		let partial: Optional = self.is_proper_upper_bound();
 		if partial.isPresent() && partial.get().get_inference_variable().equals(inference_variable) {
 			return partial;
 		}
@@ -59,7 +59,7 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bo
 	fn is_a_dependency(&self) -> bool { !self.is_an_instantiation().isPresent() }
 	fn is_throws_bound_on(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> bool { false }
 	fn used_inference_variables(&self) -> java::util::Set {
-		let variables: Set<InferenceVariable> = HashSet::new();
+		let variables: Set = HashSet::new();
 		variables.addAll(&TypeHelper::used_inference_variables(self.s)?);
 		variables.addAll(&TypeHelper::used_inference_variables(self.t)?);
 		return variables;

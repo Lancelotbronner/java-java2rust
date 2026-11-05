@@ -18,7 +18,7 @@ impl InheritanceUtils {
 		if child.equals(parent) {
 			return 0;
 		}
-		/* final */ let c_parent: Class<?> = child.getSuperclass();
+		/* final */ let c_parent: Class = child.getSuperclass();
 		let mut d: i32 = BooleanUtils::to_integer(&parent.equals(c_parent));
 		if d == 1 {
 			return d;

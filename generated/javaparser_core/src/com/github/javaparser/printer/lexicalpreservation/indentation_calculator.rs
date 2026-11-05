@@ -34,7 +34,7 @@ impl IndentationCalculator {
 			return Collections::emptyList();
 		}
 		// Extract whitespace elements after the newline
-		let result: List<TextElement> = ArrayList::new();
+		let result: List = ArrayList::new();
 		for i in eol_index + 1..preceding_elements.size() {
 			let element: TextElement = preceding_elements.get(i);
 			if element.is_space_or_tab() {
@@ -56,7 +56,7 @@ impl IndentationCalculator {
 	/// @param precedingTokens tokens that precede the position
 	/// @return list of indentation elements (leading whitespace only)
 	pub fn extract_indentation_from_tokens(preceding_tokens: &java::util::List) -> java::util::List {
-		let indentation: List<TextElement> = ArrayList::new();
+		let indentation: List = ArrayList::new();
 		for element in preceding_tokens {
 			if element.is_space_or_tab() {
 				indentation.add(element);
@@ -72,7 +72,7 @@ impl IndentationCalculator {
 	/// This is used when we need to add one level of indentation temporarily.
 	/// @return list containing STANDARD_INDENTATION_SIZE space elements
 	pub fn create_indentation_block() -> java::util::List {
-		let block: List<TextElement> = ArrayList::new(STANDARD_INDENTATION_SIZE);
+		let block: List = ArrayList::new(STANDARD_INDENTATION_SIZE);
 		for i in 0..STANDARD_INDENTATION_SIZE {
 			block.add(TokenTextElement::new(GeneratedJavaParserConstants.SPACE, " "));
 		}

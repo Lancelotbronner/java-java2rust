@@ -69,7 +69,7 @@ impl JavassistTypeDeclarationAdapter {
 	}
 
 	fn get_interfaces(&self, accept_incomplete_list: bool) -> java::util::List {
-		let interfaces: List<ResolvedReferenceType> = ArrayList::new();
+		let interfaces: List = ArrayList::new();
 		let r0 = 'try0: {
 			if self.ct_class.get_generic_signature() == null {
 				for interface_type in self.ct_class.get_class_file().get_interfaces() {
@@ -122,7 +122,7 @@ impl JavassistTypeDeclarationAdapter {
 	}
 
 	pub fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List {
-		let ancestors: List<ResolvedReferenceType> = ArrayList::new();
+		let ancestors: List = ArrayList::new();
 		let r0 = 'try0: {
 			match self.get_super_class() {
 				Err(e) => break 'try0 Err(e),
@@ -152,7 +152,7 @@ impl JavassistTypeDeclarationAdapter {
 	}
 
 	pub fn get_declared_fields(&self) -> java::util::List {
-		let fields: List<ResolvedFieldDeclaration> = ArrayList::new();
+		let fields: List = ArrayList::new();
 		// First consider fields declared on this class
 		for field in self.ct_class.get_declared_fields() {
 			fields.add(JavassistFieldDeclaration::new(field, self.type_solver));
@@ -201,7 +201,7 @@ impl JavassistTypeDeclarationAdapter {
 	fn get_annotation_type(&self, annotation: &java::lang::Object) -> java::lang::String {
 		let mut type_name: String = null;
 		let r0 = 'try0: {
-			let annotation_class: Class<?> = Proxy::getInvocationHandler(annotation).invoke(annotation, self.JDK_ANNOTATION_TYPE_METHOD, null) as Class<?>;
+			let annotation_class: Class = Proxy::getInvocationHandler(annotation).invoke(annotation, self.JDK_ANNOTATION_TYPE_METHOD, null) as Class;
 			type_name = annotation_class.getTypeName();
 			break 'try0 Ok(());
 		};

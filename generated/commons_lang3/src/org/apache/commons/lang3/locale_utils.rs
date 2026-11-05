@@ -170,7 +170,7 @@ impl LocaleUtils {
 	/// @param defaultLocale the default locale to use if no other is found.
 	/// @return the unmodifiable list of Locale objects, 0 being locale, not null.
 	pub fn locale_lookup_list(locale: &java::util::Locale, default_locale: &java::util::Locale) -> java::util::List {
-		/* final */ let list: List<Locale> = ArrayList::new(4);
+		/* final */ let list: List = ArrayList::new(4);
 		if locale != null {
 			list.add(locale);
 			if !crate::org::apache::commons::lang3::locale_utils::LocaleUtils::has_variant(locale) {

@@ -198,7 +198,7 @@ impl crate::com::github::javaparser::ast::node::Node for VariableDeclarator {
 	/// around inside the Node
 	/// @return all Comments within the node as a list
 	fn get_all_contained_comments(&self) -> java::util::List {
-		let comments: List<Comment> = LinkedList::new(self.base.orphan_comments);
+		let comments: List = LinkedList::new(self.base.orphan_comments);
 		for child in self.get_child_nodes() {
 			child.get_comment().ifPresent(comments::add);
 			comments.addAll(&child.get_all_contained_comments());
@@ -215,7 +215,7 @@ impl crate::com::github::javaparser::ast::node::Node for VariableDeclarator {
 		self.base.observers.forEach(|o| o.parent_change(self, self.base.parent_node, new_parent_node));
 		// remove from old parent, if any
 		if self.base.parent_node != null {
-			/* final */ let parent_child_nodes: ArrayList<Node> = self.base.parent_node.childNodes;
+			/* final */ let parent_child_nodes: ArrayList = self.base.parent_node.childNodes;
 			for i in 0..parent_child_nodes.size() {
 				if parent_child_nodes.get(i) == self {
 					parent_child_nodes.remove(i);
@@ -240,7 +240,7 @@ impl crate::com::github::javaparser::ast::node::Node for VariableDeclarator {
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
 	fn get_child_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List {
-		let nodes: List<N> = ArrayList::new();
+		let nodes: List = ArrayList::new();
 		for child in self.get_child_nodes() {
 			if clazz.isInstance(child) {
 				nodes.add(&clazz.cast(child));
@@ -527,19 +527,19 @@ impl crate::com::github::javaparser::ast::node::Node for VariableDeclarator {
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
 	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
-		/* final */ let found: List<T> = ArrayList::new();
+		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
 	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
-		/* final */ let found: List<T> = ArrayList::new();
+		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
 	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
-		/* final */ let found: List<T> = ArrayList::new();
+		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
 	}
@@ -548,7 +548,7 @@ impl crate::com::github::javaparser::ast::node::Node for VariableDeclarator {
 	/// most general findFirst method. All other findFirst methods are based on this.
 	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
-			/* final */ let result: Optional<T> = consumer.apply(node);
+			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
 				return result;
 			}
@@ -560,7 +560,7 @@ impl crate::com::github::javaparser::ast::node::Node for VariableDeclarator {
 	/// most general findFirst method. All other findFirst methods are based on this.
 	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
-			/* final */ let result: Optional<T> = consumer.apply(node);
+			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
 				return result;
 			}
@@ -572,7 +572,7 @@ impl crate::com::github::javaparser::ast::node::Node for VariableDeclarator {
 	/// most general findFirst method. All other findFirst methods are based on this.
 	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
-			/* final */ let result: Optional<T> = consumer.apply(node);
+			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
 				return result;
 			}
@@ -593,7 +593,7 @@ impl crate::com::github::javaparser::ast::node::Node for VariableDeclarator {
 			return Optional::empty();
 		}
 		for child in self.get_child_nodes() {
-			let found: Optional<Node> = child.find_by_range(range);
+			let found: Optional = child.find_by_range(range);
 			if found.isPresent() {
 				return found;
 			}
@@ -744,8 +744,8 @@ impl Anon {
 			if vd.get_parent_node().isPresent() && java::lang::instance_of::<NodeWithVariables>(vd.get_parent_node().get()) {
 				let node_with_variables: NodeWithVariables<?> = vd.get_parent_node().get() as NodeWithVariables<?>;
 				// We calculate the value the property will assume after the change will be completed
-				let current_max_common_type: Optional<Type> = node_with_variables.get_maximum_common_type();
-				let types: List<Type> = LinkedList::new();
+				let current_max_common_type: Optional = node_with_variables.get_maximum_common_type();
+				let types: List = LinkedList::new();
 				let index: i32 = node_with_variables.get_variables().index_of(vd);
 				for i in 0..node_with_variables.get_variables().size() {
 					if i == index {
@@ -754,7 +754,7 @@ impl Anon {
 						types.add(&node_with_variables.get_variable(i).get_type());
 					}
 				}
-				let new_max_common_type: Optional<Type> = NodeWithVariables::calculate_maximum_common_type(types);
+				let new_max_common_type: Optional = NodeWithVariables::calculate_maximum_common_type(types);
 				(node_with_variables as Node).notify_property_change(ObservableProperty::MAXIMUM_COMMON_TYPE, &current_max_common_type.orElse(null), &new_max_common_type.orElse(null));
 			}
 		}

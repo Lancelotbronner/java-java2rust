@@ -162,7 +162,7 @@ impl Streams {
 	}
 
 	fn instances_of<E>(clazz: &java::lang::Class, stream: &java::util::stream::Stream) -> java::util::stream::Stream {
-		return crate::org::apache::commons::lang3::stream::streams::Streams::of(stream).filter(clazz::isInstance) as Stream<E>;
+		return crate::org::apache::commons::lang3::stream::streams::Streams::of(stream).filter(clazz::isInstance) as Stream;
 	}
 
 	/// Streams the non-null elements of a collection.

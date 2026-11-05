@@ -459,7 +459,7 @@ impl DurationFormatUtils {
 	/// @param format  the format to parse, not null
 	/// @return array of Token[]
 	fn lexx(format: &java::lang::String) -> &[crate::org::apache::commons::lang3::time::duration_format_utils::Token] {
-		/* final */ let list: ArrayList<Token> = ArrayList::new(&format.length());
+		/* final */ let list: ArrayList = ArrayList::new(&format.length());
 		let mut in_literal: bool = false;
 		// Although the buffer is stored in a Token, the Tokens are only
 		// used internally, so cannot be accessed by other threads

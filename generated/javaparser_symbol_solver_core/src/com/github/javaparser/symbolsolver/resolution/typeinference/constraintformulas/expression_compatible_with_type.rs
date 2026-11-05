@@ -95,7 +95,7 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 					return ReductionResult::false_result();
 				}
 				//     - Otherwise, the constraint reduces to all of the following constraint formulas:
-				let constraints: List<ConstraintFormula> = LinkedList::new();
+				let constraints: List = LinkedList::new();
 				//       - If the lambda parameters have explicitly declared types F1, ..., Fn and the function type
 				//         has parameter types G1, ..., Gn, then i) for all i (1 ≤ i ≤ n), ‹Fi = Gi›, and ii) ‹T' <: T›.
 				let has_explicitly_declared_types: bool = lambda_expr.get_parameters().stream().anyMatch(|p| !(p.get_type().is_unknown_type()));
@@ -106,7 +106,7 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 					let R: ResolvedType = target_function_type.get_return_type();
 					if TypeHelper::is_proper_type(R)? {
 						if lambda_expr.get_body().is_block_stmt() {
-							let result_expressions: List<Expression> = self.get_result_expressions(&lambda_expr.get_body().as_block_stmt()?)?;
+							let result_expressions: List = self.get_result_expressions(&lambda_expr.get_body().as_block_stmt()?)?;
 							for e in result_expressions {
 								if !self.is_compatible_in_assignment_context(e, R, self.type_solver) {
 									return ReductionResult::false_result();
@@ -155,7 +155,7 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 			if !ControlFlowLogic::get_instance().can_complete_normally(statement) {
 				return true;
 			}
-			let return_stmts: List<ReturnStmt> = statement.find_all(java::lang::class_of::<ReturnStmt>())?;
+			let return_stmts: List = statement.find_all(java::lang::class_of::<ReturnStmt>())?;
 			return return_stmts.stream().allMatch(|r| r.get_expression().isPresent());
 		}
 		return false;
@@ -185,8 +185,8 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 	fn to_string(&self) -> java::lang::String { "ExpressionCompatibleWithType{" + "typeSolver=" + self.type_solver + ", expression=" + self.expression + ", T=" + self.T + '}' }
 	fn replace_type_variables_with_inference_variables(&self, method_type: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::method_type::MethodType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::method_type::MethodType {
 		// Find all type variable
-		let correspondences: Map<ResolvedTypeVariable, InferenceVariable> = HashMap::new();
-		let new_formal_argument_types: List<ResolvedType> = LinkedList::new();
+		let correspondences: Map = HashMap::new();
+		let new_formal_argument_types: List = LinkedList::new();
 		for formal_arg in method_type.get_formal_argument_types() {
 			new_formal_argument_types.add(&self.replace_type_variables_with_inference_variables(formal_arg, correspondences)?);
 		}
@@ -195,8 +195,8 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 	}
 	fn replace_type_variables_with_inference_variables(&self, method_type: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::method_type::MethodType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::method_type::MethodType {
 		// Find all type variable
-		let correspondences: Map<ResolvedTypeVariable, InferenceVariable> = HashMap::new();
-		let new_formal_argument_types: List<ResolvedType> = LinkedList::new();
+		let correspondences: Map = HashMap::new();
+		let new_formal_argument_types: List = LinkedList::new();
 		for formal_arg in method_type.get_formal_argument_types() {
 			new_formal_argument_types.add(&self.replace_type_variables_with_inference_variables(formal_arg, correspondences)?);
 		}

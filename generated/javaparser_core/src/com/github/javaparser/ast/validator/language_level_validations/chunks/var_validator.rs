@@ -27,7 +27,7 @@ impl VarValidator {
 		}
 		// All allowed locations are within a VariableDeclaration inside a VariableDeclarationExpr inside something
 		// else.
-		let variable_declarator: Optional<VariableDeclarator> = node.find_ancestor(java::lang::class_of::<VariableDeclarator>());
+		let variable_declarator: Optional = node.find_ancestor(java::lang::class_of::<VariableDeclarator>());
 		if !variable_declarator.isPresent() {
 			// Java 11's var in lambda's
 			if self.var_allowed_in_lambda_parameters {
@@ -43,7 +43,7 @@ impl VarValidator {
 			if vd.get_type().is_array_type() {
 				reporter.report(vd, "\"var\" cannot have extra array brackets.");
 			}
-			let variable_declaration_expr: Optional<Node> = vd.get_parent_node();
+			let variable_declaration_expr: Optional = vd.get_parent_node();
 			if !variable_declaration_expr.isPresent() {
 				self.report_illegal_position(node, reporter);
 				return;
@@ -57,7 +57,7 @@ impl VarValidator {
 				if vde.get_variables().size() > 1 {
 					reporter.report(vde, "\"var\" only takes a single variable.");
 				}
-				let container: Optional<Node> = vde_node.get_parent_node();
+				let container: Optional = vde_node.get_parent_node();
 				if !container.isPresent() {
 					self.report_illegal_position(node, reporter);
 					return;

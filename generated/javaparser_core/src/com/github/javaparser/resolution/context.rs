@@ -33,7 +33,7 @@ pub trait Context {
 	}
 
 	fn solve_generic_type_in_parent_context(&self, name: &java::lang::String) -> java::util::Optional {
-		let optional_parent_context: Optional<Context> = self.get_parent();
+		let optional_parent_context: Optional = self.get_parent();
 		if !optional_parent_context.isPresent() {
 			return Optional::empty();
 		}
@@ -87,7 +87,7 @@ pub trait Context {
 	/// @param typeArguments The list of expected type arguments.
 	/// @return The declaration associated with the given type name.
 	fn solve_type_in_parent_context(&self, name: &java::lang::String, type_arguments: &java::util::List) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let optional_parent_context: Optional<Context> = self.get_parent();
+		let optional_parent_context: Optional = self.get_parent();
 		if !optional_parent_context.isPresent() {
 			return SymbolReference::unsolved();
 		}
@@ -105,7 +105,7 @@ pub trait Context {
 	}
 
 	fn solve_symbol_in_parent_context(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let optional_parent_context: Optional<Context> = self.get_parent();
+		let optional_parent_context: Optional = self.get_parent();
 		if !optional_parent_context.isPresent() {
 			return SymbolReference::unsolved();
 		}
@@ -196,7 +196,7 @@ pub trait Context {
 		// First check if the variable is directly declared within this context.
 		let wrapped_node: Node = self.get_wrapped_node();
 		let parent_context: Context = self.get_parent().get();
-		let local_resolution_results: Optional<VariableDeclarator> = parent_context.local_variables_exposed_to_child(wrapped_node).stream().filter(|vd| vd.get_name_as_string().equals(name)).findFirst();
+		let local_resolution_results: Optional = parent_context.local_variables_exposed_to_child(wrapped_node).stream().filter(|vd| vd.get_name_as_string().equals(name)).findFirst();
 		if local_resolution_results.isPresent() {
 			return local_resolution_results;
 		}
@@ -211,7 +211,7 @@ pub trait Context {
 		// First check if the parameter is directly declared within this context.
 		let wrapped_node: Node = self.get_wrapped_node();
 		let parent_context: Context = self.get_parent().get();
-		let local_resolution_results: Optional<Parameter> = parent_context.parameters_exposed_to_child(wrapped_node).stream().filter(|vd| vd.get_name_as_string().equals(name)).findFirst();
+		let local_resolution_results: Optional = parent_context.parameters_exposed_to_child(wrapped_node).stream().filter(|vd| vd.get_name_as_string().equals(name)).findFirst();
 		if local_resolution_results.isPresent() {
 			return local_resolution_results;
 		}
@@ -245,7 +245,7 @@ pub trait Context {
 		// FIXME: If there are multiple patterns, throw an error?
 		// First check if the pattern is directly declared within this context.
 		let wrapped_node: Node = self.get_wrapped_node();
-		let local_resolution_results: Optional<TypePatternExpr> = parent_context.type_pattern_exprs_exposed_to_child(wrapped_node).stream().filter(|vd| vd.get_name_as_string().equals(name)).findFirst();
+		let local_resolution_results: Optional = parent_context.type_pattern_exprs_exposed_to_child(wrapped_node).stream().filter(|vd| vd.get_name_as_string().equals(name)).findFirst();
 		if local_resolution_results.isPresent() {
 			return local_resolution_results;
 		}
@@ -260,7 +260,7 @@ pub trait Context {
 		let parent_context: Context = self.get_parent().get();
 		// First check if the parameter is directly declared within this context.
 		let wrapped_node: Node = self.get_wrapped_node();
-		let local_resolution_results: Optional<ResolvedFieldDeclaration> = parent_context.fields_exposed_to_child(wrapped_node).stream().filter(|vd| vd.get_name().equals(name)).findFirst();
+		let local_resolution_results: Optional = parent_context.fields_exposed_to_child(wrapped_node).stream().filter(|vd| vd.get_name().equals(name)).findFirst();
 		if local_resolution_results.isPresent() {
 			return local_resolution_results;
 		}
@@ -282,7 +282,7 @@ pub trait Context {
 	}
 
 	fn solve_method_in_parent_context(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let optional_parent_context: Optional<Context> = self.get_parent();
+		let optional_parent_context: Optional = self.get_parent();
 		if !optional_parent_context.isPresent() {
 			return SymbolReference::unsolved();
 		}

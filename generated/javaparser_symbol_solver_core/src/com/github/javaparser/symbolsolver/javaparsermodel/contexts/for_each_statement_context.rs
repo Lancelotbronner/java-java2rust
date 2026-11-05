@@ -64,15 +64,15 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 	// before to call this method verify the node has a scope
 	fn get_scope(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::ast::node::Node { (node as NodeWithOptionalScope).get_scope().get() as Node }
 	fn solve_symbol_in_parent_context(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let optional_parent_context: Optional<Context> = self.get_parent()?;
+		let optional_parent_context: Optional = self.get_parent()?;
 		if !optional_parent_context.isPresent() {
 			return SymbolReference::unsolved();
 		}
 		// First check if there are any pattern expressions available to this node.
 		let parent_context: Context = optional_parent_context.get();
 		if java::lang::instance_of::<BinaryExprContext>(parent_context) || java::lang::instance_of::<IfStatementContext>(parent_context) || java::lang::instance_of::<SwitchEntryContext>(parent_context) {
-			let type_pattern_exprs: List<TypePatternExpr> = parent_context.type_pattern_exprs_exposed_to_child(&self.get_wrapped_node());
-			let local_resolution_results: List<TypePatternExpr> = type_pattern_exprs.stream().filter(|vd| vd.get_name_as_string().equals(name)).collect(&Collectors::toList());
+			let type_pattern_exprs: List = parent_context.type_pattern_exprs_exposed_to_child(&self.get_wrapped_node());
+			let local_resolution_results: List = type_pattern_exprs.stream().filter(|vd| vd.get_name_as_string().equals(name)).collect(&Collectors::toList());
 			match local_resolution_results.size() {
 				0 => parent_context.solve_symbol(name),
 				1 => {
@@ -128,7 +128,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 				return java::util::Collections::singletonList(&self.base.base.type_solver.get_solved_java_lang_object()?);
 			}
 			if type_of_scope.is_type_variable() {
-				let result: Collection<ResolvedReferenceTypeDeclaration> = ArrayList::new();
+				let result: Collection = ArrayList::new();
 				for bound in type_of_scope.as_type_parameter()?.get_bounds() {
 					// TODO: Figure out if it is appropriate to remove the orElseThrow() -- if so, how...
 					result.add(&bound.get_type().as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
@@ -152,7 +152,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 					// The best we can do is use the type variable's explicit upper bounds;
 					// if the variable is unconstrained (declared as plain `T`), we fall back
 					// to Object, which is Java's implicit upper bound for all type parameters.
-					let result: Collection<ResolvedReferenceTypeDeclaration> = ArrayList::new();
+					let result: Collection = ArrayList::new();
 					for bound in r#type.as_type_parameter()?.get_bounds() {
 						result.add(&bound.get_type().as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
 					}
@@ -181,7 +181,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 						// variable (outer context inference did not fully concretize T).
 						// Apply the same upper-bound / Object fallback as the plain
 						// type-variable case above.
-						let result: Collection<ResolvedReferenceTypeDeclaration> = ArrayList::new();
+						let result: Collection = ArrayList::new();
 						for bound in bounded.as_type_parameter()?.get_bounds() {
 							result.add(&bound.get_type().as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
 						}
@@ -229,8 +229,8 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 	/// @param patternExpr the root of the pattern tree to traverse
 	/// @return all type pattern expressions discovered in the tree
 	fn type_pattern_exprs_discovered_in_pattern(&self, pattern_expr: &javaparser_core::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr) -> java::util::List {
-		let discovered_type_patterns: List<TypePatternExpr> = ArrayList::new();
-		let patterns_to_check: Queue<ComponentPatternExpr> = ArrayDeque::new();
+		let discovered_type_patterns: List = ArrayList::new();
+		let patterns_to_check: Queue = ArrayDeque::new();
 		patterns_to_check.add(pattern_expr);
 		while !patterns_to_check.isEmpty() {
 			let pattern_to_check: ComponentPatternExpr = patterns_to_check.remove();
@@ -248,7 +248,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 	}
 	fn find_exposed_pattern_in_parent_context(&self, parent: &javaparser_core::com::github::javaparser::ast::node::Node, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let context: Context = JavaParserFactory::get_context(parent, self.base.base.type_solver)?;
-		let pattern_variables_exposed_to_wrapped_node: List<TypePatternExpr> = context.type_pattern_exprs_exposed_to_child(self.base.base.wrapped_node);
+		let pattern_variables_exposed_to_wrapped_node: List = context.type_pattern_exprs_exposed_to_child(self.base.base.wrapped_node);
 		for type_pattern_expr in pattern_variables_exposed_to_wrapped_node {
 			if type_pattern_expr.get_name_as_string().equals(name) {
 				return SymbolReference::solved(&JavaParserSymbolDeclaration::pattern_var(type_pattern_expr, self.base.base.type_solver));
@@ -270,7 +270,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::st
 	fn solve_symbol_as_value(&self, name: &java::lang::String) -> java::util::Optional {
 		// if we're in a multiple Variable declaration line (for ex: double a=0, b=a;)
 		let mut symbol_declarator: SymbolDeclarator = JavaParserFactory::get_symbol_declarator(self.base.base.wrapped_node, self.base.base.type_solver)?;
-		let mut symbol_reference: Optional<Value> = self.solve_with_as_value(symbol_declarator, name);
+		let mut symbol_reference: Optional = self.solve_with_as_value(symbol_declarator, name);
 		if symbol_reference.isPresent() {
 			return symbol_reference;
 		}
@@ -279,7 +279,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::st
 			return Optional::empty();
 		}
 		let parent_context: Context = self.get_parent()?.get();
-		let optional_parent_node: Optional<Node> = self.base.base.wrapped_node.get_parent_node();
+		let optional_parent_node: Optional = self.base.base.wrapped_node.get_parent_node();
 		if !optional_parent_node.isPresent() {
 			return Optional::empty();
 		}

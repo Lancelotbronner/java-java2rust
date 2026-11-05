@@ -31,7 +31,7 @@ pub trait NodeWithModifiers<N: crate::com::github::javaparser::ast::node::Node> 
 	}
 
 	fn remove_modifier(&self, modifiers_to_remove: &[Keyword]) -> N {
-		let modifiers_to_remove_as_list: List<Keyword> = Arrays::asList(modifiers_to_remove);
+		let modifiers_to_remove_as_list: List = Arrays::asList(modifiers_to_remove);
 		let remaining: NodeList<Modifier> = self.get_modifiers().stream().filter(|existing_modifier| !modifiers_to_remove_as_list.contains(&existing_modifier.get_keyword())).collect(&crate::com::github::javaparser::ast::node_list::NodeList::to_node_list());
 		self.set_modifiers(remaining);
 		return self as N;

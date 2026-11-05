@@ -99,7 +99,7 @@ impl DifferenceElementCalculator {
 
 	/// Find the positions of all the given children.
 	fn find_children_positions(&self, calculated_syntax_model: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> java::util::List {
-		let positions: List<ChildPositionInfo> = ArrayList::new();
+		let positions: List = ArrayList::new();
 		for i in 0..calculated_syntax_model.elements.size() {
 			let element: CsmElement = calculated_syntax_model.elements.get(i);
 			if java::lang::instance_of::<CsmChild>(element) {
@@ -123,11 +123,11 @@ impl DifferenceElementCalculator {
 		//
 		// We would calculate the Difference between "qwerty" and "qwer" then we know the A is kept, and then we
 		// would calculate the difference between "uiop" and "uiop"
-		let children_in_original: List<ChildPositionInfo> = self.find_children_positions(original);
-		let children_in_after: List<ChildPositionInfo> = self.find_children_positions(after);
-		let common_children: List<ChildPositionInfo> = ArrayList::new(children_in_original);
+		let children_in_original: List = self.find_children_positions(original);
+		let children_in_after: List = self.find_children_positions(after);
+		let common_children: List = ArrayList::new(children_in_original);
 		common_children.retainAll(children_in_after);
-		let elements: List<DifferenceElement> = LinkedList::new();
+		let elements: List = LinkedList::new();
 		let mut original_index: i32 = 0;
 		let mut after_index: i32 = 0;
 		let mut common_children_index: i32 = 0;
@@ -207,14 +207,14 @@ impl DifferenceElementCalculator {
 		if self.cache.containsKey(key) {
 			return self.cache.get(key);
 		}
-		let result: List<DifferenceElement> = self.calculate_impl2(original, after);
+		let result: List = self.calculate_impl2(original, after);
 		self.cache.put(key, result);
 		return result;
 	}
 
 	fn calculate_impl2(&self, original: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel, after: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> java::util::List {
 		// This list will hold the final differences between the two models.
-		let elements: List<DifferenceElement> = LinkedList::new();
+		let elements: List = LinkedList::new();
 		// Pointers to traverse both sequences (before and after).
 		let mut original_index: i32 = 0;
 		let mut after_index: i32 = 0;
@@ -256,10 +256,10 @@ impl DifferenceElementCalculator {
 				} else {
 					// We can try to remove the element or add it and look which one leads to the lower difference
 					// Try hypothesis A: treat "nextAfter" as an addition
-					let adding_elements: List<DifferenceElement> = self.calculate(&original.from(original_index), &after.from(after_index + 1));
+					let adding_elements: List = self.calculate(&original.from(original_index), &after.from(after_index + 1));
 					let cost_adding_elements: i64 = self.cost(adding_elements);
 					// Try hypothesis B: treat "nextOriginal" as a removal
-					let mut removing_elements: List<DifferenceElement> = null;
+					let mut removing_elements: List = null;
 					if cost_adding_elements > 0 {
 						removing_elements = self.calculate(&original.from(original_index + 1), &after.from(after_index));
 					}

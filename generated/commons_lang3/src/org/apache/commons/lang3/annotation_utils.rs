@@ -119,8 +119,8 @@ impl AnnotationUtils {
 		if a1 == null || a2 == null {
 			return false;
 		}
-		/* final */ let type1: Class<? extends Annotation> = a1.annotationType();
-		/* final */ let type2: Class<? extends Annotation> = a2.annotationType();
+		/* final */ let type1: Class = a1.annotationType();
+		/* final */ let type2: Class = a2.annotationType();
 		Validate::not_null(type1, "Annotation %s with null annotationType()", a1);
 		Validate::not_null(type2, "Annotation %s with null annotationType()", a2);
 		if !type1.equals(type2) {
@@ -161,7 +161,7 @@ impl AnnotationUtils {
 	/// {@code null}
 	pub fn hash_code(a: &java::lang::annotation::Annotation) -> i32 {
 		let mut result: i32 = 0;
-		/* final */ let r#type: Class<? extends Annotation> = a.annotationType();
+		/* final */ let r#type: Class = a.annotationType();
 		for /* final */ m in r#type.getDeclaredMethods() {
 			let r0 = 'try0: {
 				/* final */ let value: Object = m.invoke(a);

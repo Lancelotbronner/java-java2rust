@@ -557,7 +557,7 @@ impl ArrayUtils {
 	/// may be removed in a future release. Please note the handling of {@code null} input arrays differs
 	/// in the new method: inserting {@code X} into a {@code null} array results in {@code null} not {@code X}.
 	pub fn add<T>(array: &[T], index: i32, element: T) -> &[T] {
-		/* final */ let mut clazz: Class<T>;
+		/* final */ let mut clazz: Class;
 		if array != null {
 			clazz = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
 		} else if element != null {
@@ -596,7 +596,7 @@ impl ArrayUtils {
 	/// @throws IllegalArgumentException if both arguments are null
 	/// @since 2.1
 	pub fn add<T>(array: &[T], element: T) -> &[T] {
-		/* final */ let mut r#type: Class<?>;
+		/* final */ let mut r#type: Class;
 		if array != null {
 			r#type = array.getClass().getComponentType();
 		} else if element != null {
@@ -871,7 +871,7 @@ impl ArrayUtils {
 		if array2 == null {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array1);
 		}
-		/* final */ let type1: Class<T> = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array1);
+		/* final */ let type1: Class = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array1);
 		/* final */ let joined_array: [T; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::arraycopy(array1, 0, 0, array1.length, || crate::org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(type1, array1.length + array2.length));
 		let r0 = 'try0: {
 			System::arraycopy(array2, 0, joined_array, array1.length, array2.length);
@@ -884,7 +884,7 @@ impl ArrayUtils {
 	             * We do this here, rather than before the copy because: - it would be a wasted check most of the time - safer, in case check turns out to be too
 	             * strict
 	             */ 
-				/* final */ let type2: Class<?> = array2.getClass().getComponentType();
+				/* final */ let type2: Class = array2.getClass().getComponentType();
 				if !type1.isAssignableFrom(type2) {
 					break 'try0 Err(IllegalArgumentException::new("Cannot store " + type2.getName() + " in an array of " + type1.getName(), ase));
 				}
@@ -940,7 +940,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[i8], element: i8) -> &[i8] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -963,7 +963,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[u16], element: u16) -> &[u16] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -1009,7 +1009,7 @@ impl ArrayUtils {
 	/// the input array (unless null), in which case it will have the same type as the element.
 	/// @since 3.10
 	pub fn add_first(array: &[f32], element: f32) -> &[f32] {
-		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element)? };
+		return if array == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::add(array, element) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::insert(0, array, element) };
 	}
 
 	/// Copies the given array and adds the given element at the beginning of the new array.
@@ -2612,7 +2612,7 @@ impl ArrayUtils {
 		if index < 0 || index > array.length {
 			return Err(IndexOutOfBoundsException::new("Index: " + index + ", Length: " + array.length));
 		}
-		/* final */ let r#type: Class<T> = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
+		/* final */ let r#type: Class = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
 		/* final */ let length: i32 = array.length + values.length;
 		/* final */ let result: [T; _] = crate::org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(r#type, length);
 		System::arraycopy(values, 0, result, index, values.length);
@@ -4947,7 +4947,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[i8], element: i8) -> &[i8] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -5082,7 +5082,7 @@ impl ArrayUtils {
 	/// @since 2.1
 	pub fn remove_element(array: &[i64], element: i64) -> &[i64] {
 		/* final */ let index: i32 = crate::org::apache::commons::lang3::array_utils::ArrayUtils::index_of(array, element);
-		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index)? };
+		return if index == self.INDEX_NOT_FOUND { crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array) } else { crate::org::apache::commons::lang3::array_utils::ArrayUtils::remove(array, index) };
 	}
 
 	/// Removes the first occurrence of the specified element from the
@@ -5169,7 +5169,7 @@ impl ArrayUtils {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
 		// only two possible values here
-		/* final */ let occurrences: HashMap<Boolean, MutableInt> = HashMap::new(2);
+		/* final */ let occurrences: HashMap = HashMap::new(2);
 		for /* final */ v in values {
 			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Boolean::valueOf(v));
 		}
@@ -5215,7 +5215,7 @@ impl ArrayUtils {
 		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
-		/* final */ let occurrences: HashMap<Byte, MutableInt> = HashMap::new(values.length);
+		/* final */ let occurrences: HashMap = HashMap::new(values.length);
 		for /* final */ v in values {
 			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Byte::valueOf(v));
 		}
@@ -5261,7 +5261,7 @@ impl ArrayUtils {
 		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
-		/* final */ let occurrences: HashMap<Character, MutableInt> = HashMap::new(values.length);
+		/* final */ let occurrences: HashMap = HashMap::new(values.length);
 		for /* final */ v in values {
 			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Character::valueOf(v));
 		}
@@ -5307,7 +5307,7 @@ impl ArrayUtils {
 		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
-		/* final */ let occurrences: HashMap<Double, MutableInt> = HashMap::new(values.length);
+		/* final */ let occurrences: HashMap = HashMap::new(values.length);
 		for /* final */ v in values {
 			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Double::valueOf(v));
 		}
@@ -5353,7 +5353,7 @@ impl ArrayUtils {
 		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
-		/* final */ let occurrences: HashMap<Float, MutableInt> = HashMap::new(values.length);
+		/* final */ let occurrences: HashMap = HashMap::new(values.length);
 		for /* final */ v in values {
 			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Float::valueOf(v));
 		}
@@ -5399,7 +5399,7 @@ impl ArrayUtils {
 		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
-		/* final */ let occurrences: HashMap<Integer, MutableInt> = HashMap::new(values.length);
+		/* final */ let occurrences: HashMap = HashMap::new(values.length);
 		for /* final */ v in values {
 			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Integer::valueOf(v));
 		}
@@ -5445,7 +5445,7 @@ impl ArrayUtils {
 		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
-		/* final */ let occurrences: HashMap<Long, MutableInt> = HashMap::new(values.length);
+		/* final */ let occurrences: HashMap = HashMap::new(values.length);
 		for /* final */ v in values {
 			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Long::valueOf(v));
 		}
@@ -5491,7 +5491,7 @@ impl ArrayUtils {
 		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
-		/* final */ let occurrences: HashMap<Short, MutableInt> = HashMap::new(values.length);
+		/* final */ let occurrences: HashMap = HashMap::new(values.length);
 		for /* final */ v in values {
 			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, &Short::valueOf(v));
 		}
@@ -5538,7 +5538,7 @@ impl ArrayUtils {
 		if crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(array) || crate::org::apache::commons::lang3::array_utils::ArrayUtils::is_empty(values) {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::clone(array);
 		}
-		/* final */ let occurrences: HashMap<T, MutableInt> = HashMap::new(values.length);
+		/* final */ let occurrences: HashMap = HashMap::new(values.length);
 		for /* final */ v in values {
 			crate::org::apache::commons::lang3::array_utils::ArrayUtils::increment(occurrences, v);
 		}
@@ -7072,7 +7072,7 @@ impl ArrayUtils {
 		start_index_inclusive = crate::org::apache::commons::lang3::array_utils::ArrayUtils::max0(start_index_inclusive);
 		end_index_exclusive = Math::min(end_index_exclusive, array.length);
 		/* final */ let new_size: i32 = end_index_exclusive - start_index_inclusive;
-		/* final */ let r#type: Class<T> = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
+		/* final */ let r#type: Class = crate::org::apache::commons::lang3::array_utils::ArrayUtils::get_component_type(array);
 		if new_size <= 0 {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::new_instance(r#type, 0);
 		}
@@ -7681,11 +7681,11 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		/* final */ let map: Map<Object, Object> = HashMap::new((array.length * 1.5) as i32);
+		/* final */ let map: Map = HashMap::new((array.length * 1.5) as i32);
 		for i in 0..array.length {
 			/* final */ let object: Object = array[i];
-			if java::lang::instance_of::<Entry<?, ?>>(object) {
-				/* final */ let entry: Entry<?, ?> = object as Entry<?, ?>;
+			if java::lang::instance_of::<Entry>(object) {
+				/* final */ let entry: Entry = object as Entry;
 				map.put(&entry.getKey(), &entry.getValue());
 			} else if java::lang::instance_of::<[Object; _]>(object) {
 				/* final */ let entry: [Object; _] = object as [Object; _];
@@ -8116,8 +8116,8 @@ impl ArrayUtils {
 		if array == null {
 			unimplemented!();
 		}
-		/* final */ let ct: Class<?> = array.getClass().getComponentType();
-		/* final */ let pt: Class<?> = ClassUtils::wrapper_to_primitive(ct);
+		/* final */ let ct: Class = array.getClass().getComponentType();
+		/* final */ let pt: Class = ClassUtils::wrapper_to_primitive(ct);
 		if Boolean::TYPE.equals(pt) {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::to_primitive(array as [Boolean; _]);
 		}

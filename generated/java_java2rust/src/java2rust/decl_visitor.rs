@@ -721,7 +721,7 @@ impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 	/// /// method frame, looking through lambda frames — a closure captures the
 	/// /// enclosing `this`, so writing through it mutates that instance.
 	fn owner(&self) -> crate::java2rust::function_info::FunctionInfo {
-		let frames: ListIterator<FunctionInfo> = self.functions.listIterator(&self.functions.size());
+		let frames: ListIterator = self.functions.listIterator(&self.functions.size());
 		while frames.hasPrevious() {
 			let info: FunctionInfo = frames.previous();
 			if info != null {

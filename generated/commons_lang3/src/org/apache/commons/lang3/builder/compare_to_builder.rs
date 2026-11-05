@@ -172,7 +172,7 @@ impl CompareToBuilder {
 		}
 		Objects::requireNonNull(lhs, "lhs");
 		Objects::requireNonNull(rhs, "rhs");
-		let mut lhs_clazz: Class<?> = lhs.getClass();
+		let mut lhs_clazz: Class = lhs.getClass();
 		if !lhs_clazz.isInstance(rhs) {
 			return Err(ClassCastException::new());
 		}
@@ -685,10 +685,10 @@ impl CompareToBuilder {
 			self.append_array(lhs, rhs, comparator);
 		} else // the simple case, not an array, just test the element
 		if comparator == null {
-			/* final */ let comparable: Comparable<Object> = lhs as Comparable<Object>;
+			/* final */ let comparable: Comparable = lhs as Comparable;
 			self.comparison = comparable.compareTo(rhs);
 		} else {
-			/* final */ let comparator2: Comparator<Object> = comparator as Comparator<Object>;
+			/* final */ let comparator2: Comparator = comparator as Comparator;
 			self.comparison = comparator2.compare(lhs, rhs);
 		}
 		return self;

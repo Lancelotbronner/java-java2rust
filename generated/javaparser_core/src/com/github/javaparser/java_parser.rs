@@ -76,7 +76,7 @@ impl JavaParser {
 	pub fn parse<N>(&mut self, start: &crate::com::github::javaparser::parse_start::ParseStart, provider: &mut crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::parse_result::ParseResult {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(start)?;
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(provider)?;
-		let processors: List<Processor> = self.configuration.get_processors().stream().map(Supplier::get).collect(&java::util::stream::Collectors::toList());
+		let processors: List = self.configuration.get_processors().stream().map(Supplier::get).collect(&java::util::stream::Collectors::toList());
 		for processor in processors {
 			provider = processor.pre_process(provider);
 		}

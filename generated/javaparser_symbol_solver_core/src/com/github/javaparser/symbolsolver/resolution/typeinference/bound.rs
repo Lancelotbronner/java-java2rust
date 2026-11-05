@@ -50,7 +50,7 @@ impl Bound {
 	}
 
 	fn is_proper_lower_bound_for(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> java::util::Optional {
-		let partial: Optional<ProperLowerBound> = self.is_proper_lower_bound();
+		let partial: Optional = self.is_proper_lower_bound();
 		if partial.isPresent() && partial.get().get_inference_variable().equals(inference_variable) {
 			return partial;
 		}
@@ -58,7 +58,7 @@ impl Bound {
 	}
 
 	fn is_proper_upper_bound_for(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> java::util::Optional {
-		let partial: Optional<ProperUpperBound> = self.is_proper_upper_bound();
+		let partial: Optional = self.is_proper_upper_bound();
 		if partial.isPresent() && partial.get().get_inference_variable().equals(inference_variable) {
 			return partial;
 		}

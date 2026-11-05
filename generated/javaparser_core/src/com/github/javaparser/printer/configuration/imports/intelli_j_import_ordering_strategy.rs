@@ -29,7 +29,7 @@ impl IntelliJImportOrderingStrategy {
 			}
 		}
 		if self.sort_imports_alphabetically {
-			let sort_logic: Comparator<ImportDeclaration> = Comparator::comparing(NodeWithName::getNameAsString);
+			let sort_logic: Comparator = Comparator::comparing(NodeWithName::getNameAsString);
 			other_imports.sort(sort_logic);
 			java_imports.sort(sort_logic);
 			static_imports.sort(sort_logic);

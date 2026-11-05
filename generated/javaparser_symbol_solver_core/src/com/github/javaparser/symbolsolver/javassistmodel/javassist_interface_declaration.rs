@@ -66,8 +66,8 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	     * signature (based on method name and qualified parameter types)
 	     */
 	fn get_all_methods(&self) -> java::util::Set {
-		let methods: Set<MethodUsage> = HashSet::new();
-		let methods_signatures: Set<String> = HashSet::new();
+		let methods: Set = HashSet::new();
+		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
 			let method_usage: MethodUsage = MethodUsage::new(method_declaration);
 			methods.add(method_usage);
@@ -77,7 +77,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 			methods_signatures.add(enhanced_signature);
 		}
 		for ancestor in self.get_all_ancestors() {
-			let type_parameters_map: List<Pair<ResolvedTypeParameterDeclaration, ResolvedType>> = ancestor.get_type_parameters_map();
+			let type_parameters_map: List = ancestor.get_type_parameters_map();
 			for mu in ancestor.get_declared_methods() {
 				// replace type parameters to be able to filter away overridden generified methods
 				let mut method_usage: MethodUsage = mu;
@@ -126,10 +126,10 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_int
 		if other.get_qualified_name().equals(&self.get_qualified_name()) {
 			return true;
 		}
-		let o_super_class: Optional<ResolvedReferenceType> = self.javassist_type_declaration_adapter.get_super_class()?;
+		let o_super_class: Optional = self.javassist_type_declaration_adapter.get_super_class()?;
 		if o_super_class.isPresent() {
 			let super_class: ResolvedReferenceType = o_super_class.get();
-			let o_decl: Optional<ResolvedReferenceTypeDeclaration> = super_class.get_type_declaration();
+			let o_decl: Optional = super_class.get_type_declaration();
 			if o_decl.isPresent() && o_decl.get().can_be_assigned_to(other) {
 				return true;
 			}
@@ -185,7 +185,7 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_int
 	        The name of the ReferenceTypeDeclaration could be composed on the internal class and the outer class, e.g. A$B. That's why we search the internal type in the ending part.
 	        In case the name is composed of the internal type only, i.e. f.getName() returns B, it will also works.
 	         */ 
-		let r#type: Optional<ResolvedReferenceTypeDeclaration> = self.internal_types()?.stream().filter(|f| f.get_name().endsWith(name)).findFirst();
+		let r#type: Optional = self.internal_types()?.stream().filter(|f| f.get_name().endsWith(name)).findFirst();
 		return r#type.orElseThrow(|| UnsolvedSymbolException::new("Internal type not found: " + name));
 	}
 	fn has_internal_type(&self, name: &java::lang::String) -> bool { self.internal_types()?.stream().anyMatch(|f| f.get_name().endsWith(name)) }

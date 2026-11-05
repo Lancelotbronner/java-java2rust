@@ -2839,9 +2839,9 @@ impl GeneratedJavaParserBase for GeneratedJavaParser {
 	}
 	/// Throws together a Type, taking care of all the array brackets
 	fn juggle_array_type(&self, partial_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, additional_brackets: &java::util::List) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
-		let partial_parts: Pair<Type, List<ArrayBracketPair>> = crate::com::github::javaparser::ast::r#type::array_type::ArrayType::unwrap_array_types(partial_type);
+		let partial_parts: Pair<Type, List> = crate::com::github::javaparser::ast::r#type::array_type::ArrayType::unwrap_array_types(partial_type);
 		let element_type: Type = partial_parts.a;
-		let left_most_brackets: List<ArrayBracketPair> = partial_parts.b;
+		let left_most_brackets: List = partial_parts.b;
 		return crate::com::github::javaparser::ast::r#type::array_type::ArrayType::wrap_in_array_types(element_type, additional_brackets, left_most_brackets).clone();
 	}
 	/// This is the code from ParseException.initialise, modified to be more horizontal.
@@ -2849,7 +2849,7 @@ impl GeneratedJavaParserBase for GeneratedJavaParser {
 		/* final */ let sb: StringBuilder = StringBuilder::new("Parse error. Found ");
 		/* final */ let expected: StringBuilder = StringBuilder::new();
 		let mut max_expected_token_sequence_length: i32 = 0;
-		let sorted_options: TreeSet<String> = TreeSet::new();
+		let sorted_options: TreeSet = TreeSet::new();
 		for i in 0..exception.expectedTokenSequences.length {
 			if max_expected_token_sequence_length < exception.expectedTokenSequences[i].length {
 				max_expected_token_sequence_length = exception.expectedTokenSequences[i].length;
@@ -2926,8 +2926,8 @@ impl GeneratedJavaParserBase for GeneratedJavaParser {
 		// We also know at this point that at least one body declaration exists, otherwise allMatch would have matched
 		// the empty list.
 		let compact_class: ClassOrInterfaceDeclaration = ClassOrInterfaceDeclaration::new(NodeList<Modifier>::new(), false, "$COMPACT_CLASS");
-		let maybe_starting_range: Optional<TokenRange> = body_declarations.get(0).get_token_range();
-		let maybe_end_range: Optional<TokenRange> = body_declarations.get(body_declarations.size() - 1).get_token_range();
+		let maybe_starting_range: Optional = body_declarations.get(0).get_token_range();
+		let maybe_end_range: Optional = body_declarations.get(body_declarations.size() - 1).get_token_range();
 		if maybe_starting_range.isPresent() && maybe_end_range.isPresent() {
 			let begin: JavaToken = maybe_starting_range.get().get_begin();
 			let end: JavaToken = maybe_end_range.get().get_end();
@@ -5595,7 +5595,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// ArrayInitializer
 	/// }</pre>
 	fn variable_declarator(&mut self, partial_type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		let mut id: Pair<SimpleName, List<ArrayBracketPair>>;
+		let mut id: Pair<SimpleName, List>;
 		let mut init: Expression = null;
 		id = self.variable_declarator_id()?;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
@@ -5642,7 +5642,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		let mut name: SimpleName;
 		let mut begin: JavaToken;
 		let mut array_bracket_pair: ArrayBracketPair;
-		let mut array_bracket_pairs: List<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
+		let mut array_bracket_pairs: List = ArrayList::new(0);
 		name = self.simple_name()?;
 		begin = self.token();
 		'label_17: while true {
@@ -5968,7 +5968,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		let mut name: SimpleName;
 		let mut parameters: Pair<NodeList<Parameter>, ReceiverParameter> = Pair<NodeList<Parameter>, ReceiverParameter>::new(&self.empty_node_list(), null);
 		let mut array_bracket_pair: ArrayBracketPair;
-		let mut array_bracket_pairs: List<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
+		let mut array_bracket_pairs: List = ArrayList::new(0);
 		let mut throws_: NodeList<ReferenceType> = self.empty_node_list();
 		let mut body: BlockStmt = null;
 		let mut annotations: NodeList<AnnotationExpr>;
@@ -6392,7 +6392,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// }</pre>
 	fn inferred_lambda_parameters(&mut self) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut ret: NodeList<Parameter> = null;
-		let mut id: Pair<SimpleName, List<ArrayBracketPair>>;
+		let mut id: Pair<SimpleName, List>;
 		id = self.variable_declarator_id()?;
 		ret = self.add(ret, Parameter::new(&self.range(id.a, id.a), NodeList<Modifier>::new(), &self.empty_node_list(), UnknownType::new(), false, &self.empty_node_list(), id.a));
 		'label_23: while true {
@@ -6430,7 +6430,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		let mut modifier: ModifierHolder;
 		let mut partial_type: Type;
 		let mut is_var_arg: bool = false;
-		let mut id: Pair<SimpleName, List<ArrayBracketPair>>;
+		let mut id: Pair<SimpleName, List>;
 		let mut var_arg_annotations: NodeList<AnnotationExpr> = self.empty_node_list();
 		modifier = self.modifiers()?;
 		partial_type = self.r#type(&self.empty_node_list())?;
@@ -6904,7 +6904,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	fn reference_type(&mut self, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType {
 		let mut r#type: Type;
 		let mut array_bracket_pair: ArrayBracketPair;
-		let mut array_bracket_pairs: List<ArrayBracketPair> = ArrayList<ArrayBracketPair>::new(0);
+		let mut array_bracket_pairs: List = ArrayList::new(0);
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			BOOLEAN => {
 			},
@@ -10441,10 +10441,10 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		let mut expr: Expression = null;
 		let mut array_initializer_expr: ArrayInitializerExpr = null;
 		let mut inits: NodeList<Expression> = self.empty_node_list();
-		let mut accum: List<NodeList<AnnotationExpr>> = ArrayList<NodeList<AnnotationExpr>>::new();
+		let mut accum: List = ArrayList::new();
 		let mut annotations: NodeList<AnnotationExpr> = NodeList<AnnotationExpr>::new();
 		let mut array_creation_level_start: JavaToken = INVALID;
-		let level_ranges: List<TokenRange> = ArrayList<TokenRange>::new();
+		let level_ranges: List = ArrayList::new();
 		'label_47: while true {
 			annotations = self.annotations()?;
 			self.jj_consume_token(LBRACKET)?;
@@ -13183,7 +13183,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		let mut except_modifier: ModifierHolder;
 		let mut exception_type: ReferenceType;
 		let mut exception_types: NodeList<ReferenceType> = self.empty_node_list();
-		let mut except_id: Pair<SimpleName, List<ArrayBracketPair>>;
+		let mut except_id: Pair<SimpleName, List>;
 		let mut begin: JavaToken;
 		let mut catch_begin: JavaToken;
 		let mut types_begin: JavaToken;

@@ -94,7 +94,7 @@ impl CalendarUtils {
 	fn get_month_display_names(&self, style: i32) -> &[java::lang::String] {
 		// Unfortunately standalone month names are not available in DateFormatSymbols,
 		// so we have to extract them.
-		/* final */ let display_names: Map<String, Integer> = self.calendar.getDisplayNames(Calendar::MONTH, style, self.locale);
+		/* final */ let display_names: Map = self.calendar.getDisplayNames(Calendar::MONTH, style, self.locale);
 		if display_names == null {
 			unimplemented!();
 		}

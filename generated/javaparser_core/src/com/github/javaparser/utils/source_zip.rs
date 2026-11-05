@@ -40,7 +40,7 @@ impl SourceZip {
 	/// @throws IOException If an error occurs while trying to parse the given source.
 	pub fn parse(&self) -> java::util::List {
 		Log::info("Parsing zip at \"%s\"", || self.zip_path);
-		let results: List<Pair<Path, ParseResult<CompilationUnit>>> = ArrayList::new();
+		let results: List = ArrayList::new();
 		self.parse(|path, result| results.add(Pair::new(path, result)));
 		return results;
 	}

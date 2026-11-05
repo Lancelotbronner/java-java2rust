@@ -47,7 +47,7 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 	}
 
 	pub fn is_assignable_by(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool {
-		let ancestors_of_other: List<ResolvedReferenceType> = other.get_all_ancestors();
+		let ancestors_of_other: List = other.get_all_ancestors();
 		ancestors_of_other.add(ReferenceTypeImpl::new(other));
 		for ancestor_of_other in ancestors_of_other {
 			if ancestor_of_other.get_qualified_name().equals(&self.get_qualified_name()) {
@@ -128,7 +128,7 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 	}
 
 	pub fn get_fields_for_declared_variables(&self) -> java::util::List {
-		let fields: List<ResolvedFieldDeclaration> = ArrayList::new();
+		let fields: List = ArrayList::new();
 		if self.wrapped_node.get_members() != null {
 			for member in self.wrappedNode.get_members() {
 				if member.is_field_declaration() {
@@ -153,7 +153,7 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 	     * Returns a set of the declared methods on this type
 	     */
 	pub fn get_declared_methods(&self) -> java::util::Set {
-		let methods: Set<ResolvedMethodDeclaration> = HashSet::new();
+		let methods: Set = HashSet::new();
 		for member in self.wrapped_node.get_members() {
 			if java::lang::instance_of::<MethodDeclaration>(member) {
 				methods.add(JavaParserMethodDeclaration::new(member as MethodDeclaration, self.type_solver));
@@ -166,7 +166,7 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 		// Use a special Set implementation that avoids calculating the hashCode of the node,
 		// since this can be very time-consuming for big node trees, and we are sure there are
 		// no duplicates in the members list.
-		let res: Set<ResolvedReferenceTypeDeclaration> = Collections::newSetFromMap(IdentityHashMap::new());
+		let res: Set = Collections::newSetFromMap(IdentityHashMap::new());
 		for member in self.wrappedNode.get_members() {
 			if java::lang::instance_of::<TypeDeclaration>(member) {
 				res.add(&JavaParserFacade::get(self.type_solver).get_type_declaration(member as TypeDeclaration));

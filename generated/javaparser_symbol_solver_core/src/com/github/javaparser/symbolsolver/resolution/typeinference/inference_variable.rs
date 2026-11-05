@@ -14,7 +14,7 @@ pub struct InferenceVariable {
 
 impl InferenceVariable {
 	pub fn instantiate(type_parameter_declarations: &java::util::List) -> java::util::List {
-		let inference_variables: List<InferenceVariable> = LinkedList::new();
+		let inference_variables: List = LinkedList::new();
 		for tp in type_parameter_declarations {
 			inference_variables.add(&InferenceVariable::unnamed(tp));
 		}

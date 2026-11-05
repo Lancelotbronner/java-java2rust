@@ -110,7 +110,7 @@ impl EqualsBuilder {
 	/// @return boolean {@code true} if the registry contains the given object.
 	/// @since 3.0
 	fn is_registered(lhs: &java::lang::Object, rhs: &java::lang::Object) -> bool {
-		/* final */ let registry: Set<Pair<IDKey, IDKey>> = crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
+		/* final */ let registry: Set = crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
 		/* final */ let pair: Pair<IDKey, IDKey> = crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_register_pair(lhs, rhs);
 		/* final */ let swapped_pair: Pair<IDKey, IDKey> = Pair::of(&pair.get_right(), &pair.get_left());
 		return registry != null && (registry.contains(pair) || registry.contains(swapped_pair));
@@ -256,7 +256,7 @@ impl EqualsBuilder {
 	/// @param rhs the other object to unregister
 	/// @since 3.0
 	fn unregister(lhs: &java::lang::Object, rhs: &java::lang::Object) {
-		/* final */ let registry: Set<Pair<IDKey, IDKey>> = crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
+		/* final */ let registry: Set = crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
 		registry.remove(&crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_register_pair(lhs, rhs));
 		if registry.isEmpty() {
 			self.REGISTRY.remove();
@@ -594,7 +594,7 @@ impl EqualsBuilder {
 			self.set_equals(false);
 			return self;
 		}
-		/* final */ let lhs_class: Class<?> = lhs.getClass();
+		/* final */ let lhs_class: Class = lhs.getClass();
 		if lhs_class.isArray() {
 			// factor out array case in order to keep method small enough
 			// to be inlined
@@ -774,9 +774,9 @@ impl EqualsBuilder {
 		// class or in classes between the leaf and root.
 		// If we are not testing transients or a subclass has no ivars,
 		// then a subclass can test equals to a superclass.
-		/* final */ let lhs_class: Class<?> = lhs.getClass();
-		/* final */ let rhs_class: Class<?> = rhs.getClass();
-		let mut test_class: Class<?>;
+		/* final */ let lhs_class: Class = lhs.getClass();
+		/* final */ let rhs_class: Class = rhs.getClass();
+		let mut test_class: Class;
 		if lhs_class.isInstance(rhs) {
 			test_class = lhs_class;
 			if !rhs_class.isInstance(lhs) {

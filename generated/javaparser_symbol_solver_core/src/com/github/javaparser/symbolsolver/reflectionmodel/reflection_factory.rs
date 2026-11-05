@@ -41,7 +41,7 @@ impl ReflectionFactory {
 
 	pub fn type_usage_for(r#type: &java::lang::reflect::Type, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if java::lang::instance_of::<TypeVariable>(r#type) {
-			let tv: TypeVariable<?> = r#type as TypeVariable<?>;
+			let tv: TypeVariable = r#type as TypeVariable;
 			let declared_on_class: bool = java::lang::instance_of::<Type>(tv.getGenericDeclaration());
 			let type_parameter: ResolvedTypeParameterDeclaration = ReflectionTypeParameter::new(tv, declared_on_class, type_solver);
 			return ResolvedTypeVariable::new(type_parameter);
@@ -49,14 +49,14 @@ impl ReflectionFactory {
 		if java::lang::instance_of::<ParameterizedType>(r#type) {
 			let pt: ParameterizedType = r#type as ParameterizedType;
 			let mut raw_type: ResolvedReferenceType = crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_usage_for(&pt.getRawType(), type_solver)?.as_reference_type()?;
-			let actual_types: List<Type> = ArrayList::new();
+			let actual_types: List = ArrayList::new();
 			actual_types.addAll(&Arrays::asList(&pt.getActualTypeArguments()));
 			// we consume the actual types
 			raw_type = raw_type.transform_type_parameters(|tp| crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_usage_for(&actual_types.remove(0), type_solver)?).as_reference_type()?;
 			return raw_type;
 		}
 		if java::lang::instance_of::<Class>(r#type) {
-			let c: Class<?> = r#type as Class<?>;
+			let c: Class = r#type as Class;
 			if c.isPrimitive() {
 				if c.getName().equals(&Void::TYPE.getName()) {
 					return javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType::INSTANCE;

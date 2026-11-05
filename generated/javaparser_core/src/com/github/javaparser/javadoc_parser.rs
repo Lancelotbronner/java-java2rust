@@ -24,9 +24,9 @@ impl JavadocParser {
 	}
 
 	pub fn parse(comment_content: &java::lang::String, is_markdown_comment: bool) -> crate::com::github::javaparser::javadoc::javadoc::Javadoc {
-		let clean_lines: List<String> = crate::com::github::javaparser::javadoc_parser::JavadocParser::clean_lines(&crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(comment_content, LineSeparator::SYSTEM), is_markdown_comment);
+		let clean_lines: List = crate::com::github::javaparser::javadoc_parser::JavadocParser::clean_lines(&crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(comment_content, LineSeparator::SYSTEM), is_markdown_comment);
 		let index_of_first_block_tag: i32 = clean_lines.stream().filter(JavadocParser::isABlockLine).map(cleanLines::indexOf).findFirst().orElse(-1);
-		let mut block_lines: List<String>;
+		let mut block_lines: List;
 		let mut description_text: String;
 		if index_of_first_block_tag == -1 {
 			description_text = crate::com::github::javaparser::javadoc_parser::JavadocParser::trim_right(&String::join(&LineSeparator::SYSTEM.as_raw_string(), clean_lines));
@@ -69,7 +69,7 @@ impl JavadocParser {
 		if lines.length == 0 {
 			return Collections::emptyList();
 		}
-		let mut cleaned_lines: List<String> = Arrays::stream(lines).map(|l| {
+		let mut cleaned_lines: List = Arrays::stream(lines).map(|l| {
 			let asterisk_or_last_md_slash_index: i32 = crate::com::github::javaparser::javadoc_parser::JavadocParser::starts_with_asterisk_or_md_slash(l);
 			if asterisk_or_last_md_slash_index == -1 {
 				return l;

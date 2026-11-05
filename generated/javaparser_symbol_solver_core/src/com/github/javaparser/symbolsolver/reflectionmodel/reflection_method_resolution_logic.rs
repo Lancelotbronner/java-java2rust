@@ -23,8 +23,8 @@ struct ReflectionMethodResolutionLogic;
 
 impl ReflectionMethodResolutionLogic {
 	fn solve_method(name: &java::lang::String, parameter_types: &java::util::List, static_only: bool, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, scope_type: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, clazz: &java::lang::Class) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let methods: List<ResolvedMethodDeclaration> = ArrayList::new();
-		let static_only_check: Predicate<Method> = |m| !static_only || (static_only && Modifier::isStatic(&m.getModifiers()));
+		let methods: List = ArrayList::new();
+		let static_only_check: Predicate = |m| !static_only || (static_only && Modifier::isStatic(&m.getModifiers()));
 		for method in clazz.getMethods() {
 			if method.isBridge() || method.isSynthetic() || !method.getName().equals(name) || !static_only_check.test(method) {
 				continue;
@@ -63,7 +63,7 @@ impl ReflectionMethodResolutionLogic {
 				}
 			}
 		}
-		let methods: List<MethodUsage> = ArrayList::new();
+		let methods: List = ArrayList::new();
 		for method in clazz.getMethods() {
 			if method.getName().equals(name) && !method.isBridge() && !method.isSynthetic() {
 				let method_declaration: ResolvedMethodDeclaration = ReflectionMethodDeclaration::new(method, type_solver);
@@ -71,7 +71,7 @@ impl ReflectionMethodResolutionLogic {
 				methods.add(method_usage);
 			}
 		}
-		let ancestors: List<ResolvedReferenceType> = scope_type.get_ancestors();
+		let ancestors: List = scope_type.get_ancestors();
 		for ancestor in ancestors {
 			if ancestor.get_type_declaration().isPresent() {
 				let ancestor_type_declaration: ResolvedReferenceTypeDeclaration = ancestor.get_type_declaration().get();
@@ -84,7 +84,7 @@ impl ReflectionMethodResolutionLogic {
 			}
 		}
 		if ancestors.isEmpty() {
-			let optional_object_class: Optional<ResolvedReferenceTypeDeclaration> = ReferenceTypeImpl::new(ReflectionClassDeclaration::new(java::lang::class_of::<Object>(), type_solver)).get_type_declaration();
+			let optional_object_class: Optional = ReferenceTypeImpl::new(ReflectionClassDeclaration::new(java::lang::class_of::<Object>(), type_solver)).get_type_declaration();
 			if optional_object_class.isPresent() {
 				let r#ref: SymbolReference<ResolvedMethodDeclaration> = MethodResolutionLogic::solve_method_in_type(&optional_object_class.get(), name, arguments_types)?;
 				if r#ref.is_solved() {
@@ -93,7 +93,7 @@ impl ReflectionMethodResolutionLogic {
 				}
 			}
 		}
-		/* final */ let final_type_parameter_values: List<ResolvedType> = type_parameter_values;
+		/* final */ let final_type_parameter_values: List = type_parameter_values;
 		arguments_types = arguments_types.stream().map(|pt| {
 			let mut i: i32 = 0;
 			for tp in scope_type.get_type_parameters() {

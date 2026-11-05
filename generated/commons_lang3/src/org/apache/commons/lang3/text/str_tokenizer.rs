@@ -259,10 +259,10 @@ impl StrTokenizer {
 		if self.tokens == null {
 			if self.chars == null {
 				// still call tokenize as subclass may do some work
-				/* final */ let split: List<String> = self.tokenize(null, 0, 0);
+				/* final */ let split: List = self.tokenize(null, 0, 0);
 				self.tokens = split.toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
 			} else {
-				/* final */ let split: List<String> = self.tokenize(self.chars, 0, self.chars.length);
+				/* final */ let split: List = self.tokenize(self.chars, 0, self.chars.length);
 				self.tokens = split.toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
 			}
 		}
@@ -353,7 +353,7 @@ impl StrTokenizer {
 	/// @return the tokens as a String array.
 	pub fn get_token_list(&mut self) -> java::util::List {
 		self.check_tokenized();
-		/* final */ let list: List<String> = ArrayList::new(self.tokens.length);
+		/* final */ let list: List = ArrayList::new(self.tokens.length);
 		list.addAll(&Arrays::asList(self.tokens));
 		return list;
 	}
@@ -769,7 +769,7 @@ impl StrTokenizer {
 			return Collections::emptyList();
 		}
 		/* final */ let buf: StrBuilder = StrBuilder::new();
-		/* final */ let token_list: List<String> = ArrayList::new();
+		/* final */ let token_list: List = ArrayList::new();
 		let mut pos: i32 = offset;
 		// loop around the entire buffer
 		while pos >= 0 && pos < count {

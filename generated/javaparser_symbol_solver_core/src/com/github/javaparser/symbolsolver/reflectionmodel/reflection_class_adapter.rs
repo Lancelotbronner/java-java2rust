@@ -36,28 +36,28 @@ impl ReflectionClassAdapter {
 		let super_type: Type = self.clazz.getGenericSuperclass();
 		if java::lang::instance_of::<ParameterizedType>(super_type) {
 			let parameterized_type: ParameterizedType = super_type as ParameterizedType;
-			let type_parameters: List<ResolvedType> = Arrays::stream(&parameterized_type.getActualTypeArguments()).map(|t| ReflectionFactory::type_usage_for(t, self.type_solver)?).collect(&Collectors::toList());
+			let type_parameters: List = Arrays::stream(&parameterized_type.getActualTypeArguments()).map(|t| ReflectionFactory::type_usage_for(t, self.type_solver)?).collect(&Collectors::toList());
 			return Optional::of(ReferenceTypeImpl::new(ReflectionClassDeclaration::new(&self.clazz.getSuperclass(), self.type_solver), type_parameters));
 		}
 		return Optional::of(ReferenceTypeImpl::new(ReflectionClassDeclaration::new(&self.clazz.getSuperclass(), self.type_solver)));
 	}
 
 	pub fn get_interfaces(&self) -> java::util::List {
-		let interfaces: List<ResolvedReferenceType> = ArrayList::new();
+		let interfaces: List = ArrayList::new();
 		for super_interface in self.clazz.getGenericInterfaces() {
 			if java::lang::instance_of::<ParameterizedType>(super_interface) {
 				let parameterized_type: ParameterizedType = super_interface as ParameterizedType;
-				let type_parameters: List<ResolvedType> = Arrays::stream(&parameterized_type.getActualTypeArguments()).map(|t| ReflectionFactory::type_usage_for(t, self.type_solver)?).collect(&Collectors::toList());
-				interfaces.add(ReferenceTypeImpl::new(ReflectionInterfaceDeclaration::new((super_interface as ParameterizedType).getRawType() as Class<?>, self.type_solver), type_parameters));
+				let type_parameters: List = Arrays::stream(&parameterized_type.getActualTypeArguments()).map(|t| ReflectionFactory::type_usage_for(t, self.type_solver)?).collect(&Collectors::toList());
+				interfaces.add(ReferenceTypeImpl::new(ReflectionInterfaceDeclaration::new((super_interface as ParameterizedType).getRawType() as Class, self.type_solver), type_parameters));
 			} else {
-				interfaces.add(ReferenceTypeImpl::new(ReflectionInterfaceDeclaration::new(super_interface as Class<?>, self.type_solver)));
+				interfaces.add(ReferenceTypeImpl::new(ReflectionInterfaceDeclaration::new(super_interface as Class, self.type_solver)));
 			}
 		}
 		return interfaces;
 	}
 
 	pub fn get_ancestors(&self) -> java::util::List {
-		let ancestors: List<ResolvedReferenceType> = LinkedList::new();
+		let ancestors: List = LinkedList::new();
 		if (self.type_declaration.is_class() || self.type_declaration.is_record()) && !java::lang::class_of::<Object>().getCanonicalName().equals(&self.clazz.getCanonicalName()) {
 			if self.get_super_class()?.isPresent() {
 				let super_class: ReferenceTypeImpl = self.get_super_class()?.get();
@@ -107,7 +107,7 @@ impl ReflectionClassAdapter {
 	}
 
 	pub fn get_all_fields(&self) -> java::util::List {
-		let fields: ArrayList<ResolvedFieldDeclaration> = ArrayList::new();
+		let fields: ArrayList = ArrayList::new();
 		// First consider fields declared on this class
 		for field in self.clazz.getDeclaredFields() {
 			fields.add(ReflectionFieldDeclaration::new(field, self.type_solver));
@@ -126,7 +126,7 @@ impl ReflectionClassAdapter {
 	}
 
 	pub fn get_type_parameters(&self) -> java::util::List {
-		let params: List<ResolvedTypeParameterDeclaration> = ArrayList::new();
+		let params: List = ArrayList::new();
 		for tv in self.clazz.getTypeParameters() {
 			params.add(ReflectionTypeParameter::new(tv, true, self.type_solver));
 		}
@@ -176,7 +176,7 @@ impl ReflectionClassAdapter {
 	}
 
 	pub fn container_type(&self) -> java::util::Optional {
-		let declaring_class: Class<?> = self.clazz.getDeclaringClass();
+		let declaring_class: Class = self.clazz.getDeclaringClass();
 		return if declaring_class == null { Optional::empty() } else { Optional::of(&ReflectionFactory::type_declaration_for(declaring_class, self.type_solver)?) };
 	}
 }

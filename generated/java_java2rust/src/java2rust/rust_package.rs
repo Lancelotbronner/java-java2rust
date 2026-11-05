@@ -246,7 +246,7 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 	/// /// Creates and returns a directory new submodule.
 	fn submodule(&self, name: &java::lang::String, visibility: &/* Java */ java2rust::RustVisibility /**/) -> crate::java2rust::rust_package::RustPackage {
 		let module: String = Java2Rust::module_name(name);
-		let existing: Optional<RustPackage> = self.subpackages.stream().filter(|m| Objects::equals(m.name, module)).findFirst();
+		let existing: Optional = self.subpackages.stream().filter(|m| Objects::equals(m.name, module)).findFirst();
 		if existing.isPresent() {
 			return existing.get();
 		}
@@ -334,7 +334,7 @@ impl RustPackage {
 	fn new(name: &java::lang::String, module: &crate::java2rust::rust_package::RustPackage, visibility: &/* Java */ java2rust::RustVisibility /**/, r#crate: &crate::java2rust::rust_jar::RustJar) -> crate::java2rust::rust_package::RustPackage {
 		super(name, module, visibility, null, null, null);
 		self.crate = r#crate;
-		let trunk: List<String> = self.ancestors_without_top().map(RustPackage::use).toList().reversed();
+		let trunk: List = self.ancestors_without_top().map(RustPackage::use).toList().reversed();
 		self.id = StringUtils::join(trunk, ".");
 		// D-PATH: a printed module path is crate-rooted: `ancestors()` keeps the crate
 		// package, whose {@link RustPackage#use} is `crate`, so a nested package no longer
@@ -343,10 +343,10 @@ impl RustPackage {
 		// identifier): the printed segments are escaped as `r#type` — `id` and the file on
 		// disk keep the bare name, since `mod r#type;` reads `type.rs`. The `crate` root
 		// is a path qualifier, not an identifier, so it never escapes.
-		let rooted: List<String> = self.ancestors().map(RustPackage::use).toList().reversed();
-		let printed: List<String> = rooted.stream().map(|s| if s.equals("crate") { s } else { Java2Rust::escape_keyword(s) }).to_list();
+		let rooted: List = self.ancestors().map(RustPackage::use).toList().reversed();
+		let printed: List = rooted.stream().map(|s| if s.equals("crate") { s } else { Java2Rust::escape_keyword(s) }).to_list();
 		self.path = StringUtils::join(printed, "::");
-		let foreign: List<String> = printed.subList(1, &printed.size());
+		let foreign: List = printed.subList(1, &printed.size());
 		let root: String = Java2Rust::escape_keyword(r#crate.name);
 		self.absolute = if foreign.isEmpty() { root } else { "%s::%s".formatted(root, &StringUtils::join(foreign, "::")) };
 	}

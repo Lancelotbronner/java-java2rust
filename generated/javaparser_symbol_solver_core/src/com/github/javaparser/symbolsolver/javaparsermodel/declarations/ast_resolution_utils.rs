@@ -33,7 +33,7 @@ impl AstResolutionUtils {
 		if container == null {
 			return package_name;
 		}
-		let cu: Optional<CompilationUnit> = container.find_compilation_unit();
+		let cu: Optional = container.find_compilation_unit();
 		if cu.isPresent() {
 			package_name = cu.get().get_package_declaration().map(|pd| pd.get_name_as_string()).orElse("");
 		}
@@ -94,7 +94,7 @@ impl AstResolutionUtils {
 	}
 
 	fn get_constructors<N: javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration>(wrapped_node: &javaparser_core::com::github::javaparser::ast::node_types::node_with_members::NodeWithMembers, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, container: N) -> java::util::List {
-		let declared: List<ResolvedConstructorDeclaration> = wrapped_node.get_constructors().stream().map(|c| JavaParserConstructorDeclaration<N>::new(container, c, type_solver)).collect(&Collectors::toList());
+		let declared: List = wrapped_node.get_constructors().stream().map(|c| JavaParserConstructorDeclaration<N>::new(container, c, type_solver)).collect(&Collectors::toList());
 		if declared.isEmpty() {
 			// If there are no constructors insert the default constructor
 			return ImmutableList.of(DefaultConstructorDeclaration<N>::new(container));

@@ -55,8 +55,8 @@ impl Problem {
 }
 
 pub static PROBLEM_BY_BEGIN_POSITION: java::util::Comparator = |a, b| {
-	/* final */ let a_begin: Optional<Position> = a.get_location().flatMap(|l| l.get_begin().get_range().map(|r| r.begin));
-	/* final */ let b_begin: Optional<Position> = b.get_location().flatMap(|l| l.get_begin().get_range().map(|r| r.begin));
+	/* final */ let a_begin: Optional = a.get_location().flatMap(|l| l.get_begin().get_range().map(|r| r.begin));
+	/* final */ let b_begin: Optional = b.get_location().flatMap(|l| l.get_begin().get_range().map(|r| r.begin));
 	if a_begin.isPresent() && b_begin.isPresent() {
 		return a_begin.get().compare_to(&b_begin.get())?;
 	}

@@ -101,11 +101,11 @@ impl ConstructorUtils {
 				return MemberUtils::set_accessible_workaround(&cls.getConstructor(parameter_types));
 			}
 		}
-		let mut result: Constructor<T> = null;
+		let mut result: Constructor = null;
 		/* 
 	         * (1) Class.getConstructors() is documented to return Constructor<T> so as long as the array is not subsequently modified, everything's fine.
 	         */ 
-		/* final */ let ctors: [Constructor<?>; _] = cls.getConstructors();
+		/* final */ let ctors: [Constructor; _] = cls.getConstructors();
 		// return best match:
 		for ctor in ctors {
 			// compare parameters
@@ -116,7 +116,7 @@ impl ConstructorUtils {
 					MemberUtils::set_accessible_workaround(ctor);
 					if result == null || MemberUtils::compare_constructor_fit(ctor, result, parameter_types) < 0 {
 						// temporary variable for annotation, see comment above (1)
-						/* final */ let constructor: Constructor<T> = ctor as Constructor<T>;
+						/* final */ let constructor: Constructor = ctor as Constructor;
 						result = constructor;
 					}
 				}
@@ -186,7 +186,7 @@ impl ConstructorUtils {
 	/// @see Constructor#newInstance
 	pub fn invoke_constructor<T>(cls: &java::lang::Class, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> T {
 		/* final */ let actuals: [Object; _] = ArrayUtils::null_to_empty(args);
-		/* final */ let ctor: Constructor<T> = crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_matching_accessible_constructor(cls, &ArrayUtils::null_to_empty(parameter_types));
+		/* final */ let ctor: Constructor = crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_matching_accessible_constructor(cls, &ArrayUtils::null_to_empty(parameter_types));
 		if ctor == null {
 			return Err(NoSuchMethodException::new("No such accessible constructor on object: " + cls.getName()));
 		}
@@ -253,7 +253,7 @@ impl ConstructorUtils {
 	/// package of the class.
 	/// @see Constructor#newInstance(Object...)
 	pub fn invoke_exact_constructor<T>(cls: &java::lang::Class, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> T {
-		/* final */ let ctor: Constructor<T> = crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_accessible_constructor(cls, &ArrayUtils::null_to_empty(parameter_types));
+		/* final */ let ctor: Constructor = crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils::get_accessible_constructor(cls, &ArrayUtils::null_to_empty(parameter_types));
 		if ctor == null {
 			return Err(NoSuchMethodException::new("No such accessible constructor on object: " + cls.getName()));
 		}
@@ -266,7 +266,7 @@ impl ConstructorUtils {
 	/// @throws SecurityException Thrown if a security manager is present and a caller's class loader is not the same as or an ancestor of the class loader for a
 	/// class and invocation of {@link SecurityManager#checkPackageAccess(String)} denies access to the package of the class.
 	fn is_accessible(r#type: &java::lang::Class) -> bool {
-		let mut cls: Class<?> = r#type;
+		let mut cls: Class = r#type;
 		while cls != null {
 			if !ClassUtils::is_public(cls) {
 				return false;

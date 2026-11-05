@@ -37,7 +37,7 @@ impl TreeVisitor {
 	/// https://en.wikipedia.org/wiki/Breadth-first_search
 	/// @param node the start node, and the first one that is passed to process(node).
 	pub fn visit_breadth_first(&self, node: &crate::com::github::javaparser::ast::node::Node) {
-		/* final */ let queue: Queue<Node> = LinkedList::new();
+		/* final */ let queue: Queue = LinkedList::new();
 		queue.offer(node);
 		while queue.size() > 0 {
 			/* final */ let head: Node = queue.peek();

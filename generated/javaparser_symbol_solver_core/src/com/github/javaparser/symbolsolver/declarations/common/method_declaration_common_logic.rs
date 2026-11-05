@@ -25,7 +25,7 @@ impl MethodDeclarationCommonLogic {
 
 	pub fn resolve_type_variables(&self, context: &javaparser_core::com::github::javaparser::resolution::context::Context, parameter_types: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
 		let mut return_type: ResolvedType = self.replace_type_params(&self.method_declaration.get_return_type(), context);
-		let params: List<ResolvedType> = ArrayList::new();
+		let params: List = ArrayList::new();
 		for i in 0..self.method_declaration.get_number_of_params() {
 			let replaced: ResolvedType = self.replace_type_params(&self.method_declaration.get_param(i).get_type(), context);
 			params.add(replaced);
@@ -55,7 +55,7 @@ impl MethodDeclarationCommonLogic {
 		if r#type.is_type_variable() {
 			let type_parameter: ResolvedTypeParameterDeclaration = r#type.as_type_parameter()?;
 			if type_parameter.declared_on_type() {
-				let type_param: Optional<ResolvedType> = self.type_param_by_name(&type_parameter.get_name(), context);
+				let type_param: Optional = self.type_param_by_name(&type_parameter.get_name(), context);
 				if type_param.isPresent() {
 					r#type = type_param.get();
 				}

@@ -30,7 +30,7 @@ impl FunctionalInterfaceLogic {
 		if !r#type.is_reference_type() {
 			return Optional::empty();
 		}
-		let optional_type_declaration: Optional<ResolvedReferenceTypeDeclaration> = r#type.as_reference_type()?.get_type_declaration();
+		let optional_type_declaration: Optional = r#type.as_reference_type()?.get_type_declaration();
 		if !optional_type_declaration.isPresent() {
 			return Optional::empty();
 		}
@@ -46,12 +46,12 @@ impl FunctionalInterfaceLogic {
 		// We need to find all abstract methods
 		// Remove methods inherited by Object:
 		// Consider the case of Comparator which define equals. It would be considered a functional method.
-		let methods: Set<MethodUsage> = type_declaration.get_all_methods().stream().filter(|m| m.get_declaration().is_abstract()).filter(|m| !crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::is_public_member_of_object(m)).collect(&Collectors::toSet());
+		let methods: Set = type_declaration.get_all_methods().stream().filter(|m| m.get_declaration().is_abstract()).filter(|m| !crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic::is_public_member_of_object(m)).collect(&Collectors::toSet());
 		// see https://docs.oracle.com/javase/specs/jls/se8/html/jls-9.html#jls-9.8
 		if methods.size() == 0 {
 			return Optional::empty();
 		}
-		let iterator: Iterator<MethodUsage> = methods.iterator();
+		let iterator: Iterator = methods.iterator();
 		let mut method_usage: MethodUsage = iterator.next();
 		while iterator.hasNext() {
 			let other_method_usage: MethodUsage = iterator.next();
@@ -69,7 +69,7 @@ impl FunctionalInterfaceLogic {
 
 	pub fn is_functional_interface_type(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
 		if r#type.is_reference_type() {
-			let optional_type_declaration: Optional<ResolvedReferenceTypeDeclaration> = r#type.as_reference_type()?.get_type_declaration();
+			let optional_type_declaration: Optional = r#type.as_reference_type()?.get_type_declaration();
 			if optional_type_declaration.isPresent() && optional_type_declaration.get().has_annotation(self.JAVA_LANG_FUNCTIONAL_INTERFACE) {
 				return true;
 			}

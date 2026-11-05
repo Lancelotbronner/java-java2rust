@@ -62,8 +62,8 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	     * signature (based on method name and qualified parameter types)
 	     */
 	fn get_all_methods(&self) -> java::util::Set {
-		let methods: Set<MethodUsage> = HashSet::new();
-		let methods_signatures: Set<String> = HashSet::new();
+		let methods: Set = HashSet::new();
+		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
 			let method_usage: MethodUsage = MethodUsage::new(method_declaration);
 			methods.add(method_usage);
@@ -73,7 +73,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 			methods_signatures.add(enhanced_signature);
 		}
 		for ancestor in self.get_all_ancestors() {
-			let type_parameters_map: List<Pair<ResolvedTypeParameterDeclaration, ResolvedType>> = ancestor.get_type_parameters_map();
+			let type_parameters_map: List = ancestor.get_type_parameters_map();
 			for mu in ancestor.get_declared_methods() {
 				// replace type parameters to be able to filter away overridden generified methods
 				let mut method_usage: MethodUsage = mu;
@@ -146,7 +146,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		}
 		if java::lang::instance_of::<ConstructorDeclaration>(parent_node) {
 			let jp_constructor_declaration: ConstructorDeclaration = parent_node as ConstructorDeclaration;
-			let jp_type_declaration: Optional<ClassOrInterfaceDeclaration> = jp_constructor_declaration.find_ancestor(java::lang::class_of::<ClassOrInterfaceDeclaration>());
+			let jp_type_declaration: Optional = jp_constructor_declaration.find_ancestor(java::lang::class_of::<ClassOrInterfaceDeclaration>());
 			if jp_type_declaration.isPresent() {
 				let type_declaration: ResolvedReferenceTypeDeclaration = JavaParserFacade::get(self.type_solver).get_type_declaration(&jp_type_declaration.get());
 				if type_declaration.is_class() {

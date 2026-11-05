@@ -17,8 +17,8 @@ pub struct MethodResolutionLogic;
 
 impl MethodResolutionLogic {
 	fn group_variadic_param_values(arguments_types: &java::util::List, start_variadic: i32, variadic_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> java::util::List {
-		let res: List<ResolvedType> = ArrayList::new(&arguments_types.subList(0, start_variadic));
-		let variadic_values: List<ResolvedType> = arguments_types.subList(start_variadic, &arguments_types.size());
+		let res: List = ArrayList::new(&arguments_types.subList(0, start_variadic));
+		let variadic_values: List = arguments_types.subList(start_variadic, &arguments_types.size());
 		if variadic_values.isEmpty() {
 			// TODO if there are no variadic values we should default to the bound of the formal type
 			res.add(variadic_type);
@@ -46,7 +46,7 @@ impl MethodResolutionLogic {
 		if !expected_type.is_reference_type() {
 			return false;
 		}
-		let maybe_functional_interface: Optional<MethodUsage> = FunctionalInterfaceLogic::get_functional_method(expected_type)?;
+		let maybe_functional_interface: Optional = FunctionalInterfaceLogic::get_functional_method(expected_type)?;
 		if maybe_functional_interface.isPresent() {
 			let functional_interface: MethodUsage = maybe_functional_interface.get();
 			// method, the lambda cannot implement that interface.
@@ -125,7 +125,7 @@ impl MethodResolutionLogic {
 		if count_of_needle_arguments_passed_after_grouping != count_of_method_parameters_declared {
 			return false;
 		}
-		let matched_parameters: Map<String, ResolvedType> = HashMap::new();
+		let matched_parameters: Map = HashMap::new();
 		let mut need_for_wild_card_tolerance: bool = false;
 		for i in 0..count_of_method_parameters_declared {
 			let mut expected_declared_type: ResolvedType = method_declaration.get_param(i).get_type();
@@ -146,7 +146,7 @@ impl MethodResolutionLogic {
 				is_assignable_without_substitution = crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_assignable_match_type_parameters(&expected_declared_type.as_reference_type()?, &actual_argument_type.as_reference_type()?, matched_parameters);
 			}
 			if !is_assignable_without_substitution {
-				let type_parameters: List<ResolvedTypeParameterDeclaration> = method_declaration.get_type_parameters();
+				let type_parameters: List = method_declaration.get_type_parameters();
 				type_parameters.addAll(&method_declaration.declaring_type().get_type_parameters());
 				for tp in type_parameters {
 					expected_declared_type = crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::replace_type_param(expected_declared_type, tp, type_solver)?;
@@ -252,7 +252,7 @@ impl MethodResolutionLogic {
 		if actual.get_qualified_name().equals(&expected.get_qualified_name()) {
 			return crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_assignable_match_type_parameters_matching_q_name(expected, actual, matched_parameters)?;
 		} else {
-			let ancestors: List<ResolvedReferenceType> = actual.get_all_ancestors();
+			let ancestors: List = actual.get_all_ancestors();
 			for ancestor in ancestors {
 				if crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_assignable_match_type_parameters_matching_q_name(expected, ancestor, matched_parameters)? {
 					return true;
@@ -342,7 +342,7 @@ impl MethodResolutionLogic {
 	pub fn replace_type_param(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, tp: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, type_solver: &crate::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if r#type.is_type_variable() || r#type.is_wildcard() {
 			if r#type.describe().equals(&tp.get_name()) {
-				let bounds: List<Bound> = tp.get_bounds();
+				let bounds: List = tp.get_bounds();
 				if bounds.size() > 1 {
 					return Err(UnsupportedOperationException::new());
 				}
@@ -443,11 +443,11 @@ impl MethodResolutionLogic {
 			}
 			// Consider type parameters directly on the method declaration, and ALSO on the enclosing type (e.g. a
 			// class)
-			let type_parameters: List<ResolvedTypeParameterDeclaration> = method_usage.get_declaration().get_type_parameters();
+			let type_parameters: List = method_usage.get_declaration().get_type_parameters();
 			type_parameters.addAll(&method_usage.declaring_type().get_type_parameters());
 			let expected_type_without_substitutions: ResolvedType = expected_argument_type;
 			let mut expected_type_with_inference: ResolvedType = expected_argument_type;
-			let derived_values: Map<ResolvedTypeParameterDeclaration, ResolvedType> = HashMap::new();
+			let derived_values: Map = HashMap::new();
 			// For each declared parameter, infer the types that will replace generics (type parameters)
 			for j in 0..count_of_method_usage_arguments_passed {
 				let parameter: ResolvedParameterDeclaration = method_usage.get_declaration().get_param(j);
@@ -591,7 +591,7 @@ impl MethodResolutionLogic {
 			};
 			// Check if actual type is a direct box type for the expected primitive
 			if ResolvedPrimitiveType::is_box_type(actual_ref) {
-				let unboxed: Optional<ResolvedType> = ResolvedPrimitiveType::by_box_type_q_name(&actual_ref.get_qualified_name());
+				let unboxed: Optional = ResolvedPrimitiveType::by_box_type_q_name(&actual_ref.get_qualified_name());
 				return unboxed.isPresent() && unboxed.get().equals(expected_primitive);
 			}
 			// For other reference types, try to see if they can be assigned to the boxed type
@@ -680,12 +680,12 @@ impl MethodResolutionLogic {
 		let declaring_type: ResolvedReferenceType = ReferenceTypeImpl::undetermined_parameters(declaring_type_declaration);
 		// Get the type parameter declarations from the declaring type
 		// For List<E>, this gets the declaration of E
-		let type_params: List<ResolvedTypeParameterDeclaration> = declaring_type_declaration.get_type_parameters();
+		let type_params: List = declaring_type_declaration.get_type_parameters();
 		// Non-generic types (like String, Integer) don't need any substitution
 		if !type_params.isEmpty() {
 			// Get the type variables as ResolvedTypes for substitution
 			// For List<E>, this creates a list containing [E as ResolvedTypeVariable]
-			let type_args: List<ResolvedType> = declaring_type.type_parameters_values();
+			let type_args: List = declaring_type.type_parameters_values();
 			// Verify that we have matching counts of parameters and arguments
 			if type_params.size() == type_args.size() {
 				// Substitute type variables in each method parameter
@@ -769,8 +769,8 @@ impl MethodResolutionLogic {
 		// Need to recursively substitute type variables in all type arguments
 		if r#type.is_reference_type() {
 			let ref_type: ResolvedReferenceType = r#type.as_reference_type()?;
-			let original_type_params: List<ResolvedType> = ref_type.type_parameters_values();
-			let substituted_type_params: List<ResolvedType> = ArrayList::new();
+			let original_type_params: List = ref_type.type_parameters_values();
+			let substituted_type_params: List = ArrayList::new();
 			let mut changed: bool = false;
 			// For example, in Map<K, V>, process both K and V
 			for type_param in original_type_params {
@@ -799,7 +799,7 @@ impl MethodResolutionLogic {
 	/// <p>
 	/// The example above would return a distinct list of persons containing only one person per name.
 	fn distinct_by_key<T>(key_extractor: &java::util::function::Function) -> java::util::function::Predicate {
-		let seen: Set<Object> = ConcurrentHashMap::newKeySet();
+		let seen: Set = ConcurrentHashMap::newKeySet();
 		return |t| seen.add(&key_extractor.apply(t));
 	}
 
@@ -816,14 +816,14 @@ impl MethodResolutionLogic {
 		// Only consider methods with a matching name
 		// Filters out duplicate ResolvedMethodDeclaration by their signature.
 		// Checks if ResolvedMethodDeclaration is applicable to argumentsTypes.
-		let applicable_methods: List<ResolvedMethodDeclaration> = methods.stream().filter(|m| m.get_name().equals(name)).filter(&crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::distinct_by_key(ResolvedMethodDeclaration::getQualifiedSignature)).filter(|m| crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_applicable(m, name, arguments_types, type_solver, wildcard_tolerance)?).collect(&Collectors::toList());
+		let applicable_methods: List = methods.stream().filter(|m| m.get_name().equals(name)).filter(&crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::distinct_by_key(ResolvedMethodDeclaration::getQualifiedSignature)).filter(|m| crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_applicable(m, name, arguments_types, type_solver, wildcard_tolerance)?).collect(&Collectors::toList());
 		// If no applicable methods found, return as unsolved.
 		if applicable_methods.isEmpty() {
 			return SymbolReference::unsolved();
 		}
 		// If there are multiple possible methods found, null arguments can help to eliminate some matches.
 		if applicable_methods.size() > 1 {
-			let null_param_indexes: List<Integer> = ArrayList::new();
+			let null_param_indexes: List = ArrayList::new();
 			for i in 0..arguments_types.size() {
 				if arguments_types.get(i).is_null() {
 					null_param_indexes.add(i);
@@ -837,7 +837,7 @@ impl MethodResolutionLogic {
 				// {@code void get(String str0, String str1, Object ... objects)}
 				// and want to determine the most specific method invoked by this expression
 				// {@code foo.get("", null , new Object());}
-				let remove_candidates: Set<ResolvedMethodDeclaration> = HashSet::new();
+				let remove_candidates: Set = HashSet::new();
 				for null_param_index in null_param_indexes {
 					for meth_decl in applicable_methods {
 						// methDecl.getParam(nullParamIndex).getType().isArray()) {
@@ -1028,7 +1028,7 @@ impl MethodResolutionLogic {
 	}
 
 	pub fn find_most_applicable_usage(methods: &java::util::List, name: &java::lang::String, arguments_types: &java::util::List, type_solver: &crate::com::github::javaparser::resolution::type_solver::TypeSolver) -> java::util::Optional {
-		let applicable_methods: List<MethodUsage> = methods.stream().filter(|m| crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_applicable(m, name, arguments_types, type_solver)?).collect(&Collectors::toList());
+		let applicable_methods: List = methods.stream().filter(|m| crate::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic::is_applicable(m, name, arguments_types, type_solver)?).collect(&Collectors::toList());
 		if applicable_methods.isEmpty() {
 			return Optional::empty();
 		}

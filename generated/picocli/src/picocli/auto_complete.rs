@@ -100,7 +100,7 @@ impl AutoComplete {
 	}
 
 	fn filter<K, T: K>(list: &java::util::List, filter: &crate::picocli::auto_complete::Predicate) -> java::util::List {
-		let result: List<T> = ArrayList<T>::new();
+		let result: List = ArrayList::new();
 		for t in list {
 			if filter.test(t) {
 				result.add(t);
@@ -161,7 +161,7 @@ impl AutoComplete {
 		script_name = crate::picocli::auto_complete::AutoComplete::sanitize_script_name(script_name);
 		let result: StringBuilder = StringBuilder::new();
 		result.append(&java::lang::String::format(self.SCRIPT_HEADER, script_name, crate::picocli::command_line::CommandLine::VERSION));
-		let hierarchy: List<CommandDescriptor> = crate::picocli::auto_complete::AutoComplete::create_hierarchy(script_name, command_line);
+		let hierarchy: List = crate::picocli::auto_complete::AutoComplete::create_hierarchy(script_name, command_line);
 		result.append(&crate::picocli::auto_complete::AutoComplete::generate_entry_point_function(script_name, command_line, hierarchy));
 		for descriptor in hierarchy {
 			// #887 skip hidden subcommands
@@ -175,7 +175,7 @@ impl AutoComplete {
 	}
 
 	fn create_hierarchy(script_name: &java::lang::String, command_line: &crate::picocli::command_line::CommandLine) -> java::util::List {
-		let result: List<CommandDescriptor> = ArrayList<CommandDescriptor>::new();
+		let result: List = ArrayList::new();
 		result.add(CommandDescriptor::new("_picocli_" + script_name, "", "", script_name, command_line));
 		crate::picocli::auto_complete::AutoComplete::create_sub_hierarchy(script_name, "", command_line, result);
 		return result;
@@ -234,7 +234,7 @@ impl AutoComplete {
 
 	fn generate_function_calls_to_arr_contains(buff: &java::lang::StringBuilder, hierarchy: &java::util::List) {
 		buff.append("  # Find the longest sequence of subcommands and call the bash function for that subcommand.\n");
-		let function_calls: List<String> = ArrayList<String>::new();
+		let function_calls: List = ArrayList::new();
 		for descriptor in hierarchy.subList(1, &hierarchy.size()) {
 			// skip top-level command
 			let count: i32 = function_calls.size();
@@ -288,9 +288,9 @@ impl AutoComplete {
 		let command_spec: CommandSpec = command_line.get_command_spec();
 		// Build a list of "flag" options that take no parameters and "arg" options that do take parameters, and subcommands.
 		let flag_option_names: String = crate::picocli::auto_complete::AutoComplete::option_names(&crate::picocli::auto_complete::AutoComplete::filter(&command_spec.options(), BooleanArgFilter::new()));
-		let arg_option_fields: List<OptionSpec> = crate::picocli::auto_complete::AutoComplete::filter(&command_spec.options(), &crate::picocli::auto_complete::AutoComplete::negate(BooleanArgFilter::new()));
+		let arg_option_fields: List = crate::picocli::auto_complete::AutoComplete::filter(&command_spec.options(), &crate::picocli::auto_complete::AutoComplete::negate(BooleanArgFilter::new()));
 		let arg_option_names: String = crate::picocli::auto_complete::AutoComplete::option_names(arg_option_fields);
-		let mut sub_commands: Set<String> = LinkedHashSet<String>::new();
+		let mut sub_commands: Set = LinkedHashSet::new();
 		for sub in command_line.get_subcommands().keySet() {
 			if !command_line.get_subcommands().get(sub).get_command_spec().usage_message().hidden() {
 				// #1076 Don't generate Autocomplete for hidden commands
@@ -299,7 +299,7 @@ impl AutoComplete {
 		}
 		// If the command is a HelpCommand, append parent subcommands to the autocompletion list.
 		if command_line.get_parent() != null && java::lang::instance_of::<HelpCommand>((command_line.get_command() as Object)) {
-			sub_commands = LinkedHashSet<String>::new(sub_commands);
+			sub_commands = LinkedHashSet::new(sub_commands);
 			for sub_command_line in command_line.get_parent().get_subcommands().values() {
 				// Skip the HelpCommand itself
 				if command_line == sub_command_line {
@@ -312,7 +312,7 @@ impl AutoComplete {
 				sub_commands.add(&sub_command_line.get_command_name());
 			}
 		}
-		let commands: String = crate::picocli::auto_complete::AutoComplete::concat(" ", ArrayList<String>::new(sub_commands)).trim();
+		let commands: String = crate::picocli::auto_complete::AutoComplete::concat(" ", ArrayList::new(sub_commands)).trim();
 		// Generate the header: the function declaration, CURR_WORD, PREV_WORD and COMMANDS, FLAG_OPTS and ARG_OPTS.
 		let buff: StringBuilder = StringBuilder::new(1024);
 		let sub: String = if function_name.equals("_picocli_" + command_name) { "" } else { "sub" };
@@ -362,7 +362,7 @@ impl AutoComplete {
 	}
 
 	fn extract(generator: &java::lang::Iterable) -> java::util::List {
-		let result: List<String> = ArrayList<String>::new();
+		let result: List = ArrayList::new();
 		for e in generator {
 			result.add(e);
 		}
@@ -376,7 +376,7 @@ impl AutoComplete {
 			if param.hidden() {
 				continue;
 			}
-			let mut r#type: Class<?> = param.r#type();
+			let mut r#type: Class = param.r#type();
 			if param.type_info().is_multi_value() {
 				r#type = param.type_info().get_auxiliary_types()[0];
 			}
@@ -422,7 +422,7 @@ impl AutoComplete {
 			if option.hidden() {
 				continue;
 			}
-			let mut r#type: Class<?> = option.r#type();
+			let mut r#type: Class = option.r#type();
 			if option.type_info().is_multi_value() {
 				r#type = option.type_info().get_auxiliary_types()[0];
 			}
@@ -461,7 +461,7 @@ impl AutoComplete {
 	}
 
 	fn option_names(options: &java::util::List) -> java::lang::String {
-		let result: List<String> = ArrayList<String>::new();
+		let result: List = ArrayList::new();
 		for option in options {
 			// #887 skip hidden options
 			if option.hidden() {
@@ -559,7 +559,7 @@ impl AutoComplete {
 	}
 
 	fn find_completion_start_point(parse_result: &crate::picocli::command_line::ParseResult) -> java::lang::Object {
-		let tentative_matches: List<Object> = parse_result.tentativeMatch;
+		let tentative_matches: List = parse_result.tentativeMatch;
 		{
 			let mut i: i32 = 1;
 			while i <= tentative_matches.size() {
@@ -621,7 +621,7 @@ impl AutoComplete {
 	}
 
 	fn filter_and_trim_matching_prefix(prefix: &java::lang::String, candidates: &java::util::List) {
-		let replace: Set<CharSequence> = HashSet<CharSequence>::new();
+		let replace: Set = HashSet::new();
 		for seq in candidates {
 			if seq.toString().startsWith(prefix) {
 				replace.add(&seq.subSequence(&prefix.length(), &seq.length()));
@@ -704,7 +704,7 @@ impl App {
 		if self.factory_class != null {
 			factory = factory.create(&Class::forName(self.factory_class)) as IFactory;
 		}
-		let cls: Class<?> = Class::forName(self.command_line_f_q_c_n);
+		let cls: Class = Class::forName(self.command_line_f_q_c_n);
 		let instance: Object = factory.create(cls);
 		let command_line: CommandLine = CommandLine::new(instance, factory);
 		if self.command_name == null {

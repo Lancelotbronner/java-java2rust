@@ -84,8 +84,8 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	     * signature (based on method name and qualified parameter types)
 	     */
 	fn get_all_methods(&self) -> java::util::Set {
-		let methods: Set<MethodUsage> = HashSet::new();
-		let methods_signatures: Set<String> = HashSet::new();
+		let methods: Set = HashSet::new();
+		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
 			let method_usage: MethodUsage = MethodUsage::new(method_declaration);
 			methods.add(method_usage);
@@ -95,7 +95,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 			methods_signatures.add(enhanced_signature);
 		}
 		for ancestor in self.get_all_ancestors() {
-			let type_parameters_map: List<Pair<ResolvedTypeParameterDeclaration, ResolvedType>> = ancestor.get_type_parameters_map();
+			let type_parameters_map: List = ancestor.get_type_parameters_map();
 			for mu in ancestor.get_declared_methods() {
 				// replace type parameters to be able to filter away overridden generified methods
 				let mut method_usage: MethodUsage = mu;
@@ -188,12 +188,12 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	}
 	fn solve_symbol(&self, name: &java::lang::String, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { self.get_context()?.solve_symbol(name) }
 	fn get_all_fields(&self) -> java::util::List {
-		let fields: List<ResolvedFieldDeclaration> = self.java_parser_type_adapter.get_fields_for_declared_variables();
+		let fields: List = self.java_parser_type_adapter.get_fields_for_declared_variables();
 		self.get_ancestors().forEach(|a| fields.addAll(&a.get_all_fields_visible_to_inheritors()));
 		return fields;
 	}
 	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List {
-		let ancestors: List<ResolvedReferenceType> = ArrayList::new();
+		let ancestors: List = ArrayList::new();
 		let mut enum_class: ResolvedReferenceType = ReflectionFactory::type_usage_for(java::lang::class_of::<Enum>(), self.type_solver)?.as_reference_type()?;
 		if enum_class.get_type_declaration().isPresent() {
 			let e_type_parameter: ResolvedTypeParameterDeclaration = enum_class.get_type_declaration().get().get_type_parameters().get(0);
@@ -237,7 +237,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		if !class_or_interface_type.get_type_arguments().isPresent() {
 			return ReferenceTypeImpl::new(&r#ref.get_corresponding_declaration().as_reference_type()?);
 		}
-		let super_class_type_parameters: List<ResolvedType> = class_or_interface_type.get_type_arguments().get().stream().map(|ta| LazyType::new(|v| JavaParserFacade::get(self.type_solver).convert(ta, ta))).collect(&Collectors::toList());
+		let super_class_type_parameters: List = class_or_interface_type.get_type_arguments().get().stream().map(|ta| LazyType::new(|v| JavaParserFacade::get(self.type_solver).convert(ta, ta))).collect(&Collectors::toList());
 		return ReferenceTypeImpl::new(&r#ref.get_corresponding_declaration().as_reference_type()?, super_class_type_parameters);
 	}
 	/// This method is deprecated because it receives the TypesSolver as a parameter.

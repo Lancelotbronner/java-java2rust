@@ -39,7 +39,7 @@ public class LambdaTest {
 
 			impl A {
 				fn process(&self) {
-					let f: Function<Integer, Integer> = |x| x * 2;
+					let f: Function = |x| x * 2;
 				}
 			}
 			""";
@@ -146,7 +146,7 @@ public class LambdaTest {
 
 				impl A {
 					fn m(&mut self) -> i32 {
-						let s: Supplier<Integer> = || {
+						let s: Supplier = || {
 							self.x = 1;
 							return self.x;
 						};

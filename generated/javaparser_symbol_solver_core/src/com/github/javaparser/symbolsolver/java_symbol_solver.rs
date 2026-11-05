@@ -199,25 +199,25 @@ impl JavaSymbolSolver {
 		if java::lang::instance_of::<Parameter>(node) {
 			if java::lang::class_of::<ResolvedParameterDeclaration>().equals(result_class) {
 				let parameter: Parameter = node as Parameter;
-				let parent_node: Optional<Node> = node.get_parent_node();
+				let parent_node: Optional = node.get_parent_node();
 				if !parent_node.isPresent() {
 					return Err(UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + node));
 				}
 				let parent: Node = parent_node.get() as Node;
 				if java::lang::instance_of::<ConstructorDeclaration>(parent) {
-					let resolved_parameter_declaration: Optional<ResolvedParameterDeclaration> = self.resolve_parameter_declaration(&(parent as ConstructorDeclaration).resolve(), parameter);
+					let resolved_parameter_declaration: Optional = self.resolve_parameter_declaration(&(parent as ConstructorDeclaration).resolve(), parameter);
 					return resolved_parameter_declaration.map(|rpd| result_class.cast(rpd)).orElseThrow(|| UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + node));
 				} else if java::lang::instance_of::<MethodDeclaration>(parent) {
-					let resolved_parameter_declaration: Optional<ResolvedParameterDeclaration> = self.resolve_parameter_declaration(&(parent as MethodDeclaration).resolve(), parameter);
+					let resolved_parameter_declaration: Optional = self.resolve_parameter_declaration(&(parent as MethodDeclaration).resolve(), parameter);
 					return resolved_parameter_declaration.map(|rpd| result_class.cast(rpd)).orElseThrow(|| UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + node));
 				} else if java::lang::instance_of::<RecordDeclaration>(parent) {
-					let resolved_parameter_declaration: Optional<ResolvedParameterDeclaration> = self.resolve_parameter_declaration(&(parent as RecordDeclaration).resolve(), parameter);
+					let resolved_parameter_declaration: Optional = self.resolve_parameter_declaration(&(parent as RecordDeclaration).resolve(), parameter);
 					return resolved_parameter_declaration.map(|rpd| result_class.cast(rpd)).orElseThrow(|| UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + node));
 				} else if java::lang::instance_of::<LambdaExpr>(parent) {
-					let resolved_parameter_declaration: Optional<ResolvedParameterDeclaration> = self.resolve_parameter_declaration(parameter);
+					let resolved_parameter_declaration: Optional = self.resolve_parameter_declaration(parameter);
 					return resolved_parameter_declaration.map(|rpd| result_class.cast(rpd)).orElseThrow(|| UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + node));
 				} else if java::lang::instance_of::<CatchClause>(parent) {
-					let resolved_parameter_declaration: Optional<ResolvedParameterDeclaration> = self.resolve_parameter_declaration(parameter);
+					let resolved_parameter_declaration: Optional = self.resolve_parameter_declaration(parameter);
 					return resolved_parameter_declaration.map(|rpd| result_class.cast(rpd)).orElseThrow(|| UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + node));
 				} else {
 					return Err(UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + node));
@@ -280,7 +280,7 @@ impl JavaSymbolSolver {
 		let resolved_parameter_declaration: ResolvedParameterDeclaration = || {
 			let parent_node: Node = parameter.get_parent_node().get();
 			if parameter.get_type().is_unknown_type() && java::lang::instance_of::<LambdaExpr>(parent_node) {
-				let value: Optional<Value> = JavaParserFactory::get_context(parent_node, self.type_solver)?.solve_symbol_as_value(&parameter.get_name_as_string());
+				let value: Optional = JavaParserFactory::get_context(parent_node, self.type_solver)?.solve_symbol_as_value(&parameter.get_name_as_string());
 				return value.map(|v| v.get_type()).orElseThrow(|| UnsolvedSymbolException::new("We are unable to resolve the parameter declaration corresponding to " + parameter));
 			}
 			return JavaParserFacade::get(self.type_solver).convert_to_usage(&parameter.get_type())?;

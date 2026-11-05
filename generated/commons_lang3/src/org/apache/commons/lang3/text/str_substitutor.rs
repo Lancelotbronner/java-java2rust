@@ -169,8 +169,8 @@ impl StrSubstitutor {
 		if value_properties == null {
 			return source.toString();
 		}
-		/* final */ let value_map: Map<String, String> = HashMap::new();
-		/* final */ let prop_names: Enumeration<?> = value_properties.propertyNames();
+		/* final */ let value_map: Map = HashMap::new();
+		/* final */ let prop_names: Enumeration = value_properties.propertyNames();
 		while prop_names.hasMoreElements() {
 			/* final */ let prop_name: String = String::valueOf(&prop_names.nextElement());
 			/* final */ let prop_value: String = value_properties.getProperty(prop_name);

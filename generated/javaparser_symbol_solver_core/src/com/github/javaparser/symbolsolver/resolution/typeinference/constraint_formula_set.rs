@@ -29,7 +29,7 @@ impl ConstraintFormulaSet {
 	/// ultimately, to express via a bound set the conditions under which the choices for inferred types would render
 	/// each constraint formula true.
 	pub fn reduce(&self, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet {
-		let constraints: List<ConstraintFormula> = LinkedList::new(self.constraint_formulas);
+		let constraints: List = LinkedList::new(self.constraint_formulas);
 		let bound_set: BoundSet = BoundSet::empty();
 		while constraints.size() > 0 {
 			let constraint_formula: ConstraintFormula = constraints.remove(0);

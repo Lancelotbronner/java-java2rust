@@ -20,6 +20,7 @@ import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParse
 import com.github.javaparser.symbolsolver.reflectionmodel.ReflectionEnumConstantDeclaration;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
@@ -286,16 +287,14 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	public void visit(final ClassOrInterfaceType n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
 
-		// D1: resolvable types print as their JDK alias or bare simple name,
-		// with their type arguments rendered (Integer → i32, List → Vec, …).
+		// D1: resolvable types print as their bare simple name, and their type arguments
+		// as well — except for a JDK type, whose list is dropped (see
+		// printTypeArgsUnlessJdk).
 		try {
 			ResolvedType ty = n.resolve();
 			if (ty != null && ty.isReferenceType()) {
 				printer.print(this.transpiler.typeMapper.typeName(ty.asReferenceType()));
-				if (!n.isUsingDiamondOperator()
-					&& n.getTypeArguments().isPresent()
-					&& !n.getTypeArguments().get().isEmpty())
-					printTypeArgs(n.getTypeArguments().get(), arg);
+				printTypeArgsUnlessJdk(n, ty.asReferenceType().getQualifiedName(), arg);
 				return;
 			}
 		} catch (Throwable e) {
@@ -327,7 +326,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			printer.print("<>");
 		} else {
 			if (n.getTypeArguments().isPresent())
-				printTypeArgs(n.getTypeArguments().get(), arg);
+				printTypeArgsUnlessJdk(n, n.getNameWithScope(), arg);
 		}
 	}
 
@@ -343,6 +342,20 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			}
 			printer.print(">");
 		}
+	}
+
+	/// The type arguments of a type printed from source syntax: none for a JDK type — the
+	/// assumed `java` crate mirrors JDK classes without Rust generic parameters, so
+	/// `List<String>` there reads as a comparison (a declared position already prints
+	/// `l: java::util::List` for the same reason) — and the source list for a class from
+	/// the sources being transpiled, which really does declare a parameter (`pub struct
+	/// Box<T>`). The qualified name decides: the resolved one when the solver answered,
+	/// the written one ({@link ClassOrInterfaceType.getNameWithScope}) when it did not.
+	private void printTypeArgsUnlessJdk(final ClassOrInterfaceType n, @NonNull String qualified, final Object arg) {
+		if (transpiler.typeMapper.isJdk(qualified) || n.isUsingDiamondOperator())
+			return;
+		if (n.getTypeArguments().isPresent())
+			printTypeArgs(n.getTypeArguments().get(), arg);
 	}
 
 	/// How an item prints as a static call receiver: its D-PATH type path (`crate::p::A`),

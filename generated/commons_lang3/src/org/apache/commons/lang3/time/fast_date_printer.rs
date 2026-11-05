@@ -398,7 +398,7 @@ impl FastDatePrinter {
 
 	/// Initializes the instance for first use.
 	fn init(&mut self) /* thrown(java.lang.IllegalArgumentException) */ {
-		/* final */ let rules_list: List<Rule> = self.parse_pattern()?;
+		/* final */ let rules_list: List = self.parse_pattern()?;
 		self.rules = rules_list.toArray(self.EMPTY_RULE_ARRAY);
 		let mut len: i32 = 0;
 		{
@@ -422,7 +422,7 @@ impl FastDatePrinter {
 	/// @throws IllegalArgumentException if pattern is invalid.
 	fn parse_pattern(&self) -> java::util::List {
 		/* final */ let symbols: DateFormatSymbols = DateFormatSymbols::new(self.locale);
-		/* final */ let rules: List<Rule> = ArrayList::new();
+		/* final */ let rules: List = ArrayList::new();
 		/* final */ let ERAs: [String; _] = symbols.getEras();
 		/* final */ let months: [String; _] = symbols.getMonths();
 		/* final */ let short_months: [String; _] = symbols.getShortMonths();

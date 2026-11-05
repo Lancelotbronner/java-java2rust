@@ -84,7 +84,7 @@ impl TestParser {
 			}
 			for method in cl.get_methods() {
 				let mut k: i32 = 0;
-				let vars = HashMap<String, Snippet>::new();
+				let vars = HashMap::new();
 				let name: String = method.get_name_as_string();
 				for v in match method.find_all(java::lang::class_of::<VariableDeclarator>()) {
 					Err(e) => break 'try0 Err(e),
@@ -105,7 +105,7 @@ impl TestParser {
 					if !"assertConversion".equals(&call.get_name_as_string()) {
 						continue;
 					}
-					let call_args: List<Expression> = call.get_arguments();
+					let call_args: List = call.get_arguments();
 					if call_args.size() != 2 {
 						System::err.printf("WARN %s:%d: expected 2 args but got %d", path, &crate::cli::test_parser::TestParser::call_line(call), &call_args.size());
 						continue;
@@ -148,7 +148,7 @@ impl TestParser {
 	/// /// literal first character, `end` one past the last, so the raw literal with its delimiters is
 	/// /// `contents.substring(start, end)`.
 	fn snippet(text: &java::lang::String, literal: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, contents: &java::lang::String, line_start: &[i32]) -> /* Java */ cli::TestParser::Snippet /**/ {
-		let range: Optional<Range> = literal.get_range();
+		let range: Optional = literal.get_range();
 		if range.isEmpty() {
 			return Snippet::new(&crate::cli::test_parser::TestParser::canonical(text), 0, 0, -1, -1);
 		}
@@ -174,7 +174,7 @@ impl TestParser {
 
 	/// /// `lineStart[n - 1]` is the offset in the file where line `n` begins.
 	fn line_offsets(contents: &java::lang::String) -> &[i32] {
-		let starts: List<Integer> = ArrayList::new(1);
+		let starts: List = ArrayList::new(1);
 		starts.add(0);
 		for i in 0..contents.length() {
 			if contents.charAt(i) == '\n' {

@@ -108,7 +108,7 @@ impl ClassUtils {
 		if class_names == null {
 			unimplemented!();
 		}
-		/* final */ let classes: List<Class<?>> = ArrayList::new(&class_names.size());
+		/* final */ let classes: List = ArrayList::new(&class_names.size());
 		class_names.forEach(|class_name| {
 			let r0 = 'try0: {
 				classes.add(&Class::forName(class_name));
@@ -248,7 +248,7 @@ impl ClassUtils {
 		if cls == null {
 			unimplemented!();
 		}
-		/* final */ let interfaces_found: LinkedHashSet<Class<?>> = LinkedHashSet::new();
+		/* final */ let interfaces_found: LinkedHashSet = LinkedHashSet::new();
 		crate::org::apache::commons::lang3::class_utils::ClassUtils::get_all_interfaces(cls, interfaces_found);
 		return ArrayList::new(interfaces_found);
 	}
@@ -258,7 +258,7 @@ impl ClassUtils {
 	/// @param interfacesFound the {@link Set} of interfaces for the class
 	fn get_all_interfaces(cls: &mut java::lang::Class, interfaces_found: &java::util::HashSet) {
 		while cls != null {
-			/* final */ let interfaces: [Class<?>; _] = cls.getInterfaces();
+			/* final */ let interfaces: [Class; _] = cls.getInterfaces();
 			for /* final */ i in interfaces {
 				if interfaces_found.add(i) {
 					crate::org::apache::commons::lang3::class_utils::ClassUtils::get_all_interfaces(i, interfaces_found);
@@ -275,8 +275,8 @@ impl ClassUtils {
 		if cls == null {
 			unimplemented!();
 		}
-		/* final */ let classes: List<Class<?>> = ArrayList::new();
-		let mut superclass: Class<?> = cls.getSuperclass();
+		/* final */ let classes: List = ArrayList::new();
+		let mut superclass: Class = cls.getSuperclass();
 		while superclass != null {
 			classes.add(superclass);
 			superclass = superclass.getSuperclass();
@@ -415,7 +415,7 @@ impl ClassUtils {
 		let mut last_dot_index: i32 = -1;
 		loop {
 			let r0 = 'try0: {
-				/* final */ let clazz: Class<?> = crate::org::apache::commons::lang3::class_utils::ClassUtils::get_primitive_class(next);
+				/* final */ let clazz: Class = crate::org::apache::commons::lang3::class_utils::ClassUtils::get_primitive_class(next);
 				return if clazz != null { clazz } else { Class::forName(&crate::org::apache::commons::lang3::class_utils::ClassUtils::to_canonical_name(next), initialize, class_loader) };
 				break 'try0 Ok(());
 			};
@@ -470,7 +470,7 @@ impl ClassUtils {
 	/// @see Class#getComponentType()
 	/// @since 3.13.0
 	pub fn get_component_type<T>(cls: &java::lang::Class) -> java::lang::Class {
-		return if cls == null { null } else { cls.getComponentType() as Class<T> };
+		return if cls == null { null } else { cls.getComponentType() as Class };
 	}
 
 	/// Null-safe version of {@code cls.getName()}
@@ -631,7 +631,7 @@ impl ClassUtils {
 		if crate::org::apache::commons::lang3::class_utils::ClassUtils::is_public(&declared_method.getDeclaringClass()) {
 			return declared_method;
 		}
-		/* final */ let candidate_classes: List<Class<?>> = ArrayList::new(&crate::org::apache::commons::lang3::class_utils::ClassUtils::get_all_interfaces(cls));
+		/* final */ let candidate_classes: List = ArrayList::new(&crate::org::apache::commons::lang3::class_utils::ClassUtils::get_all_interfaces(cls));
 		candidate_classes.addAll(&crate::org::apache::commons::lang3::class_utils::ClassUtils::get_all_superclasses(cls));
 		for /* final */ candidate_class in candidate_classes {
 			if !crate::org::apache::commons::lang3::class_utils::ClassUtils::is_public(candidate_class) {
@@ -908,16 +908,16 @@ impl ClassUtils {
 	/// @return Iterable an Iterable over the class hierarchy of the given class
 	/// @since 3.2
 	pub fn hierarchy(r#type: &java::lang::Class, interfaces_behavior: &Interfaces) -> java::lang::Iterable {
-		/* final */ let classes: Iterable<Class<?>> = || {
-			/* final */ let next: AtomicReference<Class<?>> = AtomicReference::new(r#type);
+		/* final */ let classes: Iterable = || {
+			/* final */ let next: AtomicReference = AtomicReference::new(r#type);
 			return Anon::new();
 		};
 		if interfaces_behavior != Interfaces::INCLUDE {
 			return classes;
 		}
 		return || {
-			/* final */ let seen_interfaces: Set<Class<?>> = HashSet::new();
-			/* final */ let wrapped: Iterator<Class<?>> = classes.iterator();
+			/* final */ let seen_interfaces: Set = HashSet::new();
+			/* final */ let wrapped: Iterator = classes.iterator();
 			return Anon_2::new();
 		};
 	}
@@ -1321,12 +1321,12 @@ impl Anon_2 {
 
 	pub fn next(&self) -> java::lang::Class {
 		if interfaces.hasNext() {
-			/* final */ let next_interface: Class<?> = interfaces.next();
+			/* final */ let next_interface: Class = interfaces.next();
 			seen_interfaces.add(next_interface);
 			return next_interface;
 		}
-		/* final */ let next_superclass: Class<?> = wrapped.next();
-		/* final */ let current_interfaces: Set<Class<?>> = LinkedHashSet::new();
+		/* final */ let next_superclass: Class = wrapped.next();
+		/* final */ let current_interfaces: Set = LinkedHashSet::new();
 		self.walkInterfaces(current_interfaces, next_superclass);
 		interfaces = current_interfaces.iterator();
 		return next_superclass;

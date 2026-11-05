@@ -74,7 +74,7 @@ impl LineEndingProcessingProvider {
 				break;
 			}
 			let str: String = String::valueOf(ch as char);
-			let lookup: Optional<LineSeparator> = LineSeparator::lookup(str);
+			let lookup: Optional = LineSeparator::lookup(str);
 			if lookup.isPresent() {
 				let line_separator: LineSeparator = lookup.get();
 				// Track the number of times this character is found..

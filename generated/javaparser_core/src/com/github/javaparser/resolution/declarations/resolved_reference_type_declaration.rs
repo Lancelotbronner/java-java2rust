@@ -83,7 +83,7 @@ pub trait ResolvedReferenceTypeDeclaration: crate::com::github::javaparser::reso
 	/// When calling getField("field") on Foo I should get a FieldDeclaration with type E, while calling it on
 	/// Bar I should get a FieldDeclaration with type String.
 	fn get_field(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
-		let field: Optional<ResolvedFieldDeclaration> = self.get_all_fields().stream().filter(|f| f.get_name().equals(name)).findFirst();
+		let field: Optional = self.get_all_fields().stream().filter(|f| f.get_name().equals(name)).findFirst();
 		if field.isPresent() {
 			return field.get();
 		}
@@ -92,7 +92,7 @@ pub trait ResolvedReferenceTypeDeclaration: crate::com::github::javaparser::reso
 
 	/// Consider only field or inherited field which is not private.
 	fn get_visible_field(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
-		let field: Optional<ResolvedFieldDeclaration> = self.get_visible_fields().stream().filter(|f| f.get_name().equals(name)).findFirst();
+		let field: Optional = self.get_visible_fields().stream().filter(|f| f.get_name().equals(name)).findFirst();
 		if field.isPresent() {
 			return field.get();
 		}
@@ -177,7 +177,7 @@ pub trait ResolvedReferenceTypeDeclaration: crate::com::github::javaparser::reso
 
 	/// Returns true if the specified annotation is inheritable.
 	fn is_inherited_annotation(&self, name: &java::lang::String) -> bool {
-		let declaration: Optional<ResolvedAnnotationDeclaration> = self.get_declared_annotation(name);
+		let declaration: Optional = self.get_declared_annotation(name);
 		return declaration.isPresent() && declaration.get().is_inheritable();
 	}
 

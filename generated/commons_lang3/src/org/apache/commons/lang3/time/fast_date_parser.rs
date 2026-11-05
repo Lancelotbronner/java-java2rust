@@ -77,10 +77,10 @@ impl FastDateParser {
 	/// @return The map of string display names to field values
 	fn append_display_names(calendar: &java::util::Calendar, locale: &java::util::Locale, field: i32, regex: &java::lang::StringBuilder) -> java::util::Map {
 		Objects::requireNonNull(calendar, "calendar");
-		/* final */ let values: Map<String, Integer> = HashMap::new();
+		/* final */ let values: Map = HashMap::new();
 		/* final */ let actual_locale: Locale = LocaleUtils::to_locale(locale);
-		/* final */ let display_names: Map<String, Integer> = calendar.getDisplayNames(field, Calendar::ALL_STYLES, actual_locale);
-		/* final */ let sorted: TreeSet<String> = TreeSet::new(self.LONGER_FIRST_LOWERCASE);
+		/* final */ let display_names: Map = calendar.getDisplayNames(field, Calendar::ALL_STYLES, actual_locale);
+		/* final */ let sorted: TreeSet = TreeSet::new(self.LONGER_FIRST_LOWERCASE);
 		display_names.forEach(|k, v| {
 			/* final */ let key_lc: String = k.toLowerCase(actual_locale);
 			if sorted.add(key_lc) {
@@ -204,7 +204,7 @@ impl FastDateParser {
 	/// @param definingCalendar The calendar to obtain the short and long values
 	/// @return a TextStrategy for the field and Locale
 	fn get_locale_specific_strategy(&self, field: i32, defining_calendar: &java::util::Calendar) -> crate::org::apache::commons::lang3::time::fast_date_parser::Strategy {
-		/* final */ let cache: ConcurrentMap<Locale, Strategy> = crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser::get_cache(field);
+		/* final */ let cache: ConcurrentMap = crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser::get_cache(field);
 		return cache.computeIfAbsent(self.locale, |k| if field == Calendar::ZONE_OFFSET { TimeZoneStrategy::new(self.locale) } else { CaseInsensitiveTextStrategy::new(field, defining_calendar, self.locale) });
 	}
 
@@ -334,7 +334,7 @@ impl FastDateParser {
 	/// @return true, if source has been parsed (pos parsePosition is updated); otherwise false (and pos errorIndex is updated)
 	/// @throws IllegalArgumentException when Calendar has been set to be not lenient, and a parsed field is out of range.
 	pub fn parse(&self, source: &java::lang::String, pos: &java::text::ParsePosition, calendar: &java::util::Calendar) -> bool {
-		/* final */ let lt: ListIterator<StrategyAndWidth> = self.patterns.listIterator();
+		/* final */ let lt: ListIterator = self.patterns.listIterator();
 		while lt.hasNext() {
 			/* final */ let strategy_and_width: StrategyAndWidth = lt.next();
 			/* final */ let max_width: i32 = strategy_and_width.get_max_width(lt);
@@ -779,7 +779,7 @@ impl TimeZoneStrategy {
 		self.locale = LocaleUtils::to_locale(locale);
 		/* final */ let sb: StringBuilder = StringBuilder::new();
 		sb.append("((?iu)" + self.RFC_822_TIME_ZONE + "|" + self.GMT_OPTION);
-		/* final */ let sorted: Set<String> = TreeSet::new(LONGER_FIRST_LOWERCASE);
+		/* final */ let sorted: Set = TreeSet::new(LONGER_FIRST_LOWERCASE);
 		// Order is undefined.
 		// TODO Use of getZoneStrings() is discouraged per its Javadoc.
 		/* final */ let zones: [[String; _]; _] = DateFormatSymbols::getInstance(locale).getZoneStrings();

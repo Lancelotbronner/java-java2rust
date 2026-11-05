@@ -153,7 +153,7 @@ impl<L> EventListenerSupport {
 	fn read_object(&mut self, object_input_stream: &java::io::ObjectInputStream) /* thrown(java.io.IOException | java.lang.ClassNotFoundException) */ {
 		/* final */ let src_listeners: [L; _] = object_input_stream.readObject() as [L; _];
 		self.listeners = CopyOnWriteArrayList::new(src_listeners);
-		/* final */ let listener_interface: Class<L> = ArrayUtils::get_component_type(src_listeners);
+		/* final */ let listener_interface: Class = ArrayUtils::get_component_type(src_listeners);
 		self.initialize_transient_fields(listener_interface, &Thread::currentThread().getContextClassLoader());
 	}
 
@@ -169,7 +169,7 @@ impl<L> EventListenerSupport {
 	/// @param objectOutputStream the output stream
 	/// @throws IOException if an IO error occurs
 	fn write_object(&self, object_output_stream: &java::io::ObjectOutputStream) /* thrown(java.io.IOException) */ {
-		/* final */ let serializable_listeners: ArrayList<L> = ArrayList::new();
+		/* final */ let serializable_listeners: ArrayList = ArrayList::new();
 		// Don't just rely on instanceof Serializable:
 		let mut test_object_output_stream: ObjectOutputStream = ObjectOutputStream::new(ByteArrayOutputStream::new());
 		for /* final */ listener in self.listeners {

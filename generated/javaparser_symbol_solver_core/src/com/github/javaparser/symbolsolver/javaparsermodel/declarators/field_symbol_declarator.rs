@@ -17,7 +17,7 @@ pub struct FieldSymbolDeclarator {
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::field_symbol_declarator::FieldSymbolDeclarator for FieldSymbolDeclarator {
 	fn get_symbol_declarations(&self) -> java::util::List {
-		let symbols: List<ResolvedValueDeclaration> = LinkedList::new();
+		let symbols: List = LinkedList::new();
 		for v in self.base.wrapped_node.get_variables() {
 			symbols.add(&JavaParserSymbolDeclaration::field(v, self.base.type_solver));
 		}

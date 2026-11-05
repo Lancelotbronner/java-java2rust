@@ -38,8 +38,8 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 			}
 			if self.S.is_reference_type() && self.T.is_reference_type() && self.S.as_reference_type()?.to_raw_type().equals(&self.T.as_reference_type()?.to_raw_type()) {
 				let mut res: ReductionResult = ReductionResult::empty();
-				let Bs: List<ResolvedType> = self.S.as_reference_type()?.type_parameters_values();
-				let As: List<ResolvedType> = self.T.as_reference_type()?.type_parameters_values();
+				let Bs: List = self.S.as_reference_type()?.type_parameters_values();
+				let As: List = self.T.as_reference_type()?.type_parameters_values();
 				for i in 0..Bs.size() {
 					res = res.with_constraint(TypeSameAsType::new(&Bs.get(i), &As.get(i)));
 				}

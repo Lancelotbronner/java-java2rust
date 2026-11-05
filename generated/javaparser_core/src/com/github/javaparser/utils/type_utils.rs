@@ -24,7 +24,7 @@ impl TypeUtils {
 	}
 
 	fn append_descriptor(clazz: &java::lang::Class, string_builder: &java::lang::StringBuilder) {
-		let mut current_class: Class<?> = clazz;
+		let mut current_class: Class = clazz;
 		while current_class.isArray() {
 			string_builder.append("[");
 			current_class = current_class.getComponentType();
@@ -42,7 +42,7 @@ impl TypeUtils {
 			return VoidType::new().to_descriptor();
 		}
 		let class_name: String = clazz.getSimpleName();
-		let mut prim: Optional<Primitive> = Primitive::by_type_name(class_name);
+		let mut prim: Optional = Primitive::by_type_name(class_name);
 		if prim.isPresent() {
 			return prim.get().to_descriptor();
 		}

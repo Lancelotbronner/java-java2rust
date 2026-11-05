@@ -896,7 +896,7 @@ impl crate::com::github::javaparser::ast::validator::language_level_validations:
 		}
 	}
 	fn remove_modifier_from_array(&self, m: &Keyword, allowed_modifiers: &mut [Keyword]) -> &[Keyword] {
-		/* final */ let new_modifiers: List<Keyword> = ArrayList::new(&java::util::Arrays::asList(allowed_modifiers));
+		/* final */ let new_modifiers: List = ArrayList::new(&java::util::Arrays::asList(allowed_modifiers));
 		new_modifiers.remove(m);
 		allowed_modifiers = new_modifiers.toArray(: [Option<Keyword>; 0] = [None; 0]);
 		return allowed_modifiers;
@@ -910,7 +910,7 @@ impl crate::com::github::javaparser::ast::validator::language_level_validations:
 		return false;
 	}
 	fn validate_at_most_one_of<T: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers+crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange>(&self, t: T, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter, modifiers: &[Keyword]) {
-		let found_modifiers: List<Keyword> = ArrayList::new();
+		let found_modifiers: List = ArrayList::new();
 		for m in modifiers {
 			if t.has_modifier(m) {
 				found_modifiers.add(m);

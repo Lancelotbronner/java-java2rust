@@ -517,7 +517,7 @@ impl ParallelParse {
 	}
 
 	fn compute(&self) {
-		/* final */ let walks: List<ParallelParse> = ArrayList::new();
+		/* final */ let walks: List = ArrayList::new();
 		let path: Path = self.root.get_root();
 		let r0 = 'try0: {
 			Files::walkFileTree(path, Anon_3::new());

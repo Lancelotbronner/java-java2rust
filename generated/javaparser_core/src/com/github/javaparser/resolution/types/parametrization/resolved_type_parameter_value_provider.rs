@@ -15,7 +15,7 @@ pub trait ResolvedTypeParameterValueProvider {
 		if r#type.is_type_variable() {
 			let type_parameter: ResolvedTypeParameterDeclaration = r#type.as_type_parameter()?;
 			if type_parameter.declared_on_type() {
-				let type_param: Optional<ResolvedType> = self.type_param_value(type_parameter);
+				let type_param: Optional = self.type_param_value(type_parameter);
 				if type_param.isPresent() {
 					let resolved_type_param: ResolvedType = type_param.get();
 					// super T"

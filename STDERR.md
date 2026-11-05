@@ -287,6 +287,7 @@ Measured on 2026-11-05 across four code states of this project, always the same 
 | the member-path fix (a member reached through its type prints its whole path) | 1,332 | 999 | 46 |
 | the instanceof fix (`x instanceof T` -> `java::lang::instance_of::<T>(x)`) | 1,343 | 1,010 | 46 |
 | the class-literal fix (`X.class` -> `java::lang::class_of::<T>()`) | 1,345 | 1,012 | 46 |
+| the JDK type-argument fix (a JDK type printed from source syntax drops its `<…>`) | 1,340 | 1,007 | 46 |
 
 The `::` row is the one change that *should* move the call-site split: 103 calls gained `::` and 108 lost a `.`, counted with the same recipe on both trees, while the missing-receiver (`.member(`) count moved by only +3 — inside the band.
 
@@ -512,3 +513,35 @@ files, **1,241 insertions / 1,241 deletions** in `.rs`; 1,443 `java::lang::class
 `ArrayUtils::clone(` paths; the 7 changed `.rs` files that carry no class literal are all `fn new` lines
 whose `/* thrown(…) */` list reversed — `FunctionInfo.thrown` is a `HashSet` and `ConstructorInfo.render`
 has no `.sorted()`, while `MethodInfo.render` does.
+
+### A JDK type printed from source syntax carried its Java type arguments (resolved 2026-11-04)
+
+A JDK name in a *declared* position already printed without type arguments — `TypeMapper.describe(ResolvedType)`,
+pinned by `JdkTypeTest` as `l: java::util::List` — but the other printing route did not: `RustVisitor.visit(ClassOrInterfaceType)`
+prints a source-syntax type as its **bare simple name** (D1), then re-attached the Java list, so `java.util.List<String> q`
+became `let q: List<String> = ArrayList::new();`. In Rust that is not a type at all — it parses as
+`(List < String) > (ArrayList::new())` — so every one of those lines was output Rust cannot compile.
+
+- The rule: a JDK type never carries type arguments in the output, because the assumed `java` crate mirrors JDK
+  classes without Rust generic parameters (the same contract as `instance_of` / `class_of` / `Add` on `String`). A
+  generic class **from the sources being transpiled** keeps them — `Box<String>`, since `pub struct Box<T>` really
+  declares a parameter — and the `<>` diamond keeps its own placeholder.
+- The gate is `RustVisitor.printTypeArgsUnlessJdk(n, qualified, arg)`, called from both branches of the visitor: the
+  resolved one passes `ResolvedReferenceType.getQualifiedName()`, the unresolvable fallback
+  `ClassOrInterfaceType.getNameWithScope()` (javaparser 3.28.2 has no `getQualifiedName()` on that node).
+- Coverage: `GenericsTest.canDropTypeArgumentsOfJdkTypesPrintedFromSourceSyntax` — `List`/`Map` locals with a
+  `new ArrayList<String>()` receiver, plus `Box<String> b = new Box<>();` proving the non-JDK side keeps its
+  arguments — and two `LambdaTest` annotations that had pinned the bug (`Function<Integer, Integer>` → `Function`).
+- Measured with the direct `java -cp "target/classes:$(cat /tmp/cp.txt)" cli.Main transpile …` route: 343 files
+  changed in `.rs`, 3,107 insertions / 3,088 deletions (the +19 is one file, this repo's own
+  `rust_visitor.rs`: the new helper's javadoc and signature); `let …: Name<Args>` lines 3,164 → 630 and
+  parameterised receivers `Name<Args>::` 267 → 81 — what remains are generics of crates that really declare them
+  (`NodeList<`, `SymbolReference<`, guava's `CacheBuilder<`); `stderr.log` 1,345 → **1,340** with **no family
+  added** (only the ambiguous-overload family moved, 1,012 → 1,007, and `ArrayUtils::clone(` stays 46 — the
+  log's own 5-line drop is the drift band recorded at 29b8744); `cli.Main tests tests` stays **157 valid / 4
+  invalid**.
+- A side-effect of D1 worth remembering: a JDK name printed from source syntax loses even its package, so `List` is
+  read from the emitted `use java::util::List;` (which `DeclVisitor` collects from the resolved type) — the same
+  reason a single-file run with no imports prints `let list: ArrayList = …` unresolved. Nothing here fixes the
+  missing import when the solver did *not* answer; that is the unresolved-name gap, unchanged.
+

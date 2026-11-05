@@ -114,8 +114,8 @@ impl ExtendedMessageFormat {
 			self.to_pattern = super.toPattern();
 			return;
 		}
-		/* final */ let found_formats: ArrayList<Format> = ArrayList::new();
-		/* final */ let found_descriptions: ArrayList<String> = ArrayList::new();
+		/* final */ let found_formats: ArrayList = ArrayList::new();
+		/* final */ let found_descriptions: ArrayList = ArrayList::new();
 		/* final */ let strip_custom: StringBuilder = StringBuilder::new(&pattern.length());
 		/* final */ let pos: ParsePosition = ParsePosition::new(0);
 		/* final */ let c: [char; _] = pattern.toCharArray();

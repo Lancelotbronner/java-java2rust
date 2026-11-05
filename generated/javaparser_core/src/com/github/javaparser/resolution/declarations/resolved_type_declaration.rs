@@ -18,7 +18,7 @@ pub trait ResolvedTypeDeclaration: crate::com::github::javaparser::resolution::d
 	/// Returns a type declaration for the internal type based on name.
 	/// (Does not include internal types inside internal types).
 	fn get_internal_type(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
-		let r#type: Optional<ResolvedReferenceTypeDeclaration> = self.internal_types()?.stream().filter(|f| f.get_name().equals(name)).findFirst();
+		let r#type: Optional = self.internal_types()?.stream().filter(|f| f.get_name().equals(name)).findFirst();
 		return r#type.orElseThrow(|| UnsolvedSymbolException::new("Internal type not found: " + name));
 	}
 

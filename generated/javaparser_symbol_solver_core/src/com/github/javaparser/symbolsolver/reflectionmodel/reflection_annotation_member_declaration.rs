@@ -54,12 +54,12 @@ impl ReflectionAnnotationMemberDeclaration {
 	}
 
 	fn transform_default_value(&self, value: &java::lang::Object) -> javaparser_core::com::github::javaparser::ast::expr::expression::Expression {
-		if java::lang::instance_of::<Enum<?>>(value) {
-			/* final */ let declaring_class: Class<?> = (value as Enum<?>).getDeclaringClass();
-			/* final */ let name: String = (value as Enum<?>).name();
+		if java::lang::instance_of::<Enum>(value) {
+			/* final */ let declaring_class: Class = (value as Enum).getDeclaringClass();
+			/* final */ let name: String = (value as Enum).name();
 			return FieldAccessExpr::new(NameExpr::new(&declaring_class.getSimpleName()), name);
 		} else if java::lang::instance_of::<Annotation>(value) {
-			/* final */ let annotation_type: Class<? extends Annotation> = (value as Annotation).annotationType();
+			/* final */ let annotation_type: Class = (value as Annotation).annotationType();
 			/* final */ let declared_methods: [Method; _] = annotation_type.getDeclaredMethods();
 			/* final */ let pairs: NodeList<MemberValuePair> = Arrays::stream(declared_methods).map(|m| {
 				/* final */ let nested_member_declaration: ReflectionAnnotationMemberDeclaration = ReflectionAnnotationMemberDeclaration::new(m, self.type_solver);
@@ -67,7 +67,7 @@ impl ReflectionAnnotationMemberDeclaration {
 			}).collect(&NodeList::to_node_list());
 			return NormalAnnotationExpr::new(Name::new(&annotation_type.getSimpleName()), pairs);
 		}
-		let r#fn: Function<Object, ? extends Expression> = self.value_as_expression_converters.get(&value.getClass());
+		let r#fn: Function = self.value_as_expression_converters.get(&value.getClass());
 		if r#fn == null {
 			return Err(UnsupportedOperationException::new(&String::format("Obtaining the default value of the annotation member %s (of type %s) is not supported yet.", &self.annotation_member.getName(), &value.getClass().getSimpleName())));
 		}

@@ -192,8 +192,8 @@ impl JavaToken {
 
 	/// Links the tokens around the current token together, making the current token disappear from the list.
 	pub fn delete_token(&self) {
-		/* final */ let next_token: Optional<JavaToken> = self.get_next_token();
-		/* final */ let previous_token: Optional<JavaToken> = self.get_previous_token();
+		/* final */ let next_token: Optional = self.get_next_token();
+		/* final */ let previous_token: Optional = self.get_previous_token();
 		previous_token.ifPresent(|p| p.nextToken = next_token.orElse(null));
 		next_token.ifPresent(|n| n.previousToken = previous_token.orElse(null));
 	}

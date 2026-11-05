@@ -168,7 +168,7 @@ impl SourceFileInfoExtractor {
 	}
 
 	fn collect_all_nodes(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::util::List {
-		let nodes: List<Node> = ArrayList::new();
+		let nodes: List = ArrayList::new();
 		node.walk(nodes::add)?;
 		nodes.sort(&java::util::Comparator::comparing(|n| n.get_begin().get()));
 		return nodes;
@@ -196,7 +196,7 @@ impl Anon {
 				out.println("- parsing " + file.toAbsolutePath());
 			}
 			let cu: CompilationUnit = javaparser_core::com::github::javaparser::static_java_parser::StaticJavaParser::parse(file)?;
-			let nodes: List<Node> = self.collect_all_nodes(cu)?;
+			let nodes: List = self.collect_all_nodes(cu)?;
 			nodes.forEach(|n| self.solve(n)?);
 		}
 		return FileVisitResult::CONTINUE;

@@ -57,7 +57,7 @@ impl Navigator {
 	}
 
 	pub fn demand_enum(cu: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, qualified_name: &java::lang::String) -> crate::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration {
-		let res: Optional<TypeDeclaration<?>> = crate::com::github::javaparser::resolution::navigator::Navigator::find_type(cu, qualified_name);
+		let res: Optional = crate::com::github::javaparser::resolution::navigator::Navigator::find_type(cu, qualified_name);
 		if !res.isPresent() {
 			return Err(IllegalStateException::new("No type found"));
 		}
@@ -185,7 +185,7 @@ impl Navigator {
 			return Optional::empty();
 		}
 		/* final */ let type_name: String = crate::com::github::javaparser::resolution::navigator::Navigator::get_outer_type_name(qualified_name);
-		let r#type: Optional<TypeDeclaration<?>> = cu.get_types().stream().filter(|t| t.get_name().get_id().equals(type_name)).findFirst();
+		let r#type: Optional = cu.get_types().stream().filter(|t| t.get_name().get_id().equals(type_name)).findFirst();
 		/* final */ let inner_type_name: String = crate::com::github::javaparser::resolution::navigator::Navigator::get_inner_type_name(qualified_name);
 		if r#type.isPresent() && !inner_type_name.isEmpty() {
 			return crate::com::github::javaparser::resolution::navigator::Navigator::find_type(&r#type.get(), inner_type_name);
@@ -199,7 +199,7 @@ impl Navigator {
 	/// "D.E".
 	pub fn find_type(td: &crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration, qualified_name: &java::lang::String) -> java::util::Optional {
 		/* final */ let type_name: String = crate::com::github::javaparser::resolution::navigator::Navigator::get_outer_type_name(qualified_name);
-		let mut r#type: Optional<TypeDeclaration<?>> = Optional::empty();
+		let mut r#type: Optional = Optional::empty();
 		for n in td.get_members() {
 			if java::lang::instance_of::<TypeDeclaration>(n) && (n as TypeDeclaration<?>).get_name().get_id().equals(type_name) {
 				r#type = Optional::of(n as TypeDeclaration<?>);

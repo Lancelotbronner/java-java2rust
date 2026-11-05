@@ -26,11 +26,11 @@ impl ReshuffledDiffElementExtractor {
 				let elements_from_previous_order: CsmMix = reshuffled.get_previous_order();
 				let elements_from_next_order: CsmMix = reshuffled.get_next_order();
 				// This contains indexes from elementsFromNextOrder to indexes from elementsFromPreviousOrder
-				let correspondance_between_next_order_and_previous_order: Map<Integer, Integer> = self.get_correspondance_between_next_order_and_previous_order(elements_from_previous_order, elements_from_next_order);
+				let correspondance_between_next_order_and_previous_order: Map = self.get_correspondance_between_next_order_and_previous_order(elements_from_previous_order, elements_from_next_order);
 				// We now find out which Node Text elements corresponds to the elements in the original CSM
-				let node_text_index_of_previous_elements: List<Integer> = self.find_index_of_corresponding_node_text_element(&elements_from_previous_order.get_elements(), self.node_text);
+				let node_text_index_of_previous_elements: List = self.find_index_of_corresponding_node_text_element(&elements_from_previous_order.get_elements(), self.node_text);
 				let node_text_index_of_previous_elements_iterator: PeekingIterator<Integer> = PeekingIterator::new(node_text_index_of_previous_elements);
-				let node_text_index_to_previous_c_s_m_index: Map<Integer, Integer> = HashMap::new();
+				let node_text_index_to_previous_c_s_m_index: Map = HashMap::new();
 				while node_text_index_of_previous_elements_iterator.has_next() {
 					let value: i32 = node_text_index_of_previous_elements_iterator.next()?;
 					if value != -1 {
@@ -39,9 +39,9 @@ impl ReshuffledDiffElementExtractor {
 				}
 				let last_node_text_index: i32 = node_text_index_of_previous_elements.stream().max(Integer::compareTo).orElse(-1);
 				// Elements to be added at the end
-				let elements_to_be_added_at_the_end: List<CsmElement> = LinkedList::new();
-				let next_order_elements: List<CsmElement> = elements_from_next_order.get_elements();
-				let elements_to_add_before_given_original_c_s_m_element: Map<Integer, List<CsmElement>> = HashMap::new();
+				let elements_to_be_added_at_the_end: List = LinkedList::new();
+				let next_order_elements: List = elements_from_next_order.get_elements();
+				let elements_to_add_before_given_original_c_s_m_element: Map = HashMap::new();
 				for ni in 0..next_order_elements.size() {
 					// If it has a mapping, then it is kept
 					if !correspondance_between_next_order_and_previous_order.containsKey(ni) {
@@ -122,7 +122,7 @@ impl ReshuffledDiffElementExtractor {
 	     * position of the last element kept {@code syncNextIndex}.
 	     */
 	fn get_correspondance_between_next_order_and_previous_order(&self, elements_from_previous_order: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix, elements_from_next_order: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix) -> java::util::Map {
-		let correspondance_between_next_order_and_previous_order: Map<Integer, Integer> = HashMap::new();
+		let correspondance_between_next_order_and_previous_order: Map = HashMap::new();
 		let previous_order_elements_iterator: IndexTrackingIterator<CsmElement> = IndexTrackingIterator::new(&elements_from_previous_order.get_elements());
 		let mut sync_next_index: i32 = 0;
 		while previous_order_elements_iterator.has_next() {
@@ -142,13 +142,13 @@ impl ReshuffledDiffElementExtractor {
 	}
 
 	fn find_index_of_corresponding_node_text_element(&self, elements: &java::util::List, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
-		let corresponding_indices: List<Integer> = ArrayList::new();
+		let corresponding_indices: List = ArrayList::new();
 		let csm_element_list_iterator: PeekingIterator<CsmElement> = PeekingIterator::new(elements);
 		while csm_element_list_iterator.has_next() {
 			let is_first_iteration_on_csm_elements: bool = !csm_element_list_iterator.has_previous();
 			let previous_csm_element_index: i32 = csm_element_list_iterator.previous_index();
 			let csm_element: CsmElement = csm_element_list_iterator.next()?;
-			let potential_matches: Map<MatchClassification, Integer> = EnumMap::new(java::lang::class_of::<MatchClassification>());
+			let potential_matches: Map = EnumMap::new(java::lang::class_of::<MatchClassification>());
 			let node_text_list_iterator: PeekingIterator<TextElement> = PeekingIterator::new(&node_text.get_elements());
 			while node_text_list_iterator.has_next() {
 				let is_first_iteration_on_node_text_elements: bool = !node_text_list_iterator.has_previous();
@@ -182,7 +182,7 @@ impl ReshuffledDiffElementExtractor {
 				}
 			}
 			// Prioritize the matches from best to worst
-			let best_match_key: Optional<MatchClassification> = potential_matches.keySet().stream().min(&Comparator::comparing(MatchClassification::getPriority));
+			let best_match_key: Optional = potential_matches.keySet().stream().min(&Comparator::comparing(MatchClassification::getPriority));
 			if best_match_key.isPresent() {
 				corresponding_indices.add(&potential_matches.get(&best_match_key.get()));
 			} else {

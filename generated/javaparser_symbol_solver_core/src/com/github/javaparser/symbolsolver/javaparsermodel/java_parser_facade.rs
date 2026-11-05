@@ -105,7 +105,7 @@ impl JavaParserFacade {
 
 	pub fn solve(&self, explicit_constructor_invocation_stmt: &javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		// Constructor invocation must exist within a class (not interface).
-		let opt_ancestor_class_or_interface_node: Optional<ClassOrInterfaceDeclaration> = explicit_constructor_invocation_stmt.find_ancestor(java::lang::class_of::<ClassOrInterfaceDeclaration>());
+		let opt_ancestor_class_or_interface_node: Optional = explicit_constructor_invocation_stmt.find_ancestor(java::lang::class_of::<ClassOrInterfaceDeclaration>());
 		if !opt_ancestor_class_or_interface_node.isPresent() {
 			return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::unsolved();
 		}
@@ -120,7 +120,7 @@ impl JavaParserFacade {
 			type_decl = resolved_class_node.as_reference_type();
 		} else {
 			// super()
-			let super_class: Optional<ResolvedReferenceType> = resolved_class_node.as_class()?.get_super_class();
+			let super_class: Optional = resolved_class_node.as_class()?.get_super_class();
 			if super_class.isPresent() && super_class.get().get_type_declaration().isPresent() {
 				type_decl = super_class.get().get_type_declaration().get();
 			}
@@ -129,8 +129,8 @@ impl JavaParserFacade {
 			return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::unsolved();
 		}
 		// Solve each of the arguments being passed into this constructor invocation.
-		let argument_types: List<ResolvedType> = LinkedList::new();
-		let placeholders: List<LambdaArgumentTypePlaceholder> = LinkedList::new();
+		let argument_types: List = LinkedList::new();
+		let placeholders: List = LinkedList::new();
 		self.solve_arguments(explicit_constructor_invocation_stmt, &explicit_constructor_invocation_stmt.get_arguments(), solve_lambdas, argument_types, placeholders)?;
 		// Determine which constructor is referred to, and return it.
 		let res: SymbolReference<ResolvedConstructorDeclaration> = ConstructorResolutionLogic::find_most_applicable(&(type_decl as ResolvedClassDeclaration).get_constructors(), argument_types, self.type_solver)?;
@@ -151,9 +151,9 @@ impl JavaParserFacade {
 				return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::solved(&clazz.get_corresponding_declaration());
 			}
 			// Attempt to resolve locally in Compilation unit
-			let cu: Optional<CompilationUnit> = node.find_ancestor(java::lang::class_of::<CompilationUnit>());
+			let cu: Optional = node.find_ancestor(java::lang::class_of::<CompilationUnit>());
 			if cu.isPresent() {
-				let class_by_name: Optional<ClassOrInterfaceDeclaration> = cu.get().get_class_by_name(class_name);
+				let class_by_name: Optional = cu.get().get_class_by_name(class_name);
 				if class_by_name.isPresent() {
 					return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::solved(&self.get_type_declaration(&class_by_name.get()));
 				}
@@ -164,8 +164,8 @@ impl JavaParserFacade {
 
 	/// Given a constructor call find out to which constructor declaration it corresponds.
 	pub fn solve(&self, object_creation_expr: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let argument_types: List<ResolvedType> = LinkedList::new();
-		let placeholders: List<LambdaArgumentTypePlaceholder> = LinkedList::new();
+		let argument_types: List = LinkedList::new();
+		let placeholders: List = LinkedList::new();
 		self.solve_arguments(object_creation_expr, &object_creation_expr.get_arguments(), solve_lambdas, argument_types, placeholders)?;
 		let mut type_decl: ResolvedReferenceTypeDeclaration = null;
 		if object_creation_expr.get_anonymous_class_body().isPresent() {
@@ -195,11 +195,11 @@ impl JavaParserFacade {
 			// so this information is added to the `LambdaArgumentTypePlaceholder` in the block below.
 			if parameter_value.is_lambda_expr() {
 				let lambda_expr: LambdaExpr = parameter_value.as_lambda_expr()?;
-				let mut body_block_has_explicit_non_void_return: Optional<Boolean>;
+				let mut body_block_has_explicit_non_void_return: Optional;
 				if !lambda_expr.get_body().is_block_stmt() {
 					body_block_has_explicit_non_void_return = Optional::empty();
 				} else {
-					let explicit_return: Optional<ReturnStmt> = lambda_expr.get_body().find_first(java::lang::class_of::<ReturnStmt>())?;
+					let explicit_return: Optional = lambda_expr.get_body().find_first(java::lang::class_of::<ReturnStmt>())?;
 					if explicit_return.isPresent() {
 						body_block_has_explicit_non_void_return = Optional::of(&explicit_return.get().get_expression().isPresent());
 					} else {
@@ -235,8 +235,8 @@ impl JavaParserFacade {
 
 	/// Given a method call find out to which method declaration it corresponds.
 	pub fn solve(&self, method_call_expr: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let argument_types: List<ResolvedType> = LinkedList::new();
-		let placeholders: List<LambdaArgumentTypePlaceholder> = LinkedList::new();
+		let argument_types: List = LinkedList::new();
+		let placeholders: List = LinkedList::new();
 		self.solve_arguments(method_call_expr, &method_call_expr.get_arguments(), solve_lambdas, argument_types, placeholders)?;
 		let res: SymbolReference<ResolvedMethodDeclaration> = JavaParserFactory::get_context(method_call_expr, self.type_solver)?.solve_method(&method_call_expr.get_name().get_id(), argument_types, false);
 		for placeholder in placeholders {
@@ -248,7 +248,7 @@ impl JavaParserFacade {
 	/// Given a method reference find out to which method declaration it corresponds.
 	pub fn solve(&self, method_reference_expr: &javaparser_core::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		// pass empty argument list to be populated
-		let argument_types: List<ResolvedType> = LinkedList::new();
+		let argument_types: List = LinkedList::new();
 		return JavaParserFactory::get_context(method_reference_expr, self.type_solver)?.solve_method(&method_reference_expr.get_identifier(), argument_types, false);
 	}
 
@@ -347,7 +347,7 @@ impl JavaParserFacade {
 			return node.get_data(self.TYPE_WITH_LAMBDAS_RESOLVED)?;
 		}
 		// Try to return a value from the cache of resolved types using lambda expressions
-		let res: Optional<ResolvedType> = node.find_data(self.TYPE_WITH_LAMBDAS_RESOLVED)?;
+		let res: Optional = node.find_data(self.TYPE_WITH_LAMBDAS_RESOLVED)?;
 		if res.isPresent() {
 			return res.get();
 		}
@@ -372,13 +372,13 @@ impl JavaParserFacade {
 		}
 		// Extract the type declaration from the reference type
 		let resolved_type_decl: ResolvedReferenceTypeDeclaration = type_of_scope.as_reference_type()?.get_type_declaration().orElseThrow(|| UnsolvedSymbolException::new("TypeDeclaration unexpectedly empty for type: " + type_of_scope));
-		let all_methods: Set<MethodUsage> = resolved_type_decl.get_all_methods();
+		let all_methods: Set = resolved_type_decl.get_all_methods();
 		let method_name: String = method_reference_expr.get_identifier();
 		// JLS §15.12.2.1: "Identify Potentially Applicable Methods"
 		// "The class or interface determined by compile-time step 1 (§15.12.1) is searched
 		// for all member methods that are potentially applicable to this method invocation."
 		// Filter methods by name first.
-		let candidate_methods: List<MethodUsage> = all_methods.stream().filter(|m| m.get_name().equals(method_name)).collect(&Collectors::toList());
+		let candidate_methods: List = all_methods.stream().filter(|m| m.get_name().equals(method_name)).collect(&Collectors::toList());
 		if candidate_methods.isEmpty() {
 			return Err(UnsolvedSymbolException::new("Cannot find method '" + method_name + "' in type " + type_of_scope));
 		}
@@ -405,7 +405,7 @@ impl JavaParserFacade {
 		//            → convert(int) is instance, paramTypes = [Integer]
 		//            → ALL paramTypes go to method parameters: [Integer]
 		//            → The receiver is foo (already bound at reference creation time)
-		let mut result: Optional<MethodUsage>;
+		let mut result: Optional;
 		if scope.is_type_expr() && type_of_scope.is_reference_type() && !method_reference_expr.is_scope_primary_expr() {
 			// JLS §15.13.1: "If the method reference expression has the form ReferenceType ::
 			// [TypeArguments] Identifier, the potentially applicable methods are:"
@@ -419,7 +419,7 @@ impl JavaParserFacade {
 			// JLS §15.13.1: For static methods, "the arity of m is k, and the type of each
 			// parameter matches the corresponding parameter type of the function type"
 			// This means: ALL paramTypes map to method parameters
-			let static_methods: List<MethodUsage> = candidate_methods.stream().filter(|m| m.get_declaration().is_static()).collect(&Collectors::toList());
+			let static_methods: List = candidate_methods.stream().filter(|m| m.get_declaration().is_static()).collect(&Collectors::toList());
 			if !static_methods.isEmpty() {
 				// JLS §15.12.2: Apply the method resolution process (phases 1-3)
 				// Pass ALL paramTypes because they all map to method parameters
@@ -430,13 +430,13 @@ impl JavaParserFacade {
 			}
 			// This means: First paramType is the receiver type, remaining paramTypes are method parameters
 			if !param_types.isEmpty() {
-				let instance_methods: List<MethodUsage> = candidate_methods.stream().filter(|m| !m.get_declaration().is_static()).collect(&Collectors::toList());
+				let instance_methods: List = candidate_methods.stream().filter(|m| !m.get_declaration().is_static()).collect(&Collectors::toList());
 				if !instance_methods.isEmpty() {
 					// Split paramTypes: first is receiver, rest are method parameters
 					// Example: Function<String, Integer> has paramTypes = [String, Integer]
 					//          For String::concat, first param (String) is receiver
 					//          Remaining params ([Integer]) go to method parameters
-					let method_params: List<ResolvedType> = param_types.subList(1, &param_types.size());
+					let method_params: List = param_types.subList(1, &param_types.size());
 					// JLS §15.12.2.2-4: Apply phases 1-3 of method resolution
 					// Pass only the method parameters (excluding receiver type)
 					result = MethodResolutionLogic::find_most_applicable_usage(instance_methods, method_name, method_params, self.type_solver)?;
@@ -473,7 +473,7 @@ impl JavaParserFacade {
 			//   - convert(int) signature: takes 1 parameter
 			//   - ALL paramTypes [Integer] go to method parameters
 			//   - Match: convert(int) with [Integer] ✓
-			let instance_methods: List<MethodUsage> = candidate_methods.stream().filter(|m| !m.get_declaration().is_static()).collect(&Collectors::toList());
+			let instance_methods: List = candidate_methods.stream().filter(|m| !m.get_declaration().is_static()).collect(&Collectors::toList());
 			if instance_methods.isEmpty() {
 				return Err(UnsolvedSymbolException::new("No non-static methods named '" + method_name + "' found in type " + type_of_scope + " (method reference with expression scope must reference instance methods)"));
 			}
@@ -630,7 +630,7 @@ impl JavaParserFacade {
 	}
 
 	fn for_each_stmt_with_variable_declarator(&self, variable_declarator: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> java::util::Optional {
-		let mut node: Optional<Node> = variable_declarator.get_parent_node();
+		let mut node: Optional = variable_declarator.get_parent_node();
 		if !node.isPresent() || !(java::lang::instance_of::<VariableDeclarationExpr>(node.get())) {
 			return Optional::empty();
 		}
@@ -650,7 +650,7 @@ impl JavaParserFacade {
 	}
 
 	pub fn solve_method_as_usage(&self, call: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
-		let params: List<ResolvedType> = ArrayList::new();
+		let params: List = ArrayList::new();
 		if call.get_arguments() != null {
 			for param in call.get_arguments() {
 				// getTypeConcrete(Node node, boolean solveLambdas)
@@ -672,7 +672,7 @@ impl JavaParserFacade {
 			}
 		}
 		let context: Context = JavaParserFactory::get_context(call, self.type_solver)?;
-		let method_usage: Optional<MethodUsage> = context.solve_method_as_usage(&call.get_name().get_id(), params);
+		let method_usage: Optional = context.solve_method_as_usage(&call.get_name().get_id(), params);
 		if !method_usage.isPresent() {
 			return Err(UnsolvedSymbolException::new("Method '" + call.get_name() + "' cannot be resolved in context " + call + " (line: " + call.get_range().map(|r| "" + r.begin.line).orElse("??") + ") " + context + ". Parameter types: " + params));
 		}

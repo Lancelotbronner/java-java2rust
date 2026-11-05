@@ -88,9 +88,9 @@ impl JavaParserTypeSolver {
 
 	fn populate_module_info_cache(&self, src_dir: &java::nio::file::Path) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		let r0 = 'try0: {
-			{ let files: Stream<Path> = Files::walk(src_dir); let modules: List<ModuleDeclaration> = files.filter(|path| path.endsWith("module-info.java")).map(self::parse).filter(|cu| cu.isPresent() && cu.get().get_module().isPresent()).map(|cu| cu.get().get_module().get()).collect(&Collectors::toList());
+			{ let files: Stream = Files::walk(src_dir); let modules: List = files.filter(|path| path.endsWith("module-info.java")).map(self::parse).filter(|cu| cu.isPresent() && cu.get().get_module().isPresent()).map(|cu| cu.get().get_module().get()).collect(&Collectors::toList());
 			for module in modules {
-				let exported_packages: ArrayList<String> = ArrayList::new();
+				let exported_packages: ArrayList = ArrayList::new();
 				for directive in module.get_directives() {
 					if directive.is_module_exports_directive() {
 						exported_packages.add(&match directive.as_module_exports_directive() {
@@ -151,7 +151,7 @@ impl JavaParserTypeSolver {
 
 	fn parse(&mut self, src_file: &java::nio::file::Path) -> java::util::Optional {
 		let r0 = 'try0: {
-			let cached_parsed_file: Optional<Optional<CompilationUnit>> = self.parsed_files.get(&src_file.toAbsolutePath());
+			let cached_parsed_file: Optional = self.parsed_files.get(&src_file.toAbsolutePath());
 			// If the value is already cached
 			if cached_parsed_file.isPresent() {
 				return cached_parsed_file.get();
@@ -163,7 +163,7 @@ impl JavaParserTypeSolver {
 			}
 			// JavaParser only allow one parse at time.
 			synchronized (self.java_parser) {
-				let compilation_unit: Optional<CompilationUnit> = match self.java_parser.parse(COMPILATION_UNIT, &match javaparser_core::com::github::javaparser::providers::Providers::provider(src_file, &self.java_parser.get_parser_configuration().get_character_encoding()) {
+				let compilation_unit: Optional = match self.java_parser.parse(COMPILATION_UNIT, &match javaparser_core::com::github::javaparser::providers::Providers::provider(src_file, &self.java_parser.get_parser_configuration().get_character_encoding()) {
 					Err(e) => break 'try0 Err(e),
 					Ok(s) => s,
 				}) {
@@ -196,15 +196,15 @@ impl JavaParserTypeSolver {
 
 	fn parse_directory(&mut self, src_directory: &java::nio::file::Path, recursively: bool) -> java::util::List {
 		let r0 = 'try0: {
-			let cached_value: Optional<List<CompilationUnit>> = self.parsed_directories.get(&src_directory.toAbsolutePath());
+			let cached_value: Optional = self.parsed_directories.get(&src_directory.toAbsolutePath());
 			if cached_value.isPresent() {
 				return cached_value.get();
 			}
 			// If not cached, we need to load it
-			let units: List<CompilationUnit> = ArrayList::new();
+			let units: List = ArrayList::new();
 			if Files::exists(src_directory) {
 				let r1 = 'try1: {
-					{ let srcDirectoryStream: DirectoryStream<Path> = Files::newDirectoryStream(src_directory); src_directory_stream.forEach(|file| {
+					{ let srcDirectoryStream: DirectoryStream = Files::newDirectoryStream(src_directory); src_directory_stream.forEach(|file| {
 						if file.getFileName().toString().toLowerCase().endsWith(".java") {
 							match self.parse(file) {
 								Err(e) => break 'try1 Err(e),
@@ -240,7 +240,7 @@ impl JavaParserTypeSolver {
 	}
 
 	pub fn try_to_solve_type(&mut self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let cached_value: Optional<SymbolReference<ResolvedReferenceTypeDeclaration>> = self.found_types.get(name);
+		let cached_value: Optional = self.found_types.get(name);
 		if cached_value.isPresent() {
 			return cached_value.get();
 		}
@@ -269,9 +269,9 @@ impl JavaParserTypeSolver {
 			// As an optimization we first try to look in the canonical position where we expect to find the file
 			if FileUtils::is_valid_path(&file_path.toString()) {
 				let src_file: Path = Paths::get(&file_path.toString());
-				let compilation_unit: Optional<CompilationUnit> = self.parse(src_file)?;
+				let compilation_unit: Optional = self.parse(src_file)?;
 				if compilation_unit.isPresent() {
-					let ast_type_declaration: Optional<TypeDeclaration<?>> = Navigator::find_type(&compilation_unit.get(), &type_name.toString());
+					let ast_type_declaration: Optional = Navigator::find_type(&compilation_unit.get(), &type_name.toString());
 					if ast_type_declaration.isPresent() {
 						return SymbolReference::solved(&JavaParserFacade::get(self).get_type_declaration(&ast_type_declaration.get()));
 					}
@@ -282,9 +282,9 @@ impl JavaParserTypeSolver {
 			}
 			// We try just in the same package, for classes defined in a file not named as the class itself
 			if FileUtils::is_valid_path(dir_to_parse) {
-				let compilation_units: List<CompilationUnit> = self.parse_directory(&Paths::get(dir_to_parse))?;
+				let compilation_units: List = self.parse_directory(&Paths::get(dir_to_parse))?;
 				for compilation_unit in compilation_units {
-					let ast_type_declaration: Optional<TypeDeclaration<?>> = Navigator::find_type(compilation_unit, &type_name.toString());
+					let ast_type_declaration: Optional = Navigator::find_type(compilation_unit, &type_name.toString());
 					if ast_type_declaration.isPresent() {
 						return SymbolReference::solved(&JavaParserFacade::get(self).get_type_declaration(&ast_type_declaration.get()));
 					}

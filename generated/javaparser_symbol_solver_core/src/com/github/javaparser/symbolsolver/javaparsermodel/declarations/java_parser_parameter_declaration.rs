@@ -32,7 +32,7 @@ impl JavaParserParameterDeclaration {
 
 	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if self.wrapped_node.get_type().is_unknown_type() && java::lang::instance_of::<LambdaExprContext>(JavaParserFactory::get_context(self.wrapped_node, self.type_solver)?) {
-			let value: Optional<Value> = JavaParserFactory::get_context(self.wrapped_node, self.type_solver)?.solve_symbol_as_value(&self.wrapped_node.get_name_as_string());
+			let value: Optional = JavaParserFactory::get_context(self.wrapped_node, self.type_solver)?.solve_symbol_as_value(&self.wrapped_node.get_name_as_string());
 			if value.isPresent() {
 				return value.get().get_type();
 			}

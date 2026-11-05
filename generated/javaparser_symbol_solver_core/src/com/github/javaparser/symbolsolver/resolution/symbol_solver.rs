@@ -86,7 +86,7 @@ impl SymbolSolver {
 	}
 
 	pub fn solve_type_usage(&self, name: &java::lang::String, context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		let generic_type: Optional<ResolvedType> = context.solve_generic_type(name);
+		let generic_type: Optional = context.solve_generic_type(name);
 		if generic_type.isPresent() {
 			return generic_type.get();
 		}

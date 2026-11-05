@@ -97,7 +97,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 			let transformed_tp: ResolvedType = transformer.transform(tp);
 			// Identity comparison on purpose
 			if transformed_tp != tp {
-				let type_parameters_corrected: List<ResolvedType> = result.as_reference_type()?.type_parameters_values();
+				let type_parameters_corrected: List = result.as_reference_type()?.type_parameters_values();
 				type_parameters_corrected.set(i, transformed_tp);
 				result = self.create(self.base.type_declaration, type_parameters_corrected);
 			}
@@ -119,13 +119,13 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 			}
 			// FIXME
 			if true {
-				let type_parameters_corrected: List<ResolvedType> = result.as_reference_type().type_parameters_values();
+				let type_parameters_corrected: List = result.as_reference_type().type_parameters_values();
 				type_parameters_corrected.set(i, transformed_tp);
 				result = self.create(self.base.type_declaration, type_parameters_corrected);
 			}
 			i += 1;
 		}
-		let values: List<ResolvedType> = result.type_parameters_values();
+		let values: List = result.type_parameters_values();
 		// FIXME
 		if values.contains(tp_to_replace) {
 			let index: i32 = values.indexOf(tp_to_replace);
@@ -195,7 +195,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 			return false;
 		}
 		if other.is_union_type() {
-			let common: Optional<ResolvedReferenceType> = other.as_union_type()?.get_common_ancestor();
+			let common: Optional = other.as_union_type()?.get_common_ancestor();
 			return common.map(|ancestor| self.is_assignable_by(ancestor)?).orElse(false);
 		}
 		// or to a variable of type Object, Cloneable or java.io.Serializable.
@@ -214,14 +214,14 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 	fn get_all_ancestors(&self) -> java::util::List { self.get_all_ancestors(ResolvedReferenceTypeDeclaration.depthFirstFunc) }
 	fn get_direct_ancestors(&self) -> java::util::List {
 		// We need to go through the inheritance line and propagate the type parameters
-		let mut ancestors: List<ResolvedReferenceType> = self.base.type_declaration.get_ancestors();
+		let mut ancestors: List = self.base.type_declaration.get_ancestors();
 		ancestors = ancestors.stream().map(|a| self.type_parameters_map().replace_all(a).as_reference_type()?).collect(&Collectors::toList());
 		// Conditionally re-insert java.lang.Object as an ancestor.
 		if self.get_type_declaration().isPresent() {
 			let this_type_declaration: ResolvedReferenceTypeDeclaration = self.get_type_declaration().get();
 			// The superclass of interfaces is always null
 			if this_type_declaration.is_class() {
-				let optional_super_class: Optional<ResolvedReferenceType> = this_type_declaration.as_class()?.get_super_class();
+				let optional_super_class: Optional = this_type_declaration.as_class()?.get_super_class();
 				let super_class_is_java_lang_object: bool = optional_super_class.isPresent() && optional_super_class.get().is_java_lang_object();
 				let this_is_java_lang_object: bool = this_type_declaration.as_class()?.is_java_lang_object();
 				if super_class_is_java_lang_object && !this_is_java_lang_object {
@@ -252,7 +252,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 	/// Get the values for all type parameters declared on this type.
 	/// In case of raw types the values correspond to TypeVariables.
 	fn get_type_parameters_map(&self) -> java::util::List {
-		let type_parameters_map: List<Pair<ResolvedTypeParameterDeclaration, ResolvedType>> = ArrayList::new();
+		let type_parameters_map: List = ArrayList::new();
 		if !self.is_raw_type() {
 			for i in 0..self.base.type_declaration.get_type_parameters().size() {
 				type_parameters_map.add(Pair::new(&self.base.type_declaration.get_type_parameters().get(i), &self.type_parameters_values().get(i)));
@@ -284,7 +284,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 	fn get_id(&self) -> java::lang::String { self.base.type_declaration.get_id() }
 	fn get_declared_methods(&self) -> java::util::Set {
 		// TODO replace variables
-		let methods: Set<MethodUsage> = HashSet::new();
+		let methods: Set = HashSet::new();
 		self.get_type_declaration().ifPresent(|reference_type_declaration| {
 			for method_declaration in reference_type_declaration.get_declared_methods() {
 				let method_usage: MethodUsage = MethodUsage::new(method_declaration);
@@ -294,7 +294,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 		return methods;
 	}
 	fn get_declared_fields(&self) -> java::util::Set {
-		let all_fields: Set<ResolvedFieldDeclaration> = LinkedHashSet::new();
+		let all_fields: Set = LinkedHashSet::new();
 		if self.get_type_declaration().isPresent() {
 			all_fields.addAll(&self.get_type_declaration().get().get_declared_fields());
 		}
@@ -350,7 +350,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 			return ArrayList::new();
 		}
 		// Get the methods declared directly on this.
-		let all_methods: List<ResolvedMethodDeclaration> = LinkedList::new(&self.get_type_declaration().get().get_declared_methods());
+		let all_methods: List = LinkedList::new(&self.get_type_declaration().get().get_declared_methods());
 		// Also get methods inherited from ancestors.
 		self.get_direct_ancestors().forEach(|a| all_methods.addAll(&a.get_all_methods()));
 		return all_methods;
@@ -358,7 +358,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 	/// Fields which are visible to inheritors. They include all inherited fields which are visible to this
 	/// type plus all declared fields which are not private.
 	fn get_all_fields_visible_to_inheritors(&self) -> java::util::List {
-		let res: List<ResolvedFieldDeclaration> = LinkedList::new(&self.get_declared_fields().stream().filter(|f| f.access_specifier() != AccessSpecifier::PRIVATE).collect(&Collectors::toList()));
+		let res: List = LinkedList::new(&self.get_declared_fields().stream().filter(|f| f.access_specifier() != AccessSpecifier::PRIVATE).collect(&Collectors::toList()));
 		self.get_direct_ancestors().forEach(|a| res.addAll(&a.get_all_fields_visible_to_inheritors()));
 		return res;
 	}
@@ -381,7 +381,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 			if self.is_raw_type() || other.is_raw_type() {
 				return true;
 			}
-			let type_parameters_values: List<ResolvedType> = self.type_parameters_values();
+			let type_parameters_values: List = self.type_parameters_values();
 			if type_parameters_values.size() != other.type_parameters_values().size() {
 				return Err(IllegalStateException::new());
 			}
@@ -403,8 +403,8 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 							// extends Comparable<K>}
 							// we have to compare the type of the erased bound (in this example the type @{code
 							// Comparable}).
-							let this_bounds: List<ResolvedType> = this_param.as_type_variable()?.as_type_parameter().get_bounds().stream().map(Bound::getType).map(|r#type| r#type.erasure()).collect(&Collectors::toList());
-							let other_bounds: List<ResolvedType> = other_param.as_type_variable()?.as_type_parameter().get_bounds().stream().map(Bound::getType).map(|r#type| r#type.erasure()).collect(&Collectors::toList());
+							let this_bounds: List = this_param.as_type_variable()?.as_type_parameter().get_bounds().stream().map(Bound::getType).map(|r#type| r#type.erasure()).collect(&Collectors::toList());
+							let other_bounds: List = other_param.as_type_variable()?.as_type_parameter().get_bounds().stream().map(Bound::getType).map(|r#type| r#type.erasure()).collect(&Collectors::toList());
 							return this_bounds.size() == other_bounds.size() && other_bounds.containsAll(this_bounds);
 						}
 						if !(java::lang::instance_of::<ResolvedTypeVariable>(this_param)) && java::lang::instance_of::<ResolvedTypeVariable>(other_param) {
@@ -428,7 +428,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 		// verify if the ResolvedTypeVariable has only one type variable and the bound is
 		// not a reference type with a bound parameter
 		// for example EnumSet<E> noneOf(Class<E> elementType)
-		let bounds: List<Bound> = type_variable.as_type_variable().as_type_parameter().get_bounds();
+		let bounds: List = type_variable.as_type_variable().as_type_parameter().get_bounds();
 		if bounds.size() == 1 {
 			let bound_type: ResolvedType = bounds.get(0).get_type();
 			let has_type_parameter: bool = bound_type.is_reference_type() && !bound_type.as_reference_type()?.typeParametersMap.is_empty();
@@ -479,7 +479,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 		}
 		return self.create(self.base.type_declaration, &self.erasure_of_paramaters(self.base.type_parameters_map));
 	}
-	fn erasure_of_paramaters(&self, type_parameters_map: &crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap) -> java::util::List { ArrayList<ResolvedType>::new() }
+	fn erasure_of_paramaters(&self, type_parameters_map: &crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap) -> java::util::List { ArrayList::new() }
 	fn is_java_object(&self, rt: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool { rt != null && rt.is_reference_type() && rt.as_reference_type()?.is_java_lang_object() }
 	fn to_descriptor(&self) -> java::lang::String { String::format("L%s;", &self.get_qualified_name().replace(".", "/")) }
 }

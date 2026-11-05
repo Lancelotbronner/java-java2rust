@@ -48,7 +48,7 @@ impl JavaTranspiler {
 					return pkg;
 				}
 			}
-			let qualifier: Optional<Name> = name.get_qualifier();
+			let qualifier: Optional = name.get_qualifier();
 			if qualifier.isEmpty() {
 				unimplemented!();
 			}

@@ -39,7 +39,7 @@ impl LeastUpperBoundLogic {
 		// The direct supertypes of the null type are all reference types other than the null type itself.
 		// One way to handle this case is to remove the type null from the list of types.
 		// Provides the concret type of Lazy type if needed
-		let resolved_types: Set<ResolvedType> = types.stream().filter(|r#type| !(java::lang::instance_of::<NullType>(r#type))).map(|r#type| self.concrete_type(r#type)).collect(&Collectors::toSet());
+		let resolved_types: Set = types.stream().filter(|r#type| !(java::lang::instance_of::<NullType>(r#type))).map(|r#type| self.concrete_type(r#type)).collect(&Collectors::toSet());
 		// reduces the set in the presence of enumeration type because members are
 		// not equal and they do not have an explicit super type.
 		// So we only keep one enumeration for all the members of an enumeration
@@ -54,7 +54,7 @@ impl LeastUpperBoundLogic {
 		// For each Ui (1 ≤ i ≤ k):
 		//
 		// Let ST(Ui) be the set of supertypes of Ui.
-		let supertypes: List<Set<ResolvedType>> = self.supertypes(resolved_types);
+		let supertypes: List = self.supertypes(resolved_types);
 		//
 		// Let EST(Ui), the set of erased supertypes of Ui, be:
 		//
@@ -72,10 +72,10 @@ impl LeastUpperBoundLogic {
 		// Collection, Object } yields { List, Collection, Object }, which will eventually enable us to produce
 		// List<?>.
 		//
-		let erased_supertypes: List<Set<ResolvedType>> = self.erased(supertypes);
+		let erased_supertypes: List = self.erased(supertypes);
 		// Let EC, the erased candidate set for U1 ... Uk, be the intersection of all the sets EST(Ui) (1 ≤ i ≤ k).
 		//
-		let erased_candidates: List<ResolvedType> = self.intersection(erased_supertypes);
+		let erased_candidates: List = self.intersection(erased_supertypes);
 		// Let MEC, the minimal erased candidate set for U1 ... Uk, be:
 		//
 		// MEC = { V | V in EC, and for all W ≠ V in EC, it is not the case that W <: V }
@@ -84,7 +84,7 @@ impl LeastUpperBoundLogic {
 		// of other candidates.
 		// This is what computing MEC accomplishes.
 		// In our running example, we had EC = { List, Collection, Object }, so MEC = { List }.
-		let minimal_erased_candidates: List<ResolvedType> = self.minimal_candidates(erased_candidates);
+		let minimal_erased_candidates: List = self.minimal_candidates(erased_candidates);
 		if minimal_erased_candidates.isEmpty() {
 			unimplemented!();
 		}
@@ -165,9 +165,9 @@ impl LeastUpperBoundLogic {
 		//
 		// The possibility of an infinite type stems from the recursive calls to lub().
 		// Readers familiar with recursive types should note that an infinite type is not the same as a recursive type.
-		let erased_type_parameterizations: Collection<ResolvedType> = relevant_parameterizations.get(erased_best);
+		let erased_type_parameterizations: Collection = relevant_parameterizations.get(erased_best);
 		if erased_type_parameterizations != null && !erased_type_parameterizations.contains(erased_best) {
-			let searched_types: Set<ResolvedType> = HashSet::new(resolved_types);
+			let searched_types: Set = HashSet::new(resolved_types);
 			// we interrupt calculation and use the erasure of the parameterized type instead
 			if !self.lub_cache.contains(searched_types) {
 				self.lub_cache.add(searched_types);
@@ -195,8 +195,8 @@ impl LeastUpperBoundLogic {
 	     * Keep only one enum reference type per enum declaration
 	     */
 	fn filter_enum_type(&self, resolved_types: &java::util::Set) /* thrown(java.lang.UnsupportedOperationException) */ {
-		let enum_types: Map<String, ResolvedType> = HashMap::new();
-		let erased_enum_types: List<ResolvedType> = ArrayList::new();
+		let enum_types: Map = HashMap::new();
+		let erased_enum_types: List = ArrayList::new();
 		for r#type in resolved_types {
 			if self.is_enum(r#type)? {
 				// enum qualified name i.e. java.math.RoundingMode
@@ -224,7 +224,7 @@ impl LeastUpperBoundLogic {
 	}
 
 	fn supertypes(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType) -> java::util::Set {
-		let supertypes: Set<ResolvedType> = LinkedHashSet::new();
+		let supertypes: Set = LinkedHashSet::new();
 		supertypes.add(r#type);
 		supertypes.addAll(&r#type.get_all_ancestors());
 		return supertypes;
@@ -247,7 +247,7 @@ impl LeastUpperBoundLogic {
 	/// @param erasedCandidates
 	/// @return
 	fn minimal_candidates(&self, erased_candidates: &java::util::List) -> java::util::List {
-		let results: List<ResolvedType> = ArrayList::new();
+		let results: List = ArrayList::new();
 		for v in erased_candidates {
 			if erased_candidates.stream().noneMatch(|w| !w.equals(v) && v.is_assignable_by(w)) {
 				results.add(v);
@@ -309,7 +309,7 @@ impl LeastUpperBoundLogic {
 		let type1: ResolvedType = types.get(0);
 		let type2: ResolvedType = types.get(1);
 		let reduction: ResolvedType = self.least_containing_type_argument(type1, type2);
-		let reduced_list: List<ResolvedType> = Lists.new_array_list(reduction);
+		let reduced_list: List = Lists.new_array_list(reduction);
 		reduced_list.addAll(&types.subList(2, &types.size()));
 		return self.least_containing_parameterization(reduced_list);
 	}
@@ -343,7 +343,7 @@ impl LeastUpperBoundLogic {
 	}
 
 	fn bounded_as_object(&self, type_decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> bool {
-		let bounds: List<Bound> = type_decl.get_bounds();
+		let bounds: List = type_decl.get_bounds();
 		return bounds.size() == 1 && bounds.get(0).get_type().equals(&type_decl.object());
 	}
 

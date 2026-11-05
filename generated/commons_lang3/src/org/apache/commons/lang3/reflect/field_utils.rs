@@ -44,8 +44,8 @@ impl FieldUtils {
 	/// @since 3.2
 	pub fn get_all_fields_list(cls: &java::lang::Class) -> java::util::List {
 		Objects::requireNonNull(cls, "cls");
-		/* final */ let all_fields: List<Field> = ArrayList::new();
-		let mut current_class: Class<?> = cls;
+		/* final */ let all_fields: List = ArrayList::new();
+		let mut current_class: Class = cls;
 		while current_class != null {
 			Collections::addAll(all_fields, &current_class.getDeclaredFields());
 			current_class = current_class.getSuperclass();
@@ -149,7 +149,7 @@ impl FieldUtils {
 		Validate::is_true(&StringUtils::is_not_blank(field_name), "The field name must not be blank/empty")?;
 		// check up the superclass hierarchy
 		{
-			let mut acls: Class<?> = cls;
+			let mut acls: Class = cls;
 			while acls != null {
 				let r0 = 'try0: {
 					/* final */ let field: Field = acls.getDeclaredField(field_name);
@@ -262,7 +262,7 @@ impl FieldUtils {
 	/// @see SecurityManager#checkPermission
 	pub fn read_declared_field(target: &java::lang::Object, field_name: &java::lang::String, force_access: bool) -> java::lang::Object {
 		Objects::requireNonNull(target, "target");
-		/* final */ let cls: Class<?> = target.getClass();
+		/* final */ let cls: Class = target.getClass();
 		/* final */ let field: Field = crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_declared_field(cls, field_name, force_access)?;
 		Validate::is_true(field != null, "Cannot locate declared field %s.%s", cls, field_name)?;
 		// already forced access above, don't repeat it here:
@@ -389,7 +389,7 @@ impl FieldUtils {
 	/// @see SecurityManager#checkPermission
 	pub fn read_field(target: &java::lang::Object, field_name: &java::lang::String, force_access: bool) -> java::lang::Object {
 		Objects::requireNonNull(target, "target");
-		/* final */ let cls: Class<?> = target.getClass();
+		/* final */ let cls: Class = target.getClass();
 		/* final */ let field: Field = crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_field(cls, field_name, force_access)?;
 		Validate::is_true(field != null, "Cannot locate field %s on %s", field_name, cls)?;
 		// already forced access above, don't repeat it here:
@@ -589,7 +589,7 @@ impl FieldUtils {
 	/// @see SecurityManager#checkPermission
 	pub fn write_declared_field(target: &java::lang::Object, field_name: &java::lang::String, value: &java::lang::Object, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
 		Objects::requireNonNull(target, "target");
-		/* final */ let cls: Class<?> = target.getClass();
+		/* final */ let cls: Class = target.getClass();
 		/* final */ let field: Field = crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_declared_field(cls, field_name, force_access)?;
 		Validate::is_true(field != null, "Cannot locate declared field %s.%s", &cls.getName(), field_name)?;
 		// already forced access above, don't repeat it here:
@@ -725,7 +725,7 @@ impl FieldUtils {
 	/// @see SecurityManager#checkPermission
 	pub fn write_field(target: &java::lang::Object, field_name: &java::lang::String, value: &java::lang::Object, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
 		Objects::requireNonNull(target, "target");
-		/* final */ let cls: Class<?> = target.getClass();
+		/* final */ let cls: Class = target.getClass();
 		/* final */ let field: Field = crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_field(cls, field_name, force_access)?;
 		Validate::is_true(field != null, "Cannot locate declared field %s.%s", &cls.getName(), field_name)?;
 		// already forced access above, don't repeat it here:

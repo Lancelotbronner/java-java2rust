@@ -16,7 +16,7 @@ pub struct ParameterSymbolDeclarator {
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::parameter_symbol_declarator::ParameterSymbolDeclarator for ParameterSymbolDeclarator {
 	fn get_symbol_declarations(&self) -> java::util::List {
-		let symbols: List<ResolvedValueDeclaration> = LinkedList::new();
+		let symbols: List = LinkedList::new();
 		symbols.add(&JavaParserSymbolDeclaration::parameter(self.base.wrapped_node, self.base.type_solver));
 		return symbols;
 	}

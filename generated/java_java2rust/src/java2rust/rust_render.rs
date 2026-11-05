@@ -58,7 +58,7 @@ impl RustRender {
 		r#impl.setEmptyValue("");
 		// D-CONST: promoted constants belong to the impl; a `static` global does not
 		// exist inside `impl` at all, so it is rendered after the item.
-		let globals: List<String> = ArrayList::new();
+		let globals: List = ArrayList::new();
 		for field in item.statics {
 			if field.isConst {
 				r#impl.add("\t" + RustItem::reindent(&field.to_string()));
@@ -159,7 +159,7 @@ impl RustRender {
 			sb.append(';');
 			return sb.toString();
 		}
-		let rust_methods: List<MethodInfo> = ArrayList::new();
+		let rust_methods: List = ArrayList::new();
 		for method in item.methods {
 			if java::lang::instance_of::<MethodInfo>(method) {
 				rust_methods.add(m);
@@ -170,7 +170,7 @@ impl RustRender {
 		// methods are omitted (see canConvertAbstractEnumImplementsToRust).
 		let emit_methods: bool = !rust_methods.isEmpty() && rust_methods.stream().allMatch(|m| m.java.is_public() && m.java.get_body().isPresent());
 		let has_args: bool = info.constantArgs.stream().anyMatch(|args| !args.isEmpty());
-		let impl_entries: List<String> = ArrayList::new();
+		let impl_entries: List = ArrayList::new();
 		if has_args {
 			for i in 0..item.fields.size() {
 				impl_entries.add(&crate::java2rust::rust_render::RustRender::accessor(item, info, &item.fields.get(i), i));
@@ -211,7 +211,7 @@ impl RustRender {
 		sb.append("pub fn ").append(field.name).append("(self) -> ").append(if field.rustType != null { field.rustType } else { "/* Java */" }).append(" {\n");
 		sb.append("\tmatch self {\n");
 		for i in 0..info.constants.size() {
-			let args: List<String> = info.argValues.get(i);
+			let args: List = info.argValues.get(i);
 			let value: String = if index < args.size() { args.get(index) } else { "()" };
 			sb.append("\t\t").append(item.name).append("::").append(&info.constants.get(i)).append(" => ").append(value).append(",\n");
 		}
@@ -241,7 +241,7 @@ impl RustRender {
 		sb.append('}');
 		let r#impl: StringJoiner = StringJoiner::new("\n\n", &"\n\nimpl%s %s {\n".formatted(info.typarams, item.name), "}");
 		r#impl.setEmptyValue("");
-		let globals: List<String> = ArrayList::new();
+		let globals: List = ArrayList::new();
 		for field in item.statics {
 			// D-CONST: only a `const` may be declared inside `impl`.
 			if field.isConst {

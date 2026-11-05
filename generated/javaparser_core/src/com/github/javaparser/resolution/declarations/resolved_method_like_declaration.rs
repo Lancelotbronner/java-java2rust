@@ -70,7 +70,7 @@ pub trait ResolvedMethodLikeDeclaration: crate::com::github::javaparser::resolut
 		if self.get_number_of_params() == 0 {
 			return Collections::emptyList();
 		}
-		let types: List<ResolvedType> = ArrayList::new();
+		let types: List = ArrayList::new();
 		for i in 0..self.get_number_of_params() {
 			types.add(&self.get_param(i).get_type());
 		}
@@ -108,7 +108,7 @@ pub trait ResolvedMethodLikeDeclaration: crate::com::github::javaparser::resolut
 		if self.get_number_of_specified_exceptions() == 0 {
 			return Collections::emptyList();
 		}
-		let exceptions: List<ResolvedType> = ArrayList::new();
+		let exceptions: List = ArrayList::new();
 		for i in 0..self.get_number_of_specified_exceptions() {
 			exceptions.add(&self.get_specified_exception(i));
 		}

@@ -166,15 +166,15 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 	// before to call this method verify the node has a scope
 	fn get_scope(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::ast::node::Node { (node as NodeWithOptionalScope).get_scope().get() as Node }
 	fn solve_symbol_in_parent_context(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let optional_parent_context: Optional<Context> = self.get_parent()?;
+		let optional_parent_context: Optional = self.get_parent()?;
 		if !optional_parent_context.isPresent() {
 			return SymbolReference::unsolved();
 		}
 		// First check if there are any pattern expressions available to this node.
 		let parent_context: Context = optional_parent_context.get();
 		if java::lang::instance_of::<BinaryExprContext>(parent_context) || java::lang::instance_of::<IfStatementContext>(parent_context) || java::lang::instance_of::<SwitchEntryContext>(parent_context) {
-			let type_pattern_exprs: List<TypePatternExpr> = parent_context.type_pattern_exprs_exposed_to_child(&self.get_wrapped_node());
-			let local_resolution_results: List<TypePatternExpr> = type_pattern_exprs.stream().filter(|vd| vd.get_name_as_string().equals(name)).collect(&Collectors::toList());
+			let type_pattern_exprs: List = parent_context.type_pattern_exprs_exposed_to_child(&self.get_wrapped_node());
+			let local_resolution_results: List = type_pattern_exprs.stream().filter(|vd| vd.get_name_as_string().equals(name)).collect(&Collectors::toList());
 			match local_resolution_results.size() {
 				0 => parent_context.solve_symbol(name),
 				1 => {
@@ -233,7 +233,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 				return java::util::Collections::singletonList(&self.base.base.type_solver.get_solved_java_lang_object()?);
 			}
 			if type_of_scope.is_type_variable() {
-				let result: Collection<ResolvedReferenceTypeDeclaration> = ArrayList::new();
+				let result: Collection = ArrayList::new();
 				for bound in type_of_scope.as_type_parameter()?.get_bounds() {
 					// TODO: Figure out if it is appropriate to remove the orElseThrow() -- if so, how...
 					result.add(&bound.get_type().as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
@@ -257,7 +257,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 					// The best we can do is use the type variable's explicit upper bounds;
 					// if the variable is unconstrained (declared as plain `T`), we fall back
 					// to Object, which is Java's implicit upper bound for all type parameters.
-					let result: Collection<ResolvedReferenceTypeDeclaration> = ArrayList::new();
+					let result: Collection = ArrayList::new();
 					for bound in r#type.as_type_parameter()?.get_bounds() {
 						result.add(&bound.get_type().as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
 					}
@@ -286,7 +286,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 						// variable (outer context inference did not fully concretize T).
 						// Apply the same upper-bound / Object fallback as the plain
 						// type-variable case above.
-						let result: Collection<ResolvedReferenceTypeDeclaration> = ArrayList::new();
+						let result: Collection = ArrayList::new();
 						for bound in bounded.as_type_parameter()?.get_bounds() {
 							result.add(&bound.get_type().as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
 						}
@@ -337,7 +337,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 			type_of_scope = JavaParserFacade::get(self.base.base.type_solver).get_type_of_this_in(self.base.base.wrapped_node);
 		}
 		// we can replace the parameter types from the scope into the typeParametersValues
-		let inferred_types: Map<ResolvedTypeParameterDeclaration, ResolvedType> = HashMap::new();
+		let inferred_types: Map = HashMap::new();
 		for i in 0..arguments_types.size() {
 			// by replacing types I can also find new equivalences
 			// for example if I replace T=U with String because I know that T=String I can derive that also U equal
@@ -364,8 +364,8 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 	/// @param patternExpr the root of the pattern tree to traverse
 	/// @return all type pattern expressions discovered in the tree
 	fn type_pattern_exprs_discovered_in_pattern(&self, pattern_expr: &javaparser_core::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr) -> java::util::List {
-		let discovered_type_patterns: List<TypePatternExpr> = ArrayList::new();
-		let patterns_to_check: Queue<ComponentPatternExpr> = ArrayDeque::new();
+		let discovered_type_patterns: List = ArrayList::new();
+		let patterns_to_check: Queue = ArrayDeque::new();
 		patterns_to_check.add(pattern_expr);
 		while !patterns_to_check.isEmpty() {
 			let pattern_to_check: ComponentPatternExpr = patterns_to_check.remove();
@@ -383,7 +383,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 	}
 	fn find_exposed_pattern_in_parent_context(&self, parent: &javaparser_core::com::github::javaparser::ast::node::Node, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let context: Context = JavaParserFactory::get_context(parent, self.base.base.type_solver)?;
-		let pattern_variables_exposed_to_wrapped_node: List<TypePatternExpr> = context.type_pattern_exprs_exposed_to_child(self.base.base.wrapped_node);
+		let pattern_variables_exposed_to_wrapped_node: List = context.type_pattern_exprs_exposed_to_child(self.base.base.wrapped_node);
 		for type_pattern_expr in pattern_variables_exposed_to_wrapped_node {
 			if type_pattern_expr.get_name_as_string().equals(name) {
 				return SymbolReference::solved(&JavaParserSymbolDeclaration::pattern_var(type_pattern_expr, self.base.base.type_solver));
@@ -407,7 +407,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 		return solved_symbol.get_declaration().map(Value::from);
 	}
 	fn solve_symbol(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let maybe_parent: Optional<Node> = self.get_parent()?.map(Context::getWrappedNode);
+		let maybe_parent: Optional = self.get_parent()?.map(Context::getWrappedNode);
 		if maybe_parent.isPresent() {
 			let symbol_from_pattern: SymbolReference<? extends ResolvedValueDeclaration> = self.find_exposed_pattern_in_parent_context(&maybe_parent.get(), name)?;
 			if symbol_from_pattern.is_solved() {
@@ -426,25 +426,25 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 	/// /// Public methods
 	/// ///
 	fn solve_generic_type(&self, name: &java::lang::String) -> java::util::Optional {
-		let node_scope: Optional<Expression> = self.base.base.wrapped_node.get_scope();
+		let node_scope: Optional = self.base.base.wrapped_node.get_scope();
 		if !node_scope.isPresent() {
 			return Optional::empty();
 		}
 		// Method calls can have generic types defined, for example: {@code expr.<T1, T2>method(x, y, z);} or {@code
 		// super.<T, E>check2(val1, val2).}
 		let type_of_scope: ResolvedType = JavaParserFacade::get(self.base.base.type_solver).get_type(&node_scope.get())?;
-		let resolved_type: Optional<ResolvedType> = type_of_scope.as_reference_type()?.get_generic_parameter_by_name(name);
+		let resolved_type: Optional = type_of_scope.as_reference_type()?.get_generic_parameter_by_name(name);
 		// {@code solveGenericTypeInParent()})
 		return resolved_type;
 	}
 	fn to_string(&self) -> java::lang::String { "MethodCallExprContext{wrapped=" + self.base.base.wrapped_node + "}" }
 	fn resolve_method_type_parameters_from_explicit_list(&self, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, method_usage: &mut javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
 		if self.base.base.wrapped_node.get_type_arguments().isPresent() {
-			/* final */ let type_arguments: List<ResolvedType> = ArrayList::new();
+			/* final */ let type_arguments: List = ArrayList::new();
 			for ty in self.base.base.wrapped_node.get_type_arguments().get() {
 				type_arguments.add(&JavaParserFacade::get(type_solver).convert_to_usage(ty));
 			}
-			let ty_param_decls: List<ResolvedTypeParameterDeclaration> = method_usage.get_declaration().get_type_parameters();
+			let ty_param_decls: List = method_usage.get_declaration().get_type_parameters();
 			if ty_param_decls.size() == type_arguments.size() {
 				for i in 0..ty_param_decls.size() {
 					method_usage = method_usage.replace_type_parameter(&ty_param_decls.get(i), &type_arguments.get(i))?;
@@ -454,7 +454,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 		return method_usage;
 	}
 	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let mut rrtds: Collection<ResolvedReferenceTypeDeclaration> = self.find_type_declarations(&self.base.base.wrapped_node.get_scope())?;
+		let mut rrtds: Collection = self.find_type_declarations(&self.base.base.wrapped_node.get_scope())?;
 		if rrtds.isEmpty() {
 			// if the bounds of a type parameter are empty, then the bound is implicitly "extends Object"
 			// we don't make this _ex_plicit in the data representation because that would affect codegen
@@ -505,7 +505,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 		}
 		// Determine how many positional (non-vararg) parameters to iterate over
 		let param_count: i32 = if method_usage.get_declaration().has_variadic_parameter() { method_usage.get_declaration().get_number_of_params() - 1 } else { method_usage.get_declaration().get_number_of_params() };
-		let poly_derived_values: Map<ResolvedTypeParameterDeclaration, ResolvedType> = HashMap::new();
+		let poly_derived_values: Map = HashMap::new();
 		for i in 0..Math::min(param_count, &Math::min(&arguments_types.size(), &call_args.size())) {
 			// Identify poly-expression arguments directly from the AST: in solveMethodAsUsage,
 			// method/constructor references are already resolved to their formal parameter type
@@ -520,7 +520,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 			}
 			// Obtain the formal functional interface type with Phase-1 substitutions applied
 			let formal_param_type: ResolvedType = method_usage.get_param_type(i);
-			let sam_opt: Optional<MethodUsage> = FunctionalInterfaceLogic::get_functional_method(formal_param_type)?;
+			let sam_opt: Optional = FunctionalInterfaceLogic::get_functional_method(formal_param_type)?;
 			if !sam_opt.isPresent() {
 				continue;
 			}
@@ -560,7 +560,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 			} else {
 				// that the method lookup can match the correct overload.
 				let r1 = 'try1: {
-					let sam_param_types: List<ResolvedType> = ArrayList::new();
+					let sam_param_types: List = ArrayList::new();
 					for j in 0..sam.get_no_params() {
 						let mut pt: ResolvedType = sam.get_param_type(j);
 						if pt.is_wildcard() && match pt.as_wildcard() {
@@ -616,7 +616,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 		return method_usage;
 	}
 	fn resolve_method_type_parameters(&self, method_usage: &mut javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, actual_param_types: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
-		let matched_type_parameters: Map<ResolvedTypeParameterDeclaration, ResolvedType> = HashMap::new();
+		let matched_type_parameters: Map = HashMap::new();
 		if method_usage.get_declaration().has_variadic_parameter() {
 			if actual_param_types.size() == method_usage.get_declaration().get_number_of_params() {
 				// the varargs parameter is an Array, so extract the inner type
@@ -682,9 +682,9 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 	     */
 	fn replace_type_parameter(&self, method_usage: &mut javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, matched_type_parameters: &java::util::Map) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
 		// first group all resolved types by type variable
-		let resolved_types_by_type_variable: Map<String, Set<ResolvedType>> = self.group_resolved_type_by_type_variable(matched_type_parameters);
+		let resolved_types_by_type_variable: Map = self.group_resolved_type_by_type_variable(matched_type_parameters);
 		// then reduce the list of resolved types with the least upper bound logic
-		let reduced_resolved_types_by_type_variable: Map<String, ResolvedType> = self.reduce_resolved_types_by_type_variable(resolved_types_by_type_variable);
+		let reduced_resolved_types_by_type_variable: Map = self.reduce_resolved_types_by_type_variable(resolved_types_by_type_variable);
 		// then replace resolved type by the reduced type for each type variable
 		self.convert_types_parameters(matched_type_parameters, reduced_resolved_types_by_type_variable);
 		// finally replace type parameters
@@ -712,12 +712,12 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 	     * must reference v1 (Integer type) and v2 (Double type).
 	     */
 	fn group_resolved_type_by_type_variable(&self, type_parameters: &java::util::Map) -> java::util::Map {
-		let resolved_types_by_type_variable: Map<String, Set<ResolvedType>> = HashMap::new();
+		let resolved_types_by_type_variable: Map = HashMap::new();
 		for tp in type_parameters.keySet() {
 			let type_parameter_name: String = tp.get_name();
 			let already_collected: bool = resolved_types_by_type_variable.keySet().contains(type_parameter_name);
 			if !already_collected {
-				let resolved_types: Set<ResolvedType> = self.find_resolved_types_by_type_variable(type_parameter_name, type_parameters);
+				let resolved_types: Set = self.find_resolved_types_by_type_variable(type_parameter_name, type_parameters);
 				resolved_types_by_type_variable.put(type_parameter_name, resolved_types);
 			}
 		}
@@ -731,7 +731,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::me
 	     * Reduce all set of resolved type with LUB
 	     */
 	fn reduce_resolved_types_by_type_variable(&self, type_parameters: &java::util::Map) -> java::util::Map {
-		let reduced_resolved_types_list: Map<String, ResolvedType> = HashMap::new();
+		let reduced_resolved_types_list: Map = HashMap::new();
 		for type_parameter_name in type_parameters.keySet() {
 			let r#type: ResolvedType = self.reduce_resolved_types_with_lub(&type_parameters.get(type_parameter_name));
 			reduced_resolved_types_list.put(type_parameter_name, r#type);

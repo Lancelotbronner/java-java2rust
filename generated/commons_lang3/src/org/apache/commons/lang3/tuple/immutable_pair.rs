@@ -50,8 +50,8 @@ impl crate::org::apache::commons::lang3::tuple::pair::Pair for ImmutablePair {
 		if obj == self {
 			return true;
 		}
-		if java::lang::instance_of::<Entry<?, ?>>(obj) {
-			/* final */ let other: Entry<?, ?> = obj as Entry<?, ?>;
+		if java::lang::instance_of::<Entry>(obj) {
+			/* final */ let other: Entry = obj as Entry;
 			return Objects::equals(&self.get_key(), &other.getKey()) && Objects::equals(&self.get_value(), &other.getValue());
 		}
 		return false;

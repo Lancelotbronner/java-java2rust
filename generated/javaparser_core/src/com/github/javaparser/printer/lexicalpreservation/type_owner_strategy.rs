@@ -73,7 +73,7 @@ impl TypeOwnerStrategy {
 			}
 			/* final */ let current_node: Node = current;
 			// Check each context using Optional chaining for clean code
-			let owner: Optional<Node> = Optionals::or(|| self.check_variable_context(parent, current_node), || self.check_parameter_context(parent, current_node), || self.check_method_context(parent, current_node), || self.check_class_context(parent, current_node), || self.check_expression_context(parent, current_node), || self.check_statement_context(parent, current_node));
+			let owner: Optional = Optionals::or(|| self.check_variable_context(parent, current_node), || self.check_parameter_context(parent, current_node), || self.check_method_context(parent, current_node), || self.check_class_context(parent, current_node), || self.check_expression_context(parent, current_node), || self.check_statement_context(parent, current_node));
 			if owner.isPresent() {
 				return owner.get();
 			}

@@ -20,7 +20,7 @@ impl FailureHandler {
 
 	pub fn handle(&self, th: &java::lang::Throwable, message: &java::lang::String) -> java::lang::RuntimeException {
 		// searching for exact mapping
-		let converter: Function<Throwable, ? extends RuntimeException> = self.FAILURE_CONVERTER.get(&self.find_root_cause(th).getClass());
+		let converter: Function = self.FAILURE_CONVERTER.get(&self.find_root_cause(th).getClass());
 		if converter != null {
 			return converter.apply(th);
 		}

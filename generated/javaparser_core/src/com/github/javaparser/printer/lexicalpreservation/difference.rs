@@ -226,7 +226,7 @@ impl Difference {
 	/// to the difference (adding and removing the elements provided).
 	fn apply(&mut self) /* thrown(java.lang.UnsupportedOperationException) */ {
 		ReshuffledDiffElementExtractor::of(self.node_text).extract(self.diff_elements);
-		let removed_groups: Map<Removed, RemovedGroup> = self.combine_removed_elements_to_removed_groups();
+		let removed_groups: Map = self.combine_removed_elements_to_removed_groups();
 		loop {
 			let is_left_over_diff_element: bool = self.apply_left_over_diff_elements();
 			let is_left_over_original_element: bool = self.apply_left_over_original_elements()?;
@@ -305,12 +305,12 @@ impl Difference {
 	/// </pre>
 	/// @return Map with all Removed elements as keys to their corresponding RemovedGroup
 	fn combine_removed_elements_to_removed_groups(&self) -> java::util::Map {
-		let removed_elements_map: Map<Integer, List<Removed>> = self.group_consecutive_removed_elements();
-		let removed_groups: List<RemovedGroup> = ArrayList::new();
+		let removed_elements_map: Map = self.group_consecutive_removed_elements();
+		let removed_groups: List = ArrayList::new();
 		for entry in removed_elements_map.entrySet() {
 			removed_groups.add(&RemovedGroup::of(&entry.getKey(), &entry.getValue()));
 		}
-		let map: Map<Removed, RemovedGroup> = HashMap::new();
+		let map: Map = HashMap::new();
 		for removed_group in removed_groups {
 			for index in removed_group {
 				map.put(index, removed_group);
@@ -320,7 +320,7 @@ impl Difference {
 	}
 
 	fn group_consecutive_removed_elements(&self) -> java::util::Map {
-		let removed_elements_map: Map<Integer, List<Removed>> = HashMap::new();
+		let removed_elements_map: Map = HashMap::new();
 		let mut first_element: Integer = null;
 		for i in 0..self.diff_elements.size() {
 			let diff_element: DifferenceElement = self.diff_elements.get(i);
@@ -352,7 +352,7 @@ impl Difference {
 				// If we delete the first element, it is possible that there is an indentation to be deleted which is
 				// stored in the parent node.
 				let mut parent_node_text: NodeText = NodeText::new();
-				let mut indentation_tokens: List<TextElement> = ArrayList::new();
+				let mut indentation_tokens: List = ArrayList::new();
 				if self.original_index == 0 && removed.get_child()?.get_parent_node().isPresent() {
 					let mut starting_node_for_finding_indentation: Node = removed.get_child()?;
 					let parent_node: Node = removed.get_child()?.get_parent_node().get();
@@ -458,7 +458,7 @@ impl Difference {
 		// because in this case we are trying to remove the indentation of the next child element
 		if !removed_group.is_processed() && removed_group.is_last_element(removed) && removed_group.is_a_complete_line() && !removed.is_new_line() {
 			let last_element_index: Integer = removed_group.get_last_element_index();
-			let indentation: Optional<Integer> = removed_group.get_indentation();
+			let indentation: Optional = removed_group.get_indentation();
 			if indentation.isPresent() && !self.is_replaced(last_element_index) {
 				for i in 0..indentation.get() {
 					if self.original_elements.get(self.original_index).is_space_or_tab() {
@@ -617,7 +617,7 @@ impl Difference {
 		if !java::lang::class_of::<NodeWithTypeArguments>().isAssignableFrom(&child.get_child().getClass()) {
 			return false;
 		}
-		let type_args: Optional<NodeList<Type>> = (child.get_child() as NodeWithTypeArguments).get_type_arguments();
+		let type_args: Optional = (child.get_child() as NodeWithTypeArguments).get_type_arguments();
 		return type_args.isPresent() && type_args.get().size() > 0;
 	}
 
@@ -673,7 +673,7 @@ impl Difference {
 	fn get_index_to_next_token_element(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement, mut nested_diamond_operator: i32) -> i32 {
 		// number of token to skip
 		let mut step: i32 = 0;
-		let next: Optional<JavaToken> = element.get_token().get_next_token();
+		let next: Optional = element.get_token().get_next_token();
 		if !next.isPresent() {
 			return step;
 		}
@@ -702,7 +702,7 @@ impl Difference {
 	fn get_index_to_next_token_element_in_array_type(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement, mut array_level: i32) -> i32 {
 		// number of token to skip
 		let mut step: i32 = 0;
-		let next: Optional<JavaToken> = element.get_token().get_next_token();
+		let next: Optional = element.get_token().get_next_token();
 		if !next.isPresent() {
 			return step;
 		}
@@ -739,7 +739,7 @@ impl Difference {
 	}
 
 	fn next_is_right_brace(&self, index: i32) -> bool {
-		let elements: List<TextElement> = self.original_elements.subList(index, &self.original_elements.size());
+		let elements: List = self.original_elements.subList(index, &self.original_elements.size());
 		for element in elements {
 			if !element.is_space_or_tab() {
 				return element.is_token(RBRACE);
@@ -781,7 +781,7 @@ impl Difference {
 		let mut used: bool = false;
 		let is_previous_element_newline: bool = (self.original_index > 0) && self.original_elements.get(self.original_index - 1).is_newline();
 		if is_previous_element_newline {
-			let elements: List<TextElement> = self.process_indentation(self.indentation, &self.original_elements.subList(0, self.original_index - 1));
+			let elements: List = self.process_indentation(self.indentation, &self.original_elements.subList(0, self.original_index - 1));
 			let next_is_right_brace: bool = self.next_is_right_brace(self.original_index);
 			for e in elements {
 				if !next_is_right_brace && java::lang::instance_of::<TokenTextElement>(e) && self.original_elements.get(self.original_index).is_token(&(e as TokenTextElement).get_token_kind()) {
@@ -879,7 +879,7 @@ impl Difference {
 	}
 
 	fn adjust_indentation(&self, indentation: &java::util::List, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, mut node_text_index: i32, followed_by_unindent: bool) -> i32 {
-		let mut indentation_adj: List<TextElement> = self.process_indentation(indentation, &node_text.get_elements().subList(0, node_text_index - 1));
+		let mut indentation_adj: List = self.process_indentation(indentation, &node_text.get_elements().subList(0, node_text_index - 1));
 		if node_text_index < node_text.number_of_elements() && node_text.get_text_element(node_text_index).is_token(RBRACE) {
 			indentation_adj = indentation_adj.subList(0, indentation_adj.size() - Math::min(crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE, &indentation_adj.size()));
 		} else if followed_by_unindent {

@@ -70,7 +70,7 @@ impl JavaParserFieldDeclaration {
 	}
 
 	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration {
-		let type_declaration: Optional<TypeDeclaration> = self.wrapped_node.find_ancestor(java::lang::class_of::<TypeDeclaration>());
+		let type_declaration: Optional = self.wrapped_node.find_ancestor(java::lang::class_of::<TypeDeclaration>());
 		if type_declaration.isPresent() {
 			return JavaParserFacade::get(self.type_solver).get_type_declaration(&type_declaration.get());
 		}

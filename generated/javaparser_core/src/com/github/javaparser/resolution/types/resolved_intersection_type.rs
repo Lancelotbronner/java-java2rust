@@ -40,7 +40,7 @@ impl ResolvedIntersectionType {
 	}
 
 	pub fn replace_type_variables(&self, tp: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		let elements_replaced: List<ResolvedType> = self.elements.stream().map(|e| e.replace_type_variables(tp, replaced, inferred_types)).collect(&Collectors::toList());
+		let elements_replaced: List = self.elements.stream().map(|e| e.replace_type_variables(tp, replaced, inferred_types)).collect(&Collectors::toList());
 		if elements_replaced.equals(self.elements) {
 			return self;
 		}

@@ -1,17 +1,6 @@
 # Next Tasks
 
 
-## Bug: Unqualified JDK type names still carry Java type arguments
-
-3,165 occurrences of `let x: SomeType<…>` in 295 files: D-JDK printed the name as a `java`-crate path but kept the
-`<…>` list, which Rust reads as a comparison.
-
-- `generated/java_java2rust/src/java2rust/type_info.rs:60`: `let list: List<MethodInfo> = ArrayList::new();`
-- `generated/java_java2rust/src/java2rust/rust_package.rs:239`: `let existing: Optional<RustPackage> = self.subpackages.stream()…`
-
-Suspected site: `RustVisitor.visit(ClassOrInterfaceType)` (~line 283) and `printTypeArgs` (line 328) — the args are
-printed for a JDK name that has no Rust generic parameters. stderr.log: not reported.
-
 ## Bug: `catch (E e) {` printed as a match arm
 
 481 live lines in 135 files. `Err(e ` SomeError) => {` is neither valid Rust nor what the surrounding `match` would

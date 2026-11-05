@@ -68,7 +68,7 @@ impl JavassistTypeParameter {
 	}
 
 	pub fn get_bounds(&self) -> java::util::List {
-		let bounds: List<Bound> = ArrayList::new();
+		let bounds: List = ArrayList::new();
 		let class_bound: SignatureAttribute.ObjectType = self.wrapped.get_class_bound();
 		if class_bound != null {
 			bounds.add(&Bound::extends_bound(&JavassistUtils::signature_type_to_type(class_bound, self.type_solver, &self.get_container())));

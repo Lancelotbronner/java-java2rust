@@ -229,7 +229,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	/// around inside the Node
 	/// @return all Comments within the node as a list
 	fn get_all_contained_comments(&self) -> java::util::List {
-		let comments: List<Comment> = LinkedList::new(self.base.base.orphan_comments);
+		let comments: List = LinkedList::new(self.base.base.orphan_comments);
 		for child in self.get_child_nodes() {
 			child.get_comment().ifPresent(comments::add);
 			comments.addAll(&child.get_all_contained_comments());
@@ -246,7 +246,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 		self.base.base.observers.forEach(|o| o.parent_change(self, self.base.base.parent_node, new_parent_node));
 		// remove from old parent, if any
 		if self.base.base.parent_node != null {
-			/* final */ let parent_child_nodes: ArrayList<Node> = self.base.base.parent_node.childNodes;
+			/* final */ let parent_child_nodes: ArrayList = self.base.base.parent_node.childNodes;
 			for i in 0..parent_child_nodes.size() {
 				if parent_child_nodes.get(i) == self {
 					parent_child_nodes.remove(i);
@@ -271,7 +271,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
 	fn get_child_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List {
-		let nodes: List<N> = ArrayList::new();
+		let nodes: List = ArrayList::new();
 		for child in self.get_child_nodes() {
 			if clazz.isInstance(child) {
 				nodes.add(&clazz.cast(child));
@@ -566,19 +566,19 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
 	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
-		/* final */ let found: List<T> = ArrayList::new();
+		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
 	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
-		/* final */ let found: List<T> = ArrayList::new();
+		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
 	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
-		/* final */ let found: List<T> = ArrayList::new();
+		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
 	}
@@ -587,7 +587,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	/// most general findFirst method. All other findFirst methods are based on this.
 	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
-			/* final */ let result: Optional<T> = consumer.apply(node);
+			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
 				return result;
 			}
@@ -599,7 +599,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	/// most general findFirst method. All other findFirst methods are based on this.
 	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
-			/* final */ let result: Optional<T> = consumer.apply(node);
+			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
 				return result;
 			}
@@ -611,7 +611,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	/// most general findFirst method. All other findFirst methods are based on this.
 	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
-			/* final */ let result: Optional<T> = consumer.apply(node);
+			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
 				return result;
 			}
@@ -632,7 +632,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 			return Optional::empty();
 		}
 		for child in self.get_child_nodes() {
-			let found: Optional<Node> = child.find_by_range(range);
+			let found: Optional = child.find_by_range(range);
 			if found.isPresent() {
 				return found;
 			}
@@ -796,8 +796,8 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 		if self.get_variables().size() != 1 {
 			return Err(IllegalStateException::new("You can use this only when the field declares only 1 variable name"));
 		}
-		let parent_class: Optional<ClassOrInterfaceDeclaration> = self.find_ancestor(java::lang::class_of::<ClassOrInterfaceDeclaration>());
-		let parent_enum: Optional<EnumDeclaration> = self.find_ancestor(java::lang::class_of::<EnumDeclaration>());
+		let parent_class: Optional = self.find_ancestor(java::lang::class_of::<ClassOrInterfaceDeclaration>());
+		let parent_enum: Optional = self.find_ancestor(java::lang::class_of::<EnumDeclaration>());
 		if !(parent_class.isPresent() || parent_enum.isPresent()) || (parent_class.isPresent() && parent_class.get().is_interface()) {
 			return Err(IllegalStateException::new("You can use this only when the field is attached to a class or an enum"));
 		}
@@ -821,8 +821,8 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 		if self.get_variables().size() != 1 {
 			return Err(IllegalStateException::new("You can use this only when the field declares only 1 variable name"));
 		}
-		let parent_class: Optional<ClassOrInterfaceDeclaration> = self.find_ancestor(java::lang::class_of::<ClassOrInterfaceDeclaration>());
-		let parent_enum: Optional<EnumDeclaration> = self.find_ancestor(java::lang::class_of::<EnumDeclaration>());
+		let parent_class: Optional = self.find_ancestor(java::lang::class_of::<ClassOrInterfaceDeclaration>());
+		let parent_enum: Optional = self.find_ancestor(java::lang::class_of::<EnumDeclaration>());
 		if !(parent_class.isPresent() || parent_enum.isPresent()) || (parent_class.isPresent() && parent_class.get().is_interface()) {
 			return Err(IllegalStateException::new("You can use this only when the field is attached to a class or an enum"));
 		}
@@ -858,7 +858,7 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 	     * Returns true if the field is declared in an interface
 	     */
 	fn is_declared_in_interface(&self) -> bool {
-		let parent_type: Optional<TypeDeclaration> = self.find_ancestor(java::lang::class_of::<TypeDeclaration>());
+		let parent_type: Optional = self.find_ancestor(java::lang::class_of::<TypeDeclaration>());
 		return parent_type.filter(BodyDeclaration::isClassOrInterfaceDeclaration).map(BodyDeclaration::asClassOrInterfaceDeclaration).map(ClassOrInterfaceDeclaration::isInterface).orElse(false);
 	}
 	fn resolve(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration { self.get_symbol_resolver().resolve_declaration(self, java::lang::class_of::<ResolvedFieldDeclaration>()) }

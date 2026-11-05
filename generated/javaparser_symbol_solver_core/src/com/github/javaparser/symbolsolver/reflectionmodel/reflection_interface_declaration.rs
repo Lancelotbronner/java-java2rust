@@ -160,8 +160,8 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	     * signature (based on method name and qualified parameter types)
 	     */
 	fn get_all_methods(&self) -> java::util::Set {
-		let methods: Set<MethodUsage> = HashSet::new();
-		let methods_signatures: Set<String> = HashSet::new();
+		let methods: Set = HashSet::new();
+		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
 			let method_usage: MethodUsage = MethodUsage::new(method_declaration);
 			methods.add(method_usage);
@@ -171,7 +171,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 			methods_signatures.add(enhanced_signature);
 		}
 		for ancestor in self.get_all_ancestors() {
-			let type_parameters_map: List<Pair<ResolvedTypeParameterDeclaration, ResolvedType>> = ancestor.get_type_parameters_map();
+			let type_parameters_map: List = ancestor.get_type_parameters_map();
 			for mu in ancestor.get_declared_methods() {
 				// replace type parameters to be able to filter away overridden generified methods
 				let mut method_usage: MethodUsage = mu;
@@ -243,7 +243,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	/// @param typeParameterValues explicit type parameter values (if any)
 	/// @return an Optional containing the resolved MethodUsage with inferred types, or empty if resolution fails
 	fn solve_method_as_usage(&self, name: &java::lang::String, parameter_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameter_values: &java::util::List) -> java::util::Optional {
-		let res: Optional<MethodUsage> = ReflectionMethodResolutionLogic::solve_method_as_usage(name, parameter_types, self.type_solver, invokation_context, type_parameter_values, self, self.clazz);
+		let res: Optional = ReflectionMethodResolutionLogic::solve_method_as_usage(name, parameter_types, self.type_solver, invokation_context, type_parameter_values, self, self.clazz);
 		if !res.isPresent() {
 			return res;
 		}
@@ -258,7 +258,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	fn perform_type_inference(&self, method_usage: &javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, parameter_types: &java::util::List) -> java::util::Optional {
 		let r0 = 'try0: {
 			let inference_context: InferenceContext = InferenceContext::new(self.type_solver);
-			let constraint_pairs: List<ResolvedType> = self.collect_type_constraints(method_usage, parameter_types, inference_context);
+			let constraint_pairs: List = self.collect_type_constraints(method_usage, parameter_types, inference_context);
 			return self.resolve_inferred_types(method_usage, constraint_pairs, inference_context);
 			break 'try0 Ok(());
 		};
@@ -316,7 +316,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	/// @param inferenceContext the inference context for collecting constraints
 	/// @return a list of type constraints, one for each parameter position
 	fn collect_regular_constraints(&self, method_usage: &javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, parameter_types: &java::util::List, inference_context: &javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext) -> java::util::List {
-		let constraints: List<ResolvedType> = LinkedList::new();
+		let constraints: List = LinkedList::new();
 		for i in 0..parameter_types.size() {
 			let formal_type: ResolvedType = method_usage.get_param_type(i);
 			let actual_type: ResolvedType = parameter_types.get(i);
@@ -336,7 +336,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	/// @param formalParamCount the total number of formal parameters (including varargs)
 	/// @return a list of type constraints covering both regular and varargs parameters
 	fn collect_var_args_constraints(&self, method_usage: &javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, parameter_types: &java::util::List, inference_context: &javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext, formal_param_count: i32) -> java::util::List {
-		let constraints: List<ResolvedType> = LinkedList::new();
+		let constraints: List = LinkedList::new();
 		let regular_param_count: i32 = formal_param_count - 1;
 		// Process regular parameters
 		for i in 0..regular_param_count {
@@ -460,7 +460,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	fn get_name(&self) -> java::lang::String { self.clazz.getSimpleName() }
 	fn is_interface(&self) -> bool { true }
 	fn get_interfaces_extended(&self) -> java::util::List {
-		let res: List<ResolvedReferenceType> = ArrayList::new();
+		let res: List = ArrayList::new();
 		for i in self.clazz.getInterfaces() {
 			res.add(ReferenceTypeImpl::new(ReflectionInterfaceDeclaration::new(i, self.type_solver)));
 		}

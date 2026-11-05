@@ -2383,7 +2383,7 @@ impl StringUtils {
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(seq) || crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(search_chars) {
 			return self.INDEX_NOT_FOUND;
 		}
-		/* final */ let search_set_code_points: Set<Integer> = search_chars.codePoints().boxed().collect(&Collectors::toSet());
+		/* final */ let search_set_code_points: Set = search_chars.codePoints().boxed().collect(&Collectors::toSet());
 		// advance character index from one interpreted codepoint to the next
 		{
 			let mut cur_seq_char_idx: i32 = 0;
@@ -3639,7 +3639,7 @@ impl StringUtils {
 		if no_of_items <= 0 {
 			return self.EMPTY;
 		}
-		/* final */ let sub_list: List<?> = list.subList(start_index, end_index);
+		/* final */ let sub_list: List = list.subList(start_index, end_index);
 		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(&sub_list.iterator(), separator);
 	}
 
@@ -3669,7 +3669,7 @@ impl StringUtils {
 		if no_of_items <= 0 {
 			return self.EMPTY;
 		}
-		/* final */ let sub_list: List<?> = list.subList(start_index, end_index);
+		/* final */ let sub_list: List = list.subList(start_index, end_index);
 		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(&sub_list.iterator(), separator);
 	}
 
@@ -6021,7 +6021,7 @@ impl StringUtils {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
 		}
 		/* final */ let c: [char; _] = str.toCharArray();
-		/* final */ let list: List<String> = ArrayList::new();
+		/* final */ let list: List = ArrayList::new();
 		let mut token_start: i32 = 0;
 		let mut current_type: i32 = Character::getType(c[token_start]);
 		for pos in token_start + 1..c.length {
@@ -6183,7 +6183,7 @@ impl StringUtils {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::split_worker(str, null, max, preserve_all_tokens);
 		}
 		/* final */ let separator_length: i32 = separator.length();
-		/* final */ let substrings: ArrayList<String> = ArrayList::new();
+		/* final */ let substrings: ArrayList = ArrayList::new();
 		let mut number_of_substrings: i32 = 0;
 		let mut beg: i32 = 0;
 		let mut end: i32 = 0;
@@ -6359,7 +6359,7 @@ impl StringUtils {
 		if len == 0 {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
 		}
-		/* final */ let list: List<String> = ArrayList::new();
+		/* final */ let list: List = ArrayList::new();
 		let mut i: i32 = 0;
 		let mut start: i32 = 0;
 		let mut r#match: bool = false;
@@ -6400,7 +6400,7 @@ impl StringUtils {
 		if len == 0 {
 			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
 		}
-		/* final */ let list: List<String> = ArrayList::new();
+		/* final */ let list: List = ArrayList::new();
 		let mut size_plus1: i32 = 1;
 		let mut i: i32 = 0;
 		let mut start: i32 = 0;
@@ -7203,7 +7203,7 @@ impl StringUtils {
 		}
 		/* final */ let close_len: i32 = close.length();
 		/* final */ let open_len: i32 = open.length();
-		/* final */ let list: List<String> = ArrayList::new();
+		/* final */ let list: List = ArrayList::new();
 		let mut pos: i32 = 0;
 		while pos < str_len - close_len {
 			let mut start: i32 = str.indexOf(open, pos);

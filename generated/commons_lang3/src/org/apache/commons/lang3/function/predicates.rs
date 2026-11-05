@@ -9,14 +9,14 @@ impl Predicates {
 	/// @param <T> the type of the input to the predicate.
 	/// @return the Predicate singleton.
 	pub fn false_predicate<T>() -> java::util::function::Predicate {
-		return self.FALSE as Predicate<T>;
+		return self.FALSE as Predicate;
 	}
 
 	/// Gets the Predicate singleton that always returns true.
 	/// @param <T> the type of the input to the predicate.
 	/// @return the Predicate singleton.
 	pub fn true_predicate<T>() -> java::util::function::Predicate {
-		return self.TRUE as Predicate<T>;
+		return self.TRUE as Predicate;
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::function::predicates::Predicates {// empty

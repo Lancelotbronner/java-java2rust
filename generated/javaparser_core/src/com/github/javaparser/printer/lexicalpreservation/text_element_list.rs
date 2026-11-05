@@ -115,7 +115,7 @@ impl TextElementList {
 	// === FILTERING ===
 	pub fn take_while(&self, predicate: &java::util::function::Predicate) -> java::util::List {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
-		let result: List<TextElement> = ArrayList::new();
+		let result: List = ArrayList::new();
 		for element in self.elements {
 			if !predicate.test(element) {
 				break;

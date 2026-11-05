@@ -180,7 +180,7 @@ impl NodeText {
 	fn replace(&self, position: &crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, new_elements: &java::util::Collection) /* thrown(java.lang.IllegalArgumentException) */ {
 		let index: i32 = self.find_element(position, 0)?;
 		self.elements.remove(index);
-		self.elements.insert_all(index, new_elements as List<TextElement>);
+		self.elements.insert_all(index, new_elements as List);
 	}
 
 	//

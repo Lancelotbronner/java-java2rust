@@ -108,7 +108,7 @@ impl HashCodeBuilder {
 	/// @return boolean {@code true} if the registry contains the given object.
 	/// @since 2.3
 	fn is_registered(value: &java::lang::Object) -> bool {
-		/* final */ let registry: Set<IDKey> = crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry();
+		/* final */ let registry: Set = crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry();
 		return registry != null && registry.contains(IDKey::new(value));
 	}
 
@@ -263,7 +263,7 @@ impl HashCodeBuilder {
 	pub fn reflection_hash_code<T>(initial_non_zero_odd_number: i32, multiplier_non_zero_odd_number: i32, object: T, test_transients: bool, reflect_up_to_class: &java::lang::Class, exclude_fields: &[java::lang::String]) -> i32 {
 		Objects::requireNonNull(object, "object");
 		/* final */ let builder: HashCodeBuilder = HashCodeBuilder::new(initial_non_zero_odd_number, multiplier_non_zero_odd_number);
-		let mut clazz: Class<?> = object.getClass();
+		let mut clazz: Class = object.getClass();
 		crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_append(object, clazz, builder, test_transients, exclude_fields)?;
 		while clazz.getSuperclass() != null && clazz != reflect_up_to_class {
 			clazz = clazz.getSuperclass();
@@ -374,7 +374,7 @@ impl HashCodeBuilder {
 	/// The object to unregister.
 	/// @since 2.3
 	fn unregister(value: &java::lang::Object) {
-		/* final */ let registry: Set<IDKey> = crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry();
+		/* final */ let registry: Set = crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry();
 		registry.remove(IDKey::new(value));
 		if registry.isEmpty() {
 			self.REGISTRY.remove();

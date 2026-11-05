@@ -98,7 +98,7 @@ impl ToStringStyle {
 	/// @param value The object to unregister.
 	fn unregister(value: &java::lang::Object) {
 		if value != null {
-			/* final */ let m: Map<Object, Object> = crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::get_registry();
+			/* final */ let m: Map = crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::get_registry();
 			m.remove(value);
 			if m.isEmpty() {
 				self.REGISTRY.remove();
@@ -696,17 +696,17 @@ impl ToStringStyle {
 		}
 		crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::register(value);
 		let r0 = 'try0: {
-			if java::lang::instance_of::<Collection<?>>(value) {
+			if java::lang::instance_of::<Collection>(value) {
 				if detail {
-					self.append_detail(buffer, field_name, value as Collection<?>);
+					self.append_detail(buffer, field_name, value as Collection);
 				} else {
-					self.append_summary_size(buffer, field_name, &(value as Collection<?>).size());
+					self.append_summary_size(buffer, field_name, &(value as Collection).size());
 				}
-			} else if java::lang::instance_of::<Map<?, ?>>(value) {
+			} else if java::lang::instance_of::<Map>(value) {
 				if detail {
-					self.append_detail(buffer, field_name, value as Map<?, ?>);
+					self.append_detail(buffer, field_name, value as Map);
 				} else {
-					self.append_summary_size(buffer, field_name, &(value as Map<?, ?>).size());
+					self.append_summary_size(buffer, field_name, &(value as Map).size());
 				}
 			} else if java::lang::instance_of::<[i64; _]>(value) {
 				if detail {

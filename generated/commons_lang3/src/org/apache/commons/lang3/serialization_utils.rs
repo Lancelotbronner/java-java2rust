@@ -38,7 +38,7 @@ impl SerializationUtils {
 			unimplemented!();
 		}
 		/* final */ let bais: ByteArrayInputStream = ByteArrayInputStream::new(&crate::org::apache::commons::lang3::serialization_utils::SerializationUtils::serialize(object));
-		/* final */ let cls: Class<T> = ObjectUtils::get_class(object);
+		/* final */ let cls: Class = ObjectUtils::get_class(object);
 		let r0 = 'try0: {
 			{ let r#in: ClassLoaderAwareObjectInputStream = ClassLoaderAwareObjectInputStream::new(bais, &cls.getClassLoader()); // same type as the original serialized object
 			return r#in.readObject() as T; }
@@ -203,7 +203,7 @@ impl ClassLoaderAwareObjectInputStream {
 				};
 				match r1 {
 					Err(cnfe @ ClassNotFoundException) => {
-						/* final */ let cls: Class<?> = ClassUtils::get_primitive_class(name);
+						/* final */ let cls: Class = ClassUtils::get_primitive_class(name);
 						if cls != null {
 							return cls;
 						}

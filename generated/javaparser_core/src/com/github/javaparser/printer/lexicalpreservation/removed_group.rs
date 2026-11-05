@@ -65,7 +65,7 @@ impl RemovedGroup {
 	/// Returns the difference index of the last element being removed with this RemovedGroup
 	/// @return the last difference incex of this RemovedGroup
 	fn get_last_element_index(&self) -> java::lang::Integer {
-		let indices_being_removed: List<Integer> = self.get_indices_being_removed();
+		let indices_being_removed: List = self.get_indices_being_removed();
 		return indices_being_removed.get(indices_being_removed.size() - 1);
 	}
 
@@ -105,7 +105,7 @@ impl RemovedGroup {
 		if start_element.is_child() {
 			let csm_child: CsmChild = start_element.get_element() as CsmChild;
 			let child: Node = csm_child.get_child();
-			let token_range: Optional<TokenRange> = child.get_token_range();
+			let token_range: Optional = child.get_token_range();
 			if token_range.isPresent() {
 				has_only_whitespace = has_only_whitespace_function.apply(&token_range.get());
 			}
@@ -119,7 +119,7 @@ impl RemovedGroup {
 	}
 
 	fn has_only_white_space_for_token_function(&self, token: &crate::com::github::javaparser::java_token::JavaToken, token_function: &java::util::function::Function) -> bool {
-		let token_result: Optional<JavaToken> = token_function.apply(token);
+		let token_result: Optional = token_function.apply(token);
 		if token_result.isPresent() {
 			if TokenTypes::is_whitespace_but_not_end_of_line(&token_result.get().get_kind()) {
 				return self.has_only_white_space_for_token_function(&token_result.get(), token_function);
@@ -157,11 +157,11 @@ impl RemovedGroup {
 		if first_element.is_child() {
 			let csm_child: CsmChild = first_element.get_element() as CsmChild;
 			let child: Node = csm_child.get_child();
-			let token_range: Optional<TokenRange> = child.get_token_range();
+			let token_range: Optional = child.get_token_range();
 			if token_range.isPresent() {
 				let begin: JavaToken = token_range.get().get_begin();
 				if self.has_only_whitespace_java_token_in_front_function.apply(begin) {
-					let mut previous_token: Optional<JavaToken> = begin.get_previous_token();
+					let mut previous_token: Optional = begin.get_previous_token();
 					while previous_token.isPresent() && (TokenTypes::is_whitespace_but_not_end_of_line(&previous_token.get().get_kind())) {
 						indentation += 1;
 						previous_token = previous_token.get().get_previous_token();

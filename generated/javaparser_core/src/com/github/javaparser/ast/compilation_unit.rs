@@ -381,7 +381,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	/// around inside the Node
 	/// @return all Comments within the node as a list
 	fn get_all_contained_comments(&self) -> java::util::List {
-		let comments: List<Comment> = LinkedList::new(self.base.orphan_comments);
+		let comments: List = LinkedList::new(self.base.orphan_comments);
 		for child in self.get_child_nodes() {
 			child.get_comment().ifPresent(comments::add);
 			comments.addAll(&child.get_all_contained_comments());
@@ -398,7 +398,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 		self.base.observers.forEach(|o| o.parent_change(self, self.base.parent_node, new_parent_node));
 		// remove from old parent, if any
 		if self.base.parent_node != null {
-			/* final */ let parent_child_nodes: ArrayList<Node> = self.base.parent_node.childNodes;
+			/* final */ let parent_child_nodes: ArrayList = self.base.parent_node.childNodes;
 			for i in 0..parent_child_nodes.size() {
 				if parent_child_nodes.get(i) == self {
 					parent_child_nodes.remove(i);
@@ -423,7 +423,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
 	fn get_child_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List {
-		let nodes: List<N> = ArrayList::new();
+		let nodes: List = ArrayList::new();
 		for child in self.get_child_nodes() {
 			if clazz.isInstance(child) {
 				nodes.add(&clazz.cast(child));
@@ -766,19 +766,19 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
 	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
-		/* final */ let found: List<T> = ArrayList::new();
+		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
 	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
-		/* final */ let found: List<T> = ArrayList::new();
+		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
 	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
-		/* final */ let found: List<T> = ArrayList::new();
+		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
 	}
@@ -787,7 +787,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	/// most general findFirst method. All other findFirst methods are based on this.
 	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
-			/* final */ let result: Optional<T> = consumer.apply(node);
+			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
 				return result;
 			}
@@ -799,7 +799,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	/// most general findFirst method. All other findFirst methods are based on this.
 	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
-			/* final */ let result: Optional<T> = consumer.apply(node);
+			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
 				return result;
 			}
@@ -811,7 +811,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	/// most general findFirst method. All other findFirst methods are based on this.
 	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
-			/* final */ let result: Optional<T> = consumer.apply(node);
+			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
 				return result;
 			}
@@ -832,7 +832,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 			return Optional::empty();
 		}
 		for child in self.get_child_nodes() {
-			let found: Optional<Node> = child.find_by_range(range);
+			let found: Optional = child.find_by_range(range);
 			if found.isPresent() {
 				return found;
 			}
@@ -872,7 +872,7 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 	/// or getAllContainedComments
 	/// Use {@link #getAllComments()} instead
 	fn get_comments(&self) -> java::util::List {
-		let comments: List<Comment> = self.get_all_contained_comments();
+		let comments: List = self.get_all_contained_comments();
 		self.get_comment().ifPresent(comments::add);
 		return comments;
 	}
@@ -885,7 +885,7 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 	/// @see com.github.javaparser.ast.comments.LineComment
 	/// @see com.github.javaparser.ast.comments.BlockComment
 	fn get_all_comments(&self) -> java::util::List {
-		let comments: List<Comment> = self.get_all_contained_comments();
+		let comments: List = self.get_all_contained_comments();
 		self.get_comment().ifPresent(comments::add);
 		return comments;
 	}
@@ -946,7 +946,7 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 	/// @param importDeclaration
 	/// @return {@code true}, if the import is implicit
 	fn is_implicit_import(&self, import_declaration: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> bool {
-		let import_package_name: Optional<Name> = crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration);
+		let import_package_name: Optional = crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration);
 		if import_package_name.isPresent() {
 			if crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_name(self.JAVA_LANG).equals(&import_package_name.get()) {
 				// java.lang is implicitly imported
@@ -1263,7 +1263,7 @@ impl Storage {
 	/// declaration of this compilation unit. If the package declaration is invalid (when it does not match the end
 	/// of the path) a RuntimeException is thrown.
 	pub fn get_source_root(&self) -> java::nio::file::Path {
-		/* final */ let pkg_as_string: Optional<String> = self.compilation_unit.get_package_declaration().map(NodeWithName::getNameAsString);
+		/* final */ let pkg_as_string: Optional = self.compilation_unit.get_package_declaration().map(NodeWithName::getNameAsString);
 		return pkg_as_string.map(|p| Paths::get(&CodeGenerationUtils::package_to_path(p))).map(|pkg| crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::subtract_paths(&self.get_directory(), pkg)?).orElseGet(|| self.get_directory());
 	}
 

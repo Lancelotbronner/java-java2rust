@@ -102,8 +102,8 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	     * signature (based on method name and qualified parameter types)
 	     */
 	fn get_all_methods(&self) -> java::util::Set {
-		let methods: Set<MethodUsage> = HashSet::new();
-		let methods_signatures: Set<String> = HashSet::new();
+		let methods: Set = HashSet::new();
+		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
 			let method_usage: MethodUsage = MethodUsage::new(method_declaration);
 			methods.add(method_usage);
@@ -113,7 +113,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 			methods_signatures.add(enhanced_signature);
 		}
 		for ancestor in self.get_all_ancestors() {
-			let type_parameters_map: List<Pair<ResolvedTypeParameterDeclaration, ResolvedType>> = ancestor.get_type_parameters_map();
+			let type_parameters_map: List = ancestor.get_type_parameters_map();
 			for mu in ancestor.get_declared_methods() {
 				// replace type parameters to be able to filter away overridden generified methods
 				let mut method_usage: MethodUsage = mu;
@@ -140,7 +140,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_class_declara
 	/// ///
 	fn has_name(&self) -> bool { self.get_qualified_name() != null }
 	fn get_all_super_classes(&self) -> java::util::List {
-		let superclasses: List<ResolvedReferenceType> = ArrayList::new();
+		let superclasses: List = ArrayList::new();
 		self.get_super_class().ifPresent(|super_class| {
 			superclasses.add(super_class);
 			superclasses.addAll(&super_class.get_all_classes_ancestors());
@@ -151,7 +151,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_class_declara
 		return superclasses;
 	}
 	fn get_all_interfaces(&self) -> java::util::List {
-		let interfaces: List<ResolvedReferenceType> = ArrayList::new();
+		let interfaces: List = ArrayList::new();
 		for interface_declaration in self.get_interfaces() {
 			interfaces.add(interface_declaration);
 			interfaces.addAll(&interface_declaration.get_all_interfaces_ancestors());
@@ -197,7 +197,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	/// /// Public methods: fields
 	/// ///
 	fn get_all_fields(&self) -> java::util::List {
-		let fields: List<ResolvedFieldDeclaration> = self.java_parser_type_adapter.get_fields_for_declared_variables();
+		let fields: List = self.java_parser_type_adapter.get_fields_for_declared_variables();
 		self.get_ancestors(true)?.stream().filter(|ancestor| ancestor.get_type_declaration().isPresent()).forEach(|ancestor| ancestor.get_type_declaration().get().get_all_fields().for_each(|f| {
 			fields.add(Anon::new());
 		}));
@@ -230,7 +230,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		return Optional::of(&self.to_reference_type(&self.wrapped_node.get_extended_types().get_first().get())?);
 	}
 	fn get_interfaces(&self) -> java::util::List {
-		let interfaces: List<ResolvedReferenceType> = ArrayList::new();
+		let interfaces: List = ArrayList::new();
 		// TODO FIXME: Remove null check -- should be an empty list...
 		if self.wrapped_node.get_implemented_types() != null {
 			for t in self.wrapped_node.get_implemented_types() {
@@ -256,9 +256,9 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		if self.get_qualified_name().equals(&other.get_qualified_name()) {
 			return true;
 		}
-		let optional_super_class: Optional<ResolvedReferenceType> = self.get_super_class()?;
+		let optional_super_class: Optional = self.get_super_class()?;
 		if optional_super_class.isPresent() {
-			let optional_superclass_type_declaration: Optional<ResolvedReferenceTypeDeclaration> = optional_super_class.get().get_type_declaration();
+			let optional_superclass_type_declaration: Optional = optional_super_class.get().get_type_declaration();
 			if optional_superclass_type_declaration.isPresent() {
 				let superclass_type_declaration: ResolvedReferenceTypeDeclaration = optional_superclass_type_declaration.get();
 				if superclass_type_declaration != self && superclass_type_declaration.is_class() {
@@ -306,18 +306,18 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	}
 	fn solve_symbol(&self, name: &java::lang::String, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { self.get_context()?.solve_symbol(name) }
 	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List {
-		let ancestors: List<ResolvedReferenceType> = ArrayList::new();
+		let ancestors: List = ArrayList::new();
 		// We want to avoid infinite recursion in case of Object having Object as ancestor
 		if self.is_java_lang_object() {
 			return ancestors;
 		}
-		let qualified_name: Optional<String> = self.wrapped_node.get_fully_qualified_name();
+		let qualified_name: Optional = self.wrapped_node.get_fully_qualified_name();
 		if !qualified_name.isPresent() {
 			return ancestors;
 		}
 		let r0 = 'try0: {
 			// If a superclass is found, add it as an ancestor
-			let super_class: Optional<ResolvedReferenceType> = match self.get_super_class() {
+			let super_class: Optional = match self.get_super_class() {
 				Err(e) => break 'try0 Err(e),
 				Ok(s) => s,
 			};
@@ -364,7 +364,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		return ancestors;
 	}
 	fn is_ancestor(&self, candidate_ancestor: &javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType, own_qualified_name: &java::lang::String) -> bool {
-		let resolved_reference_type_declaration: Optional<ResolvedReferenceTypeDeclaration> = candidate_ancestor.get_type_declaration();
+		let resolved_reference_type_declaration: Optional = candidate_ancestor.get_type_declaration();
 		if resolved_reference_type_declaration.isPresent() {
 			let rtd: ResolvedTypeDeclaration = resolved_reference_type_declaration.get().as_type();
 			// do not consider an inner or nested class as an ancestor
@@ -397,7 +397,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		let mut r#ref: SymbolReference<ResolvedTypeDeclaration> = self.get_context()?.get_parent().orElseThrow(|| RuntimeException::new("Parent context unexpectedly empty.")).solve_type(class_name);
 		// If unable to solve by the class name alone, attempt to qualify it.
 		if !r#ref.is_solved() {
-			let local_scope: Optional<ClassOrInterfaceType> = class_or_interface_type.get_scope();
+			let local_scope: Optional = class_or_interface_type.get_scope();
 			if local_scope.isPresent() {
 				let local_name: String = local_scope.get().get_name().get_id() + "." + class_or_interface_type.get_name().get_id();
 				r#ref = self.get_context()?.get_parent().orElseThrow(|| RuntimeException::new("Parent context unexpectedly empty.")).solve_type(local_name);
@@ -410,7 +410,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		if !class_or_interface_type.get_type_arguments().isPresent() {
 			return ReferenceTypeImpl::new(&r#ref.get_corresponding_declaration().as_reference_type()?);
 		}
-		let super_class_type_parameters: List<ResolvedType> = class_or_interface_type.get_type_arguments().get().stream().map(|ta| LazyType::new(|v| JavaParserFacade::get(self.type_solver).convert(ta, ta))).collect(&Collectors::toList());
+		let super_class_type_parameters: List = class_or_interface_type.get_type_arguments().get().stream().map(|ta| LazyType::new(|v| JavaParserFacade::get(self.type_solver).convert(ta, ta))).collect(&Collectors::toList());
 		return ReferenceTypeImpl::new(&r#ref.get_corresponding_declaration().as_reference_type()?, super_class_type_parameters);
 	}
 }

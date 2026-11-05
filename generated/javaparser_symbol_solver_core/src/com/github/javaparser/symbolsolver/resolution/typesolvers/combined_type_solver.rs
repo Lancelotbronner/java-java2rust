@@ -85,7 +85,7 @@ impl CombinedTypeSolver {
 	}
 
 	pub fn try_to_solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let cached_symbol: Optional<SymbolReference<ResolvedReferenceTypeDeclaration>> = self.type_cache.get(name);
+		let cached_symbol: Optional = self.type_cache.get(name);
 		if cached_symbol.isPresent() {
 			return cached_symbol.get();
 		}
@@ -123,7 +123,7 @@ impl CombinedTypeSolver {
 
 	pub fn try_to_solve_type_in_module(&self, module_qualified_name: &java::lang::String, simple_type_name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let cache_name: String = crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver::create_module_type_name(module_qualified_name, simple_type_name);
-		let cached_type: Optional<SymbolReference<ResolvedReferenceTypeDeclaration>> = self.type_cache.get(cache_name);
+		let cached_type: Optional = self.type_cache.get(cache_name);
 		if cached_type.isPresent() {
 			return cached_type.get();
 		}

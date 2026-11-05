@@ -120,9 +120,9 @@ impl ObjectUtils {
 	pub fn clone<T>(obj: T) -> T {
 		if java::lang::instance_of::<Cloneable>(obj) {
 			/* final */ let mut result: Object;
-			/* final */ let obj_class: Class<? extends Object> = obj.getClass();
+			/* final */ let obj_class: Class = obj.getClass();
 			if crate::org::apache::commons::lang3::object_utils::ObjectUtils::is_array(obj) {
-				/* final */ let component_type: Class<?> = obj_class.getComponentType();
+				/* final */ let component_type: Class = obj_class.getComponentType();
 				if component_type.isPrimitive() {
 					let mut length: i32 = Array::getLength(obj);
 					result = Array::newInstance(component_type, length);
@@ -413,7 +413,7 @@ impl ObjectUtils {
 	/// @return The argument's Class or null.
 	/// @since 3.13.0
 	pub fn get_class<T>(object: T) -> java::lang::Class {
-		return if object == null { null } else { object.getClass() as Class<T> };
+		return if object == null { null } else { object.getClass() as Class };
 	}
 
 	/// Executes the given suppliers in order and returns the first return value where a value other than {@code null} is returned. Once a non-{@code null} value
@@ -705,15 +705,15 @@ impl ObjectUtils {
 		if crate::org::apache::commons::lang3::object_utils::ObjectUtils::is_array(object) {
 			return Array::getLength(object) == 0;
 		}
-		if java::lang::instance_of::<Collection<?>>(object) {
-			return (object as Collection<?>).isEmpty();
+		if java::lang::instance_of::<Collection>(object) {
+			return (object as Collection).isEmpty();
 		}
-		if java::lang::instance_of::<Map<?, ?>>(object) {
-			return (object as Map<?, ?>).isEmpty();
+		if java::lang::instance_of::<Map>(object) {
+			return (object as Map).isEmpty();
 		}
-		if java::lang::instance_of::<Optional<?>>(object) {
+		if java::lang::instance_of::<Optional>(object) {
 			// TODO Java 11 Use Optional#isEmpty()
-			return !(object as Optional<?>).isPresent();
+			return !(object as Optional).isPresent();
 		}
 		return false;
 	}
@@ -785,7 +785,7 @@ impl ObjectUtils {
 		Validate::not_empty(items, "null/empty items")?;
 		Validate::no_null_elements(items);
 		Objects::requireNonNull(comparator, "comparator");
-		/* final */ let tree_set: TreeSet<T> = TreeSet::new(comparator);
+		/* final */ let tree_set: TreeSet = TreeSet::new(comparator);
 		Collections::addAll(tree_set, items);
 		return tree_set.toArray()[(tree_set.size() - 1) / 2] as T;
 	}
@@ -800,7 +800,7 @@ impl ObjectUtils {
 	pub fn median<T: java::lang::Comparable>(items: &[T]) -> T {
 		Validate::not_empty(items);
 		Validate::no_null_elements(items);
-		/* final */ let sort: TreeSet<T> = TreeSet::new();
+		/* final */ let sort: TreeSet = TreeSet::new();
 		Collections::addAll(sort, items);
 		return sort.toArray()[(sort.size() - 1) / 2] as T;
 	}
@@ -837,7 +837,7 @@ impl ObjectUtils {
 	/// @since 3.0.1
 	pub fn mode<T>(items: &[T]) -> T {
 		if ArrayUtils::is_not_empty(items) {
-			/* final */ let occurrences: HashMap<T, MutableInt> = HashMap::new(items.length);
+			/* final */ let occurrences: HashMap = HashMap::new(items.length);
 			for /* final */ t in items {
 				ArrayUtils::increment(occurrences, t);
 			}

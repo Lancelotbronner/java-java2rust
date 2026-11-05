@@ -73,7 +73,7 @@ impl MethodUsage {
 		if self.param_types.get(i) == replaced {
 			return self;
 		}
-		let new_params: List<ResolvedType> = LinkedList::new(self.param_types);
+		let new_params: List = LinkedList::new(self.param_types);
 		new_params.set(i, replaced);
 		return MethodUsage::new(self.declaration, new_params, self.return_type, self.exception_types, self.type_parameters_map);
 	}
@@ -85,7 +85,7 @@ impl MethodUsage {
 		if self.exception_types.get(i) == replaced {
 			return self;
 		}
-		let new_types: List<ResolvedType> = LinkedList::new(self.exception_types);
+		let new_types: List = LinkedList::new(self.exception_types);
 		new_types.set(i, replaced);
 		return MethodUsage::new(self.declaration, self.param_types, self.return_type, new_types, self.type_parameters_map);
 	}
@@ -113,7 +113,7 @@ impl MethodUsage {
 		}
 		// TODO if the method declaration has a type param with that name ignore this call
 		let mut res: MethodUsage = MethodUsage::new(self.declaration, self.param_types, self.return_type, self.exception_types, &self.type_parameters_map.to_builder().set_value(type_parameter, r#type).build());
-		let inferred_types: Map<ResolvedTypeParameterDeclaration, ResolvedType> = HashMap::new();
+		let inferred_types: Map = HashMap::new();
 		for i in 0..self.param_types.size() {
 			let original_param_type: ResolvedType = self.param_types.get(i);
 			let new_param_type: ResolvedType = original_param_type.replace_type_variables(type_parameter, r#type, inferred_types);

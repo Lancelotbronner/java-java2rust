@@ -1020,7 +1020,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extract
 		// We should find out which is the functional method (e.g., apply) and replace the params of the
 		// solveLambdas with it, to derive so the values. We should also consider the value returned by the
 		// lambdas
-		let functional_method: Optional<MethodUsage> = FunctionalInterfaceLogic::get_functional_method(result)?;
+		let functional_method: Optional = FunctionalInterfaceLogic::get_functional_method(result)?;
 		if functional_method.isPresent() {
 			let lambda_expr: LambdaExpr = node;
 			let lambda_ctx: InferenceContext = InferenceContext::new(self.type_solver);
@@ -1036,9 +1036,9 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extract
 			} else if java::lang::instance_of::<BlockStmt>(lambda_expr.get_body()) {
 				let block_stmt: BlockStmt = lambda_expr.get_body() as BlockStmt;
 				// Get all the return statements in the lambda block
-				let return_stmts: List<ReturnStmt> = block_stmt.find_all(java::lang::class_of::<ReturnStmt>())?;
+				let return_stmts: List = block_stmt.find_all(java::lang::class_of::<ReturnStmt>())?;
 				if return_stmts.size() > 0 {
-					let resolved_types: Set<ResolvedType> = return_stmts.stream().map(|return_stmt| return_stmt.get_expression().map(|e| self.facade.get_type(e)?).orElse(javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType::INSTANCE)).collect(&Collectors::toSet());
+					let resolved_types: Set = return_stmts.stream().map(|return_stmt| return_stmt.get_expression().map(|e| self.facade.get_type(e)?).orElse(javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType::INSTANCE)).collect(&Collectors::toSet());
 					actual_type = LeastUpperBoundLogic::of().lub(resolved_types)?;
 				} else {
 					actual_type = javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType::INSTANCE;

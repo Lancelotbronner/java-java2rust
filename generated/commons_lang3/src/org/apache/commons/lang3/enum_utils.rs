@@ -106,7 +106,7 @@ impl EnumUtils {
 	pub fn generate_bit_vectors<E: java::lang::Enum>(enum_class: &java::lang::Class, values: &[E]) -> &[i64] {
 		crate::org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?;
 		Validate::no_null_elements(values);
-		/* final */ let condensed: EnumSet<E> = EnumSet::noneOf(enum_class);
+		/* final */ let condensed: EnumSet = EnumSet::noneOf(enum_class);
 		Collections::addAll(condensed, values);
 		/* final */ let result: [i64; (enum_class.getEnumConstants().length - 1) / Long::SIZE + 1] = [0; (enum_class.getEnumConstants().length - 1) / Long::SIZE + 1];
 		for /* final */ value in condensed {
@@ -130,7 +130,7 @@ impl EnumUtils {
 	pub fn generate_bit_vectors<E: java::lang::Enum>(enum_class: &java::lang::Class, values: &java::lang::Iterable) -> &[i64] {
 		crate::org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?;
 		Objects::requireNonNull(values, "values");
-		/* final */ let condensed: EnumSet<E> = EnumSet::noneOf(enum_class);
+		/* final */ let condensed: EnumSet = EnumSet::noneOf(enum_class);
 		values.forEach(|constant| condensed.add(&Objects::requireNonNull(constant, self.NULL_ELEMENTS_NOT_PERMITTED)));
 		/* final */ let result: [i64; (enum_class.getEnumConstants().length - 1) / Long::SIZE + 1] = [0; (enum_class.getEnumConstants().length - 1) / Long::SIZE + 1];
 		for /* final */ value in condensed {
@@ -346,7 +346,7 @@ impl EnumUtils {
 	/// @throws IllegalArgumentException if {@code enumClass} is not an enum class.
 	/// @since 3.2
 	pub fn process_bit_vectors<E: java::lang::Enum>(enum_class: &java::lang::Class, values: &[i64]) -> java::util::EnumSet {
-		/* final */ let results: EnumSet<E> = EnumSet::noneOf(&crate::org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?);
+		/* final */ let results: EnumSet = EnumSet::noneOf(&crate::org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?);
 		/* final */ let lvalues: [i64; _] = ArrayUtils::clone(&Objects::requireNonNull(values, "values"));
 		ArrayUtils::reverse(lvalues);
 		crate::org::apache::commons::lang3::enum_utils::EnumUtils::stream(enum_class).forEach(|constant| {

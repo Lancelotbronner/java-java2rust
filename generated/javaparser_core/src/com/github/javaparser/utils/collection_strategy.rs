@@ -25,7 +25,7 @@ pub trait CollectionStrategy {
 			};
 			if parse_result.is_successful() {
 				if parse_result.get_result().isPresent() {
-					/* final */ let storage: Optional<Storage> = parse_result.get_result().flatMap(CompilationUnit::getStorage);
+					/* final */ let storage: Optional = parse_result.get_result().flatMap(CompilationUnit::getStorage);
 					if storage.isPresent() {
 						if "module-info.java".equals(&storage.get().get_file_name()) {
 							// directory.

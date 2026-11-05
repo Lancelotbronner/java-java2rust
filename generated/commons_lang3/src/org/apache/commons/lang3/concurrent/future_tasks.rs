@@ -11,7 +11,7 @@ impl FutureTasks {
 	/// @param callable the Callable task.
 	/// @return a new FutureTask.
 	pub fn run<V>(callable: &java::util::concurrent::Callable) -> java::util::concurrent::FutureTask {
-		/* final */ let future_task: FutureTask<V> = FutureTask::new(callable);
+		/* final */ let future_task: FutureTask = FutureTask::new(callable);
 		future_task.run();
 		return future_task;
 	}

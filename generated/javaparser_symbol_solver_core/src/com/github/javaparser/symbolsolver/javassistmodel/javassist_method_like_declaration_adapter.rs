@@ -29,7 +29,7 @@ impl JavassistMethodLikeDeclarationAdapter {
 		if (self.ct_behavior.get_modifiers() & javassist.Modifier.VARARGS) > 0 {
 			variadic = i == (self.method_signature.get_parameter_types().length - 1);
 		}
-		let param_name: Optional<String> = JavassistUtils::extract_parameter_name(self.ct_behavior, i);
+		let param_name: Optional = JavassistUtils::extract_parameter_name(self.ct_behavior, i);
 		let r#type: ResolvedType = JavassistUtils::signature_type_to_type(self.method_signature.get_parameter_types()[i], self.type_solver, self.declaration);
 		return JavassistParameterDeclaration::new(r#type, self.type_solver, variadic, &param_name.orElse(null));
 	}

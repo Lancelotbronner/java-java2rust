@@ -86,8 +86,8 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	     * signature (based on method name and qualified parameter types)
 	     */
 	fn get_all_methods(&self) -> java::util::Set {
-		let methods: Set<MethodUsage> = HashSet::new();
-		let methods_signatures: Set<String> = HashSet::new();
+		let methods: Set = HashSet::new();
+		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
 			let method_usage: MethodUsage = MethodUsage::new(method_declaration);
 			methods.add(method_usage);
@@ -97,7 +97,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 			methods_signatures.add(enhanced_signature);
 		}
 		for ancestor in self.get_all_ancestors() {
-			let type_parameters_map: List<Pair<ResolvedTypeParameterDeclaration, ResolvedType>> = ancestor.get_type_parameters_map();
+			let type_parameters_map: List = ancestor.get_type_parameters_map();
 			for mu in ancestor.get_declared_methods() {
 				// replace type parameters to be able to filter away overridden generified methods
 				let mut method_usage: MethodUsage = mu;
@@ -144,7 +144,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	fn get_declared_annotations(&self) -> java::util::Set { self.java_parser_type_adapter.get_declared_annotations() }
 	fn is_interface(&self) -> bool { true }
 	fn get_interfaces_extended(&self) -> java::util::List {
-		let interfaces: List<ResolvedReferenceType> = ArrayList::new();
+		let interfaces: List = ArrayList::new();
 		for t in self.wrapped_node.get_extended_types() {
 			interfaces.add(&self.to_reference_type(t)?);
 		}
@@ -181,7 +181,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	}
 	fn is_type_parameter(&self) -> bool { false }
 	fn get_all_fields(&self) -> java::util::List {
-		let fields: List<ResolvedFieldDeclaration> = self.java_parser_type_adapter.get_fields_for_declared_variables();
+		let fields: List = self.java_parser_type_adapter.get_fields_for_declared_variables();
 		self.get_ancestors().stream().filter(|ancestor| ancestor.get_type_declaration().isPresent()).forEach(|ancestor| ancestor.get_type_declaration().get().get_all_fields().for_each(|f| {
 			fields.add(Anon::new());
 		}));
@@ -211,7 +211,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	fn solve_method_as_usage(&self, name: &java::lang::String, argument_types: &java::util::List, invocation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameters: &java::util::List) -> java::util::Optional { self.get_context()?.solve_method_as_usage(name, argument_types) }
 	fn solve_symbol(&self, name: &java::lang::String, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { self.get_context()?.solve_symbol(name) }
 	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List {
-		let ancestors: List<ResolvedReferenceType> = ArrayList::new();
+		let ancestors: List = ArrayList::new();
 		if self.wrapped_node.get_extended_types() != null {
 			for extended in self.wrapped_node.get_extended_types() {
 				let r0 = 'try0: {
@@ -292,7 +292,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		if !class_or_interface_type.get_type_arguments().isPresent() {
 			return ReferenceTypeImpl::new(&r#ref.get_corresponding_declaration().as_reference_type()?);
 		}
-		let super_class_type_parameters: List<ResolvedType> = class_or_interface_type.get_type_arguments().get().stream().map(|ta| LazyType::new(|v| JavaParserFacade::get(self.type_solver).convert(ta, ta))).collect(&Collectors::toList());
+		let super_class_type_parameters: List = class_or_interface_type.get_type_arguments().get().stream().map(|ta| LazyType::new(|v| JavaParserFacade::get(self.type_solver).convert(ta, ta))).collect(&Collectors::toList());
 		return ReferenceTypeImpl::new(&r#ref.get_corresponding_declaration().as_reference_type()?, super_class_type_parameters);
 	}
 }

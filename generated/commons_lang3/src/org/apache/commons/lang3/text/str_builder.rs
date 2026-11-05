@@ -1000,7 +1000,7 @@ impl StrBuilder {
 	pub fn append_with_separators(&mut self, iterable: &java::lang::Iterable, separator: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {
 		if iterable != null {
 			/* final */ let sep: String = Objects::toString(separator, "");
-			/* final */ let it: Iterator<?> = iterable.iterator();
+			/* final */ let it: Iterator = iterable.iterator();
 			while it.hasNext() {
 				self.append(&it.next());
 				if it.hasNext() {

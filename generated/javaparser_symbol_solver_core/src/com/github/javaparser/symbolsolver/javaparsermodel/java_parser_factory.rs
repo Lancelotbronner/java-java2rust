@@ -163,7 +163,7 @@ impl JavaParserFactory {
 		}
 		if java::lang::instance_of::<ForStmt>(node) {
 			let for_stmt: ForStmt = node as ForStmt;
-			let variable_decl: Optional<VariableDeclarationExpr> = for_stmt.get_initialization().stream().filter(|expr| expr.is_variable_declaration_expr()).map(|expr| expr.as_variable_declaration_expr()?).findFirst();
+			let variable_decl: Optional = for_stmt.get_initialization().stream().filter(|expr| expr.is_variable_declaration_expr()).map(|expr| expr.as_variable_declaration_expr()?).findFirst();
 			if variable_decl.isPresent() {
 				return VariableSymbolDeclarator::new(&variable_decl.get(), type_solver);
 			}

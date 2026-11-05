@@ -35,7 +35,7 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typesolvers::clas
 				return Err(RuntimeException::new("The ClassLoaderTypeSolver has been probably loaded through the bootstrap class loader. This usage is not supported by the JavaSymbolSolver"));
 			}
 			if self.base.module_packages.containsKey(qualified_module_name) {
-				let packages: Set<String> = self.base.module_packages.get(qualified_module_name);
+				let packages: Set = self.base.module_packages.get(qualified_module_name);
 				for package_name in packages {
 					let class_name: String = package_name + "." + simple_type_name;
 					let maybe_solved: SymbolReference<ResolvedReferenceTypeDeclaration> = self.try_to_solve_type(class_name)?;
@@ -55,7 +55,7 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typesolvers::clas
 				if self.base.class_loader == null {
 					break 'try0 Err(RuntimeException::new("The ClassLoaderTypeSolver has been probably loaded through the bootstrap class loader. This usage is not supported by the JavaSymbolSolver"));
 				}
-				let clazz: Class<?> = self.base.class_loader.loadClass(name);
+				let clazz: Class = self.base.class_loader.loadClass(name);
 				return SymbolReference::solved(&ReflectionFactory::type_declaration_for(clazz, &self.get_root())?);
 				break 'try0 Ok(());
 			};
@@ -74,7 +74,7 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typesolvers::clas
 					let child_name: String = name.substring(last_dot + 1);
 					let parent: SymbolReference<ResolvedReferenceTypeDeclaration> = self.try_to_solve_type(parent_name)?;
 					if parent.is_solved() {
-						let inner_class: Optional<ResolvedReferenceTypeDeclaration> = parent.get_corresponding_declaration().internal_types()?.stream().filter(|it| it.get_name().equals(child_name)).findFirst();
+						let inner_class: Optional = parent.get_corresponding_declaration().internal_types()?.stream().filter(|it| it.get_name().equals(child_name)).findFirst();
 						return inner_class.map(SymbolReference::solved).orElseGet(|| SymbolReference::unsolved());
 					}
 					return SymbolReference::unsolved();
@@ -100,9 +100,9 @@ impl ReflectionTypeSolver {
 	pub fn new(class_filter: &java::util::function::Predicate) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::reflection_type_solver::ReflectionTypeSolver {
 		super(&java::lang::class_of::<ReflectionTypeSolver>().getClassLoader());
 		self.classFilter = class_filter;
-		let boot_module_layer: Optional<Object> = ModuleLayerHelper::get_boot_module_layer();
+		let boot_module_layer: Optional = ModuleLayerHelper::get_boot_module_layer();
 		if boot_module_layer.isPresent() {
-			let module_layers: ArrayList<Object> = ArrayList::new(1);
+			let module_layers: ArrayList = ArrayList::new(1);
 			module_layers.add(&boot_module_layer.get());
 			self.set_module_packages_from_layers(module_layers)?;
 		}

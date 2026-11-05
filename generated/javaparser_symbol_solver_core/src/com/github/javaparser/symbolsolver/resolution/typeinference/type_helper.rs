@@ -109,7 +109,7 @@ impl TypeHelper {
 	}
 
 	pub fn are_compatible_through_widening_reference_conversion(s: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, t: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
-		let corresponding_primitive_type_for_s: Optional<ResolvedPrimitiveType> = Arrays::stream(&ResolvedPrimitiveType::values()).filter(|pt| pt.get_box_type_q_name().equals(&s.as_reference_type()?.get_qualified_name())).findFirst();
+		let corresponding_primitive_type_for_s: Optional = Arrays::stream(&ResolvedPrimitiveType::values()).filter(|pt| pt.get_box_type_q_name().equals(&s.as_reference_type()?.get_qualified_name())).findFirst();
 		if !corresponding_primitive_type_for_s.isPresent() {
 			return false;
 		}
@@ -128,7 +128,7 @@ impl TypeHelper {
 			return HashSet::new(&Arrays::asList(r#type as InferenceVariable));
 		}
 		if r#type.is_reference_type() {
-			let res: Set<InferenceVariable> = HashSet::new();
+			let res: Set = HashSet::new();
 			for tp in r#type.as_reference_type()?.type_parameters_values() {
 				res.addAll(&crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::used_inference_variables(tp)?);
 			}
@@ -166,9 +166,9 @@ impl TypeHelper {
 	/// See JLS 9.9
 	fn non_wildcard_parameterization_of(original_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
 		let original_type_declaration: ResolvedReferenceTypeDeclaration = original_type.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty."));
-		let TIs: List<ResolvedType> = LinkedList::new();
-		let AIs: List<ResolvedType> = original_type.type_parameters_values();
-		let TPs: List<ResolvedTypeParameterDeclaration> = original_type_declaration.get_type_parameters();
+		let TIs: List = LinkedList::new();
+		let AIs: List = original_type.type_parameters_values();
+		let TPs: List = original_type_declaration.get_type_parameters();
 		// Let P1...Pn be the type parameters of I with corresponding bounds B1...Bn. For all i (1 ≤ i ≤ n),
 		// Ti is derived according to the form of Ai:
 		let object: ResolvedReferenceType = ReferenceTypeImpl::new(&type_solver.get_solved_java_lang_object()?);
@@ -200,7 +200,7 @@ impl TypeHelper {
 	}
 
 	pub fn get_function_type(r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::method_type::MethodType {
-		let mu: Optional<MethodUsage> = FunctionalInterfaceLogic::get_functional_method(r#type)?;
+		let mu: Optional = FunctionalInterfaceLogic::get_functional_method(r#type)?;
 		if mu.isPresent() {
 			return MethodType::from_method_usage(&mu.get());
 		}

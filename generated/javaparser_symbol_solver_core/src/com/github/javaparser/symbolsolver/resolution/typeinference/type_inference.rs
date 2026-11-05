@@ -35,7 +35,7 @@ impl TypeInference {
 	/// ///
 	pub fn to_method_usage(call: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, method_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
 		let type_inference: TypeInference = TypeInference::new(type_solver);
-		let instantiation_set_opt: Optional<InstantiationSet> = type_inference.instantiation_inference(call, method_declaration);
+		let instantiation_set_opt: Optional = type_inference.instantiation_inference(call, method_declaration);
 		if instantiation_set_opt.isPresent() {
 			return crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_inference::TypeInference::instantiation_set_to_method_usage(method_declaration, &instantiation_set_opt.get());
 		}
@@ -58,8 +58,8 @@ impl TypeInference {
 		// potentially applicable generic method m is applicable is as follows:
 		// - Where P1, ..., Pp (p ≥ 1) are the type parameters of m, let α1, ..., αp be inference variables, and
 		//   let θ be the substitution [P1:=α1, ..., Pp:=αp].
-		let Ps: List<ResolvedTypeParameterDeclaration> = method_declaration.get_type_parameters();
-		let alphas: List<InferenceVariable> = InferenceVariable::instantiate(Ps);
+		let Ps: List = method_declaration.get_type_parameters();
+		let alphas: List = InferenceVariable::instantiate(Ps);
 		let mut theta: Substitution = Substitution::empty();
 		for i in 0..Ps.size() {
 			theta = theta.with_pair(&Ps.get(0), &alphas.get(0));
@@ -79,9 +79,9 @@ impl TypeInference {
 		//
 		//   Let F1, ..., Fn be the formal parameter types of m, and let e1, ..., ek be the actual argument expressions
 		//   of the invocation. Then:
-		let Fs: List<ResolvedType> = self.formal_parameter_types(method_declaration);
-		let es: List<Expression> = argument_expressions;
-		let mut C: Optional<ConstraintFormulaSet> = Optional::empty();
+		let Fs: List = self.formal_parameter_types(method_declaration);
+		let es: List = argument_expressions;
+		let mut C: Optional = Optional::empty();
 		if !C.isPresent() {
 			C = self.test_for_applicability_by_strict_invocation(Fs, es, theta);
 		}
@@ -100,7 +100,7 @@ impl TypeInference {
 		if B2.contains_false() {
 			return Optional::empty();
 		}
-		let instantiation: Optional<InstantiationSet> = B2.perform_resolution(alphas, self.type_solver)?;
+		let instantiation: Optional = B2.perform_resolution(alphas, self.type_solver)?;
 		return instantiation;
 	}
 
@@ -110,7 +110,7 @@ impl TypeInference {
 		if !method_call_expr.get_name_as_string().equals(&method_declaration.get_name()) {
 			return Err(IllegalArgumentException::new());
 		}
-		let partial: Optional<InstantiationSet> = self.instantiation_inference(method_call_expr, method_declaration);
+		let partial: Optional = self.instantiation_inference(method_call_expr, method_declaration);
 		if !partial.isPresent() {
 			return false;
 		}
@@ -150,7 +150,7 @@ impl TypeInference {
 		// Let Q1, ..., Qk be the parameter types of the function type of the type F<α1, ..., αm>,
 		// where α1, ..., αm are fresh inference variables.
 		let k: i32 = interface_declaration.get_type_parameters().size();
-		let alphas: List<InferenceVariable> = InferenceVariable::instantiate(&interface_declaration.get_type_parameters());
+		let alphas: List = InferenceVariable::instantiate(&interface_declaration.get_type_parameters());
 		TypeInferenceCache::record_inference_variables(self.type_solver, lambda_expr, alphas);
 		if n != k {
 			return Err(IllegalArgumentException::new("No valida parameterization can exist has n=" + " and k=" + k));
@@ -188,7 +188,7 @@ impl TypeInference {
 		if instantiation_set.is_empty() {
 			return MethodUsage::new(method_declaration);
 		}
-		let param_types: List<ResolvedType> = LinkedList::new();
+		let param_types: List = LinkedList::new();
 		for i in 0..method_declaration.get_number_of_params() {
 			param_types.add(&instantiation_set.apply(&method_declaration.get_param(i).get_type())?);
 		}
@@ -245,7 +245,7 @@ impl TypeInference {
 	}
 
 	fn formal_parameter_types(&self, method_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> java::util::List {
-		let types: List<ResolvedType> = LinkedList::new();
+		let types: List = LinkedList::new();
 		for i in 0..method_declaration.get_number_of_params() {
 			types.add(&method_declaration.get_param(i).get_type());
 		}
@@ -347,7 +347,7 @@ impl TypeInference {
 		let k: i32 = es.size();
 		// Let F'1, ..., F'k be the first k variable arity parameter types of m (§15.12.2.4). C includes,
 		// for all i (1 ≤ i ≤ k) where ei is pertinent to applicability, ‹ei → F'i θ›.
-		let FsFirst: List<ResolvedType> = LinkedList::new();
+		let FsFirst: List = LinkedList::new();
 		for i in 0..k {
 			let FFirstI: ResolvedType = if i < fs.size() { fs.get(i) } else { fs.get(fs.size() - 1) };
 			FsFirst.add(FFirstI);

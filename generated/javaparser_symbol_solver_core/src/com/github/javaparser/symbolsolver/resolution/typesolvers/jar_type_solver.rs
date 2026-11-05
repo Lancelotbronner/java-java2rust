@@ -145,7 +145,7 @@ impl JarTypeSolver {
 		let jar_or_class_file_hierarchy: Path = Paths::get(path_to_jar_or_class_file_hierarchy);
 		if Files::isDirectory(jar_or_class_file_hierarchy) {
 			let r0 = 'try0: {
-				{ let classFiles: Stream<Path> = Files::walk(jar_or_class_file_hierarchy); class_files.filter(|path| Files::isRegularFile(path) && path.getFileName().toString().endsWith(self.CLASS_EXTENSION)).forEach(|path_to_class_file| {
+				{ let classFiles: Stream = Files::walk(jar_or_class_file_hierarchy); class_files.filter(|path| Files::isRegularFile(path) && path.getFileName().toString().endsWith(self.CLASS_EXTENSION)).forEach(|path_to_class_file| {
 					// We can't just use path.toString here, since path seperators are OS-dependent.
 					let package_prefix: String = crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver::convert_path_to_package_prefix(jar_or_class_file_hierarchy, path_to_class_file);
 					let class_file_name: String = path_to_class_file.getFileName().toString();
@@ -167,7 +167,7 @@ impl JarTypeSolver {
 			}
 		} else if Files::isRegularFile(jar_or_class_file_hierarchy) {
 			let r1 = 'try1: {
-				{ let jarFile: JarFile = JarFile::new(path_to_jar_or_class_file_hierarchy); let jar_entries: Enumeration<JarEntry> = jar_file.entries();
+				{ let jarFile: JarFile = JarFile::new(path_to_jar_or_class_file_hierarchy); let jar_entries: Enumeration = jar_file.entries();
 				while jar_entries.hasMoreElements() {
 					let entry: JarEntry = jar_entries.nextElement();
 					// Check if the entry is a .class file
@@ -287,7 +287,7 @@ impl JarTypeSolver {
 	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &java::lang::String, simple_type_name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		if self.module_to_exported_packages.isPresent() {
 			let module_name: String = self.module_to_exported_packages.get().a;
-			let exported_packages: List<String> = self.module_to_exported_packages.get().b;
+			let exported_packages: List = self.module_to_exported_packages.get().b;
 			if module_name.equals(qualified_module_name) {
 				for package_name in exported_packages {
 					let maybe_solved: SymbolReference<ResolvedReferenceTypeDeclaration> = self.try_to_solve_type(package_name + "." + simple_type_name)?;

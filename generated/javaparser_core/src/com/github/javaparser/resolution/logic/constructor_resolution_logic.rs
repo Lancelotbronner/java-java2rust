@@ -16,8 +16,8 @@ pub struct ConstructorResolutionLogic;
 
 impl ConstructorResolutionLogic {
 	fn group_variadic_param_values(arguments_types: &java::util::List, start_variadic: i32, variadic_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> java::util::List {
-		let res: List<ResolvedType> = ArrayList::new(&arguments_types.subList(0, start_variadic));
-		let variadic_values: List<ResolvedType> = arguments_types.subList(start_variadic, &arguments_types.size());
+		let res: List = ArrayList::new(&arguments_types.subList(0, start_variadic));
+		let variadic_values: List = arguments_types.subList(start_variadic, &arguments_types.size());
 		if variadic_values.isEmpty() {
 			// TODO if there are no variadic values we should default to the bound of the formal type
 			res.add(variadic_type);
@@ -70,7 +70,7 @@ impl ConstructorResolutionLogic {
 		if constructor.get_number_of_params() != arguments_types.size() {
 			return false;
 		}
-		let matched_parameters: Map<String, ResolvedType> = HashMap::new();
+		let matched_parameters: Map = HashMap::new();
 		let mut need_for_wild_card_tolerance: bool = false;
 		for i in 0..constructor.get_number_of_params() {
 			let mut expected_type: ResolvedType = constructor.get_param(i).get_type();
@@ -120,7 +120,7 @@ impl ConstructorResolutionLogic {
 	}
 
 	pub fn find_most_applicable(constructors: &java::util::List, arguments_types: &java::util::List, type_solver: &crate::com::github::javaparser::resolution::type_solver::TypeSolver, wildcard_tolerance: bool) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let applicable_constructors: List<ResolvedConstructorDeclaration> = constructors.stream().filter(|m| crate::com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::is_applicable(m, arguments_types, type_solver, wildcard_tolerance)?).collect(&Collectors::toList());
+		let applicable_constructors: List = constructors.stream().filter(|m| crate::com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic::is_applicable(m, arguments_types, type_solver, wildcard_tolerance)?).collect(&Collectors::toList());
 		if applicable_constructors.isEmpty() {
 			return SymbolReference::unsolved();
 		}

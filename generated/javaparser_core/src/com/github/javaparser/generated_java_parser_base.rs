@@ -287,9 +287,9 @@ impl GeneratedJavaParserBase {
 
 	/// Throws together a Type, taking care of all the array brackets
 	fn juggle_array_type(&self, partial_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, additional_brackets: &java::util::List) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
-		let partial_parts: Pair<Type, List<ArrayBracketPair>> = crate::com::github::javaparser::ast::r#type::array_type::ArrayType::unwrap_array_types(partial_type);
+		let partial_parts: Pair<Type, List> = crate::com::github::javaparser::ast::r#type::array_type::ArrayType::unwrap_array_types(partial_type);
 		let element_type: Type = partial_parts.a;
-		let left_most_brackets: List<ArrayBracketPair> = partial_parts.b;
+		let left_most_brackets: List = partial_parts.b;
 		return crate::com::github::javaparser::ast::r#type::array_type::ArrayType::wrap_in_array_types(element_type, additional_brackets, left_most_brackets).clone();
 	}
 
@@ -298,7 +298,7 @@ impl GeneratedJavaParserBase {
 		/* final */ let sb: StringBuilder = StringBuilder::new("Parse error. Found ");
 		/* final */ let expected: StringBuilder = StringBuilder::new();
 		let mut max_expected_token_sequence_length: i32 = 0;
-		let sorted_options: TreeSet<String> = TreeSet::new();
+		let sorted_options: TreeSet = TreeSet::new();
 		for i in 0..exception.expectedTokenSequences.length {
 			if max_expected_token_sequence_length < exception.expectedTokenSequences[i].length {
 				max_expected_token_sequence_length = exception.expectedTokenSequences[i].length;
@@ -384,8 +384,8 @@ impl GeneratedJavaParserBase {
 		// We also know at this point that at least one body declaration exists, otherwise allMatch would have matched
 		// the empty list.
 		let compact_class: ClassOrInterfaceDeclaration = ClassOrInterfaceDeclaration::new(NodeList<Modifier>::new(), false, "$COMPACT_CLASS");
-		let maybe_starting_range: Optional<TokenRange> = body_declarations.get(0).get_token_range();
-		let maybe_end_range: Optional<TokenRange> = body_declarations.get(body_declarations.size() - 1).get_token_range();
+		let maybe_starting_range: Optional = body_declarations.get(0).get_token_range();
+		let maybe_end_range: Optional = body_declarations.get(body_declarations.size() - 1).get_token_range();
 		if maybe_starting_range.isPresent() && maybe_end_range.isPresent() {
 			let begin: JavaToken = maybe_starting_range.get().get_begin();
 			let end: JavaToken = maybe_end_range.get().get_end();

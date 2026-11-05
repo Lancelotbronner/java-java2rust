@@ -70,7 +70,7 @@ impl ParseException {
 	fn _initialise(current_token: &crate::com::github::javaparser::token::Token, expected_token_sequences: &[&[i32]], token_image: &[java::lang::String], lexical_state_name: &java::lang::String) -> java::lang::String {
 		let expected: StringBuilder = StringBuilder::new();
 		let mut max_size: i32 = 0;
-		let sorted_options: TreeSet<String> = TreeSet<String>::new();
+		let sorted_options: TreeSet = TreeSet::new();
 		for i in 0..expected_token_sequences.length {
 			if max_size < expected_token_sequences[i].length {
 				max_size = expected_token_sequences[i].length;
