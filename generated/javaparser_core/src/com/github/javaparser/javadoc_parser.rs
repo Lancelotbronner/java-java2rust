@@ -39,7 +39,7 @@ impl JavadocParser {
 			// Split up the entire tag back again, considering now that some lines belong to the same block tag.
 			// The pattern splits the block at each new line starting with the '@' symbol, thus the symbol
 			// then needs to be added again so that the block parsers handles everything correctly.
-			block_lines = self.BLOCK_PATTERN.splitAsStream(tag_block).filter(|s1| !s1.isEmpty()).map(|s| self.BLOCK_TAG_PREFIX + s).collect(&Collectors::toList());
+			block_lines = crate::com::github::javaparser::javadoc_parser::BLOCK_PATTERN.splitAsStream(tag_block).filter(|s1| !s1.isEmpty()).map(|s| crate::com::github::javaparser::javadoc_parser::BLOCK_TAG_PREFIX + s).collect(&Collectors::toList());
 		}
 		let document: Javadoc = Javadoc::new(&JavadocDescription::parse_text(description_text)?, is_markdown_comment);
 		block_lines.forEach(|l| document.add_block_tag(&crate::com::github::javaparser::javadoc_parser::JavadocParser::parse_block_tag(l)));
@@ -54,7 +54,7 @@ impl JavadocParser {
 	}
 
 	fn is_a_block_line(line: &java::lang::String) -> bool {
-		return line.trim().startsWith(self.BLOCK_TAG_PREFIX);
+		return line.trim().startsWith(crate::com::github::javaparser::javadoc_parser::BLOCK_TAG_PREFIX);
 	}
 
 	fn trim_right(string: &mut java::lang::String) -> java::lang::String {
@@ -128,4 +128,4 @@ impl JavadocParser {
 
 static BLOCK_TAG_PREFIX: java::lang::String = "@";
 
-static BLOCK_PATTERN: java::util::regex::Pattern = Pattern::compile("^\\s*" + BLOCK_TAG_PREFIX, Pattern::MULTILINE);
+static BLOCK_PATTERN: java::util::regex::Pattern = Pattern::compile("^\\s*" + crate::com::github::javaparser::javadoc_parser::BLOCK_TAG_PREFIX, Pattern::MULTILINE);

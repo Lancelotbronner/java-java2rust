@@ -94,11 +94,11 @@ impl MemberUtils {
 		// Increase the cost as the loop widens the type.
 		{
 			let mut i: i32 = 0;
-			while cls != dest_class && i < self.WIDENING_PRIMITIVE_TYPES.length {
-				if cls == self.WIDENING_PRIMITIVE_TYPES[i] {
+			while cls != dest_class && i < crate::org::apache::commons::lang3::reflect::member_utils::WIDENING_PRIMITIVE_TYPES.length {
+				if cls == crate::org::apache::commons::lang3::reflect::member_utils::WIDENING_PRIMITIVE_TYPES[i] {
 					cost += 0.1f;
-					if i < self.WIDENING_PRIMITIVE_TYPES.length - 1 {
-						cls = self.WIDENING_PRIMITIVE_TYPES[i + 1];
+					if i < crate::org::apache::commons::lang3::reflect::member_utils::WIDENING_PRIMITIVE_TYPES.length - 1 {
+						cls = crate::org::apache::commons::lang3::reflect::member_utils::WIDENING_PRIMITIVE_TYPES[i + 1];
 					}
 				}
 				i += 1;
@@ -196,7 +196,7 @@ impl MemberUtils {
 	/// @param modifiers to test.
 	/// @return {@code true} unless {@code package}/{@code protected}/{@code private} modifier detected
 	fn is_package(modifiers: i32) -> bool {
-		return (modifiers & self.ACCESS_TEST) == 0;
+		return (modifiers & crate::org::apache::commons::lang3::reflect::member_utils::MemberUtils::ACCESS_TEST) == 0;
 	}
 
 	/// Tests whether a {@link Member} is public.

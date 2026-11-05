@@ -40,11 +40,11 @@ impl TypeUtils {
 	fn append_recursive_types(builder: &java::lang::StringBuilder, recursive_type_indexes: &[i32], argument_types: &[java::lang::reflect::Type]) /* thrown(java.io.IOException | java.lang.IndexOutOfBoundsException | org.apache.commons.lang3.exception.UncheckedException) */ {
 		for i in 0..recursive_type_indexes.length {
 			// toString() or SO
-			self.GT_JOINER.join(builder, &argument_types[i].toString())?;
+			crate::org::apache::commons::lang3::reflect::type_utils::GT_JOINER.join(builder, &argument_types[i].toString())?;
 		}
 		/* final */ let arguments_filtered: [Type; _] = ArrayUtils::remove_all(argument_types, recursive_type_indexes)?;
 		if arguments_filtered.length > 0 {
-			self.GT_JOINER.join(builder, arguments_filtered as [Object; _])?;
+			crate::org::apache::commons::lang3::reflect::type_utils::GT_JOINER.join(builder, arguments_filtered as [Object; _])?;
 		}
 	}
 
@@ -65,7 +65,7 @@ impl TypeUtils {
 			buf.append(&cls.getName());
 		}
 		if cls.getTypeParameters().length > 0 {
-			self.GT_JOINER.join(buf, cls.getTypeParameters() as [TypeVariable; _])?;
+			crate::org::apache::commons::lang3::reflect::type_utils::GT_JOINER.join(buf, cls.getTypeParameters() as [TypeVariable; _])?;
 		}
 		return buf.toString();
 	}
@@ -920,7 +920,7 @@ impl TypeUtils {
 				types.add(type1);
 			}
 		}
-		return types.toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_TYPE_ARRAY);
+		return types.toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_TYPE_ARRAY);
 	}
 
 	/// Delegates to {@link #normalizeUpperBounds(Type[])} unless {@code bounds} is empty in which case return an array with the element {@code Object.class}.
@@ -974,7 +974,7 @@ impl TypeUtils {
 		if recursive_type_indexes.length > 0 {
 			crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils::append_recursive_types(builder, recursive_type_indexes, &parameterized_type.getActualTypeArguments())?;
 		} else {
-			self.GT_JOINER.join(builder, parameterized_type.getActualTypeArguments() as [Object; _])?;
+			crate::org::apache::commons::lang3::reflect::type_utils::GT_JOINER.join(builder, parameterized_type.getActualTypeArguments() as [Object; _])?;
 		}
 		return builder.toString();
 	}
@@ -1127,7 +1127,7 @@ impl TypeUtils {
 			}
 			if append {
 				builder.append(" extends ");
-				self.AMP_JOINER.join(builder, bounds)?;
+				crate::org::apache::commons::lang3::reflect::type_utils::AMP_JOINER.join(builder, bounds)?;
 			}
 		}
 		return builder.toString();
@@ -1227,9 +1227,9 @@ impl TypeUtils {
 		/* final */ let lower_bounds: [Type; _] = wildcard_type.getLowerBounds();
 		/* final */ let upper_bounds: [Type; _] = wildcard_type.getUpperBounds();
 		if lower_bounds.length > 1 || lower_bounds.length == 1 && lower_bounds[0] != null {
-			self.AMP_JOINER.join(&builder.append(" super "), lower_bounds)?;
+			crate::org::apache::commons::lang3::reflect::type_utils::AMP_JOINER.join(&builder.append(" super "), lower_bounds)?;
 		} else if upper_bounds.length > 1 || upper_bounds.length == 1 && !java::lang::class_of::<Object>().equals(upper_bounds[0]) {
-			self.AMP_JOINER.join(&builder.append(" extends "), upper_bounds)?;
+			crate::org::apache::commons::lang3::reflect::type_utils::AMP_JOINER.join(&builder.append(" extends "), upper_bounds)?;
 		}
 		return builder.toString();
 	}
@@ -1424,8 +1424,8 @@ impl WildcardTypeImpl {
 			lower_bounds: null,
 		};
 
-		self_.upperBounds = ObjectUtils::get_if_null(upper_bounds, crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_TYPE_ARRAY);
-		self_.lowerBounds = ObjectUtils::get_if_null(lower_bounds, crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_TYPE_ARRAY);
+		self_.upperBounds = ObjectUtils::get_if_null(upper_bounds, crate::org::apache::commons::lang3::array_utils::EMPTY_TYPE_ARRAY);
+		self_.lowerBounds = ObjectUtils::get_if_null(lower_bounds, crate::org::apache::commons::lang3::array_utils::EMPTY_TYPE_ARRAY);
 		self_
 	}
 

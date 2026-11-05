@@ -58,10 +58,10 @@ impl AutoComplete {
 		let error_handler: IExecutionExceptionHandler = |ex, command_line, parse_result| {
 			ex.printStackTrace();
 			command_line.usage(&command_line.get_err());
-			return self.EXIT_CODE_EXECUTION_ERROR;
+			return crate::picocli::auto_complete::AutoComplete::EXIT_CODE_EXECUTION_ERROR;
 		};
 		let exit_code: i32 = CommandLine::new(App::new()).set_execution_exception_handler(error_handler).execute(args);
-		if (exit_code == self.EXIT_CODE_SUCCESS && crate::picocli::auto_complete::AutoComplete::exit_on_success()) || (exit_code != self.EXIT_CODE_SUCCESS && crate::picocli::auto_complete::AutoComplete::exit_on_error()) {
+		if (exit_code == crate::picocli::auto_complete::AutoComplete::EXIT_CODE_SUCCESS && crate::picocli::auto_complete::AutoComplete::exit_on_success()) || (exit_code != crate::picocli::auto_complete::AutoComplete::EXIT_CODE_SUCCESS && crate::picocli::auto_complete::AutoComplete::exit_on_error()) {
 			System::exit(exit_code);
 		}
 	}
@@ -163,7 +163,7 @@ impl AutoComplete {
 		}
 		script_name = crate::picocli::auto_complete::AutoComplete::sanitize_script_name(script_name);
 		let result: StringBuilder = StringBuilder::new();
-		result.append(&java::lang::String::format(self.SCRIPT_HEADER, script_name, crate::picocli::command_line::CommandLine::VERSION));
+		result.append(&java::lang::String::format(crate::picocli::auto_complete::AutoComplete::SCRIPT_HEADER, script_name, crate::picocli::command_line::CommandLine::VERSION));
 		let hierarchy: List = crate::picocli::auto_complete::AutoComplete::create_hierarchy(script_name, command_line);
 		result.append(&crate::picocli::auto_complete::AutoComplete::generate_entry_point_function(script_name, command_line, hierarchy));
 		for descriptor in hierarchy {
@@ -173,7 +173,7 @@ impl AutoComplete {
 			}
 			result.append(&crate::picocli::auto_complete::AutoComplete::generate_function_for_command(descriptor.functionName, descriptor.commandName, descriptor.commandLine));
 		}
-		result.append(&java::lang::String::format(self.SCRIPT_FOOTER, script_name));
+		result.append(&java::lang::String::format(crate::picocli::auto_complete::AutoComplete::SCRIPT_FOOTER, script_name));
 		return result.toString();
 	}
 
@@ -725,13 +725,13 @@ impl App {
 			command_script = File::new(&self.auto_complete_script.getAbsoluteFile().getParentFile(), self.command_name);
 		}
 		if command_script != null && !self.overwrite_if_exists && self.check_exists(command_script) {
-			return EXIT_CODE_COMMAND_SCRIPT_EXISTS;
+			return crate::picocli::auto_complete::AutoComplete::EXIT_CODE_COMMAND_SCRIPT_EXISTS;
 		}
 		if !self.overwrite_if_exists && self.check_exists(self.auto_complete_script) {
-			return EXIT_CODE_COMPLETION_SCRIPT_EXISTS;
+			return crate::picocli::auto_complete::AutoComplete::EXIT_CODE_COMPLETION_SCRIPT_EXISTS;
 		}
 		AutoComplete::bash(self.command_name, self.auto_complete_script, command_script, command_line)?;
-		return EXIT_CODE_SUCCESS;
+		return crate::picocli::auto_complete::AutoComplete::EXIT_CODE_SUCCESS;
 	}
 
 	fn check_exists(&self, file: &java::io::File) -> bool {

@@ -1039,10 +1039,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extract
 				// Get all the return statements in the lambda block
 				let return_stmts: List = block_stmt.find_all(java::lang::class_of::<ReturnStmt>())?;
 				if return_stmts.size() > 0 {
-					let resolved_types: Set = return_stmts.stream().map(|return_stmt| return_stmt.get_expression().map(|e| self.facade.get_type(e)?).orElse(javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType::INSTANCE)).collect(&Collectors::toSet());
+					let resolved_types: Set = return_stmts.stream().map(|return_stmt| return_stmt.get_expression().map(|e| self.facade.get_type(e)?).orElse(javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::INSTANCE)).collect(&Collectors::toSet());
 					actual_type = LeastUpperBoundLogic::of().lub(resolved_types)?;
 				} else {
-					actual_type = javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType::INSTANCE;
+					actual_type = javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::INSTANCE;
 				}
 			} else {
 				return Err(UnsupportedOperationException::new("Cannot resolve the type of lambda expression body " + lambda_expr.get_body()));
@@ -1076,15 +1076,15 @@ impl TypeExtractor {
 		self_.facade = facade;
 		// pre-calculate the String reference (optimization)
 		// consider a LazyType to avoid having to systematically declare a ReflectionTypeSolver
-		self_.string_reference_type = LazyType::new(|v| ReferenceTypeImpl::new(&type_solver.solve_type(self_.JAVA_LANG_STRING)?));
+		self_.string_reference_type = LazyType::new(|v| ReferenceTypeImpl::new(&type_solver.solve_type(crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extractor::JAVA_LANG_STRING)?));
 		self_
 	}
 
 	fn get_param_pos(node: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression) -> i32 {
-		let parent_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node, IS_NOT_ENCLOSED_EXPR);
+		let parent_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node, javaparser_core::com::github::javaparser::ast::expr::expression::IS_NOT_ENCLOSED_EXPR);
 		if java::lang::instance_of::<MethodCallExpr>(parent_node) {
 			let call: MethodCallExpr = parent_node as MethodCallExpr;
-			return call.get_argument_position(node, EXCLUDE_ENCLOSED_EXPR)?;
+			return call.get_argument_position(node, javaparser_core::com::github::javaparser::ast::expr::expression::EXCLUDE_ENCLOSED_EXPR)?;
 		}
 		return Err(IllegalArgumentException::new());
 	}

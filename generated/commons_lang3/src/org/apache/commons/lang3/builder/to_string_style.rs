@@ -73,7 +73,7 @@ impl ToStringStyle {
 	/// Gets the registry of objects being traversed by the {@code reflectionToString} methods in the current thread.
 	/// @return Set the registry of objects being traversed.
 	pub fn get_registry() -> java::util::Map {
-		return self.REGISTRY.get();
+		return crate::org::apache::commons::lang3::builder::to_string_style::REGISTRY.get();
 	}
 
 	/// Tests whether the registry contains the given object. Used by the reflection methods to avoid infinite loops.
@@ -101,7 +101,7 @@ impl ToStringStyle {
 			/* final */ let m: Map = crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::get_registry();
 			m.remove(value);
 			if m.isEmpty() {
-				self.REGISTRY.remove();
+				crate::org::apache::commons::lang3::builder::to_string_style::REGISTRY.remove();
 			}
 		}
 	}
@@ -1145,7 +1145,7 @@ impl ToStringStyle {
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @since 2.0
 	fn remove_last_field_separator(&self, buffer: &java::lang::StringBuffer) {
-		if crate::org::apache::commons::lang3::strings::Strings::CS.ends_with(buffer, &self.get_field_separator()) {
+		if crate::org::apache::commons::lang3::strings::CS.ends_with(buffer, &self.get_field_separator()) {
 			buffer.setLength(buffer.length() - self.get_field_separator().length());
 		}
 	}
@@ -1361,7 +1361,7 @@ impl DefaultToStringStyle {
 	/// Ensure Singleton after serialization.
 	/// @return the singleton.
 	fn read_resolve(&self) -> java::lang::Object {
-		return self.base.DEFAULT_STYLE;
+		return crate::org::apache::commons::lang3::builder::to_string_style::DEFAULT_STYLE;
 	}
 }
 
@@ -1520,7 +1520,7 @@ impl JsonToStringStyle {
 
 	fn append_field_start(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String) /* thrown(java.io.UncheckedIOException | java.lang.UnsupportedOperationException) */ {
 		self.check_field_name(field_name)?;
-		self.base.append_field_start(buffer, self.FIELD_NAME_QUOTE + StringEscapeUtils::escape_json(field_name)? + self.FIELD_NAME_QUOTE);
+		self.base.append_field_start(buffer, crate::org::apache::commons::lang3::builder::to_string_style::JsonToStringStyle::FIELD_NAME_QUOTE + StringEscapeUtils::escape_json(field_name)? + crate::org::apache::commons::lang3::builder::to_string_style::JsonToStringStyle::FIELD_NAME_QUOTE);
 	}
 
 	/// Appends the given String enclosed in double-quotes to the given StringBuffer.
@@ -1558,7 +1558,7 @@ impl JsonToStringStyle {
 	/// Ensure Singleton after serialization.
 	/// @return the singleton
 	fn read_resolve(&self) -> java::lang::Object {
-		return self.base.JSON_STYLE;
+		return crate::org::apache::commons::lang3::builder::to_string_style::JSON_STYLE;
 	}
 }
 
@@ -1590,7 +1590,7 @@ impl MultiLineToStringStyle {
 	/// Ensure Singleton after serialization.
 	/// @return the singleton.
 	fn read_resolve(&self) -> java::lang::Object {
-		return self.base.MULTI_LINE_STYLE;
+		return crate::org::apache::commons::lang3::builder::to_string_style::MULTI_LINE_STYLE;
 	}
 }
 
@@ -1620,7 +1620,7 @@ impl NoClassNameToStringStyle {
 	/// Ensure Singleton after serialization.
 	/// @return the singleton
 	fn read_resolve(&self) -> java::lang::Object {
-		return self.base.NO_CLASS_NAME_STYLE;
+		return crate::org::apache::commons::lang3::builder::to_string_style::NO_CLASS_NAME_STYLE;
 	}
 }
 
@@ -1649,7 +1649,7 @@ impl NoFieldNameToStringStyle {
 	/// Ensure Singleton after serialization.
 	/// @return the singleton
 	fn read_resolve(&self) -> java::lang::Object {
-		return self.base.NO_FIELD_NAMES_STYLE;
+		return crate::org::apache::commons::lang3::builder::to_string_style::NO_FIELD_NAMES_STYLE;
 	}
 }
 
@@ -1679,7 +1679,7 @@ impl ShortPrefixToStringStyle {
 	/// Ensure {@code Singleton} after serialization.
 	/// @return the singleton.
 	fn read_resolve(&self) -> java::lang::Object {
-		return self.base.SHORT_PREFIX_STYLE;
+		return crate::org::apache::commons::lang3::builder::to_string_style::SHORT_PREFIX_STYLE;
 	}
 }
 
@@ -1712,7 +1712,7 @@ impl SimpleToStringStyle {
 	/// Ensure <code>Singleton</ode> after serialization.
 	/// @return the singleton
 	fn read_resolve(&self) -> java::lang::Object {
-		return self.base.SIMPLE_STYLE;
+		return crate::org::apache::commons::lang3::builder::to_string_style::SIMPLE_STYLE;
 	}
 }
 

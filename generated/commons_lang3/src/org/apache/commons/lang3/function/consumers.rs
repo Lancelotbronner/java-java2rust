@@ -21,7 +21,7 @@ impl Consumers {
 	/// @param <T> type type to consume.
 	/// @return the NOP Consumer singleton.
 	pub fn nop<T>() -> java::util::function::Consumer {
-		return self.NOP;
+		return crate::org::apache::commons::lang3::function::consumers::NOP;
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::function::consumers::Consumers {

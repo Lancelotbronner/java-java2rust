@@ -42,7 +42,7 @@ impl IterableStringTokenizer {
 	/// Returns a new {@code String[]} containing the tokenizer elements.
 	/// @return a new {@code String[]}.
 	pub fn to_array(&self) -> &[java::lang::String] {
-		return self.to_list().toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
+		return self.to_list().toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY);
 	}
 
 	/// Returns a new {@link List} containing the tokenizer elements.

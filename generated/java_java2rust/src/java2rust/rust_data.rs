@@ -20,7 +20,7 @@ impl RustData {
 		{
 			let mut p: Node = node;
 			while p != null {
-				let item: RustItem = p.find_data(self.ITEM)?.orElse(null);
+				let item: RustItem = p.find_data(crate::java2rust::rust_data::ITEM)?.orElse(null);
 				if item != null {
 					return item;
 				}
@@ -31,29 +31,29 @@ impl RustData {
 	}
 
 	pub fn method(node: &javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> crate::java2rust::method_info::MethodInfo {
-		return node.find_data(self.METHOD)?.orElse(null);
+		return node.find_data(crate::java2rust::rust_data::METHOD)?.orElse(null);
 	}
 
 	pub fn constructor(node: &javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration) -> crate::java2rust::constructor_info::ConstructorInfo {
-		return node.find_data(self.CONSTRUCTOR)?.orElse(null);
+		return node.find_data(crate::java2rust::rust_data::CONSTRUCTOR)?.orElse(null);
 	}
 
 	pub fn initializer(node: &javaparser_core::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration) -> crate::java2rust::init_info::InitInfo {
-		return node.find_data(self.INITIALIZER)?.orElse(null);
+		return node.find_data(crate::java2rust::rust_data::INITIALIZER)?.orElse(null);
 	}
 
 	pub fn field(node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> crate::java2rust::field_info::FieldInfo {
-		return node.find_data(self.FIELD)?.orElse(null);
+		return node.find_data(crate::java2rust::rust_data::FIELD)?.orElse(null);
 	}
 
 	pub fn static_field(node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> crate::java2rust::static_info::StaticInfo {
-		return node.find_data(self.STATIC)?.orElse(null);
+		return node.find_data(crate::java2rust::rust_data::STATIC)?.orElse(null);
 	}
 
 	/// /// The source file of the unit a node belongs to, or null for a node the
 	/// /// transpiler built itself instead of parsing.
 	pub fn unit_path(node: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::nio::file::Path {
-		return node.find_compilation_unit().flatMap(|unit: &CompilationUnit| unit.find_data(self.UNIT_PATH)?).orElse(null);
+		return node.find_compilation_unit().flatMap(|unit: &CompilationUnit| unit.find_data(crate::java2rust::rust_data::UNIT_PATH)?).orElse(null);
 	}
 }
 

@@ -81,7 +81,7 @@ impl StringUtils {
 	/// @throws IllegalArgumentException if the width is too small.
 	/// @since 2.0
 	pub fn abbreviate(str: &java::lang::String, max_width: i32) -> java::lang::String {
-		return crate::org::apache::commons::lang3::string_utils::StringUtils::abbreviate(str, self.ELLIPSIS3, 0, max_width)?;
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::abbreviate(str, crate::org::apache::commons::lang3::string_utils::StringUtils::ELLIPSIS3, 0, max_width)?;
 	}
 
 	/// Abbreviates a String using ellipses. This will turn "Now is the time for all good men" into "...is the time for..."
@@ -113,7 +113,7 @@ impl StringUtils {
 	/// @throws IllegalArgumentException if the width is too small.
 	/// @since 2.0
 	pub fn abbreviate(str: &java::lang::String, offset: i32, max_width: i32) -> java::lang::String {
-		return crate::org::apache::commons::lang3::string_utils::StringUtils::abbreviate(str, self.ELLIPSIS3, offset, max_width)?;
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::abbreviate(str, crate::org::apache::commons::lang3::string_utils::StringUtils::ELLIPSIS3, offset, max_width)?;
 	}
 
 	/// Abbreviates a String using another given String as replacement marker. This will turn "Now is the time for all good men" into "Now is the time for..." if
@@ -181,7 +181,7 @@ impl StringUtils {
 	/// @throws IllegalArgumentException if the width is too small.
 	/// @since 3.6
 	pub fn abbreviate(str: &java::lang::String, abbrev_marker: &java::lang::String, mut offset: i32, max_width: i32) -> java::lang::String {
-		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_not_empty(str) && self.EMPTY.equals(abbrev_marker) && max_width > 0 {
+		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_not_empty(str) && crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY.equals(abbrev_marker) && max_width > 0 {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::substring(str, 0, max_width);
 		}
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_any_empty(str, abbrev_marker) {
@@ -282,7 +282,7 @@ impl StringUtils {
 	/// @since 3.2
 	/// @deprecated Use {@link Strings#appendIfMissing(String, CharSequence, CharSequence...) Strings.CS.appendIfMissing(String, CharSequence, CharSequence...)}.
 	pub fn append_if_missing(str: &java::lang::String, suffix: &java::lang::CharSequence, suffixes: &[java::lang::CharSequence]) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.append_if_missing(str, suffix, suffixes);
+		return crate::org::apache::commons::lang3::strings::CS.append_if_missing(str, suffix, suffixes);
 	}
 
 	/// Appends the suffix to the end of the string if the string does not
@@ -315,7 +315,7 @@ impl StringUtils {
 	/// @since 3.2
 	/// @deprecated Use {@link Strings#appendIfMissing(String, CharSequence, CharSequence...) Strings.CI.appendIfMissing(String, CharSequence, CharSequence...)}.
 	pub fn append_if_missing_ignore_case(str: &java::lang::String, suffix: &java::lang::CharSequence, suffixes: &[java::lang::CharSequence]) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.append_if_missing(str, suffix, suffixes);
+		return crate::org::apache::commons::lang3::strings::CI.append_if_missing(str, suffix, suffixes);
 	}
 
 	/// Capitalizes a String changing the first character to title case as per {@link Character#toTitleCase(int)}. No other characters are changed.
@@ -429,7 +429,7 @@ impl StringUtils {
 			return str;
 		}
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(pad_str) {
-			pad_str = self.SPACE;
+			pad_str = crate::org::apache::commons::lang3::string_utils::StringUtils::SPACE;
 		}
 		/* final */ let str_len: i32 = str.length();
 		/* final */ let pads: i32 = size - str_len;
@@ -467,7 +467,7 @@ impl StringUtils {
 		if str.length() == 1 {
 			/* final */ let ch: char = str.charAt(0);
 			if ch == crate::org::apache::commons::lang3::char_utils::CharUtils::CR || ch == crate::org::apache::commons::lang3::char_utils::CharUtils::LF {
-				return self.EMPTY;
+				return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 			}
 			return str;
 		}
@@ -505,7 +505,7 @@ impl StringUtils {
 	/// @return String without trailing separator, {@code null} if null String input.
 	/// @deprecated This feature will be removed in Lang 4, use {@link StringUtils#removeEnd(String, String)} instead.
 	pub fn chomp(str: &java::lang::String, separator: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.remove_end(str, separator);
+		return crate::org::apache::commons::lang3::strings::CS.remove_end(str, separator);
 	}
 
 	/// Removes the last character from a String.
@@ -533,7 +533,7 @@ impl StringUtils {
 		}
 		/* final */ let str_len: i32 = str.length();
 		if str_len < 2 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let last_idx: i32 = str_len - 1;
 		/* final */ let ret: String = str.substring(0, last_idx);
@@ -577,7 +577,7 @@ impl StringUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link Strings#compare(String, String) Strings.CS.compare(String, String)}.
 	pub fn compare(str1: &java::lang::String, str2: &java::lang::String) -> i32 {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.compare(str1, str2);
+		return crate::org::apache::commons::lang3::strings::CS.compare(str1, str2);
 	}
 
 	/// Compares two Strings lexicographically, as per {@link String#compareTo(String)}, returning :
@@ -662,7 +662,7 @@ impl StringUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link Strings#compare(String, String) Strings.CI.compare(String, String)}.
 	pub fn compare_ignore_case(str1: &java::lang::String, str2: &java::lang::String) -> i32 {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.compare(str1, str2);
+		return crate::org::apache::commons::lang3::strings::CI.compare(str1, str2);
 	}
 
 	/// Compares two Strings lexicographically, ignoring case differences, as per {@link String#compareToIgnoreCase(String)}, returning :
@@ -734,7 +734,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from contains(String, String) to contains(CharSequence, CharSequence)
 	/// @deprecated Use {@link Strings#contains(CharSequence, CharSequence) Strings.CS.contains(CharSequence, CharSequence)}.
 	pub fn contains(seq: &java::lang::CharSequence, search_seq: &java::lang::CharSequence) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.contains(seq, search_seq);
+		return crate::org::apache::commons::lang3::strings::CS.contains(seq, search_seq);
 	}
 
 	/// Tests if CharSequence contains a search character, handling {@code null}. This method uses {@link String#indexOf(int)} if possible.
@@ -848,7 +848,7 @@ impl StringUtils {
 	/// @since 3.4
 	/// @deprecated Use {@link Strings#containsAny(CharSequence, CharSequence...) Strings.CS.containsAny(CharSequence, CharSequence...)}.
 	pub fn contains_any(cs: &java::lang::CharSequence, search_char_sequences: &[java::lang::CharSequence]) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.contains_any(cs, search_char_sequences);
+		return crate::org::apache::commons::lang3::strings::CS.contains_any(cs, search_char_sequences);
 	}
 
 	/// Tests if the CharSequence contains any of the CharSequences in the given array, ignoring case.
@@ -874,7 +874,7 @@ impl StringUtils {
 	/// @since 3.12.0
 	/// @deprecated Use {@link Strings#containsAny(CharSequence, CharSequence...) Strings.CI.containsAny(CharSequence, CharSequence...)}.
 	pub fn contains_any_ignore_case(cs: &java::lang::CharSequence, search_char_sequences: &[java::lang::CharSequence]) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.contains_any(cs, search_char_sequences);
+		return crate::org::apache::commons::lang3::strings::CI.contains_any(cs, search_char_sequences);
 	}
 
 	/// Tests if CharSequence contains a search CharSequence irrespective of case, handling {@code null}. Case-insensitivity is defined as by
@@ -897,7 +897,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from containsIgnoreCase(String, String) to containsIgnoreCase(CharSequence, CharSequence).
 	/// @deprecated Use {@link Strings#contains(CharSequence, CharSequence) Strings.CI.contains(CharSequence, CharSequence)}.
 	pub fn contains_ignore_case(str: &java::lang::CharSequence, search_str: &java::lang::CharSequence) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.contains(str, search_str);
+		return crate::org::apache::commons::lang3::strings::CI.contains(str, search_str);
 	}
 
 	/// Tests that the CharSequence does not contain certain characters.
@@ -995,7 +995,7 @@ impl StringUtils {
 		if valid.length == 0 {
 			return false;
 		}
-		return crate::org::apache::commons::lang3::string_utils::StringUtils::index_of_any_but(cs, valid) == self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::index_of_any_but(cs, valid) == crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 	}
 
 	/// Tests if the CharSequence contains only certain characters.
@@ -1173,7 +1173,7 @@ impl StringUtils {
 		}
 		let mut count: i32 = 0;
 		let mut idx: i32 = 0;
-		while (idx = CharSequenceUtils::index_of(str, sub, idx)) != self.INDEX_NOT_FOUND {
+		while (idx = CharSequenceUtils::index_of(str, sub, idx)) != crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
 			count += 1;
 			idx += sub.length();
 		}
@@ -1231,7 +1231,7 @@ impl StringUtils {
 	/// @see Objects#toString(Object, String)
 	/// @see String#valueOf(Object)
 	pub fn default_string(str: &java::lang::String) -> java::lang::String {
-		return Objects::toString(str, self.EMPTY);
+		return Objects::toString(str, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Returns either the given String, or if the String is {@code null}, {@code nullDefault}.
@@ -1283,7 +1283,7 @@ impl StringUtils {
 			return str;
 		}
 		if count == 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return String::new(chs, 0, count);
 	}
@@ -1317,8 +1317,8 @@ impl StringUtils {
 			return str1;
 		}
 		/* final */ let at: i32 = crate::org::apache::commons::lang3::string_utils::StringUtils::index_of_difference(str1, str2);
-		if at == self.INDEX_NOT_FOUND {
-			return self.EMPTY;
+		if at == crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return str2.substring(at);
 	}
@@ -1344,7 +1344,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from endsWith(String, String) to endsWith(CharSequence, CharSequence)
 	/// @deprecated Use {@link Strings#endsWith(CharSequence, CharSequence) Strings.CS.endsWith(CharSequence, CharSequence)}.
 	pub fn ends_with(str: &java::lang::CharSequence, suffix: &java::lang::CharSequence) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.ends_with(str, suffix);
+		return crate::org::apache::commons::lang3::strings::CS.ends_with(str, suffix);
 	}
 
 	/// Tests if a CharSequence ends with any of the provided case-sensitive suffixes.
@@ -1366,7 +1366,7 @@ impl StringUtils {
 	/// @since 3.0
 	/// @deprecated Use {@link Strings#endsWithAny(CharSequence, CharSequence...) Strings.CS.endsWithAny(CharSequence, CharSequence...)}.
 	pub fn ends_with_any(sequence: &java::lang::CharSequence, search_strings: &[java::lang::CharSequence]) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.ends_with_any(sequence, search_strings);
+		return crate::org::apache::commons::lang3::strings::CS.ends_with_any(sequence, search_strings);
 	}
 
 	/// Case-insensitive check if a CharSequence ends with a specified suffix.
@@ -1389,7 +1389,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from endsWithIgnoreCase(String, String) to endsWithIgnoreCase(CharSequence, CharSequence)
 	/// @deprecated Use {@link Strings#endsWith(CharSequence, CharSequence) Strings.CI.endsWith(CharSequence, CharSequence)}.
 	pub fn ends_with_ignore_case(str: &java::lang::CharSequence, suffix: &java::lang::CharSequence) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.ends_with(str, suffix);
+		return crate::org::apache::commons::lang3::strings::CI.ends_with(str, suffix);
 	}
 
 	/// Compares two CharSequences, returning {@code true} if they represent equal sequences of characters.
@@ -1411,7 +1411,7 @@ impl StringUtils {
 	/// @see #equalsIgnoreCase(CharSequence, CharSequence)
 	/// @deprecated Use {@link Strings#equals(CharSequence, CharSequence) Strings.CS.equals(CharSequence, CharSequence)}.
 	pub fn equals(cs1: &java::lang::CharSequence, cs2: &java::lang::CharSequence) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.equals(cs1, cs2);
+		return crate::org::apache::commons::lang3::strings::CS.equals(cs1, cs2);
 	}
 
 	/// Compares given {@code string} to a CharSequences vararg of {@code searchStrings}, returning {@code true} if the {@code string} is equal to any of the
@@ -1431,7 +1431,7 @@ impl StringUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link Strings#equalsAny(CharSequence, CharSequence...) Strings.CS.equalsAny(CharSequence, CharSequence...)}.
 	pub fn equals_any(string: &java::lang::CharSequence, search_strings: &[java::lang::CharSequence]) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.equals_any(string, search_strings);
+		return crate::org::apache::commons::lang3::strings::CS.equals_any(string, search_strings);
 	}
 
 	/// Compares given {@code string} to a CharSequences vararg of {@code searchStrings},
@@ -1451,7 +1451,7 @@ impl StringUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link Strings#equalsAny(CharSequence, CharSequence...) Strings.CI.equalsAny(CharSequence, CharSequence...)}.
 	pub fn equals_any_ignore_case(string: &java::lang::CharSequence, search_strings: &[java::lang::CharSequence]) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.equals_any(string, search_strings);
+		return crate::org::apache::commons::lang3::strings::CI.equals_any(string, search_strings);
 	}
 
 	/// Compares two CharSequences, returning {@code true} if they represent equal sequences of characters, ignoring case.
@@ -1472,7 +1472,7 @@ impl StringUtils {
 	/// @see #equals(CharSequence, CharSequence)
 	/// @deprecated Use {@link Strings#equals(CharSequence, CharSequence) Strings.CI.equals(CharSequence, CharSequence)}.
 	pub fn equals_ignore_case(cs1: &java::lang::CharSequence, cs2: &java::lang::CharSequence) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.equals(cs1, cs2);
+		return crate::org::apache::commons::lang3::strings::CI.equals(cs1, cs2);
 	}
 
 	/// Returns the first value in the array which is not empty (""), {@code null} or whitespace only.
@@ -1542,7 +1542,7 @@ impl StringUtils {
 	/// @see String#getBytes(Charset)
 	/// @since 3.10
 	pub fn get_bytes(string: &java::lang::String, charset: &java::nio::charset::Charset) -> &[i8] {
-		return if string == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_BYTE_ARRAY } else { string.getBytes(&Charsets::to_charset(charset)) };
+		return if string == null { crate::org::apache::commons::lang3::array_utils::EMPTY_BYTE_ARRAY } else { string.getBytes(&Charsets::to_charset(charset)) };
 	}
 
 	/// Calls {@link String#getBytes(String)} in a null-safe manner.
@@ -1553,7 +1553,7 @@ impl StringUtils {
 	/// @see String#getBytes(String)
 	/// @since 3.10
 	pub fn get_bytes(string: &java::lang::String, charset: &java::lang::String) -> &[i8] {
-		return if string == null { crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_BYTE_ARRAY } else { string.getBytes(&Charsets::to_charset_name(charset)) };
+		return if string == null { crate::org::apache::commons::lang3::array_utils::EMPTY_BYTE_ARRAY } else { string.getBytes(&Charsets::to_charset_name(charset)) };
 	}
 
 	/// Compares all Strings in an array and returns the initial sequence of characters that is common to all of them.
@@ -1585,19 +1585,19 @@ impl StringUtils {
 	/// @since 2.4
 	pub fn get_common_prefix(strs: &[java::lang::String]) -> java::lang::String {
 		if ArrayUtils::is_empty(strs) {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let smallest_index_of_diff: i32 = crate::org::apache::commons::lang3::string_utils::StringUtils::index_of_difference(strs);
-		if smallest_index_of_diff == self.INDEX_NOT_FOUND {
+		if smallest_index_of_diff == crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
 			// all strings were identical
 			if strs[0] == null {
-				return self.EMPTY;
+				return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 			}
 			return strs[0];
 		}
 		if smallest_index_of_diff == 0 {
 			// there were no common initial characters
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		// we found a common initial character sequence
 		return strs[0].substring(0, smallest_index_of_diff);
@@ -2081,7 +2081,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from indexOf(String, String) to indexOf(CharSequence, CharSequence)
 	/// @deprecated Use {@link Strings#indexOf(CharSequence, CharSequence) Strings.CS.indexOf(CharSequence, CharSequence)}.
 	pub fn index_of(seq: &java::lang::CharSequence, search_seq: &java::lang::CharSequence) -> i32 {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.index_of(seq, search_seq);
+		return crate::org::apache::commons::lang3::strings::CS.index_of(seq, search_seq);
 	}
 
 	/// Finds the first index within a CharSequence, handling {@code null}. This method uses {@link String#indexOf(String, int)} if possible.
@@ -2111,7 +2111,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from indexOf(String, String, int) to indexOf(CharSequence, CharSequence, int)
 	/// @deprecated Use {@link Strings#indexOf(CharSequence, CharSequence, int) Strings.CS.indexOf(CharSequence, CharSequence, int)}.
 	pub fn index_of(seq: &java::lang::CharSequence, search_seq: &java::lang::CharSequence, start_pos: i32) -> i32 {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.index_of(seq, search_seq, start_pos);
+		return crate::org::apache::commons::lang3::strings::CS.index_of(seq, search_seq, start_pos);
 	}
 
 	/// Returns the index within {@code seq} of the first occurrence of the specified character. If a character with value {@code searchChar} occurs in the
@@ -2147,7 +2147,7 @@ impl StringUtils {
 	/// @since 3.6 Updated {@link CharSequenceUtils} call to behave more like {@link String}
 	pub fn index_of(seq: &java::lang::CharSequence, search_char: i32) -> i32 {
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(seq) {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		return CharSequenceUtils::index_of(seq, search_char, 0);
 	}
@@ -2194,7 +2194,7 @@ impl StringUtils {
 	/// @since 3.6 Updated {@link CharSequenceUtils} call to behave more like {@link String}
 	pub fn index_of(seq: &java::lang::CharSequence, search_char: i32, start_pos: i32) -> i32 {
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(seq) {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		return CharSequenceUtils::index_of(seq, search_char, start_pos);
 	}
@@ -2245,7 +2245,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from indexOfAny(String, String[]) to indexOfAny(CharSequence, CharSequence...)
 	pub fn index_of_any(str: &java::lang::CharSequence, search_strs: &[java::lang::CharSequence]) -> i32 {
 		if str == null || search_strs == null {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		// String's can't have a MAX_VALUEth index.
 		let mut ret: i32 = Integer::MAX_VALUE;
@@ -2255,14 +2255,14 @@ impl StringUtils {
 				continue;
 			}
 			tmp = CharSequenceUtils::index_of(str, search, 0);
-			if tmp == self.INDEX_NOT_FOUND {
+			if tmp == crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
 				continue;
 			}
 			if tmp < ret {
 				ret = tmp;
 			}
 		}
-		return if ret == Integer::MAX_VALUE { self.INDEX_NOT_FOUND } else { ret };
+		return if ret == Integer::MAX_VALUE { crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND } else { ret };
 	}
 
 	/// Search a CharSequence to find the first index of any character in the given set of characters.
@@ -2289,7 +2289,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from indexOfAny(String, char[]) to indexOfAny(CharSequence, char...)
 	pub fn index_of_any(cs: &java::lang::CharSequence, cs_start: i32, search_chars: &[u16]) -> i32 {
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(cs) || ArrayUtils::is_empty(search_chars) {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		/* final */ let cs_len: i32 = cs.length();
 		/* final */ let cs_last: i32 = cs_len - 1;
@@ -2306,7 +2306,7 @@ impl StringUtils {
 				}
 			}
 		}
-		return self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 	}
 
 	/// Search a CharSequence to find the first index of any character in the given set of characters.
@@ -2329,7 +2329,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from indexOfAny(String, String) to indexOfAny(CharSequence, String)
 	pub fn index_of_any(cs: &java::lang::CharSequence, search_chars: &java::lang::String) -> i32 {
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(cs) || crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(search_chars) {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		return crate::org::apache::commons::lang3::string_utils::StringUtils::index_of_any(cs, &search_chars.toCharArray());
 	}
@@ -2355,7 +2355,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from indexOfAnyBut(String, char[]) to indexOfAnyBut(CharSequence, char...)
 	pub fn index_of_any_but(cs: &java::lang::CharSequence, search_chars: &[u16]) -> i32 {
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(cs) || ArrayUtils::is_empty(search_chars) {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		return crate::org::apache::commons::lang3::string_utils::StringUtils::index_of_any_but(cs, &CharBuffer::wrap(search_chars));
 	}
@@ -2381,7 +2381,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from indexOfAnyBut(String, String) to indexOfAnyBut(CharSequence, CharSequence)
 	pub fn index_of_any_but(seq: &java::lang::CharSequence, search_chars: &java::lang::CharSequence) -> i32 {
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(seq) || crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(search_chars) {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		/* final */ let search_set_code_points: Set = search_chars.codePoints().boxed().collect(&Collectors::toSet());
 		// advance character index from one interpreted codepoint to the next
@@ -2396,7 +2396,7 @@ impl StringUtils {
 				cur_seq_char_idx += Character::charCount(cur_seq_code_point);
 			}
 		}
-		return self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 	}
 
 	/// Compares all CharSequences in an array and returns the index at which the CharSequences begin to differ.
@@ -2428,7 +2428,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from indexOfDifference(String...) to indexOfDifference(CharSequence...)
 	pub fn index_of_difference(css: &[java::lang::CharSequence]) -> i32 {
 		if ArrayUtils::get_length(css) <= 1 {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		let mut any_string_null: bool = false;
 		let mut all_strings_null: bool = true;
@@ -2448,7 +2448,7 @@ impl StringUtils {
 		}
 		// handle lists containing all nulls or all empty strings
 		if all_strings_null || longest_str_len == 0 && !any_string_null {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		// handle lists containing some nulls or some empty strings
 		if shortest_str_len == 0 {
@@ -2496,7 +2496,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from indexOfDifference(String, String) to indexOfDifference(CharSequence, CharSequence)
 	pub fn index_of_difference(cs1: &java::lang::CharSequence, cs2: &java::lang::CharSequence) -> i32 {
 		if cs1 == cs2 {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		if cs1 == null || cs2 == null {
 			return 0;
@@ -2514,7 +2514,7 @@ impl StringUtils {
 		if i < cs2.length() || i < cs1.length() {
 			return i;
 		}
-		return self.INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 	}
 
 	/// Case in-sensitive find of the first index within a CharSequence.
@@ -2538,7 +2538,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from indexOfIgnoreCase(String, String) to indexOfIgnoreCase(CharSequence, CharSequence)
 	/// @deprecated Use {@link Strings#indexOf(CharSequence, CharSequence) Strings.CI.indexOf(CharSequence, CharSequence)}.
 	pub fn index_of_ignore_case(str: &java::lang::CharSequence, search_str: &java::lang::CharSequence) -> i32 {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.index_of(str, search_str);
+		return crate::org::apache::commons::lang3::strings::CI.index_of(str, search_str);
 	}
 
 	/// Case in-sensitive find of the first index within a CharSequence from the specified position.
@@ -2567,7 +2567,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from indexOfIgnoreCase(String, String, int) to indexOfIgnoreCase(CharSequence, CharSequence, int)
 	/// @deprecated Use {@link Strings#indexOf(CharSequence, CharSequence, int) Strings.CI.indexOf(CharSequence, CharSequence, int)}.
 	pub fn index_of_ignore_case(str: &java::lang::CharSequence, search_str: &java::lang::CharSequence, start_pos: i32) -> i32 {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.index_of(str, search_str, start_pos);
+		return crate::org::apache::commons::lang3::strings::CI.index_of(str, search_str, start_pos);
 	}
 
 	/// Tests if all of the CharSequences are empty (""), null or whitespace only.
@@ -3216,7 +3216,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if end_index - start_index <= 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let string_builder: StringBuilder = StringBuilder::new(array.length * 5 + array.length - 1);
 		for i in start_index..end_index {
@@ -3279,7 +3279,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if end_index - start_index <= 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let string_builder: StringBuilder = StringBuilder::new();
 		for i in start_index..end_index {
@@ -3342,7 +3342,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if end_index - start_index <= 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let string_builder: StringBuilder = StringBuilder::new(array.length * 2 - 1);
 		for i in start_index..end_index {
@@ -3405,7 +3405,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if end_index - start_index <= 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let string_builder: StringBuilder = StringBuilder::new();
 		for i in start_index..end_index {
@@ -3468,7 +3468,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if end_index - start_index <= 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let string_builder: StringBuilder = StringBuilder::new();
 		for i in start_index..end_index {
@@ -3531,7 +3531,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if end_index - start_index <= 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let string_builder: StringBuilder = StringBuilder::new();
 		for i in start_index..end_index {
@@ -3587,9 +3587,9 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if !iterator.hasNext() {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
-		return Streams::of(iterator).collect(&LangCollectors::joining(&ObjectUtils::to_string(&String::valueOf(separator)), self.EMPTY, self.EMPTY, ObjectUtils::toString));
+		return Streams::of(iterator).collect(&LangCollectors::joining(&ObjectUtils::to_string(&String::valueOf(separator)), crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, ObjectUtils::toString));
 	}
 
 	/// Joins the elements of the provided {@link Iterator} into a single String containing the provided elements.
@@ -3608,9 +3608,9 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if !iterator.hasNext() {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
-		return Streams::of(iterator).collect(&LangCollectors::joining(&ObjectUtils::to_string(separator), self.EMPTY, self.EMPTY, ObjectUtils::toString));
+		return Streams::of(iterator).collect(&LangCollectors::joining(&ObjectUtils::to_string(separator), crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, ObjectUtils::toString));
 	}
 
 	/// Joins the elements of the provided {@link List} into a single String containing the provided list of elements.
@@ -3637,7 +3637,7 @@ impl StringUtils {
 		}
 		/* final */ let no_of_items: i32 = end_index - start_index;
 		if no_of_items <= 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let sub_list: List = list.subList(start_index, end_index);
 		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(&sub_list.iterator(), separator);
@@ -3667,7 +3667,7 @@ impl StringUtils {
 		}
 		/* final */ let no_of_items: i32 = end_index - start_index;
 		if no_of_items <= 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let sub_list: List = list.subList(start_index, end_index);
 		return crate::org::apache::commons::lang3::string_utils::StringUtils::join(&sub_list.iterator(), separator);
@@ -3727,7 +3727,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if end_index - start_index <= 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let string_builder: StringBuilder = StringBuilder::new();
 		for i in start_index..end_index {
@@ -3831,7 +3831,7 @@ impl StringUtils {
 	/// {@code endIndex < 0} or <br>
 	/// {@code endIndex > array.length()}
 	pub fn join(array: &[java::lang::Object], delimiter: &java::lang::String, start_index: i32, end_index: i32) -> java::lang::String {
-		return if array != null { Streams::of(array).skip(start_index).limit(&Math::max(0, end_index - start_index)).collect(&LangCollectors::joining(delimiter, self.EMPTY, self.EMPTY, ObjectUtils::toString)) } else { null };
+		return if array != null { Streams::of(array).skip(start_index).limit(&Math::max(0, end_index - start_index)).collect(&LangCollectors::joining(delimiter, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, ObjectUtils::toString)) } else { null };
 	}
 
 	/// Joins the elements of the provided array into a single String containing the provided list of elements.
@@ -3888,7 +3888,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if end_index - start_index <= 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let string_builder: StringBuilder = StringBuilder::new();
 		for i in start_index..end_index {
@@ -3959,7 +3959,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from lastIndexOf(String, String) to lastIndexOf(CharSequence, CharSequence)
 	/// @deprecated Use {@link Strings#lastIndexOf(CharSequence, CharSequence) Strings.CS.lastIndexOf(CharSequence, CharSequence)}.
 	pub fn last_index_of(seq: &java::lang::CharSequence, search_seq: &java::lang::CharSequence) -> i32 {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.last_index_of(seq, search_seq);
+		return crate::org::apache::commons::lang3::strings::CS.last_index_of(seq, search_seq);
 	}
 
 	/// Finds the last index within a CharSequence, handling {@code null}. This method uses {@link String#lastIndexOf(String, int)} if possible.
@@ -3990,7 +3990,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from lastIndexOf(String, String, int) to lastIndexOf(CharSequence, CharSequence, int)
 	/// @deprecated Use {@link Strings#lastIndexOf(CharSequence, CharSequence, int) Strings.CS.lastIndexOf(CharSequence, CharSequence, int)}.
 	pub fn last_index_of(seq: &java::lang::CharSequence, search_seq: &java::lang::CharSequence, start_pos: i32) -> i32 {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.last_index_of(seq, search_seq, start_pos);
+		return crate::org::apache::commons::lang3::strings::CS.last_index_of(seq, search_seq, start_pos);
 	}
 
 	/// Returns the index within {@code seq} of the last occurrence of the specified character. For values of {@code searchChar} in the range from 0 to 0xFFFF
@@ -4022,7 +4022,7 @@ impl StringUtils {
 	/// @since 3.6 Updated {@link CharSequenceUtils} call to behave more like {@link String}
 	pub fn last_index_of(seq: &java::lang::CharSequence, search_char: i32) -> i32 {
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(seq) {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		return CharSequenceUtils::last_index_of(seq, search_char, &seq.length());
 	}
@@ -4064,7 +4064,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from lastIndexOf(String, int, int) to lastIndexOf(CharSequence, int, int)
 	pub fn last_index_of(seq: &java::lang::CharSequence, search_char: i32, start_pos: i32) -> i32 {
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(seq) {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		return CharSequenceUtils::last_index_of(seq, search_char, start_pos);
 	}
@@ -4092,9 +4092,9 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from lastIndexOfAny(String, String[]) to lastIndexOfAny(CharSequence, CharSequence)
 	pub fn last_index_of_any(str: &java::lang::CharSequence, search_strs: &[java::lang::CharSequence]) -> i32 {
 		if str == null || search_strs == null {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
-		let mut ret: i32 = self.INDEX_NOT_FOUND;
+		let mut ret: i32 = crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		let mut tmp: i32;
 		for /* final */ search in search_strs {
 			if search == null {
@@ -4127,7 +4127,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from lastIndexOfIgnoreCase(String, String) to lastIndexOfIgnoreCase(CharSequence, CharSequence)
 	/// @deprecated Use {@link Strings#lastIndexOf(CharSequence, CharSequence) Strings.CI.lastIndexOf(CharSequence, CharSequence)}.
 	pub fn last_index_of_ignore_case(str: &java::lang::CharSequence, search_str: &java::lang::CharSequence) -> i32 {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.last_index_of(str, search_str);
+		return crate::org::apache::commons::lang3::strings::CI.last_index_of(str, search_str);
 	}
 
 	/// Case in-sensitive find of the last index within a CharSequence from the specified position.
@@ -4155,7 +4155,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from lastIndexOfIgnoreCase(String, String, int) to lastIndexOfIgnoreCase(CharSequence, CharSequence, int)
 	/// @deprecated Use {@link Strings#lastIndexOf(CharSequence, CharSequence, int) Strings.CI.lastIndexOf(CharSequence, CharSequence, int)}.
 	pub fn last_index_of_ignore_case(str: &java::lang::CharSequence, search_str: &java::lang::CharSequence, start_pos: i32) -> i32 {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.last_index_of(str, search_str, start_pos);
+		return crate::org::apache::commons::lang3::strings::CI.last_index_of(str, search_str, start_pos);
 	}
 
 	/// Finds the n-th last index within a String, handling {@code null}. This method uses {@link String#lastIndexOf(String)}.
@@ -4212,7 +4212,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if len < 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		if str.length() <= len {
 			return str;
@@ -4265,7 +4265,7 @@ impl StringUtils {
 			// returns original String when possible
 			return str;
 		}
-		if pads > self.PAD_LIMIT {
+		if pads > crate::org::apache::commons::lang3::string_utils::StringUtils::PAD_LIMIT {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::left_pad(str, size, &String::valueOf(pad_char));
 		}
 		return crate::org::apache::commons::lang3::string_utils::StringUtils::repeat(pad_char, pads).concat(str);
@@ -4295,7 +4295,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(pad_str) {
-			pad_str = self.SPACE;
+			pad_str = crate::org::apache::commons::lang3::string_utils::StringUtils::SPACE;
 		}
 		/* final */ let pad_len: i32 = pad_str.length();
 		/* final */ let str_len: i32 = str.length();
@@ -4304,7 +4304,7 @@ impl StringUtils {
 			// returns original String when possible
 			return str;
 		}
-		if pad_len == 1 && pads <= self.PAD_LIMIT {
+		if pad_len == 1 && pads <= crate::org::apache::commons::lang3::string_utils::StringUtils::PAD_LIMIT {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::left_pad(str, size, &pad_str.charAt(0));
 		}
 		if pads == pad_len {
@@ -4467,7 +4467,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if len < 0 || pos > str.length() {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		if pos < 0 {
 			pos = 0;
@@ -4524,7 +4524,7 @@ impl StringUtils {
 			/* final */ let is_whitespace: bool = Character::isWhitespace(actual_char);
 			if is_whitespace {
 				if whitespaces_count == 0 && !start_whitespaces {
-					new_chars[{ let count_ = count; count += 1; count_ }] = self.SPACE.charAt(0);
+					new_chars[{ let count_ = count; count += 1; count_ }] = crate::org::apache::commons::lang3::string_utils::StringUtils::SPACE.charAt(0);
 				}
 				whitespaces_count += 1;
 			} else {
@@ -4534,7 +4534,7 @@ impl StringUtils {
 			}
 		}
 		if start_whitespaces {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return String::new(new_chars, 0, count - (if whitespaces_count > 0 { 1 } else { 0 })).trim();
 	}
@@ -4604,7 +4604,7 @@ impl StringUtils {
 	// Shared code between ordinalIndexOf(String, String, int) and lastOrdinalIndexOf(String, String, int)
 	fn ordinal_index_of(str: &java::lang::CharSequence, search_str: &java::lang::CharSequence, ordinal: i32, last_index: bool) -> i32 {
 		if str == null || search_str == null || ordinal <= 0 {
-			return self.INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		if search_str.length() == 0 {
 			return if last_index { str.length() } else { 0 };
@@ -4612,7 +4612,7 @@ impl StringUtils {
 		let mut found: i32 = 0;
 		// set the initial index beyond the end of the string
 		// this is to allow for the initial index decrement/increment
-		let mut index: i32 = if last_index { str.length() } else { self.INDEX_NOT_FOUND };
+		let mut index: i32 = if last_index { str.length() } else { crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND };
 		loop {
 			if last_index {
 				// step backwards through string
@@ -4661,7 +4661,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if overlay == null {
-			overlay = self.EMPTY;
+			overlay = crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let len: i32 = str.length();
 		if start < 0 {
@@ -4716,7 +4716,7 @@ impl StringUtils {
 	/// @deprecated Use {@link Strings#prependIfMissing(String, CharSequence, CharSequence...) Strings.CS.prependIfMissing(String, CharSequence,
 	/// CharSequence...)}.
 	pub fn prepend_if_missing(str: &java::lang::String, prefix: &java::lang::CharSequence, prefixes: &[java::lang::CharSequence]) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.prepend_if_missing(str, prefix, prefixes);
+		return crate::org::apache::commons::lang3::strings::CS.prepend_if_missing(str, prefix, prefixes);
 	}
 
 	/// Prepends the prefix to the start of the string if the string does not already start, case-insensitive, with any of the prefixes.
@@ -4751,7 +4751,7 @@ impl StringUtils {
 	/// @deprecated Use {@link Strings#prependIfMissing(String, CharSequence, CharSequence...) Strings.CI.prependIfMissing(String, CharSequence,
 	/// CharSequence...)}.
 	pub fn prepend_if_missing_ignore_case(str: &java::lang::String, prefix: &java::lang::CharSequence, prefixes: &[java::lang::CharSequence]) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.prepend_if_missing(str, prefix, prefixes);
+		return crate::org::apache::commons::lang3::strings::CI.prepend_if_missing(str, prefix, prefixes);
 	}
 
 	/// Removes all occurrences of a character from within the source string.
@@ -4769,7 +4769,7 @@ impl StringUtils {
 	/// @return the substring with the char removed if found, {@code null} if null String input.
 	/// @since 2.1
 	pub fn remove(str: &java::lang::String, remove: u16) -> java::lang::String {
-		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(str) || str.indexOf(remove) == self.INDEX_NOT_FOUND {
+		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(str) || str.indexOf(remove) == crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
 			return str;
 		}
 		/* final */ let chars: [char; _] = str.toCharArray();
@@ -4801,7 +4801,7 @@ impl StringUtils {
 	/// @since 2.1
 	/// @deprecated Use {@link Strings#remove(String, String) Strings.CS.remove(String, String)}.
 	pub fn remove(str: &java::lang::String, remove: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.remove(str, remove);
+		return crate::org::apache::commons::lang3::strings::CS.remove(str, remove);
 	}
 
 	/// Removes each substring of the text String that matches the given regular expression.
@@ -4863,7 +4863,7 @@ impl StringUtils {
 	/// @since 2.1
 	/// @deprecated Use {@link Strings#removeEnd(String, CharSequence) Strings.CS.removeEnd(String, CharSequence)}.
 	pub fn remove_end(str: &java::lang::String, remove: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.remove_end(str, remove);
+		return crate::org::apache::commons::lang3::strings::CS.remove_end(str, remove);
 	}
 
 	/// Case-insensitive removal of a substring if it is at the end of a source string, otherwise returns the source string.
@@ -4888,7 +4888,7 @@ impl StringUtils {
 	/// @since 2.4
 	/// @deprecated Use {@link Strings#removeEnd(String, CharSequence) Strings.CI.removeEnd(String, CharSequence)}.
 	pub fn remove_end_ignore_case(str: &java::lang::String, remove: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.remove_end(str, remove);
+		return crate::org::apache::commons::lang3::strings::CI.remove_end(str, remove);
 	}
 
 	/// Removes the first substring of the text string that matches the given regular expression.
@@ -4927,7 +4927,7 @@ impl StringUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link RegExUtils#replaceFirst(String, String, String) RegExUtils.replaceFirst(String, String, EMPTY)}.
 	pub fn remove_first(text: &java::lang::String, regex: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::string_utils::StringUtils::replace_first(text, regex, self.EMPTY);
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::replace_first(text, regex, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Case-insensitive removal of all occurrences of a substring from within the source string.
@@ -4951,7 +4951,7 @@ impl StringUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link Strings#remove(String, String) Strings.CI.remove(String, String)}.
 	pub fn remove_ignore_case(str: &java::lang::String, remove: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.remove(str, remove);
+		return crate::org::apache::commons::lang3::strings::CI.remove(str, remove);
 	}
 
 	/// Removes each substring of the source String that matches the given regular expression using the DOTALL option.
@@ -5026,7 +5026,7 @@ impl StringUtils {
 	/// @since 2.1
 	/// @deprecated Use {@link Strings#removeStart(String, CharSequence) Strings.CS.removeStart(String, CharSequence)}.
 	pub fn remove_start(str: &java::lang::String, remove: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.remove_start(str, remove);
+		return crate::org::apache::commons::lang3::strings::CS.remove_start(str, remove);
 	}
 
 	/// Case-insensitive removal of a substring if it is at the beginning of a source string, otherwise returns the source string.
@@ -5050,7 +5050,7 @@ impl StringUtils {
 	/// @since 2.4
 	/// @deprecated Use {@link Strings#removeStart(String, CharSequence) Strings.CI.removeStart(String, CharSequence)}.
 	pub fn remove_start_ignore_case(str: &java::lang::String, remove: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.remove_start(str, remove);
+		return crate::org::apache::commons::lang3::strings::CI.remove_start(str, remove);
 	}
 
 	/// Returns padding using the specified delimiter repeated to a given length.
@@ -5070,7 +5070,7 @@ impl StringUtils {
 	/// @see #repeat(String, int)
 	pub fn repeat(repeat: u16, count: i32) -> java::lang::String {
 		if count <= 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return String::new(&ArrayFill::fill(&[None; count], repeat));
 	}
@@ -5093,13 +5093,13 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if count <= 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let input_length: i32 = repeat.length();
 		if count == 1 || input_length == 0 {
 			return repeat;
 		}
-		if input_length == 1 && count <= self.PAD_LIMIT {
+		if input_length == 1 && count <= crate::org::apache::commons::lang3::string_utils::StringUtils::PAD_LIMIT {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::repeat(&repeat.charAt(0), count);
 		}
 		/* final */ let output_length: i32 = input_length * count;
@@ -5150,7 +5150,7 @@ impl StringUtils {
 		}
 		// given that repeat(String, int) is quite optimized, better to rely on it than try and splice this into it
 		/* final */ let result: String = crate::org::apache::commons::lang3::string_utils::StringUtils::repeat(repeat + separator, count);
-		return crate::org::apache::commons::lang3::strings::Strings::CS.remove_end(result, separator);
+		return crate::org::apache::commons::lang3::strings::CS.remove_end(result, separator);
 	}
 
 	/// Replaces all occurrences of a String within another String.
@@ -5174,7 +5174,7 @@ impl StringUtils {
 	/// @see #replace(String text, String searchString, String replacement, int max)
 	/// @deprecated Use {@link Strings#replace(String, String, String) Strings.CS.replace(String, String, String)}.
 	pub fn replace(text: &java::lang::String, search_string: &java::lang::String, replacement: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.replace(text, search_string, replacement);
+		return crate::org::apache::commons::lang3::strings::CS.replace(text, search_string, replacement);
 	}
 
 	/// Replaces a String with another String inside a larger String, for the first {@code max} values of the search String.
@@ -5202,7 +5202,7 @@ impl StringUtils {
 	/// @return the text with any replacements processed, {@code null} if null String input.
 	/// @deprecated Use {@link Strings#replace(String, String, String, int) Strings.CS.replace(String, String, String, int)}.
 	pub fn replace(text: &java::lang::String, search_string: &java::lang::String, replacement: &java::lang::String, max: i32) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.replace(text, search_string, replacement, max);
+		return crate::org::apache::commons::lang3::strings::CS.replace(text, search_string, replacement, max);
 	}
 
 	/// Replaces each substring of the text String that matches the given regular expression with the given replacement.
@@ -5500,7 +5500,7 @@ impl StringUtils {
 	/// @throws IllegalArgumentException if the lengths of the arrays are not the same (null is ok, and/or size 0).
 	/// @since 2.4
 	pub fn replace_each_repeatedly(text: &java::lang::String, search_list: &[java::lang::String], replacement_list: &[java::lang::String]) -> java::lang::String {
-		/* final */ let time_to_live: i32 = Math::max(&ArrayUtils::get_length(search_list), self.DEFAULT_TTL);
+		/* final */ let time_to_live: i32 = Math::max(&ArrayUtils::get_length(search_list), crate::org::apache::commons::lang3::string_utils::StringUtils::DEFAULT_TTL);
 		return crate::org::apache::commons::lang3::string_utils::StringUtils::replace_each(text, search_list, replacement_list, true, time_to_live)?;
 	}
 
@@ -5568,7 +5568,7 @@ impl StringUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link Strings#replace(String, String, String) Strings.CI.replace(String, String, String)}.
 	pub fn replace_ignore_case(text: &java::lang::String, search_string: &java::lang::String, replacement: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.replace(text, search_string, replacement);
+		return crate::org::apache::commons::lang3::strings::CI.replace(text, search_string, replacement);
 	}
 
 	/// Case insensitively replaces a String with another String inside a larger String, for the first {@code max} values of the search String.
@@ -5597,7 +5597,7 @@ impl StringUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link Strings#replace(String, String, String, int) Strings.CI.replace(String, String, String, int)}.
 	pub fn replace_ignore_case(text: &java::lang::String, search_string: &java::lang::String, replacement: &java::lang::String, max: i32) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.replace(text, search_string, replacement, max);
+		return crate::org::apache::commons::lang3::strings::CI.replace(text, search_string, replacement, max);
 	}
 
 	/// Replaces a String with another String inside a larger String, once.
@@ -5621,7 +5621,7 @@ impl StringUtils {
 	/// @see #replace(String text, String searchString, String replacement, int max)
 	/// @deprecated Use {@link Strings#replaceOnce(String, String, String) Strings.CS.replaceOnce(String, String, String)}.
 	pub fn replace_once(text: &java::lang::String, search_string: &java::lang::String, replacement: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.replace_once(text, search_string, replacement);
+		return crate::org::apache::commons::lang3::strings::CS.replace_once(text, search_string, replacement);
 	}
 
 	/// Case insensitively replaces a String with another String inside a larger String, once.
@@ -5647,7 +5647,7 @@ impl StringUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link Strings#replaceOnce(String, String, String) Strings.CI.replaceOnce(String, String, String)}.
 	pub fn replace_once_ignore_case(text: &java::lang::String, search_string: &java::lang::String, replacement: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.replace_once(text, search_string, replacement);
+		return crate::org::apache::commons::lang3::strings::CI.replace_once(text, search_string, replacement);
 	}
 
 	/// Replaces each substring of the source String that matches the given regular expression with the given replacement using the {@link Pattern#DOTALL}
@@ -5746,7 +5746,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if len < 0 {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		if str.length() <= len {
 			return str;
@@ -5799,7 +5799,7 @@ impl StringUtils {
 			// returns original String when possible
 			return str;
 		}
-		if pads > self.PAD_LIMIT {
+		if pads > crate::org::apache::commons::lang3::string_utils::StringUtils::PAD_LIMIT {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::right_pad(str, size, &String::valueOf(pad_char));
 		}
 		return str.concat(&crate::org::apache::commons::lang3::string_utils::StringUtils::repeat(pad_char, pads));
@@ -5829,7 +5829,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(pad_str) {
-			pad_str = self.SPACE;
+			pad_str = crate::org::apache::commons::lang3::string_utils::StringUtils::SPACE;
 		}
 		/* final */ let pad_len: i32 = pad_str.length();
 		/* final */ let str_len: i32 = str.length();
@@ -5838,7 +5838,7 @@ impl StringUtils {
 			// returns original String when possible
 			return str;
 		}
-		if pad_len == 1 && pads <= self.PAD_LIMIT {
+		if pad_len == 1 && pads <= crate::org::apache::commons::lang3::string_utils::StringUtils::PAD_LIMIT {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::right_pad(str, size, &pad_str.charAt(0));
 		}
 		if pads == pad_len {
@@ -6018,7 +6018,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if str.isEmpty() {
-			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY;
 		}
 		/* final */ let c: [char; _] = str.toCharArray();
 		/* final */ let list: List = ArrayList::new();
@@ -6042,7 +6042,7 @@ impl StringUtils {
 			current_type = r#type;
 		}
 		list.add(String::new(c, token_start, c.length - token_start));
-		return list.toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
+		return list.toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY);
 	}
 
 	/// Splits a String by Character type as returned by {@code java.lang.Character.getType(char)}. Groups of contiguous characters of the same type are returned
@@ -6176,9 +6176,9 @@ impl StringUtils {
 		}
 		/* final */ let len: i32 = str.length();
 		if len == 0 {
-			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY;
 		}
-		if separator == null || self.EMPTY.equals(separator) {
+		if separator == null || crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY.equals(separator) {
 			// Split on whitespace.
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::split_worker(str, null, max, preserve_all_tokens);
 		}
@@ -6212,7 +6212,7 @@ impl StringUtils {
 							end = len;
 							substrings.add(&str.substring(beg));
 						} else {
-							substrings.add(self.EMPTY);
+							substrings.add(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 						}
 					}
 					beg = end + separator_length;
@@ -6223,7 +6223,7 @@ impl StringUtils {
 				end = len;
 			}
 		}
-		return substrings.toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
+		return substrings.toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY);
 	}
 
 	/// Splits the provided text into an array, using whitespace as the separator, preserving all tokens, including empty tokens created by adjacent separators.
@@ -6357,7 +6357,7 @@ impl StringUtils {
 		}
 		/* final */ let len: i32 = str.length();
 		if len == 0 {
-			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY;
 		}
 		/* final */ let list: List = ArrayList::new();
 		let mut i: i32 = 0;
@@ -6381,7 +6381,7 @@ impl StringUtils {
 		if r#match || preserve_all_tokens && last_match {
 			list.add(&str.substring(start, i));
 		}
-		return list.toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
+		return list.toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY);
 	}
 
 	/// Performs the logic for the {@code split} and {@code splitPreserveAllTokens} methods that return a maximum array length.
@@ -6398,7 +6398,7 @@ impl StringUtils {
 		}
 		/* final */ let len: i32 = str.length();
 		if len == 0 {
-			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY;
 		}
 		/* final */ let list: List = ArrayList::new();
 		let mut size_plus1: i32 = 1;
@@ -6471,7 +6471,7 @@ impl StringUtils {
 		if r#match || preserve_all_tokens && last_match {
 			list.add(&str.substring(start, i));
 		}
-		return list.toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
+		return list.toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY);
 	}
 
 	/// Tests if a CharSequence starts with a specified prefix.
@@ -6493,7 +6493,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from startsWith(String, String) to startsWith(CharSequence, CharSequence)
 	/// @deprecated Use {@link Strings#startsWith(CharSequence, CharSequence) Strings.CS.startsWith(CharSequence, CharSequence)}.
 	pub fn starts_with(str: &java::lang::CharSequence, prefix: &java::lang::CharSequence) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.starts_with(str, prefix);
+		return crate::org::apache::commons::lang3::strings::CS.starts_with(str, prefix);
 	}
 
 	/// Tests if a CharSequence starts with any of the provided case-sensitive prefixes.
@@ -6516,7 +6516,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from startsWithAny(String, String[]) to startsWithAny(CharSequence, CharSequence...)
 	/// @deprecated Use {@link Strings#startsWithAny(CharSequence, CharSequence...) Strings.CS.startsWithAny(CharSequence, CharSequence...)}.
 	pub fn starts_with_any(sequence: &java::lang::CharSequence, search_strings: &[java::lang::CharSequence]) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.starts_with_any(sequence, search_strings);
+		return crate::org::apache::commons::lang3::strings::CS.starts_with_any(sequence, search_strings);
 	}
 
 	/// Case-insensitive check if a CharSequence starts with a specified prefix.
@@ -6538,7 +6538,7 @@ impl StringUtils {
 	/// @since 3.0 Changed signature from startsWithIgnoreCase(String, String) to startsWithIgnoreCase(CharSequence, CharSequence)
 	/// @deprecated Use {@link Strings#startsWith(CharSequence, CharSequence) Strings.CI.startsWith(CharSequence, CharSequence)}.
 	pub fn starts_with_ignore_case(str: &java::lang::CharSequence, prefix: &java::lang::CharSequence) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::CI.starts_with(str, prefix);
+		return crate::org::apache::commons::lang3::strings::CI.starts_with(str, prefix);
 	}
 
 	/// Strips whitespace from the start and end of a String.
@@ -6619,7 +6619,7 @@ impl StringUtils {
 		}
 		/* final */ let decomposed: StringBuilder = StringBuilder::new(&Normalizer::normalize(input, Normalizer::Form::NFKD));
 		crate::org::apache::commons::lang3::string_utils::StringUtils::convert_remaining_accent_characters(decomposed);
-		return self.STRIP_ACCENTS_PATTERN.matcher(decomposed).replaceAll(self.EMPTY);
+		return crate::org::apache::commons::lang3::string_utils::STRIP_ACCENTS_PATTERN.matcher(decomposed).replaceAll(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Strips whitespace from the start and end of every String in an array. Whitespace is defined by {@link Character#isWhitespace(char)}.
@@ -6699,7 +6699,7 @@ impl StringUtils {
 		} else if strip_chars.isEmpty() {
 			return str;
 		} else {
-			while end != 0 && strip_chars.indexOf(&str.charAt(end - 1)) != self.INDEX_NOT_FOUND {
+			while end != 0 && strip_chars.indexOf(&str.charAt(end - 1)) != crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
 				end -= 1;
 			}
 		}
@@ -6739,7 +6739,7 @@ impl StringUtils {
 		} else if strip_chars.isEmpty() {
 			return str;
 		} else {
-			while start != str_len && strip_chars.indexOf(&str.charAt(start)) != self.INDEX_NOT_FOUND {
+			while start != str_len && strip_chars.indexOf(&str.charAt(start)) != crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
 				start += 1;
 			}
 		}
@@ -6764,7 +6764,7 @@ impl StringUtils {
 	/// @return the trimmed String, or an empty String if {@code null} input.
 	/// @since 2.0
 	pub fn strip_to_empty(str: &java::lang::String) -> java::lang::String {
-		return if str == null { self.EMPTY } else { crate::org::apache::commons::lang3::string_utils::StringUtils::strip(str, null) };
+		return if str == null { crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY } else { crate::org::apache::commons::lang3::string_utils::StringUtils::strip(str, null) };
 	}
 
 	/// Strips whitespace from the start and end of a String returning {@code null} if the String is empty ("") after the strip.
@@ -6825,7 +6825,7 @@ impl StringUtils {
 			start = 0;
 		}
 		if start > str.length() {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return str.substring(start);
 	}
@@ -6876,7 +6876,7 @@ impl StringUtils {
 		}
 		// if start is greater than end, return ""
 		if start > end {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		if start < 0 {
 			start = 0;
@@ -6911,8 +6911,8 @@ impl StringUtils {
 			return str;
 		}
 		/* final */ let pos: i32 = str.indexOf(find);
-		if pos == self.INDEX_NOT_FOUND {
-			return self.EMPTY;
+		if pos == crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return str.substring(pos + 1);
 	}
@@ -6944,11 +6944,11 @@ impl StringUtils {
 			return str;
 		}
 		if find == null {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let pos: i32 = str.indexOf(find);
-		if pos == self.INDEX_NOT_FOUND {
-			return self.EMPTY;
+		if pos == crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return str.substring(pos + find.length());
 	}
@@ -6978,8 +6978,8 @@ impl StringUtils {
 			return str;
 		}
 		/* final */ let pos: i32 = str.lastIndexOf(find);
-		if pos == self.INDEX_NOT_FOUND || pos == str.length() - 1 {
-			return self.EMPTY;
+		if pos == crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND || pos == str.length() - 1 {
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return str.substring(pos + 1);
 	}
@@ -7012,11 +7012,11 @@ impl StringUtils {
 			return str;
 		}
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(find) {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let pos: i32 = str.lastIndexOf(find);
-		if pos == self.INDEX_NOT_FOUND || pos == str.length() - find.length() {
-			return self.EMPTY;
+		if pos == crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND || pos == str.length() - find.length() {
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		return str.substring(pos + find.length());
 	}
@@ -7045,7 +7045,7 @@ impl StringUtils {
 			return str;
 		}
 		/* final */ let pos: i32 = str.indexOf(find);
-		if pos == self.INDEX_NOT_FOUND {
+		if pos == crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
 			return str;
 		}
 		return str.substring(0, pos);
@@ -7078,10 +7078,10 @@ impl StringUtils {
 			return str;
 		}
 		if find.isEmpty() {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		/* final */ let pos: i32 = str.indexOf(find);
-		if pos == self.INDEX_NOT_FOUND {
+		if pos == crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
 			return str;
 		}
 		return str.substring(0, pos);
@@ -7114,7 +7114,7 @@ impl StringUtils {
 			return str;
 		}
 		/* final */ let pos: i32 = str.lastIndexOf(find);
-		if pos == self.INDEX_NOT_FOUND {
+		if pos == crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
 			return str;
 		}
 		return str.substring(0, pos);
@@ -7167,9 +7167,9 @@ impl StringUtils {
 			unimplemented!();
 		}
 		/* final */ let start: i32 = str.indexOf(open);
-		if start != self.INDEX_NOT_FOUND {
+		if start != crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
 			/* final */ let end: i32 = str.indexOf(close, start + open.length());
-			if end != self.INDEX_NOT_FOUND {
+			if end != crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
 				return str.substring(start + open.length(), end);
 			}
 		}
@@ -7199,7 +7199,7 @@ impl StringUtils {
 		}
 		/* final */ let str_len: i32 = str.length();
 		if str_len == 0 {
-			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY;
 		}
 		/* final */ let close_len: i32 = close.length();
 		/* final */ let open_len: i32 = open.length();
@@ -7221,7 +7221,7 @@ impl StringUtils {
 		if list.isEmpty() {
 			unimplemented!();
 		}
-		return list.toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
+		return list.toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY);
 	}
 
 	/// Swaps the case of a String changing upper and title case to lower case, and lower case to upper case.
@@ -7288,7 +7288,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if cs.length() == 0 {
-			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_INT_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::EMPTY_INT_ARRAY;
 		}
 		return cs.toString().codePoints().toArray();
 	}
@@ -7366,7 +7366,7 @@ impl StringUtils {
 	/// @return the trimmed String, or an empty String if {@code null} input.
 	/// @since 2.0
 	pub fn trim_to_empty(str: &java::lang::String) -> java::lang::String {
-		return if str == null { self.EMPTY } else { str.trim() };
+		return if str == null { crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY } else { str.trim() };
 	}
 
 	/// Removes control characters (char &lt;= 32) from both ends of this String returning {@code null} if the String is empty ("") after the trim or if it is
@@ -7479,7 +7479,7 @@ impl StringUtils {
 			unimplemented!();
 		}
 		if offset > str.length() {
-			return self.EMPTY;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
 		if str.length() > max_width {
 			/* final */ let ix: i32 = Math::min(offset + max_width, &str.length());
@@ -7572,7 +7572,7 @@ impl StringUtils {
 		if crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(str) || crate::org::apache::commons::lang3::string_utils::StringUtils::is_empty(wrap_token) || str.length() < 2 * wrap_token.length() {
 			return str;
 		}
-		if crate::org::apache::commons::lang3::strings::Strings::CS.starts_with(str, wrap_token) && crate::org::apache::commons::lang3::strings::Strings::CS.ends_with(str, wrap_token) {
+		if crate::org::apache::commons::lang3::strings::CS.starts_with(str, wrap_token) && crate::org::apache::commons::lang3::strings::CS.ends_with(str, wrap_token) {
 			return str.substring(&wrap_token.length(), &str.lastIndexOf(wrap_token));
 		}
 		return str;

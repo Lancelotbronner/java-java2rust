@@ -27,7 +27,8 @@ impl RustCalls {
 	pub fn add_callee(&self, expr: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, on_self: bool) {
 		/* final */ let resolved: ResolvedMethodDeclaration = expr.resolve();
 		self.unresolved_calls.add(resolved);
-		if on_self {
+		// can never be what forces `&mut self` on the caller.
+		if on_self && !resolved.is_static() {
 			self.self_calls.add(resolved);
 		}
 	}

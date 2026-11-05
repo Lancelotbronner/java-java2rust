@@ -19,7 +19,7 @@ impl<F: java::text::Format> AbstractFormatCache {
 
 	/// Clears the cache.
 	fn clear() {
-		self.date_time_instance_cache.clear();
+		crate::org::apache::commons::lang3::time::abstract_format_cache::dateTimeInstanceCache.clear();
 	}
 
 	/// Gets a date/time format for the specified styles and locale.
@@ -32,7 +32,7 @@ impl<F: java::text::Format> AbstractFormatCache {
 	fn get_pattern_for_style(date_style: &java::lang::Integer, time_style: &java::lang::Integer, locale: &java::util::Locale) -> java::lang::String {
 		/* final */ let safe_locale: Locale = LocaleUtils::to_locale(locale);
 		/* final */ let key: ArrayKey = ArrayKey::new(date_style, time_style, safe_locale);
-		return self.date_time_instance_cache.computeIfAbsent(key, |k| {
+		return crate::org::apache::commons::lang3::time::abstract_format_cache::dateTimeInstanceCache.computeIfAbsent(key, |k| {
 			let r0 = 'try0: {
 				/* final */ let mut formatter: DateFormat;
 				if date_style == null {

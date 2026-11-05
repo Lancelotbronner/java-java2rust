@@ -164,10 +164,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	}
 	fn hash_code(&self) -> i32 { self.wrapped_node.hash_code() }
 	fn solve_method_as_usage(&self, name: &java::lang::String, argument_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameters: &java::util::List) -> java::util::Optional {
-		if self.VALUES.equals(name) && argument_types.isEmpty() {
+		if crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration::VALUES.equals(name) && argument_types.isEmpty() {
 			return Optional::of(MethodUsage::new(ValuesMethod::new(self, self.type_solver)));
 		}
-		if self.VALUE_OF.equals(name) && argument_types.size() == 1 {
+		if crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration::VALUE_OF.equals(name) && argument_types.size() == 1 {
 			let argument: ResolvedType = argument_types.get(0);
 			if argument.is_reference_type() && "java.lang.String".equals(&argument.as_reference_type()?.get_qualified_name()) {
 				return Optional::of(MethodUsage::new(ValueOfMethod::new(self, self.type_solver)));
@@ -176,10 +176,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		return self.get_context()?.solve_method_as_usage(name, argument_types);
 	}
 	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		if self.VALUES.equals(name) && arguments_types.isEmpty() {
+		if crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration::VALUES.equals(name) && arguments_types.isEmpty() {
 			return SymbolReference::solved(ValuesMethod::new(self, self.type_solver));
 		}
-		if self.VALUE_OF.equals(name) && arguments_types.size() == 1 {
+		if crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration::VALUE_OF.equals(name) && arguments_types.size() == 1 {
 			let argument: ResolvedType = arguments_types.get(0);
 			if argument.is_reference_type() && "java.lang.String".equals(&argument.as_reference_type()?.get_qualified_name()) {
 				return SymbolReference::solved(ValueOfMethod::new(self, self.type_solver));
@@ -378,7 +378,7 @@ impl ValuesMethod {
 	}
 
 	pub fn get_name(&self) -> java::lang::String {
-		return VALUES;
+		return crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration::VALUES;
 	}
 
 	pub fn get_type_parameters(&self) -> java::util::List {

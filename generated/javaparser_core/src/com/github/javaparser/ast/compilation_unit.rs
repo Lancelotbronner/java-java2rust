@@ -235,23 +235,23 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	     * If there is no declared printer, returns a new default printer else returns a new printer with the current configuration
 	     */
 	fn get_printer(&mut self) -> crate::com::github::javaparser::printer::printer::Printer {
-		if !self.contains_data(self.base.PRINTER_KEY) {
+		if !self.contains_data(crate::com::github::javaparser::ast::node::PRINTER_KEY) {
 			// create a default printer
 			let printer: Printer = self.create_default_printer();
 			self.printer(printer);
 		}
-		return self.get_data(self.base.PRINTER_KEY)?;
+		return self.get_data(crate::com::github::javaparser::ast::node::PRINTER_KEY)?;
 	}
 	/*
 	     * If there is no declared printer, returns a new default printer else returns a new printer with the current configuration
 	     */
 	fn get_printer(&mut self) -> crate::com::github::javaparser::printer::printer::Printer {
-		if !self.contains_data(self.base.PRINTER_KEY) {
+		if !self.contains_data(crate::com::github::javaparser::ast::node::PRINTER_KEY) {
 			// create a default printer
 			let printer: Printer = self.create_default_printer();
 			self.printer(printer);
 		}
-		return self.get_data(self.base.PRINTER_KEY)?;
+		return self.get_data(crate::com::github::javaparser::ast::node::PRINTER_KEY)?;
 	}
 	fn create_default_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
 	fn create_default_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
@@ -310,7 +310,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
-		if self.contains_data(self.base.LINE_SEPARATOR_KEY) {
+		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
@@ -326,7 +326,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
-		if self.contains_data(self.base.LINE_SEPARATOR_KEY) {
+		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
@@ -640,7 +640,7 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit { self.accept(CloneVisitor::new(), null) as CompilationUnit }
-	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::compilation_unit_meta_model::CompilationUnitMetaModel { crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel::compilationUnitMetaModel }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::compilation_unit_meta_model::CompilationUnitMetaModel { crate::com::github::javaparser::metamodel::java_parser_meta_model::compilationUnitMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self) -> Parsedness { self.base.parsed }
@@ -704,23 +704,23 @@ impl crate::com::github::javaparser::ast::node::Node for CompilationUnit {
 	fn get_line_ending_style(&self) -> LineSeparator {
 		let mut current: Node = self;
 		// First check this node
-		if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
+		if current.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
+			let line_separator: LineSeparator = current.get_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY)?;
 			return line_separator;
 		}
 		// Then check parent/ancestor nodes
 		while current.get_parent_node().isPresent() {
 			current = current.get_parent_node().get();
-			if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
-				return current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
+			if current.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
+				return current.get_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY)?;
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
 		return LineSeparator::SYSTEM;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
-		if cu.contains_data(self.base.SYMBOL_RESOLVER_KEY) {
-			return cu.get_data(self.base.SYMBOL_RESOLVER_KEY)?;
+		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
+			return cu.get_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY)?;
 		}
 		return Err(IllegalStateException::new("Symbol resolution not configured: to configure consider setting a SymbolResolver in the ParserConfiguration"));
 	}).orElseThrow(|| IllegalStateException::new("The node is not inserted in a CompilationUnit")) }
@@ -866,7 +866,7 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	/// Declare a specific printer
 	fn printer(&mut self, printer: &crate::com::github::javaparser::printer::printer::Printer) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		self.set_data(self.base.PRINTER_KEY, printer);
+		self.set_data(crate::com::github::javaparser::ast::node::PRINTER_KEY, printer);
 		return self;
 	}
 	/// @deprecated getComments was a too generic name and it could be confused with getComment
@@ -949,7 +949,7 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 	fn is_implicit_import(&self, import_declaration: &crate::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> bool {
 		let import_package_name: Optional = crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::get_import_package_name(import_declaration);
 		if import_package_name.isPresent() {
-			if crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_name(self.JAVA_LANG).equals(&import_package_name.get()) {
+			if crate::com::github::javaparser::static_java_parser::StaticJavaParser::parse_name(crate::com::github::javaparser::ast::compilation_unit::CompilationUnit::JAVA_LANG).equals(&import_package_name.get()) {
 				// java.lang is implicitly imported
 				return true;
 			}
@@ -1171,7 +1171,7 @@ impl crate::com::github::javaparser::ast::compilation_unit::CompilationUnit for 
 		if !self.get_token_range().isPresent() {
 			return Err(IllegalStateException::new("Can't recalculate positions without tokens."));
 		}
-		let mut cursor: Position = crate::com::github::javaparser::position::Position::HOME;
+		let mut cursor: Position = crate::com::github::javaparser::position::HOME;
 		for t in self.get_token_range().get() {
 			let token_length: i32 = if t.get_kind() == Kind::Eof.get_kind() { 0 } else { t.get_text().length() - 1 };
 			t.set_range(&crate::com::github::javaparser::range::Range::range(cursor, &cursor.right(token_length)));
@@ -1248,7 +1248,7 @@ pub struct Storage {
 
 impl Storage {
 	fn new(compilation_unit: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, path: &java::nio::file::Path) -> crate::com::github::javaparser::ast::compilation_unit::Storage {
-		let mut self_ = Storage::new(compilation_unit, path, UTF8);
+		let mut self_ = Storage::new(compilation_unit, path, crate::com::github::javaparser::providers::UTF8);
 		self_
 	}
 

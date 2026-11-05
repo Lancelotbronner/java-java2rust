@@ -108,7 +108,7 @@ impl Java2Rust {
 
 	/// /// identifier marker (`type` -> `r#type`); other names are returned unchanged.
 	pub fn escape_keyword(name: &java::lang::String) -> java::lang::String {
-		if self.RUST_KEYWORDS.contains(name) {
+		if crate::java2rust::java2_rust::RUST_KEYWORDS.contains(name) {
 			return "r#" + name;
 		}
 		return name;

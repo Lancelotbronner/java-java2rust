@@ -113,7 +113,7 @@ impl<T> DiffResult {
 	/// @return a {@link String} description of the differences.
 	pub fn to_string(&self, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> java::lang::String {
 		if self.diff_list.isEmpty() {
-			return self.OBJECTS_SAME_STRING;
+			return crate::org::apache::commons::lang3::builder::diff_result::DiffResult::OBJECTS_SAME_STRING;
 		}
 		/* final */ let lhs_builder: ToStringBuilder = ToStringBuilder::new(self.lhs, style);
 		/* final */ let rhs_builder: ToStringBuilder = ToStringBuilder::new(self.rhs, style);

@@ -459,40 +459,40 @@ impl Conversion {
 	/// @throws IllegalArgumentException if {@code hexDigit} is not a hexadecimal digit.
 	pub fn hex_digit_msb0_to_binary(hex_char: u16) -> &[bool] {
 		match hex_char {
-			'0' => self.FFFF.clone(),
-			'1' => self.FFFT.clone(),
-			'2' => self.FFTF.clone(),
-			'3' => self.FFTT.clone(),
-			'4' => self.FTFF.clone(),
-			'5' => self.FTFT.clone(),
-			'6' => self.FTTF.clone(),
-			'7' => self.FTTT.clone(),
-			'8' => self.TFFF.clone(),
-			'9' => self.TFFT.clone(),
+			'0' => crate::org::apache::commons::lang3::conversion::FFFF.clone(),
+			'1' => crate::org::apache::commons::lang3::conversion::FFFT.clone(),
+			'2' => crate::org::apache::commons::lang3::conversion::FFTF.clone(),
+			'3' => crate::org::apache::commons::lang3::conversion::FFTT.clone(),
+			'4' => crate::org::apache::commons::lang3::conversion::FTFF.clone(),
+			'5' => crate::org::apache::commons::lang3::conversion::FTFT.clone(),
+			'6' => crate::org::apache::commons::lang3::conversion::FTTF.clone(),
+			'7' => crate::org::apache::commons::lang3::conversion::FTTT.clone(),
+			'8' => crate::org::apache::commons::lang3::conversion::TFFF.clone(),
+			'9' => crate::org::apache::commons::lang3::conversion::TFFT.clone(),
 			// fall through
 			'a' => {
 			},
-			'A' => self.TFTF.clone(),
+			'A' => crate::org::apache::commons::lang3::conversion::TFTF.clone(),
 			// fall through
 			'b' => {
 			},
-			'B' => self.TFTT.clone(),
+			'B' => crate::org::apache::commons::lang3::conversion::TFTT.clone(),
 			// fall through
 			'c' => {
 			},
-			'C' => self.TTFF.clone(),
+			'C' => crate::org::apache::commons::lang3::conversion::TTFF.clone(),
 			// fall through
 			'd' => {
 			},
-			'D' => self.TTFT.clone(),
+			'D' => crate::org::apache::commons::lang3::conversion::TTFT.clone(),
 			// fall through
 			'e' => {
 			},
-			'E' => self.TTTF.clone(),
+			'E' => crate::org::apache::commons::lang3::conversion::TTTF.clone(),
 			// fall through
 			'f' => {
 			},
-			'F' => self.TTTT.clone(),
+			'F' => crate::org::apache::commons::lang3::conversion::TTTT.clone(),
 			_ => {
 				return Err(IllegalArgumentException::new("Cannot convert '" + hex_char + "' to a hexadecimal digit"));
 			}
@@ -557,40 +557,40 @@ impl Conversion {
 	/// @throws IllegalArgumentException if {@code hexDigit} is not a hexadecimal digit.
 	pub fn hex_digit_to_binary(hex_char: u16) -> &[bool] {
 		match hex_char {
-			'0' => self.FFFF.clone(),
-			'1' => self.TFFF.clone(),
-			'2' => self.FTFF.clone(),
-			'3' => self.TTFF.clone(),
-			'4' => self.FFTF.clone(),
-			'5' => self.TFTF.clone(),
-			'6' => self.FTTF.clone(),
-			'7' => self.TTTF.clone(),
-			'8' => self.FFFT.clone(),
-			'9' => self.TFFT.clone(),
+			'0' => crate::org::apache::commons::lang3::conversion::FFFF.clone(),
+			'1' => crate::org::apache::commons::lang3::conversion::TFFF.clone(),
+			'2' => crate::org::apache::commons::lang3::conversion::FTFF.clone(),
+			'3' => crate::org::apache::commons::lang3::conversion::TTFF.clone(),
+			'4' => crate::org::apache::commons::lang3::conversion::FFTF.clone(),
+			'5' => crate::org::apache::commons::lang3::conversion::TFTF.clone(),
+			'6' => crate::org::apache::commons::lang3::conversion::FTTF.clone(),
+			'7' => crate::org::apache::commons::lang3::conversion::TTTF.clone(),
+			'8' => crate::org::apache::commons::lang3::conversion::FFFT.clone(),
+			'9' => crate::org::apache::commons::lang3::conversion::TFFT.clone(),
 			// fall through
 			'a' => {
 			},
-			'A' => self.FTFT.clone(),
+			'A' => crate::org::apache::commons::lang3::conversion::FTFT.clone(),
 			// fall through
 			'b' => {
 			},
-			'B' => self.TTFT.clone(),
+			'B' => crate::org::apache::commons::lang3::conversion::TTFT.clone(),
 			// fall through
 			'c' => {
 			},
-			'C' => self.FFTT.clone(),
+			'C' => crate::org::apache::commons::lang3::conversion::FFTT.clone(),
 			// fall through
 			'd' => {
 			},
-			'D' => self.TFTT.clone(),
+			'D' => crate::org::apache::commons::lang3::conversion::TFTT.clone(),
 			// fall through
 			'e' => {
 			},
-			'E' => self.FTTT.clone(),
+			'E' => crate::org::apache::commons::lang3::conversion::FTTT.clone(),
 			// fall through
 			'f' => {
 			},
-			'F' => self.TTTT.clone(),
+			'F' => crate::org::apache::commons::lang3::conversion::TTTT.clone(),
 			_ => {
 				return Err(IllegalArgumentException::new("Cannot convert '" + hex_char + "' to a hexadecimal digit"));
 			}

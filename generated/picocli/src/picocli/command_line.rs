@@ -1953,7 +1953,7 @@ impl CommandLine {
 	}
 
 	fn version_string() -> java::lang::String {
-		return String::format("%s, JVM: %s (%s %s %s), OS: %s %s %s", self.VERSION, &System::getProperty("java.version"), &System::getProperty("java.vendor"), &System::getProperty("java.vm.name"), &System::getProperty("java.vm.version"), &System::getProperty("os.name"), &System::getProperty("os.version"), &System::getProperty("os.arch"));
+		return String::format("%s, JVM: %s (%s %s %s), OS: %s %s %s", crate::picocli::command_line::CommandLine::VERSION, &System::getProperty("java.version"), &System::getProperty("java.vendor"), &System::getProperty("java.vm.name"), &System::getProperty("java.vm.version"), &System::getProperty("os.name"), &System::getProperty("os.version"), &System::getProperty("os.arch"));
 	}
 
 	/// Equivalent to {@code new CommandLine(command).usage(out)}. See {@link #usage(PrintStream)} for details.
@@ -3214,11 +3214,11 @@ impl CommandLine {
 	/// @since 4.7.7
 	pub fn tracer() -> crate::picocli::command_line::Tracer {
 		// Refresh to pick up changes to the system property after the CommandLine class was loaded.
-		if !self.TRACER.modified {
-			self.TRACER.level = TraceLevel::lookup(&System::getProperty("picocli.trace"));
-			self.TRACER.stream = System::err;
+		if !crate::picocli::command_line::TRACER.modified {
+			crate::picocli::command_line::TRACER.level = TraceLevel::lookup(&System::getProperty("picocli.trace"));
+			crate::picocli::command_line::TRACER.stream = System::err;
 		}
-		return self.TRACER;
+		return crate::picocli::command_line::TRACER;
 	}
 }
 
@@ -5243,7 +5243,7 @@ impl DefaultFactory {
 	}
 
 	pub fn create<T>(&self, cls: &java::lang::Class) -> T {
-		if self.GROOVY_CLOSURE_CLASS != null && self.GROOVY_CLOSURE_CLASS.isAssignableFrom(cls) {
+		if crate::picocli::command_line::GROOVY_CLOSURE_CLASS != null && crate::picocli::command_line::GROOVY_CLOSURE_CLASS.isAssignableFrom(cls) {
 			let callable: Callable = java::lang::class_of::<Callable>().cast(&cls.getConstructor(java::lang::class_of::<Object>(), java::lang::class_of::<Object>()).newInstance(null, null));
 			let r0 = 'try0: {
 				return callable.call() as T;
@@ -6577,7 +6577,7 @@ impl CommandSpec {
 	/// Returns whether method commands should be added as subcommands. True by default. Used by the annotation processor.
 	/// @since 4.0
 	pub fn is_add_method_subcommands(&self) -> bool {
-		return if (self.is_add_method_subcommands == null) { self.DEFAULT_IS_ADD_METHOD_SUBCOMMANDS } else { self.is_add_method_subcommands };
+		return if (self.is_add_method_subcommands == null) { crate::picocli::command_line::CommandSpec::DEFAULT_IS_ADD_METHOD_SUBCOMMANDS } else { self.is_add_method_subcommands };
 	}
 
 	/// Sets whether method commands should be added as subcommands. True by default. Used by the annotation processor.
@@ -6590,7 +6590,7 @@ impl CommandSpec {
 	/// Returns whether variables should be interpolated in String values. True by default.
 	/// @since 4.0
 	pub fn interpolate_variables(&self) -> bool {
-		return if (self.interpolate_variables == null) { self.DEFAULT_INTERPOLATE_VARIABLES } else { self.interpolate_variables };
+		return if (self.interpolate_variables == null) { crate::picocli::command_line::CommandSpec::DEFAULT_INTERPOLATE_VARIABLES } else { self.interpolate_variables };
 	}
 
 	/// Sets whether variables should be interpolated in String values. True by default.
@@ -7120,7 +7120,7 @@ impl CommandSpec {
 	/// {@link #DEFAULT_COMMAND_NAME} by default, initialized from {@link Command#name()} if defined.
 	/// @see #qualifiedName()
 	pub fn name(&self) -> java::lang::String {
-		return self.interpolator.interpolate_command_name(if (self.name == null) { self.DEFAULT_COMMAND_NAME } else { self.name });
+		return self.interpolator.interpolate_command_name(if (self.name == null) { crate::picocli::command_line::CommandSpec::DEFAULT_COMMAND_NAME } else { self.name });
 	}
 
 	/// Returns the alias command names of this subcommand.
@@ -7213,7 +7213,7 @@ impl CommandSpec {
 				}
 			}
 		}
-		return self.interpolator.interpolate(if self.version == null { crate::picocli::command_line::UsageMessageSpec::DEFAULT_MULTI_LINE } else { self.version });
+		return self.interpolator.interpolate(if self.version == null { crate::picocli::command_line::DEFAULT_MULTI_LINE } else { self.version });
 	}
 
 	/// Returns the version provider for this command, to generate the {@link #version()} strings.
@@ -7228,7 +7228,7 @@ impl CommandSpec {
 	/// options and positional parameters on the parent command
 	/// @see Command#helpCommand()
 	pub fn help_command(&self) -> bool {
-		return if (self.is_help_command == null) { self.DEFAULT_IS_HELP_COMMAND } else { self.is_help_command };
+		return if (self.is_help_command == null) { crate::picocli::command_line::CommandSpec::DEFAULT_IS_HELP_COMMAND } else { self.is_help_command };
 	}
 
 	/// Returns exit code for successful termination. {@value picocli.CommandLine.ExitCode#OK} by default, may be set programmatically or via the {@link Command#exitCodeOnSuccess() exitCodeOnSuccess} annotation.
@@ -7284,7 +7284,7 @@ impl CommandSpec {
 	/// @see Command#subcommandsRepeatable()
 	/// @since 4.2
 	pub fn subcommands_repeatable(&self) -> bool {
-		return if (self.subcommands_repeatable == null) { self.DEFAULT_SUBCOMMANDS_REPEATABLE } else { self.subcommands_repeatable };
+		return if (self.subcommands_repeatable == null) { crate::picocli::command_line::CommandSpec::DEFAULT_SUBCOMMANDS_REPEATABLE } else { self.subcommands_repeatable };
 	}
 
 	/// Returns a string representation of this command, used in error messages and trace messages.
@@ -7564,19 +7564,19 @@ impl CommandSpec {
 	}
 
 	fn init_name(&mut self, value: &java::lang::String) {
-		if crate::picocli::command_line::Model::initializable(self.name, value, self.DEFAULT_COMMAND_NAME) {
+		if crate::picocli::command_line::Model::initializable(self.name, value, crate::picocli::command_line::CommandSpec::DEFAULT_COMMAND_NAME) {
 			self.name = value;
 		}
 	}
 
 	fn init_help_command(&mut self, value: bool) {
-		if crate::picocli::command_line::Model::initializable(self.is_help_command, value, self.DEFAULT_IS_HELP_COMMAND) {
+		if crate::picocli::command_line::Model::initializable(self.is_help_command, value, crate::picocli::command_line::CommandSpec::DEFAULT_IS_HELP_COMMAND) {
 			self.is_help_command = value;
 		}
 	}
 
 	fn init_version(&mut self, value: &[java::lang::String]) {
-		if crate::picocli::command_line::Model::initializable(self.version, value, crate::picocli::command_line::UsageMessageSpec::DEFAULT_MULTI_LINE) {
+		if crate::picocli::command_line::Model::initializable(self.version, value, crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.version = value.clone();
 		}
 	}
@@ -7600,7 +7600,7 @@ impl CommandSpec {
 	}
 
 	fn init_subcommands_repeatable(&mut self, value: bool) {
-		if crate::picocli::command_line::Model::initializable(self.subcommands_repeatable, value, self.DEFAULT_SUBCOMMANDS_REPEATABLE) {
+		if crate::picocli::command_line::Model::initializable(self.subcommands_repeatable, value, crate::picocli::command_line::CommandSpec::DEFAULT_SUBCOMMANDS_REPEATABLE) {
 			self.subcommands_repeatable = value;
 		}
 	}
@@ -7636,7 +7636,7 @@ impl CommandSpec {
 	}
 
 	fn update_name(&mut self, value: &java::lang::String) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, self.DEFAULT_COMMAND_NAME)? {
+		if crate::picocli::command_line::Model::is_non_default(value, crate::picocli::command_line::CommandSpec::DEFAULT_COMMAND_NAME)? {
 			self.name = value;
 		}
 	}
@@ -7666,25 +7666,25 @@ impl CommandSpec {
 	}
 
 	fn update_help_command(&mut self, value: bool) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, self.DEFAULT_IS_HELP_COMMAND)? {
+		if crate::picocli::command_line::Model::is_non_default(value, crate::picocli::command_line::CommandSpec::DEFAULT_IS_HELP_COMMAND)? {
 			self.is_help_command = value;
 		}
 	}
 
 	fn update_subcommands_repeatable(&mut self, value: bool) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, self.DEFAULT_SUBCOMMANDS_REPEATABLE)? {
+		if crate::picocli::command_line::Model::is_non_default(value, crate::picocli::command_line::CommandSpec::DEFAULT_SUBCOMMANDS_REPEATABLE)? {
 			self.subcommands_repeatable = value;
 		}
 	}
 
 	fn update_add_method_subcommands(&mut self, value: bool) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, self.DEFAULT_IS_ADD_METHOD_SUBCOMMANDS)? {
+		if crate::picocli::command_line::Model::is_non_default(value, crate::picocli::command_line::CommandSpec::DEFAULT_IS_ADD_METHOD_SUBCOMMANDS)? {
 			self.is_add_method_subcommands = value;
 		}
 	}
 
 	fn update_version(&mut self, value: &[java::lang::String]) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, crate::picocli::command_line::UsageMessageSpec::DEFAULT_MULTI_LINE)? {
+		if crate::picocli::command_line::Model::is_non_default(value, crate::picocli::command_line::DEFAULT_MULTI_LINE)? {
 			self.version = value.clone();
 		}
 	}
@@ -8055,8 +8055,8 @@ impl UsageMessageSpec {
 	/// @return this {@code UsageMessageSpec} for method chaining
 	/// @throws IllegalArgumentException if the specified width is less than 55
 	pub fn width(&mut self, new_value: i32) -> crate::picocli::command_line::UsageMessageSpec {
-		if new_value < self.MINIMUM_USAGE_WIDTH {
-			return Err(InitializationException::new("Invalid usage message width " + new_value + ". Minimum value is " + self.MINIMUM_USAGE_WIDTH));
+		if new_value < crate::picocli::command_line::UsageMessageSpec::MINIMUM_USAGE_WIDTH {
+			return Err(InitializationException::new("Invalid usage message width " + new_value + ". Minimum value is " + crate::picocli::command_line::UsageMessageSpec::MINIMUM_USAGE_WIDTH));
 		}
 		self.width = new_value;
 		return self;
@@ -8068,10 +8068,10 @@ impl UsageMessageSpec {
 	/// @return this {@code UsageMessageSpec} for method chaining
 	/// @since 4.2
 	pub fn long_options_max_width(&mut self, new_value: i32) -> crate::picocli::command_line::UsageMessageSpec {
-		if new_value < self.DEFAULT_USAGE_LONG_OPTIONS_WIDTH {
-			CommandLine::tracer().info("Invalid usage long options max width %d. Minimum value is %d", new_value, self.DEFAULT_USAGE_LONG_OPTIONS_WIDTH);
-		} else if new_value > self.width() - self.DEFAULT_USAGE_LONG_OPTIONS_WIDTH {
-			CommandLine::tracer().info("Invalid usage long options max width %d. Value must not exceed width(%d) - %d", new_value, &self.width(), self.DEFAULT_USAGE_LONG_OPTIONS_WIDTH);
+		if new_value < crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH {
+			CommandLine::tracer().info("Invalid usage long options max width %d. Minimum value is %d", new_value, crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH);
+		} else if new_value > self.width() - crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH {
+			CommandLine::tracer().info("Invalid usage long options max width %d. Value must not exceed width(%d) - %d", new_value, &self.width(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH);
 		} else {
 			self.long_options_max_width = new_value;
 		}
@@ -8083,7 +8083,7 @@ impl UsageMessageSpec {
 			if self.cached_terminal_width == null {
 				self.cached_terminal_width = crate::picocli::command_line::UsageMessageSpec::get_terminal_width();
 			}
-			return if self.cached_terminal_width < 0 { default_width } else { Math::max(self.cached_terminal_width, self.MINIMUM_USAGE_WIDTH) };
+			return if self.cached_terminal_width < 0 { default_width } else { Math::max(self.cached_terminal_width, crate::picocli::command_line::UsageMessageSpec::MINIMUM_USAGE_WIDTH) };
 		}
 		let user_value: String = System::getProperty("picocli.usage.width");
 		if user_value == null {
@@ -8091,9 +8091,9 @@ impl UsageMessageSpec {
 		}
 		let r0 = 'try0: {
 			let width: i32 = Integer::parseInt(user_value);
-			if width < self.MINIMUM_USAGE_WIDTH {
-				CommandLine::tracer().warn("Invalid picocli.usage.width value %d. Using minimum usage width %d.", width, self.MINIMUM_USAGE_WIDTH);
-				return self.MINIMUM_USAGE_WIDTH;
+			if width < crate::picocli::command_line::UsageMessageSpec::MINIMUM_USAGE_WIDTH {
+				CommandLine::tracer().warn("Invalid picocli.usage.width value %d. Using minimum usage width %d.", width, crate::picocli::command_line::UsageMessageSpec::MINIMUM_USAGE_WIDTH);
+				return crate::picocli::command_line::UsageMessageSpec::MINIMUM_USAGE_WIDTH;
 			}
 			return width;
 			break 'try0 Ok(());
@@ -8214,7 +8214,7 @@ impl UsageMessageSpec {
 	/// if set, otherwise returns the value set via the {@link #width(int)} method, or if not set, the {@linkplain #DEFAULT_USAGE_WIDTH default width}.
 	/// @return the maximum usage help message width. Never returns less than 55.
 	pub fn width(&mut self) -> i32 {
-		return self.get_sys_property_width_or_default(if self.width == null { self.DEFAULT_USAGE_WIDTH } else { self.width }, &self.auto_width());
+		return self.get_sys_property_width_or_default(if self.width == null { crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_WIDTH } else { self.width }, &self.auto_width());
 	}
 
 	/// Returns the maximum usage help long options column max width to the specified value.
@@ -8222,7 +8222,7 @@ impl UsageMessageSpec {
 	/// @return the new maximum usage help long options column max width. Always 20 or greater.
 	/// @since 4.2
 	pub fn long_options_max_width(&self) -> i32 {
-		return if self.long_options_max_width == null { self.DEFAULT_USAGE_LONG_OPTIONS_WIDTH } else { self.long_options_max_width };
+		return if self.long_options_max_width == null { crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH } else { self.long_options_max_width };
 	}
 
 	/// Returns whether picocli should attempt to detect the terminal size and adjust the usage help message width
@@ -8232,7 +8232,7 @@ impl UsageMessageSpec {
 	/// @see Command#usageHelpAutoWidth()
 	/// @since 4.0
 	pub fn auto_width(&self) -> bool {
-		return crate::picocli::command_line::UsageMessageSpec::should_detect_terminal_size(if (self.auto_width == null) { self.DEFAULT_USAGE_AUTO_WIDTH } else { self.auto_width });
+		return crate::picocli::command_line::UsageMessageSpec::should_detect_terminal_size(if (self.auto_width == null) { crate::picocli::command_line::DEFAULT_USAGE_AUTO_WIDTH } else { self.auto_width });
 	}
 
 	/// Sets whether picocli should attempt to detect the terminal size and adjust the usage help message width
@@ -8260,70 +8260,70 @@ impl UsageMessageSpec {
 	/// Returns the help section renderers for the predefined section keys. see: {@link #sectionKeys()}
 	fn create_help_section_renderer_map(&self) -> java::util::Map {
 		let result: Map = HashMap::new();
-		result.put(self.SECTION_KEY_HEADER_HEADING, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_HEADER_HEADING, |help| {
 			return help.header_heading();
 		});
-		result.put(self.SECTION_KEY_HEADER, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_HEADER, |help| {
 			return help.header();
 		});
 		//e.g. Usage:
-		result.put(self.SECTION_KEY_SYNOPSIS_HEADING, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_SYNOPSIS_HEADING, |help| {
 			return help.synopsis_heading();
 		});
 		//e.g. &lt;main class&gt; [OPTIONS] &lt;command&gt; [COMMAND-OPTIONS] [ARGUMENTS]
-		result.put(self.SECTION_KEY_SYNOPSIS, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_SYNOPSIS, |help| {
 			return help.synopsis(&help.synopsis_heading_length());
 		});
 		//e.g. %nDescription:%n%n
-		result.put(self.SECTION_KEY_DESCRIPTION_HEADING, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_DESCRIPTION_HEADING, |help| {
 			return help.description_heading();
 		});
 		//e.g. {"Converts foos to bars.", "Use options to control conversion mode."}
-		result.put(self.SECTION_KEY_DESCRIPTION, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_DESCRIPTION, |help| {
 			return help.description();
 		});
 		//e.g. %nPositional parameters:%n%n
-		result.put(self.SECTION_KEY_PARAMETER_LIST_HEADING, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_PARAMETER_LIST_HEADING, |help| {
 			return help.parameter_list_heading();
 		});
 		//e.g. [@<filename>...] One or more argument files containing options.
-		result.put(self.SECTION_KEY_AT_FILE_PARAMETER, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_AT_FILE_PARAMETER, |help| {
 			return help.at_file_parameter_list();
 		});
 		//e.g. [FILE...] the files to convert
-		result.put(self.SECTION_KEY_PARAMETER_LIST, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_PARAMETER_LIST, |help| {
 			return help.parameter_list();
 		});
 		//e.g. %nOptions:%n%n
-		result.put(self.SECTION_KEY_OPTION_LIST_HEADING, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_OPTION_LIST_HEADING, |help| {
 			return help.option_list_heading();
 		});
 		//e.g. -h, --help   displays this help and exits
-		result.put(self.SECTION_KEY_OPTION_LIST, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_OPTION_LIST, |help| {
 			return help.option_list();
 		});
 		//e.g. [--] This option can be used to separate command-line options from the list of positional parameters.
-		result.put(self.SECTION_KEY_END_OF_OPTIONS, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_END_OF_OPTIONS, |help| {
 			return help.end_of_options_list();
 		});
 		//e.g. %nCommands:%n%n
-		result.put(self.SECTION_KEY_COMMAND_LIST_HEADING, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_COMMAND_LIST_HEADING, |help| {
 			return help.command_list_heading();
 		});
 		//e.g.    add       adds the frup to the frooble
-		result.put(self.SECTION_KEY_COMMAND_LIST, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_COMMAND_LIST, |help| {
 			return help.command_list();
 		});
-		result.put(self.SECTION_KEY_EXIT_CODE_LIST_HEADING, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_EXIT_CODE_LIST_HEADING, |help| {
 			return help.exit_code_list_heading();
 		});
-		result.put(self.SECTION_KEY_EXIT_CODE_LIST, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_EXIT_CODE_LIST, |help| {
 			return help.exit_code_list();
 		});
-		result.put(self.SECTION_KEY_FOOTER_HEADING, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_FOOTER_HEADING, |help| {
 			return help.footer_heading();
 		});
-		result.put(self.SECTION_KEY_FOOTER, |help| {
+		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_FOOTER, |help| {
 			return help.footer();
 		});
 		return result;
@@ -8429,7 +8429,7 @@ impl UsageMessageSpec {
 
 	/// Returns the optional heading preceding the header section. Initialized from {@link Command#headerHeading()}, or {@code ""} (empty string).
 	pub fn header_heading(&mut self) -> java::lang::String {
-		return self.str(&self.resource_str("usage.headerHeading"), self.header_heading, self.DEFAULT_SINGLE_VALUE);
+		return self.str(&self.resource_str("usage.headerHeading"), self.header_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE);
 	}
 
 	/// Returns the optional header lines displayed at the top of the help message. For subcommands, the first header line is
@@ -8437,18 +8437,18 @@ impl UsageMessageSpec {
 	/// if the {@code Command} annotation is present, otherwise this is an empty array and the help message has no
 	/// header. Applications may programmatically set this field to create a custom help message.
 	pub fn header(&mut self) -> &[java::lang::String] {
-		return self.arr(&self.resource_arr("usage.header"), self.header, self.DEFAULT_MULTI_LINE);
+		return self.arr(&self.resource_arr("usage.header"), self.header, crate::picocli::command_line::DEFAULT_MULTI_LINE);
 	}
 
 	/// Returns the optional heading preceding the synopsis. Initialized from {@link Command#synopsisHeading()}, {@code "Usage: "} by default.
 	pub fn synopsis_heading(&mut self) -> java::lang::String {
-		return self.str(&self.resource_str("usage.synopsisHeading"), self.synopsis_heading, self.DEFAULT_SYNOPSIS_HEADING);
+		return self.str(&self.resource_str("usage.synopsisHeading"), self.synopsis_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_HEADING);
 	}
 
 	/// Returns the String representing the subcommands in the synopsis. Initialized from {@link Command#synopsisSubcommandLabel()}, {@code "[COMMANDS]"} by default.
 	/// @since 4.0
 	pub fn synopsis_subcommand_label(&mut self) -> java::lang::String {
-		return self.str(&self.resource_str("usage.synopsisSubcommandLabel"), self.synopsis_subcommand_label, self.DEFAULT_SYNOPSIS_SUBCOMMANDS);
+		return self.str(&self.resource_str("usage.synopsisSubcommandLabel"), self.synopsis_subcommand_label, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_SUBCOMMANDS);
 	}
 
 	/// Returns the fraction of the usage help {@link #width()} that is the threshold up to which
@@ -8458,7 +8458,7 @@ impl UsageMessageSpec {
 	/// the 2nd and subsequent rows of a multi-line synopsis will be aligned to the {@link #synopsisIndent()} instead of the end of the command name.
 	/// @since 4.0
 	pub fn synopsis_auto_indent_threshold(&self) -> f64 {
-		return if self.synopsis_auto_indent_threshold == null { self.DEFAULT_SYNOPSIS_AUTO_INDENT_THRESHOLD } else { self.synopsis_auto_indent_threshold };
+		return if self.synopsis_auto_indent_threshold == null { crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_AUTO_INDENT_THRESHOLD } else { self.synopsis_auto_indent_threshold };
 	}
 
 	/// Returns the indentation to use on the 2nd line and subsequent lines of a multi-line synopsis
@@ -8467,12 +8467,12 @@ impl UsageMessageSpec {
 	/// A positive value means the exact number of spaces to indent for the 2nd line and subsequent lines of the synopsis.
 	/// @since 4.0
 	pub fn synopsis_indent(&self) -> i32 {
-		return if self.synopsis_indent == null { self.DEFAULT_SYNOPSIS_INDENT } else { self.synopsis_indent };
+		return if self.synopsis_indent == null { crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_INDENT } else { self.synopsis_indent };
 	}
 
 	/// Returns whether the synopsis line(s) should show an abbreviated synopsis without detailed option names.
 	pub fn abbreviate_synopsis(&self) -> bool {
-		return if (self.abbreviate_synopsis == null) { self.DEFAULT_ABBREVIATE_SYNOPSIS } else { self.abbreviate_synopsis };
+		return if (self.abbreviate_synopsis == null) { crate::picocli::command_line::DEFAULT_ABBREVIATE_SYNOPSIS } else { self.abbreviate_synopsis };
 	}
 
 	/// Returns the optional custom synopsis lines to use instead of the auto-generated synopsis.
@@ -8480,12 +8480,12 @@ impl UsageMessageSpec {
 	/// otherwise this is an empty array and the synopsis is generated.
 	/// Applications may programmatically set this field to create a custom help message.
 	pub fn custom_synopsis(&mut self) -> &[java::lang::String] {
-		return self.arr(&self.resource_arr("usage.customSynopsis"), self.custom_synopsis, self.DEFAULT_MULTI_LINE);
+		return self.arr(&self.resource_arr("usage.customSynopsis"), self.custom_synopsis, crate::picocli::command_line::DEFAULT_MULTI_LINE);
 	}
 
 	/// Returns the optional heading preceding the description section. Initialized from {@link Command#descriptionHeading()}, or null.
 	pub fn description_heading(&mut self) -> java::lang::String {
-		return self.str(&self.resource_str("usage.descriptionHeading"), self.description_heading, self.DEFAULT_SINGLE_VALUE);
+		return self.str(&self.resource_str("usage.descriptionHeading"), self.description_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE);
 	}
 
 	/// Returns the optional text lines to use as the description of the help message, displayed between the synopsis and the
@@ -8493,38 +8493,38 @@ impl UsageMessageSpec {
 	/// otherwise this is an empty array and the help message has no description.
 	/// Applications may programmatically set this field to create a custom help message.
 	pub fn description(&mut self) -> &[java::lang::String] {
-		return self.arr(&self.resource_arr("usage.description"), self.description, self.DEFAULT_MULTI_LINE);
+		return self.arr(&self.resource_arr("usage.description"), self.description, crate::picocli::command_line::DEFAULT_MULTI_LINE);
 	}
 
 	/// Returns the optional heading preceding the parameter list. Initialized from {@link Command#parameterListHeading()}, or null.
 	pub fn parameter_list_heading(&mut self) -> java::lang::String {
-		return self.str(&self.resource_str("usage.parameterListHeading"), self.parameter_list_heading, self.DEFAULT_SINGLE_VALUE);
+		return self.str(&self.resource_str("usage.parameterListHeading"), self.parameter_list_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE);
 	}
 
 	/// Returns the optional heading preceding the options list. Initialized from {@link Command#optionListHeading()}, or null.
 	pub fn option_list_heading(&mut self) -> java::lang::String {
-		return self.str(&self.resource_str("usage.optionListHeading"), self.option_list_heading, self.DEFAULT_SINGLE_VALUE);
+		return self.str(&self.resource_str("usage.optionListHeading"), self.option_list_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE);
 	}
 
 	/// Returns whether the options list in the usage help message should be sorted alphabetically.
 	pub fn sort_options(&self) -> bool {
-		return if (self.sort_options == null) { self.DEFAULT_SORT_OPTIONS } else { self.sort_options };
+		return if (self.sort_options == null) { crate::picocli::command_line::DEFAULT_SORT_OPTIONS } else { self.sort_options };
 	}
 
 	/// Returns whether the options in the synopsis should be sorted alphabetically.
 	/// @since 4.7.7
 	pub fn sort_synopsis(&self) -> bool {
-		return if (self.sort_synopsis == null) { self.DEFAULT_SORT_SYNOPSIS } else { self.sort_synopsis };
+		return if (self.sort_synopsis == null) { crate::picocli::command_line::DEFAULT_SORT_SYNOPSIS } else { self.sort_synopsis };
 	}
 
 	/// Returns the character used to prefix required options in the options list.
 	pub fn required_option_marker(&self) -> u16 {
-		return if (self.required_option_marker == null) { self.DEFAULT_REQUIRED_OPTION_MARKER } else { self.required_option_marker };
+		return if (self.required_option_marker == null) { crate::picocli::command_line::UsageMessageSpec::DEFAULT_REQUIRED_OPTION_MARKER } else { self.required_option_marker };
 	}
 
 	/// Returns whether the options list in the usage help message should show default values for all non-boolean options.
 	pub fn show_default_values(&self) -> bool {
-		return if (self.show_default_values == null) { self.DEFAULT_SHOW_DEFAULT_VALUES } else { self.show_default_values };
+		return if (self.show_default_values == null) { crate::picocli::command_line::DEFAULT_SHOW_DEFAULT_VALUES } else { self.show_default_values };
 	}
 
 	/// Sets whether to show a {@code [@<filename>...]} entry in the synopsis and parameter list of the usage help message.
@@ -8532,30 +8532,30 @@ impl UsageMessageSpec {
 	/// @see Command#showAtFileInUsageHelp()
 	/// @since 4.2
 	pub fn show_at_file_in_usage_help(&self) -> bool {
-		return if (self.show_at_file_in_usage_help == null) { self.DEFAULT_SHOW_AT_FILE } else { self.show_at_file_in_usage_help };
+		return if (self.show_at_file_in_usage_help == null) { crate::picocli::command_line::DEFAULT_SHOW_AT_FILE } else { self.show_at_file_in_usage_help };
 	}
 
 	/// Sets whether to show a {@code [--]} (End of Options) entry in the synopsis and options list of the usage help message.
 	/// @see Command#showEndOfOptionsDelimiterInUsageHelp()
 	/// @since 4.3
 	pub fn show_end_of_options_delimiter_in_usage_help(&self) -> bool {
-		return if (self.show_end_of_options_delimiter_in_usage_help == null) { self.DEFAULT_SHOW_END_OF_OPTIONS } else { self.show_end_of_options_delimiter_in_usage_help };
+		return if (self.show_end_of_options_delimiter_in_usage_help == null) { crate::picocli::command_line::DEFAULT_SHOW_END_OF_OPTIONS } else { self.show_end_of_options_delimiter_in_usage_help };
 	}
 
 	/// Returns whether this command should be hidden from the usage help message of the parent command.
 	/// @return {@code true} if this command should not appear in the usage help message of the parent command
 	pub fn hidden(&self) -> bool {
-		return if (self.hidden == null) { self.DEFAULT_HIDDEN } else { self.hidden };
+		return if (self.hidden == null) { crate::picocli::command_line::DEFAULT_HIDDEN } else { self.hidden };
 	}
 
 	/// Returns the optional heading preceding the subcommand list. Initialized from {@link Command#commandListHeading()}. {@code "Commands:%n"} by default.
 	pub fn command_list_heading(&mut self) -> java::lang::String {
-		return self.str(&self.resource_str("usage.commandListHeading"), self.command_list_heading, self.DEFAULT_COMMAND_LIST_HEADING);
+		return self.str(&self.resource_str("usage.commandListHeading"), self.command_list_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_COMMAND_LIST_HEADING);
 	}
 
 	/// Returns the optional heading preceding the exit codes section, may contain {@code "%n"} line separators. {@code ""} (empty string) by default.
 	pub fn exit_code_list_heading(&mut self) -> java::lang::String {
-		return self.str(&self.resource_str("usage.exitCodeListHeading"), self.exit_code_list_heading, self.DEFAULT_SINGLE_VALUE);
+		return self.str(&self.resource_str("usage.exitCodeListHeading"), self.exit_code_list_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE);
 	}
 
 	/// Returns an unmodifiable map with values to be displayed in the exit codes section: keys are exit codes, values are descriptions.
@@ -8575,7 +8575,7 @@ impl UsageMessageSpec {
 		if bundle_values == null && self.exit_code_list != null {
 			return self.exit_code_list;
 		}
-		let result: Map = crate::picocli::command_line::UsageMessageSpec::key_values_map(&self.arr(bundle_values, self.exit_code_list_strings, self.DEFAULT_MULTI_LINE));
+		let result: Map = crate::picocli::command_line::UsageMessageSpec::key_values_map(&self.arr(bundle_values, self.exit_code_list_strings, crate::picocli::command_line::DEFAULT_MULTI_LINE));
 		return Collections::unmodifiableMap(result);
 	}
 
@@ -8601,7 +8601,7 @@ impl UsageMessageSpec {
 
 	/// Returns the optional heading preceding the footer section. Initialized from {@link Command#footerHeading()}, or {@code ""} (empty string).
 	pub fn footer_heading(&mut self) -> java::lang::String {
-		return self.str(&self.resource_str("usage.footerHeading"), self.footer_heading, self.DEFAULT_SINGLE_VALUE);
+		return self.str(&self.resource_str("usage.footerHeading"), self.footer_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE);
 	}
 
 	/// Returns the optional footer text lines displayed at the bottom of the help message. Initialized from
@@ -8609,7 +8609,7 @@ impl UsageMessageSpec {
 	/// the help message has no footer.
 	/// Applications may programmatically set this field to create a custom help message.
 	pub fn footer(&mut self) -> &[java::lang::String] {
-		return self.arr(&self.resource_arr("usage.footer"), self.footer, self.DEFAULT_MULTI_LINE);
+		return self.arr(&self.resource_arr("usage.footer"), self.footer, crate::picocli::command_line::DEFAULT_MULTI_LINE);
 	}
 
 	/// Sets the heading preceding the header section. Initialized from {@link Command#headerHeading()}, or null.
@@ -8652,7 +8652,7 @@ impl UsageMessageSpec {
 	/// @throws IllegalArgumentException if the specified value is less than 0.0 or greater than 0.9
 	/// @since 4.0
 	pub fn synopsis_auto_indent_threshold(&mut self, new_value: f64) -> crate::picocli::command_line::UsageMessageSpec {
-		if new_value < 0 || new_value > self.MAX_SYNOPSIS_AUTO_INDENT_THRESHOLD {
+		if new_value < 0 || new_value > crate::picocli::command_line::UsageMessageSpec::MAX_SYNOPSIS_AUTO_INDENT_THRESHOLD {
 			return Err(IllegalArgumentException::new("synopsisAutoIndentThreshold must be between 0.0 and 0.9 (inclusive), but was " + new_value));
 		}
 		self.synopsis_auto_indent_threshold = new_value;
@@ -8833,7 +8833,7 @@ impl UsageMessageSpec {
 	/// @return true if wide Chinese, Japanese and Korean characters are counted as double the size of other characters for line-breaking purposes
 	/// @since 4.0
 	pub fn adjust_line_breaks_for_wide_c_j_k_characters(&self) -> bool {
-		return if self.adjust_line_breaks_for_wide_c_j_k_characters == null { self.DEFAULT_ADJUST_CJK } else { self.adjust_line_breaks_for_wide_c_j_k_characters };
+		return if self.adjust_line_breaks_for_wide_c_j_k_characters == null { crate::picocli::command_line::DEFAULT_ADJUST_CJK } else { self.adjust_line_breaks_for_wide_c_j_k_characters };
 	}
 
 	/// Sets whether line breaks should take wide Chinese, Japanese and Korean characters into account, and returns this UsageMessageSpec.
@@ -8865,78 +8865,78 @@ impl UsageMessageSpec {
 				}
 			}
 		}
-		if self.is_non_default(&cmd.abbreviate_synopsis(), self.DEFAULT_ABBREVIATE_SYNOPSIS) {
+		if self.is_non_default(&cmd.abbreviate_synopsis(), crate::picocli::command_line::DEFAULT_ABBREVIATE_SYNOPSIS) {
 			self.abbreviate_synopsis = cmd.abbreviate_synopsis();
 		}
-		if self.is_non_default(&cmd.usage_help_auto_width(), self.DEFAULT_USAGE_AUTO_WIDTH) {
+		if self.is_non_default(&cmd.usage_help_auto_width(), crate::picocli::command_line::DEFAULT_USAGE_AUTO_WIDTH) {
 			self.auto_width = cmd.usage_help_auto_width();
 		}
-		if self.is_non_default(&cmd.command_list_heading(), self.DEFAULT_COMMAND_LIST_HEADING) {
+		if self.is_non_default(&cmd.command_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_COMMAND_LIST_HEADING) {
 			self.command_list_heading = cmd.command_list_heading();
 		}
-		if self.is_non_default(&cmd.custom_synopsis(), self.DEFAULT_MULTI_LINE) {
+		if self.is_non_default(&cmd.custom_synopsis(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.custom_synopsis = cmd.custom_synopsis().clone();
 		}
-		if self.is_non_default(&cmd.description(), self.DEFAULT_MULTI_LINE) {
+		if self.is_non_default(&cmd.description(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.description = cmd.description().clone();
 		}
-		if self.is_non_default(&cmd.description_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if self.is_non_default(&cmd.description_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.description_heading = cmd.description_heading();
 		}
-		if self.is_non_default(&cmd.exit_code_list(), self.DEFAULT_MULTI_LINE) {
+		if self.is_non_default(&cmd.exit_code_list(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.exit_code_list_strings = cmd.exit_code_list().clone();
 		}
-		if self.is_non_default(&cmd.exit_code_list_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if self.is_non_default(&cmd.exit_code_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.exit_code_list_heading = cmd.exit_code_list_heading();
 		}
-		if self.is_non_default(&cmd.footer(), self.DEFAULT_MULTI_LINE) {
+		if self.is_non_default(&cmd.footer(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.footer = cmd.footer().clone();
 		}
-		if self.is_non_default(&cmd.footer_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if self.is_non_default(&cmd.footer_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.footer_heading = cmd.footer_heading();
 		}
-		if self.is_non_default(&cmd.header(), self.DEFAULT_MULTI_LINE) {
+		if self.is_non_default(&cmd.header(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.header = cmd.header().clone();
 		}
-		if self.is_non_default(&cmd.header_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if self.is_non_default(&cmd.header_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.header_heading = cmd.header_heading();
 		}
-		if self.is_non_default(&cmd.hidden(), self.DEFAULT_HIDDEN) {
+		if self.is_non_default(&cmd.hidden(), crate::picocli::command_line::DEFAULT_HIDDEN) {
 			self.hidden = cmd.hidden();
 		}
 		//if (isNonDefault(cmd.longOptionsMaxWidth(), DEFAULT_USAGE_LONG_OPTIONS_WIDTH)){longOptionsMaxWidth = cmd.longOptionsMaxWidth();}
-		if self.is_non_default(&cmd.option_list_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if self.is_non_default(&cmd.option_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.option_list_heading = cmd.option_list_heading();
 		}
-		if self.is_non_default(&cmd.parameter_list_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if self.is_non_default(&cmd.parameter_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.parameter_list_heading = cmd.parameter_list_heading();
 		}
-		if self.is_non_default(&cmd.required_option_marker(), self.DEFAULT_REQUIRED_OPTION_MARKER) {
+		if self.is_non_default(&cmd.required_option_marker(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_REQUIRED_OPTION_MARKER) {
 			self.required_option_marker = cmd.required_option_marker();
 		}
-		if self.is_non_default(&cmd.show_at_file_in_usage_help(), self.DEFAULT_SHOW_AT_FILE) {
+		if self.is_non_default(&cmd.show_at_file_in_usage_help(), crate::picocli::command_line::DEFAULT_SHOW_AT_FILE) {
 			self.show_at_file_in_usage_help = cmd.show_at_file_in_usage_help();
 		}
-		if self.is_non_default(&cmd.show_default_values(), self.DEFAULT_SHOW_DEFAULT_VALUES) {
+		if self.is_non_default(&cmd.show_default_values(), crate::picocli::command_line::DEFAULT_SHOW_DEFAULT_VALUES) {
 			self.show_default_values = cmd.show_default_values();
 		}
-		if self.is_non_default(&cmd.show_end_of_options_delimiter_in_usage_help(), self.DEFAULT_SHOW_END_OF_OPTIONS) {
+		if self.is_non_default(&cmd.show_end_of_options_delimiter_in_usage_help(), crate::picocli::command_line::DEFAULT_SHOW_END_OF_OPTIONS) {
 			self.show_end_of_options_delimiter_in_usage_help = cmd.show_end_of_options_delimiter_in_usage_help();
 		}
-		if self.is_non_default(&cmd.sort_options(), self.DEFAULT_SORT_OPTIONS) {
+		if self.is_non_default(&cmd.sort_options(), crate::picocli::command_line::DEFAULT_SORT_OPTIONS) {
 			self.sort_options = cmd.sort_options();
 		}
-		if self.is_non_default(&cmd.sort_synopsis(), self.DEFAULT_SORT_SYNOPSIS) {
+		if self.is_non_default(&cmd.sort_synopsis(), crate::picocli::command_line::DEFAULT_SORT_SYNOPSIS) {
 			self.sort_synopsis = cmd.sort_synopsis();
 		}
-		if self.is_non_default(&cmd.synopsis_heading(), self.DEFAULT_SYNOPSIS_HEADING) {
+		if self.is_non_default(&cmd.synopsis_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_HEADING) {
 			self.synopsis_heading = cmd.synopsis_heading();
 		}
-		if self.is_non_default(&cmd.synopsis_subcommand_label(), self.DEFAULT_SYNOPSIS_SUBCOMMANDS) {
+		if self.is_non_default(&cmd.synopsis_subcommand_label(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_SUBCOMMANDS) {
 			self.synopsis_subcommand_label = cmd.synopsis_subcommand_label();
 		}
 		// validate
-		if self.is_non_default(&cmd.usage_help_width(), self.DEFAULT_USAGE_WIDTH) {
+		if self.is_non_default(&cmd.usage_help_width(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_WIDTH) {
 			match self.width(&cmd.usage_help_width()) {
 				Err(e) => break 'try0 Err(e),
 				Ok(s) => s,
@@ -8945,85 +8945,85 @@ impl UsageMessageSpec {
 	}
 
 	fn init_from_mixin(&mut self, mixin: &crate::picocli::command_line::UsageMessageSpec, command_spec: &crate::picocli::command_line::CommandSpec) {
-		if crate::picocli::command_line::Model::initializable(self.abbreviate_synopsis, &mixin.abbreviate_synopsis(), self.DEFAULT_ABBREVIATE_SYNOPSIS) {
+		if crate::picocli::command_line::Model::initializable(self.abbreviate_synopsis, &mixin.abbreviate_synopsis(), crate::picocli::command_line::DEFAULT_ABBREVIATE_SYNOPSIS) {
 			self.abbreviate_synopsis = mixin.abbreviate_synopsis();
 		}
-		if crate::picocli::command_line::Model::initializable(self.adjust_line_breaks_for_wide_c_j_k_characters, &mixin.adjust_line_breaks_for_wide_c_j_k_characters(), self.DEFAULT_ADJUST_CJK) {
+		if crate::picocli::command_line::Model::initializable(self.adjust_line_breaks_for_wide_c_j_k_characters, &mixin.adjust_line_breaks_for_wide_c_j_k_characters(), crate::picocli::command_line::DEFAULT_ADJUST_CJK) {
 			self.adjust_line_breaks_for_wide_c_j_k_characters = mixin.adjust_line_breaks_for_wide_c_j_k_characters();
 		}
-		if crate::picocli::command_line::Model::initializable(self.auto_width, &mixin.auto_width(), self.DEFAULT_USAGE_AUTO_WIDTH) {
+		if crate::picocli::command_line::Model::initializable(self.auto_width, &mixin.auto_width(), crate::picocli::command_line::DEFAULT_USAGE_AUTO_WIDTH) {
 			self.auto_width = mixin.auto_width();
 		}
-		if crate::picocli::command_line::Model::initializable(self.command_list_heading, &mixin.command_list_heading(), self.DEFAULT_COMMAND_LIST_HEADING) {
+		if crate::picocli::command_line::Model::initializable(self.command_list_heading, &mixin.command_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_COMMAND_LIST_HEADING) {
 			self.command_list_heading = mixin.command_list_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.custom_synopsis, &mixin.custom_synopsis(), self.DEFAULT_MULTI_LINE) {
+		if crate::picocli::command_line::Model::initializable(self.custom_synopsis, &mixin.custom_synopsis(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.custom_synopsis = mixin.custom_synopsis().clone();
 		}
-		if crate::picocli::command_line::Model::initializable(self.description, &mixin.description(), self.DEFAULT_MULTI_LINE) {
+		if crate::picocli::command_line::Model::initializable(self.description, &mixin.description(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.description = mixin.description().clone();
 		}
-		if crate::picocli::command_line::Model::initializable(self.description_heading, &mixin.description_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if crate::picocli::command_line::Model::initializable(self.description_heading, &mixin.description_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.description_heading = mixin.description_heading();
 		}
 		if crate::picocli::command_line::Model::initializable(self.exit_code_list, &mixin.exit_code_list(), &Collections::emptyMap()) && self.exit_code_list_strings == null {
 			self.exit_code_list = Collections::unmodifiableMap(LinkedHashMap::new(&mixin.exit_code_list()));
 		}
-		if crate::picocli::command_line::Model::initializable(self.exit_code_list_heading, &mixin.exit_code_list_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if crate::picocli::command_line::Model::initializable(self.exit_code_list_heading, &mixin.exit_code_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.exit_code_list_heading = mixin.exit_code_list_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.footer, &mixin.footer(), self.DEFAULT_MULTI_LINE) {
+		if crate::picocli::command_line::Model::initializable(self.footer, &mixin.footer(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.footer = mixin.footer().clone();
 		}
-		if crate::picocli::command_line::Model::initializable(self.footer_heading, &mixin.footer_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if crate::picocli::command_line::Model::initializable(self.footer_heading, &mixin.footer_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.footer_heading = mixin.footer_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.header, &mixin.header(), self.DEFAULT_MULTI_LINE) {
+		if crate::picocli::command_line::Model::initializable(self.header, &mixin.header(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.header = mixin.header().clone();
 		}
-		if crate::picocli::command_line::Model::initializable(self.header_heading, &mixin.header_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if crate::picocli::command_line::Model::initializable(self.header_heading, &mixin.header_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.header_heading = mixin.header_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.hidden, &mixin.hidden(), self.DEFAULT_HIDDEN) {
+		if crate::picocli::command_line::Model::initializable(self.hidden, &mixin.hidden(), crate::picocli::command_line::DEFAULT_HIDDEN) {
 			self.hidden = mixin.hidden();
 		}
-		if crate::picocli::command_line::Model::initializable(self.long_options_max_width, &mixin.long_options_max_width(), self.DEFAULT_USAGE_LONG_OPTIONS_WIDTH) {
+		if crate::picocli::command_line::Model::initializable(self.long_options_max_width, &mixin.long_options_max_width(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH) {
 			self.long_options_max_width = mixin.long_options_max_width();
 		}
 		if Messages::empty(self.messages) && Messages::resource_bundle_base_name(self.messages) == null {
 			self.messages(&Messages::copy(command_spec, &mixin.messages()));
 		}
-		if crate::picocli::command_line::Model::initializable(self.option_list_heading, &mixin.option_list_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if crate::picocli::command_line::Model::initializable(self.option_list_heading, &mixin.option_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.option_list_heading = mixin.option_list_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.parameter_list_heading, &mixin.parameter_list_heading(), self.DEFAULT_SINGLE_VALUE) {
+		if crate::picocli::command_line::Model::initializable(self.parameter_list_heading, &mixin.parameter_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.parameter_list_heading = mixin.parameter_list_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.required_option_marker, &mixin.required_option_marker(), self.DEFAULT_REQUIRED_OPTION_MARKER) {
+		if crate::picocli::command_line::Model::initializable(self.required_option_marker, &mixin.required_option_marker(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_REQUIRED_OPTION_MARKER) {
 			self.required_option_marker = mixin.required_option_marker();
 		}
-		if crate::picocli::command_line::Model::initializable(self.show_at_file_in_usage_help, &mixin.show_at_file_in_usage_help(), self.DEFAULT_SHOW_AT_FILE) {
+		if crate::picocli::command_line::Model::initializable(self.show_at_file_in_usage_help, &mixin.show_at_file_in_usage_help(), crate::picocli::command_line::DEFAULT_SHOW_AT_FILE) {
 			self.show_at_file_in_usage_help = mixin.show_at_file_in_usage_help();
 		}
-		if crate::picocli::command_line::Model::initializable(self.show_default_values, &mixin.show_default_values(), self.DEFAULT_SHOW_DEFAULT_VALUES) {
+		if crate::picocli::command_line::Model::initializable(self.show_default_values, &mixin.show_default_values(), crate::picocli::command_line::DEFAULT_SHOW_DEFAULT_VALUES) {
 			self.show_default_values = mixin.show_default_values();
 		}
-		if crate::picocli::command_line::Model::initializable(self.show_end_of_options_delimiter_in_usage_help, &mixin.show_end_of_options_delimiter_in_usage_help(), self.DEFAULT_SHOW_END_OF_OPTIONS) {
+		if crate::picocli::command_line::Model::initializable(self.show_end_of_options_delimiter_in_usage_help, &mixin.show_end_of_options_delimiter_in_usage_help(), crate::picocli::command_line::DEFAULT_SHOW_END_OF_OPTIONS) {
 			self.show_end_of_options_delimiter_in_usage_help = mixin.show_end_of_options_delimiter_in_usage_help();
 		}
-		if crate::picocli::command_line::Model::initializable(self.sort_options, &mixin.sort_options(), self.DEFAULT_SORT_OPTIONS) {
+		if crate::picocli::command_line::Model::initializable(self.sort_options, &mixin.sort_options(), crate::picocli::command_line::DEFAULT_SORT_OPTIONS) {
 			self.sort_options = mixin.sort_options();
 		}
-		if crate::picocli::command_line::Model::initializable(self.sort_synopsis, &mixin.sort_synopsis(), self.DEFAULT_SORT_SYNOPSIS) {
+		if crate::picocli::command_line::Model::initializable(self.sort_synopsis, &mixin.sort_synopsis(), crate::picocli::command_line::DEFAULT_SORT_SYNOPSIS) {
 			self.sort_synopsis = mixin.sort_synopsis();
 		}
-		if crate::picocli::command_line::Model::initializable(self.synopsis_heading, &mixin.synopsis_heading(), self.DEFAULT_SYNOPSIS_HEADING) {
+		if crate::picocli::command_line::Model::initializable(self.synopsis_heading, &mixin.synopsis_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_HEADING) {
 			self.synopsis_heading = mixin.synopsis_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.synopsis_subcommand_label, &mixin.synopsis_subcommand_label(), self.DEFAULT_SYNOPSIS_SUBCOMMANDS) {
+		if crate::picocli::command_line::Model::initializable(self.synopsis_subcommand_label, &mixin.synopsis_subcommand_label(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_SUBCOMMANDS) {
 			self.synopsis_subcommand_label = mixin.synopsis_subcommand_label();
 		}
-		if crate::picocli::command_line::Model::initializable(self.width, &mixin.width(), self.DEFAULT_USAGE_WIDTH) {
+		if crate::picocli::command_line::Model::initializable(self.width, &mixin.width(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_WIDTH) {
 			self.width = mixin.width();
 		}
 	}
@@ -9122,7 +9122,7 @@ impl ParserSpec {
 	/// Returns the String to use as the separator between options and option parameters. {@code "="} by default,
 	/// initialized from {@link Command#separator()} if defined.
 	pub fn separator(&self) -> java::lang::String {
-		return if (self.separator == null) { self.DEFAULT_SEPARATOR } else { self.separator };
+		return if (self.separator == null) { crate::picocli::command_line::ParserSpec::DEFAULT_SEPARATOR } else { self.separator };
 	}
 
 	/// @see CommandLine#isStopAtUnmatched()
@@ -9415,13 +9415,13 @@ impl ParserSpec {
 	}
 
 	fn init_separator(&mut self, value: &java::lang::String) {
-		if crate::picocli::command_line::Model::initializable(self.separator, value, self.DEFAULT_SEPARATOR) {
+		if crate::picocli::command_line::Model::initializable(self.separator, value, crate::picocli::command_line::ParserSpec::DEFAULT_SEPARATOR) {
 			self.separator = value;
 		}
 	}
 
 	fn update_separator(&mut self, value: &java::lang::String) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, self.DEFAULT_SEPARATOR)? {
+		if crate::picocli::command_line::Model::is_non_default(value, crate::picocli::command_line::ParserSpec::DEFAULT_SEPARATOR)? {
 			self.separator = value;
 		}
 	}
@@ -9594,7 +9594,7 @@ impl ArgSpec {
 		self_.has_initial_value = builder.hasInitialValue;
 		self_.initial_value_state = builder.initialValueState;
 		self_.annotated_element = builder.annotatedElement;
-		self_.default_value = if self_.NO_DEFAULT_VALUE.equals(builder.defaultValue) { null } else { builder.defaultValue };
+		self_.default_value = if crate::picocli::command_line::ArgSpec::NO_DEFAULT_VALUE.equals(builder.defaultValue) { null } else { builder.defaultValue };
 		self_.required = builder.required;
 		self_.originally_required = builder.originallyRequired;
 		self_.to_string = builder.toString;
@@ -9761,7 +9761,7 @@ impl ArgSpec {
 		let candidates: StringBuilder = StringBuilder::new();
 		let mut is_completion_candidates_used: bool = false;
 		for s in desc {
-			if s.contains(self.DESCRIPTION_VARIABLE_COMPLETION_CANDIDATES) {
+			if s.contains(crate::picocli::command_line::ArgSpec::DESCRIPTION_VARIABLE_COMPLETION_CANDIDATES) {
 				is_completion_candidates_used = true;
 				break;
 			}
@@ -9785,7 +9785,7 @@ impl ArgSpec {
 		let map_fallback_value_string: String = String::valueOf(self.map_fallback_value);
 		let result: [Option<String>; desc.length] = [None; desc.length];
 		for i in 0..desc.length {
-			result[i] = crate::picocli::command_line::CommandLine::format(&desc[i].replace(self.DESCRIPTION_VARIABLE_DEFAULT_VALUE, &default_value_string.replace("%", "%%")).replace(self.DESCRIPTION_VARIABLE_FALLBACK_VALUE, &fallback_value_string.replace("%", "%%")).replace(self.DESCRIPTION_VARIABLE_MAP_FALLBACK_VALUE, &map_fallback_value_string.replace("%", "%%")).replace(self.DESCRIPTION_VARIABLE_COMPLETION_CANDIDATES, &candidates.toString()));
+			result[i] = crate::picocli::command_line::CommandLine::format(&desc[i].replace(crate::picocli::command_line::ArgSpec::DESCRIPTION_VARIABLE_DEFAULT_VALUE, &default_value_string.replace("%", "%%")).replace(crate::picocli::command_line::ArgSpec::DESCRIPTION_VARIABLE_FALLBACK_VALUE, &fallback_value_string.replace("%", "%%")).replace(crate::picocli::command_line::ArgSpec::DESCRIPTION_VARIABLE_MAP_FALLBACK_VALUE, &map_fallback_value_string.replace("%", "%%")).replace(crate::picocli::command_line::ArgSpec::DESCRIPTION_VARIABLE_COMPLETION_CANDIDATES, &candidates.toString()));
 		}
 		return self.interpolate(result);
 	}
@@ -9896,7 +9896,7 @@ impl ArgSpec {
 	/// @since 4.6
 	pub fn map_fallback_value(&self) -> java::lang::String {
 		let result: String = self.interpolate(self.map_fallback_value);
-		return if self.NULL_VALUE.equals(result) { null } else { result };
+		return if crate::picocli::command_line::ArgSpec::NULL_VALUE.equals(result) { null } else { result };
 	}
 
 	/// Returns the default value to assign if this option or positional parameter was not specified on the command line, before splitting and type conversion.
@@ -10533,9 +10533,9 @@ impl<T> Builder {
 			scope: null,
 			scope_type: ScopeType::LOCAL,
 			annotated_element: null,
-			map_fallback_value: UNSPECIFIED,
-			original_default_value: UNSPECIFIED,
-			original_map_fallback_value: UNSPECIFIED,
+			map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+			original_default_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+			original_map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
 		};
 		self_
 	}
@@ -10576,9 +10576,9 @@ impl<T> Builder {
 			scope: null,
 			scope_type: ScopeType::LOCAL,
 			annotated_element: null,
-			map_fallback_value: UNSPECIFIED,
-			original_default_value: UNSPECIFIED,
-			original_map_fallback_value: UNSPECIFIED,
+			map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+			original_default_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+			original_map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
 		};
 
 		self_.user_object = original.userObject;
@@ -10655,9 +10655,9 @@ impl<T> Builder {
 			scope: null,
 			scope_type: ScopeType::LOCAL,
 			annotated_element: null,
-			map_fallback_value: UNSPECIFIED,
-			original_default_value: UNSPECIFIED,
-			original_map_fallback_value: UNSPECIFIED,
+			map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+			original_default_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+			original_map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
 		};
 
 		self_.annotatedElement = annotated_element;
@@ -10689,8 +10689,8 @@ impl<T> Builder {
 		self_.split_regex = option.split();
 		self_.split_regex_synopsis_label = option.split_synopsis_label();
 		self_.hidden = option.hidden();
-		self_.default_value = if NULL_VALUE.equals(&option.default_value()) { null } else { option.default_value() };
-		self_.map_fallback_value = if NULL_VALUE.equals(&option.map_fallback_value()) { null } else { option.map_fallback_value() };
+		self_.default_value = if crate::picocli::command_line::ArgSpec::NULL_VALUE.equals(&option.default_value()) { null } else { option.default_value() };
+		self_.map_fallback_value = if crate::picocli::command_line::ArgSpec::NULL_VALUE.equals(&option.map_fallback_value()) { null } else { option.map_fallback_value() };
 		self_.original_default_value = option.default_value();
 		self_.original_map_fallback_value = option.map_fallback_value();
 		self_.show_default_value = option.show_default_value();
@@ -10731,8 +10731,8 @@ impl<T> Builder {
 			self_.split_regex = parameters.split();
 			self_.split_regex_synopsis_label = parameters.split_synopsis_label();
 			self_.hidden = parameters.hidden();
-			self_.default_value = if NULL_VALUE.equals(&parameters.default_value()) { null } else { parameters.default_value() };
-			self_.map_fallback_value = if NULL_VALUE.equals(&parameters.map_fallback_value()) { null } else { parameters.map_fallback_value() };
+			self_.default_value = if crate::picocli::command_line::ArgSpec::NULL_VALUE.equals(&parameters.default_value()) { null } else { parameters.default_value() };
+			self_.map_fallback_value = if crate::picocli::command_line::ArgSpec::NULL_VALUE.equals(&parameters.map_fallback_value()) { null } else { parameters.map_fallback_value() };
 			self_.original_default_value = parameters.default_value();
 			self_.original_map_fallback_value = parameters.map_fallback_value();
 			self_.show_default_value = parameters.show_default_value();
@@ -11486,9 +11486,9 @@ impl Builder {
 			usage_help: false,
 			version_help: false,
 			negatable: false,
-			fallback_value: DEFAULT_FALLBACK_VALUE,
+			fallback_value: crate::picocli::command_line::OptionSpec::DEFAULT_FALLBACK_VALUE,
 			original_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-			order: DEFAULT_ORDER,
+			order: crate::picocli::command_line::OptionSpec::DEFAULT_ORDER,
 		};
 
 		self_.names = names;
@@ -11503,9 +11503,9 @@ impl Builder {
 			usage_help: false,
 			version_help: false,
 			negatable: false,
-			fallback_value: DEFAULT_FALLBACK_VALUE,
+			fallback_value: crate::picocli::command_line::OptionSpec::DEFAULT_FALLBACK_VALUE,
 			original_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-			order: DEFAULT_ORDER,
+			order: crate::picocli::command_line::OptionSpec::DEFAULT_ORDER,
 		};
 
 		self_.names = original.names;
@@ -11527,9 +11527,9 @@ impl Builder {
 			usage_help: false,
 			version_help: false,
 			negatable: false,
-			fallback_value: DEFAULT_FALLBACK_VALUE,
+			fallback_value: crate::picocli::command_line::OptionSpec::DEFAULT_FALLBACK_VALUE,
 			original_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-			order: DEFAULT_ORDER,
+			order: crate::picocli::command_line::OptionSpec::DEFAULT_ORDER,
 		};
 
 		let option: Option = member.get_annotation(java::lang::class_of::<Option>());
@@ -11538,7 +11538,7 @@ impl Builder {
 		self_.usage_help = option.usage_help();
 		self_.version_help = option.version_help();
 		self_.negatable = option.negatable();
-		self_.fallback_value = if NULL_VALUE.equals(&option.fallback_value()) { null } else { option.fallback_value() };
+		self_.fallback_value = if crate::picocli::command_line::ArgSpec::NULL_VALUE.equals(&option.fallback_value()) { null } else { option.fallback_value() };
 		self_.original_fallback_value = option.fallback_value();
 		self_.order = option.order();
 		self_
@@ -11928,8 +11928,8 @@ impl ArgGroupSpec {
 			spec_elements: null,
 		};
 
-		self_.heading = if self_.NO_HEADING.equals(builder.heading) { null } else { builder.heading };
-		self_.heading_key = if self_.NO_HEADING_KEY.equals(builder.headingKey) { null } else { builder.headingKey };
+		self_.heading = if crate::picocli::command_line::ArgGroupSpec::NO_HEADING.equals(builder.heading) { null } else { builder.heading };
+		self_.heading_key = if crate::picocli::command_line::ArgGroupSpec::NO_HEADING_KEY.equals(builder.headingKey) { null } else { builder.headingKey };
 		// non-validating groups cannot be exclusive: https://github.com/remkop/picocli/issues/810
 		self_.exclusive = builder.exclusive && builder.validate;
 		self_.multiplicity = builder.multiplicity;
@@ -12514,7 +12514,7 @@ impl ArgGroupSpec {
 				return GroupValidationResult::new(crate::picocli::command_line::GroupValidationResult::Type::FAILURE_ABSENT, MissingParameterException::new(command_line, &self.args(), "Error: Missing required argument(s): " + missing_elements));
 			}
 		}
-		return if present_count > 0 { crate::picocli::command_line::GroupValidationResult::SUCCESS_PRESENT } else { crate::picocli::command_line::GroupValidationResult::SUCCESS_ABSENT };
+		return if present_count > 0 { crate::picocli::command_line::SUCCESS_PRESENT } else { crate::picocli::command_line::SUCCESS_ABSENT };
 	}
 }
 
@@ -12552,7 +12552,7 @@ impl Builder {
 			exclusive: true,
 			multiplicity: null,
 			validate: true,
-			order: DEFAULT_ORDER,
+			order: crate::picocli::command_line::ArgGroupSpec::DEFAULT_ORDER,
 			args: null,
 			subgroups: null,
 			spec_elements: null,
@@ -12573,7 +12573,7 @@ impl Builder {
 			exclusive: true,
 			multiplicity: null,
 			validate: true,
-			order: DEFAULT_ORDER,
+			order: crate::picocli::command_line::ArgGroupSpec::DEFAULT_ORDER,
 			args: null,
 			subgroups: null,
 			spec_elements: null,
@@ -13136,7 +13136,7 @@ impl RuntimeTypeInfo {
 		if property_type.isArray() {
 			if CommandLine::is_optional(&property_type.getComponentType()) {
 				// #1108
-				return Err(InitializationException::new(&String::format(self.ERRORMSG, generic_type)));
+				return Err(InitializationException::new(&String::format(crate::picocli::command_line::RuntimeTypeInfo::ERRORMSG, generic_type)));
 			//List<Class<?>> result = new ArrayList<Class<?>>();
 			//result.add(propertyType.getComponentType());
 			//GenericArrayType genericComponentType = (GenericArrayType) genericType;
@@ -13205,7 +13205,7 @@ impl RuntimeTypeInfo {
 					continue;
 				}
 			}
-			return Err(InitializationException::new(&String::format(self.ERRORMSG, generic_type)));
+			return Err(InitializationException::new(&String::format(crate::picocli::command_line::RuntimeTypeInfo::ERRORMSG, generic_type)));
 		//                    // too convoluted generic type, giving up
 		//                    result.clear();
 		//                    result.addAll(Arrays.asList(String.class, String.class));
@@ -13829,11 +13829,11 @@ impl Messages {
 	}
 
 	fn create_bundle(base_name: &java::lang::String) -> java::util::ResourceBundle {
-		if self.load_bundles {
+		if crate::picocli::command_line::loadBundles {
 			crate::picocli::command_line::CommandLine::tracer().debug("Messages: Loading ResourceBundle[base=%s]...", base_name);
 			return ResourceBundle::getBundle(base_name);
 		} else {
-			crate::picocli::command_line::CommandLine::tracer().debug("Messages: Returning new dummy ResourceBundle", self.load_bundles);
+			crate::picocli::command_line::CommandLine::tracer().debug("Messages: Returning new dummy ResourceBundle", crate::picocli::command_line::loadBundles);
 			return Anon_2::new();
 		}
 	}
@@ -13898,7 +13898,7 @@ impl Messages {
 	/// @param loadBundles true if bundles should be loaded (default), false if bundles should not be loaded
 	pub fn set_load_bundles(load_bundles: bool) {
 		crate::picocli::command_line::CommandLine::tracer().debug("Messages: loadBundles was set to %s", load_bundles);
-		crate::picocli::command_line::Messages::loadBundles = load_bundles;
+		crate::picocli::command_line::loadBundles = load_bundles;
 	}
 
 	/// Returns a copy of the specified Messages object with the CommandSpec replaced by the specified one.
@@ -15914,7 +15914,7 @@ impl GroupMatchContainer {
 		if self.group() == null && self.matches.size() > 1 {
 			self.fail_group_multiplicity_exceeded(self.matches, command_line);
 		}
-		self.validation_result = if self.matches.isEmpty() { crate::picocli::command_line::GroupValidationResult::SUCCESS_ABSENT } else { crate::picocli::command_line::GroupValidationResult::SUCCESS_PRESENT };
+		self.validation_result = if self.matches.isEmpty() { crate::picocli::command_line::SUCCESS_ABSENT } else { crate::picocli::command_line::SUCCESS_PRESENT };
 		for missing in self.unmatched_subgroups {
 			// error is 1+ occurrence is required, unless all required options have a default
 			if missing.validate() && !self.is_group_effectively_optional(missing) {
@@ -16250,7 +16250,7 @@ impl GroupMatch {
 
 	fn validate(&mut self, command_line: &crate::picocli::command_line::CommandLine) /* thrown(picocli.CommandLine.PicocliException) */ {
 		// we matched _something_ or this object would not exist...
-		self.validation_result = crate::picocli::command_line::GroupValidationResult::SUCCESS_PRESENT;
+		self.validation_result = crate::picocli::command_line::SUCCESS_PRESENT;
 		if self.group() != null && !self.group().validate() {
 			return;
 		}
@@ -16972,7 +16972,7 @@ impl Interpreter {
 		let from_provider: String = if default_value_provider == null { null } else { default_value_provider.default_value(arg)? };
 		let mut default_value: String = if from_provider == null { arg.default_value() } else { arg.interpolate(from_provider) };
 		let provider: String = if default_value_provider == null { "" } else { (" from " + default_value_provider.toString()) };
-		let display_default_val: String = if arg.echo() { default_value } else { self.MASKED_VALUE };
+		let display_default_val: String = if arg.echo() { default_value } else { crate::picocli::command_line::Interpreter::MASKED_VALUE };
 		let tracer: Tracer = CommandLine::tracer();
 		if default_value != null && !crate::picocli::command_line::ArgSpec::NULL_VALUE.equals(default_value) {
 			if tracer.is_debug() {
@@ -17620,7 +17620,7 @@ impl Interpreter {
 		if arg_spec.type_info().is_optional() {
 			new_value = crate::picocli::command_line::CommandLine::get_optional_of_nullable(new_value)?;
 		}
-		let display_val: String = if !arg_spec.interactive() || arg_spec.echo() { String::valueOf(new_value) } else { self.MASKED_VALUE };
+		let display_val: String = if !arg_spec.interactive() || arg_spec.echo() { String::valueOf(new_value) } else { crate::picocli::command_line::Interpreter::MASKED_VALUE };
 		if tracer.is_info() {
 			tracer.info(trace_message, &arg_spec.to_string(), &String::valueOf(old_value), display_val, arg_description, &arg_spec.scope_string()?);
 		}
@@ -17729,7 +17729,7 @@ impl Interpreter {
 			let raw_map_value: String = if key_value.length == 1 { arg_spec.map_fallback_value() } else { key_value[1] };
 			let map_value: Object = self.try_convert(arg_spec, index, value_converter, raw_map_value, 1)?;
 			result.put(map_key, map_value);
-			let display_val: String = if !arg_spec.interactive() || arg_spec.echo() { String::valueOf(map_value) } else { self.MASKED_VALUE };
+			let display_val: String = if !arg_spec.interactive() || arg_spec.echo() { String::valueOf(map_value) } else { crate::picocli::command_line::Interpreter::MASKED_VALUE };
 			if tracer.is_info() {
 				tracer.info("Putting [%s : %s] in %s<%s, %s> %s for %s on %s", &String::valueOf(map_key), display_val, &result.getClass().getSimpleName(), &classes[0].getSimpleName(), &classes[1].getSimpleName(), &arg_spec.to_string(), arg_description, &arg_spec.scope_string()?);
 			}
@@ -18014,7 +18014,7 @@ impl Interpreter {
 			let strongly_typed_value: Object = self.try_convert(arg_spec, index, converter, value, 0)?;
 			result.add(strongly_typed_value);
 			if crate::picocli::command_line::CommandLine::tracer().is_info() {
-				let display_val: String = if !arg_spec.interactive() || arg_spec.echo() { String::valueOf(strongly_typed_value) } else { self.MASKED_VALUE };
+				let display_val: String = if !arg_spec.interactive() || arg_spec.echo() { String::valueOf(strongly_typed_value) } else { crate::picocli::command_line::Interpreter::MASKED_VALUE };
 				crate::picocli::command_line::CommandLine::tracer().info("Adding [%s] to %s for %s on %s", display_val, &arg_spec.to_string(), arg_description, &arg_spec.scope_string()?);
 			}
 			self.parse_result_builder.add_string_value(arg_spec, value);
@@ -18408,7 +18408,7 @@ impl PositionalParametersSorter {
 	}
 
 	fn index(&self, arg: &crate::picocli::command_line::ArgSpec) -> crate::picocli::command_line::Range {
-		return if arg.is_option() { self.OPTION_INDEX } else { (arg as PositionalParamSpec).index() };
+		return if arg.is_option() { crate::picocli::command_line::OPTION_INDEX } else { (arg as PositionalParamSpec).index() };
 	}
 }
 
@@ -18430,10 +18430,10 @@ impl BuiltIn {
 
 	fn handle(e: &java::lang::Exception, fqcn: &java::lang::String) {
 		let tracer: Tracer = CommandLine::tracer();
-		if !self.traced.contains(fqcn) {
+		if !crate::picocli::command_line::traced.contains(fqcn) {
 			tracer.debug("Could not register converter for %s: %s", fqcn, &e.toString());
 		}
-		self.traced.add(fqcn);
+		crate::picocli::command_line::traced.add(fqcn);
 	}
 
 	fn excluded(fqcn: &java::lang::String) -> bool {
@@ -19961,7 +19961,7 @@ impl Help {
 
 	/// @deprecated Use {@link #join(Ansi, int, boolean, String[], StringBuilder, Object...)}  instead
 	pub fn join(ansi: &Ansi, usage_help_width: i32, values: &[java::lang::String], sb: &java::lang::StringBuilder, params: &[java::lang::Object]) -> java::lang::StringBuilder {
-		return crate::picocli::command_line::Help::join(ansi, usage_help_width, crate::picocli::command_line::UsageMessageSpec::DEFAULT_ADJUST_CJK, values, sb, params);
+		return crate::picocli::command_line::Help::join(ansi, usage_help_width, crate::picocli::command_line::DEFAULT_ADJUST_CJK, values, sb, params);
 	}
 
 	/// Formats each of the specified values and appends it to the specified StringBuilder.
@@ -20174,7 +20174,7 @@ impl Help {
 			let header: String = if !crate::picocli::command_line::CommandLine::empty(&usage.header()) { usage.header()[0] } else { (if !crate::picocli::command_line::CommandLine::empty(&usage.description()) { usage.description()[0] } else { "" }) };
 			let lines: [Text; _] = self.color_scheme().text(&crate::picocli::command_line::CommandLine::format(header)).split_lines();
 			for i in 0..lines.length {
-				text_table.add_row_values(if i == 0 { help.command_names_text(", ") } else { crate::picocli::command_line::Ansi::EMPTY_TEXT }, lines[i])?;
+				text_table.add_row_values(if i == 0 { help.command_names_text(", ") } else { crate::picocli::command_line::EMPTY_TEXT }, lines[i])?;
 			}
 		}
 		return text_table.to_string();
@@ -20377,7 +20377,7 @@ impl Help {
 	}
 
 	fn add_trailing_default_line(result: &java::util::List, arg: &crate::picocli::command_line::ArgSpec, scheme: &crate::picocli::command_line::ColorScheme) {
-		let EMPTY: Text = crate::picocli::command_line::Ansi::EMPTY_TEXT;
+		let EMPTY: Text = crate::picocli::command_line::EMPTY_TEXT;
 		result.add(&[EMPTY, EMPTY, EMPTY, EMPTY, scheme.ansi().Text::new("  Default: " + arg.default_value_string(true), scheme)]);
 	}
 
@@ -20389,7 +20389,7 @@ impl Help {
 				// don't show the default value twice
 				show_default[0] = false;
 			} else {
-				result = [crate::picocli::command_line::Ansi::EMPTY_TEXT];
+				result = [crate::picocli::command_line::EMPTY_TEXT];
 			}
 		}
 		return result;
@@ -20503,7 +20503,7 @@ impl DefaultOptionRenderer {
 	}
 
 	fn render_description_lines(&self, option: &crate::picocli::command_line::OptionSpec, scheme: &crate::picocli::command_line::ColorScheme, required_option: &java::lang::String, short_option: &java::lang::String, long_option_text: &crate::picocli::command_line::Text) -> &[&[crate::picocli::command_line::Text]] {
-		let EMPTY: Text = crate::picocli::command_line::Ansi::EMPTY_TEXT;
+		let EMPTY: Text = crate::picocli::command_line::EMPTY_TEXT;
 		let show_default: [bool; _] = [option.internal_show_default_value(self.show_default_values)?];
 		let result: List = ArrayList::new();
 		let description: [String; _] = option.description();
@@ -20599,7 +20599,7 @@ impl DefaultParameterRenderer {
 	pub fn render(&self, param: &crate::picocli::command_line::PositionalParamSpec, param_label_renderer: &crate::picocli::command_line::IParamLabelRenderer, scheme: &crate::picocli::command_line::ColorScheme) -> &[&[crate::picocli::command_line::Text]] {
 		let label: Text = param_label_renderer.render_parameter_label(param, &scheme.ansi(), scheme.parameterStyles);
 		let required_parameter: Text = scheme.parameter_text(if param.arity().min > 0 { self.required_marker } else { "" });
-		let EMPTY: Text = crate::picocli::command_line::Ansi::EMPTY_TEXT;
+		let EMPTY: Text = crate::picocli::command_line::EMPTY_TEXT;
 		let show_default: [bool; _] = [param.internal_show_default_value(self.show_default_values)?];
 		let result: List = ArrayList::new();
 		let description: [String; _] = param.description();
@@ -21173,12 +21173,12 @@ impl TextTable {
 		let cells: [[Option<Text>; _]; num_columns] = [[None; _]; num_columns];
 		let mut max_rows: i32 = 0;
 		for col in 0..num_columns {
-			cells[col] = if values[col] == null { [crate::picocli::command_line::Ansi::EMPTY_TEXT] } else { self.color_scheme.text(values[col]).split_lines() };
+			cells[col] = if values[col] == null { [crate::picocli::command_line::EMPTY_TEXT] } else { self.color_scheme.text(values[col]).split_lines() };
 			max_rows = Math::max(max_rows, cells[col].length);
 		}
 		let row_values: [Option<Text>; num_columns] = [None; num_columns];
 		for row in 0..max_rows {
-			Arrays::fill(row_values, crate::picocli::command_line::Ansi::EMPTY_TEXT);
+			Arrays::fill(row_values, crate::picocli::command_line::EMPTY_TEXT);
 			for col in 0..num_columns {
 				if row < cells[col].length {
 					row_values[col] = cells[col][row];
@@ -21212,21 +21212,21 @@ impl TextTable {
 	}
 
 	fn unindent(&mut self, values: &[crate::picocli::command_line::Text]) -> i32 {
-		if self.columns.length <= self.LONG_OPTION_COLUMN {
+		if self.columns.length <= crate::picocli::command_line::TextTable::LONG_OPTION_COLUMN {
 			return 0;
 		}
-		let old_indent: i32 = self.columns[self.LONG_OPTION_COLUMN].indent;
-		if "=".equals(&values[self.OPTION_SEPARATOR_COLUMN].to_string()) {
-			self.columns[self.LONG_OPTION_COLUMN].indent = 0;
+		let old_indent: i32 = self.columns[crate::picocli::command_line::TextTable::LONG_OPTION_COLUMN].indent;
+		if "=".equals(&values[crate::picocli::command_line::TextTable::OPTION_SEPARATOR_COLUMN].to_string()) {
+			self.columns[crate::picocli::command_line::TextTable::LONG_OPTION_COLUMN].indent = 0;
 		}
 		return old_indent;
 	}
 
 	fn reindent(&mut self, old_indent: i32) {
-		if self.columns.length <= self.LONG_OPTION_COLUMN {
+		if self.columns.length <= crate::picocli::command_line::TextTable::LONG_OPTION_COLUMN {
 			return;
 		}
-		self.columns[self.LONG_OPTION_COLUMN].indent = old_indent;
+		self.columns[crate::picocli::command_line::TextTable::LONG_OPTION_COLUMN].indent = old_indent;
 	}
 
 	/// Writes the specified value into the cell at the specified row and column and returns the last row and
@@ -21631,7 +21631,7 @@ impl ColorScheme {
 		if self.markup_map == null {
 			return Style::reset;
 		}
-		return if self.markup_map.containsKey("reset") { self.markup_map.get("reset") } else { self.EMPTY_STYLE };
+		return if self.markup_map.containsKey("reset") { self.markup_map.get("reset") } else { crate::picocli::command_line::EMPTY_STYLE };
 	}
 
 	pub fn equals(&self, obj: &java::lang::Object) -> bool {

@@ -7,14 +7,14 @@ pub struct RustVisibility {
 
 impl RustVisibility {
 	pub fn r#pub(is_public: bool) -> crate::java2rust::rust_visibility::RustVisibility {
-		return if is_public { self.PUB } else { self.INFERRED };
+		return if is_public { crate::java2rust::rust_visibility::PUB } else { crate::java2rust::rust_visibility::INFERRED };
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
-		if self == self.INFERRED {
+		if self == crate::java2rust::rust_visibility::INFERRED {
 			return "";
 		}
-		if self == self.PUB {
+		if self == crate::java2rust::rust_visibility::PUB {
 			return "pub ";
 		}
 		return "pub(in %s) ".formatted(self.r#in);

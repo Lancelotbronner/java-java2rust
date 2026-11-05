@@ -38,7 +38,7 @@ impl Providers {
 	}
 
 	pub fn provider(input: &java::io::InputStream) -> crate::com::github::javaparser::provider::Provider {
-		return crate::com::github::javaparser::providers::Providers::provider(input, self.UTF8);
+		return crate::com::github::javaparser::providers::Providers::provider(input, crate::com::github::javaparser::providers::UTF8);
 	}
 
 	pub fn provider(file: &java::io::File, encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::provider::Provider {
@@ -46,7 +46,7 @@ impl Providers {
 	}
 
 	pub fn provider(file: &java::io::File) -> crate::com::github::javaparser::provider::Provider {
-		return crate::com::github::javaparser::providers::Providers::provider(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(file)?, self.UTF8);
+		return crate::com::github::javaparser::providers::Providers::provider(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(file)?, crate::com::github::javaparser::providers::UTF8);
 	}
 
 	pub fn provider(path: &java::nio::file::Path, encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::provider::Provider {
@@ -54,7 +54,7 @@ impl Providers {
 	}
 
 	pub fn provider(path: &java::nio::file::Path) -> crate::com::github::javaparser::provider::Provider {
-		return crate::com::github::javaparser::providers::Providers::provider(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(path)?, self.UTF8)?;
+		return crate::com::github::javaparser::providers::Providers::provider(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(path)?, crate::com::github::javaparser::providers::UTF8)?;
 	}
 
 	pub fn provider(source: &java::lang::String) -> crate::com::github::javaparser::provider::Provider {
@@ -81,7 +81,7 @@ impl Providers {
 	/// Provide a Provider from the resource found in the current class loader with UTF-8 encoding.<br> As resource is
 	/// accessed through a class loader, a leading "/" is not allowed in pathToResource
 	pub fn resource_provider(path_to_resource: &java::lang::String) -> crate::com::github::javaparser::provider::Provider {
-		return crate::com::github::javaparser::providers::Providers::resource_provider(path_to_resource, self.UTF8)?;
+		return crate::com::github::javaparser::providers::Providers::resource_provider(path_to_resource, crate::com::github::javaparser::providers::UTF8)?;
 	}
 }
 

@@ -60,14 +60,14 @@ impl LexicalPreservingPrinter {
 	/// @return The same CompilationUnit with lexical preservation enabled
 	pub fn setup<N>(node: N) -> N {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(node)?;
-		if self.observer == null {
-			self.observer = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::create_observer();
+		if crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::observer == null {
+			crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::observer = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::create_observer();
 		}
 		node.get_token_range().ifPresent(|r| {
 			crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::store_initial_text(node);
 			// Setup observer
-			if !node.is_registered(self.observer) {
-				node.register_for_subtree(self.observer)?;
+			if !node.is_registered(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::observer) {
+				node.register_for_subtree(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::observer)?;
 			}
 		});
 		return node;
@@ -77,7 +77,7 @@ impl LexicalPreservingPrinter {
 	     * Returns true if the lexical preserving printer is initialized on the node
 	     */
 	pub fn is_available_on(node: &crate::com::github::javaparser::ast::node::Node) -> bool {
-		return node.contains_data(self.NODE_TEXT_DATA);
+		return node.contains_data(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::NODE_TEXT_DATA);
 	}
 
 	//
@@ -137,7 +137,7 @@ impl LexicalPreservingPrinter {
 			elements.add(Pair::new(&token.get_range().get(), TokenTextElement::new(token)));
 		}
 		elements.sort(&java::util::Comparator::comparing(|e| e.a.begin));
-		node.set_data(self.NODE_TEXT_DATA, NodeText::new(&elements.stream().map(|p| p.b).collect(&java::util::stream::Collectors::toList())));
+		node.set_data(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::NODE_TEXT_DATA, NodeText::new(&elements.stream().map(|p| p.b).collect(&java::util::stream::Collectors::toList())));
 	}
 
 	//
@@ -270,12 +270,12 @@ impl LexicalPreservingPrinter {
 
 	// Visible for testing
 	fn get_or_create_node_text(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
-		if !node.contains_data(self.NODE_TEXT_DATA) {
+		if !node.contains_data(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::NODE_TEXT_DATA) {
 			let node_text: NodeText = NodeText::new();
-			node.set_data(self.NODE_TEXT_DATA, node_text);
+			node.set_data(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::NODE_TEXT_DATA, node_text);
 			crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::pretty_printing_text_node(node, node_text)?;
 		}
-		return node.get_data(self.NODE_TEXT_DATA)?;
+		return node.get_data(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::NODE_TEXT_DATA)?;
 	}
 
 	// Visible for testing
@@ -302,7 +302,7 @@ impl LexicalPreservingPrinter {
 	// Helper methods
 	//
 	fn is_returning_optional_node_list(m: &java::lang::reflect::Method) -> bool {
-		if !m.getReturnType().getCanonicalName().equals(self.JAVA_UTIL_OPTIONAL) {
+		if !m.getReturnType().getCanonicalName().equals(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::JAVA_UTIL_OPTIONAL) {
 			return false;
 		}
 		if !(java::lang::instance_of::<ParameterizedType>(m.getGenericReturnType())) {
@@ -310,13 +310,13 @@ impl LexicalPreservingPrinter {
 		}
 		let parameterized_type: ParameterizedType = m.getGenericReturnType() as ParameterizedType;
 		let optional_argument: Type = parameterized_type.getActualTypeArguments()[0];
-		return (optional_argument.getTypeName().startsWith(self.JAVAPARSER_AST_NODELIST));
+		return (optional_argument.getTypeName().startsWith(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::JAVAPARSER_AST_NODELIST));
 	}
 
 	fn find_node_list_name(node_list: &crate::com::github::javaparser::ast::node_list::NodeList) -> ObservableProperty {
 		let parent: Node = node_list.get_parent_node_for_children();
 		for m in parent.getClass().getMethods() {
-			if m.getParameterCount() == 0 && m.getReturnType().getCanonicalName().equals(self.JAVAPARSER_AST_NODELIST) {
+			if m.getParameterCount() == 0 && m.getReturnType().getCanonicalName().equals(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::JAVAPARSER_AST_NODELIST) {
 				let r0 = 'try0: {
 					let raw: Object = m.invoke(parent);
 					if !(java::lang::instance_of::<NodeList>(raw)) {
@@ -401,7 +401,7 @@ impl Observer {
 				let token_owner_text: NodeText = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(token_owner)?;
 				if token_owner_text != null {
 					// Regenerate the token owner's NodeText instead of the observed node
-					LEXICAL_DIFFERENCE_CALCULATOR.calculate_property_change(token_owner_text, token_owner, property, old_value, new_value)?;
+					crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LEXICAL_DIFFERENCE_CALCULATOR.calculate_property_change(token_owner_text, token_owner, property, old_value, new_value)?;
 					// Early exit - we've handled the change
 					return;
 				}
@@ -493,7 +493,7 @@ impl Observer {
 		if node_text == null {
 			return Err(NullPointerException::new(&observed_node.getClass().getSimpleName()));
 		}
-		LEXICAL_DIFFERENCE_CALCULATOR.calculate_property_change(node_text, observed_node, property, old_value, new_value)?;
+		crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LEXICAL_DIFFERENCE_CALCULATOR.calculate_property_change(node_text, observed_node, property, old_value, new_value)?;
 	}
 
 	fn is_complete_line(&self, elements: &java::util::List, index: i32) -> bool {
@@ -768,9 +768,9 @@ impl Observer {
 		let node_text: NodeText = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(&changed_list.get_parent_node_for_children())?;
 		/* final */ let mut difference_elements: List;
 		if r#type == AstObserver::ListChangeType::REMOVAL {
-			difference_elements = LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_removal_difference(&crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index)?;
+			difference_elements = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_removal_difference(&crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index)?;
 		} else if r#type == AstObserver::ListChangeType::ADDITION {
-			difference_elements = LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_addition_difference(&crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index, node_added_or_removed)?;
+			difference_elements = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_addition_difference(&crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index, node_added_or_removed)?;
 		} else {
 			return Err(UnsupportedOperationException::new("Unknown change type: " + r#type));
 		}
@@ -780,7 +780,7 @@ impl Observer {
 
 	pub fn concrete_list_replacement(&self, changed_list: &crate::com::github::javaparser::ast::node_list::NodeList, index: i32, old_value: &crate::com::github::javaparser::ast::node::Node, new_value: &crate::com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
 		let node_text: NodeText = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(&changed_list.get_parent_node_for_children())?;
-		let difference_elements: List = LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_replacement_difference(&crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index, new_value)?;
+		let difference_elements: List = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_replacement_difference(&crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index, new_value)?;
 		let difference: Difference = Difference::new(difference_elements, node_text, &changed_list.get_parent_node_for_children());
 		difference.apply()?;
 	}

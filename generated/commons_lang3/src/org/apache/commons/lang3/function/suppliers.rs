@@ -21,7 +21,7 @@ impl Suppliers {
 	/// @return The NUL singleton.
 	/// @since 3.14.0
 	pub fn nul<T>() -> java::util::function::Supplier {
-		return self.NUL;
+		return crate::org::apache::commons::lang3::function::suppliers::NUL;
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::function::suppliers::Suppliers {

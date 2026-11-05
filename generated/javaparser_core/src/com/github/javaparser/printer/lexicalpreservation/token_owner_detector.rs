@@ -38,7 +38,7 @@ impl TokenOwnerDetector {
 			return Err(IllegalArgumentException::new("node cannot be null"));
 		}
 		// Try each strategy in order
-		for strategy in self.STRATEGIES {
+		for strategy in crate::com::github::javaparser::printer::lexicalpreservation::token_owner_detector::STRATEGIES {
 			let owner: Optional = strategy.detect(node);
 			if owner.isPresent() && owner.get() != node {
 				return owner.get();

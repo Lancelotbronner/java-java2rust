@@ -91,7 +91,7 @@ impl SystemUtils {
 	/// @return the host name. Will be {@code null} if the environment variable is not defined.
 	/// @since 3.6
 	pub fn get_host_name() -> java::lang::String {
-		return if self.IS_OS_WINDOWS { System::getenv("COMPUTERNAME") } else { System::getenv("HOSTNAME") };
+		return if crate::org::apache::commons::lang3::system_utils::IS_OS_WINDOWS { System::getenv("COMPUTERNAME") } else { System::getenv("HOSTNAME") };
 	}
 
 	/// Gets the current Java home directory as a {@link File}.
@@ -137,7 +137,7 @@ impl SystemUtils {
 	/// @param versionPrefix the prefix for the Java version.
 	/// @return true if matches, or false if not or can't determine.
 	fn get_java_version_matches(version_prefix: &java::lang::String) -> bool {
-		return crate::org::apache::commons::lang3::system_utils::SystemUtils::is_java_version_match(self.JAVA_SPECIFICATION_VERSION, version_prefix);
+		return crate::org::apache::commons::lang3::system_utils::SystemUtils::is_java_version_match(crate::org::apache::commons::lang3::system_utils::JAVA_SPECIFICATION_VERSION, version_prefix);
 	}
 
 	/// Tests if the operating system matches the given name prefix and version prefix.
@@ -151,7 +151,7 @@ impl SystemUtils {
 	/// @param osVersionPrefix the prefix for the version.
 	/// @return true if matches, or false if not or can't determine.
 	fn get_os_matches(os_name_prefix: &java::lang::String, os_version_prefix: &java::lang::String) -> bool {
-		return crate::org::apache::commons::lang3::system_utils::SystemUtils::is_os_match(self.OS_NAME, self.OS_VERSION, os_name_prefix, os_version_prefix);
+		return crate::org::apache::commons::lang3::system_utils::SystemUtils::is_os_match(crate::org::apache::commons::lang3::system_utils::OS_NAME, crate::org::apache::commons::lang3::system_utils::OS_VERSION, os_name_prefix, os_version_prefix);
 	}
 
 	/// Tests if the operating system matches the given string with a case-insensitive comparison.
@@ -164,7 +164,7 @@ impl SystemUtils {
 	/// @param osNamePrefix the prefix for the OS name.
 	/// @return true if matches, or false if not or can't determine.
 	fn get_os_name_matches(os_name_prefix: &java::lang::String) -> bool {
-		return crate::org::apache::commons::lang3::system_utils::SystemUtils::is_os_name_match(self.OS_NAME, os_name_prefix);
+		return crate::org::apache::commons::lang3::system_utils::SystemUtils::is_os_name_match(crate::org::apache::commons::lang3::system_utils::OS_NAME, os_name_prefix);
 	}
 
 	/// Gets the current user directory as a {@link File}.
@@ -252,7 +252,7 @@ impl SystemUtils {
 	/// @since Java 1.4
 	/// @deprecated Deprecated without replacement.
 	pub fn is_java_awt_headless() -> bool {
-		return Boolean::TRUE.toString().equals(self.JAVA_AWT_HEADLESS);
+		return Boolean::TRUE.toString().equals(crate::org::apache::commons::lang3::system_utils::JAVA_AWT_HEADLESS);
 	}
 
 	/// Tests whether the Java version is at least the requested version.
@@ -262,7 +262,7 @@ impl SystemUtils {
 	/// @param requiredVersion the required version, for example 1.31f.
 	/// @return {@code true} if the actual version is equal or greater than the required version.
 	pub fn is_java_version_at_least(required_version: &JavaVersion) -> bool {
-		return self.JAVA_SPECIFICATION_VERSION_AS_ENUM != null && self.JAVA_SPECIFICATION_VERSION_AS_ENUM.at_least(required_version);
+		return crate::org::apache::commons::lang3::system_utils::JAVA_SPECIFICATION_VERSION_AS_ENUM != null && crate::org::apache::commons::lang3::system_utils::JAVA_SPECIFICATION_VERSION_AS_ENUM.at_least(required_version);
 	}
 
 	/// Tests whether the Java version is at most the requested version.
@@ -273,7 +273,7 @@ impl SystemUtils {
 	/// @return {@code true} if the actual version is equal or less than the required version.
 	/// @since 3.9
 	pub fn is_java_version_at_most(required_version: &JavaVersion) -> bool {
-		return self.JAVA_SPECIFICATION_VERSION_AS_ENUM != null && self.JAVA_SPECIFICATION_VERSION_AS_ENUM.at_most(required_version);
+		return crate::org::apache::commons::lang3::system_utils::JAVA_SPECIFICATION_VERSION_AS_ENUM != null && crate::org::apache::commons::lang3::system_utils::JAVA_SPECIFICATION_VERSION_AS_ENUM.at_most(required_version);
 	}
 
 	/// Tests whether the Java version matches.
@@ -317,7 +317,7 @@ impl SystemUtils {
 		if os_name == null {
 			return false;
 		}
-		return crate::org::apache::commons::lang3::strings::Strings::CI.starts_with(os_name, os_name_prefix);
+		return crate::org::apache::commons::lang3::strings::CI.starts_with(os_name, os_name_prefix);
 	}
 
 	/// Tests whether the operating system version matches.
@@ -387,7 +387,7 @@ pub static JAVA_SPECIFICATION_VENDOR: java::lang::String = SystemProperties::get
 
 pub static JAVA_SPECIFICATION_VERSION: java::lang::String = SystemProperties::get_java_specification_version();
 
-static JAVA_SPECIFICATION_VERSION_AS_ENUM: JavaVersion = JavaVersion::get(JAVA_SPECIFICATION_VERSION);
+static JAVA_SPECIFICATION_VERSION_AS_ENUM: JavaVersion = JavaVersion::get(crate::org::apache::commons::lang3::system_utils::JAVA_SPECIFICATION_VERSION);
 
 pub static JAVA_UTIL_PREFS_PREFERENCES_FACTORY: java::lang::String = SystemProperties::get_java_util_prefs_preferences_factory();
 
@@ -489,7 +489,7 @@ pub static IS_JAVA_26: bool = crate::org::apache::commons::lang3::system_utils::
 
 pub static IS_OS_AIX: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("AIX");
 
-pub static IS_OS_ANDROID: bool = crate::org::apache::commons::lang3::strings::Strings::CS.contains(&SystemProperties::get_java_vendor(), "Android");
+pub static IS_OS_ANDROID: bool = crate::org::apache::commons::lang3::strings::CS.contains(&SystemProperties::get_java_vendor(), "Android");
 
 pub static IS_OS_HP_UX: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("HP-UX");
 
@@ -559,37 +559,37 @@ pub static IS_OS_SOLARIS: bool = crate::org::apache::commons::lang3::system_util
 
 pub static IS_OS_SUN_OS: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("SunOS");
 
-pub static IS_OS_UNIX: bool = IS_OS_AIX || IS_OS_HP_UX || IS_OS_IRIX || IS_OS_LINUX || IS_OS_MAC_OSX || IS_OS_SOLARIS || IS_OS_SUN_OS || IS_OS_FREE_BSD || IS_OS_OPEN_BSD || IS_OS_NET_BSD;
+pub static IS_OS_UNIX: bool = crate::org::apache::commons::lang3::system_utils::IS_OS_AIX || crate::org::apache::commons::lang3::system_utils::IS_OS_HP_UX || crate::org::apache::commons::lang3::system_utils::IS_OS_IRIX || crate::org::apache::commons::lang3::system_utils::IS_OS_LINUX || crate::org::apache::commons::lang3::system_utils::IS_OS_MAC_OSX || crate::org::apache::commons::lang3::system_utils::IS_OS_SOLARIS || crate::org::apache::commons::lang3::system_utils::IS_OS_SUN_OS || crate::org::apache::commons::lang3::system_utils::IS_OS_FREE_BSD || crate::org::apache::commons::lang3::system_utils::IS_OS_OPEN_BSD || crate::org::apache::commons::lang3::system_utils::IS_OS_NET_BSD;
 
-pub static IS_OS_WINDOWS: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX);
+pub static IS_OS_WINDOWS: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX);
 
-pub static IS_OS_WINDOWS_2000: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 2000");
+pub static IS_OS_WINDOWS_2000: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " 2000");
 
-pub static IS_OS_WINDOWS_2003: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 2003");
+pub static IS_OS_WINDOWS_2003: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " 2003");
 
-pub static IS_OS_WINDOWS_2008: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " Server 2008");
+pub static IS_OS_WINDOWS_2008: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " Server 2008");
 
-pub static IS_OS_WINDOWS_2012: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " Server 2012");
+pub static IS_OS_WINDOWS_2012: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " Server 2012");
 
-pub static IS_OS_WINDOWS_95: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 95");
+pub static IS_OS_WINDOWS_95: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " 95");
 
-pub static IS_OS_WINDOWS_98: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 98");
+pub static IS_OS_WINDOWS_98: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " 98");
 
-pub static IS_OS_WINDOWS_ME: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " Me");
+pub static IS_OS_WINDOWS_ME: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " Me");
 
-pub static IS_OS_WINDOWS_NT: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " NT");
+pub static IS_OS_WINDOWS_NT: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " NT");
 
-pub static IS_OS_WINDOWS_XP: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " XP");
+pub static IS_OS_WINDOWS_XP: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " XP");
 
-pub static IS_OS_WINDOWS_VISTA: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " Vista");
+pub static IS_OS_WINDOWS_VISTA: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " Vista");
 
-pub static IS_OS_WINDOWS_7: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 7");
+pub static IS_OS_WINDOWS_7: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " 7");
 
-pub static IS_OS_WINDOWS_8: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 8");
+pub static IS_OS_WINDOWS_8: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " 8");
 
-pub static IS_OS_WINDOWS_10: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 10");
+pub static IS_OS_WINDOWS_10: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " 10");
 
-pub static IS_OS_WINDOWS_11: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(OS_NAME_WINDOWS_PREFIX + " 11");
+pub static IS_OS_WINDOWS_11: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches(crate::org::apache::commons::lang3::system_utils::SystemUtils::OS_NAME_WINDOWS_PREFIX + " 11");
 
 pub static IS_OS_ZOS: bool = crate::org::apache::commons::lang3::system_utils::SystemUtils::get_os_name_matches("z/OS");
 

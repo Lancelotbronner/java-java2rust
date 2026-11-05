@@ -269,7 +269,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		while !patterns_to_check.isEmpty() {
 			let pattern_to_check: ComponentPatternExpr = patterns_to_check.remove();
 			if pattern_to_check.is_type_pattern_expr() {
-				if !pattern_to_check.as_type_pattern_expr()?.get_name_as_string().equals(UNNAMED_PLACEHOLDER) {
+				if !pattern_to_check.as_type_pattern_expr()?.get_name_as_string().equals(javaparser_core::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr::UNNAMED_PLACEHOLDER) {
 					discovered_type_patterns.add(&pattern_to_check.as_type_pattern_expr()?);
 				}
 			} else if pattern_to_check.is_record_pattern_expr() {
@@ -308,11 +308,11 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 			let sb: SymbolDeclarator = JavaParserFactory::get_symbol_declarator(parameter, self.base.base.type_solver);
 			for decl in sb.get_symbol_declarations() {
 				if decl.get_name().equals(name) {
-					let parent_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node, IS_NOT_ENCLOSED_EXPR);
+					let parent_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.base.base.wrapped_node, javaparser_core::com::github::javaparser::ast::expr::expression::IS_NOT_ENCLOSED_EXPR);
 					if java::lang::instance_of::<MethodCallExpr>(parent_node) {
 						let method_call_expr: MethodCallExpr = parent_node as MethodCallExpr;
 						let method_usage: MethodUsage = JavaParserFacade::get(self.base.base.type_solver).solve_method_as_usage(method_call_expr)?;
-						let i: i32 = method_call_expr.get_argument_position(self.base.base.wrapped_node, EXCLUDE_ENCLOSED_EXPR)?;
+						let i: i32 = method_call_expr.get_argument_position(self.base.base.wrapped_node, javaparser_core::com::github::javaparser::ast::expr::expression::EXCLUDE_ENCLOSED_EXPR)?;
 						let lambda_or_varargs_type: ResolvedType = MethodResolutionLogic::get_method_usage_explicit_and_variadic_parameter_type(method_usage, i);
 						let mut lambda_type: ResolvedType;
 						// functional method below.
@@ -333,7 +333,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 							});
 							// fallback) instead of crashing.
 							let r0 = 'try0: {
-								let outer_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(method_call_expr, IS_NOT_ENCLOSED_EXPR);
+								let outer_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(method_call_expr, javaparser_core::com::github::javaparser::ast::expr::expression::IS_NOT_ENCLOSED_EXPR);
 								if java::lang::instance_of::<MethodCallExpr>(outer_node) {
 									let outer_call: MethodCallExpr = outer_node as MethodCallExpr;
 									// Find the position of methodCallExpr in the outer call's arguments

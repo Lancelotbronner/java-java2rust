@@ -103,7 +103,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 	fn absolute_path(&self) -> java::lang::String { "%s::%s".formatted(self.base.module.absolute, self.base.name) }
 	/// /// Path used in supertrait / `impl … for …` positions: `pub` items
 	/// /// print their crate path, other items print bare.
-	fn impl_path(&self) -> java::lang::String { if self.base.visibility == crate::java2rust::rust_visibility::RustVisibility::PUB { self.path() } else { self.base.name } }
+	fn impl_path(&self) -> java::lang::String { if self.base.visibility == crate::java2rust::rust_visibility::PUB { self.path() } else { self.base.name } }
 	fn name(&self) -> java::lang::String { self.base.name }
 	/// /// The field info for an instance field declarator, created (and stored
 	/// /// on the node) when the declarator is first visited.
@@ -111,7 +111,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 		let mut field: FieldInfo = RustData::field(java)?;
 		if field == null {
 			field = FieldInfo::new(java);
-			java.set_data(crate::java2rust::rust_data::RustData::FIELD, field);
+			java.set_data(crate::java2rust::rust_data::FIELD, field);
 			self.base.fields.add(field);
 		}
 		return field;
@@ -122,7 +122,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 		let mut info: StaticInfo = RustData::static_field(declarator)?;
 		if info == null {
 			info = StaticInfo::new(field, declarator);
-			declarator.set_data(crate::java2rust::rust_data::RustData::STATIC, info);
+			declarator.set_data(crate::java2rust::rust_data::STATIC, info);
 			self.base.statics.add(info);
 		}
 		return info;
@@ -131,7 +131,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 		let mut method: MethodInfo = RustData::method(java)?;
 		if method == null {
 			method = MethodInfo::new(self, java, &java.resolve());
-			java.set_data(crate::java2rust::rust_data::RustData::METHOD, method);
+			java.set_data(crate::java2rust::rust_data::METHOD, method);
 			self.base.methods.add(method);
 		}
 		return method;
@@ -184,7 +184,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 		let mut method: ConstructorInfo = RustData::constructor(java)?;
 		if method == null {
 			method = ConstructorInfo::new(self, java, &java.resolve());
-			java.set_data(crate::java2rust::rust_data::RustData::CONSTRUCTOR, method);
+			java.set_data(crate::java2rust::rust_data::CONSTRUCTOR, method);
 			self.base.methods.add(method);
 		}
 		return method;
@@ -193,7 +193,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 		let mut method: InitInfo = RustData::initializer(java)?;
 		if method == null {
 			method = InitInfo::new(self, java);
-			java.set_data(crate::java2rust::rust_data::RustData::INITIALIZER, method);
+			java.set_data(crate::java2rust::rust_data::INITIALIZER, method);
 			self.base.methods.add(method);
 		}
 		return method;

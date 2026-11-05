@@ -88,7 +88,7 @@ impl StrTokenizer {
 	/// Gets a clone of {@code CSV_TOKENIZER_PROTOTYPE}.
 	/// @return a clone of {@code CSV_TOKENIZER_PROTOTYPE}.
 	fn get_c_s_v_clone() -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		return self.CSV_TOKENIZER_PROTOTYPE.clone() as StrTokenizer;
+		return crate::org::apache::commons::lang3::text::str_tokenizer::CSV_TOKENIZER_PROTOTYPE.clone() as StrTokenizer;
 	}
 
 	/// Gets a new tokenizer instance which parses Comma Separated Value strings
@@ -130,7 +130,7 @@ impl StrTokenizer {
 	/// Gets a clone of {@code TSV_TOKENIZER_PROTOTYPE}.
 	/// @return a clone of {@code TSV_TOKENIZER_PROTOTYPE}.
 	fn get_t_s_v_clone() -> crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer {
-		return self.TSV_TOKENIZER_PROTOTYPE.clone() as StrTokenizer;
+		return crate::org::apache::commons::lang3::text::str_tokenizer::TSV_TOKENIZER_PROTOTYPE.clone() as StrTokenizer;
 	}
 
 	/// Gets a new tokenizer instance which parses Tab Separated Value strings.
@@ -319,10 +319,10 @@ impl StrTokenizer {
 			if self.chars == null {
 				// still call tokenize as subclass may do some work
 				/* final */ let split: List = self.tokenize(null, 0, 0);
-				self.tokens = split.toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
+				self.tokens = split.toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY);
 			} else {
 				/* final */ let split: List = self.tokenize(self.chars, 0, self.chars.length);
-				self.tokens = split.toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
+				self.tokens = split.toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY);
 			}
 		}
 	}

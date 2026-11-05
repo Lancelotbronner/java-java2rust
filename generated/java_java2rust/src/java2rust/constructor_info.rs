@@ -130,7 +130,7 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 		// The statements keep their own indentation; only the whitespace the block left
 		// before its `}` goes, so `self_` lands on the line after the last statement.
 		/* final */ let inner: String = block.substring(open + 1, close).replaceAll("[ \\t\\r\\n]+$", "");
-		return block.substring(0, open + 1) + "\n\tlet mut " + self.RECEIVER + " = " + binding + ";" + (if inner.isEmpty() { "" } else { "\n" + inner }) + "\n\t" + self.RECEIVER + "\n}";
+		return block.substring(0, open + 1) + "\n\tlet mut " + crate::java2rust::constructor_info::ConstructorInfo::RECEIVER + " = " + binding + ";" + (if inner.isEmpty() { "" } else { "\n" + inner }) + "\n\t" + crate::java2rust::constructor_info::ConstructorInfo::RECEIVER + "\n}";
 	}
 	/// /// The value bound to {@link RECEIVER}: the sibling constructor a `this(…)` call
 	/// /// delegates to, or this item's struct literal - one entry per field from

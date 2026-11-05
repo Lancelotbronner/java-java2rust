@@ -117,7 +117,7 @@ impl NameRegistry {
 		let mut method: MethodInfo = RustData::method(decl)?;
 		if method == null {
 			method = MethodInfo::new(null, decl, &decl.resolve());
-			decl.set_data(crate::java2rust::rust_data::RustData::METHOD, method);
+			decl.set_data(crate::java2rust::rust_data::METHOD, method);
 			self.methods.put(method.id, method);
 		}
 		return method;

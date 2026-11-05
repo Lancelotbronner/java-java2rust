@@ -17,7 +17,7 @@ pub struct ConditionalExprResolver;
 impl ConditionalExprResolver {
 	pub fn get_condition_expr_handler(then_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, else_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::promotion::conditional_expr_handler::ConditionalExprHandler {
 		// boolean conditional expressions
-		if !then_expr.is_null() && !else_expr.is_null() && then_expr.is_assignable_by(self.TYPE_BOOLEAN) && else_expr.is_assignable_by(self.TYPE_BOOLEAN) {
+		if !then_expr.is_null() && !else_expr.is_null() && then_expr.is_assignable_by(crate::com::github::javaparser::symbolsolver::resolution::promotion::conditional_expr_resolver::TYPE_BOOLEAN) && else_expr.is_assignable_by(crate::com::github::javaparser::symbolsolver::resolution::promotion::conditional_expr_resolver::TYPE_BOOLEAN) {
 			return BooleanConditionalExprHandler::new(then_expr, else_expr);
 		// numeric conditional expressions
 		}

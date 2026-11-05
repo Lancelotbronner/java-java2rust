@@ -171,7 +171,7 @@ impl ExceptionUtils {
 			if cause != null {
 				return cause;
 			}
-			method_names = self.CAUSE_METHOD_NAMES;
+			method_names = crate::org::apache::commons::lang3::exception::exception_utils::CAUSE_METHOD_NAMES;
 		}
 		return Stream::of(method_names).map(|m| crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_cause_using_method_name(throwable, m)).filter(Objects::nonNull).findFirst().orElse(null);
 	}
@@ -208,7 +208,7 @@ impl ExceptionUtils {
 	/// @since 3.0
 	/// @deprecated This feature will be removed in Lang 4.
 	pub fn get_default_cause_method_names() -> &[java::lang::String] {
-		return ArrayUtils::clone(self.CAUSE_METHOD_NAMES);
+		return ArrayUtils::clone(crate::org::apache::commons::lang3::exception::exception_utils::CAUSE_METHOD_NAMES);
 	}
 
 	/// Gets a short message summarizing the exception.
@@ -266,7 +266,7 @@ impl ExceptionUtils {
 	/// @return an array of stack trace frames, never null.
 	/// @since 2.0
 	pub fn get_root_cause_stack_trace(throwable: &java::lang::Throwable) -> &[java::lang::String] {
-		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_root_cause_stack_trace_list(throwable).toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_root_cause_stack_trace_list(throwable).toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY);
 	}
 
 	/// Gets a compact stack trace for the root cause of the supplied {@link Throwable}.
@@ -296,7 +296,7 @@ impl ExceptionUtils {
 				if i == count - 1 {
 					frames.add(&throwables[i].toString());
 				} else {
-					frames.add(self.WRAPPED_MARKER + throwables[i].toString());
+					frames.add(crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::WRAPPED_MARKER + throwables[i].toString());
 				}
 				frames.addAll(trace);
 			}
@@ -321,7 +321,7 @@ impl ExceptionUtils {
 			/* final */ let token: String = frames.nextToken();
 			// Determine if the line starts with "<whitespace>at"
 			/* final */ let at: i32 = token.indexOf("at");
-			if at != self.NOT_FOUND && token.substring(0, at).trim().isEmpty() {
+			if at != crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::NOT_FOUND && token.substring(0, at).trim().isEmpty() {
 				trace_started = true;
 				list.add(token);
 			} else if trace_started {
@@ -350,7 +350,7 @@ impl ExceptionUtils {
 	/// @return an array of strings describing each stack frame, never null.
 	pub fn get_stack_frames(throwable: &java::lang::Throwable) -> &[java::lang::String] {
 		if throwable == null {
-			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY;
 		}
 		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_frames(&crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_stack_trace(throwable));
 	}
@@ -425,7 +425,7 @@ impl ExceptionUtils {
 	/// @return the array of throwables, never null.
 	/// @see #getThrowableList(Throwable)
 	pub fn get_throwables(throwable: &java::lang::Throwable) -> &[java::lang::Throwable] {
-		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable).toArray(crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_THROWABLE_ARRAY);
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwable_list(throwable).toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_THROWABLE_ARRAY);
 	}
 
 	/// Tests if the throwable's causal chain have an immediate or wrapped exception
@@ -453,14 +453,14 @@ impl ExceptionUtils {
 	/// @return index of the {@code type} within throwables nested within the specified {@code throwable}.
 	fn index_of(throwable: &java::lang::Throwable, r#type: &java::lang::Class, mut from_index: i32, subclass: bool) -> i32 {
 		if throwable == null || r#type == null {
-			return self.NOT_FOUND;
+			return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::NOT_FOUND;
 		}
 		if from_index < 0 {
 			from_index = 0;
 		}
 		/* final */ let throwables: [Throwable; _] = crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::get_throwables(throwable);
 		if from_index >= throwables.length {
-			return self.NOT_FOUND;
+			return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::NOT_FOUND;
 		}
 		if subclass {
 			for i in from_index..throwables.length {
@@ -475,7 +475,7 @@ impl ExceptionUtils {
 				}
 			}
 		}
-		return self.NOT_FOUND;
+		return crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils::NOT_FOUND;
 	}
 
 	/// Returns the (zero-based) index of the first {@link Throwable}

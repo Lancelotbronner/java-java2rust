@@ -18,13 +18,13 @@ impl CharSet {
 	const serialVersionUID: i64 = 5947847346149275958;
 
 	// init {  // Rust has no static initializer
-	// 	self.COMMON.put(null, self.EMPTY);
-	// 	self.COMMON.put(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, self.EMPTY);
-	// 	self.COMMON.put("a-zA-Z", self.ASCII_ALPHA);
-	// 	self.COMMON.put("A-Za-z", self.ASCII_ALPHA);
-	// 	self.COMMON.put("a-z", self.ASCII_ALPHA_LOWER);
-	// 	self.COMMON.put("A-Z", self.ASCII_ALPHA_UPPER);
-	// 	self.COMMON.put("0-9", self.ASCII_NUMERIC);
+	// 	crate::org::apache::commons::lang3::char_set::COMMON.put(null, crate::org::apache::commons::lang3::char_set::EMPTY);
+	// 	crate::org::apache::commons::lang3::char_set::COMMON.put(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, crate::org::apache::commons::lang3::char_set::EMPTY);
+	// 	crate::org::apache::commons::lang3::char_set::COMMON.put("a-zA-Z", crate::org::apache::commons::lang3::char_set::ASCII_ALPHA);
+	// 	crate::org::apache::commons::lang3::char_set::COMMON.put("A-Za-z", crate::org::apache::commons::lang3::char_set::ASCII_ALPHA);
+	// 	crate::org::apache::commons::lang3::char_set::COMMON.put("a-z", crate::org::apache::commons::lang3::char_set::ASCII_ALPHA_LOWER);
+	// 	crate::org::apache::commons::lang3::char_set::COMMON.put("A-Z", crate::org::apache::commons::lang3::char_set::ASCII_ALPHA_UPPER);
+	// 	crate::org::apache::commons::lang3::char_set::COMMON.put("0-9", crate::org::apache::commons::lang3::char_set::ASCII_NUMERIC);
 	// }
 
 	/// Factory method to create a new CharSet using a special syntax.
@@ -81,7 +81,7 @@ impl CharSet {
 			unimplemented!();
 		}
 		if set_strs.length == 1 {
-			/* final */ let common: CharSet = self.COMMON.get(set_strs[0]);
+			/* final */ let common: CharSet = crate::org::apache::commons::lang3::char_set::COMMON.get(set_strs[0]);
 			if common != null {
 				return common;
 			}
@@ -164,7 +164,7 @@ impl CharSet {
 	//       It may be replaced when CharSet moves to Range.
 	/*public*/
 	fn get_char_ranges(&self) -> &[crate::org::apache::commons::lang3::char_range::CharRange] {
-		return self.set.toArray(crate::org::apache::commons::lang3::char_range::CharRange::EMPTY_ARRAY);
+		return self.set.toArray(crate::org::apache::commons::lang3::char_range::EMPTY_ARRAY);
 	}
 
 	/// Gets a hash code compatible with the equals method.

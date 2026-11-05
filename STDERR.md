@@ -52,6 +52,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after a record prints its interface impl-for blocks (2026-11-05, 4 sources) | 1458 | 1458 |
 | after an annotation prints as a trait with its members (2026-11-05, 4 sources) | 1558 | 1558 |
 | after an ambiguous call propagates from this run's candidates (2026-11-05, 4 sources) | 1085 | 1085 |
+| after a static member reached where D-CONST declared it (2026-11-05, 4 sources) | 1085 | 1085 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to

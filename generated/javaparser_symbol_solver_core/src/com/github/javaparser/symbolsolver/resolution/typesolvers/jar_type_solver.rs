@@ -43,10 +43,10 @@ impl JarTypeSolver {
 	/// @param entryPath The entryPath to be converted.
 	/// @return The qualified name for the entryPath.
 	fn convert_entry_path_to_class_name(entry_path: &java::lang::String) -> java::lang::String {
-		if !entry_path.endsWith(self.CLASS_EXTENSION) {
-			return Err(IllegalArgumentException::new(&String::format("The entry path should end with %s", self.CLASS_EXTENSION)));
+		if !entry_path.endsWith(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver::CLASS_EXTENSION) {
+			return Err(IllegalArgumentException::new(&String::format("The entry path should end with %s", crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver::CLASS_EXTENSION)));
 		}
-		let mut class_name: String = entry_path.substring(0, entry_path.length() - self.CLASS_EXTENSION.length());
+		let mut class_name: String = entry_path.substring(0, entry_path.length() - crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver::CLASS_EXTENSION.length());
 		class_name = class_name.replace('/', '.');
 		class_name = class_name.replace('$', '.');
 		return class_name;
@@ -58,10 +58,10 @@ impl JarTypeSolver {
 	/// @param entryPath The entryPath to be converted.
 	/// @return The qualified name to be used in the class pool.
 	fn convert_entry_path_to_class_pool_name(entry_path: &java::lang::String) -> java::lang::String {
-		if !entry_path.endsWith(self.CLASS_EXTENSION) {
-			return Err(IllegalArgumentException::new(&String::format("The entry path should end with %s", self.CLASS_EXTENSION)));
+		if !entry_path.endsWith(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver::CLASS_EXTENSION) {
+			return Err(IllegalArgumentException::new(&String::format("The entry path should end with %s", crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver::CLASS_EXTENSION)));
 		}
-		let class_name: String = entry_path.substring(0, entry_path.length() - self.CLASS_EXTENSION.length());
+		let class_name: String = entry_path.substring(0, entry_path.length() - crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver::CLASS_EXTENSION.length());
 		return class_name.replace('/', '.');
 	}
 
@@ -148,8 +148,8 @@ impl JarTypeSolver {
 	}
 
 	fn register_module_info(&mut self) {
-		if self.known_classes.containsKey(MODULE_INFO_CLASS_NAME) {
-			let module_info: CtClass = self.get_class_from_pool(MODULE_INFO_CLASS_NAME)?;
+		if self.known_classes.containsKey(crate::com::github::javaparser::symbolsolver::utils::javassist_module_helper::JavassistModuleHelper::MODULE_INFO_CLASS_NAME) {
+			let module_info: CtClass = self.get_class_from_pool(crate::com::github::javaparser::symbolsolver::utils::javassist_module_helper::JavassistModuleHelper::MODULE_INFO_CLASS_NAME)?;
 			self.module_to_exported_packages = JavassistModuleHelper::get_module_with_exported_packages(module_info);
 		}
 	}
@@ -163,11 +163,11 @@ impl JarTypeSolver {
 		let jar_or_class_file_hierarchy: Path = Paths::get(path_to_jar_or_class_file_hierarchy);
 		if Files::isDirectory(jar_or_class_file_hierarchy) {
 			let r0 = 'try0: {
-				{ let classFiles: Stream = Files::walk(jar_or_class_file_hierarchy); class_files.filter(|path| Files::isRegularFile(path) && path.getFileName().toString().endsWith(self.CLASS_EXTENSION)).forEach(|path_to_class_file| {
+				{ let classFiles: Stream = Files::walk(jar_or_class_file_hierarchy); class_files.filter(|path| Files::isRegularFile(path) && path.getFileName().toString().endsWith(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver::CLASS_EXTENSION)).forEach(|path_to_class_file| {
 					// We can't just use path.toString here, since path seperators are OS-dependent.
 					let package_prefix: String = crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver::convert_path_to_package_prefix(jar_or_class_file_hierarchy, path_to_class_file);
 					let class_file_name: String = path_to_class_file.getFileName().toString();
-					let class_name_with_dollars: String = class_file_name.substring(0, class_file_name.length() - self.CLASS_EXTENSION.length());
+					let class_name_with_dollars: String = class_file_name.substring(0, class_file_name.length() - crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver::CLASS_EXTENSION.length());
 					let class_pool_name: String = package_prefix + class_name_with_dollars;
 					let qualified_name: String = package_prefix + class_name_with_dollars.replace('$', '.');
 					// different String instances. Let's reuse the same.
@@ -189,7 +189,7 @@ impl JarTypeSolver {
 				while jar_entries.hasMoreElements() {
 					let entry: JarEntry = jar_entries.nextElement();
 					// Check if the entry is a .class file
-					if !entry.isDirectory() && entry.getName().endsWith(self.CLASS_EXTENSION) {
+					if !entry.isDirectory() && entry.getName().endsWith(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver::CLASS_EXTENSION) {
 						let qualified_name: String = match crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver::convert_entry_path_to_class_name(&entry.getName()) {
 							Err(e) => break 'try1 Err(e),
 							Ok(s) => s,

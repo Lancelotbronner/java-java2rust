@@ -59,7 +59,7 @@ impl ReflectionFactory {
 			let c: Class = r#type as Class;
 			if c.isPrimitive() {
 				if c.getName().equals(&Void::TYPE.getName()) {
-					return javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType::INSTANCE;
+					return javaparser_core::com::github::javaparser::resolution::types::resolved_void_type::INSTANCE;
 				}
 				return ResolvedPrimitiveType::by_name(&c.getName())?;
 			}
@@ -75,7 +75,7 @@ impl ReflectionFactory {
 		if java::lang::instance_of::<WildcardType>(r#type) {
 			let wildcard_type: WildcardType = r#type as WildcardType;
 			if wildcard_type.getLowerBounds().length > 0 && wildcard_type.getUpperBounds().length > 0 {
-				if wildcard_type.getUpperBounds().length == 1 && wildcard_type.getUpperBounds()[0].getTypeName().equals(self.JAVA_LANG_OBJECT) {// ok, it does not matter
+				if wildcard_type.getUpperBounds().length == 1 && wildcard_type.getUpperBounds()[0].getTypeName().equals(crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::JAVA_LANG_OBJECT) {// ok, it does not matter
 				}
 			}
 			if wildcard_type.getLowerBounds().length > 0 {
@@ -88,12 +88,12 @@ impl ReflectionFactory {
 				if wildcard_type.getUpperBounds().length > 1 {
 					return Err(UnsupportedOperationException::new());
 				}
-				if wildcard_type.getUpperBounds().length == 1 && wildcard_type.getUpperBounds()[0].getTypeName().equals(self.JAVA_LANG_OBJECT) {
-					return javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard::UNBOUNDED;
+				if wildcard_type.getUpperBounds().length == 1 && wildcard_type.getUpperBounds()[0].getTypeName().equals(crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::JAVA_LANG_OBJECT) {
+					return javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::UNBOUNDED;
 				}
 				return ResolvedWildcard::extends_bound(&crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory::type_usage_for(wildcard_type.getUpperBounds()[0], type_solver)?);
 			}
-			return javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard::UNBOUNDED;
+			return javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::UNBOUNDED;
 		}
 		return Err(UnsupportedOperationException::new(r#type.getClass().getCanonicalName() + " " + r#type));
 	}

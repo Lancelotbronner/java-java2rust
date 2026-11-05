@@ -13,7 +13,7 @@ impl InstantiationSet {
 	}
 
 	pub fn empty() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation_set::InstantiationSet {
-		return self.EMPTY;
+		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation_set::EMPTY;
 	}
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation_set::InstantiationSet {

@@ -14,8 +14,8 @@ impl RustSelf {
 	}
 }
 
-pub static OWNED: crate::java2rust::rust_self::RustSelf = RustSelf::new("self", true, || crate::java2rust::rust_self::RustSelf::OWNED);
+pub static OWNED: crate::java2rust::rust_self::RustSelf = RustSelf::new("self", true, || crate::java2rust::rust_self::OWNED);
 
-pub static REF: crate::java2rust::rust_self::RustSelf = RustSelf::new("&self", false, || crate::java2rust::rust_self::RustSelf::MUT);
+pub static REF: crate::java2rust::rust_self::RustSelf = RustSelf::new("&self", false, || crate::java2rust::rust_self::MUT);
 
-pub static MUT: crate::java2rust::rust_self::RustSelf = RustSelf::new("&mut self", true, || crate::java2rust::rust_self::RustSelf::MUT);
+pub static MUT: crate::java2rust::rust_self::RustSelf = RustSelf::new("&mut self", true, || crate::java2rust::rust_self::MUT);

@@ -140,7 +140,7 @@ impl DateFormatUtils {
 	/// @param pattern  the pattern to use to format the date, not null.
 	/// @return the formatted date.
 	pub fn format_u_t_c(date: &java::util::Date, pattern: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(date, pattern, self.UTC_TIME_ZONE, null);
+		return crate::org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(date, pattern, crate::org::apache::commons::lang3::time::date_format_utils::UTC_TIME_ZONE, null);
 	}
 
 	/// Formats a date/time into a specific pattern using the UTC time zone.
@@ -149,7 +149,7 @@ impl DateFormatUtils {
 	/// @param locale  the locale to use, may be {@code null}.
 	/// @return the formatted date.
 	pub fn format_u_t_c(date: &java::util::Date, pattern: &java::lang::String, locale: &java::util::Locale) -> java::lang::String {
-		return crate::org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(date, pattern, self.UTC_TIME_ZONE, locale);
+		return crate::org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(date, pattern, crate::org::apache::commons::lang3::time::date_format_utils::UTC_TIME_ZONE, locale);
 	}
 
 	/// Formats a date/time into a specific pattern using the UTC time zone.
@@ -157,7 +157,7 @@ impl DateFormatUtils {
 	/// @param pattern  the pattern to use to format the date, not null.
 	/// @return the formatted date.
 	pub fn format_u_t_c(millis: i64, pattern: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(Date::new(millis), pattern, self.UTC_TIME_ZONE, null);
+		return crate::org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(Date::new(millis), pattern, crate::org::apache::commons::lang3::time::date_format_utils::UTC_TIME_ZONE, null);
 	}
 
 	/// Formats a date/time into a specific pattern using the UTC time zone.
@@ -166,7 +166,7 @@ impl DateFormatUtils {
 	/// @param locale  the locale to use, may be {@code null}.
 	/// @return the formatted date.
 	pub fn format_u_t_c(millis: i64, pattern: &java::lang::String, locale: &java::util::Locale) -> java::lang::String {
-		return crate::org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(Date::new(millis), pattern, self.UTC_TIME_ZONE, locale);
+		return crate::org::apache::commons::lang3::time::date_format_utils::DateFormatUtils::format(Date::new(millis), pattern, crate::org::apache::commons::lang3::time::date_format_utils::UTC_TIME_ZONE, locale);
 	}
 
 	fn get_time_zone(calendar: &java::util::Calendar) -> java::util::TimeZone {
@@ -184,15 +184,15 @@ static UTC_TIME_ZONE: java::util::TimeZone = FastTimeZone::get_gmt_time_zone();
 
 pub static ISO_8601_EXTENDED_DATETIME_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = FastDateFormat::get_instance("yyyy-MM-dd'T'HH:mm:ss");
 
-pub static ISO_DATETIME_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = ISO_8601_EXTENDED_DATETIME_FORMAT;
+pub static ISO_DATETIME_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = crate::org::apache::commons::lang3::time::date_format_utils::ISO_8601_EXTENDED_DATETIME_FORMAT;
 
 pub static ISO_8601_EXTENDED_DATETIME_TIME_ZONE_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = FastDateFormat::get_instance("yyyy-MM-dd'T'HH:mm:ssZZ");
 
-pub static ISO_DATETIME_TIME_ZONE_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = ISO_8601_EXTENDED_DATETIME_TIME_ZONE_FORMAT;
+pub static ISO_DATETIME_TIME_ZONE_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = crate::org::apache::commons::lang3::time::date_format_utils::ISO_8601_EXTENDED_DATETIME_TIME_ZONE_FORMAT;
 
 pub static ISO_8601_EXTENDED_DATE_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = FastDateFormat::get_instance("yyyy-MM-dd");
 
-pub static ISO_DATE_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = ISO_8601_EXTENDED_DATE_FORMAT;
+pub static ISO_DATE_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = crate::org::apache::commons::lang3::time::date_format_utils::ISO_8601_EXTENDED_DATE_FORMAT;
 
 pub static ISO_DATE_TIME_ZONE_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = FastDateFormat::get_instance("yyyy-MM-ddZZ");
 
@@ -202,10 +202,10 @@ pub static ISO_TIME_TIME_ZONE_FORMAT: crate::org::apache::commons::lang3::time::
 
 pub static ISO_8601_EXTENDED_TIME_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = FastDateFormat::get_instance("HH:mm:ss");
 
-pub static ISO_TIME_NO_T_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = ISO_8601_EXTENDED_TIME_FORMAT;
+pub static ISO_TIME_NO_T_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = crate::org::apache::commons::lang3::time::date_format_utils::ISO_8601_EXTENDED_TIME_FORMAT;
 
 pub static ISO_8601_EXTENDED_TIME_TIME_ZONE_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = FastDateFormat::get_instance("HH:mm:ssZZ");
 
-pub static ISO_TIME_NO_T_TIME_ZONE_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = ISO_8601_EXTENDED_TIME_TIME_ZONE_FORMAT;
+pub static ISO_TIME_NO_T_TIME_ZONE_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = crate::org::apache::commons::lang3::time::date_format_utils::ISO_8601_EXTENDED_TIME_TIME_ZONE_FORMAT;
 
 pub static SMTP_DATETIME_FORMAT: crate::org::apache::commons::lang3::time::fast_date_format::FastDateFormat = FastDateFormat::get_instance("EEE, dd MMM yyyy HH:mm:ss Z", Locale::US);

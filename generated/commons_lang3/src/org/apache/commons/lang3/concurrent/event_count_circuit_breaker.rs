@@ -181,7 +181,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::A
 	/// @param newState the new state to be set
 	fn change_state(&self, new_state: &State) {
 		if self.base.state.compareAndSet(&new_state.opposite_state(), new_state) {
-			self.base.change_support.firePropertyChange(self.base.PROPERTY_NAME, !crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state), &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state));
+			self.base.change_support.firePropertyChange(crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::PROPERTY_NAME, !crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state), &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state));
 		}
 	}
 	/// {@inheritDoc}
@@ -323,7 +323,7 @@ impl EventCountCircuitBreaker {
 	/// @return the corresponding {@link AbstractStateStrategy}
 	/// @throws CircuitBreakingException if the strategy cannot be resolved
 	fn state_strategy(state: &State) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::AbstractStateStrategy {
-		return self.STRATEGY_MAP.get(state);
+		return crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::STRATEGY_MAP.get(state);
 	}
 
 	pub fn new(threshold: i32, check_interval: i64, check_unit: &java::util::concurrent::TimeUnit) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker {

@@ -47,8 +47,8 @@ impl ParserConfiguration {
 			preprocess_unicode_escapes: false,
 			symbol_resolver: null,
 			tab_size: 1,
-			language_level: POPULAR,
-			character_encoding: crate::com::github::javaparser::providers::Providers::UTF8,
+			language_level: crate::com::github::javaparser::parser_configuration::POPULAR,
+			character_encoding: crate::com::github::javaparser::providers::UTF8,
 			processors: null,
 		};
 
@@ -303,7 +303,7 @@ impl LanguageLevel {
 	}
 
 	pub fn is_yield_supported(&self) -> bool {
-		return Arrays::stream(self.yield_support).anyMatch(|level| level == self);
+		return Arrays::stream(crate::com::github::javaparser::parser_configuration::yieldSupport).anyMatch(|level| level == self);
 	}
 }
 
@@ -352,7 +352,7 @@ impl LineEndingProcessor {
 			result.get_result().ifPresent(|root_node| {
 				let detected_line_separator: LineSeparator = self._lineEndingProcessingProvider.get_detected_line_ending();
 				// Set the line ending on the root node
-				root_node.set_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY, detected_line_separator);
+				root_node.set_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY, detected_line_separator);
 			// // Set the line ending on all children of the root node -- FIXME: Should ignore """textblocks"""
 			// rootNode.findAll(Node.class)
 			// .forEach(node -> node.setData(Node.LINE_SEPARATOR_KEY, detectedLineSeparator));
@@ -393,7 +393,7 @@ impl Anon_3 {
 	pub fn post_process(&self, result: &crate::com::github::javaparser::parse_result::ParseResult, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) {
 		configuration.get_symbol_resolver().ifPresent(|symbol_resolver| result.if_successful(|result_node| {
 			if java::lang::instance_of::<CompilationUnit>(result_node) {
-				result_node.set_data(crate::com::github::javaparser::ast::node::Node::SYMBOL_RESOLVER_KEY, symbol_resolver);
+				result_node.set_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY, symbol_resolver);
 			}
 		}));
 	}
@@ -406,7 +406,7 @@ impl Anon_4 {
 		if configuration.is_lexical_preservation_enabled() {
 			result.if_successful(|result_node| {
 				LexicalPreservingPrinter::setup(result_node);
-				result_node.set_data(crate::com::github::javaparser::ast::node::Node::PRINTER_KEY, DefaultLexicalPreservingPrinter::new());
+				result_node.set_data(crate::com::github::javaparser::ast::node::PRINTER_KEY, DefaultLexicalPreservingPrinter::new());
 			});
 		}
 	}

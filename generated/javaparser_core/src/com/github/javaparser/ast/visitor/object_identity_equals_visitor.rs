@@ -15,7 +15,7 @@ pub struct ObjectIdentityEqualsVisitor;
 
 impl ObjectIdentityEqualsVisitor {
 	pub fn equals(n: &crate::com::github::javaparser::ast::node::Node, n2: &crate::com::github::javaparser::ast::node::Node) -> bool {
-		return n.accept(self.SINGLETON, n2);
+		return n.accept(crate::com::github::javaparser::ast::visitor::object_identity_equals_visitor::SINGLETON, n2);
 	}
 
 	pub fn visit(&self, n: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, arg: &crate::com::github::javaparser::ast::visitor::visitable::Visitable) -> java::lang::Boolean {

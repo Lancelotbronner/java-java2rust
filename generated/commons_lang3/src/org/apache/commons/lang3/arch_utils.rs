@@ -12,7 +12,7 @@ pub struct ArchUtils;
 
 impl ArchUtils {
 	// init {  // Rust has no static initializer
-	// 	self.ARCH_TO_PROCESSOR = HashMap::new();
+	// 	crate::org::apache::commons::lang3::arch_utils::ARCH_TO_PROCESSOR = HashMap::new();
 	// 	crate::org::apache::commons::lang3::arch_utils::ArchUtils::init();
 	// }
 
@@ -21,10 +21,10 @@ impl ArchUtils {
 	/// @param processor The {@link Processor} to add.
 	/// @throws IllegalStateException If the key already exists.
 	fn add_processor(key: &java::lang::String, processor: &crate::org::apache::commons::lang3::arch::processor::Processor) /* thrown(java.lang.IllegalStateException) */ {
-		if self.ARCH_TO_PROCESSOR.containsKey(key) {
+		if crate::org::apache::commons::lang3::arch_utils::ARCH_TO_PROCESSOR.containsKey(key) {
 			return Err(IllegalStateException::new("Key " + key + " already exists in processor map"));
 		}
-		self.ARCH_TO_PROCESSOR.put(key, processor);
+		crate::org::apache::commons::lang3::arch_utils::ARCH_TO_PROCESSOR.put(key, processor);
 	}
 
 	/// Adds the given {@link Processor} with the given keys to the map.
@@ -49,7 +49,7 @@ impl ArchUtils {
 	/// @param value A {@link String} like a value returned by the {@code os.arch} System Property.
 	/// @return A {@link Processor} when it exists, else {@code null}.
 	pub fn get_processor(value: &java::lang::String) -> crate::org::apache::commons::lang3::arch::processor::Processor {
-		return self.ARCH_TO_PROCESSOR.get(value);
+		return crate::org::apache::commons::lang3::arch_utils::ARCH_TO_PROCESSOR.get(value);
 	}
 
 	fn init() {

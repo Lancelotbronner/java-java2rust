@@ -75,7 +75,7 @@ impl ExtendedMessageFormat {
 
 	pub fn new(pattern: &java::lang::String, locale: &java::util::Locale, registry: &java::util::Map) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat {
 		let mut self_ = ExtendedMessageFormat {
-			base: MessageFormat::new(self_.EMPTY_PATTERN),
+			base: MessageFormat::new(crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::EMPTY_PATTERN),
 			to_pattern: null,
 			registry: null,
 		};
@@ -98,16 +98,16 @@ impl ExtendedMessageFormat {
 	/// @param appendTo optional StringBuilder to append
 	/// @return {@code appendTo}
 	fn append_quoted_string(&self, pattern: &java::lang::String, pos: &java::text::ParsePosition, append_to: &java::lang::StringBuilder) -> java::lang::StringBuilder {
-		assert!(pattern.toCharArray()[pos.getIndex()] == self.QUOTE, "Quoted string must start with quote character");
+		assert!(pattern.toCharArray()[pos.getIndex()] == crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::QUOTE, "Quoted string must start with quote character");
 		// handle quote character at the beginning of the string
 		if append_to != null {
-			append_to.append(self.QUOTE);
+			append_to.append(crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::QUOTE);
 		}
 		self.next(pos);
 		/* final */ let start: i32 = pos.getIndex();
 		/* final */ let c: [char; _] = pattern.toCharArray();
 		for i in pos.getIndex()..pattern.length() {
-			if c[pos.getIndex()] == self.QUOTE {
+			if c[pos.getIndex()] == crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::QUOTE {
 				self.next(pos);
 				return if append_to == null { null } else { append_to.append(c, start, pos.getIndex() - start) };
 			}
@@ -132,30 +132,30 @@ impl ExtendedMessageFormat {
 		let mut fmt_count: i32 = 0;
 		while pos.getIndex() < pattern.length() {
 			match c[pos.getIndex()] {
-				self.QUOTE => {
+				crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::QUOTE => {
 					self.append_quoted_string(pattern, pos, strip_custom)?;
 				},
-				self.START_FE => {
+				crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::START_FE => {
 					fmt_count += 1;
 					self.seek_non_ws(pattern, pos);
 					/* final */ let start: i32 = pos.getIndex();
 					/* final */ let index: i32 = self.read_argument_index(pattern, &self.next(pos))?;
-					strip_custom.append(self.START_FE).append(index);
+					strip_custom.append(crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::START_FE).append(index);
 					self.seek_non_ws(pattern, pos);
 					let mut format: Format = null;
 					let mut format_description: String = null;
-					if c[pos.getIndex()] == self.START_FMT {
+					if c[pos.getIndex()] == crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::START_FMT {
 						format_description = self.parse_format_description(pattern, &self.next(pos))?;
 						format = self.get_format(format_description);
 						if format == null {
-							strip_custom.append(self.START_FMT).append(format_description);
+							strip_custom.append(crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::START_FMT).append(format_description);
 						}
 					}
 					found_formats.add(format);
 					found_descriptions.add(if format == null { null } else { format_description });
 					Validate::is_true(found_formats.size() == fmt_count)?;
 					Validate::is_true(found_descriptions.size() == fmt_count)?;
-					if c[pos.getIndex()] != self.END_FE {
+					if c[pos.getIndex()] != crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::END_FE {
 						return Err(IllegalArgumentException::new("Unreadable format element at position " + start));
 					}
 				},
@@ -214,7 +214,7 @@ impl ExtendedMessageFormat {
 		if self.registry != null {
 			let mut name: String = desc;
 			let mut args: String = null;
-			/* final */ let i: i32 = desc.indexOf(self.START_FMT);
+			/* final */ let i: i32 = desc.indexOf(crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::START_FMT);
 			if i > 0 {
 				name = desc.substring(0, i).trim();
 				args = desc.substring(i + 1).trim();
@@ -255,22 +255,22 @@ impl ExtendedMessageFormat {
 		while pos.getIndex() < pattern.length() {
 			/* final */ let c: char = pattern.charAt(&pos.getIndex());
 			match c {
-				self.QUOTE => {
+				crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::QUOTE => {
 					self.append_quoted_string(pattern, pos, sb)?;
 				},
-				self.START_FE => {
+				crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::START_FE => {
 					depth += 1;
-					sb.append(self.START_FE).append(&self.read_argument_index(pattern, &self.next(pos))?);
+					sb.append(crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::START_FE).append(&self.read_argument_index(pattern, &self.next(pos))?);
 					// do not look for custom patterns when they are embedded, e.g. in a choice
 					if depth == 1 {
 						fe += 1;
 						/* final */ let custom_pattern: String = custom_patterns.get(fe);
 						if custom_pattern != null {
-							sb.append(self.START_FMT).append(custom_pattern);
+							sb.append(crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::START_FMT).append(custom_pattern);
 						}
 					}
 				},
-				self.END_FE => depth -= 1,
+				crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::END_FE => depth -= 1,
 				// falls-through
 				_ => {
 					sb.append(c);
@@ -301,16 +301,16 @@ impl ExtendedMessageFormat {
 		{
 			while pos.getIndex() < pattern.length() {
 				match pattern.charAt(&pos.getIndex()) {
-					self.START_FE => {
+					crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::START_FE => {
 						depth += 1;
 					},
-					self.END_FE => {
+					crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::END_FE => {
 						depth -= 1;
 						if depth == 0 {
 							return pattern.substring(text, &pos.getIndex());
 						}
 					},
-					self.QUOTE => {
+					crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::QUOTE => {
 						self.get_quoted_string(pattern, pos)?;
 					},
 					_ => {
@@ -337,12 +337,12 @@ impl ExtendedMessageFormat {
 				if Character::isWhitespace(c) {
 					self.seek_non_ws(pattern, pos);
 					c = pattern.charAt(&pos.getIndex());
-					if c != self.START_FMT && c != self.END_FE {
+					if c != crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::START_FMT && c != crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::END_FE {
 						error = true;
 						continue;
 					}
 				}
-				if (c == self.START_FMT || c == self.END_FE) && result.length() > 0 {
+				if (c == crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::START_FMT || c == crate::org::apache::commons::lang3::text::extended_message_format::ExtendedMessageFormat::END_FE) && result.length() > 0 {
 					let r0 = 'try0: {
 						return Integer::parseInt(&result.toString());
 						break 'try0 Ok(());

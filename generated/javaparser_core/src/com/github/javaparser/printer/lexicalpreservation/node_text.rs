@@ -79,7 +79,7 @@ impl NodeText {
 	/// @throws IllegalArgumentException if no matching element is found
 	fn find_element(&self, matcher: &crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, from: i32) -> i32 {
 		let res: i32 = self.try_to_find_element(matcher, from);
-		if res == self.NOT_FOUND {
+		if res == crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText::NOT_FOUND {
 			return Err(IllegalArgumentException::new(&String::format("I could not find child '%s' from position %d. Elements: %s", matcher, from, &self.elements.to_list())));
 		}
 		return res;
@@ -138,7 +138,7 @@ impl NodeText {
 	pub fn remove(&self, matcher: &crate::com::github::javaparser::printer::lexicalpreservation::text_element_matcher::TextElementMatcher, potentially_following_whitespace: bool) /* thrown(java.lang.IllegalArgumentException | java.lang.UnsupportedOperationException) */ {
 		// Find the matching element using our optimized search
 		let index: i32 = self.try_to_find_element(matcher, 0);
-		if index == self.NOT_FOUND {
+		if index == crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText::NOT_FOUND {
 			return Err(IllegalArgumentException::new("No matching element found"));
 		}
 		// Remove the element

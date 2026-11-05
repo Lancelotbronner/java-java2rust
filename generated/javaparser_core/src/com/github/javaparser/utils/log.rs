@@ -12,12 +12,12 @@ pub struct Log;
 impl Log {
 	/// Change how logging is handled. You can set your own implementation that forwards to your logging library.
 	pub fn set_adapter(adapter: &crate::com::github::javaparser::utils::log::Adapter) {
-		self.CURRENT_ADAPTER = adapter;
+		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER = adapter;
 	}
 
 	/// For logging information that may help solving a problem.
 	pub fn trace(format: &java::lang::String, args: &[java::util::function::Supplier]) {
-		self.CURRENT_ADAPTER.trace(&crate::com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
+		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.trace(&crate::com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
 	}
 
 	fn make_formatting_supplier(format: &java::lang::String, args: &[java::util::function::Supplier]) -> java::util::function::Supplier {
@@ -32,22 +32,22 @@ impl Log {
 
 	/// For logging things that are nice to see scrolling by.
 	pub fn info(format: &java::lang::String, args: &[java::util::function::Supplier]) {
-		self.CURRENT_ADAPTER.info(&crate::com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
+		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.info(&crate::com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
 	}
 
 	/// For drawing attention to an error.
 	pub fn error(throwable: &java::lang::Throwable) {
-		self.CURRENT_ADAPTER.error(|| throwable, || null);
+		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.error(|| throwable, || null);
 	}
 
 	/// For drawing attention to an error that you don't have an exception for.
 	pub fn error(throwable: &java::lang::Throwable, format: &java::lang::String, args: &[java::util::function::Supplier]) {
-		self.CURRENT_ADAPTER.error(|| throwable, &crate::com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
+		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.error(|| throwable, &crate::com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
 	}
 
 	/// For drawing attention to an error that you don't have an exception for.
 	pub fn error(format: &java::lang::String, args: &[java::util::function::Supplier]) {
-		self.CURRENT_ADAPTER.error(|| null, &crate::com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
+		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.error(|| null, &crate::com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
 	}
 }
 

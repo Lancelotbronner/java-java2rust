@@ -66,8 +66,8 @@ impl crate::java2rust::annotation_member_info::AnnotationMemberInfo for Annotati
 impl AnnotationMemberInfo {
 	pub fn new(item: &crate::java2rust::rust_item::RustItem, java: &javaparser_core::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration) -> crate::java2rust::annotation_member_info::AnnotationMemberInfo {
 		let mut self_ = AnnotationMemberInfo {
-			base: FunctionInfo::new(item, &crate::java2rust::annotation_member_info::AnnotationMemberInfo::id(java), &Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&java.get_name_as_string())), crate::java2rust::rust_visibility::RustVisibility::INFERRED, // static annotation member.
-	RustParams::new(crate::java2rust::rust_self::RustSelf::REF, &List::of())),
+			base: FunctionInfo::new(item, &crate::java2rust::annotation_member_info::AnnotationMemberInfo::id(java), &Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&java.get_name_as_string())), crate::java2rust::rust_visibility::INFERRED, // static annotation member.
+	RustParams::new(crate::java2rust::rust_self::REF, &List::of())),
 			java: null,
 		};
 

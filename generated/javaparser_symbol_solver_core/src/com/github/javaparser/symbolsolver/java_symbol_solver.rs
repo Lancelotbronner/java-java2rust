@@ -46,7 +46,7 @@ impl JavaSymbolSolver {
 	/// Register this SymbolResolver into a CompilationUnit, so that symbol resolution becomes available to
 	/// all nodes part of the CompilationUnit.
 	pub fn inject(&self, destination: &javaparser_core::com::github::javaparser::ast::compilation_unit::CompilationUnit) {
-		destination.set_data(javaparser_core::com::github::javaparser::ast::node::Node::SYMBOL_RESOLVER_KEY, self);
+		destination.set_data(javaparser_core::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY, self);
 	}
 
 	pub fn resolve_declaration<T>(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, result_class: &java::lang::Class) -> T {
@@ -173,8 +173,8 @@ impl JavaSymbolSolver {
 				if "length".equals(&(node as FieldAccessExpr).get_name().get_id()) {
 					let scope_type: ResolvedType = (node as FieldAccessExpr).get_scope().calculate_resolved_type();
 					if scope_type.is_array() {
-						if result_class.isInstance(crate::com::github::javaparser::symbolsolver::java_symbol_solver::ArrayLengthValueDeclaration::INSTANCE) {
-							return result_class.cast(crate::com::github::javaparser::symbolsolver::java_symbol_solver::ArrayLengthValueDeclaration::INSTANCE);
+						if result_class.isInstance(crate::com::github::javaparser::symbolsolver::java_symbol_solver::INSTANCE) {
+							return result_class.cast(crate::com::github::javaparser::symbolsolver::java_symbol_solver::INSTANCE);
 						}
 					}
 				}

@@ -11,7 +11,7 @@ pub struct Substitution {
 
 impl Substitution {
 	pub fn empty() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::substitution::Substitution {
-		return self.EMPTY;
+		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::substitution::EMPTY;
 	}
 
 	pub fn with_pair(&self, type_parameter_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::substitution::Substitution {

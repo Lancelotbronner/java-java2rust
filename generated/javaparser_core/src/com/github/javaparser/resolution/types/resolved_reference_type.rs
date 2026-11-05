@@ -454,21 +454,21 @@ impl ResolvedReferenceType {
 	/// @see <a href="https://github.com/javaparser/javaparser/issues/2044">https://github.com/javaparser/javaparser/issues/2044</a>
 	pub fn is_java_lang_object(&self) -> bool {
 		return // Consider anonymous classes
-		self.is_reference_type() && self.has_name() && self.get_qualified_name().equals(self.JAVA_LANG_OBJECT);
+		self.is_reference_type() && self.has_name() && self.get_qualified_name().equals(crate::com::github::javaparser::resolution::types::resolved_reference_type::JAVA_LANG_OBJECT);
 	}
 
 	/// @return true, if this represents {@code java.lang.Enum}
 	/// @see ResolvedReferenceTypeDeclaration#isJavaLangEnum()
 	pub fn is_java_lang_enum(&self) -> bool {
 		return // Consider anonymous classes
-		self.is_reference_type() && self.has_name() && self.get_qualified_name().equals(self.JAVA_LANG_ENUM);
+		self.is_reference_type() && self.has_name() && self.get_qualified_name().equals(crate::com::github::javaparser::resolution::types::resolved_reference_type::JAVA_LANG_ENUM);
 	}
 
 	/// @return true, if this represents {@code java.lang.Record}
 	/// @see ResolvedReferenceTypeDeclaration#isJavaLangRecord()
 	pub fn is_java_lang_record(&self) -> bool {
 		return // Consider anonymous classes
-		self.is_reference_type() && self.has_name() && self.get_qualified_name().equals(self.JAVA_LANG_RECORD);
+		self.is_reference_type() && self.has_name() && self.get_qualified_name().equals(crate::com::github::javaparser::resolution::types::resolved_reference_type::JAVA_LANG_RECORD);
 	}
 
 	// /

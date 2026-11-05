@@ -114,7 +114,7 @@ impl<L, R> MutablePair {
 	/// @return the empty array singleton that can be assigned without compiler warning.
 	/// @since 3.10
 	pub fn empty_array<L, R>() -> &[crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair] {
-		return self.EMPTY_ARRAY as [MutablePair<L, R>; _];
+		return crate::org::apache::commons::lang3::tuple::mutable_pair::EMPTY_ARRAY as [MutablePair<L, R>; _];
 	}
 
 	/// Creates a mutable pair of two objects inferring the generic types.

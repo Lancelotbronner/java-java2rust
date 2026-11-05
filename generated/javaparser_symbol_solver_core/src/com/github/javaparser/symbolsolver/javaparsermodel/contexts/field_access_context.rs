@@ -247,7 +247,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		while !patterns_to_check.isEmpty() {
 			let pattern_to_check: ComponentPatternExpr = patterns_to_check.remove();
 			if pattern_to_check.is_type_pattern_expr() {
-				if !pattern_to_check.as_type_pattern_expr()?.get_name_as_string().equals(UNNAMED_PLACEHOLDER) {
+				if !pattern_to_check.as_type_pattern_expr()?.get_name_as_string().equals(javaparser_core::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr::UNNAMED_PLACEHOLDER) {
 					discovered_type_patterns.add(&pattern_to_check.as_type_pattern_expr()?);
 				}
 			} else if pattern_to_check.is_record_pattern_expr() {
@@ -283,8 +283,8 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 		let scope: Expression = self.base.base.wrapped_node.get_scope();
 		if self.base.base.wrapped_node.get_name().to_string()?.equals(name) {
 			let type_of_scope: ResolvedType = JavaParserFacade::get(self.base.base.type_solver).get_type(scope)?;
-			if type_of_scope.is_array() && self.ARRAY_LENGTH_FIELD_NAME.equals(name) {
-				return Optional::of(Value::new(ResolvedPrimitiveType::INT, self.ARRAY_LENGTH_FIELD_NAME));
+			if type_of_scope.is_array() && crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::field_access_context::FieldAccessContext::ARRAY_LENGTH_FIELD_NAME.equals(name) {
+				return Optional::of(Value::new(ResolvedPrimitiveType::INT, crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::field_access_context::FieldAccessContext::ARRAY_LENGTH_FIELD_NAME));
 			}
 			if type_of_scope.is_reference_type() {
 				return self.solve_symbol_as_value(name, &type_of_scope.as_reference_type()?);

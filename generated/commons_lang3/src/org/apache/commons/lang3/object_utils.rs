@@ -568,7 +568,7 @@ impl ObjectUtils {
 	/// @since 3.2
 	pub fn identity_to_string(appendable: &java::lang::Appendable, object: &java::lang::Object) /* thrown(java.io.IOException) */ {
 		Objects::requireNonNull(object, "object");
-		appendable.append(&object.getClass().getName()).append(self.AT_SIGN).append(&crate::org::apache::commons::lang3::object_utils::ObjectUtils::identity_hash_code_hex(object));
+		appendable.append(&object.getClass().getName()).append(crate::org::apache::commons::lang3::object_utils::ObjectUtils::AT_SIGN).append(&crate::org::apache::commons::lang3::object_utils::ObjectUtils::identity_hash_code_hex(object));
 	}
 
 	/// Gets the toString that would be produced by {@link Object} if a class did not override toString itself. {@code null} will return {@code null}.
@@ -587,7 +587,7 @@ impl ObjectUtils {
 		/* final */ let hex_string: String = crate::org::apache::commons::lang3::object_utils::ObjectUtils::identity_hash_code_hex(object);
 		/* final */ let builder: StringBuilder = StringBuilder::new(name.length() + 1 + hex_string.length());
 		// @formatter:off
-		builder.append(name).append(self.AT_SIGN).append(hex_string);
+		builder.append(name).append(crate::org::apache::commons::lang3::object_utils::ObjectUtils::AT_SIGN).append(hex_string);
 		// @formatter:on
 		return builder.toString();
 	}
@@ -610,7 +610,7 @@ impl ObjectUtils {
 		/* final */ let name: String = object.getClass().getName();
 		/* final */ let hex_string: String = crate::org::apache::commons::lang3::object_utils::ObjectUtils::identity_hash_code_hex(object);
 		builder.ensure_capacity(builder.length() + name.length() + 1 + hex_string.length());
-		builder.append(name).append(self.AT_SIGN).append(hex_string);
+		builder.append(name).append(crate::org::apache::commons::lang3::object_utils::ObjectUtils::AT_SIGN).append(hex_string);
 	}
 
 	/// Appends the toString that would be produced by {@link Object}
@@ -629,7 +629,7 @@ impl ObjectUtils {
 		/* final */ let name: String = object.getClass().getName();
 		/* final */ let hex_string: String = crate::org::apache::commons::lang3::object_utils::ObjectUtils::identity_hash_code_hex(object);
 		buffer.ensureCapacity(buffer.length() + name.length() + 1 + hex_string.length());
-		buffer.append(name).append(self.AT_SIGN).append(hex_string);
+		buffer.append(name).append(crate::org::apache::commons::lang3::object_utils::ObjectUtils::AT_SIGN).append(hex_string);
 	}
 
 	/// Appends the toString that would be produced by {@link Object}
@@ -648,7 +648,7 @@ impl ObjectUtils {
 		/* final */ let name: String = object.getClass().getName();
 		/* final */ let hex_string: String = crate::org::apache::commons::lang3::object_utils::ObjectUtils::identity_hash_code_hex(object);
 		builder.ensureCapacity(builder.length() + name.length() + 1 + hex_string.length());
-		builder.append(name).append(self.AT_SIGN).append(hex_string);
+		builder.append(name).append(crate::org::apache::commons::lang3::object_utils::ObjectUtils::AT_SIGN).append(hex_string);
 	}
 
 	/// Tests whether the given object is an Object array or a primitive array in a null-safe manner.
@@ -1044,7 +1044,7 @@ impl Null {
 	/// Ensures singleton after serialization.
 	/// @return the singleton value.
 	fn read_resolve(&self) -> java::lang::Object {
-		return NULL;
+		return crate::org::apache::commons::lang3::object_utils::NULL;
 	}
 }
 

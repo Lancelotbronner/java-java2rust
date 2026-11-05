@@ -324,6 +324,11 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		try {
 			if (!resolved.isField())
 				return false;
+			// A static field is a global, not part of the struct (D-CONST): reading or writing
+			// it does not touch the instance, so it neither takes `&mut self` nor makes a
+			// receiver of it one.
+			if (resolved.asField().isStatic())
+				return false;
 			RustItem item = items.peek();
 			String declaringId = resolved.asField().declaringType().getId();
 			if (Objects.equals(item.id(), declaringId))

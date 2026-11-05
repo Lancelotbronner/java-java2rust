@@ -114,7 +114,7 @@ impl ReflectionTypeSolver {
 	}
 
 	pub fn new(jre_only: bool) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::reflection_type_solver::ReflectionTypeSolver {
-		let mut self_ = ReflectionTypeSolver::new(if jre_only { self_.JRE_ONLY } else { self_.ALL_CLASSES });
+		let mut self_ = ReflectionTypeSolver::new(if jre_only { crate::com::github::javaparser::symbolsolver::resolution::typesolvers::reflection_type_solver::JRE_ONLY } else { crate::com::github::javaparser::symbolsolver::resolution::typesolvers::reflection_type_solver::ALL_CLASSES });
 		self_
 	}
 

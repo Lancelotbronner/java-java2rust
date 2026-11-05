@@ -94,7 +94,7 @@ impl JavaParser {
 			for processor in processors {
 				processor.post_process(result, self.configuration);
 			}
-			result.get_problems().sort(PROBLEM_BY_BEGIN_POSITION);
+			result.get_problems().sort(crate::com::github::javaparser::problem::PROBLEM_BY_BEGIN_POSITION);
 			return result;
 			break 'try0 Ok(());
 		};

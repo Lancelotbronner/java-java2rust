@@ -239,150 +239,150 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @since 2.2
 	fn append_cyclic_object(&self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, value: &java::lang::Object) { ObjectUtils::identity_to_string(buffer, value) }
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	fn append_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &[bool]) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.append_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	/// Appends to the {@code toString} the end of data indicator.
@@ -745,17 +745,17 @@ impl crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle
 	/// @since 2.0
 	fn is_use_short_class_name(&self) -> bool { self.base.base.use_short_class_name }
 	fn reflection_append_array_detail(&mut self, buffer: &java::lang::StringBuffer, field_name: &java::lang::String, array: &java::lang::Object) {
-		self.spaces += self.INDENT;
+		self.spaces += crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 		self.base.reflection_append_array_detail(buffer, field_name, array);
-		self.spaces -= self.INDENT;
+		self.spaces -= crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT;
 		self.reset_indent();
 	}
 	/// Remove the last field separator from the buffer.
 	/// @param buffer the {@link StringBuffer} to populate.
 	/// @since 2.0
 	fn remove_last_field_separator(&self, buffer: &java::lang::StringBuffer) {
-		if crate::org::apache::commons::lang3::strings::Strings::CS.ends_with(buffer, &self.get_field_separator()) {
+		if crate::org::apache::commons::lang3::strings::CS.ends_with(buffer, &self.get_field_separator()) {
 			buffer.setLength(buffer.length() - self.get_field_separator().length());
 		}
 	}
@@ -888,10 +888,10 @@ impl crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_
 	fn reset_indent(&mut self) {
 		self.set_array_start("{" + System::lineSeparator() + self.spacer(self.spaces));
 		self.set_array_separator("," + System::lineSeparator() + self.spacer(self.spaces));
-		self.set_array_end(System::lineSeparator() + self.spacer(self.spaces - self.INDENT) + "}");
+		self.set_array_end(System::lineSeparator() + self.spacer(self.spaces - crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT) + "}");
 		self.set_content_start("[" + System::lineSeparator() + self.spacer(self.spaces));
 		self.set_field_separator("," + System::lineSeparator() + self.spacer(self.spaces));
-		self.set_content_end(System::lineSeparator() + self.spacer(self.spaces - self.INDENT) + "]");
+		self.set_content_end(System::lineSeparator() + self.spacer(self.spaces - crate::org::apache::commons::lang3::builder::multiline_recursive_to_string_style::MultilineRecursiveToStringStyle::INDENT) + "]");
 	}
 	/// Creates a StringBuilder responsible for the indenting.
 	/// @param spaces how far to indent

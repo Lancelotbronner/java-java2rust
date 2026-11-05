@@ -24,10 +24,10 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 			out.write(&self.to_utf16_escape(code_point));
 		} else {
 			out.write("\\u");
-			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 12 & 15]);
-			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 8 & 15]);
-			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 4 & 15]);
-			out.write(self.base.base.base.HEX_DIGITS[code_point & 15]);
+			out.write(crate::org::apache::commons::lang3::text::translate::char_sequence_translator::HEX_DIGITS[code_point /* signed */ >> 12 & 15]);
+			out.write(crate::org::apache::commons::lang3::text::translate::char_sequence_translator::HEX_DIGITS[code_point /* signed */ >> 8 & 15]);
+			out.write(crate::org::apache::commons::lang3::text::translate::char_sequence_translator::HEX_DIGITS[code_point /* signed */ >> 4 & 15]);
+			out.write(crate::org::apache::commons::lang3::text::translate::char_sequence_translator::HEX_DIGITS[code_point & 15]);
 		}
 		return true;
 	}
@@ -45,10 +45,10 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 			out.write(&self.to_utf16_escape(code_point));
 		} else {
 			out.write("\\u");
-			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 12 & 15]);
-			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 8 & 15]);
-			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 4 & 15]);
-			out.write(self.base.base.base.HEX_DIGITS[code_point & 15]);
+			out.write(crate::org::apache::commons::lang3::text::translate::char_sequence_translator::HEX_DIGITS[code_point /* signed */ >> 12 & 15]);
+			out.write(crate::org::apache::commons::lang3::text::translate::char_sequence_translator::HEX_DIGITS[code_point /* signed */ >> 8 & 15]);
+			out.write(crate::org::apache::commons::lang3::text::translate::char_sequence_translator::HEX_DIGITS[code_point /* signed */ >> 4 & 15]);
+			out.write(crate::org::apache::commons::lang3::text::translate::char_sequence_translator::HEX_DIGITS[code_point & 15]);
 		}
 		return true;
 	}
@@ -66,10 +66,10 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 			out.write(&self.to_utf16_escape(code_point));
 		} else {
 			out.write("\\u");
-			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 12 & 15]);
-			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 8 & 15]);
-			out.write(self.base.base.base.HEX_DIGITS[code_point /* signed */ >> 4 & 15]);
-			out.write(self.base.base.base.HEX_DIGITS[code_point & 15]);
+			out.write(crate::org::apache::commons::lang3::text::translate::char_sequence_translator::HEX_DIGITS[code_point /* signed */ >> 12 & 15]);
+			out.write(crate::org::apache::commons::lang3::text::translate::char_sequence_translator::HEX_DIGITS[code_point /* signed */ >> 8 & 15]);
+			out.write(crate::org::apache::commons::lang3::text::translate::char_sequence_translator::HEX_DIGITS[code_point /* signed */ >> 4 & 15]);
+			out.write(crate::org::apache::commons::lang3::text::translate::char_sequence_translator::HEX_DIGITS[code_point & 15]);
 		}
 		return true;
 	}

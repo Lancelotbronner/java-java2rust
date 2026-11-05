@@ -26,7 +26,7 @@ impl SourceZipTypeSolver {
 	const CACHE_SIZE_UNSET: i32 = -1;
 
 	pub fn new(sources: &javaparser_core::com::github::javaparser::utils::source_zip::SourceZip) -> crate::javaparser::source_zip_type_solver::SourceZipTypeSolver {
-		let mut self_ = SourceZipTypeSolver::new(sources, self_.CACHE_SIZE_UNSET);
+		let mut self_ = SourceZipTypeSolver::new(sources, crate::javaparser::source_zip_type_solver::SourceZipTypeSolver::CACHE_SIZE_UNSET);
 		self_
 	}
 

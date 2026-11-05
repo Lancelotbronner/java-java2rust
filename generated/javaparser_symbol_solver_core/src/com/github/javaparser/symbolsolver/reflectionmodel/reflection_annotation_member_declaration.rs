@@ -23,13 +23,13 @@ pub struct ReflectionAnnotationMemberDeclaration {
 
 impl ReflectionAnnotationMemberDeclaration {
 	// init {  // Rust has no static initializer
-	// 	self.value_as_expression_converters.put(java::lang::class_of::<Boolean>(), |value| BooleanLiteralExpr::new(value as Boolean));
-	// 	self.value_as_expression_converters.put(java::lang::class_of::<Character>(), |value| CharLiteralExpr::new(value as Character));
-	// 	self.value_as_expression_converters.put(java::lang::class_of::<Double>(), |value| DoubleLiteralExpr::new(value as Double));
-	// 	self.value_as_expression_converters.put(java::lang::class_of::<Integer>(), |value| IntegerLiteralExpr::new(value as Integer));
-	// 	self.value_as_expression_converters.put(java::lang::class_of::<Long>(), |value| LongLiteralExpr::new(value as Long));
-	// 	self.value_as_expression_converters.put(java::lang::class_of::<String>(), |value| StringLiteralExpr::new(value as String));
-	// 	self.value_as_expression_converters.put(java::lang::class_of::<Class>(), |value| {
+	// 	crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_annotation_member_declaration::valueAsExpressionConverters.put(java::lang::class_of::<Boolean>(), |value| BooleanLiteralExpr::new(value as Boolean));
+	// 	crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_annotation_member_declaration::valueAsExpressionConverters.put(java::lang::class_of::<Character>(), |value| CharLiteralExpr::new(value as Character));
+	// 	crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_annotation_member_declaration::valueAsExpressionConverters.put(java::lang::class_of::<Double>(), |value| DoubleLiteralExpr::new(value as Double));
+	// 	crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_annotation_member_declaration::valueAsExpressionConverters.put(java::lang::class_of::<Integer>(), |value| IntegerLiteralExpr::new(value as Integer));
+	// 	crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_annotation_member_declaration::valueAsExpressionConverters.put(java::lang::class_of::<Long>(), |value| LongLiteralExpr::new(value as Long));
+	// 	crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_annotation_member_declaration::valueAsExpressionConverters.put(java::lang::class_of::<String>(), |value| StringLiteralExpr::new(value as String));
+	// 	crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_annotation_member_declaration::valueAsExpressionConverters.put(java::lang::class_of::<Class>(), |value| {
 	// 		/* final */ let r#type: ClassOrInterfaceType = ClassOrInterfaceType::new(null, &(value as Class).getSimpleName());
 	// 		return ClassExpr::new(r#type);
 	// 	});
@@ -73,7 +73,7 @@ impl ReflectionAnnotationMemberDeclaration {
 			}).collect(&NodeList::to_node_list());
 			return NormalAnnotationExpr::new(Name::new(&annotation_type.getSimpleName()), pairs);
 		}
-		let r#fn: Function = self.value_as_expression_converters.get(&value.getClass());
+		let r#fn: Function = crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_annotation_member_declaration::valueAsExpressionConverters.get(&value.getClass());
 		if r#fn == null {
 			return Err(UnsupportedOperationException::new(&String::format("Obtaining the default value of the annotation member %s (of type %s) is not supported yet.", &self.annotation_member.getName(), &value.getClass().getSimpleName())));
 		}

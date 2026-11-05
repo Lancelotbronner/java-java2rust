@@ -349,7 +349,7 @@ impl MethodResolutionLogic {
 				if bounds.size() == 1 {
 					return bounds.get(0).get_type();
 				}
-				return ReferenceTypeImpl::new(&type_solver.solve_type(self.JAVA_LANG_OBJECT)?);
+				return ReferenceTypeImpl::new(&type_solver.solve_type(crate::com::github::javaparser::resolution::logic::method_resolution_logic::JAVA_LANG_OBJECT)?);
 			}
 			return r#type;
 		}
@@ -470,7 +470,7 @@ impl MethodResolutionLogic {
 				if tp.get_bounds().isEmpty() {
 					// expectedArgumentType = expectedArgumentType.replaceTypeVariables(tp.getName(), new
 					// ReferenceTypeUsageImpl(typeSolver.solveType(JAVA_LANG_OBJECT), typeSolver));
-					expected_argument_type = expected_argument_type.replace_type_variables(tp, &ResolvedWildcard::extends_bound(ReferenceTypeImpl::new(&type_solver.solve_type(self.JAVA_LANG_OBJECT)?)));
+					expected_argument_type = expected_argument_type.replace_type_variables(tp, &ResolvedWildcard::extends_bound(ReferenceTypeImpl::new(&type_solver.solve_type(crate::com::github::javaparser::resolution::logic::method_resolution_logic::JAVA_LANG_OBJECT)?)));
 				} else if tp.get_bounds().size() == 1 {
 					let bound: Bound = tp.get_bounds().get(0);
 					if bound.is_extends() {
@@ -490,13 +490,13 @@ impl MethodResolutionLogic {
 			let mut expected_type_with_substitutions: ResolvedType = expected_type_without_substitutions;
 			for tp in type_parameters {
 				if tp.get_bounds().isEmpty() {
-					expected_type_with_substitutions = expected_type_with_substitutions.replace_type_variables(tp, ReferenceTypeImpl::new(&type_solver.solve_type(self.JAVA_LANG_OBJECT)?));
+					expected_type_with_substitutions = expected_type_with_substitutions.replace_type_variables(tp, ReferenceTypeImpl::new(&type_solver.solve_type(crate::com::github::javaparser::resolution::logic::method_resolution_logic::JAVA_LANG_OBJECT)?));
 				} else if tp.get_bounds().size() == 1 {
 					let bound: Bound = tp.get_bounds().get(0);
 					if bound.is_extends() {
 						expected_type_with_substitutions = expected_type_with_substitutions.replace_type_variables(tp, &bound.get_type());
 					} else {
-						expected_type_with_substitutions = expected_type_with_substitutions.replace_type_variables(tp, ReferenceTypeImpl::new(&type_solver.solve_type(self.JAVA_LANG_OBJECT)?));
+						expected_type_with_substitutions = expected_type_with_substitutions.replace_type_variables(tp, ReferenceTypeImpl::new(&type_solver.solve_type(crate::com::github::javaparser::resolution::logic::method_resolution_logic::JAVA_LANG_OBJECT)?));
 					}
 				} else {
 					return Err(UnsupportedOperationException::new());

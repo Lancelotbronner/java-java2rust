@@ -1635,7 +1635,7 @@ impl PrettyPrintVisitor {
 		if self.configuration.is_ignore_comments() {
 			return;
 		}
-		self.printer.print(&n.get_header()).println(&crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&self.RTRIM.matcher(&n.get_content()).replaceAll(""), ""));
+		self.printer.print(&n.get_header()).println(&crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(&crate::com::github::javaparser::printer::pretty_print_visitor::RTRIM.matcher(&n.get_content()).replaceAll(""), ""));
 	}
 
 	pub fn visit(&mut self, n: &crate::com::github::javaparser::ast::comments::block_comment::BlockComment, arg: &java::lang::Void) {

@@ -72,7 +72,7 @@ impl ToStringBuilder {
 	/// development and a compact style in production.</p>
 	/// @return the default {@link ToStringStyle}, never null
 	pub fn get_default_style() -> crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle {
-		return self.default_style;
+		return crate::org::apache::commons::lang3::builder::to_string_builder::defaultStyle;
 	}
 
 	/// Uses {@link ReflectionToStringBuilder} to generate a
@@ -130,7 +130,7 @@ impl ToStringBuilder {
 	/// @param style  the default {@link ToStringStyle}
 	/// @throws NullPointerException if the style is {@code null}
 	pub fn set_default_style(style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) {
-		self.default_style = Objects::requireNonNull(style, "style");
+		crate::org::apache::commons::lang3::builder::to_string_builder::defaultStyle = Objects::requireNonNull(style, "style");
 	}
 
 	pub fn new(object: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
@@ -758,4 +758,4 @@ impl ToStringBuilder {
 
 impl crate::org::apache::commons::lang3::builder::builder::Builder for ToStringBuilder {}
 
-static defaultStyle: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle = crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::DEFAULT_STYLE;
+static defaultStyle: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle = crate::org::apache::commons::lang3::builder::to_string_style::DEFAULT_STYLE;

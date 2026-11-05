@@ -225,7 +225,7 @@ impl Fraction {
 		}
 		if numerator == 0 {
 			// normalize zero.
-			return self.ZERO;
+			return crate::org::apache::commons::lang3::math::fraction::ZERO;
 		}
 		// allow 2^k/-2^31 as a valid fraction (where k>0)
 		if denominator == Integer::MIN_VALUE && (numerator & 1) == 0 {
@@ -601,7 +601,7 @@ impl Fraction {
 	pub fn multiply_by(&self, fraction: &crate::org::apache::commons::lang3::math::fraction::Fraction) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		Objects::requireNonNull(fraction, "fraction");
 		if self.numerator == 0 || fraction.numerator == 0 {
-			return self.ZERO;
+			return crate::org::apache::commons::lang3::math::fraction::ZERO;
 		}
 		// knuth 4.5.1
 		// make sure we don't overflow unless the result *must* overflow.
@@ -636,7 +636,7 @@ impl Fraction {
 			return self;
 		}
 		if power == 0 {
-			return self.ONE;
+			return crate::org::apache::commons::lang3::math::fraction::ONE;
 		}
 		if power < 0 {
 			if power == Integer::MIN_VALUE {
@@ -660,7 +660,7 @@ impl Fraction {
 	/// @return a new reduced fraction instance, or this if no simplification possible
 	pub fn reduce(&self) -> crate::org::apache::commons::lang3::math::fraction::Fraction {
 		if self.numerator == 0 {
-			return if self.equals(self.ZERO) { self } else { self.ZERO };
+			return if self.equals(crate::org::apache::commons::lang3::math::fraction::ZERO) { self } else { crate::org::apache::commons::lang3::math::fraction::ZERO };
 		}
 		/* final */ let gcd: i32 = crate::org::apache::commons::lang3::math::fraction::Fraction::greatest_common_divisor(&Math::abs(self.numerator), self.denominator)?;
 		if gcd == 1 {

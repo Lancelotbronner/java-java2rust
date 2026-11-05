@@ -163,7 +163,7 @@ impl<O> ArrayCollector {
 	}
 
 	pub fn characteristics(&self) -> java::util::Set {
-		return self.characteristics;
+		return crate::org::apache::commons::lang3::streams::characteristics;
 	}
 
 	pub fn combiner(&self) -> java::util::function::BinaryOperator {

@@ -98,7 +98,7 @@ impl HashCodeBuilder {
 	/// @return Set the registry of objects being traversed
 	/// @since 2.3
 	fn get_registry() -> java::util::Set {
-		return self.REGISTRY.get();
+		return crate::org::apache::commons::lang3::builder::hash_code_builder::REGISTRY.get();
 	}
 
 	/// Tests whether the registry contains the given object. Used by the reflection methods to avoid
@@ -298,7 +298,7 @@ impl HashCodeBuilder {
 	/// if the object is {@code null}
 	/// @see HashCodeExclude
 	pub fn reflection_hash_code(object: &java::lang::Object, test_transients: bool) -> i32 {
-		return crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(self.DEFAULT_INITIAL_VALUE, self.DEFAULT_MULTIPLIER_VALUE, object, test_transients, null)?;
+		return crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::DEFAULT_INITIAL_VALUE, crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::DEFAULT_MULTIPLIER_VALUE, object, test_transients, null)?;
 	}
 
 	/// Uses reflection to build a valid hash code from the fields of {@code object}.
@@ -356,7 +356,7 @@ impl HashCodeBuilder {
 	/// if the object is {@code null}
 	/// @see HashCodeExclude
 	pub fn reflection_hash_code(object: &java::lang::Object, exclude_fields: &[java::lang::String]) -> i32 {
-		return crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(self.DEFAULT_INITIAL_VALUE, self.DEFAULT_MULTIPLIER_VALUE, object, false, null, exclude_fields)?;
+		return crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::reflection_hash_code(crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::DEFAULT_INITIAL_VALUE, crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::DEFAULT_MULTIPLIER_VALUE, object, false, null, exclude_fields)?;
 	}
 
 	/// Registers the given object. Used by the reflection methods to avoid infinite loops.
@@ -377,7 +377,7 @@ impl HashCodeBuilder {
 		/* final */ let registry: Set = crate::org::apache::commons::lang3::builder::hash_code_builder::HashCodeBuilder::get_registry();
 		registry.remove(IDKey::new(value));
 		if registry.isEmpty() {
-			self.REGISTRY.remove();
+			crate::org::apache::commons::lang3::builder::hash_code_builder::REGISTRY.remove();
 		}
 	}
 

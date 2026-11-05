@@ -84,6 +84,15 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// printing the scope as well splices the crate root into the middle of it. An id registered with
 	/// /// the bare member name (D1 enums, instance fields) keeps printing `<scope>.<member>`.
 	fn member_path(&self, id: &java::lang::String, bare: &java::lang::String) -> java::lang::String;
+	/// /// How a static field of a registered item is reached. D-CONST splits the two shapes:
+	/// /// a promoted constant is declared inside the item's `impl` block, so its path carries
+	/// /// the item's name (`crate::p::A::C`); a `static` global is declared beside the item —
+	/// /// Rust has no static inside `impl` — so its path stops at the module (`crate::p::f`).
+	/// /// The root follows D-PATH: `crate::` while the declaring crate is the one being printed,
+	/// /// that crate's name otherwise. Falls back to {@link memberPath} (an enum constant, a
+	/// /// member this run registered a name for but no static info behind) so the caller keeps
+	/// /// whatever path that spelling gives.
+	fn static_field_path(&self, declaring_id: &java::lang::String, bare: &java::lang::String) -> java::lang::String;
 	fn is_name_expr(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool;
 	fn is_increment_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool;
 	fn is_decrement_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool;
@@ -1024,7 +1033,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		if value.startsWith(".") {
 			value = "0" + value;
 		}
-		if commons_lang3::org::apache::commons::lang3::strings::Strings::CS.ends_with_any(value, search_strings) {
+		if commons_lang3::org::apache::commons::lang3::strings::CS.ends_with_any(value, search_strings) {
 			value = value.substring(0, value.length() - 1);
 		}
 		if value.endsWith(".") {
@@ -1073,6 +1082,33 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 	fn member_path(&self, id: &java::lang::String, bare: &java::lang::String) -> java::lang::String {
 		/* final */ let found: String = self.transpiler.registry.name_of(id);
 		return if found != null && !found.equals(bare) { found } else { null };
+	}
+	/// /// How a static field of a registered item is reached. D-CONST splits the two shapes:
+	/// /// a promoted constant is declared inside the item's `impl` block, so its path carries
+	/// /// the item's name (`crate::p::A::C`); a `static` global is declared beside the item —
+	/// /// Rust has no static inside `impl` — so its path stops at the module (`crate::p::f`).
+	/// /// The root follows D-PATH: `crate::` while the declaring crate is the one being printed,
+	/// /// that crate's name otherwise. Falls back to {@link memberPath} (an enum constant, a
+	/// /// member this run registered a name for but no static info behind) so the caller keeps
+	/// /// whatever path that spelling gives.
+	fn static_field_path(&self, declaring_id: &java::lang::String, bare: &java::lang::String) -> java::lang::String {
+		/* final */ let owner: RustItem = self.transpiler.registry.item(declaring_id);
+		if owner != null {
+			for field in owner.statics {
+				if field.name.equals(bare) {
+					// Asked, not read: `isConst` is only filled in by {@link StaticInfo.analyze},
+					// and a reference printed before that leaves it false — the reference would then
+					// point at the module while the same static's own declaration prints a `const`
+					// inside the item. {@link StaticInfo.promotable} is the predicate that decides
+					// the declaration and caches its answer, so both spellings agree.
+					/* final */ let constant: bool = field.promotable(self.transpiler);
+					/* final */ let same_crate: bool = self.transpiler.registry.printing == null || owner.module.crate.name.equals(self.transpiler.registry.printing);
+					/* final */ let path: String = if constant { (if same_crate { owner.path() } else { owner.absolute_path() }) } else { (if same_crate { owner.module.path } else { owner.module.absolute }) };
+					return "%s::%s".formatted(path, field.name);
+				}
+			}
+		}
+		return self.member_path(&"%s.%s".formatted(declaring_id, bare), bare);
 	}
 	fn is_name_expr(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<NameExpr>(e) && ne.get_name_as_string().equals(var_name) }
 	fn is_increment_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<UnaryExpr>(e) && (ue.get_operator() == UnaryExpr::Operator::POSTFIX_INCREMENT || ue.get_operator() == UnaryExpr::Operator::PREFIX_INCREMENT) && self.is_name_expr(&ue.get_expression(), var_name) }

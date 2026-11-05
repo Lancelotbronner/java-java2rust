@@ -50,10 +50,10 @@ impl RustUnit {
 		// The parsed unit carries its file, so a diagnostic about any node in it
 		// can name the source the node was printed from.
 		java.get_result().ifPresent(|unit: &CompilationUnit| {
-			unit.set_data(crate::java2rust::rust_data::RustData::UNIT_PATH, path);
+			unit.set_data(crate::java2rust::rust_data::UNIT_PATH, path);
 			// file still transpiles and its problems print as "// FIXME:" from {@link toString}.
 			if !java.is_successful() {
-				StaticJavaParser::get_parser_configuration().get_symbol_resolver().ifPresent(|solver: &SymbolResolver| unit.set_data(javaparser_core::com::github::javaparser::ast::node::Node::SYMBOL_RESOLVER_KEY, solver));
+				StaticJavaParser::get_parser_configuration().get_symbol_resolver().ifPresent(|solver: &SymbolResolver| unit.set_data(javaparser_core::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY, solver));
 			}
 		});
 		// renders, so it also goes to {@link Diagnostics} (file + javaparser's position).

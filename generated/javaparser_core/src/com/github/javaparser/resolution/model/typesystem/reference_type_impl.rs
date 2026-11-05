@@ -445,15 +445,15 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 	/// @see ResolvedReferenceTypeDeclaration#isJavaLangObject()
 	/// @see <a href="https://github.com/javaparser/javaparser/issues/2044">https://github.com/javaparser/javaparser/issues/2044</a>
 	fn is_java_lang_object(&self) -> bool { // Consider anonymous classes
-	self.is_reference_type() && self.has_name() && self.get_qualified_name().equals(self.base.JAVA_LANG_OBJECT) }
+	self.is_reference_type() && self.has_name() && self.get_qualified_name().equals(crate::com::github::javaparser::resolution::types::resolved_reference_type::JAVA_LANG_OBJECT) }
 	/// @return true, if this represents {@code java.lang.Enum}
 	/// @see ResolvedReferenceTypeDeclaration#isJavaLangEnum()
 	fn is_java_lang_enum(&self) -> bool { // Consider anonymous classes
-	self.is_reference_type() && self.has_name() && self.get_qualified_name().equals(self.base.JAVA_LANG_ENUM) }
+	self.is_reference_type() && self.has_name() && self.get_qualified_name().equals(crate::com::github::javaparser::resolution::types::resolved_reference_type::JAVA_LANG_ENUM) }
 	/// @return true, if this represents {@code java.lang.Record}
 	/// @see ResolvedReferenceTypeDeclaration#isJavaLangRecord()
 	fn is_java_lang_record(&self) -> bool { // Consider anonymous classes
-	self.is_reference_type() && self.has_name() && self.get_qualified_name().equals(self.base.JAVA_LANG_RECORD) }
+	self.is_reference_type() && self.has_name() && self.get_qualified_name().equals(crate::com::github::javaparser::resolution::types::resolved_reference_type::JAVA_LANG_RECORD) }
 	// /
 	// / boxing/unboxing capability
 	// /
@@ -488,7 +488,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 
 impl crate::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl for ReferenceTypeImpl {
 	fn as_type_parameter(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration { self.base.typeDeclaration.as_type_parameter()? }
-	fn is_assignable_by_reference_type(&self, qname: &java::lang::String) -> bool { Stream::of(self.ASSIGNABLE_REFERENCE_TYPE).anyMatch(|r#ref| r#ref.equals(qname)) }
+	fn is_assignable_by_reference_type(&self, qname: &java::lang::String) -> bool { Stream::of(crate::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ASSIGNABLE_REFERENCE_TYPE).anyMatch(|r#ref| r#ref.equals(qname)) }
 	fn mention(&self, type_parameters: &java::util::List) -> bool { self.type_parameters_values().stream().anyMatch(|tp| tp.mention(type_parameters)?) }
 }
 

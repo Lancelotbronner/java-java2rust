@@ -23,7 +23,7 @@ impl ClassLoaderUtils {
 	}
 
 	fn get_u_r_ls(cl: &java::lang::ClassLoader) -> &[java::net::URL] {
-		return if java::lang::instance_of::<URLClassLoader>(cl) { (cl as URLClassLoader).getURLs() } else { self.EMPTY_URL_ARRAY };
+		return if java::lang::instance_of::<URLClassLoader>(cl) { (cl as URLClassLoader).getURLs() } else { crate::org::apache::commons::lang3::class_loader_utils::EMPTY_URL_ARRAY };
 	}
 
 	/// Converts the given class loader to a String calling {@link #toString(URLClassLoader)}.

@@ -74,7 +74,7 @@ impl<L, M, R> ImmutableTriple {
 	/// @return the empty array singleton that can be assigned without compiler warning.
 	/// @since 3.10
 	pub fn empty_array<L, M, R>() -> &[crate::org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple] {
-		return self.EMPTY_ARRAY as [ImmutableTriple<L, M, R>; _];
+		return crate::org::apache::commons::lang3::tuple::immutable_triple::EMPTY_ARRAY as [ImmutableTriple<L, M, R>; _];
 	}
 
 	/// Gets the immutable triple of nulls singleton.
@@ -84,7 +84,7 @@ impl<L, M, R> ImmutableTriple {
 	/// @return an immutable triple of nulls.
 	/// @since 3.6
 	pub fn null_triple<L, M, R>() -> crate::org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
-		return self.NULL;
+		return crate::org::apache::commons::lang3::tuple::immutable_triple::NULL;
 	}
 
 	/// Creates an immutable triple of three objects inferring the generic types.

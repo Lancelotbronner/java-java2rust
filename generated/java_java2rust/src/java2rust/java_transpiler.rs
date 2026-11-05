@@ -46,7 +46,7 @@ impl JavaTranspiler {
 		};
 
 		self_.solver = JavaSymbolSolver::new(self_.solvers);
-		self_.solvers.set_exception_handler(javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::IGNORE_ALL);
+		self_.solvers.set_exception_handler(javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::IGNORE_ALL);
 		self_.solvers.add(ReflectionTypeSolver::new());
 		self_.external_type_solver = TranspilerTypeSolver::new(self_);
 		self_.solvers.add(self_.external_type_solver);
@@ -302,7 +302,7 @@ impl JavaTranspiler {
 
 	fn add_sub_item(&self, input: &java::io::File, root: &java::io::File, jar: &crate::java2rust::rust_jar::RustJar, parent_module: &crate::java2rust::rust_package::RustPackage) -> bool {
 		let module_name: String = FilenameUtils.remove_extension(&input.getName());
-		let module: RustPackage = parent_module.submodule(module_name, crate::java2rust::rust_visibility::RustVisibility::PUB);
+		let module: RustPackage = parent_module.submodule(module_name, crate::java2rust::rust_visibility::PUB);
 		let added: bool = self.add_item(input, root, jar, module);
 		if !added {
 			module.delete();

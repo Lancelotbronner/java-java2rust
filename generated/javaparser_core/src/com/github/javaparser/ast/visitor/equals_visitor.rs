@@ -17,7 +17,7 @@ pub struct EqualsVisitor;
 
 impl EqualsVisitor {
 	pub fn equals(n: &crate::com::github::javaparser::ast::node::Node, n2: &crate::com::github::javaparser::ast::node::Node) -> bool {
-		return self.SINGLETON.node_equals(n, n2);
+		return crate::com::github::javaparser::ast::visitor::equals_visitor::SINGLETON.node_equals(n, n2);
 	}
 
 	fn new() -> crate::com::github::javaparser::ast::visitor::equals_visitor::EqualsVisitor {

@@ -73,7 +73,7 @@ impl FunctionalInterfaceLogic {
 	pub fn is_functional_interface_type(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
 		if r#type.is_reference_type() {
 			let optional_type_declaration: Optional = r#type.as_reference_type()?.get_type_declaration();
-			if optional_type_declaration.isPresent() && optional_type_declaration.get().has_annotation(self.JAVA_LANG_FUNCTIONAL_INTERFACE) {
+			if optional_type_declaration.isPresent() && optional_type_declaration.get().has_annotation(crate::com::github::javaparser::resolution::logic::functional_interface_logic::JAVA_LANG_FUNCTIONAL_INTERFACE) {
 				return true;
 			}
 		}
@@ -89,7 +89,7 @@ impl FunctionalInterfaceLogic {
 	}
 
 	fn is_public_member_of_object(m: &crate::com::github::javaparser::resolution::method_usage::MethodUsage) -> bool {
-		return self.OBJECT_PUBLIC_METHODS_SIGNATURES.contains(&m.get_declaration().get_signature());
+		return crate::com::github::javaparser::resolution::logic::functional_interface_logic::OBJECT_PUBLIC_METHODS_SIGNATURES.contains(&m.get_declaration().get_signature());
 	}
 }
 

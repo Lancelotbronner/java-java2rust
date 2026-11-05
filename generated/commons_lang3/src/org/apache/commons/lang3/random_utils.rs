@@ -62,7 +62,7 @@ impl RandomUtils {
 	/// @see #secure()
 	/// @since 3.17.0
 	pub fn insecure() -> crate::org::apache::commons::lang3::random_utils::RandomUtils {
-		return self.INSECURE;
+		return crate::org::apache::commons::lang3::random_utils::INSECURE;
 	}
 
 	/// Generates a random boolean value.
@@ -167,11 +167,11 @@ impl RandomUtils {
 	/// @see SecureRandom#SecureRandom()
 	/// @since 3.16.0
 	pub fn secure() -> crate::org::apache::commons::lang3::random_utils::RandomUtils {
-		return self.SECURE;
+		return crate::org::apache::commons::lang3::random_utils::SECURE;
 	}
 
 	fn secure_random() -> java::security::SecureRandom {
-		return self.SECURE_RANDOM_STRONG.get();
+		return crate::org::apache::commons::lang3::random_utils::SECURE_RANDOM_STRONG.get();
 	}
 
 	/// Gets the singleton instance based on {@link SecureRandom#getInstanceStrong()} which uses an algorithms/providers
@@ -183,11 +183,11 @@ impl RandomUtils {
 	/// @see SecureRandom#getInstanceStrong()
 	/// @since 3.17.0
 	pub fn secure_strong() -> crate::org::apache::commons::lang3::random_utils::RandomUtils {
-		return self.SECURE_STRONG;
+		return crate::org::apache::commons::lang3::random_utils::SECURE_STRONG;
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::random_utils::RandomUtils {
-		let mut self_ = RandomUtils::new(self_.SECURE_STRONG_SUPPLIER);
+		let mut self_ = RandomUtils::new(crate::org::apache::commons::lang3::random_utils::SECURE_STRONG_SUPPLIER);
 		self_
 	}
 
@@ -340,9 +340,9 @@ static INSECURE: crate::org::apache::commons::lang3::random_utils::RandomUtils =
 
 static SECURE: crate::org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(SecureRandom::new);
 
-static SECURE_STRONG_SUPPLIER: java::util::function::Supplier = || crate::org::apache::commons::lang3::random_utils::RandomUtils::SECURE_RANDOM_STRONG.get();
+static SECURE_STRONG_SUPPLIER: java::util::function::Supplier = || crate::org::apache::commons::lang3::random_utils::SECURE_RANDOM_STRONG.get();
 
-static SECURE_STRONG: crate::org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(SECURE_STRONG_SUPPLIER);
+static SECURE_STRONG: crate::org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(crate::org::apache::commons::lang3::random_utils::SECURE_STRONG_SUPPLIER);
 
 static SECURE_RANDOM_STRONG: java::lang::ThreadLocal = ThreadLocal::withInitial(|| {
 	let r0 = 'try0: {

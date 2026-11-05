@@ -11,7 +11,7 @@ pub struct FailureHandler;
 
 impl FailureHandler {
 	// init {  // Rust has no static initializer
-	// 	self.FAILURE_CONVERTER.put(java::lang::class_of::<UnsolvedSymbolException>(), |th: &Throwable| th as RuntimeException);
+	// 	crate::com::github::javaparser::symbolsolver::javaparsermodel::failure_handler::FAILURE_CONVERTER.put(java::lang::class_of::<UnsolvedSymbolException>(), |th: &Throwable| th as RuntimeException);
 	// }
 
 	pub fn handle(&self, th: &java::lang::Throwable) -> java::lang::RuntimeException {
@@ -20,7 +20,7 @@ impl FailureHandler {
 
 	pub fn handle(&self, th: &java::lang::Throwable, message: &java::lang::String) -> java::lang::RuntimeException {
 		// searching for exact mapping
-		let converter: Function = self.FAILURE_CONVERTER.get(&self.find_root_cause(th).getClass());
+		let converter: Function = crate::com::github::javaparser::symbolsolver::javaparsermodel::failure_handler::FAILURE_CONVERTER.get(&self.find_root_cause(th).getClass());
 		if converter != null {
 			return converter.apply(th);
 		}

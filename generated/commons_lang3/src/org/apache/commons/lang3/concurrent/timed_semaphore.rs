@@ -130,7 +130,7 @@ impl TimedSemaphore {
 			self_.executor_service = builder.service;
 			self_.own_executor = false;
 		} else {
-			/* final */ let stpe: ScheduledThreadPoolExecutor = ScheduledThreadPoolExecutor::new(self_.THREAD_POOL_SIZE);
+			/* final */ let stpe: ScheduledThreadPoolExecutor = ScheduledThreadPoolExecutor::new(crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore::THREAD_POOL_SIZE);
 			stpe.setContinueExistingPeriodicTasksAfterShutdownPolicy(false);
 			stpe.setExecuteExistingDelayedTasksAfterShutdownPolicy(false);
 			self_.executor_service = stpe;
@@ -180,7 +180,7 @@ impl TimedSemaphore {
 	/// counter. The return value indicates whether a permit could be acquired. This method must be called with the lock of this object held.
 	/// @return a flag whether a permit could be acquired.
 	fn acquire_permit(&mut self) -> bool {
-		if self.get_limit() <= self.NO_LIMIT || self.acquire_count < self.get_limit() {
+		if self.get_limit() <= crate::org::apache::commons::lang3::concurrent::timed_semaphore::TimedSemaphore::NO_LIMIT || self.acquire_count < self.get_limit() {
 			self.acquire_count += 1;
 			return true;
 		}

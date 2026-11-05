@@ -108,7 +108,7 @@ impl Diagnostics {
 			return "%s with no message".formatted(&e.getClass().getSimpleName());
 		}
 		// beyond the kind the solver could not use. Keep that kind, drop the per-object hash.
-		if self.SOLVER_NAME_DUMP.matcher(message).matches() {
+		if crate::java2rust::diagnostics::SOLVER_NAME_DUMP.matcher(message).matches() {
 			return "the solver reached %s, which it cannot use here".formatted(&crate::java2rust::diagnostics::Diagnostics::kind(message));
 		}
 		// solver refused a resolution step rather than failed to find a name.
@@ -219,10 +219,10 @@ impl Diagnostics {
 	/// /// is replaced by an ellipsis.
 	fn one_line(message: &java::lang::String) -> java::lang::String {
 		let line: String = message.strip().replaceAll("\\s+", " ");
-		if line.length() <= self.MESSAGE_LIMIT {
+		if line.length() <= crate::java2rust::diagnostics::Diagnostics::MESSAGE_LIMIT {
 			return line;
 		}
-		return line.substring(0, self.MESSAGE_LIMIT) + "…";
+		return line.substring(0, crate::java2rust::diagnostics::Diagnostics::MESSAGE_LIMIT) + "…";
 	}
 }
 

@@ -149,7 +149,7 @@ impl XmlPrinter {
 		let all_property_meta_models: List = meta_model.get_all_property_meta_models();
 		let non_null_node: Predicate = |property_meta_model| property_meta_model.get_value(node)? != null;
 		let non_empty_list: Predicate = |property_meta_model| (property_meta_model.get_value(node)? as NodeList).is_non_empty();
-		let type_list: Predicate = |property_meta_model| self.TYPE_CLASS == property_meta_model.get_type();
+		let type_list: Predicate = |property_meta_model| crate::com::github::javaparser::printer::xml_printer::TYPE_CLASS == property_meta_model.get_type();
 		xml_writer.writeStartElement(name);
 		// Output node type attribute
 		if self.output_node_type {

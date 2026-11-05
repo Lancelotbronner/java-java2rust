@@ -127,6 +127,9 @@ public class InnerClassTest {
 	// D14/T12 + D-PATH: a member reached through the type that declares it prints that
 	// type’s registered path on its own; printing the scope as well spliced the crate
 	// root into the middle of the path (`A::crate::B::crate::C::COUNT`, `A::crate::B::E::FIRST`).
+	// D-CONST decides how far that path goes: `N` and `COUNT` are plain statics, printed as
+	// module-level `static`s beside the flattened structs, so their member path ends at the
+	// module, while the enum constants live in `enum E` and keep the type path.
 	@Test
 	public void canPrintNestedTypeMembersByTheirPath() {
 		Java2Rust.assertConversion(
@@ -150,8 +153,8 @@ public class InnerClassTest {
 
 			impl A {
 				pub fn m(&self, k: i32) {
-					if crate::C::COUNT == 3 {}
-					if crate::B::N == 1 {}
+					if crate::COUNT == 3 {}
+					if crate::N == 1 {}
 					if crate::B::E::FIRST == crate::B::E::SECOND {}
 				}
 			}

@@ -38,11 +38,11 @@ pub struct DateUtils;
 impl DateUtils {
 	pub const MILLIS_PER_SECOND: i64 = 1_000;
 
-	pub const MILLIS_PER_MINUTE: i64 = 60 * MILLIS_PER_SECOND;
+	pub const MILLIS_PER_MINUTE: i64 = 60 * crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_SECOND;
 
-	pub const MILLIS_PER_HOUR: i64 = 60 * MILLIS_PER_MINUTE;
+	pub const MILLIS_PER_HOUR: i64 = 60 * crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_MINUTE;
 
-	pub const MILLIS_PER_DAY: i64 = 24 * MILLIS_PER_HOUR;
+	pub const MILLIS_PER_DAY: i64 = 24 * crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_HOUR;
 
 	pub const SEMI_MONTH: i32 = 1001;
 
@@ -688,9 +688,9 @@ impl DateUtils {
 		let mut start_cutoff: i32 = Calendar::SUNDAY;
 		let mut end_cutoff: i32 = Calendar::SATURDAY;
 		match range_style {
-			self.RANGE_MONTH_SUNDAY => {
+			crate::org::apache::commons::lang3::time::date_utils::DateUtils::RANGE_MONTH_SUNDAY => {
 			},
-			self.RANGE_MONTH_MONDAY => {
+			crate::org::apache::commons::lang3::time::date_utils::DateUtils::RANGE_MONTH_MONDAY => {
 				//Set start to the first of the month
 				start = crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(calendar, Calendar::MONTH);
 				//Set end to the last of the month
@@ -698,33 +698,33 @@ impl DateUtils {
 				end.add(Calendar::MONTH, 1);
 				end.add(Calendar::DATE, -1);
 				//Loop start back to the previous sunday or monday
-				if range_style == self.RANGE_MONTH_MONDAY {
+				if range_style == crate::org::apache::commons::lang3::time::date_utils::DateUtils::RANGE_MONTH_MONDAY {
 					start_cutoff = Calendar::MONDAY;
 					end_cutoff = Calendar::SUNDAY;
 				}
 			},
-			self.RANGE_WEEK_SUNDAY => {
+			crate::org::apache::commons::lang3::time::date_utils::DateUtils::RANGE_WEEK_SUNDAY => {
 			},
-			self.RANGE_WEEK_MONDAY => {
+			crate::org::apache::commons::lang3::time::date_utils::DateUtils::RANGE_WEEK_MONDAY => {
 			},
-			self.RANGE_WEEK_RELATIVE => {
+			crate::org::apache::commons::lang3::time::date_utils::DateUtils::RANGE_WEEK_RELATIVE => {
 			},
-			self.RANGE_WEEK_CENTER => {
+			crate::org::apache::commons::lang3::time::date_utils::DateUtils::RANGE_WEEK_CENTER => {
 				//Set start and end to the current date
 				start = crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(calendar, Calendar::DATE);
 				end = crate::org::apache::commons::lang3::time::date_utils::DateUtils::truncate(calendar, Calendar::DATE);
 				match range_style {
-					self.RANGE_WEEK_SUNDAY => {
+					crate::org::apache::commons::lang3::time::date_utils::DateUtils::RANGE_WEEK_SUNDAY => {
 					},
-					self.RANGE_WEEK_MONDAY => {
+					crate::org::apache::commons::lang3::time::date_utils::DateUtils::RANGE_WEEK_MONDAY => {
 						start_cutoff = Calendar::MONDAY;
 						end_cutoff = Calendar::SUNDAY;
 					},
-					self.RANGE_WEEK_RELATIVE => {
+					crate::org::apache::commons::lang3::time::date_utils::DateUtils::RANGE_WEEK_RELATIVE => {
 						start_cutoff = calendar.get(Calendar::DAY_OF_WEEK);
 						end_cutoff = start_cutoff - 1;
 					},
-					self.RANGE_WEEK_CENTER => {
+					crate::org::apache::commons::lang3::time::date_utils::DateUtils::RANGE_WEEK_CENTER => {
 						start_cutoff = calendar.get(Calendar::DAY_OF_WEEK) - 3;
 						end_cutoff = calendar.get(Calendar::DAY_OF_WEEK) + 3;
 					},
@@ -852,12 +852,12 @@ impl DateUtils {
 		}
 		// Fix for LANG-59 END
 		let mut round_up: bool = false;
-		for /* final */ a_field in self.fields {
+		for /* final */ a_field in crate::org::apache::commons::lang3::time::date_utils::fields {
 			for /* final */ element in a_field {
 				if element == field {
 					//This is our field... we stop looping
 					if mod_type == ModifyType::CEILING || mod_type == ModifyType::ROUND && round_up {
-						if field == self.SEMI_MONTH {
+						if field == crate::org::apache::commons::lang3::time::date_utils::DateUtils::SEMI_MONTH {
 							//  we subtract 15 days and add 1 month
 							if val.get(Calendar::DATE) == 1 {
 								val.add(Calendar::DATE, 15);
@@ -889,7 +889,7 @@ impl DateUtils {
 			let mut offset_set: bool = false;
 			//These are special types of fields that require different rounding rules
 			match field {
-				self.SEMI_MONTH => {
+				crate::org::apache::commons::lang3::time::date_utils::DateUtils::SEMI_MONTH => {
 					if a_field[0] == Calendar::DATE {
 						//If we're going to drop the DATE field's value,
 						//  we want to do this our own way.
@@ -1443,7 +1443,7 @@ impl DateUtils {
 	}
 }
 
-static fields: &[&[i32]] = &[&[Calendar::MILLISECOND], &[Calendar::SECOND], &[Calendar::MINUTE], &[Calendar::HOUR_OF_DAY, Calendar::HOUR], &[Calendar::DATE, Calendar::DAY_OF_MONTH, Calendar::AM_PM], &[Calendar::MONTH, SEMI_MONTH], &[Calendar::YEAR], &[Calendar::ERA]];
+static fields: &[&[i32]] = &[&[Calendar::MILLISECOND], &[Calendar::SECOND], &[Calendar::MINUTE], &[Calendar::HOUR_OF_DAY, Calendar::HOUR], &[Calendar::DATE, Calendar::DAY_OF_MONTH, Calendar::AM_PM], &[Calendar::MONTH, crate::org::apache::commons::lang3::time::date_utils::DateUtils::SEMI_MONTH], &[Calendar::YEAR], &[Calendar::ERA]];
 
 /// Date iterator.
 struct DateIterator {

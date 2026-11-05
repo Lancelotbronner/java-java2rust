@@ -126,7 +126,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 	/// Tests whether this instance is initialized. Once initialized, always returns true.
 	/// @return whether this instance is initialized. Once initialized, always returns true.
 	/// @since 3.14.0
-	fn is_initialized(&self) -> bool { self.reference.get() != self.NO_INIT }
+	fn is_initialized(&self) -> bool { self.reference.get() != crate::org::apache::commons::lang3::concurrent::atomic_initializer::NO_INIT }
 }
 
 impl crate::org::apache::commons::lang3::concurrent::atomic_initializer::AtomicInitializer for AtomicInitializer {
@@ -146,7 +146,7 @@ impl crate::org::apache::commons::lang3::concurrent::atomic_initializer::AtomicI
 		return result;
 	}
 	/// Gets the internal no-init object cast for this instance.
-	fn get_no_init(&self) -> T { self.NO_INIT as T }
+	fn get_no_init(&self) -> T { crate::org::apache::commons::lang3::concurrent::atomic_initializer::NO_INIT as T }
 }
 
 impl<T> AtomicInitializer {

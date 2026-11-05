@@ -10,7 +10,7 @@ pub struct InferenceVariableSubstitution {
 
 impl InferenceVariableSubstitution {
 	pub fn empty() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable_substitution::InferenceVariableSubstitution {
-		return self.EMPTY;
+		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable_substitution::EMPTY;
 	}
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable_substitution::InferenceVariableSubstitution {

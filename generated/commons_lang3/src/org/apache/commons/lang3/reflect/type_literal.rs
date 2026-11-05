@@ -63,7 +63,7 @@ impl<T> TypeLiteral {
 			to_string: null,
 		};
 
-		self_.value = Validate::not_null(&TypeUtils::get_type_arguments(&self_.getClass(), java::lang::class_of::<TypeLiteral>()).get(self_.T), "%s does not assign type parameter %s", &self_.getClass(), &TypeUtils::to_long_string(self_.T));
+		self_.value = Validate::not_null(&TypeUtils::get_type_arguments(&self_.getClass(), java::lang::class_of::<TypeLiteral>()).get(crate::org::apache::commons::lang3::reflect::type_literal::T), "%s does not assign type parameter %s", &self_.getClass(), &TypeUtils::to_long_string(crate::org::apache::commons::lang3::reflect::type_literal::T));
 		self_.toString = String::format("%s<%s>", &java::lang::class_of::<TypeLiteral>().getSimpleName(), &TypeUtils::to_string(self_.value)?);
 		self_
 	}

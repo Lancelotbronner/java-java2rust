@@ -317,7 +317,7 @@ impl NormalCompletionVisitor {
 			if selector_type.is_primitive() {
 				return false;
 			}
-			for non_enhanced_type_name in self.non_enhanced_switch_types {
+			for non_enhanced_type_name in crate::com::github::javaparser::symbolsolver::javaparsermodel::normal_completion_visitor::nonEnhancedSwitchTypes {
 				if non_enhanced_type_name.equals(&selector_type.describe()) {
 					return false;
 				}

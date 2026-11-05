@@ -191,8 +191,9 @@ public class ClassTest {
 			""";
 		Java2Rust.assertConversion(java5, expected5);
 
-		// A constant initializer may refer to another constant static: a bare name of
-		// the same class stays bare.
+		// A constant initializer may refer to another constant static: an `impl` block does
+		// not bring its own consts into scope, so the initializer of a sibling const reaches
+		// it through the item path.
 		String java6 = """
 			class A { static final int BITS = 8; static final int MASK = BITS - 1; int n; }
 			""";
@@ -204,7 +205,7 @@ public class ClassTest {
 			impl A {
 				const BITS: i32 = 8;
 
-				const MASK: i32 = BITS - 1;
+				const MASK: i32 = crate::A::BITS - 1;
 			}
 			""";
 		Java2Rust.assertConversion(java6, expected6);
@@ -407,7 +408,7 @@ public class ClassTest {
 
 			impl A {
 				// init {  // Rust has no static initializer
-				// 	self.F = &[1, 2];
+				// 	crate::F = &[1, 2];
 				// 	crate::A::m();
 				// }
 
@@ -467,4 +468,139 @@ public class ClassTest {
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
+	// A static member is not part of the struct: D-CONST prints a compile-time constant as a `const`
+	// inside the item's `impl` block and any other static as a module-level `static` beside the item,
+	// so a body reaches it through that path — carrying the type segment only for a `const`, which
+	// lives inside the impl block. A static method has no `self` at all, so `self.` there resolves
+	// nowhere; the reference also keeps the spelling the static is declared under, which is why a
+	// camelCase static stays camelCase instead of dangling as a snake_case name.
+	@Test
+	public void canReachAStaticFieldByItsOwnPathFromAStaticMethod() {
+		String java = """
+			class A {
+				static int maxLength;
+				static int myLength = 3;
+				static final int CAP = 4;
+				static void m() { maxLength = myLength + CAP; }
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				const CAP: i32 = 4;
+
+				fn m() {
+					crate::maxLength = crate::myLength + crate::A::CAP;
+				}
+			}
+
+			static maxLength: i32;
+
+			static myLength: i32 = 3;
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// The same member read next to a real instance field: only the field composes into the struct,
+	// and only a write to one makes the method take `&mut self`.
+	@Test
+	public void canReachStaticsNextToAnInstanceFieldByTheirOwnPath() {
+		String java = """
+			class A {
+				int n;
+				static int count = 1;
+				static final int CAP = 9;
+				void m() { n = count + CAP; }
+				void r() { if (n == count) {} }
+			}
+			""";
+		String expected = """
+			struct A {
+				n: i32,
+			}
+
+			impl A {
+				const CAP: i32 = 9;
+
+				fn m(&mut self) {
+					self.n = crate::count + crate::A::CAP;
+				}
+
+				fn r(&self) {
+					if self.n == crate::count {}
+				}
+			}
+
+			static count: i32 = 1;
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// Calling a static method is a call on the type, not on the instance: it neither prints through
+	// `self` nor makes the caller take `&mut self`, however much that static method writes.
+	@Test
+	public void canKeepAStaticMethodCallFromMutatingTheCaller() {
+		String java = """
+			class A {
+				int n;
+				static int total;
+				static void reset() { total = 0; }
+				void m() { reset(); }
+			}
+			""";
+		String expected = """
+			struct A {
+				n: i32,
+			}
+
+			impl A {
+				fn reset() {
+					crate::total = 0;
+				}
+
+				fn m(&self) {
+					crate::A::reset();
+				}
+			}
+
+			static total: i32;
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// Across classes, the static of another class is still reached where D-CONST put it: the module
+	// for a global, the item for a constant.
+	@Test
+	public void canReachAStaticsOfAnotherClassByItsDeclarationSite() {
+		String java = """
+			class A {
+				static final int C = 7;
+				static int v;
+			}
+			class B {
+				static void m() { A.v = A.C; }
+			}
+			""";
+		String expected = """
+			struct A;
+
+			impl A {
+				const C: i32 = 7;
+			}
+
+			static v: i32;
+
+			struct B;
+
+			impl B {
+				fn m() {
+					crate::v = crate::A::C;
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
 }

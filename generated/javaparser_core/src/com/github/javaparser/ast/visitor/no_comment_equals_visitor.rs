@@ -14,7 +14,7 @@ pub struct NoCommentEqualsVisitor;
 
 impl NoCommentEqualsVisitor {
 	pub fn equals(n: &crate::com::github::javaparser::ast::node::Node, n2: &crate::com::github::javaparser::ast::node::Node) -> bool {
-		return self.SINGLETON.node_equals(n, n2);
+		return crate::com::github::javaparser::ast::visitor::no_comment_equals_visitor::SINGLETON.node_equals(n, n2);
 	}
 
 	fn nodes_equals<N>(&self, n: &crate::com::github::javaparser::ast::node_list::NodeList, n2: &crate::com::github::javaparser::ast::node_list::NodeList) -> bool {

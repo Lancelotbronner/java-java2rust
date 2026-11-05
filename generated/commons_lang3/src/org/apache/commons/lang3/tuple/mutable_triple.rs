@@ -87,7 +87,7 @@ impl<L, M, R> MutableTriple {
 	/// @return the empty array singleton that can be assigned without compiler warning.
 	/// @since 3.10
 	pub fn empty_array<L, M, R>() -> &[crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple] {
-		return self.EMPTY_ARRAY as [MutableTriple<L, M, R>; _];
+		return crate::org::apache::commons::lang3::tuple::mutable_triple::EMPTY_ARRAY as [MutableTriple<L, M, R>; _];
 	}
 
 	/// Obtains a mutable triple of three objects inferring the generic types.

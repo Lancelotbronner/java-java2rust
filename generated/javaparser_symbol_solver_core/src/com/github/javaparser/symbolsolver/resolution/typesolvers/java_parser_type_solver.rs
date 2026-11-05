@@ -52,7 +52,7 @@ impl JavaParserTypeSolver {
 	}
 
 	pub fn new(src_dir: &java::nio::file::Path) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		let mut self_ = JavaParserTypeSolver::new(src_dir, &ParserConfiguration::new().set_language_level(BLEEDING_EDGE));
+		let mut self_ = JavaParserTypeSolver::new(src_dir, &ParserConfiguration::new().set_language_level(javaparser_core::com::github::javaparser::parser_configuration::BLEEDING_EDGE));
 		self_
 	}
 
@@ -67,13 +67,13 @@ impl JavaParserTypeSolver {
 	}
 
 	pub fn new(src_dir: &java::nio::file::Path, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		let mut self_ = JavaParserTypeSolver::new(src_dir, parser_configuration, self_.CACHE_SIZE_UNSET);
+		let mut self_ = JavaParserTypeSolver::new(src_dir, parser_configuration, crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver::CACHE_SIZE_UNSET);
 		self_
 	}
 
 	fn build_cache<TKey, TValue>(&self, cache_size_limit: i64) -> javaparser_core::com::github::javaparser::resolution::cache::cache::Cache {
 		let cache_builder: CacheBuilder<Object, Object> = CacheBuilder.new_builder().soft_values();
-		if cache_size_limit != self.CACHE_SIZE_UNSET {
+		if cache_size_limit != crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver::CACHE_SIZE_UNSET {
 			cache_builder.maximum_size(cache_size_limit);
 		}
 		return GuavaCache::new(&cache_builder.build());

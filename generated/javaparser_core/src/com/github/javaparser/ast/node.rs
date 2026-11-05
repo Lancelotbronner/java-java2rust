@@ -234,7 +234,7 @@ impl Node {
 	/// @return pretty printed source code for this node and its children.
 	pub fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
-		if self.contains_data(self.LINE_SEPARATOR_KEY) {
+		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
@@ -578,7 +578,7 @@ impl Node {
 
 	/// @return get JavaParser specific node introspection information.
 	pub fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel {
-		return crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel::nodeMetaModel;
+		return crate::com::github::javaparser::metamodel::java_parser_meta_model::nodeMetaModel;
 	}
 
 	/// @return whether this node was successfully parsed or not.
@@ -634,15 +634,15 @@ impl Node {
 	pub fn get_line_ending_style(&self) -> LineSeparator {
 		let mut current: Node = self;
 		// First check this node
-		if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
+		if current.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
+			let line_separator: LineSeparator = current.get_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY)?;
 			return line_separator;
 		}
 		// Then check parent/ancestor nodes
 		while current.get_parent_node().isPresent() {
 			current = current.get_parent_node().get();
-			if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
-				return current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
+			if current.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
+				return current.get_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY)?;
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
@@ -651,8 +651,8 @@ impl Node {
 
 	pub fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver {
 		return self.find_compilation_unit().map(|cu| {
-			if cu.contains_data(self.SYMBOL_RESOLVER_KEY) {
-				return cu.get_data(self.SYMBOL_RESOLVER_KEY)?;
+			if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
+				return cu.get_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY)?;
 			}
 			return Err(IllegalStateException::new("Symbol resolution not configured: to configure consider setting a SymbolResolver in the ParserConfiguration"));
 		}).orElseThrow(|| IllegalStateException::new("The node is not inserted in a CompilationUnit"));
@@ -819,11 +819,11 @@ impl Node {
 	}
 
 	fn is_phantom(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
-		if !node.contains_data(self.PHANTOM_KEY) {
-			let res: bool = (node.get_parent_node().isPresent() && node.get_parent_node().get().has_range() && node.has_range() && !node.get_parent_node().get().get_range().get().contains(&node.get_range().get()) || self.in_phantom_node(node, self.LEVELS_TO_EXPLORE));
-			node.set_data(self.PHANTOM_KEY, res);
+		if !node.contains_data(crate::com::github::javaparser::ast::node::PHANTOM_KEY) {
+			let res: bool = (node.get_parent_node().isPresent() && node.get_parent_node().get().has_range() && node.has_range() && !node.get_parent_node().get().get_range().get().contains(&node.get_range().get()) || self.in_phantom_node(node, crate::com::github::javaparser::ast::node::Node::LEVELS_TO_EXPLORE));
+			node.set_data(crate::com::github::javaparser::ast::node::PHANTOM_KEY, res);
 		}
-		return node.get_data(self.PHANTOM_KEY)?;
+		return node.get_data(crate::com::github::javaparser::ast::node::PHANTOM_KEY)?;
 	}
 
 	/// A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.

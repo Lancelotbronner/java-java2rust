@@ -405,7 +405,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_apple_awt_enable_template_images() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.APPLE_AWT_ENABLE_TEMPLATE_IMAGES);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::APPLE_AWT_ENABLE_TEMPLATE_IMAGES);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -417,7 +417,7 @@ impl SystemProperties {
 	/// @see #AWT_TOOLKIT
 	/// @deprecated Deprecated without replacement.
 	pub fn get_awt_toolkit() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.AWT_TOOLKIT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::AWT_TOOLKIT);
 	}
 
 	/// Gets the current value for the property named {@code "SimpleClassName.Key"} as a {@code boolean}.
@@ -453,7 +453,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_com_sun_jndi_ldap_object_trust_serial_data() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.COM_SUN_JNDI_LDAP_OBJECT_TRUST_SERIAL_DATA);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::COM_SUN_JNDI_LDAP_OBJECT_TRUST_SERIAL_DATA);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -463,7 +463,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_com_sun_net_http_server_http_server_provider() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.COM_SUN_NET_HTTP_SERVER_HTTP_SERVER_PROVIDER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::COM_SUN_NET_HTTP_SERVER_HTTP_SERVER_PROVIDER);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -475,7 +475,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_file_encoding() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.FILE_ENCODING);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::FILE_ENCODING);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -484,7 +484,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_file_separator() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.FILE_SEPARATOR);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::FILE_SEPARATOR);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -494,7 +494,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_ftp_non_proxy_host() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.FTP_NON_PROXY_HOST);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::FTP_NON_PROXY_HOST);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -504,7 +504,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_ftp_proxy_host() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.FTP_PROXY_HOST);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::FTP_PROXY_HOST);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -514,7 +514,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_ftp_proxy_port() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.FTP_PROXY_PORT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::FTP_PROXY_PORT);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -524,7 +524,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_agent() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_AGENT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_AGENT);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -534,7 +534,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_auth_digest_cnonce_repeat() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_AUTH_DIGEST_CNONCE_REPEAT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_AUTH_DIGEST_CNONCE_REPEAT);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -544,7 +544,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_auth_digest_reenabled_algorithms() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_AUTH_DIGEST_RE_ENABLED_ALGORITHMS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_AUTH_DIGEST_RE_ENABLED_ALGORITHMS);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -554,7 +554,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_auth_digest_validate_proxy() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_AUTH_DIGEST_VALIDATE_PROXY);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_AUTH_DIGEST_VALIDATE_PROXY);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -564,7 +564,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_auth_digest_validate_server() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_AUTH_DIGEST_VALIDATE_SERVER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_AUTH_DIGEST_VALIDATE_SERVER);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -574,7 +574,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_auth_ntlm_domain() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_AUTH_NTLM_DOMAIN);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_AUTH_NTLM_DOMAIN);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -584,7 +584,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_keep_alive() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_KEEP_ALIVE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_KEEP_ALIVE);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -594,7 +594,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_keep_alive_time_proxy() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_KEEP_ALIVE_TIME_PROXY);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_KEEP_ALIVE_TIME_PROXY);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -604,7 +604,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_keep_alive_time_server() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_KEEP_ALIVE_TIME_SERVER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_KEEP_ALIVE_TIME_SERVER);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -614,7 +614,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_max_connections() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_MAX_CONNECTIONS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_MAX_CONNECTIONS);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -624,7 +624,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_max_redirects() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_MAX_REDIRECTS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_MAX_REDIRECTS);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -634,7 +634,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_non_proxy_hosts() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_NON_PROXY_HOSTS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_NON_PROXY_HOSTS);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -644,7 +644,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_proxy_host() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_PROXY_HOST);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_PROXY_HOST);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -654,7 +654,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_http_proxy_port() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTP_PROXY_PORT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTP_PROXY_PORT);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -664,7 +664,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_https_proxy_host() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTPS_PROXY_HOST);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTPS_PROXY_HOST);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -674,7 +674,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_https_proxy_port() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.HTTPS_PROXY_PORT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::HTTPS_PROXY_PORT);
 	}
 
 	/// Gets the current value for the property named {@code "SimpleClassName.Key"} as an {@code int}.
@@ -712,7 +712,7 @@ impl SystemProperties {
 	/// @see #JAVA_AWT_FONTS
 	/// @deprecated Deprecated without replacement.
 	pub fn get_java_awt_fonts() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_AWT_FONTS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_AWT_FONTS);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -723,7 +723,7 @@ impl SystemProperties {
 	/// @see <a href="https://docs.oracle.com/en/java/javase/25/docs/api/system-properties.html">System Properties</a>
 	/// @deprecated Deprecated without replacement.
 	pub fn get_java_awt_graphicsenv() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_AWT_GRAPHICSENV);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_AWT_GRAPHICSENV);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -735,7 +735,7 @@ impl SystemProperties {
 	/// @see #JAVA_AWT_HEADLESS
 	/// @deprecated Deprecated without replacement.
 	pub fn get_java_awt_headless() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_AWT_HEADLESS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_AWT_HEADLESS);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -747,7 +747,7 @@ impl SystemProperties {
 	/// @see #JAVA_AWT_PRINTERJOB
 	/// @deprecated Deprecated without replacement.
 	pub fn get_java_awt_printerjob() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_AWT_PRINTERJOB);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_AWT_PRINTERJOB);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -758,7 +758,7 @@ impl SystemProperties {
 	/// @see <a href="https://docs.oracle.com/en/java/javase/25/docs/api/system-properties.html">java.class.path</a>
 	/// @see #JAVA_CLASS_PATH
 	pub fn get_java_class_path() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_CLASS_PATH);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_CLASS_PATH);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -767,7 +767,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_class_version() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_CLASS_VERSION);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_CLASS_VERSION);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -779,7 +779,7 @@ impl SystemProperties {
 	/// @see <a href="https://docs.oracle.com/en/java/javase/25/docs/api/system-properties.html">System Properties</a>
 	/// @deprecated Deprecated without replacement.
 	pub fn get_java_compiler() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_COMPILER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_COMPILER);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -789,7 +789,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_content_handler_pkgs() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_CONTENT_HANDLER_PKGS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_CONTENT_HANDLER_PKGS);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -800,7 +800,7 @@ impl SystemProperties {
 	/// @see <a href="https://docs.oracle.com/en/java/javase/25/docs/api/system-properties.html">System Properties</a>
 	/// @deprecated Deprecated without replacement.
 	pub fn get_java_endorsed_dirs() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_ENDORSED_DIRS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_ENDORSED_DIRS);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -812,7 +812,7 @@ impl SystemProperties {
 	/// @see #JAVA_EXT_DIRS
 	/// @deprecated Deprecated without replacement.
 	pub fn get_java_ext_dirs() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_EXT_DIRS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_EXT_DIRS);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -821,7 +821,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_home() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_HOME);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_HOME);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -830,7 +830,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_io_tmpdir() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_IO_TMPDIR);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_IO_TMPDIR);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -839,7 +839,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_library_path() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_LIBRARY_PATH);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_LIBRARY_PATH);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -851,7 +851,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_locale_providers() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_LOCALE_PROVIDERS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_LOCALE_PROVIDERS);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -861,7 +861,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_locale_use_old_iso_codes() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_LOCALE_USE_OLD_ISO_CODES);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_LOCALE_USE_OLD_ISO_CODES);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -871,7 +871,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_net_prefer_ipv4_stack() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_NET_PREFER_IPV4_STACK);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_NET_PREFER_IPV4_STACK);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -881,7 +881,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_net_prefer_ipv6_addresses() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_NET_PREFER_IPV6_ADDRESSES);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_NET_PREFER_IPV6_ADDRESSES);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -891,7 +891,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_net_socks_password() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_NET_SOCKS_PASSWORD);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_NET_SOCKS_PASSWORD);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -901,7 +901,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_net_socks_user_name() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_NET_SOCKS_USER_NAME);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_NET_SOCKS_USER_NAME);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -911,7 +911,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_net_use_system_proxies() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_NET_USE_SYSTEM_PROXIES);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_NET_USE_SYSTEM_PROXIES);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -921,7 +921,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_nio_channels_default_thread_pool_initial_size() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_NIO_CHANNELS_DEFAULT_THREAD_POOL_INITIAL_SIZE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_NIO_CHANNELS_DEFAULT_THREAD_POOL_INITIAL_SIZE);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -931,7 +931,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_nio_channels_default_thread_pool_thread_factory() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_NIO_CHANNELS_DEFAULT_THREAD_POOL_THREAD_FACTORY);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_NIO_CHANNELS_DEFAULT_THREAD_POOL_THREAD_FACTORY);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -941,7 +941,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_nio_channels_spi_asynchronous_channel_provider() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_NIO_CHANNELS_SPI_ASYNCHRONOUS_CHANNEL_PROVIDER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_NIO_CHANNELS_SPI_ASYNCHRONOUS_CHANNEL_PROVIDER);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -951,7 +951,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_nio_channels_spi_selector_provider() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_NIO_CHANNELS_SPI_SELECTOR_PROVIDER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_NIO_CHANNELS_SPI_SELECTOR_PROVIDER);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -961,7 +961,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_nio_file_spi_default_file_system_provider() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_NIO_FILE_SPI_DEFAULT_FILE_SYSTEM_PROVIDER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_NIO_FILE_SPI_DEFAULT_FILE_SYSTEM_PROVIDER);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -971,7 +971,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_properties_date() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_PROPERTIES_DATE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_PROPERTIES_DATE);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -981,7 +981,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_protocol_handler_pkgs() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_PROTOCOL_HANDLER_PKGS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_PROTOCOL_HANDLER_PKGS);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -991,7 +991,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_rmi_server_codebase() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_RMI_SERVER_CODEBASE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_RMI_SERVER_CODEBASE);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -1001,7 +1001,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_rmi_server_host_name() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_RMI_SERVER_HOST_NAME);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_RMI_SERVER_HOST_NAME);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -1011,7 +1011,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_rmi_server_random_ids() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_RMI_SERVER_RANDOM_IDS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_RMI_SERVER_RANDOM_IDS);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -1021,7 +1021,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_rmi_server_rmi_class_loader_spi() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_RMI_SERVER_RMI_CLASS_LOADER_SPI);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_RMI_SERVER_RMI_CLASS_LOADER_SPI);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -1030,7 +1030,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_runtime_name() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_RUNTIME_NAME);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_RUNTIME_NAME);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -1039,7 +1039,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_runtime_version() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_RUNTIME_VERSION);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_RUNTIME_VERSION);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -1049,7 +1049,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_security_auth_login_config() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_SECURITY_AUTH_LOGIN_CONFIG);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_SECURITY_AUTH_LOGIN_CONFIG);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -1059,7 +1059,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_security_manager() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_SECURITY_MANAGER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_SECURITY_MANAGER);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -1069,7 +1069,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_specification_maintenance_version() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_SPECIFICATION_MAINTENANCE_VERSION);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_SPECIFICATION_MAINTENANCE_VERSION);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -1078,7 +1078,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_specification_name() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_SPECIFICATION_NAME);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_SPECIFICATION_NAME);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -1087,7 +1087,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_specification_vendor() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_SPECIFICATION_VENDOR);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_SPECIFICATION_VENDOR);
 	}
 
 	/// Gets the current value from the system properties map.
@@ -1096,7 +1096,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_specification_version() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_SPECIFICATION_VERSION);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_SPECIFICATION_VERSION);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_SPECIFICATION_VERSION}.
@@ -1107,7 +1107,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code defaultValue} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_specification_version(default_value: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_SPECIFICATION_VERSION, default_value);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_SPECIFICATION_VERSION, default_value);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_SYSTEM_CLASS_LOADER}.
@@ -1117,7 +1117,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_system_class_loader() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_SYSTEM_CLASS_LOADER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_SYSTEM_CLASS_LOADER);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_TIME_ZONE_DEFAULT_ZONE_RULES_PROVIDER}.
@@ -1127,7 +1127,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_time_zone_default_zone_rules_provider() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_TIME_ZONE_DEFAULT_ZONE_RULES_PROVIDER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_TIME_ZONE_DEFAULT_ZONE_RULES_PROVIDER);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_UTIL_CONCURRENT_FORK_JOIN_POOL_COMMON_EXCEPTION_HANDLER}.
@@ -1137,7 +1137,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_util_concurrent_fork_join_pool_common_exception_handler() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_UTIL_CONCURRENT_FORK_JOIN_POOL_COMMON_EXCEPTION_HANDLER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_UTIL_CONCURRENT_FORK_JOIN_POOL_COMMON_EXCEPTION_HANDLER);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_UTIL_CONCURRENT_FORK_JOIN_POOL_COMMON_MAXIMUM_SPARES}.
@@ -1147,7 +1147,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_util_concurrent_fork_join_pool_common_maximum_spares() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_UTIL_CONCURRENT_FORK_JOIN_POOL_COMMON_MAXIMUM_SPARES);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_UTIL_CONCURRENT_FORK_JOIN_POOL_COMMON_MAXIMUM_SPARES);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_UTIL_CONCURRENT_FORK_JOIN_POOL_COMMON_PARALLELISM}.
@@ -1157,7 +1157,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_util_concurrent_fork_join_pool_common_parallelism() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_UTIL_CONCURRENT_FORK_JOIN_POOL_COMMON_PARALLELISM);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_UTIL_CONCURRENT_FORK_JOIN_POOL_COMMON_PARALLELISM);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_UTIL_CONCURRENT_FORK_JOIN_POOL_COMMON_THREAD_FACTORY}.
@@ -1167,7 +1167,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_util_concurrent_fork_join_pool_common_thread_factory() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_UTIL_CONCURRENT_FORK_JOIN_POOL_COMMON_THREAD_FACTORY);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_UTIL_CONCURRENT_FORK_JOIN_POOL_COMMON_THREAD_FACTORY);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_UTIL_CURRENCY_DATA}.
@@ -1177,7 +1177,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_util_currency_data() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_UTIL_CURRENCY_DATA);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_UTIL_CURRENCY_DATA);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_UTIL_LOGGING_CONFIG_CLASS}.
@@ -1187,7 +1187,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_util_logging_config_class() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_UTIL_LOGGING_CONFIG_CLASS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_UTIL_LOGGING_CONFIG_CLASS);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_UTIL_LOGGING_CONFIG_FILE}.
@@ -1197,7 +1197,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_util_logging_config_file() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_UTIL_LOGGING_CONFIG_FILE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_UTIL_LOGGING_CONFIG_FILE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_UTIL_LOGGING_SIMPLE_FORMATTER_FORMAT}.
@@ -1207,7 +1207,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_util_logging_simple_formatter_format() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_UTIL_LOGGING_SIMPLE_FORMATTER_FORMAT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_UTIL_LOGGING_SIMPLE_FORMATTER_FORMAT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_UTIL_PREFS_PREFERENCES_FACTORY}.
@@ -1216,7 +1216,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_util_prefs_preferences_factory() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_UTIL_PREFS_PREFERENCES_FACTORY);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_UTIL_PREFS_PREFERENCES_FACTORY);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_UTIL_PROPERTY_RESOURCE_BUNDLE_ENCODING}.
@@ -1226,7 +1226,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_util_property_resource_bundle_encoding() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_UTIL_PROPERTY_RESOURCE_BUNDLE_ENCODING);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_UTIL_PROPERTY_RESOURCE_BUNDLE_ENCODING);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_VENDOR}.
@@ -1235,7 +1235,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_vendor() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_VENDOR);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_VENDOR);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_VENDOR_URL}.
@@ -1244,7 +1244,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_vendor_url() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_VENDOR_URL);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_VENDOR_URL);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_VENDOR_VERSION}.
@@ -1254,7 +1254,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_vendor_version() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_VENDOR_VERSION);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_VENDOR_VERSION);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_VERSION}.
@@ -1263,7 +1263,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_version() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_VERSION);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_VERSION);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_VERSION_DATE}.
@@ -1273,7 +1273,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_version_date() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_VERSION_DATE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_VERSION_DATE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_VM_INFO}.
@@ -1282,7 +1282,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_vm_info() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_VM_INFO);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_VM_INFO);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_VM_NAME}.
@@ -1291,7 +1291,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_vm_name() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_VM_NAME);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_VM_NAME);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_VM_SPECIFICATION_NAME}.
@@ -1300,7 +1300,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_vm_specification_name() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_VM_SPECIFICATION_NAME);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_VM_SPECIFICATION_NAME);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_VM_SPECIFICATION_VENDOR}.
@@ -1309,7 +1309,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_vm_specification_vendor() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_VM_SPECIFICATION_VENDOR);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_VM_SPECIFICATION_VENDOR);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_VM_SPECIFICATION_VERSION}.
@@ -1318,7 +1318,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_vm_specification_version() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_VM_SPECIFICATION_VERSION);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_VM_SPECIFICATION_VERSION);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_VM_VENDOR}.
@@ -1327,7 +1327,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_vm_vendor() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_VM_VENDOR);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_VM_VENDOR);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_VM_VERSION}.
@@ -1336,7 +1336,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_java_vm_version() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_VM_VERSION);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_VM_VERSION);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVAX_ACCESSIBILITY_ASSISTIVE_TECHNOLOGIES}.
@@ -1346,7 +1346,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_javax_accessibility_assistive_technologies() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVAX_ACCESSIBILITY_ASSISTIVE_TECHNOLOGIES);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVAX_ACCESSIBILITY_ASSISTIVE_TECHNOLOGIES);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVA_XML_CONFIG_FILE}.
@@ -1356,7 +1356,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_java_xml_config_file() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVA_XML_CONFIG_FILE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVA_XML_CONFIG_FILE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVAX_NET_SSL_SESSION_CACHE_SIZE}.
@@ -1366,7 +1366,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_javax_net_ssl_session_cache_size() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVAX_NET_SSL_SESSION_CACHE_SIZE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVAX_NET_SSL_SESSION_CACHE_SIZE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVAX_RMI_SSL_CLIENT_ENABLED_CIPHER_SUITES}.
@@ -1376,7 +1376,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_javax_rmi_ssl_client_enabled_cipher_suites() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVAX_RMI_SSL_CLIENT_ENABLED_CIPHER_SUITES);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVAX_RMI_SSL_CLIENT_ENABLED_CIPHER_SUITES);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVAX_RMI_SSL_CLIENT_ENABLED_PROTOCOLS}.
@@ -1386,7 +1386,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_javax_rmi_ssl_client_enabled_protocols() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVAX_RMI_SSL_CLIENT_ENABLED_PROTOCOLS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVAX_RMI_SSL_CLIENT_ENABLED_PROTOCOLS);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVAX_SECURITY_AUTH_USE_SUBJECT_CREDS_ONLY}.
@@ -1396,7 +1396,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_javax_security_auth_use_subject_creds_only() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVAX_SECURITY_AUTH_USE_SUBJECT_CREDS_ONLY);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVAX_SECURITY_AUTH_USE_SUBJECT_CREDS_ONLY);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JAVAX_SMART_CARD_IO_TERMINAL_FACTORY_DEFAULT_TYPE}.
@@ -1406,7 +1406,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_javax_smart_card_io_terminal_factory_default_type() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JAVAX_SMART_CARD_IO_TERMINAL_FACTORY_DEFAULT_TYPE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JAVAX_SMART_CARD_IO_TERMINAL_FACTORY_DEFAULT_TYPE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDBC_DRIVERS}.
@@ -1416,7 +1416,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdbc_drivers() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDBC_DRIVERS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDBC_DRIVERS);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_AUTH_PROXYING_DISABLED_SCHEMES}.
@@ -1426,7 +1426,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_auth_proxying_disabled_schemes() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_AUTH_PROXYING_DISABLED_SCHEMES);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_AUTH_PROXYING_DISABLED_SCHEMES);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_AUTH_TUNNELING_DISABLED_SCHEMES}.
@@ -1436,7 +1436,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_auth_tunneling_disabled_schemes() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_AUTH_TUNNELING_DISABLED_SCHEMES);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_AUTH_TUNNELING_DISABLED_SCHEMES);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_ALLOW_RESTRICTED_HEADERS}.
@@ -1446,7 +1446,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_allow_restricted_headers() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_ALLOW_RESTRICTED_HEADERS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_ALLOW_RESTRICTED_HEADERS);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_AUTH_RETRY_LIMIT}.
@@ -1456,7 +1456,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_auth_retry_limit() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_AUTH_RETRY_LIMIT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_AUTH_RETRY_LIMIT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_BUF_SIZE}.
@@ -1466,7 +1466,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_buf_size() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_BUF_SIZE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_BUF_SIZE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_CONNECTION_POOL_SIZE}.
@@ -1476,7 +1476,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_connection_pool_size() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_CONNECTION_POOL_SIZE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_CONNECTION_POOL_SIZE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_CONNECTION_WINDOW_SIZE}.
@@ -1486,7 +1486,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_connection_window_size() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_CONNECTION_WINDOW_SIZE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_CONNECTION_WINDOW_SIZE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_DISABLE_RETRY_CONNECT}.
@@ -1496,7 +1496,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_disable_retry_connect() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_DISABLE_RETRY_CONNECT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_DISABLE_RETRY_CONNECT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_ENABLE_ALL_METHOD_RETRY}.
@@ -1506,7 +1506,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_enable_all_method_retry() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_ENABLE_ALL_METHOD_RETRY);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_ENABLE_ALL_METHOD_RETRY);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_ENABLE_PUSH}.
@@ -1516,7 +1516,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_enable_push() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_ENABLE_PUSH);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_ENABLE_PUSH);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_HPACK_MAX_HEADER_TABLE_SIZE}.
@@ -1526,7 +1526,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_hpack_max_header_table_size() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_HPACK_MAX_HEADER_TABLE_SIZE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_HPACK_MAX_HEADER_TABLE_SIZE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_HTTP_CLIENT_LOG}.
@@ -1536,7 +1536,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_http_client_log() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_HTTP_CLIENT_LOG);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_HTTP_CLIENT_LOG);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_KEEP_ALIVE_TIMEOUT}.
@@ -1546,7 +1546,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_keep_alive_timeout() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_KEEP_ALIVE_TIMEOUT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_KEEP_ALIVE_TIMEOUT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_KEEP_ALIVE_TIMEOUT_H2}.
@@ -1556,7 +1556,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_keep_alive_timeout_h2() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_KEEP_ALIVE_TIMEOUT_H2);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_KEEP_ALIVE_TIMEOUT_H2);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_MAX_FRAME_SIZE}.
@@ -1566,7 +1566,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_max_frame_size() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_MAX_FRAME_SIZE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_MAX_FRAME_SIZE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_MAX_STREAMS}.
@@ -1576,7 +1576,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_max_streams() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_MAX_STREAMS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_MAX_STREAMS);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_RECEIVE_BUFFER_SIZE}.
@@ -1586,7 +1586,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_receive_buffer_size() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_RECEIVE_BUFFER_SIZE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_RECEIVE_BUFFER_SIZE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_REDIRECTS_RETRY_LIMIT}.
@@ -1596,7 +1596,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_redirects_retry_limit() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_REDIRECTS_RETRY_LIMIT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_REDIRECTS_RETRY_LIMIT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_SEND_BUFFER_SIZE}.
@@ -1606,7 +1606,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_send_buffer_size() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_SEND_BUFFER_SIZE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_SEND_BUFFER_SIZE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_WEB_SOCKET_WRITE_BUFFER_SIZE}.
@@ -1616,7 +1616,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_web_socket_write_buffer_size() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_WEB_SOCKET_WRITE_BUFFER_SIZE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_WEB_SOCKET_WRITE_BUFFER_SIZE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_CLIENT_WINDOW_SIZE}.
@@ -1626,7 +1626,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_client_window_size() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_CLIENT_WINDOW_SIZE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_CLIENT_WINDOW_SIZE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTP_SERVER_MAX_CONNECTIONS}.
@@ -1636,7 +1636,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_http_server_max_connections() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTP_SERVER_MAX_CONNECTIONS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTP_SERVER_MAX_CONNECTIONS);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_HTTPS_NEGOTIATE_CBT}.
@@ -1646,7 +1646,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_https_negotiate_cbt() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_HTTPS_NEGOTIATE_CBT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_HTTPS_NEGOTIATE_CBT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_INCLUDE_IN_EXCEPTIONS}.
@@ -1656,7 +1656,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_include_in_exceptions() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_INCLUDE_IN_EXCEPTIONS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_INCLUDE_IN_EXCEPTIONS);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_INTERNAL_HTTP_CLIENT_DISABLE_HOST_NAME_VERIFICATION}.
@@ -1666,7 +1666,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_internal_http_client_disable_host_name_verification() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_INTERNAL_HTTP_CLIENT_DISABLE_HOST_NAME_VERIFICATION);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_INTERNAL_HTTP_CLIENT_DISABLE_HOST_NAME_VERIFICATION);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_IO_PERMISSIONS_USE_CANONICAL_PATH}.
@@ -1676,7 +1676,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_io_permissions_use_canonical_path() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_IO_PERMISSIONS_USE_CANONICAL_PATH);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_IO_PERMISSIONS_USE_CANONICAL_PATH);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_JNDI_LDAP_OBJECT_FACTORIES_FILTER}.
@@ -1686,7 +1686,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_jndi_ldap_object_factories_filter() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_JNDI_LDAP_OBJECT_FACTORIES_FILTER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_JNDI_LDAP_OBJECT_FACTORIES_FILTER);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_JNDI_OBJECT_FACTORIES_FILTER}.
@@ -1696,7 +1696,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_jndi_object_factories_filter() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_JNDI_OBJECT_FACTORIES_FILTER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_JNDI_OBJECT_FACTORIES_FILTER);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_JNDI_RMI_OBJECT_FACTORIES_FILTER}.
@@ -1706,7 +1706,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_jndi_rmi_object_factories_filter() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_JNDI_RMI_OBJECT_FACTORIES_FILTER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_JNDI_RMI_OBJECT_FACTORIES_FILTER);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_MODULE_MAIN}.
@@ -1716,7 +1716,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_module_main() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_MODULE_MAIN);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_MODULE_MAIN);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_MODULE_MAIN_CLASS}.
@@ -1726,7 +1726,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_module_main_class() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_MODULE_MAIN_CLASS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_MODULE_MAIN_CLASS);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_MODULE_PATH}.
@@ -1736,7 +1736,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_module_path() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_MODULE_PATH);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_MODULE_PATH);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_MODULE_UPGRADE_PATH}.
@@ -1746,7 +1746,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_module_upgrade_path() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_MODULE_UPGRADE_PATH);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_MODULE_UPGRADE_PATH);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_NET_UNIX_DOMAIN_TMPDIR}.
@@ -1756,7 +1756,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_net_unix_domain_tmp_dir() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_NET_UNIX_DOMAIN_TMPDIR);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_NET_UNIX_DOMAIN_TMPDIR);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_NET_URL_CLASS_PATH_SHOW_IGNORED_CLASS_PATH_ENTRIES}.
@@ -1766,7 +1766,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_net_url_class_path_show_ignored_class_path_entries() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_NET_URL_CLASS_PATH_SHOW_IGNORED_CLASS_PATH_ENTRIES);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_NET_URL_CLASS_PATH_SHOW_IGNORED_CLASS_PATH_ENTRIES);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_SERIAL_FILTER}.
@@ -1776,7 +1776,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_serial_filter() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_SERIAL_FILTER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_SERIAL_FILTER);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_SERIAL_FILTER_FACTORY}.
@@ -1786,7 +1786,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_serial_filter_factory() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_SERIAL_FILTER_FACTORY);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_SERIAL_FILTER_FACTORY);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_TLS_CLIENT_SIGNATURE_SCHEMES}.
@@ -1796,7 +1796,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_tls_client_signature_schemes() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_TLS_CLIENT_SIGNATURE_SCHEMES);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_TLS_CLIENT_SIGNATURE_SCHEMES);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_TLS_NAMED_GROUPS}.
@@ -1806,7 +1806,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_tls_named_groups() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_TLS_NAMED_GROUPS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_TLS_NAMED_GROUPS);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_TLS_SERVER_SIGNATURE_SCHEMES}.
@@ -1816,7 +1816,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_tls_server_signature_schemes() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_TLS_SERVER_SIGNATURE_SCHEMES);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_TLS_SERVER_SIGNATURE_SCHEMES);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_VIRTUAL_THREAD_SCHEDULER_MAXPOOLSIZE}.
@@ -1826,7 +1826,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_virtual_thread_scheduler_max_pool_size() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_VIRTUAL_THREAD_SCHEDULER_MAXPOOLSIZE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_VIRTUAL_THREAD_SCHEDULER_MAXPOOLSIZE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_VIRTUAL_THREAD_SCHEDULER_PARALLELISM}.
@@ -1836,7 +1836,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_virtual_thread_scheduler_parallelism() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_VIRTUAL_THREAD_SCHEDULER_PARALLELISM);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_VIRTUAL_THREAD_SCHEDULER_PARALLELISM);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_CDATA_CHUNK_SIZE}.
@@ -1846,7 +1846,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_cdata_chunk_size() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_CDATA_CHUNK_SIZE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_CDATA_CHUNK_SIZE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_DTD_SUPPORT}.
@@ -1856,7 +1856,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_dtd_support() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_DTD_SUPPORT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_DTD_SUPPORT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_ELEMENT_ATTRIBUTE_LIMIT}.
@@ -1866,7 +1866,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_element_attribute_limit() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_ELEMENT_ATTRIBUTE_LIMIT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_ELEMENT_ATTRIBUTE_LIMIT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_ENABLE_EXTENSION_FUNCTIONS}.
@@ -1876,7 +1876,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_enable_extension_functions() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_ENABLE_EXTENSION_FUNCTIONS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_ENABLE_EXTENSION_FUNCTIONS);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_ENTITY_EXPANSION_LIMIT}.
@@ -1886,7 +1886,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_entity_expansion_limit() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_ENTITY_EXPANSION_LIMIT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_ENTITY_EXPANSION_LIMIT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_ENTITY_REPLACEMENT_LIMIT}.
@@ -1896,7 +1896,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_entity_replacement_limit() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_ENTITY_REPLACEMENT_LIMIT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_ENTITY_REPLACEMENT_LIMIT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_IS_STANDALONE}.
@@ -1906,7 +1906,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_is_standalone() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_IS_STANDALONE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_IS_STANDALONE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_JDK_CATALOG_RESOLVE}.
@@ -1916,7 +1916,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_jdk_catalog_resolve() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_JDK_CATALOG_RESOLVE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_JDK_CATALOG_RESOLVE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_MAX_ELEMENT_DEPTH}.
@@ -1926,7 +1926,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_max_element_depth() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_MAX_ELEMENT_DEPTH);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_MAX_ELEMENT_DEPTH);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_MAX_GENERAL_ENTITY_SIZE_LIMIT}.
@@ -1936,7 +1936,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_max_general_entity_size_limit() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_MAX_GENERAL_ENTITY_SIZE_LIMIT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_MAX_GENERAL_ENTITY_SIZE_LIMIT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_MAX_OCCUR_LIMIT}.
@@ -1946,7 +1946,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_max_occur_limit() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_MAX_OCCUR_LIMIT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_MAX_OCCUR_LIMIT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_MAX_PARAMETER_ENTITY_SIZE_LIMIT}.
@@ -1956,7 +1956,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_max_parameter_entity_size_limit() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_MAX_PARAMETER_ENTITY_SIZE_LIMIT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_MAX_PARAMETER_ENTITY_SIZE_LIMIT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_MAX_XML_NAME_LIMIT}.
@@ -1966,7 +1966,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_max_xml_name_limit() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_MAX_XML_NAME_LIMIT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_MAX_XML_NAME_LIMIT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_OVERRIDE_DEFAULT_PARSER}.
@@ -1976,7 +1976,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_override_default_parser() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_OVERRIDE_DEFAULT_PARSER);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_OVERRIDE_DEFAULT_PARSER);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_RESET_SYMBOL_TABLE}.
@@ -1986,7 +1986,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_reset_symbol_table() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_RESET_SYMBOL_TABLE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_RESET_SYMBOL_TABLE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_TOTAL_ENTITY_SIZE_LIMIT}.
@@ -1996,7 +1996,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_total_entity_size_limit() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_TOTAL_ENTITY_SIZE_LIMIT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_TOTAL_ENTITY_SIZE_LIMIT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #JDK_XML_XSLTC_IS_STANDALONE}.
@@ -2006,7 +2006,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_jdk_xml_xsltc_is_standalone() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.JDK_XML_XSLTC_IS_STANDALONE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::JDK_XML_XSLTC_IS_STANDALONE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #LINE_SEPARATOR}.
@@ -2015,7 +2015,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_line_separator() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.LINE_SEPARATOR);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::LINE_SEPARATOR);
 	}
 
 	/// Gets the current value from the system properties map for {@value #LINE_SEPARATOR}.
@@ -2026,7 +2026,7 @@ impl SystemProperties {
 	/// @return the current value from the system properties map.
 	/// @since 3.15.0
 	pub fn get_line_separator(default_if_absent: &java::util::function::Supplier) -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.LINE_SEPARATOR, default_if_absent);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::LINE_SEPARATOR, default_if_absent);
 	}
 
 	/// Gets the current value for the property named {@code "SimpleClassName.Key"} as a {@code long}.
@@ -2062,7 +2062,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_native_encoding() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.NATIVE_ENCODING);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::NATIVE_ENCODING);
 	}
 
 	/// Gets the current value from the system properties map for {@value #NETWORK_ADDRESS_CACHE_NEGATIVE_TTL}.
@@ -2072,7 +2072,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_network_address_cache_negative_ttl() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.NETWORK_ADDRESS_CACHE_NEGATIVE_TTL);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::NETWORK_ADDRESS_CACHE_NEGATIVE_TTL);
 	}
 
 	/// Gets the current value from the system properties map for {@value #NETWORK_ADDRESS_CACHE_STALE_TTL}.
@@ -2082,7 +2082,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_network_address_cache_stale_ttl() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.NETWORK_ADDRESS_CACHE_STALE_TTL);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::NETWORK_ADDRESS_CACHE_STALE_TTL);
 	}
 
 	/// Gets the current value from the system properties map for {@value #NETWORK_ADDRESS_CACHE_TTL}.
@@ -2092,7 +2092,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_network_address_cache_ttl() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.NETWORK_ADDRESS_CACHE_TTL);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::NETWORK_ADDRESS_CACHE_TTL);
 	}
 
 	/// Gets the current value from the system properties map for {@value #ORG_JCP_XML_DSIG_SECURE_VALIDATION}.
@@ -2102,7 +2102,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_org_jcp_xml_dsig_secure_validation() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.ORG_JCP_XML_DSIG_SECURE_VALIDATION);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::ORG_JCP_XML_DSIG_SECURE_VALIDATION);
 	}
 
 	/// Gets the current value from the system properties map for {@value #ORG_OPENJDK_JAVA_UTIL_STREAM_TRIPWIRE}.
@@ -2112,7 +2112,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_org_open_jdk_java_util_stream_tripwire() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.ORG_OPENJDK_JAVA_UTIL_STREAM_TRIPWIRE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::ORG_OPENJDK_JAVA_UTIL_STREAM_TRIPWIRE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #OS_ARCH}.
@@ -2121,7 +2121,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_os_arch() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.OS_ARCH);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::OS_ARCH);
 	}
 
 	/// Gets the current value from the system properties map for {@value #OS_NAME}.
@@ -2130,7 +2130,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_os_name() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.OS_NAME);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::OS_NAME);
 	}
 
 	/// Gets the current value from the system properties map for {@value #OS_VERSION}.
@@ -2139,7 +2139,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_os_version() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.OS_VERSION);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::OS_VERSION);
 	}
 
 	/// Gets the current value for the property named {@code key} as a {@link Path}.
@@ -2161,7 +2161,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_path_separator() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.PATH_SEPARATOR);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::PATH_SEPARATOR);
 	}
 
 	/// Gets a System property, defaulting to {@code null} if the property cannot be read.
@@ -2222,7 +2222,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_socks_proxy_host() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.SOCKS_PROXY_HOST);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::SOCKS_PROXY_HOST);
 	}
 
 	/// Gets the current value from the system properties map for {@value #SOCKS_PROXY_PORT}.
@@ -2232,7 +2232,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_socks_proxy_port() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.SOCKS_PROXY_PORT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::SOCKS_PROXY_PORT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #SOCKS_PROXY_VERSION}.
@@ -2242,7 +2242,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_socks_proxy_version() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.SOCKS_PROXY_VERSION);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::SOCKS_PROXY_VERSION);
 	}
 
 	/// Gets the current value from the system properties map for {@value #STDERR_ENCODING}.
@@ -2252,7 +2252,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_std_err_encoding() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.STDERR_ENCODING);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::STDERR_ENCODING);
 	}
 
 	/// Gets the current value from the system properties map for {@value #STDOUT_ENCODING}.
@@ -2262,7 +2262,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_std_out_encoding() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.STDOUT_ENCODING);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::STDOUT_ENCODING);
 	}
 
 	/// Gets the current value from the system properties map for {@value #SUN_NET_HTTP_SERVER_DRAIN_AMOUNT}.
@@ -2272,7 +2272,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_sun_net_http_server_drain_amount() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.SUN_NET_HTTP_SERVER_DRAIN_AMOUNT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::SUN_NET_HTTP_SERVER_DRAIN_AMOUNT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #SUN_NET_HTTP_SERVER_IDLE_INTERVAL}.
@@ -2282,7 +2282,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_sun_net_http_server_idle_interval() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.SUN_NET_HTTP_SERVER_IDLE_INTERVAL);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::SUN_NET_HTTP_SERVER_IDLE_INTERVAL);
 	}
 
 	/// Gets the current value from the system properties map for {@value #SUN_NET_HTTP_SERVER_MAX_IDLE_CONNECTIONS}.
@@ -2292,7 +2292,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_sun_net_http_server_max_idle_connections() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.SUN_NET_HTTP_SERVER_MAX_IDLE_CONNECTIONS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::SUN_NET_HTTP_SERVER_MAX_IDLE_CONNECTIONS);
 	}
 
 	/// Gets the current value from the system properties map for {@value #SUN_NET_HTTP_SERVER_MAX_REQ_HEADERS}.
@@ -2302,7 +2302,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_sun_net_http_server_max_req_headers() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.SUN_NET_HTTP_SERVER_MAX_REQ_HEADERS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::SUN_NET_HTTP_SERVER_MAX_REQ_HEADERS);
 	}
 
 	/// Gets the current value from the system properties map for {@value #SUN_NET_HTTP_SERVER_MAX_REQ_TIME}.
@@ -2312,7 +2312,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_sun_net_http_server_max_req_time() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.SUN_NET_HTTP_SERVER_MAX_REQ_TIME);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::SUN_NET_HTTP_SERVER_MAX_REQ_TIME);
 	}
 
 	/// Gets the current value from the system properties map for {@value #SUN_NET_HTTP_SERVER_MAX_RSP_TIME}.
@@ -2322,7 +2322,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_sun_net_http_server_max_rsp_time() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.SUN_NET_HTTP_SERVER_MAX_RSP_TIME);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::SUN_NET_HTTP_SERVER_MAX_RSP_TIME);
 	}
 
 	/// Gets the current value from the system properties map for {@value #SUN_NET_HTTP_SERVER_NO_DELAY}.
@@ -2332,7 +2332,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_sun_net_http_server_no_delay() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.SUN_NET_HTTP_SERVER_NO_DELAY);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::SUN_NET_HTTP_SERVER_NO_DELAY);
 	}
 
 	/// Gets the current value from the system properties map for {@value #SUN_SECURITY_KRB5_PRINCIPAL}.
@@ -2342,7 +2342,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_sun_security_krb5_principal() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.SUN_SECURITY_KRB5_PRINCIPAL);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::SUN_SECURITY_KRB5_PRINCIPAL);
 	}
 
 	/// Gets the current value from the system properties map for {@value #USER_COUNTRY}.
@@ -2351,7 +2351,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_user_country() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.USER_COUNTRY);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::USER_COUNTRY);
 	}
 
 	/// Gets the current value from the system properties map for {@value #USER_DIR}.
@@ -2360,7 +2360,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_user_dir() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.USER_DIR);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::USER_DIR);
 	}
 
 	/// Gets the current value from the system properties map for {@value #USER_EXTENSIONS}.
@@ -2370,7 +2370,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_user_extensions() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.USER_EXTENSIONS);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::USER_EXTENSIONS);
 	}
 
 	/// Gets the current value from the system properties map for {@value #USER_HOME}.
@@ -2379,7 +2379,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_user_home() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.USER_HOME);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::USER_HOME);
 	}
 
 	/// Gets the current value from the system properties map for {@value #USER_LANGUAGE}.
@@ -2388,7 +2388,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_user_language() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.USER_LANGUAGE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::USER_LANGUAGE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #USER_NAME}.
@@ -2397,7 +2397,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_user_name() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.USER_NAME);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::USER_NAME);
 	}
 
 	/// Gets the current value from the system properties map for {@value #USER_NAME}.
@@ -2408,7 +2408,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code defaultValue} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_user_name(default_value: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.USER_NAME, default_value);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::USER_NAME, default_value);
 	}
 
 	/// Gets the current value from the system properties map for {@value #USER_REGION}.
@@ -2418,7 +2418,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_user_region() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.USER_REGION);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::USER_REGION);
 	}
 
 	/// Gets the current value from the system properties map for {@value #USER_SCRIPT}.
@@ -2428,7 +2428,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_user_script() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.USER_SCRIPT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::USER_SCRIPT);
 	}
 
 	/// Gets the current value from the system properties map for {@value #USER_TIMEZONE}.
@@ -2437,7 +2437,7 @@ impl SystemProperties {
 	/// </p>
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	pub fn get_user_timezone() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.USER_TIMEZONE);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::USER_TIMEZONE);
 	}
 
 	/// Gets the current value from the system properties map for {@value #USER_VARIANT}.
@@ -2447,7 +2447,7 @@ impl SystemProperties {
 	/// @return The system property value or {@code null} if the property is absent or a security problem occurs.
 	/// @since 3.15.0
 	pub fn get_user_variant() -> java::lang::String {
-		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(self.USER_VARIANT);
+		return crate::org::apache::commons::lang3::system_properties::SystemProperties::get_property(crate::org::apache::commons::lang3::system_properties::SystemProperties::USER_VARIANT);
 	}
 
 	/// Tests whether the given property is set.

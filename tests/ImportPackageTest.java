@@ -226,6 +226,9 @@ public class ImportPackageTest {
 	// crate root in the middle of a path (`A::crate::A::SHARED`), which resolves
 	// nowhere. The registry lookup used the member’s own type as its key, so only the self-typed
 	// static below reached it; the other two printed a bare `A::NAME`.
+	// D-CONST decides how far the path goes: `COUNT` is a compile-time constant, so it is a `const`
+	// inside the item's `impl` block and keeps the type segment, while `SHARED` and `NAME` are
+	// printed as module-level `static`s beside the item - their member path ends at the module.
 	@Test
 	public void canPrintAStaticMemberThroughItsDeclaringType() throws Exception {
 		Java2Rust.assertConversion(
@@ -250,8 +253,8 @@ public class ImportPackageTest {
 					pub const COUNT: i32 = 3;
 
 					pub fn m(&self, a: &crate::A) {
-						if a == crate::A::SHARED {}
-						if crate::A::NAME == null {}
+						if a == crate::SHARED {}
+						if crate::NAME == null {}
 						if crate::A::COUNT == 3 {}
 					}
 				}
@@ -264,6 +267,9 @@ public class ImportPackageTest {
 
 	// D-PATH inside the declaring crate: rooted at `crate` plus that module path,
 	// whichever module the access sits in.
+	// D-CONST decides how far the path goes: `COUNT` is a compile-time constant, so it is a `const`
+	// inside the item's `impl` block and keeps the type segment, while `SHARED` and `NAME` are
+	// printed as module-level `static`s beside the item - their member path ends at the module.
 	@Test
 	public void canPrintAStaticMemberOfAnotherModuleInTheSameCrate() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("static_src");
@@ -286,8 +292,8 @@ public class ImportPackageTest {
 
 				impl A {
 					pub fn m(&self, h: &crate::org::other::helper::Helper) {
-						if h == crate::org::other::helper::Helper::SHARED {}
-						if crate::org::other::helper::Helper::NAME == null {}
+						if h == crate::org::other::helper::SHARED {}
+						if crate::org::other::helper::NAME == null {}
 						if crate::org::other::helper::Helper::COUNT == 3 {}
 					}
 				}
@@ -297,6 +303,9 @@ public class ImportPackageTest {
 
 	// D-PATH from another crate: that member path is rooted at the declaring crate’s name,
 	// not at `crate` — the root a static’s registered name used to keep.
+	// D-CONST decides how far the path goes: `COUNT` is a compile-time constant, so it is a `const`
+	// inside the item's `impl` block and keeps the type segment, while `SHARED` and `NAME` are
+	// printed as module-level `static`s beside the item - their member path ends at the module.
 	@Test
 	public void canPrintAStaticMemberOfAnotherCrateRootedAtThatCrate() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("xstatic_src");
@@ -319,8 +328,8 @@ public class ImportPackageTest {
 
 				impl A {
 					pub fn m(&self, h: &lib_src::org::other::helper::Helper) {
-						if h == lib_src::org::other::helper::Helper::SHARED {}
-						if lib_src::org::other::helper::Helper::NAME == null {}
+						if h == lib_src::org::other::helper::SHARED {}
+						if lib_src::org::other::helper::NAME == null {}
 						if lib_src::org::other::helper::Helper::COUNT == 3 {}
 					}
 				}

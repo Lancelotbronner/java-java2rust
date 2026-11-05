@@ -63,7 +63,7 @@ impl<T> ReflectionDiffBuilder {
 
 	fn to_exclude_field_names(exclude_field_names: &[java::lang::String]) -> &[java::lang::String] {
 		if exclude_field_names == null {
-			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY;
 		}
 		// clone and remove nulls
 		return ArraySorter::sort(&ReflectionToStringBuilder::to_no_null_string_array(exclude_field_names));
@@ -186,7 +186,7 @@ pub struct Builder<T> {
 impl<T> Builder {
 	pub fn new() -> crate::org::apache::commons::lang3::builder::reflection_diff_builder::Builder {
 		let mut self_ = Builder {
-			exclude_field_names: crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY,
+			exclude_field_names: crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY,
 			diff_builder: null,
 		};
 	// empty

@@ -142,7 +142,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
-		if self.contains_data(self.base.base.base.LINE_SEPARATOR_KEY) {
+		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
@@ -158,7 +158,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 	/// @return pretty printed source code for this node and its children.
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
-		if self.contains_data(self.base.base.base.LINE_SEPARATOR_KEY) {
+		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::SYSTEM);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
@@ -472,7 +472,7 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 	}
 	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
 	fn clone(&self) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.accept(CloneVisitor::new(), null) as ClassOrInterfaceDeclaration }
-	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::class_or_interface_declaration_meta_model::ClassOrInterfaceDeclarationMetaModel { crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel::classOrInterfaceDeclarationMetaModel }
+	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::class_or_interface_declaration_meta_model::ClassOrInterfaceDeclarationMetaModel { crate::com::github::javaparser::metamodel::java_parser_meta_model::classOrInterfaceDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
 	fn get_parsed(&self) -> Parsedness { self.base.base.base.parsed }
@@ -536,23 +536,23 @@ impl crate::com::github::javaparser::ast::node::Node for ClassOrInterfaceDeclara
 	fn get_line_ending_style(&self) -> LineSeparator {
 		let mut current: Node = self;
 		// First check this node
-		if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
+		if current.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
+			let line_separator: LineSeparator = current.get_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY)?;
 			return line_separator;
 		}
 		// Then check parent/ancestor nodes
 		while current.get_parent_node().isPresent() {
 			current = current.get_parent_node().get();
-			if current.contains_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY) {
-				return current.get_data(crate::com::github::javaparser::ast::node::Node::LINE_SEPARATOR_KEY)?;
+			if current.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
+				return current.get_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY)?;
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
 		return LineSeparator::SYSTEM;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
-		if cu.contains_data(self.base.base.base.SYMBOL_RESOLVER_KEY) {
-			return cu.get_data(self.base.base.base.SYMBOL_RESOLVER_KEY)?;
+		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
+			return cu.get_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY)?;
 		}
 		return Err(IllegalStateException::new("Symbol resolution not configured: to configure consider setting a SymbolResolver in the ParserConfiguration"));
 	}).orElseThrow(|| IllegalStateException::new("The node is not inserted in a CompilationUnit")) }
@@ -861,13 +861,13 @@ impl crate::com::github::javaparser::ast::body::class_or_interface_declaration::
 	fn process_is_compact_change(&self, new_is_compact: bool) {
 		let name: SimpleName = self.get_name();
 		if name != null {
-			self.get_name().set_data(self.base.base.base.PHANTOM_KEY, new_is_compact);
+			self.get_name().set_data(crate::com::github::javaparser::ast::node::PHANTOM_KEY, new_is_compact);
 		}
 		let modifiers: NodeList<Modifier> = self.get_modifiers();
 		if modifiers != null {
 			self.get_modifiers().forEach(|modifier| {
 				if modifier.get_keyword().equals(Modifier::Keyword::FINAL) {
-					modifier.set_data(self.base.base.base.PHANTOM_KEY, new_is_compact);
+					modifier.set_data(crate::com::github::javaparser::ast::node::PHANTOM_KEY, new_is_compact);
 				}
 			});
 		}
@@ -1084,13 +1084,13 @@ impl Anon {
 		if property.equals(ObservableProperty::NAME) {
 			// If the name of the class changes, mark it as a phantom node if the class is compact
 			let new_name: SimpleName = new_value as SimpleName;
-			new_name.set_data(PHANTOM_KEY, is_compact);
+			new_name.set_data(crate::com::github::javaparser::ast::node::PHANTOM_KEY, is_compact);
 		} else if property.equals(ObservableProperty::MODIFIERS) {
 			// If modifiers change, mark them as phantom nodes if the class is compact
 			let new_modifiers: NodeList<Modifier> = new_value as NodeList<Modifier>;
 			new_modifiers.forEach(|modifier| {
 				if modifier.get_keyword().equals(Modifier::Keyword::FINAL) {
-					modifier.set_data(PHANTOM_KEY, is_compact);
+					modifier.set_data(crate::com::github::javaparser::ast::node::PHANTOM_KEY, is_compact);
 				}
 			});
 		} else if property.equals(ObservableProperty::COMPACT) {

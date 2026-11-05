@@ -61,7 +61,7 @@ impl JavaParserTypeDeclarationAdapter {
 		if self.wrappedNode.is_class_or_interface_declaration() && self.wrappedNode.as_class_or_interface_declaration()?.is_compact() {
 			// Compact classes implicitly import the java.base module. To avoid having to add this import explicitly,
 			// first check if the class is compact and then try to solve the given type in the java.base module.
-			let maybe_solved: SymbolReference<ResolvedReferenceTypeDeclaration> = self.type_solver.try_to_solve_type_in_module(JAVA_BASE_MODULE_NAME, name);
+			let maybe_solved: SymbolReference<ResolvedReferenceTypeDeclaration> = self.type_solver.try_to_solve_type_in_module(crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::class_or_interface_declaration_context::ClassOrInterfaceDeclarationContext::JAVA_BASE_MODULE_NAME, name);
 			if maybe_solved.is_solved() {
 				return SymbolReference::solved(maybe_solved.get_corresponding_declaration() as ResolvedTypeDeclaration);
 			}

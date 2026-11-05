@@ -19,7 +19,7 @@ pub trait ResolvedTypeParameterValueProvider {
 				if type_param.isPresent() {
 					let resolved_type_param: ResolvedType = type_param.get();
 					// super T"
-					if resolved_type_param.is_wildcard() && (!resolved_type_param.as_wildcard()?.equals(crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard::UNBOUNDED) && r#type.equals(&resolved_type_param.as_wildcard()?.get_bounded_type()?)) {
+					if resolved_type_param.is_wildcard() && (!resolved_type_param.as_wildcard()?.equals(crate::com::github::javaparser::resolution::types::resolved_wildcard::UNBOUNDED) && r#type.equals(&resolved_type_param.as_wildcard()?.get_bounded_type()?)) {
 						return r#type;
 					}
 					r#type = resolved_type_param;

@@ -49,7 +49,7 @@ impl LangCollectors {
 	/// </pre>
 	/// @return A {@code Collector} which concatenates Object elements, separated by the specified delimiter, in encounter order.
 	pub fn joining() -> java::util::stream::Collector {
-		return SimpleCollector::new(StringBuilder::new, StringBuilder::append, StringBuilder::append, StringBuilder::toString, self.CH_NOID);
+		return SimpleCollector::new(StringBuilder::new, StringBuilder::append, StringBuilder::append, StringBuilder::toString, crate::org::apache::commons::lang3::stream::lang_collectors::CH_NOID);
 	}
 
 	/// Returns a {@code Collector} that concatenates the input elements, separated by the specified delimiter, in encounter order.
@@ -113,7 +113,7 @@ impl LangCollectors {
 	/// @param toString  A function that takes an Object and returns a non-null String.
 	/// @return A {@code Collector} which concatenates CharSequence elements, separated by the specified delimiter, in encounter order
 	pub fn joining(delimiter: &java::lang::CharSequence, prefix: &java::lang::CharSequence, suffix: &java::lang::CharSequence, to_string: &java::util::function::Function) -> java::util::stream::Collector {
-		return SimpleCollector::new(|| StringJoiner::new(delimiter, prefix, suffix), |a, t| a.add(&to_string.apply(t)), StringJoiner::merge, StringJoiner::toString, self.CH_NOID);
+		return SimpleCollector::new(|| StringJoiner::new(delimiter, prefix, suffix), |a, t| a.add(&to_string.apply(t)), StringJoiner::merge, StringJoiner::toString, crate::org::apache::commons::lang3::stream::lang_collectors::CH_NOID);
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::stream::lang_collectors::LangCollectors {

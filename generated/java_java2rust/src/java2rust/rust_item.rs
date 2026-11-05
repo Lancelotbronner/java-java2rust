@@ -46,10 +46,10 @@ impl RustItem {
 		self_.resolved = resolved;
 		// mean ({@link RustData.enclosingItem}, used by {@link candidates}).
 		if java != null {
-			java.set_data(crate::java2rust::rust_data::RustData::ITEM, self_);
+			java.set_data(crate::java2rust::rust_data::ITEM, self_);
 		}
 		if anon != null {
-			anon.set_data(crate::java2rust::rust_data::RustData::ITEM, self_);
+			anon.set_data(crate::java2rust::rust_data::ITEM, self_);
 		}
 		self_
 	}
@@ -102,7 +102,7 @@ impl RustItem {
 	/// /// Path used in supertrait / `impl … for …` positions: `pub` items
 	/// /// print their crate path, other items print bare.
 	pub fn impl_path(&self) -> java::lang::String {
-		return if self.visibility == crate::java2rust::rust_visibility::RustVisibility::PUB { self.path() } else { self.name };
+		return if self.visibility == crate::java2rust::rust_visibility::PUB { self.path() } else { self.name };
 	}
 
 	pub fn name(&self) -> java::lang::String {
@@ -115,7 +115,7 @@ impl RustItem {
 		let mut field: FieldInfo = RustData::field(java)?;
 		if field == null {
 			field = FieldInfo::new(java);
-			java.set_data(crate::java2rust::rust_data::RustData::FIELD, field);
+			java.set_data(crate::java2rust::rust_data::FIELD, field);
 			self.fields.add(field);
 		}
 		return field;
@@ -127,7 +127,7 @@ impl RustItem {
 		let mut info: StaticInfo = RustData::static_field(declarator)?;
 		if info == null {
 			info = StaticInfo::new(field, declarator);
-			declarator.set_data(crate::java2rust::rust_data::RustData::STATIC, info);
+			declarator.set_data(crate::java2rust::rust_data::STATIC, info);
 			self.statics.add(info);
 		}
 		return info;
@@ -137,7 +137,7 @@ impl RustItem {
 		let mut method: MethodInfo = RustData::method(java)?;
 		if method == null {
 			method = MethodInfo::new(self, java, &java.resolve());
-			java.set_data(crate::java2rust::rust_data::RustData::METHOD, method);
+			java.set_data(crate::java2rust::rust_data::METHOD, method);
 			self.methods.add(method);
 		}
 		return method;
@@ -193,7 +193,7 @@ impl RustItem {
 		let mut method: ConstructorInfo = RustData::constructor(java)?;
 		if method == null {
 			method = ConstructorInfo::new(self, java, &java.resolve());
-			java.set_data(crate::java2rust::rust_data::RustData::CONSTRUCTOR, method);
+			java.set_data(crate::java2rust::rust_data::CONSTRUCTOR, method);
 			self.methods.add(method);
 		}
 		return method;
@@ -203,7 +203,7 @@ impl RustItem {
 		let mut method: InitInfo = RustData::initializer(java)?;
 		if method == null {
 			method = InitInfo::new(self, java);
-			java.set_data(crate::java2rust::rust_data::RustData::INITIALIZER, method);
+			java.set_data(crate::java2rust::rust_data::INITIALIZER, method);
 			self.methods.add(method);
 		}
 		return method;

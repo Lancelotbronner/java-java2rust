@@ -19,7 +19,7 @@ impl LineEndingProcessingProvider {
 	const DEFAULT_BUFFER_SIZE: i32 = 2048;
 
 	pub fn new(input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider {
-		let mut self_ = LineEndingProcessingProvider::new(self_.DEFAULT_BUFFER_SIZE, input);
+		let mut self_ = LineEndingProcessingProvider::new(crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider::DEFAULT_BUFFER_SIZE, input);
 		self_
 	}
 
@@ -64,7 +64,7 @@ impl LineEndingProcessingProvider {
 		while self.is_buffer_empty() {
 			let direct: i32 = self.fill_buffer()?;
 			if direct < 0 {
-				return self.EOF;
+				return crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider::EOF;
 			}
 		}
 		return self._data[{ let _pos_ = self._pos; self._pos += 1; _pos_ }];
@@ -79,7 +79,7 @@ impl LineEndingProcessingProvider {
 			if ch < 0 {
 				if pos == offset {
 					// Nothing read yet, this is the end of the stream.
-					return self.EOF;
+					return crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider::EOF;
 				}
 				break;
 			}

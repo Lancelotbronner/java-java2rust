@@ -57,7 +57,7 @@ impl Position {
 
 	/// @return a position that is on the start of the next line from this position.
 	pub fn next_line(&self) -> crate::com::github::javaparser::position::Position {
-		return Position::new(self.line + 1, self.FIRST_COLUMN);
+		return Position::new(self.line + 1, crate::com::github::javaparser::position::Position::FIRST_COLUMN);
 	}
 
 	/// Check if the position is usable,
@@ -65,7 +65,7 @@ impl Position {
 	/// Does not know what it is pointing at, so it can't check if the position is after the end of the source.
 	/// @return true if the position is usable or a special position.
 	pub fn valid(&self) -> bool {
-		return self.ABSOLUTE_END_LINE == self.line || self.ABSOLUTE_BEGIN_LINE == self.line || self.line >= self.FIRST_LINE && self.column >= self.FIRST_COLUMN;
+		return crate::com::github::javaparser::position::Position::ABSOLUTE_END_LINE == self.line || crate::com::github::javaparser::position::Position::ABSOLUTE_BEGIN_LINE == self.line || self.line >= crate::com::github::javaparser::position::Position::FIRST_LINE && self.column >= crate::com::github::javaparser::position::Position::FIRST_COLUMN;
 	}
 
 	/// @see #valid()
@@ -146,4 +146,4 @@ impl Position {
 
 impl java::lang::Comparable for Position {}
 
-pub static HOME: crate::com::github::javaparser::position::Position = Position::new(FIRST_LINE, FIRST_COLUMN);
+pub static HOME: crate::com::github::javaparser::position::Position = Position::new(crate::com::github::javaparser::position::Position::FIRST_LINE, crate::com::github::javaparser::position::Position::FIRST_COLUMN);

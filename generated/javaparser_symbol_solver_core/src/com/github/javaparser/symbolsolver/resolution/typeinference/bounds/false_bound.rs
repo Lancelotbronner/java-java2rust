@@ -66,7 +66,7 @@ impl FalseBound {
 	}
 
 	pub fn get_instance() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::false_bound::FalseBound {
-		return self.INSTANCE;
+		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::false_bound::INSTANCE;
 	}
 }
 

@@ -73,7 +73,7 @@ impl StrBuilder {
 	const serialVersionUID: i64 = 7628716375283629643;
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {
-		let mut self_ = StrBuilder::new(self_.CAPACITY);
+		let mut self_ = StrBuilder::new(crate::org::apache::commons::lang3::text::str_builder::StrBuilder::CAPACITY);
 		self_
 	}
 
@@ -86,7 +86,7 @@ impl StrBuilder {
 		};
 
 		if initial_capacity <= 0 {
-			initial_capacity = self_.CAPACITY;
+			initial_capacity = crate::org::apache::commons::lang3::text::str_builder::StrBuilder::CAPACITY;
 		}
 		self_.buffer = &[None; initial_capacity];
 		self_
@@ -101,9 +101,9 @@ impl StrBuilder {
 		};
 
 		if str == null {
-			self_.buffer = &[None; self_.CAPACITY];
+			self_.buffer = &[None; crate::org::apache::commons::lang3::text::str_builder::StrBuilder::CAPACITY];
 		} else {
-			self_.buffer = &[None; str.length() + self_.CAPACITY];
+			self_.buffer = &[None; str.length() + crate::org::apache::commons::lang3::text::str_builder::StrBuilder::CAPACITY];
 			self_.append(str);
 		}
 		self_
@@ -1560,7 +1560,7 @@ impl StrBuilder {
 	/// @param startIndex  the index to start at, invalid index rounded to edge
 	/// @return the first index of the string, or -1 if not found
 	pub fn index_of(&self, str: &java::lang::String, start_index: i32) -> i32 {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.index_of(self, str, start_index);
+		return crate::org::apache::commons::lang3::strings::CS.index_of(self, str, start_index);
 	}
 
 	/// Searches the string builder using the matcher to find the first match.
@@ -1832,7 +1832,7 @@ impl StrBuilder {
 	/// @param startIndex  the index to start at, invalid index rounded to edge
 	/// @return the last index of the string, or -1 if not found
 	pub fn last_index_of(&self, str: &java::lang::String, start_index: i32) -> i32 {
-		return crate::org::apache::commons::lang3::strings::Strings::CS.last_index_of(self, str, start_index);
+		return crate::org::apache::commons::lang3::strings::CS.last_index_of(self, str, start_index);
 	}
 
 	/// Searches the string builder using the matcher to find the last match.
@@ -2330,7 +2330,7 @@ impl StrBuilder {
 	/// @return a new array that represents the contents of the builder
 	pub fn to_char_array(&self) -> &[u16] {
 		if self.size == 0 {
-			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_CHAR_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::EMPTY_CHAR_ARRAY;
 		}
 		return ArrayUtils::arraycopy(self.buffer, 0, 0, self.size, [char; _]::new);
 	}
@@ -2346,7 +2346,7 @@ impl StrBuilder {
 		end_index = self.validate_range(start_index, end_index)?;
 		/* final */ let len: i32 = end_index - start_index;
 		if len == 0 {
-			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_CHAR_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::EMPTY_CHAR_ARRAY;
 		}
 		return ArrayUtils::arraycopy(self.buffer, start_index, 0, len, [char; _]::new);
 	}

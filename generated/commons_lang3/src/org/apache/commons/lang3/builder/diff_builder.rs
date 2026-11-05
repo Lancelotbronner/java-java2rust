@@ -71,7 +71,7 @@ impl<T> DiffBuilder {
 	}
 
 	pub fn new(left: T, right: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, test_objects_equals: bool) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		let mut self_ = DiffBuilder::new(left, right, style, test_objects_equals, self_.TO_STRING_FORMAT);
+		let mut self_ = DiffBuilder::new(left, right, style, test_objects_equals, crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder::TO_STRING_FORMAT);
 		self_
 	}
 
@@ -89,7 +89,7 @@ impl<T> DiffBuilder {
 		self_.right = Objects::requireNonNull(right, "right");
 		self_.diffs = ArrayList::new();
 		self_.toStringFormat = to_string_format;
-		self_.style = if style != null { style } else { crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::DEFAULT_STYLE };
+		self_.style = if style != null { style } else { crate::org::apache::commons::lang3::builder::to_string_style::DEFAULT_STYLE };
 		// Don't compare any fields if objects equal
 		self_.equals = test_objects_equals && Objects::equals(left, right);
 		self_
@@ -384,7 +384,7 @@ impl<T> Builder {
 			right: null,
 			style: null,
 			test_objects_equals: true,
-			to_string_format: TO_STRING_FORMAT,
+			to_string_format: crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder::TO_STRING_FORMAT,
 		};
 	// empty
 		self_
@@ -416,7 +416,7 @@ impl<T> Builder {
 	/// @param style the style to use when outputting the objects, {@code null} uses the default.
 	/// @return {@code this} instance.
 	pub fn set_style(&mut self, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::diff_builder::Builder {
-		self.style = if style != null { style } else { crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::DEFAULT_STYLE };
+		self.style = if style != null { style } else { crate::org::apache::commons::lang3::builder::to_string_style::DEFAULT_STYLE };
 		return self;
 	}
 
@@ -436,7 +436,7 @@ impl<T> Builder {
 	/// @param toStringFormat {@code null} uses the default.
 	/// @return {@code this} instance.
 	pub fn set_to_string_format(&mut self, to_string_format: &java::lang::String) -> crate::org::apache::commons::lang3::builder::diff_builder::Builder {
-		self.toStringFormat = if to_string_format != null { to_string_format } else { TO_STRING_FORMAT };
+		self.toStringFormat = if to_string_format != null { to_string_format } else { crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder::TO_STRING_FORMAT };
 		return self;
 	}
 }

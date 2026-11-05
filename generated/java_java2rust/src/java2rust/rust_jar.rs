@@ -35,8 +35,8 @@ impl RustJar {
 		self_.name = Java2Rust::camel_case_to_snake_case(name).replace("-", "_");
 		self_.path = path;
 		self_.diagnostics = diagnostics;
-		self_.lib = RustPackage::new(self_.name, null, crate::java2rust::rust_visibility::RustVisibility::INFERRED, self_);
-		self_.main = RustPackage::new(self_.name, null, crate::java2rust::rust_visibility::RustVisibility::INFERRED, self_);
+		self_.lib = RustPackage::new(self_.name, null, crate::java2rust::rust_visibility::INFERRED, self_);
+		self_.main = RustPackage::new(self_.name, null, crate::java2rust::rust_visibility::INFERRED, self_);
 		self_
 	}
 
@@ -47,7 +47,7 @@ impl RustJar {
 		jar.parse(|relative_zip_entry_path, result| {
 			let mut pkg: RustPackage = r#crate.lib;
 			for trunk in relative_zip_entry_path {
-				pkg = pkg.submodule(&FilenameUtils.remove_extension(&trunk.toFile().getName()), crate::java2rust::rust_visibility::RustVisibility::PUB);
+				pkg = pkg.submodule(&FilenameUtils.remove_extension(&trunk.toFile().getName()), crate::java2rust::rust_visibility::PUB);
 			}
 			let unit: RustUnit = RustUnit::new(r#crate, &jar.get_zip_path().resolve(relative_zip_entry_path), pkg, result);
 			r#crate.units.add(unit);

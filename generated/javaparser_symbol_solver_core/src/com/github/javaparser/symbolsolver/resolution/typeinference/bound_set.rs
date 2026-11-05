@@ -47,7 +47,7 @@ impl BoundSet {
 	}
 
 	pub fn empty() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet {
-		return self.EMPTY;
+		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::EMPTY;
 	}
 
 	pub fn with_bound(&self, bound: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet {
@@ -557,7 +557,7 @@ impl BoundSet {
 					//     Exception, Throwable, and Object, then Ti = RuntimeException.
 					let throws_bound: bool = self.bounds.stream().anyMatch(|b| b.is_throws_bound_on(alpha_i));
 					if Ti == null && throws_bound && self.proper_upper_bounds_are_at_most_exception_throwable_and_object(alpha_i)? {
-						Ti = ReferenceTypeImpl::new(&type_solver.solve_type(self.JAVA_LANG_RUNTIME_EXCEPTION)?);
+						Ti = ReferenceTypeImpl::new(&type_solver.solve_type(crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::JAVA_LANG_RUNTIME_EXCEPTION)?);
 					}
 					if Ti == null {
 						let proper_upper_bounds: Set = self.bounds.stream().filter(|b| b.is_proper_upper_bound_for(alpha_i).isPresent()).map(|b| b.is_proper_upper_bound_for(alpha_i).get().get_proper_type()).collect(&Collectors::toSet());

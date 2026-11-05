@@ -17,7 +17,7 @@ pub struct Java10PostProcessor {
 
 impl Java10PostProcessor {
 	// init {  // Rust has no static initializer
-	// 	self.FORBIDEN_PARENT_CONTEXT_TO_DETECT_POTENTIAL_VAR_TYPE.addAll(&Arrays::asList(java::lang::class_of::<ClassExpr>()));
+	// 	crate::com::github::javaparser::ast::validator::postprocessors::java10_post_processor::FORBIDEN_PARENT_CONTEXT_TO_DETECT_POTENTIAL_VAR_TYPE.addAll(&Arrays::asList(java::lang::class_of::<ClassExpr>()));
 	// }
 
 	pub fn new() -> crate::com::github::javaparser::ast::validator::postprocessors::java10_post_processor::Java10PostProcessor {

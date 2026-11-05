@@ -793,6 +793,13 @@ impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 			if !resolved.is_field() {
 				return false;
 			}
+			// receiver of it one.
+			if match resolved.as_field() {
+				Err(e) => break 'try0 Err(e),
+				Ok(s) => s,
+			}.is_static() {
+				return false;
+			}
 			let item: RustItem = self.items.peek();
 			let declaring_id: String = match resolved.as_field() {
 				Err(e) => break 'try0 Err(e),

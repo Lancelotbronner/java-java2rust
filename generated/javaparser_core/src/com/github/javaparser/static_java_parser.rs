@@ -34,14 +34,14 @@ impl StaticJavaParser {
 
 	/// Get the configuration for the parse... methods.
 	pub fn get_parser_configuration() -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
-		return self.local_configuration.get();
+		return crate::com::github::javaparser::static_java_parser::localConfiguration.get();
 	}
 
 	/// Set the configuration for the static parse... methods.
 	/// This is a STATIC field, so modifying it will directly change how all static parse... methods work!
 	pub fn set_configuration(configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.IllegalArgumentException) */ {
 		Preconditions::check_not_null(configuration, "Parameter configuration can't be null.")?;
-		self.local_configuration.set(configuration);
+		crate::com::github::javaparser::static_java_parser::localConfiguration.set(configuration);
 	}
 
 	/// Parses the Java code contained in the {@link InputStream} and returns a

@@ -332,7 +332,7 @@ impl StopWatch {
 	/// @param nanos nanoseconds to convert.
 	/// @return milliseconds conversion result.
 	fn nanos_to_millis(&self, nanos: i64) -> i64 {
-		return nanos / self.NANO_2_MILLIS;
+		return nanos / crate::org::apache::commons::lang3::time::stop_watch::StopWatch::NANO_2_MILLIS;
 	}
 
 	/// Resets this StopWatch. Stops it if need be.

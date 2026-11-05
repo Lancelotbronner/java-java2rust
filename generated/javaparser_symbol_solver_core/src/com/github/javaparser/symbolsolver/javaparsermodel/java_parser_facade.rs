@@ -50,12 +50,12 @@ impl JavaParserFacade {
 	/// @see <a href="https://github.com/javaparser/javaparser/issues/2668">https://github.com/javaparser/javaparser/issues/2668</a>
 	/// @see <a href="https://github.com/javaparser/javaparser/issues/2671">https://github.com/javaparser/javaparser/issues/2671</a>
 	pub fn get(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade {
-		return self.instances.computeIfAbsent(&type_solver.get_root(), JavaParserFacade::new);
+		return crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::instances.computeIfAbsent(&type_solver.get_root(), JavaParserFacade::new);
 	}
 
 	/// This method is used to clear internal caches for the sake of releasing memory.
 	pub fn clear_instances() {
-		self.instances.clear();
+		crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::instances.clear();
 	}
 
 	fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade {
@@ -337,11 +337,11 @@ impl JavaParserFacade {
 	     */
 	pub fn get_type(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		if solve_lambdas {
-			if !node.contains_data(self.TYPE_WITH_LAMBDAS_RESOLVED) {
+			if !node.contains_data(crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::TYPE_WITH_LAMBDAS_RESOLVED) {
 				if java::lang::instance_of::<MethodCallExpr>(node) {
 					let method_call_expr: MethodCallExpr = node as MethodCallExpr;
 					for arg in method_call_expr.get_arguments() {
-						if !arg.contains_data(self.TYPE_WITH_LAMBDAS_RESOLVED) {
+						if !arg.contains_data(crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::TYPE_WITH_LAMBDAS_RESOLVED) {
 							self.get_type(arg, true)?;
 						}
 					}
@@ -350,20 +350,20 @@ impl JavaParserFacade {
 				if res == null {
 					return Err(IllegalStateException::new("Resolved type is null for node: " + node));
 				}
-				node.set_data(self.TYPE_WITH_LAMBDAS_RESOLVED, res);
+				node.set_data(crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::TYPE_WITH_LAMBDAS_RESOLVED, res);
 				Log::trace("getType on %s  -> %s", || node, || res);
 			}
-			return node.get_data(self.TYPE_WITH_LAMBDAS_RESOLVED)?;
+			return node.get_data(crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::TYPE_WITH_LAMBDAS_RESOLVED)?;
 		}
 		// Try to return a value from the cache of resolved types using lambda expressions
-		let res: Optional = node.find_data(self.TYPE_WITH_LAMBDAS_RESOLVED)?;
+		let res: Optional = node.find_data(crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::TYPE_WITH_LAMBDAS_RESOLVED)?;
 		if res.isPresent() {
 			return res.get();
 		}
 		// Or resolves the node type without resolving the lambda expressions
-		return node.find_data(self.TYPE_WITHOUT_LAMBDAS_RESOLVED)?.orElseGet(|| {
+		return node.find_data(crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::TYPE_WITHOUT_LAMBDAS_RESOLVED)?.orElseGet(|| {
 			let res_type: ResolvedType = self.get_type_concrete(node, solve_lambdas)?;
-			node.set_data(self.TYPE_WITHOUT_LAMBDAS_RESOLVED, res_type);
+			node.set_data(crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::TYPE_WITHOUT_LAMBDAS_RESOLVED, res_type);
 			Log::trace("getType on %s (no solveLambdas) -> %s", || node, || res);
 			return res_type;
 		});
@@ -502,8 +502,8 @@ impl JavaParserFacade {
 		let left_type: ResolvedType = self.get_type_concrete(left, solve_lambdas)?;
 		let right_type: ResolvedType = self.get_type_concrete(right, solve_lambdas)?;
 		if operator == BinaryExpr::Operator::PLUS {
-			let is_left_string: bool = left_type.is_reference_type() && left_type.as_reference_type()?.get_qualified_name().equals(self.JAVA_LANG_STRING);
-			let is_right_string: bool = right_type.is_reference_type() && right_type.as_reference_type()?.get_qualified_name().equals(self.JAVA_LANG_STRING);
+			let is_left_string: bool = left_type.is_reference_type() && left_type.as_reference_type()?.get_qualified_name().equals(crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JAVA_LANG_STRING);
+			let is_right_string: bool = right_type.is_reference_type() && right_type.as_reference_type()?.get_qualified_name().equals(crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JAVA_LANG_STRING);
 			if is_left_string || is_right_string {
 				return if is_left_string { left_type } else { right_type };
 			}

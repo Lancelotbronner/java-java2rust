@@ -26,7 +26,7 @@ impl<L, R> Pair {
 	/// @return the empty array singleton that can be assigned without compiler warning.
 	/// @since 3.10
 	pub fn empty_array<L, R>() -> &[crate::org::apache::commons::lang3::tuple::pair::Pair] {
-		return self.EMPTY_ARRAY as [Pair<L, R>; _];
+		return crate::org::apache::commons::lang3::tuple::pair::EMPTY_ARRAY as [Pair<L, R>; _];
 	}
 
 	/// Creates an immutable pair of two objects inferring the generic types.

@@ -124,7 +124,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 	/// Tests whether this instance is initialized. Once initialized, always returns true.
 	/// @return whether this instance is initialized. Once initialized, always returns true.
 	/// @since 3.14.0
-	fn is_initialized(&self) -> bool { self.object != self.NO_INIT }
+	fn is_initialized(&self) -> bool { self.object != crate::org::apache::commons::lang3::concurrent::lazy_initializer::NO_INIT }
 }
 
 impl crate::org::apache::commons::lang3::concurrent::lazy_initializer::LazyInitializer for LazyInitializer {
@@ -135,10 +135,10 @@ impl crate::org::apache::commons::lang3::concurrent::lazy_initializer::LazyIniti
 		// use a temporary variable to reduce the number of reads of the
 		// volatile field
 		let mut result: T = self.object;
-		if result == self.NO_INIT {
+		if result == crate::org::apache::commons::lang3::concurrent::lazy_initializer::NO_INIT {
 			synchronized (self) {
 				result = self.object;
-				if result == self.NO_INIT {
+				if result == crate::org::apache::commons::lang3::concurrent::lazy_initializer::NO_INIT {
 					self.object = result = self.initialize()?;
 				}
 			}
@@ -159,7 +159,7 @@ impl<T> LazyInitializer {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::lazy_initializer::LazyInitializer {
 		let mut self_ = LazyInitializer {
 			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer::new(),
-			object: NO_INIT as T,
+			object: crate::org::apache::commons::lang3::concurrent::lazy_initializer::NO_INIT as T,
 		};
 	// empty
 		self_
@@ -168,7 +168,7 @@ impl<T> LazyInitializer {
 	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::concurrent::lazy_initializer::LazyInitializer {
 		let mut self_ = LazyInitializer {
 			base: AbstractConcurrentInitializer::new(initializer, closer),
-			object: NO_INIT as T,
+			object: crate::org::apache::commons::lang3::concurrent::lazy_initializer::NO_INIT as T,
 		};
 		self_
 	}

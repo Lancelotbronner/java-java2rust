@@ -70,7 +70,7 @@ impl CommentsInserter {
 			if !child.has_range() {
 				continue;
 			}
-			let comments_inside_child: TreeSet = TreeSet::new(NODE_BY_BEGIN_POSITION);
+			let comments_inside_child: TreeSet = TreeSet::new(crate::com::github::javaparser::ast::node::NODE_BY_BEGIN_POSITION);
 			comments_inside_child.addAll(&comments_to_attribute.stream().filter(|comment| comment.has_range()).filter(|comment| PositionUtils::node_contains(child, comment, !attribute_to_annotation)?).collect(&java::util::stream::Collectors::toList()));
 			comments_to_attribute.removeAll(comments_inside_child);
 			self.insert_comments(child, comments_inside_child)?;

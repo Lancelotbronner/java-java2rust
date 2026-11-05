@@ -48,7 +48,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::A
 	/// @param newState the new state to be set
 	fn change_state(&self, new_state: &State) {
 		if self.base.state.compareAndSet(&new_state.opposite_state(), new_state) {
-			self.base.change_support.firePropertyChange(self.base.PROPERTY_NAME, !crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state), &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state));
+			self.base.change_support.firePropertyChange(crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::PROPERTY_NAME, !crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state), &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state));
 		}
 	}
 	/// {@inheritDoc}
@@ -57,7 +57,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::A
 	/// <p>Resets the internal counter back to its initial value (zero).</p>
 	fn close(&self) {
 		self.base.close();
-		self.used.set(self.INITIAL_COUNT);
+		self.used.set(crate::org::apache::commons::lang3::concurrent::threshold_circuit_breaker::ThresholdCircuitBreaker::INITIAL_COUNT);
 	}
 	/// {@inheritDoc}
 	/// <p>If the threshold is zero, the circuit breaker will be in a permanent <em>open</em> state.</p>
@@ -98,7 +98,7 @@ impl ThresholdCircuitBreaker {
 			used: null,
 		};
 
-		self_.used = AtomicLong::new(self_.INITIAL_COUNT);
+		self_.used = AtomicLong::new(crate::org::apache::commons::lang3::concurrent::threshold_circuit_breaker::ThresholdCircuitBreaker::INITIAL_COUNT);
 		self_.threshold = threshold;
 		self_
 	}

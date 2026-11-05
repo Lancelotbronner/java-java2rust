@@ -36,7 +36,7 @@ impl IndentationContext {
 	/// Increases indentation by one level.
 	/// Adds STANDARD_INDENTATION_SIZE space characters to the current indentation.
 	pub fn increase(&self) {
-		for i in 0..STANDARD_INDENTATION_SIZE {
+		for i in 0..crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE {
 			self.elements.add(TokenTextElement::new(GeneratedJavaParserConstants.SPACE, " "));
 		}
 	}
@@ -47,7 +47,7 @@ impl IndentationContext {
 	pub fn decrease(&self) {
 		{
 			let mut i: i32 = 0;
-			while i < STANDARD_INDENTATION_SIZE && !self.elements.isEmpty() {
+			while i < crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE && !self.elements.isEmpty() {
 				self.elements.remove(self.elements.size() - 1);
 				i += 1;
 			}

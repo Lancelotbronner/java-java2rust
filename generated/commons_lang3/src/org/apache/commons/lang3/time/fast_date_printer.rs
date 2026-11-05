@@ -144,7 +144,7 @@ impl FastDatePrinter {
 		} else {
 			// more memory allocation path works for any digits
 			// build up decimal representation in reverse
-			/* final */ let work: [Option<char>; self.MAX_DIGITS] = [None; self.MAX_DIGITS];
+			/* final */ let work: [Option<char>; crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::MAX_DIGITS] = [None; crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter::MAX_DIGITS];
 			let mut digit: i32 = 0;
 			while value != 0 {
 				work[{ let digit_ = digit; digit += 1; digit_ }] = (value % 10 + '0') as char;
@@ -163,7 +163,7 @@ impl FastDatePrinter {
 	}
 
 	fn clear() {
-		self.time_zone_display_cache.clear();
+		crate::org::apache::commons::lang3::time::fast_date_printer::timeZoneDisplayCache.clear();
 	}
 
 	/// Gets the time zone display name, using a cache for performance.
@@ -175,7 +175,7 @@ impl FastDatePrinter {
 	fn get_time_zone_display(tz: &java::util::TimeZone, daylight: bool, style: i32, locale: &java::util::Locale) -> java::lang::String {
 		/* final */ let key: TimeZoneDisplayKey = TimeZoneDisplayKey::new(tz, daylight, style, locale);
 		// This is a very slow call, so cache the results.
-		return self.time_zone_display_cache.computeIfAbsent(key, |k| tz.getDisplayName(daylight, style, locale));
+		return crate::org::apache::commons::lang3::time::fast_date_printer::timeZoneDisplayCache.computeIfAbsent(key, |k| tz.getDisplayName(daylight, style, locale));
 	}
 
 	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_printer::FastDatePrinter {
@@ -408,7 +408,7 @@ impl FastDatePrinter {
 	/// Initializes the instance for first use.
 	fn init(&mut self) /* thrown(java.lang.IllegalArgumentException) */ {
 		/* final */ let rules_list: List = self.parse_pattern()?;
-		self.rules = rules_list.toArray(self.EMPTY_RULE_ARRAY);
+		self.rules = rules_list.toArray(crate::org::apache::commons::lang3::time::fast_date_printer::EMPTY_RULE_ARRAY);
 		let mut len: i32 = 0;
 		{
 			let mut i: i32 = self.rules.length;
@@ -461,7 +461,7 @@ impl FastDatePrinter {
 				// week year
 				'Y' => {
 					if token_len == 2 {
-						rule = crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField::INSTANCE;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::INSTANCE;
 					} else {
 						rule = self.select_number_rule(Calendar::YEAR, &Math::max(token_len, 4));
 					}
@@ -476,9 +476,9 @@ impl FastDatePrinter {
 					} else if token_len == 3 {
 						rule = TextField::new(Calendar::MONTH, short_months);
 					} else if token_len == 2 {
-						rule = crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField::INSTANCE;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::INSTANCE;
 					} else {
-						rule = crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField::INSTANCE;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::INSTANCE;
 					}
 				},
 				// month in year (text and number)
@@ -488,9 +488,9 @@ impl FastDatePrinter {
 					} else if token_len == 3 {
 						rule = TextField::new(Calendar::MONTH, &CalendarUtils::get_instance(self.locale).get_standalone_short_month_names());
 					} else if token_len == 2 {
-						rule = crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField::INSTANCE;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::INSTANCE;
 					} else {
-						rule = crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField::INSTANCE;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::INSTANCE;
 					}
 				},
 				// day in month (number)
@@ -564,11 +564,11 @@ impl FastDatePrinter {
 				// time zone (value)
 				'Z' => {
 					if token_len == 1 {
-						rule = crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule::INSTANCE_NO_COLON;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::INSTANCE_NO_COLON;
 					} else if token_len == 2 {
-						rule = crate::org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule::ISO8601_HOURS_COLON_MINUTES;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::ISO8601_HOURS_COLON_MINUTES;
 					} else {
-						rule = crate::org::apache::commons::lang3::time::fast_date_printer::TimeZoneNumberRule::INSTANCE_COLON;
+						rule = crate::org::apache::commons::lang3::time::fast_date_printer::INSTANCE_COLON;
 					}
 				},
 				// literal text
@@ -753,9 +753,9 @@ impl Iso8601_Rule {
 	/// rule exists, an IllegalArgumentException will be thrown.
 	fn get_rule(token_len: i32) -> crate::org::apache::commons::lang3::time::fast_date_printer::Iso8601_Rule {
 		match token_len {
-			1 => self.ISO8601_HOURS,
-			2 => self.ISO8601_HOURS_MINUTES,
-			3 => self.ISO8601_HOURS_COLON_MINUTES,
+			1 => crate::org::apache::commons::lang3::time::fast_date_printer::ISO8601_HOURS,
+			2 => crate::org::apache::commons::lang3::time::fast_date_printer::ISO8601_HOURS_MINUTES,
+			3 => crate::org::apache::commons::lang3::time::fast_date_printer::ISO8601_HOURS_COLON_MINUTES,
 			_ => {
 				return Err(IllegalArgumentException::new("invalid number of X"));
 			}

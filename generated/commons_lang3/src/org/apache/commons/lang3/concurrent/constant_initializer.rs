@@ -83,7 +83,7 @@ impl<T> ConstantInitializer {
 	/// initializer.
 	/// @return a string for this object
 	pub fn to_string(&self) -> java::lang::String {
-		return String::format(self.FMT_TO_STRING, &Integer::valueOf(&System::identityHashCode(self)), &self.get_object());
+		return String::format(crate::org::apache::commons::lang3::concurrent::constant_initializer::ConstantInitializer::FMT_TO_STRING, &Integer::valueOf(&System::identityHashCode(self)), &self.get_object());
 	}
 }
 

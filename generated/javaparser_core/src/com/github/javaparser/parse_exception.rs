@@ -101,7 +101,7 @@ impl ParseException {
 			}
 		}
 		for option in sorted_options {
-			expected.append(self.INDENT).append(option).append(self.EOL);
+			expected.append(crate::com::github::javaparser::parse_exception::ParseException::INDENT).append(option).append(crate::com::github::javaparser::parse_exception::ParseException::EOL);
 		}
 		let sb: StringBuilder = StringBuilder::new();
 		sb.append("Encountered unexpected token:");
@@ -122,11 +122,11 @@ impl ParseException {
 			sb.append(" " + token_image[tok.kind]);
 			tok = tok.next;
 		}
-		sb.append(self.EOL).append(self.INDENT).append("at line ").append(current_token.next.beginLine).append(", column ").append(current_token.next.beginColumn);
-		sb.append(".").append(self.EOL);
+		sb.append(crate::com::github::javaparser::parse_exception::ParseException::EOL).append(crate::com::github::javaparser::parse_exception::ParseException::INDENT).append("at line ").append(current_token.next.beginLine).append(", column ").append(current_token.next.beginColumn);
+		sb.append(".").append(crate::com::github::javaparser::parse_exception::ParseException::EOL);
 		if expected_token_sequences.length == 0 {// Nothing to add here
 		} else {
-			sb.append(self.EOL).append("Was expecting").append(if expected_token_sequences.length == 1 { ":" } else { " one of:" }).append(self.EOL).append(self.EOL).append(expected);
+			sb.append(crate::com::github::javaparser::parse_exception::ParseException::EOL).append("Was expecting").append(if expected_token_sequences.length == 1 { ":" } else { " one of:" }).append(crate::com::github::javaparser::parse_exception::ParseException::EOL).append(crate::com::github::javaparser::parse_exception::ParseException::EOL).append(expected);
 		}
 		return sb.toString();
 	}

@@ -106,7 +106,7 @@ impl<L, R> ImmutablePair {
 	/// @return the empty array singleton that can be assigned without compiler warning.
 	/// @since 3.10
 	pub fn empty_array<L, R>() -> &[crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair] {
-		return self.EMPTY_ARRAY as [ImmutablePair<L, R>; _];
+		return crate::org::apache::commons::lang3::tuple::immutable_pair::EMPTY_ARRAY as [ImmutablePair<L, R>; _];
 	}
 
 	/// Creates an immutable pair of two objects inferring the generic types.
@@ -125,7 +125,7 @@ impl<L, R> ImmutablePair {
 	/// @return an immutable pair of nulls.
 	/// @since 3.6
 	pub fn null_pair<L, R>() -> crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair {
-		return self.NULL;
+		return crate::org::apache::commons::lang3::tuple::immutable_pair::NULL;
 	}
 
 	/// Creates an immutable pair of two objects inferring the generic types.

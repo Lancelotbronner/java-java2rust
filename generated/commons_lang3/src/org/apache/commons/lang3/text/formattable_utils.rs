@@ -88,7 +88,7 @@ impl FormattableUtils {
 	/// @param formattable  the instance to convert to a string, not null.
 	/// @return the resulting string, not null.
 	pub fn to_string(formattable: &java::util::Formattable) -> java::lang::String {
-		return String::format(self.SIMPLEST_FORMAT, formattable);
+		return String::format(crate::org::apache::commons::lang3::text::formattable_utils::FormattableUtils::SIMPLEST_FORMAT, formattable);
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::formattable_utils::FormattableUtils {

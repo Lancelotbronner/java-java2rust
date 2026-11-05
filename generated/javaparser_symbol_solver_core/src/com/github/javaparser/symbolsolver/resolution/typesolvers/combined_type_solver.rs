@@ -29,7 +29,7 @@ impl CombinedTypeSolver {
 	}
 
 	pub fn new(elements: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		let mut self_ = CombinedTypeSolver::new(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::IGNORE_NONE, elements);
+		let mut self_ = CombinedTypeSolver::new(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::IGNORE_NONE, elements);
 		self_
 	}
 

@@ -177,7 +177,7 @@ impl DurationUtils {
 	pub fn to_millis_int(duration: &java::time::Duration) -> i32 {
 		Objects::requireNonNull(duration, "duration");
 		// intValue() does not do a narrowing conversion here
-		return self.LONG_TO_INT_RANGE.fit(&Long::valueOf(&duration.toMillis())).intValue();
+		return crate::org::apache::commons::lang3::time::duration_utils::LONG_TO_INT_RANGE.fit(&Long::valueOf(&duration.toMillis())).intValue();
 	}
 
 	/// Returns the given non-null value or {@link Duration#ZERO} if null.
@@ -194,4 +194,4 @@ impl DurationUtils {
 	}
 }
 
-static LONG_TO_INT_RANGE: crate::org::apache::commons::lang3::long_range::LongRange = LongRange::of(crate::org::apache::commons::lang3::math::number_utils::NumberUtils::LONG_INT_MIN_VALUE, crate::org::apache::commons::lang3::math::number_utils::NumberUtils::LONG_INT_MAX_VALUE);
+static LONG_TO_INT_RANGE: crate::org::apache::commons::lang3::long_range::LongRange = LongRange::of(crate::org::apache::commons::lang3::math::number_utils::LONG_INT_MIN_VALUE, crate::org::apache::commons::lang3::math::number_utils::LONG_INT_MAX_VALUE);

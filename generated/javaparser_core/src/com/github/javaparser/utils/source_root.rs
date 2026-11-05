@@ -109,7 +109,7 @@ impl SourceRoot {
 	fn is_sensible_directory_to_enter(&self, dir: &java::nio::file::Path) -> bool {
 		/* final */ let dir_to_enter: String = dir.getFileName().toString();
 		// Don't enter directories that cannot be packages.
-		/* final */ let directory_is_a_valid_java_identifier: bool = self.JAVA_IDENTIFIER.matcher(dir_to_enter).matches();
+		/* final */ let directory_is_a_valid_java_identifier: bool = crate::com::github::javaparser::utils::source_root::JAVA_IDENTIFIER.matcher(dir_to_enter).matches();
 		// But we can enter in root directory even if the root directory is not considered as a valid java identifier
 		if !self.root.equals(dir) && (Files::isHidden(dir) || !directory_is_a_valid_java_identifier) {
 			Log::trace("Not processing directory \"%s\"", || dir_to_enter);

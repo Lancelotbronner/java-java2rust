@@ -331,8 +331,8 @@ impl CharUtils {
 	/// @param ch  the character to convert
 	/// @return a String containing the one specified character
 	pub fn to_string(ch: u16) -> java::lang::String {
-		if ch < self.CHAR_STRING_ARRAY.length {
-			return self.CHAR_STRING_ARRAY[ch];
+		if ch < crate::org::apache::commons::lang3::char_utils::CHAR_STRING_ARRAY.length {
+			return crate::org::apache::commons::lang3::char_utils::CHAR_STRING_ARRAY[ch];
 		}
 		return String::valueOf(ch);
 	}
@@ -361,7 +361,7 @@ impl CharUtils {
 	/// @param ch  the character to convert
 	/// @return the escaped Unicode string
 	pub fn unicode_escaped(ch: u16) -> java::lang::String {
-		return "\\u" + self.HEX_DIGITS[ch /* signed */ >> 12 & 15] + self.HEX_DIGITS[ch /* signed */ >> 8 & 15] + self.HEX_DIGITS[ch /* signed */ >> 4 & 15] + self.HEX_DIGITS[ch & 15];
+		return "\\u" + crate::org::apache::commons::lang3::char_utils::HEX_DIGITS[ch /* signed */ >> 12 & 15] + crate::org::apache::commons::lang3::char_utils::HEX_DIGITS[ch /* signed */ >> 8 & 15] + crate::org::apache::commons::lang3::char_utils::HEX_DIGITS[ch /* signed */ >> 4 & 15] + crate::org::apache::commons::lang3::char_utils::HEX_DIGITS[ch & 15];
 	}
 
 	/// Converts the string to the Unicode format '\u0020'.

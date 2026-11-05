@@ -68,7 +68,7 @@ impl YamlPrinter {
 	fn indent(&self, level: i32) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		for i in 0..level {
-			for j in 0..self.NUM_SPACES_FOR_INDENT {
+			for j in 0..crate::com::github::javaparser::printer::yaml_printer::YamlPrinter::NUM_SPACES_FOR_INDENT {
 				sb.append(" ");
 			}
 		}

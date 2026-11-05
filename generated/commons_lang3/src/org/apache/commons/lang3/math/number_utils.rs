@@ -1433,7 +1433,7 @@ impl NumberUtils {
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
 	pub fn to_scaled_big_decimal(value: &java::math::BigDecimal) -> java::math::BigDecimal {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, self.INTEGER_TWO, RoundingMode::HALF_EVEN);
+		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, crate::org::apache::commons::lang3::math::number_utils::INTEGER_TWO, RoundingMode::HALF_EVEN);
 	}
 
 	/// Converts a {@link BigDecimal} to a {@link BigDecimal} whose scale is the specified value with a {@link RoundingMode} applied. If the input {@code value}
@@ -1459,7 +1459,7 @@ impl NumberUtils {
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
 	pub fn to_scaled_big_decimal(value: &java::lang::Double) -> java::math::BigDecimal {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, self.INTEGER_TWO, RoundingMode::HALF_EVEN);
+		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, crate::org::apache::commons::lang3::math::number_utils::INTEGER_TWO, RoundingMode::HALF_EVEN);
 	}
 
 	/// Converts a {@link Double} to a {@link BigDecimal} whose scale is the specified value with a {@link RoundingMode} applied. If the input {@code value} is
@@ -1485,7 +1485,7 @@ impl NumberUtils {
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
 	pub fn to_scaled_big_decimal(value: &java::lang::Float) -> java::math::BigDecimal {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, self.INTEGER_TWO, RoundingMode::HALF_EVEN);
+		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, crate::org::apache::commons::lang3::math::number_utils::INTEGER_TWO, RoundingMode::HALF_EVEN);
 	}
 
 	/// Converts a {@link Float} to a {@link BigDecimal} whose scale is the specified value with a {@link RoundingMode} applied. If the input {@code value} is
@@ -1511,7 +1511,7 @@ impl NumberUtils {
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
 	pub fn to_scaled_big_decimal(value: &java::lang::String) -> java::math::BigDecimal {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, self.INTEGER_TWO, RoundingMode::HALF_EVEN);
+		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, crate::org::apache::commons::lang3::math::number_utils::INTEGER_TWO, RoundingMode::HALF_EVEN);
 	}
 
 	/// Converts a {@link String} to a {@link BigDecimal} whose scale is the specified value with a {@link RoundingMode} applied. If the input {@code value} is

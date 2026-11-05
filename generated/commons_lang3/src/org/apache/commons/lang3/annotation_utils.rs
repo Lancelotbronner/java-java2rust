@@ -244,7 +244,7 @@ impl AnnotationUtils {
 	/// @return the standard string representation of an annotation, not
 	/// {@code null}
 	pub fn to_string(a: &java::lang::annotation::Annotation) -> java::lang::String {
-		/* final */ let builder: ToStringBuilder = ToStringBuilder::new(a, self.TO_STRING_STYLE);
+		/* final */ let builder: ToStringBuilder = ToStringBuilder::new(a, crate::org::apache::commons::lang3::annotation_utils::TO_STRING_STYLE);
 		for /* final */ m in a.annotationType().getDeclaredMethods() {
 			if m.getParameterTypes().length > 0 {
 				// what?

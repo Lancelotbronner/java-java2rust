@@ -284,7 +284,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		while !patterns_to_check.isEmpty() {
 			let pattern_to_check: ComponentPatternExpr = patterns_to_check.remove();
 			if pattern_to_check.is_type_pattern_expr() {
-				if !pattern_to_check.as_type_pattern_expr()?.get_name_as_string().equals(UNNAMED_PLACEHOLDER) {
+				if !pattern_to_check.as_type_pattern_expr()?.get_name_as_string().equals(javaparser_core::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr::UNNAMED_PLACEHOLDER) {
 					discovered_type_patterns.add(&pattern_to_check.as_type_pattern_expr()?);
 				}
 			} else if pattern_to_check.is_record_pattern_expr() {
@@ -347,12 +347,12 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::co
 					let q_name: String = import_decl.get_name_as_string();
 					// loop via circular dependencies.
 					if !self.is_already_resolved(q_name) {
-						self.resolved_static_import.get().add(q_name);
+						crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::compilation_unit_context::resolvedStaticImport.get().add(q_name);
 						let imported_type: ResolvedTypeDeclaration = self.base.type_solver.solve_type(q_name)?;
 						let r#ref: SymbolReference<? extends ResolvedValueDeclaration> = SymbolSolver::new(self.base.type_solver).solve_symbol_in_type(imported_type, name);
 						if r#ref.is_solved() {
 							// clear the search history
-							self.resolved_static_import.remove();
+							crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::compilation_unit_context::resolvedStaticImport.remove();
 							return r#ref;
 						}
 					}
@@ -370,10 +370,10 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::co
 		}
 		// Clear of the search history because we don't want this context to be reused
 		// in another search.
-		self.resolved_static_import.remove();
+		crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::compilation_unit_context::resolvedStaticImport.remove();
 		return SymbolReference::unsolved();
 	}
-	fn is_already_resolved(&self, q_name: &java::lang::String) -> bool { self.resolved_static_import.get().contains(q_name) }
+	fn is_already_resolved(&self, q_name: &java::lang::String) -> bool { crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::compilation_unit_context::resolvedStaticImport.get().contains(q_name) }
 	fn solve_type(&self, name: &java::lang::String, type_arguments: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		if self.base.wrapped_node.get_types() != null {
 			// interface in this compilation unit called "A".
@@ -455,7 +455,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::co
 			}
 		}
 		// Look in the java.lang package
-		let r#ref: SymbolReference<ResolvedReferenceTypeDeclaration> = self.base.type_solver.try_to_solve_type(self.DEFAULT_PACKAGE + "." + name);
+		let r#ref: SymbolReference<ResolvedReferenceTypeDeclaration> = self.base.type_solver.try_to_solve_type(crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::compilation_unit_context::CompilationUnitContext::DEFAULT_PACKAGE + "." + name);
 		if r#ref != null && r#ref.is_solved() {
 			return SymbolReference::adapt(r#ref, java::lang::class_of::<ResolvedTypeDeclaration>());
 		}

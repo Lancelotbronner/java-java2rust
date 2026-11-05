@@ -34,7 +34,7 @@ impl LocaleUtils {
 	/// </p>
 	/// @return the unmodifiable and sorted list of available locales.
 	pub fn available_locale_list() -> java::util::List {
-		return crate::org::apache::commons::lang3::locale_utils::SyncAvoid::AVAILABLE_LOCALE_ULIST;
+		return crate::org::apache::commons::lang3::locale_utils::AVAILABLE_LOCALE_ULIST;
 	}
 
 	fn available_locale_list(predicate: &java::util::function::Predicate) -> java::util::List {
@@ -48,7 +48,7 @@ impl LocaleUtils {
 	/// </p>
 	/// @return the unmodifiable set of available locales.
 	pub fn available_locale_set() -> java::util::Set {
-		return crate::org::apache::commons::lang3::locale_utils::SyncAvoid::AVAILABLE_LOCALE_USET;
+		return crate::org::apache::commons::lang3::locale_utils::AVAILABLE_LOCALE_USET;
 	}
 
 	/// Obtains the list of countries supported for a given language.
@@ -61,7 +61,7 @@ impl LocaleUtils {
 		if language_code == null {
 			return Collections::emptyList();
 		}
-		return self.c_countries_by_language.computeIfAbsent(language_code, |lc| Collections::unmodifiableList(&crate::org::apache::commons::lang3::locale_utils::LocaleUtils::available_locale_list(|locale| language_code.equals(&locale.getLanguage()) && !crate::org::apache::commons::lang3::locale_utils::LocaleUtils::has_country(locale) && crate::org::apache::commons::lang3::locale_utils::LocaleUtils::has_variant(locale))));
+		return crate::org::apache::commons::lang3::locale_utils::cCountriesByLanguage.computeIfAbsent(language_code, |lc| Collections::unmodifiableList(&crate::org::apache::commons::lang3::locale_utils::LocaleUtils::available_locale_list(|locale| language_code.equals(&locale.getLanguage()) && !crate::org::apache::commons::lang3::locale_utils::LocaleUtils::has_country(locale) && crate::org::apache::commons::lang3::locale_utils::LocaleUtils::has_variant(locale))));
 	}
 
 	/// Tests whether the given Locale defines a variant.
@@ -123,7 +123,7 @@ impl LocaleUtils {
 	/// @see Locale#toLanguageTag()
 	/// @since 3.14.0
 	pub fn is_language_undetermined(locale: &java::util::Locale) -> bool {
-		return locale == null || self.UNDETERMINED.equals(&locale.toLanguageTag());
+		return locale == null || crate::org::apache::commons::lang3::locale_utils::LocaleUtils::UNDETERMINED.equals(&locale.toLanguageTag());
 	}
 
 	/// TestsNo whether the given String is a UN M.49 numeric area code.
@@ -143,7 +143,7 @@ impl LocaleUtils {
 		if country_code == null {
 			return Collections::emptyList();
 		}
-		return self.c_languages_by_country.computeIfAbsent(country_code, |k| Collections::unmodifiableList(&crate::org::apache::commons::lang3::locale_utils::LocaleUtils::available_locale_list(|locale| country_code.equals(&locale.getCountry()) && crate::org::apache::commons::lang3::locale_utils::LocaleUtils::has_variant(locale))));
+		return crate::org::apache::commons::lang3::locale_utils::cLanguagesByCountry.computeIfAbsent(country_code, |k| Collections::unmodifiableList(&crate::org::apache::commons::lang3::locale_utils::LocaleUtils::available_locale_list(|locale| country_code.equals(&locale.getCountry()) && crate::org::apache::commons::lang3::locale_utils::LocaleUtils::has_variant(locale))));
 	}
 
 	/// Obtains the list of locales to search through when performing a locale search.
@@ -209,7 +209,7 @@ impl LocaleUtils {
 			return Locale::new(str);
 		}
 		/* final */ let limit: i32 = 3;
-		/* final */ let separator: char = if str.indexOf(self.UNDERSCORE) != -1 { self.UNDERSCORE } else { self.DASH };
+		/* final */ let separator: char = if str.indexOf(crate::org::apache::commons::lang3::locale_utils::LocaleUtils::UNDERSCORE) != -1 { crate::org::apache::commons::lang3::locale_utils::LocaleUtils::UNDERSCORE } else { crate::org::apache::commons::lang3::locale_utils::LocaleUtils::DASH };
 		/* final */ let segments: [String; _] = str.split(&String::valueOf(separator), 3);
 		/* final */ let language: String = segments[0];
 		if segments.length == 2 {
@@ -282,7 +282,7 @@ impl LocaleUtils {
 			return Err(IllegalArgumentException::new("Invalid locale format: " + str));
 		}
 		/* final */ let ch0: char = str.charAt(0);
-		if ch0 == self.UNDERSCORE || ch0 == self.DASH {
+		if ch0 == crate::org::apache::commons::lang3::locale_utils::LocaleUtils::UNDERSCORE || ch0 == crate::org::apache::commons::lang3::locale_utils::LocaleUtils::DASH {
 			if len < 3 {
 				return Err(IllegalArgumentException::new("Invalid locale format: " + str));
 			}
@@ -321,8 +321,8 @@ struct SyncAvoid;
 
 impl SyncAvoid {
 	// init {  // Rust has no static initializer
-	// 	self.AVAILABLE_LOCALE_ULIST = Collections::unmodifiableList(&Arrays::asList(&ArraySorter::sort(&Locale::getAvailableLocales(), &Comparator::comparing(Locale::toString))));
-	// 	self.AVAILABLE_LOCALE_USET = Collections::unmodifiableSet(LinkedHashSet::new(self.AVAILABLE_LOCALE_ULIST));
+	// 	crate::org::apache::commons::lang3::locale_utils::AVAILABLE_LOCALE_ULIST = Collections::unmodifiableList(&Arrays::asList(&ArraySorter::sort(&Locale::getAvailableLocales(), &Comparator::comparing(Locale::toString))));
+	// 	crate::org::apache::commons::lang3::locale_utils::AVAILABLE_LOCALE_USET = Collections::unmodifiableSet(LinkedHashSet::new(crate::org::apache::commons::lang3::locale_utils::AVAILABLE_LOCALE_ULIST));
 	// }
 }
 

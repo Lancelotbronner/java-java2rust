@@ -16,7 +16,7 @@ impl ConstraintFormulaSet {
 	}
 
 	pub fn empty() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula_set::ConstraintFormulaSet {
-		return self.EMPTY;
+		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula_set::EMPTY;
 	}
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula_set::ConstraintFormulaSet {

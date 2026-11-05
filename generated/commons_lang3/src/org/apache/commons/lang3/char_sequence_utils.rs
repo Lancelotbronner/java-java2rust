@@ -99,7 +99,7 @@ impl CharSequenceUtils {
 					return i;
 				}
 			}
-			return self.NOT_FOUND;
+			return crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::NOT_FOUND;
 		}
 		//supplementary characters (LANG1300)
 		if search_char <= Character::MAX_CODE_POINT {
@@ -112,7 +112,7 @@ impl CharSequenceUtils {
 				}
 			}
 		}
-		return self.NOT_FOUND;
+		return crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::NOT_FOUND;
 	}
 
 	/// Used by the lastIndexOf(CharSequence methods) as a green implementation of lastIndexOf
@@ -122,7 +122,7 @@ impl CharSequenceUtils {
 	/// @return the index where the search sequence was found
 	fn last_index_of(cs: &java::lang::CharSequence, search_char: &java::lang::CharSequence, mut start: i32) -> i32 {
 		if search_char == null || cs == null {
-			return self.NOT_FOUND;
+			return crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::NOT_FOUND;
 		}
 		if java::lang::instance_of::<String>(search_char) {
 			if java::lang::instance_of::<String>(cs) {
@@ -141,12 +141,12 @@ impl CharSequenceUtils {
 			start = len1;
 		}
 		if start < 0 || len2 > len1 {
-			return self.NOT_FOUND;
+			return crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::NOT_FOUND;
 		}
 		if len2 == 0 {
 			return start;
 		}
-		if len2 <= self.TO_STRING_LIMIT {
+		if len2 <= crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::TO_STRING_LIMIT {
 			if java::lang::instance_of::<String>(cs) {
 				return (cs as String).lastIndexOf(&search_char.toString(), start);
 			}
@@ -166,7 +166,7 @@ impl CharSequenceUtils {
 			while cs.charAt(i) != char0 {
 				i -= 1;
 				if i < 0 {
-					return self.NOT_FOUND;
+					return crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::NOT_FOUND;
 				}
 			}
 			if crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::check_later_than1(cs, search_char, len2, i) {
@@ -174,7 +174,7 @@ impl CharSequenceUtils {
 			}
 			i -= 1;
 			if i < 0 {
-				return self.NOT_FOUND;
+				return crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::NOT_FOUND;
 			}
 		}
 	}
@@ -208,7 +208,7 @@ impl CharSequenceUtils {
 		}
 		/* final */ let sz: i32 = cs.length();
 		if start < 0 {
-			return self.NOT_FOUND;
+			return crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::NOT_FOUND;
 		}
 		if start >= sz {
 			start = sz - 1;
@@ -223,14 +223,14 @@ impl CharSequenceUtils {
 					i -= 1;
 				}
 			}
-			return self.NOT_FOUND;
+			return crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::NOT_FOUND;
 		}
 		//NOTE - we must do a forward traversal for this to avoid duplicating code points
 		if search_char <= Character::MAX_CODE_POINT {
 			/* final */ let chars: [char; _] = Character::toChars(search_char);
 			//make sure it's not the last index
 			if start == sz - 1 {
-				return self.NOT_FOUND;
+				return crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::NOT_FOUND;
 			}
 			{
 				let mut i: i32 = start;
@@ -244,7 +244,7 @@ impl CharSequenceUtils {
 				}
 			}
 		}
-		return self.NOT_FOUND;
+		return crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::NOT_FOUND;
 	}
 
 	/// Green implementation of regionMatches.
@@ -314,7 +314,7 @@ impl CharSequenceUtils {
 	pub fn to_char_array(source: &java::lang::CharSequence) -> &[u16] {
 		/* final */ let len: i32 = StringUtils::length(source);
 		if len == 0 {
-			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_CHAR_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::EMPTY_CHAR_ARRAY;
 		}
 		if java::lang::instance_of::<String>(source) {
 			return (source as String).toCharArray();

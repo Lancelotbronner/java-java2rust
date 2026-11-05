@@ -543,7 +543,7 @@ impl Strings {
 	/// @return the last index of the search String, -1 if no match or {@code null} string input
 	pub fn last_index_of(&self, str: &java::lang::CharSequence, search_str: &java::lang::CharSequence) -> i32 {
 		if str == null {
-			return INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		return self.last_index_of(str, search_str, &str.length());
 	}
@@ -873,14 +873,14 @@ impl Strings {
 		}
 		let mut start: i32 = 0;
 		let mut end: i32 = self.index_of(text, search_string, start);
-		if end == INDEX_NOT_FOUND {
+		if end == crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
 			return text;
 		}
 		/* final */ let repl_length: i32 = search_string.length();
 		let mut increase: i32 = Math::max(replacement.length() - repl_length, 0);
 		increase *= if max < 0 { 16 } else { Math::min(max, 64) };
 		/* final */ let buf: StringBuilder = StringBuilder::new(text.length() + increase);
-		while end != INDEX_NOT_FOUND {
+		while end != crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND {
 			buf.append(text, start, end).append(replacement);
 			start = end + repl_length;
 			if { max -= 1; max } == 0 {
@@ -1126,14 +1126,14 @@ impl CiStrings {
 
 	pub fn index_of(&self, str: &java::lang::CharSequence, search_str: &java::lang::CharSequence, mut start_pos: i32) -> i32 {
 		if str == null || search_str == null {
-			return INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		if start_pos < 0 {
 			start_pos = 0;
 		}
 		/* final */ let end_limit: i32 = str.length() - search_str.length() + 1;
 		if start_pos > end_limit {
-			return INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		if search_str.length() == 0 {
 			return start_pos;
@@ -1143,12 +1143,12 @@ impl CiStrings {
 				return i;
 			}
 		}
-		return INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 	}
 
 	pub fn last_index_of(&self, str: &java::lang::CharSequence, search_str: &java::lang::CharSequence, mut start_pos: i32) -> i32 {
 		if str == null || search_str == null {
-			return INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		/* final */ let search_str_length: i32 = search_str.length();
 		/* final */ let str_length: i32 = str.length();
@@ -1156,7 +1156,7 @@ impl CiStrings {
 			start_pos = str_length - search_str_length;
 		}
 		if start_pos < 0 {
-			return INDEX_NOT_FOUND;
+			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
 		if search_str_length == 0 {
 			return start_pos;
@@ -1170,7 +1170,7 @@ impl CiStrings {
 				i -= 1;
 			}
 		}
-		return INDEX_NOT_FOUND;
+		return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 	}
 }
 

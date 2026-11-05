@@ -681,7 +681,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			final @Nullable String declaring = declaringType(value);
 			if (isStatic && declaring != null) {
 				final @Nullable String path =
-					memberPath("%s.%s".formatted(declaring, n.getNameAsString()), name);
+					staticFieldPath(declaring, n.getNameAsString());
 				if (path != null) {
 					name = path;
 					throughType = true;
@@ -695,7 +695,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				// A member reached through a type that is not a value: a nested class or the enum
 				// whose constant follows it (`ParseResult.GroupValidationResult.Type.FAILURE_PRESENT`,
 				// `Help.Column.Overflow.WRAP`). Its registered path already names the scope.
-				final @Nullable String path = memberPath(scope.describe() + "." + name, name);
+				// Static-aware: a static *field* of that type is a const or a module-level
+				// global (D-CONST), not a member hanging off the type's own path.
+				final @Nullable String path = staticFieldPath(scope.describe(), name);
 				if (path != null) {
 					name = path;
 					throughType = true;
@@ -736,6 +738,35 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	private @Nullable String memberPath(String id, String bare) {
 		final @Nullable String found = transpiler.registry.nameOf(id);
 		return found != null && !found.equals(bare) ? found : null;
+	}
+
+	/// How a static field of a registered item is reached. D-CONST splits the two shapes:
+	/// a promoted constant is declared inside the item's `impl` block, so its path carries
+	/// the item's name (`crate::p::A::C`); a `static` global is declared beside the item —
+	/// Rust has no static inside `impl` — so its path stops at the module (`crate::p::f`).
+	/// The root follows D-PATH: `crate::` while the declaring crate is the one being printed,
+	/// that crate's name otherwise. Falls back to {@link memberPath} (an enum constant, a
+	/// member this run registered a name for but no static info behind) so the caller keeps
+	/// whatever path that spelling gives.
+	private @Nullable String staticFieldPath(String declaringId, String bare) {
+		final @Nullable RustItem owner = transpiler.registry.item(declaringId);
+		if (owner != null)
+			for (StaticInfo field : owner.statics)
+				if (field.name.equals(bare)) {
+					// Asked, not read: `isConst` is only filled in by {@link StaticInfo.analyze},
+					// and a reference printed before that leaves it false — the reference would then
+					// point at the module while the same static's own declaration prints a `const`
+					// inside the item. {@link StaticInfo.promotable} is the predicate that decides
+					// the declaration and caches its answer, so both spellings agree.
+					final boolean constant = field.promotable(transpiler);
+					final boolean sameCrate = transpiler.registry.printing == null
+						|| owner.module.crate.name.equals(transpiler.registry.printing);
+					final @Nullable String path = constant
+						? (sameCrate ? owner.path() : owner.absolutePath())
+						: (sameCrate ? owner.module.path : owner.module.absolute);
+					return "%s::%s".formatted(path, field.name);
+				}
+		return memberPath("%s.%s".formatted(declaringId, bare), bare);
 	}
 
 	@Override
@@ -1138,7 +1169,21 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 		try {
 			ResolvedValueDeclaration resolved = n.resolve();
-			if (resolved.isField() && item != null) {
+			if (resolved.isField() && resolved.asField().isStatic()) {
+				// A static field is not part of the struct: it is a `const` inside the item's
+				// `impl` block or a module-level `static` beside it (D-CONST), so it is reached
+				// through that path — never through `self.`, which the enclosing member may not
+				// even have (a static method's body).
+				// The lookup takes the Java name: a static is declared under it (see
+				// {@link StaticInfo#name}), so matching and printing that spelling is what keeps
+				// a camelCase static's reference equal to its own declaration.
+				final @Nullable String path =
+					staticFieldPath(resolved.asField().declaringType().getId(), n.getNameAsString());
+				if (path == null)
+					printer.print(name);
+				else
+					printer.print(path);
+			} else if (resolved.isField() && item != null) {
 				// The enclosing class's own field prints as `self.`, one inherited through
 				// the composed superclass as `self.base.` (one `base.` per hop — D7
 				// rollback); a field of an unrelated class stays bare (D-T12-1).

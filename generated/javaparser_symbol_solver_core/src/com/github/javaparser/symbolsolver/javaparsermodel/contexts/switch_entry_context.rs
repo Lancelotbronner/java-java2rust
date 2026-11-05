@@ -248,7 +248,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		while !patterns_to_check.isEmpty() {
 			let pattern_to_check: ComponentPatternExpr = patterns_to_check.remove();
 			if pattern_to_check.is_type_pattern_expr() {
-				if !pattern_to_check.as_type_pattern_expr()?.get_name_as_string().equals(UNNAMED_PLACEHOLDER) {
+				if !pattern_to_check.as_type_pattern_expr()?.get_name_as_string().equals(javaparser_core::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr::UNNAMED_PLACEHOLDER) {
 					discovered_type_patterns.add(&pattern_to_check.as_type_pattern_expr()?);
 				}
 			} else if pattern_to_check.is_record_pattern_expr() {

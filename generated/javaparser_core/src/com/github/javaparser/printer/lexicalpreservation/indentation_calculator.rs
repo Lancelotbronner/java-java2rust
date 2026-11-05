@@ -75,8 +75,8 @@ impl IndentationCalculator {
 	/// This is used when we need to add one level of indentation temporarily.
 	/// @return list containing STANDARD_INDENTATION_SIZE space elements
 	pub fn create_indentation_block() -> java::util::List {
-		let block: List = ArrayList::new(STANDARD_INDENTATION_SIZE);
-		for i in 0..STANDARD_INDENTATION_SIZE {
+		let block: List = ArrayList::new(crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE);
+		for i in 0..crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE {
 			block.add(TokenTextElement::new(GeneratedJavaParserConstants.SPACE, " "));
 		}
 		return block;

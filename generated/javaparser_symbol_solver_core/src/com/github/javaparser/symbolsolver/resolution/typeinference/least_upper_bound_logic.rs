@@ -429,7 +429,7 @@ impl LeastUpperBoundLogic {
 		if type1.get_bounded_type()?.equals(&type2.get_bounded_type()?) {
 			return type1.get_bounded_type()?;
 		}
-		return javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard::UNBOUNDED;
+		return javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::UNBOUNDED;
 	}
 
 	// Replace all type parameters in generic types with their bounds or Object if the type parameters are unbounded.
@@ -474,7 +474,7 @@ impl TypeSubstitution {
 	}
 
 	pub fn is_empty(&self) -> bool {
-		return self == self.EMPTY;
+		return self == crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::EMPTY;
 	}
 
 	pub fn with_pair(&self, type_parameter_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) {

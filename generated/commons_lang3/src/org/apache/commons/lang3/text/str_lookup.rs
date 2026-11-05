@@ -39,7 +39,7 @@ impl<V> StrLookup {
 	/// Returns a lookup which always returns null.
 	/// @return a lookup that always returns null, not null.
 	pub fn none_lookup() -> crate::org::apache::commons::lang3::text::str_lookup::StrLookup {
-		return self.NONE_LOOKUP;
+		return crate::org::apache::commons::lang3::text::str_lookup::NONE_LOOKUP;
 	}
 
 	/// Returns a new lookup which uses a copy of the current
@@ -53,7 +53,7 @@ impl<V> StrLookup {
 	/// </p>
 	/// @return a lookup using system properties, not null.
 	pub fn system_properties_lookup() -> crate::org::apache::commons::lang3::text::str_lookup::StrLookup {
-		return self.SYSTEM_PROPERTIES_LOOKUP;
+		return crate::org::apache::commons::lang3::text::str_lookup::SYSTEM_PROPERTIES_LOOKUP;
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::text::str_lookup::StrLookup {

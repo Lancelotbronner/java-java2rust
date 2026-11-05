@@ -33,8 +33,8 @@ impl EnumUtils {
 	/// @throws IllegalArgumentException if {@code enumClass} is not an enum class.
 	/// @since 3.2
 	fn as_enum<E: java::lang::Enum>(enum_class: &java::lang::Class) -> java::lang::Class {
-		Objects::requireNonNull(enum_class, self.ENUM_CLASS_MUST_BE_DEFINED);
-		Validate::is_true(&enum_class.isEnum(), self.S_DOES_NOT_SEEM_TO_BE_AN_ENUM_TYPE, enum_class)?;
+		Objects::requireNonNull(enum_class, crate::org::apache::commons::lang3::enum_utils::EnumUtils::ENUM_CLASS_MUST_BE_DEFINED);
+		Validate::is_true(&enum_class.isEnum(), crate::org::apache::commons::lang3::enum_utils::EnumUtils::S_DOES_NOT_SEEM_TO_BE_AN_ENUM_TYPE, enum_class)?;
 		return enum_class;
 	}
 
@@ -47,7 +47,7 @@ impl EnumUtils {
 	/// @since 3.0.1
 	fn check_bit_vectorable<E: java::lang::Enum>(enum_class: &java::lang::Class) -> java::lang::Class {
 		/* final */ let constants: [E; _] = crate::org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?.getEnumConstants();
-		Validate::is_true(constants.length <= Long::SIZE, self.CANNOT_STORE_S_S_VALUES_IN_S_BITS, &Integer::valueOf(constants.length), &enum_class.getSimpleName(), &Integer::valueOf(Long::SIZE))?;
+		Validate::is_true(constants.length <= Long::SIZE, crate::org::apache::commons::lang3::enum_utils::EnumUtils::CANNOT_STORE_S_S_VALUES_IN_S_BITS, &Integer::valueOf(constants.length), &enum_class.getSimpleName(), &Integer::valueOf(Long::SIZE))?;
 		return enum_class;
 	}
 
@@ -86,7 +86,7 @@ impl EnumUtils {
 		Objects::requireNonNull(values, "values");
 		let mut total: i64 = 0;
 		for /* final */ constant in values {
-			Objects::requireNonNull(constant, self.NULL_ELEMENTS_NOT_PERMITTED);
+			Objects::requireNonNull(constant, crate::org::apache::commons::lang3::enum_utils::EnumUtils::NULL_ELEMENTS_NOT_PERMITTED);
 			total |= 1 << constant.ordinal();
 		}
 		return total;
@@ -131,7 +131,7 @@ impl EnumUtils {
 		crate::org::apache::commons::lang3::enum_utils::EnumUtils::as_enum(enum_class)?;
 		Objects::requireNonNull(values, "values");
 		/* final */ let condensed: EnumSet = EnumSet::noneOf(enum_class);
-		values.forEach(|constant| condensed.add(&Objects::requireNonNull(constant, self.NULL_ELEMENTS_NOT_PERMITTED)));
+		values.forEach(|constant| condensed.add(&Objects::requireNonNull(constant, crate::org::apache::commons::lang3::enum_utils::EnumUtils::NULL_ELEMENTS_NOT_PERMITTED)));
 		/* final */ let result: [i64; (enum_class.getEnumConstants().length - 1) / Long::SIZE + 1] = [0; (enum_class.getEnumConstants().length - 1) / Long::SIZE + 1];
 		for /* final */ value in condensed {
 			result[value.ordinal() / Long::SIZE] |= 1 << value.ordinal() % Long::SIZE;

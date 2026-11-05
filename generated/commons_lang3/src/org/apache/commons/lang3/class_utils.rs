@@ -33,33 +33,33 @@ impl ClassUtils {
 	pub const INNER_CLASS_SEPARATOR_CHAR: u16 = '$';
 
 	// init {  // Rust has no static initializer
-	// 	self.NAME_PRIMITIVE_MAP.put(&Boolean::TYPE.getName(), Boolean::TYPE);
-	// 	self.NAME_PRIMITIVE_MAP.put(&Byte::TYPE.getName(), Byte::TYPE);
-	// 	self.NAME_PRIMITIVE_MAP.put(&Character::TYPE.getName(), Character::TYPE);
-	// 	self.NAME_PRIMITIVE_MAP.put(&Double::TYPE.getName(), Double::TYPE);
-	// 	self.NAME_PRIMITIVE_MAP.put(&Float::TYPE.getName(), Float::TYPE);
-	// 	self.NAME_PRIMITIVE_MAP.put(&Integer::TYPE.getName(), Integer::TYPE);
-	// 	self.NAME_PRIMITIVE_MAP.put(&Long::TYPE.getName(), Long::TYPE);
-	// 	self.NAME_PRIMITIVE_MAP.put(&Short::TYPE.getName(), Short::TYPE);
-	// 	self.NAME_PRIMITIVE_MAP.put(&Void::TYPE.getName(), Void::TYPE);
+	// 	crate::org::apache::commons::lang3::class_utils::NAME_PRIMITIVE_MAP.put(&Boolean::TYPE.getName(), Boolean::TYPE);
+	// 	crate::org::apache::commons::lang3::class_utils::NAME_PRIMITIVE_MAP.put(&Byte::TYPE.getName(), Byte::TYPE);
+	// 	crate::org::apache::commons::lang3::class_utils::NAME_PRIMITIVE_MAP.put(&Character::TYPE.getName(), Character::TYPE);
+	// 	crate::org::apache::commons::lang3::class_utils::NAME_PRIMITIVE_MAP.put(&Double::TYPE.getName(), Double::TYPE);
+	// 	crate::org::apache::commons::lang3::class_utils::NAME_PRIMITIVE_MAP.put(&Float::TYPE.getName(), Float::TYPE);
+	// 	crate::org::apache::commons::lang3::class_utils::NAME_PRIMITIVE_MAP.put(&Integer::TYPE.getName(), Integer::TYPE);
+	// 	crate::org::apache::commons::lang3::class_utils::NAME_PRIMITIVE_MAP.put(&Long::TYPE.getName(), Long::TYPE);
+	// 	crate::org::apache::commons::lang3::class_utils::NAME_PRIMITIVE_MAP.put(&Short::TYPE.getName(), Short::TYPE);
+	// 	crate::org::apache::commons::lang3::class_utils::NAME_PRIMITIVE_MAP.put(&Void::TYPE.getName(), Void::TYPE);
 	// }
 
 	// init {  // Rust has no static initializer
-	// 	self.PRIMITIVE_WRAPPER_MAP.put(Boolean::TYPE, java::lang::class_of::<Boolean>());
-	// 	self.PRIMITIVE_WRAPPER_MAP.put(Byte::TYPE, java::lang::class_of::<Byte>());
-	// 	self.PRIMITIVE_WRAPPER_MAP.put(Character::TYPE, java::lang::class_of::<Character>());
-	// 	self.PRIMITIVE_WRAPPER_MAP.put(Short::TYPE, java::lang::class_of::<Short>());
-	// 	self.PRIMITIVE_WRAPPER_MAP.put(Integer::TYPE, java::lang::class_of::<Integer>());
-	// 	self.PRIMITIVE_WRAPPER_MAP.put(Long::TYPE, java::lang::class_of::<Long>());
-	// 	self.PRIMITIVE_WRAPPER_MAP.put(Double::TYPE, java::lang::class_of::<Double>());
-	// 	self.PRIMITIVE_WRAPPER_MAP.put(Float::TYPE, java::lang::class_of::<Float>());
-	// 	self.PRIMITIVE_WRAPPER_MAP.put(Void::TYPE, Void::TYPE);
+	// 	crate::org::apache::commons::lang3::class_utils::PRIMITIVE_WRAPPER_MAP.put(Boolean::TYPE, java::lang::class_of::<Boolean>());
+	// 	crate::org::apache::commons::lang3::class_utils::PRIMITIVE_WRAPPER_MAP.put(Byte::TYPE, java::lang::class_of::<Byte>());
+	// 	crate::org::apache::commons::lang3::class_utils::PRIMITIVE_WRAPPER_MAP.put(Character::TYPE, java::lang::class_of::<Character>());
+	// 	crate::org::apache::commons::lang3::class_utils::PRIMITIVE_WRAPPER_MAP.put(Short::TYPE, java::lang::class_of::<Short>());
+	// 	crate::org::apache::commons::lang3::class_utils::PRIMITIVE_WRAPPER_MAP.put(Integer::TYPE, java::lang::class_of::<Integer>());
+	// 	crate::org::apache::commons::lang3::class_utils::PRIMITIVE_WRAPPER_MAP.put(Long::TYPE, java::lang::class_of::<Long>());
+	// 	crate::org::apache::commons::lang3::class_utils::PRIMITIVE_WRAPPER_MAP.put(Double::TYPE, java::lang::class_of::<Double>());
+	// 	crate::org::apache::commons::lang3::class_utils::PRIMITIVE_WRAPPER_MAP.put(Float::TYPE, java::lang::class_of::<Float>());
+	// 	crate::org::apache::commons::lang3::class_utils::PRIMITIVE_WRAPPER_MAP.put(Void::TYPE, Void::TYPE);
 	// }
 
 	// init {  // Rust has no static initializer
-	// 	self.PRIMITIVE_WRAPPER_MAP.forEach(|primitive_class, wrapper_class| {
+	// 	crate::org::apache::commons::lang3::class_utils::PRIMITIVE_WRAPPER_MAP.forEach(|primitive_class, wrapper_class| {
 	// 		if !primitive_class.equals(wrapper_class) {
-	// 			self.WRAPPER_PRIMITIVE_MAP.put(wrapper_class, primitive_class);
+	// 			crate::org::apache::commons::lang3::class_utils::WRAPPER_PRIMITIVE_MAP.put(wrapper_class, primitive_class);
 	// 		}
 	// 	});
 	// }
@@ -74,15 +74,15 @@ impl ClassUtils {
 	// 	map.put(&Byte::TYPE.getName(), "B");
 	// 	map.put(&Double::TYPE.getName(), "D");
 	// 	map.put(&Character::TYPE.getName(), "C");
-	// 	self.ABBREVIATION_MAP = Collections::unmodifiableMap(map);
-	// 	self.REVERSE_ABBREVIATION_MAP = Collections::unmodifiableMap(&map.entrySet().stream().collect(&Collectors::toMap(Entry::getValue, Entry::getKey)));
+	// 	crate::org::apache::commons::lang3::class_utils::ABBREVIATION_MAP = Collections::unmodifiableMap(map);
+	// 	crate::org::apache::commons::lang3::class_utils::REVERSE_ABBREVIATION_MAP = Collections::unmodifiableMap(&map.entrySet().stream().collect(&Collectors::toMap(Entry::getValue, Entry::getKey)));
 	// }
 
 	/// Gets the class comparator, comparing by class name.
 	/// @return the class comparator.
 	/// @since 3.13.0
 	pub fn comparator() -> java::util::Comparator {
-		return self.COMPARATOR;
+		return crate::org::apache::commons::lang3::class_utils::COMPARATOR;
 	}
 
 	/// Given a {@link List} of {@link Class} objects, this method converts them into class names.
@@ -355,8 +355,8 @@ impl ClassUtils {
 		/* final */ let len: i32 = class_name.length();
 		while dim < len && class_name.charAt(dim) == '[' {
 			dim += 1;
-			if dim > self.MAX_DIMENSIONS {
-				return Err(IllegalArgumentException::new(&String::format("Maximum array dimension %d exceeded", self.MAX_DIMENSIONS)));
+			if dim > crate::org::apache::commons::lang3::class_utils::ClassUtils::MAX_DIMENSIONS {
+				return Err(IllegalArgumentException::new(&String::format("Maximum array dimension %d exceeded", crate::org::apache::commons::lang3::class_utils::ClassUtils::MAX_DIMENSIONS)));
 			}
 		}
 		if dim >= len {
@@ -372,7 +372,7 @@ impl ClassUtils {
 			}
 			class_name = class_name.substring(1, class_name.length() - 1);
 		} else if class_name.length() == 1 {
-			/* final */ let primitive: String = self.REVERSE_ABBREVIATION_MAP.get(&class_name.substring(0, 1));
+			/* final */ let primitive: String = crate::org::apache::commons::lang3::class_utils::REVERSE_ABBREVIATION_MAP.get(&class_name.substring(0, 1));
 			if primitive == null {
 				return Err(IllegalArgumentException::new(&String::format("Invalid class name %s", name)));
 			}
@@ -421,9 +421,9 @@ impl ClassUtils {
 			};
 			match r0 {
 				Err(ex) if java::lang::instance_of::<ClassNotFoundException>(ex) => {
-					last_dot_index = next.lastIndexOf(self.PACKAGE_SEPARATOR_CHAR);
+					last_dot_index = next.lastIndexOf(crate::org::apache::commons::lang3::class_utils::ClassUtils::PACKAGE_SEPARATOR_CHAR);
 					if last_dot_index != -1 {
-						next = next.substring(0, last_dot_index) + self.INNER_CLASS_SEPARATOR_CHAR + next.substring(last_dot_index + 1);
+						next = next.substring(0, last_dot_index) + crate::org::apache::commons::lang3::class_utils::ClassUtils::INNER_CLASS_SEPARATOR_CHAR + next.substring(last_dot_index + 1);
 					}
 				},
 				Err(_) => (),
@@ -596,7 +596,7 @@ impl ClassUtils {
 		if class_name.charAt(0) == 'L' && class_name.charAt(class_name.length() - 1) == ';' {
 			class_name = class_name.substring(1);
 		}
-		i = class_name.lastIndexOf(self.PACKAGE_SEPARATOR_CHAR);
+		i = class_name.lastIndexOf(crate::org::apache::commons::lang3::class_utils::ClassUtils::PACKAGE_SEPARATOR_CHAR);
 		if i == -1 {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
@@ -607,7 +607,7 @@ impl ClassUtils {
 	/// @param className the primitive class for the given class name.
 	/// @return the primitive class.
 	fn get_primitive_class(class_name: &java::lang::String) -> java::lang::Class {
-		return self.NAME_PRIMITIVE_MAP.get(class_name);
+		return crate::org::apache::commons::lang3::class_utils::NAME_PRIMITIVE_MAP.get(class_name);
 	}
 
 	/// Gets the desired Method much like {@code Class.getMethod}, however it ensures that the returned Method is from a
@@ -835,15 +835,15 @@ impl ClassUtils {
 			if class_name.charAt(0) == 'L' && class_name.charAt(class_name.length() - 1) == ';' {
 				class_name = class_name.substring(1, class_name.length() - 1);
 			}
-			if self.REVERSE_ABBREVIATION_MAP.containsKey(class_name) {
-				class_name = self.REVERSE_ABBREVIATION_MAP.get(class_name);
+			if crate::org::apache::commons::lang3::class_utils::REVERSE_ABBREVIATION_MAP.containsKey(class_name) {
+				class_name = crate::org::apache::commons::lang3::class_utils::REVERSE_ABBREVIATION_MAP.get(class_name);
 			}
 		}
-		/* final */ let last_dot_idx: i32 = class_name.lastIndexOf(self.PACKAGE_SEPARATOR_CHAR);
-		/* final */ let inner_idx: i32 = class_name.indexOf(self.INNER_CLASS_SEPARATOR_CHAR, if last_dot_idx == -1 { 0 } else { last_dot_idx + 1 });
+		/* final */ let last_dot_idx: i32 = class_name.lastIndexOf(crate::org::apache::commons::lang3::class_utils::ClassUtils::PACKAGE_SEPARATOR_CHAR);
+		/* final */ let inner_idx: i32 = class_name.indexOf(crate::org::apache::commons::lang3::class_utils::ClassUtils::INNER_CLASS_SEPARATOR_CHAR, if last_dot_idx == -1 { 0 } else { last_dot_idx + 1 });
 		let mut out: String = class_name.substring(last_dot_idx + 1);
 		if inner_idx != -1 {
-			out = out.replace(self.INNER_CLASS_SEPARATOR_CHAR, self.PACKAGE_SEPARATOR_CHAR);
+			out = out.replace(crate::org::apache::commons::lang3::class_utils::ClassUtils::INNER_CLASS_SEPARATOR_CHAR, crate::org::apache::commons::lang3::class_utils::ClassUtils::PACKAGE_SEPARATOR_CHAR);
 		}
 		return out + array_prefix;
 	}
@@ -1135,7 +1135,7 @@ impl ClassUtils {
 	/// {@link Short}, {@link Integer}, {@link Long}, {@link Double}, {@link Float}).
 	/// @since 3.1
 	pub fn is_primitive_wrapper(r#type: &java::lang::Class) -> bool {
-		return self.WRAPPER_PRIMITIVE_MAP.containsKey(r#type);
+		return crate::org::apache::commons::lang3::class_utils::WRAPPER_PRIMITIVE_MAP.containsKey(r#type);
 	}
 
 	/// Tests whether a {@link Class} is public.
@@ -1169,7 +1169,7 @@ impl ClassUtils {
 	/// @return the wrapper class for {@code cls} or {@code cls} if {@code cls} is not a primitive. {@code null} if null input.
 	/// @since 2.1
 	pub fn primitive_to_wrapper(cls: &java::lang::Class) -> java::lang::Class {
-		return if cls != null && cls.isPrimitive() { self.PRIMITIVE_WRAPPER_MAP.get(cls) } else { cls };
+		return if cls != null && cls.isPrimitive() { crate::org::apache::commons::lang3::class_utils::PRIMITIVE_WRAPPER_MAP.get(cls) } else { cls };
 	}
 
 	/// Converts a class name to a JLS style class name.
@@ -1186,7 +1186,7 @@ impl ClassUtils {
 				canonical_name = canonical_name.substring(0, canonical_name.length() - 2);
 				class_name_buffer.append("[");
 			}
-			/* final */ let abbreviation: String = self.ABBREVIATION_MAP.get(canonical_name);
+			/* final */ let abbreviation: String = crate::org::apache::commons::lang3::class_utils::ABBREVIATION_MAP.get(canonical_name);
 			if abbreviation != null {
 				class_name_buffer.append(abbreviation);
 			} else {
@@ -1210,7 +1210,7 @@ impl ClassUtils {
 			unimplemented!();
 		}
 		if array.length == 0 {
-			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_CLASS_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::EMPTY_CLASS_ARRAY;
 		}
 		return ArrayUtils::set_all(&[None; array.length], |i| if array[i] == null { null } else { array[i].getClass() });
 	}
@@ -1266,7 +1266,7 @@ impl ClassUtils {
 	/// @see #primitiveToWrapper(Class)
 	/// @since 2.4
 	pub fn wrapper_to_primitive(cls: &java::lang::Class) -> java::lang::Class {
-		return self.WRAPPER_PRIMITIVE_MAP.get(cls);
+		return crate::org::apache::commons::lang3::class_utils::WRAPPER_PRIMITIVE_MAP.get(cls);
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::class_utils::ClassUtils {
@@ -1278,9 +1278,9 @@ impl ClassUtils {
 
 static COMPARATOR: java::util::Comparator = |o1, o2| Objects::compare(&crate::org::apache::commons::lang3::class_utils::ClassUtils::get_name(o1), &crate::org::apache::commons::lang3::class_utils::ClassUtils::get_name(o2), String::compareTo);
 
-pub static PACKAGE_SEPARATOR: java::lang::String = String::valueOf(PACKAGE_SEPARATOR_CHAR);
+pub static PACKAGE_SEPARATOR: java::lang::String = String::valueOf(crate::org::apache::commons::lang3::class_utils::ClassUtils::PACKAGE_SEPARATOR_CHAR);
 
-pub static INNER_CLASS_SEPARATOR: java::lang::String = String::valueOf(INNER_CLASS_SEPARATOR_CHAR);
+pub static INNER_CLASS_SEPARATOR: java::lang::String = String::valueOf(crate::org::apache::commons::lang3::class_utils::ClassUtils::INNER_CLASS_SEPARATOR_CHAR);
 
 static NAME_PRIMITIVE_MAP: java::util::Map = HashMap::new();
 

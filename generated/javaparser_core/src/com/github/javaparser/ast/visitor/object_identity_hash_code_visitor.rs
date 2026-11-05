@@ -15,7 +15,7 @@ pub struct ObjectIdentityHashCodeVisitor;
 
 impl ObjectIdentityHashCodeVisitor {
 	pub fn hash_code(node: &crate::com::github::javaparser::ast::node::Node) -> i32 {
-		return node.accept(self.SINGLETON, null);
+		return node.accept(crate::com::github::javaparser::ast::visitor::object_identity_hash_code_visitor::SINGLETON, null);
 	}
 
 	pub fn visit(&self, n: &crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Void) -> java::lang::Integer {

@@ -28,15 +28,15 @@ impl CommentsCollection {
 	}
 
 	pub fn get_line_comments(&self) -> java::util::Set {
-		return self.comments.stream().filter(|comment| java::lang::instance_of::<LineComment>(comment)).map(|comment| comment as LineComment).collect(&Collectors::toCollection(|| TreeSet::new(NODE_BY_BEGIN_POSITION)));
+		return self.comments.stream().filter(|comment| java::lang::instance_of::<LineComment>(comment)).map(|comment| comment as LineComment).collect(&Collectors::toCollection(|| TreeSet::new(crate::com::github::javaparser::ast::node::NODE_BY_BEGIN_POSITION)));
 	}
 
 	pub fn get_block_comments(&self) -> java::util::Set {
-		return self.comments.stream().filter(|comment| java::lang::instance_of::<BlockComment>(comment)).map(|comment| comment as BlockComment).collect(&Collectors::toCollection(|| TreeSet::new(NODE_BY_BEGIN_POSITION)));
+		return self.comments.stream().filter(|comment| java::lang::instance_of::<BlockComment>(comment)).map(|comment| comment as BlockComment).collect(&Collectors::toCollection(|| TreeSet::new(crate::com::github::javaparser::ast::node::NODE_BY_BEGIN_POSITION)));
 	}
 
 	pub fn get_javadoc_comments(&self) -> java::util::Set {
-		return self.comments.stream().filter(|comment| java::lang::instance_of::<JavadocComment>(comment)).map(|comment| comment as JavadocComment).collect(&Collectors::toCollection(|| TreeSet::new(NODE_BY_BEGIN_POSITION)));
+		return self.comments.stream().filter(|comment| java::lang::instance_of::<JavadocComment>(comment)).map(|comment| comment as JavadocComment).collect(&Collectors::toCollection(|| TreeSet::new(crate::com::github::javaparser::ast::node::NODE_BY_BEGIN_POSITION)));
 	}
 
 	pub fn add_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {

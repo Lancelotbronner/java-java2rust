@@ -3132,7 +3132,7 @@ impl GeneratedJavaParserTokenManager {
 		/* final */ let mut end_line: i32;
 		/* final */ let mut begin_column: i32;
 		/* final */ let mut end_column: i32;
-		let im: String = self.jjstr_literal_images[self.jjmatched_kind];
+		let im: String = crate::com::github::javaparser::generated_java_parser_token_manager::jjstrLiteralImages[self.jjmatched_kind];
 		cur_token_image = if im == null { self.input_stream.get_image() } else { im };
 		begin_line = self.input_stream.get_begin_line();
 		begin_column = self.input_stream.get_begin_column();
@@ -3150,21 +3150,21 @@ impl GeneratedJavaParserTokenManager {
 
 	fn jj_can_move_0(hi_byte: i32, i1: i32, i2: i32, l1: i64, l2: i64) -> bool {
 		match hi_byte {
-			0 => ((self.jjbit_vec0[i2] & l2) != 0),
-			22 => ((self.jjbit_vec1[i2] & l2) != 0),
-			24 => ((self.jjbit_vec2[i2] & l2) != 0),
-			32 => ((self.jjbit_vec3[i2] & l2) != 0),
-			48 => ((self.jjbit_vec4[i2] & l2) != 0),
-			254 => ((self.jjbit_vec5[i2] & l2) != 0),
+			0 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec0[i2] & l2) != 0),
+			22 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec1[i2] & l2) != 0),
+			24 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec2[i2] & l2) != 0),
+			32 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec3[i2] & l2) != 0),
+			48 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec4[i2] & l2) != 0),
+			254 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec5[i2] & l2) != 0),
 			_ => false,
 		}
 	}
 
 	fn jj_can_move_1(hi_byte: i32, i1: i32, i2: i32, l1: i64, l2: i64) -> bool {
 		match hi_byte {
-			0 => ((self.jjbit_vec8[i2] & l2) != 0),
+			0 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec8[i2] & l2) != 0),
 			_ => {
-				if (self.jjbit_vec6[i1] & l1) != 0 {
+				if (crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec6[i1] & l1) != 0 {
 					return true;
 				}
 				return false;
@@ -3174,58 +3174,58 @@ impl GeneratedJavaParserTokenManager {
 
 	fn jj_can_move_2(hi_byte: i32, i1: i32, i2: i32, l1: i64, l2: i64) -> bool {
 		match hi_byte {
-			0 => ((self.jjbit_vec10[i2] & l2) != 0),
-			2 => ((self.jjbit_vec11[i2] & l2) != 0),
-			3 => ((self.jjbit_vec12[i2] & l2) != 0),
-			4 => ((self.jjbit_vec13[i2] & l2) != 0),
-			5 => ((self.jjbit_vec14[i2] & l2) != 0),
-			6 => ((self.jjbit_vec15[i2] & l2) != 0),
-			7 => ((self.jjbit_vec16[i2] & l2) != 0),
-			8 => ((self.jjbit_vec17[i2] & l2) != 0),
-			9 => ((self.jjbit_vec18[i2] & l2) != 0),
-			10 => ((self.jjbit_vec19[i2] & l2) != 0),
-			11 => ((self.jjbit_vec20[i2] & l2) != 0),
-			12 => ((self.jjbit_vec21[i2] & l2) != 0),
-			13 => ((self.jjbit_vec22[i2] & l2) != 0),
-			14 => ((self.jjbit_vec23[i2] & l2) != 0),
-			15 => ((self.jjbit_vec24[i2] & l2) != 0),
-			16 => ((self.jjbit_vec25[i2] & l2) != 0),
-			18 => ((self.jjbit_vec26[i2] & l2) != 0),
-			19 => ((self.jjbit_vec27[i2] & l2) != 0),
-			20 => ((self.jjbit_vec6[i2] & l2) != 0),
-			22 => ((self.jjbit_vec28[i2] & l2) != 0),
-			23 => ((self.jjbit_vec29[i2] & l2) != 0),
-			24 => ((self.jjbit_vec30[i2] & l2) != 0),
-			25 => ((self.jjbit_vec31[i2] & l2) != 0),
-			26 => ((self.jjbit_vec32[i2] & l2) != 0),
-			27 => ((self.jjbit_vec33[i2] & l2) != 0),
-			28 => ((self.jjbit_vec34[i2] & l2) != 0),
-			29 => ((self.jjbit_vec35[i2] & l2) != 0),
-			31 => ((self.jjbit_vec36[i2] & l2) != 0),
-			32 => ((self.jjbit_vec37[i2] & l2) != 0),
-			33 => ((self.jjbit_vec38[i2] & l2) != 0),
-			44 => ((self.jjbit_vec39[i2] & l2) != 0),
-			45 => ((self.jjbit_vec40[i2] & l2) != 0),
-			46 => ((self.jjbit_vec41[i2] & l2) != 0),
-			48 => ((self.jjbit_vec42[i2] & l2) != 0),
-			49 => ((self.jjbit_vec43[i2] & l2) != 0),
-			77 => ((self.jjbit_vec44[i2] & l2) != 0),
-			159 => ((self.jjbit_vec45[i2] & l2) != 0),
-			164 => ((self.jjbit_vec46[i2] & l2) != 0),
-			166 => ((self.jjbit_vec47[i2] & l2) != 0),
-			167 => ((self.jjbit_vec48[i2] & l2) != 0),
-			168 => ((self.jjbit_vec49[i2] & l2) != 0),
-			169 => ((self.jjbit_vec50[i2] & l2) != 0),
-			170 => ((self.jjbit_vec51[i2] & l2) != 0),
-			171 => ((self.jjbit_vec52[i2] & l2) != 0),
-			215 => ((self.jjbit_vec53[i2] & l2) != 0),
-			250 => ((self.jjbit_vec54[i2] & l2) != 0),
-			251 => ((self.jjbit_vec55[i2] & l2) != 0),
-			253 => ((self.jjbit_vec56[i2] & l2) != 0),
-			254 => ((self.jjbit_vec57[i2] & l2) != 0),
-			255 => ((self.jjbit_vec58[i2] & l2) != 0),
+			0 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec10[i2] & l2) != 0),
+			2 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec11[i2] & l2) != 0),
+			3 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec12[i2] & l2) != 0),
+			4 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec13[i2] & l2) != 0),
+			5 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec14[i2] & l2) != 0),
+			6 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec15[i2] & l2) != 0),
+			7 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec16[i2] & l2) != 0),
+			8 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec17[i2] & l2) != 0),
+			9 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec18[i2] & l2) != 0),
+			10 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec19[i2] & l2) != 0),
+			11 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec20[i2] & l2) != 0),
+			12 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec21[i2] & l2) != 0),
+			13 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec22[i2] & l2) != 0),
+			14 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec23[i2] & l2) != 0),
+			15 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec24[i2] & l2) != 0),
+			16 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec25[i2] & l2) != 0),
+			18 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec26[i2] & l2) != 0),
+			19 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec27[i2] & l2) != 0),
+			20 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec6[i2] & l2) != 0),
+			22 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec28[i2] & l2) != 0),
+			23 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec29[i2] & l2) != 0),
+			24 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec30[i2] & l2) != 0),
+			25 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec31[i2] & l2) != 0),
+			26 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec32[i2] & l2) != 0),
+			27 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec33[i2] & l2) != 0),
+			28 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec34[i2] & l2) != 0),
+			29 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec35[i2] & l2) != 0),
+			31 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec36[i2] & l2) != 0),
+			32 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec37[i2] & l2) != 0),
+			33 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec38[i2] & l2) != 0),
+			44 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec39[i2] & l2) != 0),
+			45 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec40[i2] & l2) != 0),
+			46 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec41[i2] & l2) != 0),
+			48 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec42[i2] & l2) != 0),
+			49 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec43[i2] & l2) != 0),
+			77 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec44[i2] & l2) != 0),
+			159 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec45[i2] & l2) != 0),
+			164 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec46[i2] & l2) != 0),
+			166 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec47[i2] & l2) != 0),
+			167 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec48[i2] & l2) != 0),
+			168 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec49[i2] & l2) != 0),
+			169 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec50[i2] & l2) != 0),
+			170 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec51[i2] & l2) != 0),
+			171 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec52[i2] & l2) != 0),
+			215 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec53[i2] & l2) != 0),
+			250 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec54[i2] & l2) != 0),
+			251 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec55[i2] & l2) != 0),
+			253 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec56[i2] & l2) != 0),
+			254 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec57[i2] & l2) != 0),
+			255 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec58[i2] & l2) != 0),
 			_ => {
-				if (self.jjbit_vec9[i1] & l1) != 0 {
+				if (crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec9[i1] & l1) != 0 {
 					return true;
 				}
 				return false;
@@ -3235,58 +3235,58 @@ impl GeneratedJavaParserTokenManager {
 
 	fn jj_can_move_3(hi_byte: i32, i1: i32, i2: i32, l1: i64, l2: i64) -> bool {
 		match hi_byte {
-			0 => ((self.jjbit_vec59[i2] & l2) != 0),
-			2 => ((self.jjbit_vec11[i2] & l2) != 0),
-			3 => ((self.jjbit_vec60[i2] & l2) != 0),
-			4 => ((self.jjbit_vec61[i2] & l2) != 0),
-			5 => ((self.jjbit_vec62[i2] & l2) != 0),
-			6 => ((self.jjbit_vec63[i2] & l2) != 0),
-			7 => ((self.jjbit_vec64[i2] & l2) != 0),
-			8 => ((self.jjbit_vec65[i2] & l2) != 0),
-			9 => ((self.jjbit_vec66[i2] & l2) != 0),
-			10 => ((self.jjbit_vec67[i2] & l2) != 0),
-			11 => ((self.jjbit_vec68[i2] & l2) != 0),
-			12 => ((self.jjbit_vec69[i2] & l2) != 0),
-			13 => ((self.jjbit_vec70[i2] & l2) != 0),
-			14 => ((self.jjbit_vec71[i2] & l2) != 0),
-			15 => ((self.jjbit_vec72[i2] & l2) != 0),
-			16 => ((self.jjbit_vec73[i2] & l2) != 0),
-			18 => ((self.jjbit_vec26[i2] & l2) != 0),
-			19 => ((self.jjbit_vec74[i2] & l2) != 0),
-			20 => ((self.jjbit_vec6[i2] & l2) != 0),
-			22 => ((self.jjbit_vec28[i2] & l2) != 0),
-			23 => ((self.jjbit_vec75[i2] & l2) != 0),
-			24 => ((self.jjbit_vec76[i2] & l2) != 0),
-			25 => ((self.jjbit_vec77[i2] & l2) != 0),
-			26 => ((self.jjbit_vec78[i2] & l2) != 0),
-			27 => ((self.jjbit_vec79[i2] & l2) != 0),
-			28 => ((self.jjbit_vec80[i2] & l2) != 0),
-			29 => ((self.jjbit_vec81[i2] & l2) != 0),
-			31 => ((self.jjbit_vec36[i2] & l2) != 0),
-			32 => ((self.jjbit_vec82[i2] & l2) != 0),
-			33 => ((self.jjbit_vec38[i2] & l2) != 0),
-			44 => ((self.jjbit_vec83[i2] & l2) != 0),
-			45 => ((self.jjbit_vec84[i2] & l2) != 0),
-			46 => ((self.jjbit_vec41[i2] & l2) != 0),
-			48 => ((self.jjbit_vec85[i2] & l2) != 0),
-			49 => ((self.jjbit_vec43[i2] & l2) != 0),
-			77 => ((self.jjbit_vec44[i2] & l2) != 0),
-			159 => ((self.jjbit_vec45[i2] & l2) != 0),
-			164 => ((self.jjbit_vec46[i2] & l2) != 0),
-			166 => ((self.jjbit_vec86[i2] & l2) != 0),
-			167 => ((self.jjbit_vec48[i2] & l2) != 0),
-			168 => ((self.jjbit_vec87[i2] & l2) != 0),
-			169 => ((self.jjbit_vec88[i2] & l2) != 0),
-			170 => ((self.jjbit_vec89[i2] & l2) != 0),
-			171 => ((self.jjbit_vec90[i2] & l2) != 0),
-			215 => ((self.jjbit_vec53[i2] & l2) != 0),
-			250 => ((self.jjbit_vec54[i2] & l2) != 0),
-			251 => ((self.jjbit_vec91[i2] & l2) != 0),
-			253 => ((self.jjbit_vec56[i2] & l2) != 0),
-			254 => ((self.jjbit_vec92[i2] & l2) != 0),
-			255 => ((self.jjbit_vec93[i2] & l2) != 0),
+			0 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec59[i2] & l2) != 0),
+			2 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec11[i2] & l2) != 0),
+			3 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec60[i2] & l2) != 0),
+			4 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec61[i2] & l2) != 0),
+			5 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec62[i2] & l2) != 0),
+			6 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec63[i2] & l2) != 0),
+			7 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec64[i2] & l2) != 0),
+			8 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec65[i2] & l2) != 0),
+			9 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec66[i2] & l2) != 0),
+			10 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec67[i2] & l2) != 0),
+			11 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec68[i2] & l2) != 0),
+			12 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec69[i2] & l2) != 0),
+			13 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec70[i2] & l2) != 0),
+			14 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec71[i2] & l2) != 0),
+			15 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec72[i2] & l2) != 0),
+			16 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec73[i2] & l2) != 0),
+			18 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec26[i2] & l2) != 0),
+			19 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec74[i2] & l2) != 0),
+			20 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec6[i2] & l2) != 0),
+			22 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec28[i2] & l2) != 0),
+			23 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec75[i2] & l2) != 0),
+			24 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec76[i2] & l2) != 0),
+			25 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec77[i2] & l2) != 0),
+			26 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec78[i2] & l2) != 0),
+			27 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec79[i2] & l2) != 0),
+			28 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec80[i2] & l2) != 0),
+			29 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec81[i2] & l2) != 0),
+			31 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec36[i2] & l2) != 0),
+			32 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec82[i2] & l2) != 0),
+			33 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec38[i2] & l2) != 0),
+			44 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec83[i2] & l2) != 0),
+			45 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec84[i2] & l2) != 0),
+			46 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec41[i2] & l2) != 0),
+			48 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec85[i2] & l2) != 0),
+			49 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec43[i2] & l2) != 0),
+			77 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec44[i2] & l2) != 0),
+			159 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec45[i2] & l2) != 0),
+			164 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec46[i2] & l2) != 0),
+			166 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec86[i2] & l2) != 0),
+			167 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec48[i2] & l2) != 0),
+			168 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec87[i2] & l2) != 0),
+			169 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec88[i2] & l2) != 0),
+			170 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec89[i2] & l2) != 0),
+			171 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec90[i2] & l2) != 0),
+			215 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec53[i2] & l2) != 0),
+			250 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec54[i2] & l2) != 0),
+			251 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec91[i2] & l2) != 0),
+			253 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec56[i2] & l2) != 0),
+			254 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec92[i2] & l2) != 0),
+			255 => ((crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec93[i2] & l2) != 0),
 			_ => {
-				if (self.jjbit_vec9[i1] & l1) != 0 {
+				if (crate::com::github::javaparser::generated_java_parser_token_manager::jjbitVec9[i1] & l1) != 0 {
 					return true;
 				}
 				return false;
@@ -3361,19 +3361,19 @@ impl GeneratedJavaParserTokenManager {
 							return Err(e);
 						};
 					}
-					if (self.jjto_token[self.jjmatched_kind /* signed */ >> 6] & (1 << (self.jjmatched_kind & 077))) != 0 {
+					if (crate::com::github::javaparser::generated_java_parser_token_manager::jjtoToken[self.jjmatched_kind /* signed */ >> 6] & (1 << (self.jjmatched_kind & 077))) != 0 {
 						matched_token = self.jj_fill_token();
 						matched_token.specialToken = special_token;
 						self.token_lexical_actions(matched_token);
-						if self.jjnew_lex_state[self.jjmatched_kind] != -1 {
-							self.cur_lex_state = self.jjnew_lex_state[self.jjmatched_kind];
+						if crate::com::github::javaparser::generated_java_parser_token_manager::jjnewLexState[self.jjmatched_kind] != -1 {
+							self.cur_lex_state = crate::com::github::javaparser::generated_java_parser_token_manager::jjnewLexState[self.jjmatched_kind];
 						}
 						if let Err(e) = self.common_token_action(matched_token) {
 							return Err(e);
 						};
 						return matched_token;
-					} else if (self.jjto_skip[self.jjmatched_kind /* signed */ >> 6] & (1 << (self.jjmatched_kind & 077))) != 0 {
-						if (self.jjto_special[self.jjmatched_kind /* signed */ >> 6] & (1 << (self.jjmatched_kind & 077))) != 0 {
+					} else if (crate::com::github::javaparser::generated_java_parser_token_manager::jjtoSkip[self.jjmatched_kind /* signed */ >> 6] & (1 << (self.jjmatched_kind & 077))) != 0 {
+						if (crate::com::github::javaparser::generated_java_parser_token_manager::jjtoSpecial[self.jjmatched_kind /* signed */ >> 6] & (1 << (self.jjmatched_kind & 077))) != 0 {
 							matched_token = self.jj_fill_token();
 							if special_token == null {
 								special_token = matched_token;
@@ -3384,14 +3384,14 @@ impl GeneratedJavaParserTokenManager {
 							self.skip_lexical_actions(matched_token);
 						} else {self.skip_lexical_actions(null);
 						}
-						if self.jjnew_lex_state[self.jjmatched_kind] != -1 {
-							self.cur_lex_state = self.jjnew_lex_state[self.jjmatched_kind];
+						if crate::com::github::javaparser::generated_java_parser_token_manager::jjnewLexState[self.jjmatched_kind] != -1 {
+							self.cur_lex_state = crate::com::github::javaparser::generated_java_parser_token_manager::jjnewLexState[self.jjmatched_kind];
 						}
 						continue 'EOFLoop;
 					}
 					self.more_lexical_actions();
-					if self.jjnew_lex_state[self.jjmatched_kind] != -1 {
-						self.cur_lex_state = self.jjnew_lex_state[self.jjmatched_kind];
+					if crate::com::github::javaparser::generated_java_parser_token_manager::jjnewLexState[self.jjmatched_kind] != -1 {
+						self.cur_lex_state = crate::com::github::javaparser::generated_java_parser_token_manager::jjnewLexState[self.jjmatched_kind];
 					}
 					cur_pos = 0;
 					self.jjmatched_kind = 0x7fffffff;
@@ -3470,22 +3470,22 @@ impl GeneratedJavaParserTokenManager {
 	fn token_lexical_actions(&mut self, matched_token: &mut crate::com::github::javaparser::token::Token) /* thrown(java.lang.IllegalStateException) */ {
 		match self.jjmatched_kind {
 			68 => {
-				self.image.append(self.jjstr_literal_images[68]);
-				self.length_of_match = self.jjstr_literal_images[68].length();
+				self.image.append(crate::com::github::javaparser::generated_java_parser_token_manager::jjstrLiteralImages[68]);
+				self.length_of_match = crate::com::github::javaparser::generated_java_parser_token_manager::jjstrLiteralImages[68].length();
 				if !self.yield_supported {
 					matched_token.kind = IDENTIFIER;
 				}
 			},
 			148 => {
-				self.image.append(self.jjstr_literal_images[148]);
-				self.length_of_match = self.jjstr_literal_images[148].length();
+				self.image.append(crate::com::github::javaparser::generated_java_parser_token_manager::jjstrLiteralImages[148]);
+				self.length_of_match = crate::com::github::javaparser::generated_java_parser_token_manager::jjstrLiteralImages[148].length();
 				matched_token.kind = GT;
 				matched_token.realKind = RUNSIGNEDSHIFT;
 				self.input_stream.backup(2)?;
 			},
 			149 => {
-				self.image.append(self.jjstr_literal_images[149]);
-				self.length_of_match = self.jjstr_literal_images[149].length();
+				self.image.append(crate::com::github::javaparser::generated_java_parser_token_manager::jjstrLiteralImages[149]);
+				self.length_of_match = crate::com::github::javaparser::generated_java_parser_token_manager::jjstrLiteralImages[149].length();
 				matched_token.kind = GT;
 				matched_token.realKind = RSIGNEDSHIFT;
 				self.input_stream.backup(1)?;
@@ -3504,7 +3504,7 @@ impl GeneratedJavaParserTokenManager {
 
 	fn jj_add_states(&mut self, mut start: i32, end: i32) {
 		loop {
-			self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = self.jjnext_states[start];
+			self.jjstate_set[{ let jjnew_state_cnt_ = self.jjnew_state_cnt; self.jjnew_state_cnt += 1; jjnew_state_cnt_ }] = crate::com::github::javaparser::generated_java_parser_token_manager::jjnextStates[start];
 			if !({ let start_ = start; start += 1; start_ } != end) {
 				break;
 			}
@@ -3518,7 +3518,7 @@ impl GeneratedJavaParserTokenManager {
 
 	fn jj_check_n_add_states(&mut self, mut start: i32, end: i32) {
 		loop {
-			self.jj_check_n_add(self.jjnext_states[start]);
+			self.jj_check_n_add(crate::com::github::javaparser::generated_java_parser_token_manager::jjnextStates[start]);
 			if !({ let start_ = start; start += 1; start_ } != end) {
 				break;
 			}

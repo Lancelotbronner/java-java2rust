@@ -527,4 +527,49 @@ public class InheritanceTest {
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
+	// A static inherited through the chain is still declared in the class that declares it, so
+	// the subclass body reaches it at that declaration site (D-CONST) rather than through `base.`,
+	// and calling the superclass's static method — which writes that static — does not make the
+	// instance method take `&mut self`.
+	@Test
+	public void canReachAnInheritedStaticByItsDeclarationSite() {
+		String java = """
+			class P {
+				static int count;
+				static void bump() { count++; }
+			}
+			class Q extends P {
+				void n() { bump(); count = 2; }
+			}
+			""";
+		String expected = """
+			struct P;
+
+			impl P {
+				fn bump() {
+					crate::count += 1;
+				}
+			}
+
+			static count: i32;
+
+			trait Q {
+				fn n(&self);
+			}
+
+			struct Q {
+				base: P,
+			}
+
+			impl Q for Q {
+				fn n(&self) {
+					crate::P::bump();
+					crate::count = 2;
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
 }

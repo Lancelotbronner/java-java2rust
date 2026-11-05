@@ -87,7 +87,7 @@ impl RandomStringUtils {
 	/// @see #secure()
 	/// @since 3.16.0
 	pub fn insecure() -> crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils {
-		return self.INSECURE;
+		return crate::org::apache::commons::lang3::random_string_utils::INSECURE;
 	}
 
 	/// Creates a random string whose length is the number of characters specified.
@@ -222,24 +222,24 @@ impl RandomStringUtils {
 		// Optimizations and tests when chars == null and using ASCII characters (end <= 0x7f)
 		if chars == null && end <= 0x7f {
 			// picking a 6-bit integer and only rejecting with probability 2 / 64 = 1 / 32
-			if letters && numbers && start <= self.ASCII_0 && end >= self.ASCII_z + 1 {
-				return crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::random(count, 0, 0, false, false, self.ALPHANUMERICAL_CHARS, random)?;
+			if letters && numbers && start <= crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::ASCII_0 && end >= crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::ASCII_z + 1 {
+				return crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::random(count, 0, 0, false, false, crate::org::apache::commons::lang3::random_string_utils::ALPHANUMERICAL_CHARS, random)?;
 			}
-			if numbers && end <= self.ASCII_0 || letters && end <= self.ASCII_A {
-				return Err(IllegalArgumentException::new("Parameter end (" + end + ") must be greater then (" + self.ASCII_0 + ") for generating digits " + "or greater then (" + self.ASCII_A + ") for generating letters."));
+			if numbers && end <= crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::ASCII_0 || letters && end <= crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::ASCII_A {
+				return Err(IllegalArgumentException::new("Parameter end (" + end + ") must be greater then (" + crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::ASCII_0 + ") for generating digits " + "or greater then (" + crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::ASCII_A + ") for generating letters."));
 			}
 			// even after this optimization.
 			if letters && numbers {
-				start = Math::max(self.ASCII_0, start);
-				end = Math::min(self.ASCII_z + 1, end);
+				start = Math::max(crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::ASCII_0, start);
+				end = Math::min(crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::ASCII_z + 1, end);
 			} else if numbers {
 				// just numbers, no letters
-				start = Math::max(self.ASCII_0, start);
-				end = Math::min(self.ASCII_9 + 1, end);
+				start = Math::max(crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::ASCII_0, start);
+				end = Math::min(crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::ASCII_9 + 1, end);
 			} else if letters {
 				// just letters, no numbers
-				start = Math::max(self.ASCII_A, start);
-				end = Math::min(self.ASCII_z + 1, end);
+				start = Math::max(crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::ASCII_A, start);
+				end = Math::min(crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::ASCII_z + 1, end);
 			}
 		}
 		/* final */ let builder: StringBuilder = StringBuilder::new(count);
@@ -257,8 +257,8 @@ impl RandomStringUtils {
 		// 4. Add base padding (10) to handle small counts efficiently
 		// 5. Ensure we don't exceed Integer.MAX_VALUE / 5 + 10 to provide a good balance between overflow prevention and
 		//    making the cache extremely large
-		/* final */ let desired_cache_size: i64 = (count as i64 * gap_bits + self.CACHE_PADDING_BITS) / self.BITS_TO_BYTES_DIVISOR + self.BASE_CACHE_SIZE_PADDING;
-		/* final */ let cache_size: i32 = Math::min(desired_cache_size, Integer::MAX_VALUE / self.BITS_TO_BYTES_DIVISOR + self.BASE_CACHE_SIZE_PADDING) as i32;
+		/* final */ let desired_cache_size: i64 = (count as i64 * gap_bits + crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::CACHE_PADDING_BITS) / crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::BITS_TO_BYTES_DIVISOR + crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::BASE_CACHE_SIZE_PADDING;
+		/* final */ let cache_size: i32 = Math::min(desired_cache_size, Integer::MAX_VALUE / crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::BITS_TO_BYTES_DIVISOR + crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils::BASE_CACHE_SIZE_PADDING) as i32;
 		/* final */ let arb: CachedRandomBits = CachedRandomBits::new(cache_size, random);
 		while { let count_ = count; count -= 1; count_ } != 0 {
 			// Generate a random value between start (included) and end (excluded)
@@ -480,7 +480,7 @@ impl RandomStringUtils {
 	/// @see SecureRandom#SecureRandom()
 	/// @since 3.16.0
 	pub fn secure() -> crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils {
-		return self.SECURE;
+		return crate::org::apache::commons::lang3::random_string_utils::SECURE;
 	}
 
 	/// Gets the singleton instance based on {@link SecureRandom#getInstanceStrong()} which uses an algorithms/providers
@@ -492,11 +492,11 @@ impl RandomStringUtils {
 	/// @see SecureRandom#getInstanceStrong()
 	/// @since 3.17.0
 	pub fn secure_strong() -> crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils {
-		return self.SECURE_STRONG;
+		return crate::org::apache::commons::lang3::random_string_utils::SECURE_STRONG;
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils {
-		let mut self_ = RandomStringUtils::new(self_.SECURE_SUPPLIER);
+		let mut self_ = RandomStringUtils::new(crate::org::apache::commons::lang3::random_string_utils::SECURE_SUPPLIER);
 		self_
 	}
 
@@ -769,7 +769,7 @@ static SECURE_SUPPLIER: java::util::function::Supplier = RandomUtils::secure;
 
 static INSECURE: crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils = RandomStringUtils::new(RandomUtils::insecure);
 
-static SECURE: crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils = RandomStringUtils::new(SECURE_SUPPLIER);
+static SECURE: crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils = RandomStringUtils::new(crate::org::apache::commons::lang3::random_string_utils::SECURE_SUPPLIER);
 
 static SECURE_STRONG: crate::org::apache::commons::lang3::random_string_utils::RandomStringUtils = RandomStringUtils::new(RandomUtils::secureStrong);
 

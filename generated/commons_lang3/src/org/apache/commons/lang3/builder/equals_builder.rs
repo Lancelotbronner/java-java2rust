@@ -96,7 +96,7 @@ impl EqualsBuilder {
 	/// @return Set the registry of objects being traversed
 	/// @since 3.0
 	fn get_registry() -> java::util::Set {
-		return self.REGISTRY.get();
+		return crate::org::apache::commons::lang3::builder::equals_builder::REGISTRY.get();
 	}
 
 	/// Tests whether the registry contains the given object pair.
@@ -259,7 +259,7 @@ impl EqualsBuilder {
 		/* final */ let registry: Set = crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
 		registry.remove(&crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_register_pair(lhs, rhs));
 		if registry.isEmpty() {
-			self.REGISTRY.remove();
+			crate::org::apache::commons::lang3::builder::equals_builder::REGISTRY.remove();
 		}
 	}
 

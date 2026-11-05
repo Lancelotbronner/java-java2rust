@@ -22,7 +22,7 @@ impl InferenceVariable {
 	}
 
 	pub fn unnamed(type_parameter_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable {
-		return InferenceVariable::new("__unnamed__" + ({ let unnamed_instantiated_ = self.unnamed_instantiated; self.unnamed_instantiated += 1; unnamed_instantiated_ }), type_parameter_declaration);
+		return InferenceVariable::new("__unnamed__" + ({ let unnamed_instantiated_ = crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::unnamedInstantiated; crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::unnamedInstantiated += 1; unnamed_instantiated_ }), type_parameter_declaration);
 	}
 
 	pub fn new(name: &java::lang::String, type_parameter_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable {

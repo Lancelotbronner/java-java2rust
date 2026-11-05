@@ -32,8 +32,8 @@ impl JavassistTypeDeclarationAdapter {
 	// init {  // Rust has no static initializer
 	// 	// Try to resolve the JDK annotation type method
 	// 	let r0 = 'try0: {
-	// 		let clazz: Class = Class::forName(self.JDK_ANNOTATION_CLASS_NAME);
-	// 		self.JDK_ANNOTATION_TYPE_METHOD = clazz.getMethod("annotationType", null as [Class; _]);
+	// 		let clazz: Class = Class::forName(crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_type_declaration_adapter::JavassistTypeDeclarationAdapter::JDK_ANNOTATION_CLASS_NAME);
+	// 		crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_type_declaration_adapter::JDK_ANNOTATION_TYPE_METHOD = clazz.getMethod("annotationType", null as [Class; _]);
 	// 		break 'try0 Ok(());
 	// 	};
 	// 	match r0 {
@@ -209,7 +209,7 @@ impl JavassistTypeDeclarationAdapter {
 	fn get_annotation_type(&self, annotation: &java::lang::Object) -> java::lang::String {
 		let mut type_name: String = null;
 		let r0 = 'try0: {
-			let annotation_class: Class = Proxy::getInvocationHandler(annotation).invoke(annotation, self.JDK_ANNOTATION_TYPE_METHOD, null) as Class;
+			let annotation_class: Class = Proxy::getInvocationHandler(annotation).invoke(annotation, crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_type_declaration_adapter::JDK_ANNOTATION_TYPE_METHOD, null) as Class;
 			type_name = annotation_class.getTypeName();
 			break 'try0 Ok(());
 		};

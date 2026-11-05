@@ -76,7 +76,7 @@ impl Validate {
 	pub fn exclusive_between(start: f64, end: f64, value: f64) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value <= start || value >= end {
-			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_EXCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
+			return Err(IllegalArgumentException::new(&String::format(crate::org::apache::commons::lang3::validate::Validate::DEFAULT_EXCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
 		}
 	}
 
@@ -108,7 +108,7 @@ impl Validate {
 	pub fn exclusive_between(start: i64, end: i64, value: i64) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value <= start || value >= end {
-			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_EXCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
+			return Err(IllegalArgumentException::new(&String::format(crate::org::apache::commons::lang3::validate::Validate::DEFAULT_EXCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
 		}
 	}
 
@@ -142,7 +142,7 @@ impl Validate {
 	pub fn exclusive_between<T>(start: T, end: T, value: &java::lang::Comparable) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value.compareTo(start) <= 0 || value.compareTo(end) >= 0 {
-			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_EXCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
+			return Err(IllegalArgumentException::new(&String::format(crate::org::apache::commons::lang3::validate::Validate::DEFAULT_EXCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
 		}
 	}
 
@@ -175,7 +175,7 @@ impl Validate {
 	/// @see #finite(double, String, Object...)
 	/// @since 3.5
 	pub fn finite(value: f64) /* thrown(java.lang.IllegalArgumentException) */ {
-		crate::org::apache::commons::lang3::validate::Validate::finite(value, self.DEFAULT_FINITE_EX_MESSAGE, value)?;
+		crate::org::apache::commons::lang3::validate::Validate::finite(value, crate::org::apache::commons::lang3::validate::Validate::DEFAULT_FINITE_EX_MESSAGE, value)?;
 	}
 
 	/// Validates that the specified argument is not infinite or Not-a-Number (NaN);
@@ -215,7 +215,7 @@ impl Validate {
 	pub fn inclusive_between(start: f64, end: f64, value: f64) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value < start || value > end {
-			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_INCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
+			return Err(IllegalArgumentException::new(&String::format(crate::org::apache::commons::lang3::validate::Validate::DEFAULT_INCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
 		}
 	}
 
@@ -247,7 +247,7 @@ impl Validate {
 	pub fn inclusive_between(start: i64, end: i64, value: i64) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value < start || value > end {
-			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_INCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
+			return Err(IllegalArgumentException::new(&String::format(crate::org::apache::commons::lang3::validate::Validate::DEFAULT_INCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
 		}
 	}
 
@@ -281,7 +281,7 @@ impl Validate {
 	pub fn inclusive_between<T>(start: T, end: T, value: &java::lang::Comparable) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning value
 		if value.compareTo(start) < 0 || value.compareTo(end) > 0 {
-			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_INCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
+			return Err(IllegalArgumentException::new(&String::format(crate::org::apache::commons::lang3::validate::Validate::DEFAULT_INCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end)));
 		}
 	}
 
@@ -317,7 +317,7 @@ impl Validate {
 	pub fn is_assignable_from(super_type: &java::lang::Class, r#type: &java::lang::Class) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning type
 		if r#type == null || super_type == null || !super_type.isAssignableFrom(r#type) {
-			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_IS_ASSIGNABLE_EX_MESSAGE, &ClassUtils::get_name(r#type, "null type"), &ClassUtils::get_name(super_type, "null type"))));
+			return Err(IllegalArgumentException::new(&String::format(crate::org::apache::commons::lang3::validate::Validate::DEFAULT_IS_ASSIGNABLE_EX_MESSAGE, &ClassUtils::get_name(r#type, "null type"), &ClassUtils::get_name(super_type, "null type"))));
 		}
 	}
 
@@ -351,7 +351,7 @@ impl Validate {
 	pub fn is_instance_of(r#type: &java::lang::Class, obj: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning obj
 		if !r#type.isInstance(obj) {
-			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_IS_INSTANCE_OF_EX_MESSAGE, &r#type.getName(), &ClassUtils::get_name(obj, "null"))));
+			return Err(IllegalArgumentException::new(&String::format(crate::org::apache::commons::lang3::validate::Validate::DEFAULT_IS_INSTANCE_OF_EX_MESSAGE, &r#type.getName(), &ClassUtils::get_name(obj, "null"))));
 		}
 	}
 
@@ -391,7 +391,7 @@ impl Validate {
 	/// @see #isTrue(boolean, Supplier)
 	pub fn is_true(expression: bool) /* thrown(java.lang.IllegalArgumentException) */ {
 		if !expression {
-			return Err(IllegalArgumentException::new(self.DEFAULT_IS_TRUE_EX_MESSAGE));
+			return Err(IllegalArgumentException::new(crate::org::apache::commons::lang3::validate::Validate::DEFAULT_IS_TRUE_EX_MESSAGE));
 		}
 	}
 
@@ -487,7 +487,7 @@ impl Validate {
 	pub fn matches_pattern(input: &java::lang::CharSequence, pattern: &java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ {
 		// TODO when breaking BC, consider returning input
 		if !Pattern::matches(pattern, input) {
-			return Err(IllegalArgumentException::new(&String::format(self.DEFAULT_MATCHES_PATTERN_EX, input, pattern)));
+			return Err(IllegalArgumentException::new(&String::format(crate::org::apache::commons::lang3::validate::Validate::DEFAULT_MATCHES_PATTERN_EX, input, pattern)));
 		}
 	}
 
@@ -525,7 +525,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if an element is {@code null}.
 	/// @see #noNullElements(Iterable, String, Object...)
 	pub fn no_null_elements<T: java::lang::Iterable>(iterable: T) -> T {
-		return crate::org::apache::commons::lang3::validate::Validate::no_null_elements(iterable, self.DEFAULT_NO_NULL_ELEMENTS_COLLECTION_EX_MESSAGE);
+		return crate::org::apache::commons::lang3::validate::Validate::no_null_elements(iterable, crate::org::apache::commons::lang3::validate::Validate::DEFAULT_NO_NULL_ELEMENTS_COLLECTION_EX_MESSAGE);
 	}
 
 	/// Validate that the specified argument iterable is neither
@@ -572,7 +572,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if an element is {@code null}.
 	/// @see #noNullElements(Object[], String, Object...)
 	pub fn no_null_elements<T>(array: &[T]) -> &[T] {
-		return crate::org::apache::commons::lang3::validate::Validate::no_null_elements(array, self.DEFAULT_NO_NULL_ELEMENTS_ARRAY_EX_MESSAGE)?;
+		return crate::org::apache::commons::lang3::validate::Validate::no_null_elements(array, crate::org::apache::commons::lang3::validate::Validate::DEFAULT_NO_NULL_ELEMENTS_ARRAY_EX_MESSAGE)?;
 	}
 
 	/// Validate that the specified argument array is neither
@@ -617,7 +617,7 @@ impl Validate {
 	/// @see #notBlank(CharSequence, String, Object...)
 	/// @since 3.0
 	pub fn not_blank<T: java::lang::CharSequence>(chars: T) -> T {
-		return crate::org::apache::commons::lang3::validate::Validate::not_blank(chars, self.DEFAULT_NOT_BLANK_EX_MESSAGE)?;
+		return crate::org::apache::commons::lang3::validate::Validate::not_blank(chars, crate::org::apache::commons::lang3::validate::Validate::DEFAULT_NOT_BLANK_EX_MESSAGE)?;
 	}
 
 	/// Validates that the specified argument character sequence is not {@link StringUtils#isBlank(CharSequence) blank} (whitespaces, empty ({@code ""}) or
@@ -655,7 +655,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if the collection is empty.
 	/// @see #notEmpty(Collection, String, Object...)
 	pub fn not_empty<T: java::util::Collection>(collection: T) -> T {
-		return crate::org::apache::commons::lang3::validate::Validate::not_empty(collection, self.DEFAULT_NOT_EMPTY_COLLECTION_EX_MESSAGE)?;
+		return crate::org::apache::commons::lang3::validate::Validate::not_empty(collection, crate::org::apache::commons::lang3::validate::Validate::DEFAULT_NOT_EMPTY_COLLECTION_EX_MESSAGE)?;
 	}
 
 	/// <p>Validates that the specified argument map is neither {@code null}
@@ -670,7 +670,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if the map is empty.
 	/// @see #notEmpty(Map, String, Object...)
 	pub fn not_empty<T: java::util::Map>(map: T) -> T {
-		return crate::org::apache::commons::lang3::validate::Validate::not_empty(map, self.DEFAULT_NOT_EMPTY_MAP_EX_MESSAGE)?;
+		return crate::org::apache::commons::lang3::validate::Validate::not_empty(map, crate::org::apache::commons::lang3::validate::Validate::DEFAULT_NOT_EMPTY_MAP_EX_MESSAGE)?;
 	}
 
 	/// <p>Validates that the specified argument character sequence is
@@ -686,7 +686,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if the character sequence is empty.
 	/// @see #notEmpty(CharSequence, String, Object...)
 	pub fn not_empty<T: java::lang::CharSequence>(chars: T) -> T {
-		return crate::org::apache::commons::lang3::validate::Validate::not_empty(chars, self.DEFAULT_NOT_EMPTY_CHAR_SEQUENCE_EX_MESSAGE)?;
+		return crate::org::apache::commons::lang3::validate::Validate::not_empty(chars, crate::org::apache::commons::lang3::validate::Validate::DEFAULT_NOT_EMPTY_CHAR_SEQUENCE_EX_MESSAGE)?;
 	}
 
 	/// <p>Validates that the specified argument collection is neither {@code null}
@@ -761,7 +761,7 @@ impl Validate {
 	/// @throws IllegalArgumentException if the array is empty.
 	/// @see #notEmpty(Object[], String, Object...)
 	pub fn not_empty<T>(array: &[T]) -> &[T] {
-		return crate::org::apache::commons::lang3::validate::Validate::not_empty(array, self.DEFAULT_NOT_EMPTY_ARRAY_EX_MESSAGE)?;
+		return crate::org::apache::commons::lang3::validate::Validate::not_empty(array, crate::org::apache::commons::lang3::validate::Validate::DEFAULT_NOT_EMPTY_ARRAY_EX_MESSAGE)?;
 	}
 
 	/// <p>Validates that the specified argument array is neither {@code null}
@@ -794,7 +794,7 @@ impl Validate {
 	/// @see #notNaN(double, String, Object...)
 	/// @since 3.5
 	pub fn not_na_n(value: f64) /* thrown(java.lang.IllegalArgumentException) */ {
-		crate::org::apache::commons::lang3::validate::Validate::not_na_n(value, self.DEFAULT_NOT_NAN_EX_MESSAGE)?;
+		crate::org::apache::commons::lang3::validate::Validate::not_na_n(value, crate::org::apache::commons::lang3::validate::Validate::DEFAULT_NOT_NAN_EX_MESSAGE)?;
 	}
 
 	/// Validates that the specified argument is not Not-a-Number (NaN); otherwise
@@ -824,7 +824,7 @@ impl Validate {
 	/// @see #notNull(Object, String, Object...)
 	/// @deprecated Use {@link Objects#requireNonNull(Object)}.
 	pub fn not_null<T>(object: T) -> T {
-		return crate::org::apache::commons::lang3::validate::Validate::not_null(object, self.DEFAULT_IS_NULL_EX_MESSAGE);
+		return crate::org::apache::commons::lang3::validate::Validate::not_null(object, crate::org::apache::commons::lang3::validate::Validate::DEFAULT_IS_NULL_EX_MESSAGE);
 	}
 
 	/// Validate that the specified argument is not {@code null};
@@ -860,7 +860,7 @@ impl Validate {
 	/// @see #validIndex(Collection, int, String, Object...)
 	/// @since 3.0
 	pub fn valid_index<T: java::util::Collection>(collection: T, index: i32) -> T {
-		return crate::org::apache::commons::lang3::validate::Validate::valid_index(collection, index, self.DEFAULT_VALID_INDEX_COLLECTION_EX_MESSAGE, &Integer::valueOf(index))?;
+		return crate::org::apache::commons::lang3::validate::Validate::valid_index(collection, index, crate::org::apache::commons::lang3::validate::Validate::DEFAULT_VALID_INDEX_COLLECTION_EX_MESSAGE, &Integer::valueOf(index))?;
 	}
 
 	/// Validates that the index is within the bounds of the argument
@@ -881,7 +881,7 @@ impl Validate {
 	/// @see #validIndex(CharSequence, int, String, Object...)
 	/// @since 3.0
 	pub fn valid_index<T: java::lang::CharSequence>(chars: T, index: i32) -> T {
-		return crate::org::apache::commons::lang3::validate::Validate::valid_index(chars, index, self.DEFAULT_VALID_INDEX_CHAR_SEQUENCE_EX_MESSAGE, &Integer::valueOf(index))?;
+		return crate::org::apache::commons::lang3::validate::Validate::valid_index(chars, index, crate::org::apache::commons::lang3::validate::Validate::DEFAULT_VALID_INDEX_CHAR_SEQUENCE_EX_MESSAGE, &Integer::valueOf(index))?;
 	}
 
 	/// Validates that the index is within the bounds of the argument
@@ -948,7 +948,7 @@ impl Validate {
 	/// @see #validIndex(Object[], int, String, Object...)
 	/// @since 3.0
 	pub fn valid_index<T>(array: &[T], index: i32) -> &[T] {
-		return crate::org::apache::commons::lang3::validate::Validate::valid_index(array, index, self.DEFAULT_VALID_INDEX_ARRAY_EX_MESSAGE, &Integer::valueOf(index))?;
+		return crate::org::apache::commons::lang3::validate::Validate::valid_index(array, index, crate::org::apache::commons::lang3::validate::Validate::DEFAULT_VALID_INDEX_ARRAY_EX_MESSAGE, &Integer::valueOf(index))?;
 	}
 
 	/// Validates that the index is within the bounds of the argument
@@ -989,7 +989,7 @@ impl Validate {
 	/// @since 3.0
 	pub fn valid_state(expression: bool) /* thrown(java.lang.IllegalStateException) */ {
 		if !expression {
-			return Err(IllegalStateException::new(self.DEFAULT_VALID_STATE_EX_MESSAGE));
+			return Err(IllegalStateException::new(crate::org::apache::commons::lang3::validate::Validate::DEFAULT_VALID_STATE_EX_MESSAGE));
 		}
 	}
 

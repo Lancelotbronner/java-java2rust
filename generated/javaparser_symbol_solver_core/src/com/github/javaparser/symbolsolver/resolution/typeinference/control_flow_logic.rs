@@ -17,7 +17,7 @@ pub struct ControlFlowLogic;
 
 impl ControlFlowLogic {
 	pub fn get_instance() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::control_flow_logic::ControlFlowLogic {
-		return self.instance;
+		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::control_flow_logic::instance;
 	}
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::control_flow_logic::ControlFlowLogic {

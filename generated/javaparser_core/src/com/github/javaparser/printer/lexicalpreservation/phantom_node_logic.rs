@@ -14,15 +14,15 @@ impl PhantomNodeLogic {
 	const LEVELS_TO_EXPLORE: i32 = 3;
 
 	fn is_phantom_node(node: &crate::com::github::javaparser::ast::node::Node) -> bool {
-		if self.is_phantom_node_cache.containsKey(node) {
-			return self.is_phantom_node_cache.get(node);
+		if crate::com::github::javaparser::printer::lexicalpreservation::phantom_node_logic::isPhantomNodeCache.containsKey(node) {
+			return crate::com::github::javaparser::printer::lexicalpreservation::phantom_node_logic::isPhantomNodeCache.get(node);
 		}
 		if java::lang::instance_of::<UnknownType>(node) {
 			return true;
 		}
-		let res: bool = (node.get_parent_node().isPresent() && node.get_parent_node().get().has_range() && node.has_range() && !node.get_parent_node().get().get_range().get().contains(&node.get_range().get()) || crate::com::github::javaparser::printer::lexicalpreservation::phantom_node_logic::PhantomNodeLogic::in_phantom_node(node, self.LEVELS_TO_EXPLORE));
-		self.is_phantom_node_cache.put(node, res);
-		node.register(self.cache_cleaner);
+		let res: bool = (node.get_parent_node().isPresent() && node.get_parent_node().get().has_range() && node.has_range() && !node.get_parent_node().get().get_range().get().contains(&node.get_range().get()) || crate::com::github::javaparser::printer::lexicalpreservation::phantom_node_logic::PhantomNodeLogic::in_phantom_node(node, crate::com::github::javaparser::printer::lexicalpreservation::phantom_node_logic::PhantomNodeLogic::LEVELS_TO_EXPLORE));
+		crate::com::github::javaparser::printer::lexicalpreservation::phantom_node_logic::isPhantomNodeCache.put(node, res);
+		node.register(crate::com::github::javaparser::printer::lexicalpreservation::phantom_node_logic::cacheCleaner);
 		return res;
 	}
 
@@ -34,7 +34,7 @@ impl PhantomNodeLogic {
 	/// Clean up the cache used by the LexicalPreserving logic. This should only be used once you're done printing all parsed data with
 	/// a JavaParser's configuration setLexicalPreservationEnabled=true.
 	pub fn clean_up_cache() {
-		self.is_phantom_node_cache.clear();
+		crate::com::github::javaparser::printer::lexicalpreservation::phantom_node_logic::isPhantomNodeCache.clear();
 	}
 }
 

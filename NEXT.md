@@ -1,31 +1,6 @@
 # Next Tasks
 
 
-## Bug: A static member is printed as an instance member
-
-Probe: `class A { static int f; static void m() { f = g(1); } static int g(int x) { return x; } }` prints
-
-```rust
-struct A {
-	static f: i32;
-}
-
-impl A {
-	fn m() {
-		self.f = crate::A::g(1);
-	}
-	fn g(&self, x: i32) -> i32 {
-		return x;
-	}
-}
-```
-
-Two symptoms of one gap — the transpiler never asks whether the *enclosing member* is static outside the call receiver just fixed:
-
-- the static field read prints `self.f` in a method with no `self` parameter (`visit(NameExpr)`'s field path, around `baseDepth`, assumes an instance receiver; a static enclosing member should print the declaring type the way `RustVisitor.typeReceiver` now does for calls).
-- the static method `g` takes `&self`, though no caller can pass one (`TypeMapper.needsRef`/`RustCalls.selfCalls` decide self-ness without consulting `FunctionInfo.isStatic()`).
-
-
 ## Bug: A nested type's registered path does not match where it is printed
 
 The crate-root splice is fixed, and the paths it now prints are syntactically whole - but they still
@@ -751,4 +726,57 @@ HEAD`, then `mvn -q compile exec:java` inside it) and remember that crate is nam
 `j2r_bh2026` in the worktree, `java_java2rust` in the repo — so a tree comparison that ignores the crate name reads a
 phantom difference. Never reuse a path a stale worktree entry left behind: git refuses, and the old `generated/` sitting
 there reports numbers that look real (it read 1,443/1,007/239).
+## Finding: a static member is reached where D-CONST declared it (D-STATIC)
+
+`RustVisitor.staticFieldPath(declaringId, bare)` is the single answer for the three routes that can name a static
+field — `visit(NameExpr)`, `visit(FieldAccessExpr)`'s resolved-static route and that visit's
+`UnsolvedSymbolException` fallback (a scope that is a type rather than a value). D-CONST splits the declaration in
+two shapes and the path now follows the shape: a compile-time constant is a `const` **inside** `impl <Item>`, so
+it carries the type segment (`owner.path()` / `absolutePath()`); any other static is a module-level `static` printed
+**beside** the item, so the path stops at the module (`owner.module.path` / `absolute`). D-PATH still decides the
+root (`registry.printing`), and the lookup takes the **raw Java name**, because that is the spelling `StaticInfo`
+declares — a snake_cased reference to a camelCase static pointed at nothing.
+
+Two traps this item paid for. `StaticInfo.isConst` is only assigned by `StaticInfo.analyze`, so a print site that
+**reads** it can disagree with the declaration it is printing next to: instrumentation counted 46 `isConst=true`
+against 1 `isConst=false` for one static, and the corpus printed `crate::…::string_utils::INDEX_NOT_FOUND` beside
+`pub const INDEX_NOT_FOUND` inside `impl StringUtils`. The print site therefore **asks**
+`StaticInfo.promotable(transpiler)`, the same cached predicate the declaration decides with. And a static is not
+instance state: `RustCalls.addCallee` skips a static callee (`onSelf && !resolved.isStatic()`) and
+`DeclVisitor.reachableField` answers false for one, so writing a static no longer drags `&mut self` through the
+call graph.
+
+The item's own prose had drifted too, measured on a detached worktree of `f2e3583`: the probe's static `g` already
+printed `fn g(x: i32) -> i32` (no `&self`), and HEAD prints `struct A;` plus a module-level `static f: i32;` rather
+than the `struct A { static f: i32; }` the item quoted. The live symptom was `self.f` alone — re-verify a NEXT
+quote before believing its diagnosis.
+
+Measured corpus consequence (`mvn -q compile exec:java`): **332** files, 4,085 insertions / 4,041 deletions;
+`self.` **51,604 → 47,587** (−4,017) and `crate::` **37,829 → 42,160** (+4,331) counted with the identical recipe
+on both trees; **284** of the 332 changed files are identical once every `name::` qualifier and `self.`/`base.` prefix
+is collapsed, and the 48 residual files' 86 unique changed pairs are all static-path rewrites, snake-to-declared-name
+fixes, constructor-context `self_.` writes, or one self-hosted line of this repo's own new comment. No signature
+moved in the four dependency crates (`&self)` 713 / 13,784 / 1,410 / 693 and `mut self)` 106 / 1,809 / 3 / 47
+identical, static and const declaration counts identical at 313/240, 182/22, 34/2, 15/30), and `stderr.log` stays
+**1,085** lines with an md5 identical to HEAD — no diagnostic appears or disappears. Two launches of this tree write
+byte-identical crates (tree md5 `ce8e4651f5188a32b246bfd852bbc9d5` twice), so the D-DET guarantee survives a print
+site that mutates a cache.
+
+Still open, with measurements:
+
+- An interface's (or enum's) `static final` constant prints **nothing** and reports **nothing**: `interface I {
+static final int C = 5; }` → `trait I {}`. `RustRender` never renders those items, so the constant is
+simply absent — `Coverage.md` already says "enum / interface static fields are still dropped by `RustRender`",
+and now the same silence applies to a body that would have read it.
+- A static named after a Rust keyword prints unescaped on **both** sides: the corpus's only one is
+`node_finder_visitor.rs`'s `static fn: java::util::function::BiFunction;` with references
+`crate::…::node_finder_visitor::fn.apply(n, arg)` — self-consistent, invalid Rust; `escapeKeyword` is not
+applied to `StaticInfo.toString()`'s name. Neither the const nor the global shape escapes it.
+- A static whose only write is in a `static { … }` block still declares the uninitializable `static F: &[i32];`
+(a Rust `static` needs a value); the block's write is now `crate::F = …` in the comment, so the comment at
+least reads correctly.
+
+Also worth knowing: `base: <superclass>` is added for a superclass that has **only** statics (pinned by
+`InheritanceTest.canComposeABaseFieldForASuperclassWithoutFields`), so a `base` field is not evidence that the
+superclass holds instance state.
 

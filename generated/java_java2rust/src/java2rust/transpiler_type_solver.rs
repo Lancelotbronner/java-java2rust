@@ -35,7 +35,7 @@ impl TranspilerTypeSolver {
 	pub fn try_to_solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
 		let result: SymbolReference<ResolvedReferenceTypeDeclaration> = self.types.get(name);
 		if result == null {
-			return self.UNSOLVED;
+			return crate::java2rust::transpiler_type_solver::UNSOLVED;
 		}
 		return result;
 	}

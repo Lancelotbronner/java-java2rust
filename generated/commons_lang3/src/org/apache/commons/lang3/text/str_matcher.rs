@@ -28,7 +28,7 @@ impl StrMatcher {
 	/// @return a new matcher for the given char[].
 	pub fn char_set_matcher(chars: &[u16]) -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		if ArrayUtils::is_empty(chars) {
-			return self.NONE_MATCHER;
+			return crate::org::apache::commons::lang3::text::str_matcher::NONE_MATCHER;
 		}
 		if chars.length == 1 {
 			return CharMatcher::new(chars[0]);
@@ -41,7 +41,7 @@ impl StrMatcher {
 	/// @return a new Matcher for the given characters.
 	pub fn char_set_matcher(chars: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		if StringUtils::is_empty(chars) {
-			return self.NONE_MATCHER;
+			return crate::org::apache::commons::lang3::text::str_matcher::NONE_MATCHER;
 		}
 		if chars.length() == 1 {
 			return CharMatcher::new(&chars.charAt(0));
@@ -52,44 +52,44 @@ impl StrMatcher {
 	/// Gets the matcher for the comma character.
 	/// @return the matcher for a comma.
 	pub fn comma_matcher() -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
-		return self.COMMA_MATCHER;
+		return crate::org::apache::commons::lang3::text::str_matcher::COMMA_MATCHER;
 	}
 
 	/// Gets the matcher for the double quote character.
 	/// @return the matcher for a double quote.
 	pub fn double_quote_matcher() -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
-		return self.DOUBLE_QUOTE_MATCHER;
+		return crate::org::apache::commons::lang3::text::str_matcher::DOUBLE_QUOTE_MATCHER;
 	}
 
 	/// Gets the matcher for no characters.
 	/// @return the matcher that matches nothing.
 	pub fn none_matcher() -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
-		return self.NONE_MATCHER;
+		return crate::org::apache::commons::lang3::text::str_matcher::NONE_MATCHER;
 	}
 
 	/// Gets the matcher for the single or double quote character.
 	/// @return the matcher for a single or double quote.
 	pub fn quote_matcher() -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
-		return self.QUOTE_MATCHER;
+		return crate::org::apache::commons::lang3::text::str_matcher::QUOTE_MATCHER;
 	}
 
 	/// Gets the matcher for the single quote character.
 	/// @return the matcher for a single quote.
 	pub fn single_quote_matcher() -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
-		return self.SINGLE_QUOTE_MATCHER;
+		return crate::org::apache::commons::lang3::text::str_matcher::SINGLE_QUOTE_MATCHER;
 	}
 
 	/// Gets the matcher for the space character.
 	/// @return the matcher for a space.
 	pub fn space_matcher() -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
-		return self.SPACE_MATCHER;
+		return crate::org::apache::commons::lang3::text::str_matcher::SPACE_MATCHER;
 	}
 
 	/// Gets the matcher for the same characters as StringTokenizer,
 	/// namely space, tab, newline and form-feed.
 	/// @return the split matcher.
 	pub fn split_matcher() -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
-		return self.SPLIT_MATCHER;
+		return crate::org::apache::commons::lang3::text::str_matcher::SPLIT_MATCHER;
 	}
 
 	/// Creates a matcher for a string.
@@ -97,7 +97,7 @@ impl StrMatcher {
 	/// @return a new Matcher for the given String.
 	pub fn string_matcher(str: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
 		if StringUtils::is_empty(str) {
-			return self.NONE_MATCHER;
+			return crate::org::apache::commons::lang3::text::str_matcher::NONE_MATCHER;
 		}
 		return StringMatcher::new(str);
 	}
@@ -105,13 +105,13 @@ impl StrMatcher {
 	/// Gets the matcher for the tab character.
 	/// @return the matcher for a tab.
 	pub fn tab_matcher() -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
-		return self.TAB_MATCHER;
+		return crate::org::apache::commons::lang3::text::str_matcher::TAB_MATCHER;
 	}
 
 	/// Gets the matcher to String trim() whitespace characters.
 	/// @return the trim matcher.
 	pub fn trim_matcher() -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
-		return self.TRIM_MATCHER;
+		return crate::org::apache::commons::lang3::text::str_matcher::TRIM_MATCHER;
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {

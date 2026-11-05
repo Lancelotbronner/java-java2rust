@@ -190,7 +190,7 @@ impl JavaToken {
 
 	/// Used by the parser while constructing nodes. No tokens should be invalid when the parser is done.
 	pub fn invalid(&self) -> bool {
-		return self == self.INVALID;
+		return self == crate::com::github::javaparser::java_token::INVALID;
 	}
 
 	pub fn get_category(&self) -> Category {

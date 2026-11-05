@@ -804,7 +804,7 @@ impl ReflectionToStringBuilder {
 	/// @return A new array of Strings.
 	fn to_no_null_string_array(collection: &java::util::Collection) -> &[java::lang::String] {
 		if collection == null {
-			return crate::org::apache::commons::lang3::array_utils::ArrayUtils::EMPTY_STRING_ARRAY;
+			return crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY;
 		}
 		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(&collection.toArray());
 	}

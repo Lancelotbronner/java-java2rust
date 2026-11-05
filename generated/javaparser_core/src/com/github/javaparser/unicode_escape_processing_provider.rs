@@ -64,7 +64,7 @@ impl UnicodeEscapeProcessingProvider {
 			if ch < 0 {
 				if pos == offset {
 					// Nothing read yet, this is the end of the stream.
-					return self.EOF;
+					return crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::EOF;
 				}
 				break;
 			}
@@ -83,8 +83,8 @@ impl UnicodeEscapeProcessingProvider {
 	fn next_output_char(&mut self) -> i32 {
 		let next: i32 = self.next_input_char();
 		match next {
-			self.EOF => self.EOF,
-			self.BACKSLASH => {
+			crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::EOF => crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::EOF,
+			crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::BACKSLASH => {
 				if self._backslashSeen {
 					return self.clear_back_slash_seen(next);
 				}
@@ -103,11 +103,11 @@ impl UnicodeEscapeProcessingProvider {
 		self._backslashSeen = true;
 		let next: i32 = self.next_input_char();
 		match next {
-			self.EOF => self.BACKSLASH,
+			crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::EOF => crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::BACKSLASH,
 			'u' => self.unicode_start_seen(),
 			_ => {
 				self.push_back(next);
-				return self.BACKSLASH;
+				return crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::BACKSLASH;
 			}
 		}
 	}
@@ -117,9 +117,9 @@ impl UnicodeEscapeProcessingProvider {
 		while true {
 			let next: i32 = self.next_input_char();
 			match next {
-				self.EOF => {
+				crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::EOF => {
 					self.push_back_us(u_cnt);
-					return self.BACKSLASH;
+					return crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::BACKSLASH;
 				},
 				'u' => {
 					u_cnt += 1;
@@ -135,7 +135,7 @@ impl UnicodeEscapeProcessingProvider {
 		if digit3 < 0 {
 			self.push_back(next3);
 			self.push_back_us(u_cnt);
-			return self.BACKSLASH;
+			return crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::BACKSLASH;
 		}
 		let next2: i32 = self.next_input_char();
 		let digit2: i32 = crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::digit(next2);
@@ -143,7 +143,7 @@ impl UnicodeEscapeProcessingProvider {
 			self.push_back(next2);
 			self.push_back(next3);
 			self.push_back_us(u_cnt);
-			return self.BACKSLASH;
+			return crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::BACKSLASH;
 		}
 		let next1: i32 = self.next_input_char();
 		let digit1: i32 = crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::digit(next1);
@@ -152,7 +152,7 @@ impl UnicodeEscapeProcessingProvider {
 			self.push_back(next2);
 			self.push_back(next3);
 			self.push_back_us(u_cnt);
-			return self.BACKSLASH;
+			return crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::BACKSLASH;
 		}
 		let next0: i32 = self.next_input_char();
 		let digit0: i32 = crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::digit(next0);
@@ -162,7 +162,7 @@ impl UnicodeEscapeProcessingProvider {
 			self.push_back(next2);
 			self.push_back(next3);
 			self.push_back_us(u_cnt);
-			return self.BACKSLASH;
+			return crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::BACKSLASH;
 		}
 		let ch: i32 = digit3 << 12 | digit2 << 8 | digit1 << 4 | digit0;
 		return self.clear_back_slash_seen(ch);
@@ -200,7 +200,7 @@ impl UnicodeEscapeProcessingProvider {
 		while self.is_buffer_empty() {
 			let direct: i32 = self.fill_buffer();
 			if direct < 0 {
-				return self.EOF;
+				return crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::EOF;
 			}
 		}
 		return self._data[{ let _pos_ = self._pos; self._pos += 1; _pos_ }];
@@ -442,13 +442,13 @@ impl LineCounter {
 	/// Analyzes the given character for line feed.
 	pub fn process(&mut self, ch: i32) -> i32 {
 		match ch {
-			EOF => {
+			crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::EOF => {
 			},
-			CR => {
+			crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::CR => {
 				self.inc_line();
 				self._crSeen = true;
 			},
-			LF => {
+			crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider::LF => {
 				// CR LF does only count as a single line terminator.
 				if self._crSeen {
 					self._crSeen = false;

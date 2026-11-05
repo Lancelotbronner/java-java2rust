@@ -22,12 +22,12 @@ pub struct JavassistAnnotationMemberDeclaration {
 
 impl JavassistAnnotationMemberDeclaration {
 	// init {  // Rust has no static initializer
-	// 	self.member_value_as_exression_converter.put(java::lang::class_of::<BooleanMemberValue>(), |member_value| BooleanLiteralExpr::new(&java::lang::class_of::<BooleanMemberValue>().cast(member_value).get_value()));
-	// 	self.member_value_as_exression_converter.put(java::lang::class_of::<CharMemberValue>(), |member_value| CharLiteralExpr::new(&java::lang::class_of::<CharMemberValue>().cast(member_value).get_value()));
-	// 	self.member_value_as_exression_converter.put(java::lang::class_of::<DoubleMemberValue>(), |member_value| DoubleLiteralExpr::new(&java::lang::class_of::<DoubleMemberValue>().cast(member_value).get_value()));
-	// 	self.member_value_as_exression_converter.put(java::lang::class_of::<IntegerMemberValue>(), |member_value| IntegerLiteralExpr::new(&java::lang::class_of::<IntegerMemberValue>().cast(member_value).get_value()));
-	// 	self.member_value_as_exression_converter.put(java::lang::class_of::<LongMemberValue>(), |member_value| LongLiteralExpr::new(&java::lang::class_of::<LongMemberValue>().cast(member_value).get_value()));
-	// 	self.member_value_as_exression_converter.put(java::lang::class_of::<StringMemberValue>(), |member_value| StringLiteralExpr::new(&java::lang::class_of::<StringMemberValue>().cast(member_value).get_value()));
+	// 	crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_annotation_member_declaration::memberValueAsExressionConverter.put(java::lang::class_of::<BooleanMemberValue>(), |member_value| BooleanLiteralExpr::new(&java::lang::class_of::<BooleanMemberValue>().cast(member_value).get_value()));
+	// 	crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_annotation_member_declaration::memberValueAsExressionConverter.put(java::lang::class_of::<CharMemberValue>(), |member_value| CharLiteralExpr::new(&java::lang::class_of::<CharMemberValue>().cast(member_value).get_value()));
+	// 	crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_annotation_member_declaration::memberValueAsExressionConverter.put(java::lang::class_of::<DoubleMemberValue>(), |member_value| DoubleLiteralExpr::new(&java::lang::class_of::<DoubleMemberValue>().cast(member_value).get_value()));
+	// 	crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_annotation_member_declaration::memberValueAsExressionConverter.put(java::lang::class_of::<IntegerMemberValue>(), |member_value| IntegerLiteralExpr::new(&java::lang::class_of::<IntegerMemberValue>().cast(member_value).get_value()));
+	// 	crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_annotation_member_declaration::memberValueAsExressionConverter.put(java::lang::class_of::<LongMemberValue>(), |member_value| LongLiteralExpr::new(&java::lang::class_of::<LongMemberValue>().cast(member_value).get_value()));
+	// 	crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_annotation_member_declaration::memberValueAsExressionConverter.put(java::lang::class_of::<StringMemberValue>(), |member_value| StringLiteralExpr::new(&java::lang::class_of::<StringMemberValue>().cast(member_value).get_value()));
 	// }
 
 	pub fn get_default_value(&self) -> javaparser_core::com::github::javaparser::ast::expr::expression::Expression {
@@ -36,7 +36,7 @@ impl JavassistAnnotationMemberDeclaration {
 			unimplemented!();
 		}
 		let member_value: MemberValue = default_attribute.get_default_value();
-		let r#fn: Function<MemberValue, ? extends Expression> = self.member_value_as_exression_converter.get(&member_value.get_class());
+		let r#fn: Function<MemberValue, ? extends Expression> = crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_annotation_member_declaration::memberValueAsExressionConverter.get(&member_value.get_class());
 		if r#fn == null {
 			return Err(UnsupportedOperationException::new(&String::format("Obtaining the type of the annotation member %s is not supported yet.", &self.annotation_member.get_name())));
 		}

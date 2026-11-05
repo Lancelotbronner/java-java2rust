@@ -80,7 +80,7 @@ impl FastDateParser {
 		/* final */ let values: Map = HashMap::new();
 		/* final */ let actual_locale: Locale = LocaleUtils::to_locale(locale);
 		/* final */ let display_names: Map = calendar.getDisplayNames(field, Calendar::ALL_STYLES, actual_locale);
-		/* final */ let sorted: TreeSet = TreeSet::new(self.LONGER_FIRST_LOWERCASE);
+		/* final */ let sorted: TreeSet = TreeSet::new(crate::org::apache::commons::lang3::time::fast_date_parser::LONGER_FIRST_LOWERCASE);
 		display_names.forEach(|k, v| {
 			/* final */ let key_lc: String = k.toLowerCase(actual_locale);
 			if sorted.add(key_lc) {
@@ -93,18 +93,18 @@ impl FastDateParser {
 
 	/// Clears the cache.
 	fn clear() {
-		Stream::of(self.CACHES).filter(Objects::nonNull).forEach(ConcurrentMap::clear);
+		Stream::of(crate::org::apache::commons::lang3::time::fast_date_parser::CACHES).filter(Objects::nonNull).forEach(ConcurrentMap::clear);
 	}
 
 	/// Gets a cache of Strategies for a particular field
 	/// @param field The Calendar field
 	/// @return a cache of Locale to Strategy
 	fn get_cache(mut field: i32) -> java::util::concurrent::ConcurrentMap {
-		synchronized (self.CACHES) {
-			if self.CACHES[field] == null {
-				self.CACHES[field] = ConcurrentHashMap::new(3);
+		synchronized (crate::org::apache::commons::lang3::time::fast_date_parser::CACHES) {
+			if crate::org::apache::commons::lang3::time::fast_date_parser::CACHES[field] == null {
+				crate::org::apache::commons::lang3::time::fast_date_parser::CACHES[field] = ConcurrentHashMap::new(3);
 			}
-			return self.CACHES[field];
+			return crate::org::apache::commons::lang3::time::fast_date_parser::CACHES[field];
 		}
 	}
 
@@ -169,7 +169,7 @@ impl FastDateParser {
 		if century_start != null {
 			defining_calendar.setTime(century_start);
 			century_start_year = defining_calendar.get(Calendar::YEAR);
-		} else if self_.locale.equals(self_.JAPANESE_IMPERIAL) {
+		} else if self_.locale.equals(crate::org::apache::commons::lang3::time::fast_date_parser::JAPANESE_IMPERIAL) {
 			century_start_year = 0;
 		} else {
 			// from 80 years ago to 20 years from now
@@ -235,36 +235,36 @@ impl FastDateParser {
 	/// @return The Strategy that will handle parsing for the field
 	fn get_strategy(&self, f: u16, width: i32, defining_calendar: &java::util::Calendar) -> crate::org::apache::commons::lang3::time::fast_date_parser::Strategy {
 		match f {
-			'D' => self.DAY_OF_YEAR_STRATEGY,
+			'D' => crate::org::apache::commons::lang3::time::fast_date_parser::DAY_OF_YEAR_STRATEGY,
 			'E' => self.get_locale_specific_strategy(Calendar::DAY_OF_WEEK, defining_calendar),
-			'F' => self.DAY_OF_WEEK_IN_MONTH_STRATEGY,
+			'F' => crate::org::apache::commons::lang3::time::fast_date_parser::DAY_OF_WEEK_IN_MONTH_STRATEGY,
 			'G' => self.get_locale_specific_strategy(Calendar::ERA, defining_calendar),
 			// Hour in day (0-23)
-			'H' => self.HOUR_OF_DAY_STRATEGY,
+			'H' => crate::org::apache::commons::lang3::time::fast_date_parser::HOUR_OF_DAY_STRATEGY,
 			// Hour in am/pm (0-11)
-			'K' => self.HOUR_STRATEGY,
+			'K' => crate::org::apache::commons::lang3::time::fast_date_parser::HOUR_STRATEGY,
 			'M' => {
 			},
-			'L' => if width >= 3 { self.get_locale_specific_strategy(Calendar::MONTH, defining_calendar) } else { self.NUMBER_MONTH_STRATEGY },
-			'S' => self.MILLISECOND_STRATEGY,
-			'W' => self.WEEK_OF_MONTH_STRATEGY,
+			'L' => if width >= 3 { self.get_locale_specific_strategy(Calendar::MONTH, defining_calendar) } else { crate::org::apache::commons::lang3::time::fast_date_parser::NUMBER_MONTH_STRATEGY },
+			'S' => crate::org::apache::commons::lang3::time::fast_date_parser::MILLISECOND_STRATEGY,
+			'W' => crate::org::apache::commons::lang3::time::fast_date_parser::WEEK_OF_MONTH_STRATEGY,
 			'a' => self.get_locale_specific_strategy(Calendar::AM_PM, defining_calendar),
-			'd' => self.DAY_OF_MONTH_STRATEGY,
+			'd' => crate::org::apache::commons::lang3::time::fast_date_parser::DAY_OF_MONTH_STRATEGY,
 			// Hour in am/pm (1-12), i.e. midday/midnight is 12, not 0
-			'h' => self.HOUR12_STRATEGY,
+			'h' => crate::org::apache::commons::lang3::time::fast_date_parser::HOUR12_STRATEGY,
 			// Hour in day (1-24), i.e. midnight is 24, not 0
-			'k' => self.HOUR24_OF_DAY_STRATEGY,
-			'm' => self.MINUTE_STRATEGY,
-			's' => self.SECOND_STRATEGY,
-			'u' => self.DAY_OF_WEEK_STRATEGY,
-			'w' => self.WEEK_OF_YEAR_STRATEGY,
+			'k' => crate::org::apache::commons::lang3::time::fast_date_parser::HOUR24_OF_DAY_STRATEGY,
+			'm' => crate::org::apache::commons::lang3::time::fast_date_parser::MINUTE_STRATEGY,
+			's' => crate::org::apache::commons::lang3::time::fast_date_parser::SECOND_STRATEGY,
+			'u' => crate::org::apache::commons::lang3::time::fast_date_parser::DAY_OF_WEEK_STRATEGY,
+			'w' => crate::org::apache::commons::lang3::time::fast_date_parser::WEEK_OF_YEAR_STRATEGY,
 			'y' => {
 			},
-			'Y' => if width > 2 { self.LITERAL_YEAR_STRATEGY } else { self.ABBREVIATED_YEAR_STRATEGY },
+			'Y' => if width > 2 { crate::org::apache::commons::lang3::time::fast_date_parser::LITERAL_YEAR_STRATEGY } else { crate::org::apache::commons::lang3::time::fast_date_parser::ABBREVIATED_YEAR_STRATEGY },
 			'X' => ISO8601TimeZoneStrategy::get_strategy(width)?,
 			'Z' => {
 				if width == 2 {
-					return crate::org::apache::commons::lang3::time::fast_date_parser::ISO8601TimeZoneStrategy::ISO_8601_3_STRATEGY;
+					return crate::org::apache::commons::lang3::time::fast_date_parser::ISO_8601_3_STRATEGY;
 				}
 			},
 			// falls-through
@@ -314,7 +314,7 @@ impl FastDateParser {
 		/* final */ let date: Date = self.parse(source, pp);
 		if date == null {
 			// Add a note regarding supported date range
-			if self.locale.equals(self.JAPANESE_IMPERIAL) {
+			if self.locale.equals(crate::org::apache::commons::lang3::time::fast_date_parser::JAPANESE_IMPERIAL) {
 				return Err(ParseException::new("(The " + self.locale + " locale does not support dates before 1868 AD)\nUnparseable date: \"" + source, &pp.getErrorIndex()));
 			}
 			return Err(ParseException::new("Unparseable date: " + source, &pp.getErrorIndex()));
@@ -547,9 +547,9 @@ impl ISO8601TimeZoneStrategy {
 	/// will be thrown.
 	fn get_strategy(token_len: i32) -> crate::org::apache::commons::lang3::time::fast_date_parser::Strategy {
 		match token_len {
-			1 => self.ISO_8601_1_STRATEGY,
-			2 => self.ISO_8601_2_STRATEGY,
-			3 => self.ISO_8601_3_STRATEGY,
+			1 => crate::org::apache::commons::lang3::time::fast_date_parser::ISO_8601_1_STRATEGY,
+			2 => crate::org::apache::commons::lang3::time::fast_date_parser::ISO_8601_2_STRATEGY,
+			3 => crate::org::apache::commons::lang3::time::fast_date_parser::ISO_8601_3_STRATEGY,
 			_ => {
 				return Err(IllegalArgumentException::new("invalid number of X"));
 			}
@@ -838,14 +838,14 @@ impl TimeZoneStrategy {
 
 		self_.locale = LocaleUtils::to_locale(locale);
 		/* final */ let sb: StringBuilder = StringBuilder::new();
-		sb.append("((?iu)" + self_.RFC_822_TIME_ZONE + "|" + self_.GMT_OPTION);
-		/* final */ let sorted: Set = TreeSet::new(LONGER_FIRST_LOWERCASE);
+		sb.append("((?iu)" + crate::org::apache::commons::lang3::time::fast_date_parser::TimeZoneStrategy::RFC_822_TIME_ZONE + "|" + crate::org::apache::commons::lang3::time::fast_date_parser::TimeZoneStrategy::GMT_OPTION);
+		/* final */ let sorted: Set = TreeSet::new(crate::org::apache::commons::lang3::time::fast_date_parser::LONGER_FIRST_LOWERCASE);
 		// Order is undefined.
 		// TODO Use of getZoneStrings() is discouraged per its Javadoc.
 		/* final */ let zones: [[String; _]; _] = DateFormatSymbols::getInstance(locale).getZoneStrings();
 		for /* final */ zone_names in zones {
 			// offset 0 is the time zone ID and is not localized
-			/* final */ let tz_id: String = zone_names[self_.ID];
+			/* final */ let tz_id: String = zone_names[crate::org::apache::commons::lang3::time::fast_date_parser::TimeZoneStrategy::ID];
 			if crate::org::apache::commons::lang3::time::fast_date_parser::TimeZoneStrategy::skip_time_zone(tz_id) {
 				continue;
 			}
