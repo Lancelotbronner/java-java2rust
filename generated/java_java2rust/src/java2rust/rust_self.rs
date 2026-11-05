@@ -2,7 +2,11 @@
 use java::util::function::Supplier;
 
 #[derive(Debug, Hash, Eq, PartialEq)]
-pub struct RustSelf;
+pub struct RustSelf {
+	template: java::lang::String,
+	is_mut: bool,
+	r#mut: java::util::function::Supplier,
+}
 
 impl RustSelf {
 	pub fn to_string(&self) -> java::lang::String {

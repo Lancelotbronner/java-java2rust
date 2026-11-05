@@ -465,6 +465,12 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		// so `TypeMapper.describeViaId` reports "Unknown identifier" instead of the path.
 		transpiler.registry.register(item);
 
+		// The header components are the record's fields: nothing in the body declares them,
+		// so they join `fields` here — components first, then any body declaration (javac rejects
+		// an instance field in a record body: "consider replacing field with record component").
+		for (Parameter component : n.getParameters())
+			item.fields.add(new ComponentFieldInfo(component));
+
 		items.push(item);
 		super.visit(n, arg);
 		items.pop();

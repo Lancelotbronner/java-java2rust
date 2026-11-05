@@ -20,7 +20,10 @@ public class PatternSwitchTest {
 				}
 				""", """
 				#[derive(Debug, Hash, Eq, PartialEq)]
-				pub struct Pair;
+				pub struct Pair {
+					a: i32,
+					b: i32,
+				}
 				
 				pub struct A;
 				
@@ -113,7 +116,10 @@ public class PatternSwitchTest {
 				}
 				""", """
 				#[derive(Debug, Hash, Eq, PartialEq)]
-				pub struct Pair;
+				pub struct Pair {
+					a: i32,
+					b: i32,
+				}
 
 				pub struct A;
 

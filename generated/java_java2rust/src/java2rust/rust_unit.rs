@@ -20,7 +20,7 @@ pub struct RustUnit {
 }
 
 impl RustUnit {
-	pub fn new(jar: &crate::java2rust::rust_jar::RustJar, pkg: &crate::java2rust::rust_package::RustPackage, path: &java::nio::file::Path) /* thrown(java.lang.AssertionError | java.io.IOException) */ -> crate::java2rust::rust_unit::RustUnit {
+	pub fn new(jar: &crate::java2rust::rust_jar::RustJar, pkg: &crate::java2rust::rust_package::RustPackage, path: &java::nio::file::Path) /* thrown(java.io.IOException | java.lang.AssertionError) */ -> crate::java2rust::rust_unit::RustUnit {
 		let mut self_ = RustUnit {
 			jar: null,
 			path: null,

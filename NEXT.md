@@ -1,33 +1,6 @@
 # Next Tasks
 
 
-## Bug: A record's components are never printed, so its members read fields that do not exist
-
-javaparser keeps a record's components in `RecordDeclaration.getParameters()` — measured `members=0 parameters=2` for
-`record P(int a, String b)`, the body staying in the inherited `members` list — and nothing in `src/` prints that list,
-so `public record Point(int x, int y) {}` is `pub struct Point;`. `ConstructorInfo.modeled()` already calls those
-components "the fields" for analysis, and now that a body prints (the fix the finding at the end records), its reads of them dangle:
-
-```rust
-pub struct P;
-
-impl P {
-	pub fn is_big(&self) -> bool {
-		return self.a > 10;
-	}
-}
-```
-
-rustc on that printout (`--edition 2024 --crate-type lib`): `error[E0609]: no field 'a' on type '&P'`. The corpus is
-the proof at scale — this repo's own six records, the four with members all printing such reads now: `type_mapper.rs`'s
-`self.registry` / `self.diagnostics`, `rust_self.rs:9` `return self.template;`, `rust_visibility.rs:18`
-`"pub(in %s) ".formatted(self.r#in)`, `test_parser.rs:209`'s `self.file, self.line, self.suite, self.name, self.ordinal`
-(`Test` and `Snippet` have empty bodies, so only their headers exist at all). A field list taken from `getParameters()`
-and rendered through `FieldInfo` like a class's would fix both sides at once; `RecordTest` pins the header-only form
-today because nothing else prints components. A `CompactConstructorDeclaration` (javaparser's node for `public P { }`)
-has no `DeclVisitor` visitor — measured, it prints nothing and reports nothing. stderr.log: no (no family moves; the
-marker count rose only because `TypeMapper`'s own `"/* Java */ %s"` statements print inside its record methods).
-
 ## Bug: A record's interfaces resolve to nothing, so no `impl <Trait> for <Record>` block prints
 
 `TypeInfo.analyzeRecord` reads `getAllInterfaces()` under the comment "Note: As records cannot implement interfaces this
@@ -615,5 +588,82 @@ Measured:
   and `:136` — this project's own `"/* Java */ %s".formatted(…)` statements printing inside `TypeMapper`'s newly rendered
   methods, not new unresolved sites.
 
-Still open, recorded rather than fixed: the two items at the top (components, record interfaces), then annotation type
-declarations (4 ids / 7 marker lines in `command_line.rs`), unchanged.
+Still open, recorded rather than fixed: the item at the top (a record's interfaces), then annotation type
+declarations (4 ids / 7 marker lines in `command_line.rs`), unchanged. The components item is resolved — see the
+finding at the end of this file.
+
+## Finding: a record's components were in `getParameters()`, never in the field list
+
+Resolved 2026-11-05, closing the first item (deleted here): one `ComponentFieldInfo` per `getParameters()` entry now
+joins `RustItem.fields` in `DeclVisitor.visit(RecordDeclaration)` (`src/java2rust/DeclVisitor.java:465`), before
+`super.visit(n, arg)` — so the components print first and any body declaration after them, and the renderer the previous
+finding fixed (`RustRender.renderRecord`, which already printed `fields` when non-empty) renders them.
+
+Probe `/tmp/probe_rec/src/a.java` (`Point` with a method and a static, `Box` with array components, `Holder` holding a
+`Point`, `Ctor` with a secondary constructor) prints, with 0 diagnostics:
+
+```rust
+#[derive(Debug, Hash, Eq, PartialEq)]
+pub struct Point {
+        x: i32,
+        label: java::lang::String,
+}
+
+impl Point {
+        pub fn describe(&self) -> java::lang::String {
+                return self.label + ":" + self.x;
+        }
+
+        pub fn zero() -> i32 {
+                return 0;
+        }
+}
+
+#[derive(Debug, Hash, Eq, PartialEq)]
+pub struct Box {
+        data: &[i32],
+        tail: &[java::lang::String],
+}
+```
+
+rustc (`--edition 2024 --crate-type lib`) on the primitives-only probe (`/tmp/probe_out2/probe_rec2/src/a.rs`:
+`record P(int a, boolean flag)`, two methods reading them): **exit 0, no output**. The same file in its pre-fix form
+(`pub struct P;` plus those two methods) gives **2** errors — `error[E0609]: no field `a` on type `&P`` at `return
+self.a * 2;`, the same for `self.flag`.
+
+`ComponentFieldInfo` stands in for the component the way `BaseFieldInfo` stands in for D7's composed half: a
+`VariableDeclarator(component.getType().clone(), name)` gives `FieldInfo.toString()` the printed name, while both
+`analyze` and `defaultValue` describe the **component's own** type node instead of the stand-in's — the stand-in is
+detached from the parsed unit, so `TypeMapper.describe`'s `resolve()` fails there. Proven by mutation: delete
+`ComponentFieldInfo.defaultValue` and the probe run gains 2 lines,
+
+```
+17:20: Couldn't describe type 'String': IllegalStateException: The node is not inserted in a CompilationUnit
+17:33: Couldn't describe type 'int': IllegalStateException: The node is not inserted in a CompilationUnit
+```
+
+both from the struct literal a record constructor builds (`Ctor { name: null, n: 0 }`), which is why `FieldInfo.javaDefault`
+went from `private` to package-private. Reading the component's node is also what lets a class-typed component print its
+D-JDK path, an array component print a slice, and a component named like a Rust keyword escape at the field site —
+`RustVisibility(String in)` prints `r#in: java::lang::String,`.
+
+Corpus (same 4 sources): `stderr.log` **1,453 → 1,459** lines, inside the 1,453-1,466 band, and a sorted `comm` of the
+two logs leaves only ambiguous-overload lines on either side (`several overloads match` 233 → 239), i.e. the recorded
+shuffle rather than new sites. `generated/` moves 17 files, plus the new `java2rust/component_field_info.rs`:
+`java2rust/mod.rs` 1/0 (`pub mod component_field_info;`), `cli/test_parser.rs` 19/3, `java2rust/rust_self.rs` 5/1,
+`rust_visibility.rs` 3/1, `type_mapper.rs` 4/1 — this project's six records gaining **19** component fields, so the reads
+that used to dangle now match fields: `rust_self.rs:13` `return self.template;`, `rust_visibility.rs:20`
+`"pub(in %s) ".formatted(self.r#in)`, `type_mapper.rs:33/61` `self.diagnostics` / `self.registry`,
+`test_parser.rs:225` `formatted(self.file, self.line, self.suite, self.name, self.ordinal)`. The other 12 moves are the
+recorded `thrown(A | B)` order and `?`-propagation noise.
+
+Tests: `RecordTest` gained `canPrintRecordComponentsAsFields` (a class-typed component, an array component, and the read
+of both from a body method — which printed `fn describe` without `pub`, that being measured too); 7 more `RecordTest`
+structs and 2 `PatternSwitchTest` ones (`Pair` → `a: i32, b: i32`) were re-pinned from measured
+`target/surefire-reports` output, every one of them a struct header that had gained its component lines. Suite **206 run,
+0 failures** (was 205), `cli.Main tests tests` **188 valid, 4 invalid** (was 187).
+
+Still open in the same construct: a `CompactConstructorDeclaration` (javaparser's node for `public P { }`) has no
+`DeclVisitor` visitor — measured again, it prints nothing and reports nothing — and a record implementing an interface
+still prints no `impl Big for P2` block, the item now at the top of this file.
+

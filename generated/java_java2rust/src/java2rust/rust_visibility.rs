@@ -1,7 +1,9 @@
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 
 #[derive(Debug, Hash, Eq, PartialEq)]
-pub struct RustVisibility;
+pub struct RustVisibility {
+	r#in: java::lang::String,
+}
 
 impl RustVisibility {
 	pub fn r#pub(is_public: bool) -> crate::java2rust::rust_visibility::RustVisibility {

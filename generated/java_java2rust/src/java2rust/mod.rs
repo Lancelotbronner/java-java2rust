@@ -10,6 +10,7 @@ pub mod rust_printer;
 pub mod java2_rust;
 pub mod rust_visibility;
 pub mod static_info;
+pub mod component_field_info;
 pub mod transpiler_type_solver;
 pub mod name_registry;
 pub mod rust_unit;

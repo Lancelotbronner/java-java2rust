@@ -48,6 +48,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after a record registers its item (2026-11-05, 4 sources) | 1462 | 1462 |
 | after a partly parsed unit keeps its solver (2026-11-05, 4 sources) | 1456 | 1456 |
 | after a record body renders its members (2026-11-05, 4 sources) | 1453 | 1453 |
+| after a record prints its components as fields (2026-11-05, 4 sources) | 1459 | 1459 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
@@ -161,10 +162,10 @@ most frequent "lines" in the old log.
 > is recorded in the counts table above; the categories below are what the log holds now.
 | lines | message | shape / root cause | status |
 |---|---|---|---|
-| 406 | `Cannot resolve this call of '<name>' (N argument(s)): '<name>' is unknown to the symbol solver: nothing of that name is in scope here` | an unqualified method name the solver cannot bind — javaparser's own sources and its adapters' helpers | open |
+| 404 | `Cannot resolve this call of '<name>' (N argument(s)): '<name>' is unknown to the symbol solver: nothing of that name is in scope here` | an unqualified method name the solver cannot bind — javaparser's own sources and its adapters' helpers | open |
 | 238 | `Cannot resolve this call of …: the solver reached <Kind>, which it cannot use here` | javaparser's context classes throw with only a class/declaration name in the message slot (quick win 10); 237 of the 238 are the same `JavaParserAnnotationDeclaration` | open, one root cause |
-| 236 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open (242 at the previous snapshot — the drift band) |
-| 91 | `Cannot resolve this call of …: the symbol solver gave up: We are unable to find the method declaration corresponding to …` | the same overload gap, with `.class` literals: `findAncestor(ClassOrInterfaceDeclaration.class)` | open |
+| 239 | `Cannot resolve this call of …: several overloads match — <candidates>` | `MethodAmbiguityException`: no most-applicable overload (lambdas, `.class` arguments, diamond calls) | open (233 at the previous snapshot, 236 / 242 before that — the drift band; the whole `Cannot resolve this call of` family is 1,001 → 1,007 lines across the record-component fix, all of the +6 in this sub-family) |
+| 92 | `Cannot resolve this call of …: the symbol solver gave up: We are unable to find the method declaration corresponding to …` | the same overload gap, with `.class` literals: `findAncestor(ClassOrInterfaceDeclaration.class)` | open |
 | 158 | `Cannot resolve this name / field access / call …: the resolution recursed until the stack ran out` (81 + 71 + 6) | the `StackOverflowError` family — see the Recursion section | open |
 | 70 | `'<name>' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover` | anonymous-class bodies (`picocli`'s `render(Help help)`): `FunctionInfo.params()` is one stack, not a per-nested-declaration stack — the TODO in `RustVisitor.visit(NameExpr)` | open |
 | 44 | `Cannot resolve this type '<name>'…` (39 unknown + 5 `which looks like a variable or a type parameter rather than a type`) | see the lowercase section; the 102 method-reference qualifiers are gone (quick win 9). The current 1,463-line log measures 56: the 12 new lines are one static block's body in `JavassistAnnotationMemberDeclaration#init`, whose `BooleanMemberValue`/`CharMemberValue`/… names are resolved for the first time now that the block's statements are analysed | open |
@@ -229,11 +230,14 @@ Two follow-ups stay open:
   (an empty field list now closes the header with `;` and rendering continues). Measured with HEAD's renderer restored:
   `RecordTest` **7 run, 4 failures → 0**; the suite 205/205; `stderr.log` **1,453** lines (in the 1,453-1,466 band);
   `generated/` 6 files, with `rust_self.rs`/`type_mapper.rs`/`test_parser.rs` — records of this project — printing their
-  body members for the first time. Still open in the same construct: the header **components** never print as fields
-  (`self.a` in a body reads a field the struct does not have) and a record that implements an interface prints no
+  body members for the first time. The header **components** now print as fields too (resolved 2026-11-05):
+  `DeclVisitor.visit(RecordDeclaration)` adds one `ComponentFieldInfo` per `getParameters()` entry to `RustItem.fields`,
+  so those `self.a` reads match a printed field (`RustVisibility`'s `String in` → `r#in: java::lang::String,`) and
+  `stderr.log` moves 1,453 → 1,459 — every one-sided line in the ambiguous-overload drift family, no new site. One gap
+  stays in the same construct: a record that implements an interface prints no
   `impl <Interface> for <Record>` block — `canConvertRecordImplementsToRust` passes with that block absent — because
   javaparser's `JavaParserRecordDeclaration.getAllInterfaces()` is `return null;` while its neighbour `getInterfaces()`
-  really walks `getImplementedTypes()` (both are NEXT.md tasks).
+  really walks `getImplementedTypes()` (the item at the top of `NEXT.md`).
 
 ### A file javaparser cannot fully parse — 0 on the current corpus (resolved 2026-11-05)
 

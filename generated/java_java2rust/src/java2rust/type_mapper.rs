@@ -8,7 +8,10 @@ use javaparser_core::com::github::javaparser::resolution::types::resolved_type::
 use java::util::function::Supplier;
 
 #[derive(Debug, Hash, Eq, PartialEq)]
-pub struct TypeMapper;
+pub struct TypeMapper {
+	registry: crate::java2rust::name_registry::NameRegistry,
+	diagnostics: crate::java2rust::diagnostics::Diagnostics,
+}
 
 impl TypeMapper {
 	pub fn describe(&self, r#type: &javaparser_core::com::github::javaparser::ast::r#type::r#type::Type) -> java::lang::String {

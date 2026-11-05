@@ -9,7 +9,44 @@ public class RecordTest {
 			""";
 		String expected = """
 			#[derive(Debug, Hash, Eq, PartialEq)]
-			pub struct Point;
+			pub struct Point {
+				x: i32,
+				y: i32,
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	// The header components ARE the record's fields — javaparser keeps them in
+	// RecordDeclaration#getParameters, where the body's declarations do not reach — so a
+	// component read by a body method needs a struct field, and a component of a class or
+	// array type prints through the same tables a field's type does.
+	@Test
+	public void canPrintRecordComponentsAsFields() {
+		String java = """
+			record Point(int x, String label) {
+				String describe() { return label + ":" + x; }
+			}
+			record Box(int[] data, String[] tail) {}
+			""";
+		String expected = """
+			#[derive(Debug, Hash, Eq, PartialEq)]
+			struct Point {
+				x: i32,
+				label: java::lang::String,
+			}
+
+			impl Point {
+				fn describe(&self) -> java::lang::String {
+					return self.label + ":" + self.x;
+				}
+			}
+
+			#[derive(Debug, Hash, Eq, PartialEq)]
+			struct Box {
+				data: &[i32],
+				tail: &[java::lang::String],
+			}
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
@@ -17,7 +54,7 @@ public class RecordTest {
 	// A record body declares ordinary members: they are visited, analyzed and printed in the
 	// record's impl block exactly like a class's — the render used to stop at the struct header
 	// whenever it had no instance fields. The compact constructor in the snippet is still skipped
-	// (no DeclVisitor) and the component fields are a separate open item, hence self.a here.
+	// (no DeclVisitor); the header components print as the struct's fields.
 	@Test
 	public void canConvertRecordWithBodyToRust() {
 		Java2Rust.assertConversion(
@@ -31,7 +68,10 @@ public class RecordTest {
 				}
 				""", """
 				#[derive(Debug, Hash, Eq, PartialEq)]
-				pub struct P;
+				pub struct P {
+					a: i32,
+					b: java::lang::String,
+				}
 
 				impl P {
 					pub fn is_big(&self) -> bool {
@@ -71,7 +111,9 @@ public class RecordTest {
 				}
 
 				#[derive(Debug, Hash, Eq, PartialEq)]
-				pub struct P2;
+				pub struct P2 {
+					a: i32,
+				}
 
 				impl P2 {
 					pub fn big(&self) -> bool {
@@ -96,7 +138,10 @@ public class RecordTest {
 			""";
 		String expected = """
 			#[derive(Debug, Hash, Eq, PartialEq)]
-			struct Snippet;
+			struct Snippet {
+				text: java::lang::String,
+				line: i32,
+			}
 
 			struct Other {
 				snippet: crate::Snippet,
@@ -112,8 +157,8 @@ public class RecordTest {
 	}
 
 	// A record declared inside a class — a harness's own data records — is lifted to
-	// module level, so every use of it prints that module path. An empty body prints no more:
-	// like a field-less class, the record is a header-only struct.
+	// module level, so every use of it prints that module path. Its components are its
+	// fields, so the struct prints them even though its body is empty.
 	@Test
 	public void canPrintANestedRecordType() {
 		Java2Rust.assertConversion(
@@ -129,7 +174,10 @@ public class RecordTest {
 				}
 
 				#[derive(Debug, Hash, Eq, PartialEq)]
-				pub struct Where;""");
+				pub struct Where {
+					file: java::lang::String,
+					line: i32,
+				}""");
 	}
 
 	@Test
@@ -143,7 +191,9 @@ public class RecordTest {
 		""";
 		String expected = """
 		#[derive(Debug, Hash, Eq, PartialEq)]
-		pub struct P;
+		pub struct P {
+			a: i32,
+		}
 
 		impl P {
 			pub fn equals(&self, o: &java::lang::Object) -> bool {
@@ -175,7 +225,9 @@ public class RecordTest {
 		""";
 		String expected = """
 		#[derive(Debug, Hash, Eq, PartialEq)]
-		pub struct P;
+		pub struct P {
+			a: i32,
+		}
 
 		impl P {
 			pub const LIMIT: i32 = 7;

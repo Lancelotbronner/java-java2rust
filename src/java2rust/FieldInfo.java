@@ -47,7 +47,7 @@ public class FieldInfo {
 	}
 
 	/// Java's zero value for a field whose initializer cannot print.
-	private static String javaDefault(String rustType) {
+	static String javaDefault(String rustType) {
 		return switch (rustType) {
 			case "bool" -> "false";
 			case "i8", "i16", "u16", "i32", "i64", "f32", "f64" -> "0";

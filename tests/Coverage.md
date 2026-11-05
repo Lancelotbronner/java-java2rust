@@ -4,8 +4,39 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 205 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 206 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **206 run, 206 pass, 0 fail, 0 errors** — no regressions.
+A record's header components are its struct's fields. javaparser keeps them in `RecordDeclaration.getParameters()` —
+measured `members=0 parameters=2` for `record P(int a, String b)` — so `RustItem.fields` was always empty for a record:
+the header printed `pub struct P;` while the body printed `self.a`, and rustc reads that pair as 2 errors, `error[E0609]:
+no field `a` on type `&P`` (exit 1); with the components in the header the same file compiles clean (exit 0, no output).
+`DeclVisitor.visit(RecordDeclaration)` (`src/java2rust/DeclVisitor.java:465`) adds one `ComponentFieldInfo` per component
+to `item.fields` before `super.visit(n, arg)` — components first, then any body declaration, though javac rejects an
+instance field in a record body ("consider replacing field with record component"), so only that order is observable in
+legal input. The class is a `FieldInfo` over a stand-in `VariableDeclarator`, the device `BaseFieldInfo` uses for D7's
+composed half, and both its overrides are load-bearing: the stand-in's type node is detached from the parsed unit while
+`TypeMapper.describe` resolves, so `analyze` and `defaultValue` describe the **component's own** node — deleting
+`ComponentFieldInfo.defaultValue` puts 2 lines in the probe's log (`17:20: Couldn't describe type 'String':
+IllegalStateException: The node is not inserted in a CompilationUnit`, `'int'` at `17:33`), both from the struct literal
+a record constructor builds (`Ctor { name: null, n: 0 }`, and why `FieldInfo.javaDefault` went `private` → package-private).
+Describing the component's node is what lets a class-typed component print its D-JDK path (`label: java::lang::String`),
+an array component print a slice (`data: &[i32]`) and a keyword-named component escape at the field site (`RustVisibility`'s
+`String in` → `r#in: java::lang::String,`). Covered by the new `RecordTest.canPrintRecordComponentsAsFields` plus 9
+re-pinned struct headers — 7 in `RecordTest`, 2 in `PatternSwitchTest` (`Pair` → `a: i32, b: i32`) — every one from
+measured `target/surefire-reports` output. Corpus (same 4 sources): `stderr.log` **1,453 → 1,459** lines, inside the
+1,453-1,466 band, with a sorted `comm` leaving only ambiguous-overload lines on either side (`several overloads match`
+233 → 239) and no family appearing (`Couldn't describe type` stays 19); `generated/` moves 17 files plus the new
+`java2rust/component_field_info.rs`, of which `java2rust/mod.rs` 1/0 (`pub mod component_field_info;`), `cli/test_parser.rs`
+19/3, `java2rust/rust_self.rs` 5/1, `rust_visibility.rs` 3/1 and `type_mapper.rs` 4/1 are this project's six records
+gaining **19** component fields — so the reads that used to dangle now match fields (`rust_self.rs:13` `return
+self.template;`, `rust_visibility.rs:20` `"pub(in %s) ".formatted(self.r#in)`, `type_mapper.rs:33/61`
+`self.diagnostics`/`self.registry`, `test_parser.rs:225` `formatted(self.file, self.line, self.suite, self.name,
+self.ordinal)`); the other 12 moves are the recorded `thrown(A | B)` order and `?`-propagation noise. `cli.Main tests
+tests` **188 valid, 4 invalid** (the same 4 preview-FE snippets). A `CompactConstructorDeclaration` (`public P { }`)
+still has no `DeclVisitor` visitor — measured again, it prints nothing and reports nothing, no throw — and a record
+implementing an interface still prints no `impl Big for P2`, now the first item of `NEXT.md`.
+
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **205 run, 205 pass, 0 fail, 0 errors** — no regressions.
 A record body's members now render in the record's `impl` block. `RustRender.renderRecord` returned at the struct
 header whenever `item.fields` was empty — for a record that is **always**, javaparser keeps the header components in
@@ -25,7 +56,7 @@ band the parse-problem commit recorded (1,466 / 1,464 / 1,462 / 1,456). `generat
 24/23 (this fix transpiled), `rust_self.rs`/`type_mapper.rs`/`test_parser.rs` records printing their body members —
 in a corpus file that was the first visible proof of the fix — plus the usual 2/2 drift in `array_utils.rs` and
 `jar_type_solver.rs`. `impl Big for P2` still does not print: `canConvertRecordImplementsToRust` passes today with that
-block absent, which is the measurement keeping the gap open (with the components-as-fields gap; both are NEXT.md tasks).
+block absent, which is the measurement keeping that gap open; the components-as-fields gap it shared is resolved in the entry above, so the impl-for block is the only record item left in `NEXT.md`.
 
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **204 run, 204 pass, 0 fail, 0 errors** — no regressions.
 A source file javaparser cannot fully parse no longer takes the run down. javaparser attaches the configured symbol
@@ -246,7 +277,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | `LiteralTest.java` | 6 | numeric / boolean literals (int, double, boolean, char/byte/short/long), class literals (`X.class`, primitives, arrays) |
 | `GenericsTest.java` | 5 | generics bounds / wildcards, class type params, nested generics, JDK type arguments in source syntax, a bound the solver cannot resolve |
 | `PatternSwitchTest.java` | 6 | pattern-matching `switch`, guarded patterns, `instanceof` (plain and pattern), record patterns |
-| `RecordTest.java` | 6 | records (simple, explicit body, `implements`, custom `equals`/`hashCode`/`toString`), a record used as a field/parameter type, a record nested in a class |
+| `RecordTest.java` | 8 | records (simple, explicit body, `implements`, custom `equals`/`hashCode`/`toString`), header components as struct fields, body statics and `const`, a record used as a field/parameter type, a record nested in a class |
 | `AnnotationTest.java` | 2 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings`, `@Test` → `#[test]` |
 | `BlockTest.java` | 2 | block / scope statements |
 | `InnerClassTest.java` | 4 | inner / member classes, anonymous class expressions (incl. ctor args), nested type members printed by path |
@@ -383,6 +414,7 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 | Diagnostic paths relative to where the unit was read from (the `--sources` directory, or the `-sources.jar` name for a jar entry; the longest matching root wins) | — | `DiagnosticsTest`: diagnosticsNameAJarEntryRelativeToItsSourcesJar, diagnosticsPreferTheLongestMatchingRoot, diagnosticsPointAtTheOffendingNode, anUnresolvableStaticFieldTypeIsReportedNotFatal | Pass |
 | An unresolvable type printing the model's `/* Java */` marker — never javaparser's failure message — with a type parameter whose bound cannot resolve printing unbounded | — | `ClassTest`: canPrintAnUnresolvableTypeInASignature, `GenericsTest`: canPrintAnUnresolvableTypeParameterUnbounded, `InheritanceTest`: canPrintAnUnresolvableSupertraitFromItsSourceText, `DiagnosticsTest`: aFailedTypeLookupReportsItsReasonNotItsOwnText | Pass |
 | A record registered when declared — its type printing the module path its item prints from, nested or top level — and an id this run never declares keeping one `/* Java */ <path>` marker with no empty `/**/ | — | `RecordTest`: canPrintARecordUsedInSignatures, canPrintANestedRecordType, `DiagnosticsTest`: aRecordTypeInASignaturePrintsItsRegisteredPath | Pass |
+| A record's header components printed as its struct's fields (a class-typed component following D-JDK, an array component a slice, a keyword-named component escaped) | — | `RecordTest`: canPrintRecordComponentsAsFields, canConvertRecordToRust, canPrintARecordsBodyStaticsToRust, `PatternSwitchTest`: canConvertRecordPatternToRust | Pass |
 | Snippet extraction with source positions (the `tests` subcommand) | — | `TestParserTest`: followsLocalSnippetsToTheirOwnTextBlocks, inlineSnippetsCarryTextAndPosition | Pass |
 | Annotation `@Test` (→ `#[test]`, no `&self`) | — | `AnnotationTest`: testTestAnnotation | Pass |
 | `@Deprecated` / `@SafeVarargs` / `@SuppressWarnings` (dropped; varargs → `&[T]`) | 5 | `AnnotationTest`: canConvertMiscAnnotationsToRust | Pass |
@@ -588,4 +620,4 @@ tests/OptionalTest.java` prints `=== tests/OptionalTest.java:7 OptionalTest.canC
 > Ordered by likely value / likelihood of passing:
 
 1. `EnumTest` — enum constants with class bodies (the multiple-interfaces half of the earlier item is now covered).
-2. `RecordTest` — record with a compact constructor (custom-method half now covered; the compact-ctor path currently throws in the transpiler, so pin first).
+2. `RecordTest` — record with a compact constructor (`public P { }`): measured, it no longer throws — it prints nothing and reports nothing, having no `DeclVisitor` visitor — so a pin would freeze that gap rather than a behaviour.

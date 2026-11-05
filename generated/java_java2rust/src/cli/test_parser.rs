@@ -196,13 +196,29 @@ impl TestParser {
 }
 
 #[derive(Debug, Hash, Eq, PartialEq)]
-pub struct Test;
+pub struct Test {
+	r#where: crate::cli::test_parser::Where,
+	java: crate::cli::test_parser::Snippet,
+	rust: crate::cli::test_parser::Snippet,
+}
 
 #[derive(Debug, Hash, Eq, PartialEq)]
-pub struct Snippet;
+pub struct Snippet {
+	text: java::lang::String,
+	line: i32,
+	column: i32,
+	start: i32,
+	end: i32,
+}
 
 #[derive(Debug, Hash, Eq, PartialEq)]
-pub struct Where;
+pub struct Where {
+	file: java::lang::String,
+	line: i32,
+	suite: java::lang::String,
+	name: java::lang::String,
+	ordinal: i32,
+}
 
 impl Where {
 	pub fn describe(&self) -> java::lang::String {
