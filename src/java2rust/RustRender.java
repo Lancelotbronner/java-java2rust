@@ -250,33 +250,34 @@ public final class RustRender {
 		sb.append(item.name);
 		sb.append(info.typarams);
 
-		if (item.fields.isEmpty()) {
+		// Only the field list is optional: a record without instance fields still has methods, statics and
+		// interface impl blocks, so the header closes here and the render continues.
+		if (item.fields.isEmpty())
 			sb.append(';');
-			return sb.toString();
+		else {
+			sb.append(" {\n");
+			for (FieldInfo field : item.fields) {
+				sb.append('\t');
+				sb.append(field);
+				sb.append(",\n");
+			}
+			sb.append('}');
 		}
-
-		sb.append(" {\n");
-		for (FieldInfo field : item.fields) {
-			sb.append('\t');
-			sb.append(field);
-			sb.append(",\n");
-		}
-		sb.append('}');
 
 		StringJoiner impl = new StringJoiner(
 			"\n\n",
 			"\n\nimpl%s %s {\n".formatted(info.typarams, item.name),
-			"}");
+			"\n}");
 		impl.setEmptyValue("");
 		List<String> globals = new ArrayList<>();
 		for (StaticInfo field : item.statics)
 			// D-CONST: only a `const` may be declared inside `impl`.
 			if (field.isConst)
-				impl.add("\t" + field.toString().replace("\n", "\n\t"));
+				impl.add("\t" + RustItem.reindent(field.toString()));
 			else
 				globals.add(field.toString());
 		for (FunctionInfo method : item.methods)
-			impl.add(method.toString());
+			impl.add("\t" + RustItem.reindent(method.toString()));
 		sb.append(impl);
 
 		sb.append(renderImpls(info));

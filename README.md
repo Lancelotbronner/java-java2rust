@@ -36,6 +36,7 @@ The forked code serves only as a reminder for features to implement, it isn't ca
 - JDK types are left alone: a `java` crate that mirrors the JDK is assumed, so `List` prints as `java::util::List` rather than becoming `Vec`
 - A type the symbol solver cannot resolve prints as the model's marker for an unknown type — `f: /* Java */ Foo,`, `trait A: /* Java */ Foo {}` — and never as javaparser's own failure message: that text is a sentence, and in type position it reads as the member's declared type (`f: /* Unsolved symbol : Foo */ Foo,`); stderr carries the reason on the positioned line. A type parameter whose bound cannot be resolved prints unbounded (`class A<T extends Foo>` -> `struct A<T>;`)
 - A record is a type like any other, so declaring one registers it and every use of its type prints the module path the record's own item sits in: `snippet: crate::java2rust::rust_self::RustSelf,`. Only a type this run never declares — an annotation type, a package it does not compile — keeps the unknown-type marker (`cmd: &/* Java */ picocli::CommandLine::Command,`).
+- A record's body members print like a class's: `impl P` with its methods (snake_cased, `isBig` -> `is_big`), its `static final` compile-time constant as a `const` inside the block and any other static as a module-level `static` after the item. The struct header stays fieldless: the record's **components** are not printed as fields yet, so a body reading one prints `self.a` for a field that does not exist yet.
 - A file javaparser cannot fully parse is not fatal: its problems print on stderr (`src/a/A.java: parse problem: (line 3,col 1) Record Declarations must have zero non-static fields.`) and in the program as `// FIXME:` lines, and the file still transpiles with symbol resolution working — javaparser only attaches the solver to a successfully parsed unit, so a partly parsed one gets it back.
 - Package and source-file names become Rust module names: sanitized (`package-info.java` -> `package_info`) and escaped where they collide with a Rust keyword (`type` -> `r#type`), while the file on disk keeps the bare name
 - `import` lines are rooted at the module this run printed, package normalized the same way: `import a.barBaz.C;` -> `use crate::a::bar_baz::C;`. An import naming a package no crate in the run contains stays a comment (`// use javassist::CtClass;  // no such package in this run`) and stderr says which package is missing — a `--maven` crate is generated only from a `-sources.jar`, a plain jar just feeds the type solver
@@ -64,11 +65,11 @@ java2rust transpile generated --sources . --maven com.github.javaparser:javapars
 
 ## Test status
 
-The suite is 32 JUnit test classes (190 tests): `Java2Rust.assertConversion(java, rust)` assertions per
+The suite is 33 JUnit test classes (205 tests): `Java2Rust.assertConversion(java, rust)` assertions per
 language construct, plus `TestParserTest` (the `tests` subcommand's snippet extraction) and
 `DiagnosticsTest` (the `stderr.log` written beside the generated crates, and its one-line-per-message,
 node-positioned form whose path is relative to the sources directory or `-sources.jar` it was read from).
-As of 2026-11-05 (`mvn test`): **190 run, 190 pass, 0 fail, 0 errors** — the recorded baseline failure
+As of 2026-11-05 (`mvn test`): **205 run, 205 pass, 0 fail, 0 errors** — the recorded baseline failure
 set is empty, so a new failure is a regression on sight. The 23 pins that carried it were written before D-JDK
 (`185b885`) replaced the JDK aliases with crate paths and before keyword escaping became a raw identifier;
 they are now pinned to the model's output (`java::lang::String`, `&java::lang::Object`, `java::util::…`,

@@ -47,6 +47,7 @@ sed -E 's#^[^ ]+\.java:[0-9]+:[0-9]+ in [^:]+: ##' /tmp/j2r_out/stderr.log \
 | after an unresolvable type keeps the unknown-type marker (2026-11-05, 4 sources) | 1464 | 1464 |
 | after a record registers its item (2026-11-05, 4 sources) | 1462 | 1462 |
 | after a partly parsed unit keeps its solver (2026-11-05, 4 sources) | 1456 | 1456 |
+| after a record body renders its members (2026-11-05, 4 sources) | 1453 | 1453 |
 
 Passing the two extra `-sources.jar`s roughly doubles the corpus line count before anything else is fixed — the
 symbol-solver-core and picocli sources are analysed like any other crate — and quick wins 6-10 bring it down to
@@ -219,10 +220,20 @@ Two follow-ups stay open:
 - **Annotation type declarations are never transpiled or registered** — picocli's nested
   `@interface Command { … }` types, 4 ids across 7 marker lines in `command_line.rs`; they now print
   `cmd: &/* Java */ picocli::CommandLine::Command,` with the marker standing but no comment pair.
-- **A record body's members are dropped**: for `public record P(int a) { static int s; void m() { } }` the printed
-  item is the bare `#[derive(Debug, Hash, Eq, PartialEq)] pub struct P;` — neither the static field nor the method.
-  Only the non-static body field prints, and only since the parse-problem fix below, which is what used to abort
-  the run on that construct (see that section for the crash and the still-open gap).
+- **A record body's members are dropped — resolved 2026-11-05**: `RustRender.renderRecord` returned at the
+  struct header whenever `item.fields` was empty, which for a record is **always** (javaparser keeps the header components
+  in `getParameters()`; `getFields()` is the body's), so the members were collected all along — `DeclVisitor` reaches
+  them through the shared `RustItem.method`/`RustItem.staticField` (`src/java2rust/RustItem.java:125`/`:112`, appending
+  to the item's `methods`/`statics`) — while only `#[derive(Debug, Hash, Eq, PartialEq)] pub struct P;` printed, leaving
+  static, the D-CONST `const`, the method and the `impl`-for block were all unreachable. The fix is in that one render
+  (an empty field list now closes the header with `;` and rendering continues). Measured with HEAD's renderer restored:
+  `RecordTest` **7 run, 4 failures → 0**; the suite 205/205; `stderr.log` **1,453** lines (in the 1,453-1,466 band);
+  `generated/` 6 files, with `rust_self.rs`/`type_mapper.rs`/`test_parser.rs` — records of this project — printing their
+  body members for the first time. Still open in the same construct: the header **components** never print as fields
+  (`self.a` in a body reads a field the struct does not have) and a record that implements an interface prints no
+  `impl <Interface> for <Record>` block — `canConvertRecordImplementsToRust` passes with that block absent — because
+  javaparser's `JavaParserRecordDeclaration.getAllInterfaces()` is `return null;` while its neighbour `getInterfaces()`
+  really walks `getImplementedTypes()` (both are NEXT.md tasks).
 
 ### A file javaparser cannot fully parse — 0 on the current corpus (resolved 2026-11-05)
 

@@ -203,3 +203,9 @@ pub struct Snippet;
 
 #[derive(Debug, Hash, Eq, PartialEq)]
 pub struct Where;
+
+impl Where {
+	pub fn describe(&self) -> java::lang::String {
+		return "%s:%d %s.%s #%d".formatted(self.file, self.line, self.suite, self.name, self.ordinal);
+	}
+}

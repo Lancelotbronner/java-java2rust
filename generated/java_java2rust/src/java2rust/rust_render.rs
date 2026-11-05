@@ -228,29 +228,30 @@ impl RustRender {
 		sb.append("struct ");
 		sb.append(item.name);
 		sb.append(info.typarams);
+		// interface impl blocks, so the header closes here and the render continues.
 		if item.fields.isEmpty() {
 			sb.append(';');
-			return sb.toString();
+		}else {
+			sb.append(" {\n");
+			for field in item.fields {
+				sb.append('\t');
+				sb.append(field);
+				sb.append(",\n");
+			}
+			sb.append('}');
 		}
-		sb.append(" {\n");
-		for field in item.fields {
-			sb.append('\t');
-			sb.append(field);
-			sb.append(",\n");
-		}
-		sb.append('}');
-		let r#impl: StringJoiner = StringJoiner::new("\n\n", &"\n\nimpl%s %s {\n".formatted(info.typarams, item.name), "}");
+		let r#impl: StringJoiner = StringJoiner::new("\n\n", &"\n\nimpl%s %s {\n".formatted(info.typarams, item.name), "\n}");
 		r#impl.setEmptyValue("");
 		let globals: List = ArrayList::new();
 		for field in item.statics {
 			// D-CONST: only a `const` may be declared inside `impl`.
 			if field.isConst {
-				r#impl.add("\t" + field.to_string().replace("\n", "\n\t"));
+				r#impl.add("\t" + RustItem::reindent(&field.to_string()));
 			}else {globals.add(&field.to_string());
 			}
 		}
 		for method in item.methods {
-			r#impl.add(&method.toString());
+			r#impl.add("\t" + RustItem::reindent(&method.toString()));
 		}
 		sb.append(r#impl);
 		sb.append(&crate::java2rust::rust_render::RustRender::render_impls(info));

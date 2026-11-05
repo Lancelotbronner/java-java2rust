@@ -4,8 +4,29 @@ This document maps which Java language features the test suite exercises, which 
 release each feature dates from, and which features have **no** test.
 
 Notes:
-- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 204 test methods (`Java2Rust.java` is the harness and is not counted).
+- The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 205 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **205 run, 205 pass, 0 fail, 0 errors** — no regressions.
+A record body's members now render in the record's `impl` block. `RustRender.renderRecord` returned at the struct
+header whenever `item.fields` was empty — for a record that is **always**, javaparser keeps the header components in
+`getParameters()` and `getFields()` is the body's — so only `#[derive(…)] pub struct P;` printed: a record's method,
+`static` field, D-CONST `const` and `impl`-for blocks were all unreachable. The item never lost the members:
+`DeclVisitor` visits a record body through the shared `RustItem.method`/`RustItem.staticField`
+(`src/java2rust/RustItem.java:125`/`:112`), which append to the item's `methods`/`statics` lists (`:27`/`:32`), so
+only `RustRender.renderRecord` (`:242`, reached from `RustRender.render`'s `instanceof RecordDeclaration` branch at
+`:22`) threw them away — and the fix is those lines in that one render, which also routes the static and method
+renderers through `RustItem.reindent` the way `renderClass`/`renderUnit` already do, so a multi-line body nests
+correctly inside the impl block. Measured with HEAD's `RustRender.java` restored and only `RecordTest`
+run: **7 run, 4 failures** (`canConvertRecordWithBodyToRust`:23, `canConvertRecordImplementsToRust`:60 and
+`canConvertRecordCustomMethodsToRust`:162 — pins that already expect the impl block — plus the new D-CONST case) →
+**7 run, 0 failures**; the whole suite 205/205. `cli.Main tests tests` **187 valid, 4 invalid** (the same four
+preview-FE snippets). Corpus regenerated with the same four sources: `stderr.log` **1,453** lines, inside the drift
+band the parse-problem commit recorded (1,466 / 1,464 / 1,462 / 1,456). `generated/` moves 6 files: `rust_render.rs`
+24/23 (this fix transpiled), `rust_self.rs`/`type_mapper.rs`/`test_parser.rs` records printing their body members —
+in a corpus file that was the first visible proof of the fix — plus the usual 2/2 drift in `array_utils.rs` and
+`jar_type_solver.rs`. `impl Big for P2` still does not print: `canConvertRecordImplementsToRust` passes today with that
+block absent, which is the measurement keeping the gap open (with the components-as-fields gap; both are NEXT.md tasks).
+
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **204 run, 204 pass, 0 fail, 0 errors** — no regressions.
 A source file javaparser cannot fully parse no longer takes the run down. javaparser attaches the configured symbol
 solver to a `CompilationUnit` only for a *successful* parse, so a single validator complaint — a record declaring a

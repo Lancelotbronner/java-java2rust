@@ -1,22 +1,44 @@
 # Next Tasks
 
 
-## Bug: A record body's members are dropped
+## Bug: A record's components are never printed, so its members read fields that do not exist
 
-`public record P(int a) { static int s; int m() { return a; } }` prints an empty item — no field, no method:
+javaparser keeps a record's components in `RecordDeclaration.getParameters()` — measured `members=0 parameters=2` for
+`record P(int a, String b)`, the body staying in the inherited `members` list — and nothing in `src/` prints that list,
+so `public record Point(int x, int y) {}` is `pub struct Point;`. `ConstructorInfo.modeled()` already calls those
+components "the fields" for analysis, and now that a body prints (the fix the finding at the end records), its reads of them dangle:
 
 ```rust
-#[derive(Debug, Hash, Eq, PartialEq)]
 pub struct P;
+
+impl P {
+	pub fn is_big(&self) -> bool {
+		return self.a > 10;
+	}
+}
 ```
 
-Measured through the single-snippet harness with the parse-problem fix in place — before it, a non-static body field
-aborted the run and hid the whole question — and it holds for a body **method** and a **static** body field alike; only
-the javac-illegal non-static field prints today (as `b: java::lang::String,` next to its `// FIXME:` line). So a
-record's components render and its body does not: the item is built from the components and the declaration body's
-members are never visited. `RecordTest` keeps its bodies empty, so nothing pins this. stderr.log: no (the corpus has
-no record with a non-empty body)
+rustc on that printout (`--edition 2024 --crate-type lib`): `error[E0609]: no field 'a' on type '&P'`. The corpus is
+the proof at scale — this repo's own six records, the four with members all printing such reads now: `type_mapper.rs`'s
+`self.registry` / `self.diagnostics`, `rust_self.rs:9` `return self.template;`, `rust_visibility.rs:18`
+`"pub(in %s) ".formatted(self.r#in)`, `test_parser.rs:209`'s `self.file, self.line, self.suite, self.name, self.ordinal`
+(`Test` and `Snippet` have empty bodies, so only their headers exist at all). A field list taken from `getParameters()`
+and rendered through `FieldInfo` like a class's would fix both sides at once; `RecordTest` pins the header-only form
+today because nothing else prints components. A `CompactConstructorDeclaration` (javaparser's node for `public P { }`)
+has no `DeclVisitor` visitor — measured, it prints nothing and reports nothing. stderr.log: no (no family moves; the
+marker count rose only because `TypeMapper`'s own `"/* Java */ %s"` statements print inside its record methods).
 
+## Bug: A record's interfaces resolve to nothing, so no `impl <Trait> for <Record>` block prints
+
+`TypeInfo.analyzeRecord` reads `getAllInterfaces()` under the comment "Note: As records cannot implement interfaces this
+is expected to always be null" — they can (`javac` compiles `record P(int a) implements I`, and javaparser parses it:
+measured `implTypes=[Big]`) — and that null is javaparser's own stub, `JavaParserRecordDeclaration.getAllInterfaces()
+{ return null; }` in javaparser-symbol-solver-core 3.28.2, whose neighbour `getInterfaces()` (line 243) really walks
+`getImplementedTypes()`. So `analyzeImpls` never runs for a record: measured, `public record P2(int a) implements Big`
+prints `pub trait Big`, `pub struct P2` and the freshly-rendered `impl P2 { pub fn big(&self) -> bool {…} }` but no
+`impl Big for P2 {}`, where a class implementing the same interface does print that block — and no diagnostic, since a
+`null` is not a failure. One-line candidate: `getInterfaces()` in `analyzeRecord`. stderr.log: no (no corpus record
+implements an interface).
 ## Bug: An annotation type declaration is never transpiled, so its uses keep the unknown-type marker
 
 `DeclVisitor` has no visitor for `AnnotationTypeDeclaration` (no occurrence of that type anywhere in `src/`), so
@@ -549,3 +571,49 @@ Still open, recorded rather than fixed:
   `#[derive(Debug, Hash, Eq, PartialEq)] pub struct Where;` (measured through the same harness); only the javac-illegal
   non-static field prints today. That is the new top-level item.
 - **Annotation type declarations** — unchanged, 4 ids / 7 marker lines in `command_line.rs`.
+## Finding: A record's members were dropped by the renderer, not by the analysis pass
+
+The item's hypothesis — "the item is built from the components and the declaration body's members are never visited" —
+was wrong in both halves, and the fix is two edits in `RustRender.renderRecord`, not a `DeclVisitor` one.
+
+- The members **are** visited: javaparser's `VoidVisitorAdapter.visit(RecordDeclaration)` (line 739) walks `members`,
+  and `DeclVisitor.visit(FieldDeclaration)` / `visit(MethodDeclaration)` built and registered their `StaticInfo` /
+  `MethodInfo`. stderr proved it while stdout printed a bare struct: `test.java:1:43 in P#m: Cannot resolve this call
+  of 'nonsense' …` and `test.java:1:41 in P: …` for `public record P(int a) { int m() … static int s … }`.
+- The components are **not** what the struct is built from: nothing prints `getParameters()` (`members=0 parameters=2`
+  for a component-only record, printing `pub struct P;`), so "a record's components render" was the other half-false
+  claim — and reading one inside a body now prints `self.a`, which rustc rejects as `error[E0609]: no field 'a' on type
+  '&P'`. That is the new top-level item.
+- The real cause: `if (item.fields.isEmpty()) { sb.append(';'); return sb.toString(); }`. A legal record has no *instance*
+  body fields, so `fields` is empty for **every** valid record and that return skipped the impl `StringJoiner`, the
+  statics/globals **and** `renderImpls(info)`. The javac-illegal non-static body field (javaparser "Record Declarations
+  must have zero non-static fields.", `javac --release 25` "field declaration must be static") was the only member that
+  printed because it made `fields` non-empty — which is why the earlier probe read as "some members work".
+- The shape now matches `renderClass`: the field list is the optional part (`;` when empty), then the impl joiner with
+  suffix `"\n}"` and `"\t" + RustItem.reindent(…)` per const static and method, then the globals. D-CONST applies
+  unchanged: `pub const LIMIT: i32 = 7;` inside `impl P`, `static s: i32 = 2;` after the item.
+
+Measured:
+
+- Suite **205 run, 205 pass, 0 fail, 0 errors** (`RecordTest` 6 → 7: `canPrintARecordsBodyStaticsToRust`; `canConvert
+  RecordWithBodyToRust`, `canConvertRecordImplementsToRust` and `canConvertRecordCustomMethodsToRust` re-pinned from
+  measured output — they had pinned the empty item, i.e. the bug); the pre-fix run measured **204 run, 3 failures**, exactly
+  those three.
+- `cli.Main tests tests` **186 → 187 valid / 4 invalid** (the same four preview-FE snippets): rustfmt parses the new
+  record bodies. `~/.cargo/bin/rustc --edition 2024 --crate-type lib` compiles the statics printout (2 naming / dead-code
+  warnings); the method-body one fails with that E0609.
+- Corpus (same four sources): the tree holds **6** record items — all this project's own — and **4 files** grew their
+  members: `rust_self.rs` 5 → 17 lines, `rust_visibility.rs` 4 → 24, `type_mapper.rs` 11 → 144, `test_parser.rs` 205 →
+  211 (its `impl Where` with `describe`); inherent impl blocks went 0 → 1 in the three standalone files and 1 → 2 in
+  `test_parser.rs`. `git diff --numstat generated/`: 8 files — those four (7/1, 13/1, 21/1, 134/1), `rust_render.rs`
+  12/11 (the fix transpiled), `stderr.log` 88/91, plus `array_utils.rs` 3/3 and `jar_type_solver.rs` 2/2 drift.
+- `stderr.log` 1,456 → **1,453**, the whole delta inside the ambiguous-overload family (`Cannot resolve this call of`
+  1,004 → 1,001, `several overloads match` 236 → 233; earlier launches measured 1,466 / 1,464 / 1,462 / 1,453) and a
+  sorted-set diff leaves every one-sided line in that family. Flat: 1,149 `.rs`, `unable to find the method declaration`
+  46, the recursion family 158, `Cannot resolve this type` 56, `Unknown identifier` 4, `parse problem` 0, `// FIXME:` 8
+  files. The unknown-type marker moved 30 lines in 21 files → **32 in 22**, the two new ones being `type_mapper.rs:36`
+  and `:136` — this project's own `"/* Java */ %s".formatted(…)` statements printing inside `TypeMapper`'s newly rendered
+  methods, not new unresolved sites.
+
+Still open, recorded rather than fixed: the two items at the top (components, record interfaces), then annotation type
+declarations (4 ids / 7 marker lines in `command_line.rs`), unchanged.
