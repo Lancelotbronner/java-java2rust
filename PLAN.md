@@ -115,7 +115,7 @@ copying `RustField` references natural).
 ## Phases (each ends with `mvn -q test` → 124/124 green)
 
 1. **Functions.** Add `RustData`, `FunctionInfo`, `MethodInfo`,
-   `ConstructorInfo`, `InitInfo`. `DeclVisitor` creates + stores them
+   `ConstructorInfo`, `InitInfo`. `JavaPreanalyzer` creates + stores them
    (pushes them on its `functions` stack as today). `RustItem.method()`
    factories create+store+return (lists temporarily remain).
    `JavaTranspiler` registry → `FunctionInfo`; `RustVisitor.method` typed

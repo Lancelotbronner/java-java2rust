@@ -43,29 +43,36 @@ public class StaticInfo {
 	/// the {@link NameRegistry}, the JDK through D-JDK (the assumed `java` crate holds a
 	/// primitive static as a const, e.g. `Integer.MAX_VALUE`).
 	private static boolean constant(@NonNull Expression expr, JavaTranspiler transpiler) {
-		if (expr instanceof LiteralExpr)
+		switch (expr) {
+		case LiteralExpr _:
 			return true;
-		if (expr instanceof BinaryExpr b)
+		case BinaryExpr b:
 			return constant(b.getLeft(), transpiler) && constant(b.getRight(), transpiler);
 		// ++/-- are side effects, so they cannot take part in a constant.
-		if (expr instanceof UnaryExpr u)
-			return (u.getOperator() == UnaryExpr.Operator.PLUS || u.getOperator() == UnaryExpr.Operator.MINUS || u.getOperator() == UnaryExpr.Operator.LOGICAL_COMPLEMENT || u.getOperator() == UnaryExpr.Operator.BITWISE_COMPLEMENT) && constant(
-				u.getExpression(),
+		case UnaryExpr u:
+			return (u.getOperator() == UnaryExpr.Operator.PLUS || u.getOperator() == UnaryExpr.Operator.MINUS || u.getOperator() == UnaryExpr.Operator.LOGICAL_COMPLEMENT || u.getOperator() == UnaryExpr.Operator.BITWISE_COMPLEMENT) && constant(u.getExpression(),
 				transpiler);
-		if (expr instanceof CastExpr c)
+		case CastExpr c:
 			return constant(c.getExpression(), transpiler);
-		final @Nullable ResolvedFieldDeclaration field = fieldDeclaration(expr);
+		default:
+		}
+
+		final ResolvedFieldDeclaration field = fieldDeclaration(expr);
 		if (field == null)
 			return false;
+
 		final String declaring = field.declaringType().getId();
 		if (transpiler.typeMapper.isJdk(declaring))
 			return field.getType().isPrimitive();
-		final @Nullable RustItem item = transpiler.registry.item(declaring);
+
+		final RustItem item = transpiler.registry.item(declaring);
 		if (item == null)
 			return false;
+
 		for (StaticInfo other : item.statics)
 			if (other.name.equals(field.getName()))
 				return other.promotable(transpiler);
+
 		return false;
 	}
 
@@ -73,7 +80,7 @@ public class StaticInfo {
 	/// else (a local, an enum constant, an unsolved name).
 	private static @Nullable ResolvedFieldDeclaration fieldDeclaration(@NonNull Expression expr) {
 		try {
-			@Nullable ResolvedValueDeclaration value = null;
+			ResolvedValueDeclaration value = null;
 			if (expr instanceof FieldAccessExpr f)
 				value = f.resolve();
 			else if (expr instanceof NameExpr n)
@@ -120,7 +127,7 @@ public class StaticInfo {
 		if (promoted != null)
 			return promoted;
 		promoted = Boolean.FALSE;
-		final @Nullable Expression initializer = java.getInitializer().orElse(null);
+		final Expression initializer = java.getInitializer().orElse(null);
 		promoted = javaFinal && initializer != null && constant(initializer, transpiler);
 		return promoted;
 	}

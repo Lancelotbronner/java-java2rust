@@ -72,7 +72,7 @@ public final class RustUnit {
 				src = "";
 			}
 		}
-		java.getResult().get().accept(new DeclVisitor(transpiler, pkg, src), null);
+		java.getResult().get().accept(new JavaPreanalyzer(transpiler, pkg, src), null);
 	}
 
 	public boolean isSuccessful() {

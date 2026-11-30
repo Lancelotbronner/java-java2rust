@@ -70,13 +70,13 @@ public class Main implements Runnable {
 			transpiler.addSourceDirectory(source);
 		}
 
-		System.out.printf("==> Processing %s Java files...\n", transpiler.crates.size());
+		System.out.printf("==> Processing %s crates...\n", transpiler.crates.size());
 		transpiler.preanalyze();
 
-		System.out.printf("==> Analyzing %s Java files...\n", transpiler.numberOfTasksToAnalyze());
+		System.out.printf("==> Analyzing %s crates...\n", transpiler.numberOfTasksToAnalyze());
 		transpiler.analyze();
 
-		System.out.printf("==> Generating '%s' crates...\n", transpiler.crates.size());
+		System.out.printf("==> Generating %s crates...\n", transpiler.crates.size());
 		for (RustJar jar : transpiler.crates)
 			System.out.printf("\t%s\n", jar.name);
 		try {

@@ -95,8 +95,8 @@ public class EnumTest {
 					return "c";
 				}
 			
-				pub fn find(s: &java::lang::String) -> Color {
-					return Color::Red
+				pub fn find(s: &java::lang::String) -> crate::Color {
+					return Color::Red;
 				}
 			}
 			""";
@@ -104,31 +104,37 @@ public class EnumTest {
 	}
 
 	@Test
-	public void canConvertAbstractEnumImplementsToRust() {
-		Java2Rust.assertConversion(
-			"""
-				public interface Shape {
-					double area();
+	public void canConvertEnumImplementsToRust() {
+		String java = """
+			public interface Shape {
+				double area();
+			}
+			public enum S implements Shape {
+				SQUARE;
+				public double area() { return 1.0; }
+			}
+			""";
+		String expected = """
+			pub trait Shape {
+				fn area(&self) -> f64;
+			}
+			
+			pub enum S {
+				Square,
+			}
+			
+			impl Shape for S {
+				pub fn area(&self) -> f64 {
+					return 1.0;
 				}
-				public enum S implements Shape {
-					SQUARE;
-					public abstract double side();
-					public double area() { return 1.0; }
-				}
-				""", """
-				pub trait Shape {
-					fn area(&self) -> f64;
-				}
-				
-				pub enum S {
-					Square
-				}""");
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
 	}
 
 	@Test
 	public void canConvertEnumValuesValueOfToRust() {
-		Java2Rust.assertConversion(
-			"""
+		String java = """
 				public enum Color {
 					RED;
 					void list() {
@@ -136,16 +142,23 @@ public class EnumTest {
 						Color r = Color.valueOf("RED");
 					}
 				}
-				""", """
+				""";
+		String expected = """
 				pub enum Color {
 					Red
-				}""");
+				}
+				
+				impl Color {
+					fn list() {
+						let c: &[Color] = Color::values();
+						let r: Color = Color::value_of("RED");
+					}
+				}
+				""";
+		Java2Rust.assertConversion(java, expected);
 	}
 
-	// TODO: the generator currently emits `trait I;` / `trait J;` (a parse error in
-	// Rust); the expectation gives the traits empty bodies. The abstract `int n();`
-	// declaration and the per-variant body on `A` have no valid Rust form pending a
-	// design decision; the expectation omits them.
+	// TODO: The abstract `int n();` declaration and the per-variant body on `A` have no valid Rust form pending a design decision; the expectation omits them.
 	@Test
 	public void canConvertEnumImplementsMultipleToRust() {
 		String java = """
@@ -154,7 +167,7 @@ public class EnumTest {
 			enum E implements I, J {
 				A { int n() { return 1; } },
 				B;
-				int n();
+				int n() { return 2; }
 			}
 			""";
 		String expected = """
@@ -165,6 +178,15 @@ public class EnumTest {
 			enum E {
 				A,
 				B
+			}
+			
+			impl E {
+				fn n(&self) -> i32 {
+					match self {
+						E::A => 1;
+						E::B => 2;
+					}
+				}
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);

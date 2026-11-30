@@ -51,9 +51,9 @@ public final class NameRegistry {
 	/// an id re-registered with a bare simple name (D1 enums, instance fields) keeps printing bare.
 	/// A static member’s id is `<declaring type id>.<member>` (see {@link StaticInfo.id})
 	/// and its registered name is the declaring type’s path plus the member (see
-	/// {@link DeclVisitor#visit(VariableDeclarator, Object)}), so the owner supplies the path
+	/// {@link JavaPreanalyzer#visit(VariableDeclarator, Object)}), so the owner supplies the path
 	/// whose root gets swapped.
-	private @Nullable String qualified(String id, @NonNull String name) {
+	private @NonNull String qualified(String id, @NonNull String name) {
 		RustItem item = items.get(id);
 		String path = item == null ? null : item.path();
 		// A member id has no item of its own: its declaring type does, and the registered

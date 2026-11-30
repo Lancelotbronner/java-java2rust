@@ -161,18 +161,18 @@ to the shape rustc treats as the intended one.
   closing a raw-keyword bug, count the *target* form as well as the source family — otherwise the fix converts one broken
   shape into another and the family count alone looks like a clean win.
 - `RustCalls.selfCalls` turns on a receiver-classification switch (`ThisExpr` / `SuperExpr` / `NameExpr` field / `FieldAccessExpr`
-  chain in `DeclVisitor.onSelf`): adding a node kind there changes *signatures* in this repo’s own crate — `analyze_types`
+  chain in `JavaPreanalyzer.onSelf`): adding a node kind there changes *signatures* in this repo’s own crate — `analyze_types`
   went `&self` → `&mut self` in `rust_jar.rs` and `rust_package.rs` — so a `selfCalls` change shows up in the corpus diff
   as churn unrelated to the expression that was printed, and reads as `&mut self` propagation rather than a regression.
 
 ## Finding: a write through `self.base.` decides mutability from declaration order
 
-`DeclVisitor.reachableField` resolves an inherited field through `TypeInfo.supers` *during preanalysis*, so a write to a
+`JavaPreanalyzer.reachableField` resolves an inherited field through `TypeInfo.supers` *during preanalysis*, so a write to a
 superclass field declared later names no reachable field and the enclosing method keeps `&self` — while the printed body
 still walks the hop, because `RustVisitor.baseDepth` reads that same list at print time, when it is complete. Probed through
 `JavaTranspiler.transpile(String, JAVA_25)`: `class B extends A { void n() { x = 1; } }` written before `class A { int x; }`
 prints `fn n(&self) { self.base.x = 1 }`, the same source with `class A` first prints `fn n(&mut self) …`. An assignment through
-`super.` (`super.x = 1`) prints `&self` on either order too: `DeclVisitor.onSelf` classifies a `SuperExpr` *receiver of a
+`super.` (`super.x = 1`) prints `&self` on either order too: `JavaPreanalyzer.onSelf` classifies a `SuperExpr` *receiver of a
 call*, not an assignment target. rustc rejects the result — `error[E0594]: cannot assign to `self.base.x`, which is behind
 a `&` reference` — while rustfmt, being only a parser, accepts it. Fix shape: run that receiver classification after
 `composeSupers` too (the phase-order trap twice), and teach `onSelf` that assigning through `self.base` / `super.` mutates
@@ -232,7 +232,7 @@ imports resolved while `Cannot resolve this call of` moved +1 to 1,007, inside t
 - **367 live lines name one of 8 types this run never registered**: `Generated` 217,
   `AllFieldsConstructor` 97, `OptionalProperty` 28, `NonEmptyProperty` 9, `DerivedProperty` 6,
   `NotNull` 4, `InternalProperty` 4, `Nullable` 2 — every one a Java **annotation declaration**
-  (`public @interface`), which `DeclVisitor` has no case for (`AnnotationTypeDeclaration`
+  (`public @interface`), which `JavaPreanalyzer` has no case for (`AnnotationTypeDeclaration`
   appears nowhere in `src/`), so such a type gets neither a `RustItem` nor a module file and
   its import can only fall back to package level. Transpiling annotation declarations is its
   own item, not a follow-up of this one.
@@ -383,11 +383,11 @@ Still open, recorded rather than fixed:
 
 ## Finding: a declared record registers its item, and the empty `/**/` pair goes with it
 
-The bug was not in the placeholder's spelling but one layer up: `DeclVisitor.visit(RecordDeclaration)` built the
+The bug was not in the placeholder's spelling but one layer up: `JavaPreanalyzer.visit(RecordDeclaration)` built the
 record's `RustItem` — so the record's own `struct` rendered — and never called `registry.register(item)`. `nameOf`
 then returned null for the record's **id**, which sends every field, parameter and return of that type into
 `TypeMapper.describeViaId`: a stderr `Unknown identifier (not related to type solving) '<id>'` plus the printed placeholder.
-Rule to keep: **every declaration kind `DeclVisitor` creates registers its item** — `visit(TypeDeclaration)` and
+Rule to keep: **every declaration kind `JavaPreanalyzer` creates registers its item** — `visit(TypeDeclaration)` and
 `visit(EnumDeclaration)` already did, records were the odd one out. The empty `/**/` that used to trail that placeholder
 carried no information and made the slot read as a broken comment pair, so `describeViaId` now prints the same
 `/* Java */ <name>` marker as the other two fallbacks (D-MSG).
@@ -478,10 +478,10 @@ Still open, recorded rather than fixed:
 ## Finding: A record's members were dropped by the renderer, not by the analysis pass
 
 The item's hypothesis — "the item is built from the components and the declaration body's members are never visited" —
-was wrong in both halves, and the fix is two edits in `RustRender.renderRecord`, not a `DeclVisitor` one.
+was wrong in both halves, and the fix is two edits in `RustRender.renderRecord`, not a `JavaPreanalyzer` one.
 
 - The members **are** visited: javaparser's `VoidVisitorAdapter.visit(RecordDeclaration)` (line 739) walks `members`,
-  and `DeclVisitor.visit(FieldDeclaration)` / `visit(MethodDeclaration)` built and registered their `StaticInfo` /
+  and `JavaPreanalyzer.visit(FieldDeclaration)` / `visit(MethodDeclaration)` built and registered their `StaticInfo` /
   `MethodInfo`. stderr proved it while stdout printed a bare struct: `test.java:1:43 in P#m: Cannot resolve this call
   of 'nonsense' …` and `test.java:1:41 in P: …` for `public record P(int a) { int m() … static int s … }`.
 - The components are **not** what the struct is built from: nothing prints `getParameters()` (`members=0 parameters=2`
@@ -526,7 +526,7 @@ finding at the end of this file.
 ## Finding: a record's components were in `getParameters()`, never in the field list
 
 Resolved 2026-11-05, closing the first item (deleted here): one `ComponentFieldInfo` per `getParameters()` entry now
-joins `RustItem.fields` in `DeclVisitor.visit(RecordDeclaration)` (`src/java2rust/DeclVisitor.java:465`), before
+joins `RustItem.fields` in `JavaPreanalyzer.visit(RecordDeclaration)` (`src/java2rust/DeclVisitor.java:465`), before
 `super.visit(n, arg)` — so the components print first and any body declaration after them, and the renderer the previous
 finding fixed (`RustRender.renderRecord`, which already printed `fields` when non-empty) renders them.
 
@@ -595,7 +595,7 @@ structs and 2 `PatternSwitchTest` ones (`Pair` → `a: i32, b: i32`) were re-pin
 0 failures** (was 205), `cli.Main tests tests` **188 valid, 4 invalid** (was 187).
 
 Still open in the same construct: a `CompactConstructorDeclaration` (javaparser's node for `public P { }`)
-has no `DeclVisitor` visitor — measured again, it prints nothing and reports nothing. A record implementing an interface
+has no `JavaPreanalyzer` visitor — measured again, it prints nothing and reports nothing. A record implementing an interface
 is resolved — see the finding at the end of this file.
 
 ## Finding: a record's interfaces were read from javaparser's own `return null;` stub
@@ -635,7 +635,7 @@ documented as "An annotation type declaration. `@interface X { … }`" — and `
 (`BodyDeclaration<?>` with `getDefaultValue(): Optional<Expression>`). Check a javaparser API name against the
 sources jar before acting on an item's wording (see the javaparser-API finding).
 
-`AnnotationMemberDeclaration` is **not** a `MethodDeclaration`, so `DeclVisitor.visit(MethodDeclaration, Object)`
+`AnnotationMemberDeclaration` is **not** a `MethodDeclaration`, so `JavaPreanalyzer.visit(MethodDeclaration, Object)`
 never builds a `MethodInfo` for an annotation member: registering the item alone prints an empty trait.
 `AnnotationMemberInfo` (a `FunctionInfo` over the member node — the same attached-node reading
 `ComponentFieldInfo` does for a record component) supplies the methods, describing the return type from the member's
@@ -667,7 +667,7 @@ candidate this run can name ⇒ javaparser's answer still stands (`RustItem` sta
 `RustData.ITEM`, so `receiverItem` gets an unscoped or `super.` call's owner from the AST and a typed scope's
 owner from `registry.item(<qualified name>)`). The other half of the same drift is closed the same way:
 `FunctionInfo.thrown` and `RustCalls`' sets are `LinkedHashSet`s and `ConstructorInfo.render` sorts the list it
-joins, as `MethodInfo.render` already did. `DeclVisitor` reports an unresolvable call no longer at all — mid-preanalysis
+joins, as `MethodInfo.render` already did. `JavaPreanalyzer` reports an unresolvable call no longer at all — mid-preanalysis
 this run's own members are still being registered, so the call graph cannot judge a call of a member declared below
 its caller — the printer owns that line and `error`'s dedup keeps one per site.
 
@@ -719,7 +719,7 @@ against 1 `isConst=false` for one static, and the corpus printed `crate::…::st
 `pub const INDEX_NOT_FOUND` inside `impl StringUtils`. The print site therefore **asks**
 `StaticInfo.promotable(transpiler)`, the same cached predicate the declaration decides with. And a static is not
 instance state: `RustCalls.addCallee` skips a static callee (`onSelf && !resolved.isStatic()`) and
-`DeclVisitor.reachableField` answers false for one, so writing a static no longer drags `&mut self` through the
+`JavaPreanalyzer.reachableField` answers false for one, so writing a static no longer drags `&mut self` through the
 call graph.
 
 The item's own prose had drifted too, measured on a detached worktree of `f2e3583`: the probe's static `g` already

@@ -7,37 +7,37 @@ Notes:
 - The suite is all `Java2Rust.assertConversion(java, expected)` tests except `DiagnosticsTest.java`, which drives the full pipeline against files on disk, and `TestParserTest.java`, which drives the `tests` subcommand against files on disk: 33 test files, 222 test methods (`Java2Rust.java` is the harness and is not counted).
 - "Pass" means the assertion currently passes; "Failing" means it is a known, expected baseline failure (generates output that differs from the pinned expectation). "Failing" is not a blocker — new/updated tests may fail; only regressions matter.
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **222 run, 222 pass, 0 fail, 0 errors** — no regressions (the baseline failure set stays empty).
-A member that is **not a value** — a nested type, an enum variant — is now reached **where the flattening printed it**. `RustVisitor.visit(FieldAccessExpr)` had printed the **Java qualifier chain** for a type hop and the **raw Java constant name** for a variant, so a body of `B` read `crate::B::E::FIRST` beside a declared `pub enum E { First, Second }`, a `UnaryExpr` scope printed `UnaryExpr::Operator::POSTFIX_INCREMENT`, and an unresolved chain spelled a variant (`FIRST`) that was never declared. `DeclVisitor` flattens a member class or a nested enum into the **file** module (D-T12) and D1 prints an enum as its bare name with its constants inside it (WS7), so the Java chain of enclosing types (`A.B.E`, `Help.Column.Overflow`) names a namespace no printed crate has. Two routes answer it now: `RustVisitor.memberTypePath` (a scope javaparser resolved — `isType()` → `NameRegistry.nameOf`, `isEnumConstant()` → the enum id through `getType().asReferenceType()`) inside the `try`, and `typeMemberPath` (the `UnsolvedSymbolException` fallback, which rebuilds the registry key as `<scope id>.<member>` the way `DeclVisitor` registers a nested type) beside `staticFieldPath` in the `catch`; both end in `variantPath`, which PascalCases the bare name and only answers when `TypeInfo.constants` declares it, so the spelling printed is the spelling this run declared. A *static* field keeps its D-CONST path and Java spelling untouched (`crate::COUNT`, `crate::N`). The pin that encoded the old form — `InnerClassTest`: canPrintNestedTypeMembersByTheirPath — was re-pinned from the surefire diff (`crate::B::E::FIRST` → `E::First`); `canReachANestedEnumVariantAtItsOwnEnum` (a variant reached through two enclosing classes, `Column.Overflow.WRAP` → `Overflow::Wrap`) and `canReachANestedTypeFromAnotherClassAtItsOwnPath` (the same shape from an unrelated class, `A.E.FIRST` → `E::First`) take `InnerClassTest` 4 → **6**.
+  A member that is **not a value** — a nested type, an enum variant — is now reached **where the flattening printed it**. `RustVisitor.visit(FieldAccessExpr)` had printed the **Java qualifier chain** for a type hop and the **raw Java constant name** for a variant, so a body of `B` read `crate::B::E::FIRST` beside a declared `pub enum E { First, Second }`, a `UnaryExpr` scope printed `UnaryExpr::Operator::POSTFIX_INCREMENT`, and an unresolved chain spelled a variant (`FIRST`) that was never declared. `JavaPreanalyzer` flattens a member class or a nested enum into the **file** module (D-T12) and D1 prints an enum as its bare name with its constants inside it (WS7), so the Java chain of enclosing types (`A.B.E`, `Help.Column.Overflow`) names a namespace no printed crate has. Two routes answer it now: `RustVisitor.memberTypePath` (a scope javaparser resolved — `isType()` → `NameRegistry.nameOf`, `isEnumConstant()` → the enum id through `getType().asReferenceType()`) inside the `try`, and `typeMemberPath` (the `UnsolvedSymbolException` fallback, which rebuilds the registry key as `<scope id>.<member>` the way `JavaPreanalyzer` registers a nested type) beside `staticFieldPath` in the `catch`; both end in `variantPath`, which PascalCases the bare name and only answers when `TypeInfo.constants` declares it, so the spelling printed is the spelling this run declared. A *static* field keeps its D-CONST path and Java spelling untouched (`crate::COUNT`, `crate::N`). The pin that encoded the old form — `InnerClassTest`: canPrintNestedTypeMembersByTheirPath — was re-pinned from the surefire diff (`crate::B::E::FIRST` → `E::First`); `canReachANestedEnumVariantAtItsOwnEnum` (a variant reached through two enclosing classes, `Column.Overflow.WRAP` → `Overflow::Wrap`) and `canReachANestedTypeFromAnotherClassAtItsOwnPath` (the same shape from an unrelated class, `A.E.FIRST` → `E::First`) take `InnerClassTest` 4 → **6**.
 `generated/` re-run (`mvn -q compile exec:java`): **189** files move, **2,376 insertions / 2,443 deletions** (188 `.rs` plus `stderr.log`; `rust_visitor.rs` 66/5 is this run's own new helpers); in the diff **2,306** removed lines carry a `::SCREAMING` tail against **3** added ones, and across the `.rs` files `::SCREAMING` references 4,604 → **4,021** — what is left is legitimate static fields (`LINE_SEPARATOR_KEY` 708, `SYMBOL_RESOLVER_KEY` 237, `StringUtils::EMPTY` 149, `Integer::MAX_VALUE` 49). Chains of two consecutive type hops 364 → **16** (the survivors are JDK ids this run never registers: `Character::UnicodeBlock::CJK` 7, `Normalizer::Form::NFKD`); per name `Operator::OR` 106 → `Operator::Or` 108, `Operator::AND` 105 → `Operator::And` 108, `Keyword::PUBLIC` 18 → `Keyword::Public` 33, `Ansi::AUTO` 16, `GroupValidationResult::Type` 6 → **0**, `Column::Overflow` 2 → **0**. `stderr.log` 1,085 → **957** lines (**58** categories both ways): `Cannot resolve this field access` 71 → 7, `Cannot resolve this name` 81 → 17, `resolution recursed until the stack ran out` 158 → 30, while `Cannot resolve this scoped name` 9, `no package` 94, `is a parameter of another declaration` 70 and `several overloads match` 8 stay flat. Two launches of this tree write **byte-identical** crates (tree md5 `6a6a2ca3b6e2f82e957c431188f191f9`). `cli.Main tests tests` **202 valid, 4 invalid** (was 200; the same 4 preview-FE snippets). Left open: **71** `use` lines whose last segment keeps the raw Java spelling (`use crate::picocli::command_line::Overflow::SPAN;`), JDK nested-type chains still print the Java nesting (**16** corpus lines), and two nested types sharing a simple name inside one file module collide — inherent to D-T12 flattening, since their declarations collide too.
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **220 run, 220 pass, 0 fail, 0 errors** — no regressions (the baseline failure set stays empty).
-A static member is now reached **where D-CONST declared it**. A body had read a `static` field through the `self.`/registration spelling whatever shape D-CONST printed for it, so an `impl` block's `const` initializer reached a sibling bare (`const MASK: i32 = BITS - 1;` → rustc `error[E0425]: cannot find value 'BITS' in this scope`) and a module-level static was spelled as an associated const (`crate::A::SHARED` → `error[E0599]: no associated function or constant named 'SHARED' found for struct 'A'`); the 6 pins that encoded those two spellings — `ClassTest`: staticsBecomeConstsOrModuleGlobals, canCommentOutAStaticInitializerBlock; `ImportPackageTest`: canPrintAStaticMemberThroughItsDeclaringType, canPrintAStaticMemberOfAnotherModuleInTheSameCrate, canPrintAStaticMemberOfAnotherCrateRootedAtThatCrate; `InnerClassTest`: canPrintNestedTypeMembersByTheirPath — were re-pinned from measured output after rustc proved the new form compiles and the old one does not. `RustVisitor.staticFieldPath` is now shared by `visit(NameExpr)`, the static route of `visit(FieldAccessExpr)` and that visit's `UnsolvedSymbolException` fallback: it looks the field up in the declaring `RustItem` by its **raw Java name** and answers with the item path for a compile-time constant (`crate::A::BITS`) or the bare module path for a module-level static (`crate::count`), rooted per D-PATH through `NameRegistry.printing`, falling back to `memberPath` so enum constants, instance fields and D-JDK spellings (`java::lang::Integer::MAX_VALUE`) keep printing as before. It asks `StaticInfo.promotable(transpiler)` instead of reading the cached `isConst`, which only `StaticInfo.analyze` assigns — reading that let **46** of one corpus static's uses print `crate::…::string_utils::INDEX_NOT_FOUND` beside a `pub const INDEX_NOT_FOUND` inside `impl StringUtils`. `RustCalls.addCallee` and `DeclVisitor.reachableField` stop counting a static as instance state, so calling a static method no longer drags `&mut self` onto its caller (an inherited static is reached at its declaration site, through `crate::P::bump()` / `crate::count`, and its caller stays `&self`). `generated/` re-run (`mvn -q compile exec:java`): **332** files move, **4,085 insertions / 4,041 deletions**; across the `.rs` files `self.` 51,604 → **47,587** (−4,017) and `crate::` 37,829 → **42,160** (+4,331), while nothing about the *declarations* moves — module-`static`/`const` counts stay 313/240 (commons_lang3), 182/22 (javaparser_core), 34/2 (symbol-solver-core), 15/30 (picocli) and per-crate signature counts 713/106, 13,784/1,809, 1,410/3, 693/47; `stderr.log` stays **1,085** lines and is md5-identical (`1cf47cf071e12135abfc14d809dee3c7`), so no new diagnostic appears. Two launches of this tree write **byte-identical** crates (tree md5 `ce8e4651f5188a32b246bfd852bbc9d5`). Tests: `ClassTest` 10 → **14** (canReachAStaticFieldByItsOwnPathFromAStaticMethod, canReachStaticsNextToAnInstanceFieldByTheirOwnPath, canKeepAStaticMethodCallFromMutatingTheCaller, canReachAStaticsOfAnotherClassByItsDeclarationSite), `InheritanceTest` 16 → **17** (canReachAnInheritedStaticByItsDeclarationSite). `cli.Main tests tests` **200 valid, 4 invalid** (was 195; the same 4 preview-FE snippets). Left open: an `interface`'s or enum's `static final` constant prints nothing and reports nothing (`interface I { static final int C = 5; }` → `trait I {}`), a keyword-named static is unescaped on **both** sides — the corpus's only one, in `node_finder_visitor.rs`, declares `static fn: java::util::function::BiFunction;` and uses `crate::…::node_finder_visitor::fn.apply(n, arg)` — and a static whose only write sits in a `static {}` block still declares the uninitializable `static F: &[i32];`.
-- As of **2026-11-05** (`mvn test`, freshly re-verified): **215 run, 215 pass, 0 fail, 0 errors** — no regressions (the baseline failure set stays empty). An ambiguous call stopped printing differently from launch to launch: `RustVisitor.visit(MethodCallExpr)` took the trailing `?` from `thrown`, which is assigned only inside the `try` that calls `n.resolve()`, so a call javaparser cannot break apart — `pick(null)` against `pick(String)` and `pick(Object)` — printed bare in one launch and `pick(null)?`, with `Ok`/`Err` arms inside a `try`, in the next. `RustItem.candidates` now matches a call against the members **this run** registered (printed name through `escapeKeyword(camelCaseToSnakeCase(…))` plus `RustParams.size()` arity) over the item and its `TypeInfo.supers` chain, and `RustVisitor.propagates` prints the `?` only when **every** candidate declares a `throws`; the call's owner comes from the AST (`RustData.ITEM` stamped by `RustItem`, `RustData.enclosingItem` for an unscoped/`super.` call, `registry.item(<qualified name>)` for a typed scope), `FunctionInfo.thrown` and `RustCalls`' sets are `LinkedHashSet`s, and `ConstructorInfo.render` sorts the thrown list it joins as `MethodInfo.render` did. `DeclVisitor` reports an unresolvable call no longer — mid-preanalysis this run's own members are still registering — the printer owns that line. Covered by `ExceptionTest`: canConvertAmbiguousCallToRustWhenEveryOverloadThrows, canConvertAmbiguousCallToRustWhenAnOverloadDoesNotThrow, canConvertAmbiguousCallOnAFieldToRust, canConvertConstructorThrowsListToRustInSortedOrder (11 -> 15) and `DiagnosticsTest`: anAmbiguousCallThisRunCanNameReportsNothing, anUnnameableCallIsStillReportedOnce (20 -> 22). `generated/` re-run (`mvn -q compile exec:java`): **177** files move (commons_lang3 9, java_java2rust 12, javaparser_core 140, javaparser_symbol_solver_core 14, picocli 1, plus `stderr.log`), 899 insertions / 1,162 deletions; `stderr.log` 1,558 -> **1,085** lines with `Cannot resolve this call of` 1,010 -> 537 and `several overloads match` 242 -> 8 while every other family stays flat (`Couldn't describe type` 19, `no package` 94, `Cannot resolve the declared type` 1, `Cannot resolve this name` 81, `Cannot resolve this field access` 71). Two launches of this tree write **byte-identical** crates (1,085 lines each, `diff -rq` clean), where two launches of `9238378` differed in **5** `.rs` files plus the log (1,556/1,008/240 against 1,549/1,001/233). `cli.Main tests tests` **195 valid, 4 invalid** (the same 4 preview-FE snippets).
+  A static member is now reached **where D-CONST declared it**. A body had read a `static` field through the `self.`/registration spelling whatever shape D-CONST printed for it, so an `impl` block's `const` initializer reached a sibling bare (`const MASK: i32 = BITS - 1;` → rustc `error[E0425]: cannot find value 'BITS' in this scope`) and a module-level static was spelled as an associated const (`crate::A::SHARED` → `error[E0599]: no associated function or constant named 'SHARED' found for struct 'A'`); the 6 pins that encoded those two spellings — `ClassTest`: staticsBecomeConstsOrModuleGlobals, canCommentOutAStaticInitializerBlock; `ImportPackageTest`: canPrintAStaticMemberThroughItsDeclaringType, canPrintAStaticMemberOfAnotherModuleInTheSameCrate, canPrintAStaticMemberOfAnotherCrateRootedAtThatCrate; `InnerClassTest`: canPrintNestedTypeMembersByTheirPath — were re-pinned from measured output after rustc proved the new form compiles and the old one does not. `RustVisitor.staticFieldPath` is now shared by `visit(NameExpr)`, the static route of `visit(FieldAccessExpr)` and that visit's `UnsolvedSymbolException` fallback: it looks the field up in the declaring `RustItem` by its **raw Java name** and answers with the item path for a compile-time constant (`crate::A::BITS`) or the bare module path for a module-level static (`crate::count`), rooted per D-PATH through `NameRegistry.printing`, falling back to `memberPath` so enum constants, instance fields and D-JDK spellings (`java::lang::Integer::MAX_VALUE`) keep printing as before. It asks `StaticInfo.promotable(transpiler)` instead of reading the cached `isConst`, which only `StaticInfo.analyze` assigns — reading that let **46** of one corpus static's uses print `crate::…::string_utils::INDEX_NOT_FOUND` beside a `pub const INDEX_NOT_FOUND` inside `impl StringUtils`. `RustCalls.addCallee` and `JavaPreanalyzer.reachableField` stop counting a static as instance state, so calling a static method no longer drags `&mut self` onto its caller (an inherited static is reached at its declaration site, through `crate::P::bump()` / `crate::count`, and its caller stays `&self`). `generated/` re-run (`mvn -q compile exec:java`): **332** files move, **4,085 insertions / 4,041 deletions**; across the `.rs` files `self.` 51,604 → **47,587** (−4,017) and `crate::` 37,829 → **42,160** (+4,331), while nothing about the *declarations* moves — module-`static`/`const` counts stay 313/240 (commons_lang3), 182/22 (javaparser_core), 34/2 (symbol-solver-core), 15/30 (picocli) and per-crate signature counts 713/106, 13,784/1,809, 1,410/3, 693/47; `stderr.log` stays **1,085** lines and is md5-identical (`1cf47cf071e12135abfc14d809dee3c7`), so no new diagnostic appears. Two launches of this tree write **byte-identical** crates (tree md5 `ce8e4651f5188a32b246bfd852bbc9d5`). Tests: `ClassTest` 10 → **14** (canReachAStaticFieldByItsOwnPathFromAStaticMethod, canReachStaticsNextToAnInstanceFieldByTheirOwnPath, canKeepAStaticMethodCallFromMutatingTheCaller, canReachAStaticsOfAnotherClassByItsDeclarationSite), `InheritanceTest` 16 → **17** (canReachAnInheritedStaticByItsDeclarationSite). `cli.Main tests tests` **200 valid, 4 invalid** (was 195; the same 4 preview-FE snippets). Left open: an `interface`'s or enum's `static final` constant prints nothing and reports nothing (`interface I { static final int C = 5; }` → `trait I {}`), a keyword-named static is unescaped on **both** sides — the corpus's only one, in `node_finder_visitor.rs`, declares `static fn: java::util::function::BiFunction;` and uses `crate::…::node_finder_visitor::fn.apply(n, arg)` — and a static whose only write sits in a `static {}` block still declares the uninitializable `static F: &[i32];`.
+- As of **2026-11-05** (`mvn test`, freshly re-verified): **215 run, 215 pass, 0 fail, 0 errors** — no regressions (the baseline failure set stays empty). An ambiguous call stopped printing differently from launch to launch: `RustVisitor.visit(MethodCallExpr)` took the trailing `?` from `thrown`, which is assigned only inside the `try` that calls `n.resolve()`, so a call javaparser cannot break apart — `pick(null)` against `pick(String)` and `pick(Object)` — printed bare in one launch and `pick(null)?`, with `Ok`/`Err` arms inside a `try`, in the next. `RustItem.candidates` now matches a call against the members **this run** registered (printed name through `escapeKeyword(camelCaseToSnakeCase(…))` plus `RustParams.size()` arity) over the item and its `TypeInfo.supers` chain, and `RustVisitor.propagates` prints the `?` only when **every** candidate declares a `throws`; the call's owner comes from the AST (`RustData.ITEM` stamped by `RustItem`, `RustData.enclosingItem` for an unscoped/`super.` call, `registry.item(<qualified name>)` for a typed scope), `FunctionInfo.thrown` and `RustCalls`' sets are `LinkedHashSet`s, and `ConstructorInfo.render` sorts the thrown list it joins as `MethodInfo.render` did. `JavaPreanalyzer` reports an unresolvable call no longer — mid-preanalysis this run's own members are still registering — the printer owns that line. Covered by `ExceptionTest`: canConvertAmbiguousCallToRustWhenEveryOverloadThrows, canConvertAmbiguousCallToRustWhenAnOverloadDoesNotThrow, canConvertAmbiguousCallOnAFieldToRust, canConvertConstructorThrowsListToRustInSortedOrder (11 -> 15) and `DiagnosticsTest`: anAmbiguousCallThisRunCanNameReportsNothing, anUnnameableCallIsStillReportedOnce (20 -> 22). `generated/` re-run (`mvn -q compile exec:java`): **177** files move (commons_lang3 9, java_java2rust 12, javaparser_core 140, javaparser_symbol_solver_core 14, picocli 1, plus `stderr.log`), 899 insertions / 1,162 deletions; `stderr.log` 1,558 -> **1,085** lines with `Cannot resolve this call of` 1,010 -> 537 and `several overloads match` 242 -> 8 while every other family stays flat (`Couldn't describe type` 19, `no package` 94, `Cannot resolve the declared type` 1, `Cannot resolve this name` 81, `Cannot resolve this field access` 71). Two launches of this tree write **byte-identical** crates (1,085 lines each, `diff -rq` clean), where two launches of `9238378` differed in **5** `.rs` files plus the log (1,556/1,008/240 against 1,549/1,001/233). `cli.Main tests tests` **195 valid, 4 invalid** (the same 4 preview-FE snippets).
 
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **209 run, 209 pass, 0 fail, 0 errors** — no regressions.
-An annotation type declaration (`@interface Command { String value(); }`) becomes a **trait**. `DeclVisitor` had no
-visitor for javaparser's `AnnotationDeclaration` — the NEXT item's own wording said `AnnotationTypeDeclaration`, a name
-the pinned 3.28.2 does not have — so the declaration created no item, printed nothing at all, and every use of the type
-fell through `TypeMapper.describeViaId`: `cmd: /* Java */ A::Command` plus an `Unknown identifier (not related to
+  An annotation type declaration (`@interface Command { String value(); }`) becomes a **trait**. `JavaPreanalyzer` had no
+  visitor for javaparser's `AnnotationDeclaration` — the NEXT item's own wording said `AnnotationTypeDeclaration`, a name
+  the pinned 3.28.2 does not have — so the declaration created no item, printed nothing at all, and every use of the type
+  fell through `TypeMapper.describeViaId`: `cmd: /* Java */ A::Command` plus an `Unknown identifier (not related to
 type solving) 'A.Command'` line. `RustPackage.annotation` and a `RustRender.render` branch send it to the same
 `renderTrait` an interface uses, and a new `AnnotationMemberInfo` gives the trait its required methods — javaparser
-keeps members in `AnnotationMemberDeclaration`, which is **not** a `MethodDeclaration`, so `visit(MethodDeclaration)`
+  keeps members in `AnnotationMemberDeclaration`, which is **not** a `MethodDeclaration`, so `visit(MethodDeclaration)`
 never reached one and registering the item alone printed `trait Command {}`. A member's `default` has nothing to
-become: `int[] counts() default {};` prints `fn counts(&self) -> &[i32];` and reports the drop. Corpus: `Unknown
+  become: `int[] counts() default {};` prints `fn counts(&self) -> &[i32];` and reports the drop. Corpus: `Unknown
 identifier` 4 -> **0**, `command_line.rs`'s 7 marker lines -> **0**, `pub trait` there 33 -> **41**, and the new family
-is **100** default-value lines, all from `picocli-4.7.7-sources.jar/picocli/CommandLine.java`; `stderr.log` 1,458 ->
+  is **100** default-value lines, all from `picocli-4.7.7-sources.jar/picocli/CommandLine.java`; `stderr.log` 1,458 ->
 **1,558** = those 100 lines plus the recorded ambiguity drift (`Cannot resolve this call of` 1,007 -> 1,010,
 `several overloads match` 239 -> 242), and the 237 lines naming `JavaParserAnnotationDeclaration` in a **call** position
-are unchanged. `generated/` moves **257 tracked files, 977 insertions / 415 deletions**, plus one new file
-(`java_java2rust/src/java2rust/annotation_member_info.rs`, 84 lines): 7 files carry real change — `command_line.rs`
+  are unchanged. `generated/` moves **257 tracked files, 977 insertions / 415 deletions**, plus one new file
+  (`java_java2rust/src/java2rust/annotation_member_info.rs`, 84 lines): 7 files carry real change — `command_line.rs`
 409/13, `stderr.log` 132/32, this repo's transpile of itself (`rust_package.rs` 13/0, `rust_render.rs` 5/0),
-javaparser_core's `derived_property.rs` 5/0 and `generated.rs` 7/0, commons_lang3's `to_string_summary.rs` 8/0 —
-while **217** files move ≤2 lines each in the noise band. Tests: `AnnotationTest` 2 -> 4 (canConvertNestedAnnotationDeclarationToRust,
-canConvertAnnotationMembersWithDefaultsToRust); the mutation checks are what prove the pins bind — an early return in the
-new visitor measures **4 run, 2 failures**, dropping `registry.register(item)` **1 failure** with `cmd: /* Java */
+  javaparser_core's `derived_property.rs` 5/0 and `generated.rs` 7/0, commons_lang3's `to_string_summary.rs` 8/0 —
+  while **217** files move ≤2 lines each in the noise band. Tests: `AnnotationTest` 2 -> 4 (canConvertNestedAnnotationDeclarationToRust,
+  canConvertAnnotationMembersWithDefaultsToRust); the mutation checks are what prove the pins bind — an early return in the
+  new visitor measures **4 run, 2 failures**, dropping `registry.register(item)` **1 failure** with `cmd: /* Java */
 A::Command,` in the actual, and neutering the member loop **2 failures** with an empty `trait Command {}`. `cli.Main
 tests tests` **191 valid, 4 invalid** (was 189; the same four `PatternSwitchTest` previews). Left open: a nested
-annotation prints at file level while its registered path keeps the enclosing type (the nesting-path item), and an
-annotation member is never in `NameRegistry`'s method map (`ResolvedAnnotationMemberDeclaration` has no
+  annotation prints at file level while its registered path keeps the enclosing type (the nesting-path item), and an
+  annotation member is never in `NameRegistry`'s method map (`ResolvedAnnotationMemberDeclaration` has no
 `getQualifiedSignature()`), so a *call* of one still resolves through the solver only.
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **207 run, 207 pass, 0 fail, 0 errors** — no regressions.
 A record resolves the interfaces it implements, so it gets the same pre-rendered `impl … for … {}` block a class
@@ -71,54 +71,54 @@ P2 {}`; with `getAllInterfaces()` restored the suite measures **207 run, 2 failu
 0 failures**. `cli.Main tests tests` **189 valid, 4 invalid** (was 188). The one record gap left is the compact constructor.
 
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **206 run, 206 pass, 0 fail, 0 errors** — no regressions.
-A record's header components are its struct's fields. javaparser keeps them in `RecordDeclaration.getParameters()` —
-measured `members=0 parameters=2` for `record P(int a, String b)` — so `RustItem.fields` was always empty for a record:
+  A record's header components are its struct's fields. javaparser keeps them in `RecordDeclaration.getParameters()` —
+  measured `members=0 parameters=2` for `record P(int a, String b)` — so `RustItem.fields` was always empty for a record:
 the header printed `pub struct P;` while the body printed `self.a`, and rustc reads that pair as 2 errors, `error[E0609]:
 no field `a` on type `&P`` (exit 1); with the components in the header the same file compiles clean (exit 0, no output).
-`DeclVisitor.visit(RecordDeclaration)` (`src/java2rust/DeclVisitor.java:465`) adds one `ComponentFieldInfo` per component
-to `item.fields` before `super.visit(n, arg)` — components first, then any body declaration, though javac rejects an
-instance field in a record body ("consider replacing field with record component"), so only that order is observable in
-legal input. The class is a `FieldInfo` over a stand-in `VariableDeclarator`, the device `BaseFieldInfo` uses for D7's
-composed half, and both its overrides are load-bearing: the stand-in's type node is detached from the parsed unit while
+`JavaPreanalyzer.visit(RecordDeclaration)` (`src/java2rust/DeclVisitor.java:465`) adds one `ComponentFieldInfo` per component
+  to `item.fields` before `super.visit(n, arg)` — components first, then any body declaration, though javac rejects an
+  instance field in a record body ("consider replacing field with record component"), so only that order is observable in
+  legal input. The class is a `FieldInfo` over a stand-in `VariableDeclarator`, the device `BaseFieldInfo` uses for D7's
+  composed half, and both its overrides are load-bearing: the stand-in's type node is detached from the parsed unit while
 `TypeMapper.describe` resolves, so `analyze` and `defaultValue` describe the **component's own** node — deleting
 `ComponentFieldInfo.defaultValue` puts 2 lines in the probe's log (`17:20: Couldn't describe type 'String':
 IllegalStateException: The node is not inserted in a CompilationUnit`, `'int'` at `17:33`), both from the struct literal
-a record constructor builds (`Ctor { name: null, n: 0 }`, and why `FieldInfo.javaDefault` went `private` → package-private).
-Describing the component's node is what lets a class-typed component print its D-JDK path (`label: java::lang::String`),
-an array component print a slice (`data: &[i32]`) and a keyword-named component escape at the field site (`RustVisibility`'s
+  a record constructor builds (`Ctor { name: null, n: 0 }`, and why `FieldInfo.javaDefault` went `private` → package-private).
+  Describing the component's node is what lets a class-typed component print its D-JDK path (`label: java::lang::String`),
+  an array component print a slice (`data: &[i32]`) and a keyword-named component escape at the field site (`RustVisibility`'s
 `String in` → `r#in: java::lang::String,`). Covered by the new `RecordTest.canPrintRecordComponentsAsFields` plus 9
-re-pinned struct headers — 7 in `RecordTest`, 2 in `PatternSwitchTest` (`Pair` → `a: i32, b: i32`) — every one from
-measured `target/surefire-reports` output. Corpus (same 4 sources): `stderr.log` **1,453 → 1,459** lines, inside the
-1,453-1,466 band, with a sorted `comm` leaving only ambiguous-overload lines on either side (`several overloads match`
+  re-pinned struct headers — 7 in `RecordTest`, 2 in `PatternSwitchTest` (`Pair` → `a: i32, b: i32`) — every one from
+  measured `target/surefire-reports` output. Corpus (same 4 sources): `stderr.log` **1,453 → 1,459** lines, inside the
+  1,453-1,466 band, with a sorted `comm` leaving only ambiguous-overload lines on either side (`several overloads match`
 233 → 239) and no family appearing (`Couldn't describe type` stays 19); `generated/` moves 17 files plus the new
 `java2rust/component_field_info.rs`, of which `java2rust/mod.rs` 1/0 (`pub mod component_field_info;`), `cli/test_parser.rs`
 19/3, `java2rust/rust_self.rs` 5/1, `rust_visibility.rs` 3/1 and `type_mapper.rs` 4/1 are this project's six records
-gaining **19** component fields — so the reads that used to dangle now match fields (`rust_self.rs:13` `return
+  gaining **19** component fields — so the reads that used to dangle now match fields (`rust_self.rs:13` `return
 self.template;`, `rust_visibility.rs:20` `"pub(in %s) ".formatted(self.r#in)`, `type_mapper.rs:33/61`
 `self.diagnostics`/`self.registry`, `test_parser.rs:225` `formatted(self.file, self.line, self.suite, self.name,
 self.ordinal)`); the other 12 moves are the recorded `thrown(A | B)` order and `?`-propagation noise. `cli.Main tests
 tests` **188 valid, 4 invalid** (the same 4 preview-FE snippets). A `CompactConstructorDeclaration` (`public P { }`)
-still has no `DeclVisitor` visitor — measured again, it prints nothing and reports nothing, no throw. A record
-implementing an interface is resolved in the entry above.
+still has no `JavaPreanalyzer` visitor — measured again, it prints nothing and reports nothing, no throw. A record
+  implementing an interface is resolved in the entry above.
 
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **205 run, 205 pass, 0 fail, 0 errors** — no regressions.
-A record body's members now render in the record's `impl` block. `RustRender.renderRecord` returned at the struct
-header whenever `item.fields` was empty — for a record that is **always**, javaparser keeps the header components in
+  A record body's members now render in the record's `impl` block. `RustRender.renderRecord` returned at the struct
+  header whenever `item.fields` was empty — for a record that is **always**, javaparser keeps the header components in
 `getParameters()` and `getFields()` is the body's — so only `#[derive(…)] pub struct P;` printed: a record's method,
 `static` field, D-CONST `const` and `impl`-for blocks were all unreachable. The item never lost the members:
-`DeclVisitor` visits a record body through the shared `RustItem.method`/`RustItem.staticField`
+`JavaPreanalyzer` visits a record body through the shared `RustItem.method`/`RustItem.staticField`
 (`src/java2rust/RustItem.java:125`/`:112`), which append to the item's `methods`/`statics` lists (`:27`/`:32`), so
-only `RustRender.renderRecord` (`:242`, reached from `RustRender.render`'s `instanceof RecordDeclaration` branch at
+  only `RustRender.renderRecord` (`:242`, reached from `RustRender.render`'s `instanceof RecordDeclaration` branch at
 `:22`) threw them away — and the fix is those lines in that one render, which also routes the static and method
-renderers through `RustItem.reindent` the way `renderClass`/`renderUnit` already do, so a multi-line body nests
-correctly inside the impl block. Measured with HEAD's `RustRender.java` restored and only `RecordTest`
+  renderers through `RustItem.reindent` the way `renderClass`/`renderUnit` already do, so a multi-line body nests
+  correctly inside the impl block. Measured with HEAD's `RustRender.java` restored and only `RecordTest`
 run: **7 run, 4 failures** (`canConvertRecordWithBodyToRust`:23, `canConvertRecordImplementsToRust`:60 and
 `canConvertRecordCustomMethodsToRust`:162 — pins that already expect the impl block — plus the new D-CONST case) →
-**7 run, 0 failures**; the whole suite 205/205. `cli.Main tests tests` **187 valid, 4 invalid** (the same four
-preview-FE snippets). Corpus regenerated with the same four sources: `stderr.log` **1,453** lines, inside the drift
-band the parse-problem commit recorded (1,466 / 1,464 / 1,462 / 1,456). `generated/` moves 6 files: `rust_render.rs`
+  **7 run, 0 failures**; the whole suite 205/205. `cli.Main tests tests` **187 valid, 4 invalid** (the same four
+  preview-FE snippets). Corpus regenerated with the same four sources: `stderr.log` **1,453** lines, inside the drift
+  band the parse-problem commit recorded (1,466 / 1,464 / 1,462 / 1,456). `generated/` moves 6 files: `rust_render.rs`
 24/23 (this fix transpiled), `rust_self.rs`/`type_mapper.rs`/`test_parser.rs` records printing their body members —
-in a corpus file that was the first visible proof of the fix — plus the usual 2/2 drift in `array_utils.rs` and
+  in a corpus file that was the first visible proof of the fix — plus the usual 2/2 drift in `array_utils.rs` and
 `jar_type_solver.rs`. `impl Big for P2` did not print then: `canConvertRecordImplementsToRust` passed with that block absent, which is the measurement that kept the gap open; both record items it shared with the entries above — components-as-fields and the impl-for block — are now resolved.
 
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **204 run, 204 pass, 0 fail, 0 errors** — no regressions.
@@ -158,137 +158,137 @@ Left open: an annotation type declaration is never registered (`STDERR.md` keeps
 aborts the run — `public record P(int a) { String b; }` throws `IllegalStateException: Symbol resolution not configured` from
 `TranspilerTypeSolver.reload`, measured the same on the pre-fix build.
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **200 run, 200 pass, 0 fail, 0 errors** — no regressions.
-An unresolvable type now prints the model's marker for an unknown type, `/* Java */ <name>`, instead of javaparser's
-own failure text (D-MSG): that message is a sentence (`Unsolved symbol : CtClass`), and in type position it stops being
-a comment and reads as the member's declared type — the corpus printed 19 such signatures (`fn get_class_from_pool(&self,
+  An unresolvable type now prints the model's marker for an unknown type, `/* Java */ <name>`, instead of javaparser's
+  own failure text (D-MSG): that message is a sentence (`Unsolved symbol : CtClass`), and in type position it stops being
+  a comment and reads as the member's declared type — the corpus printed 19 such signatures (`fn get_class_from_pool(&self,
 class_name: …) -> /* Unsolved symbol : CtClass */ CtClass {`) and one broken line (`trait A</* Unsolved symbol : Foo */ T>
 {}`). The reason stays on the positioned stderr report, which all five sites (`TypeMapper.describe`, `RustTyParams.analyze`,
 `TypeInfo.analyzeInterface`'s supertraits and type parameters, `TypeInfo.analyzeImpls` through `Diagnostics.reason`) already
-emitted; where a comment cannot stand the construct loses the failed part, so a type parameter prints **unbounded**
+  emitted; where a comment cannot stand the construct loses the failed part, so a type parameter prints **unbounded**
 (`class A<T extends Foo>` -> `struct A<T>;`). Corpus (both trees, one recipe): `Unsolved symbol` **20 lines in 17 files ->
 1** (the line left is javaparser's own exception's string argument); the marker `/* Java */` 33 lines in 12 files -> **53
 in 29**; `generated/` diff 21 files / 124+ / 121−; `stderr.log` 1,463 -> **1,464** with `Couldn't describe type` flat at 19
-— and the +1 is band, proven by **two launches of the identical build printing 1,466 then 1,464**, every differing line
-in the ambiguous-overload family (the committed log diff is 71 one-sided lines, **0** outside that family). Covered by
+  — and the +1 is band, proven by **two launches of the identical build printing 1,466 then 1,464**, every differing line
+  in the ambiguous-overload family (the committed log diff is 71 one-sided lines, **0** outside that family). Covered by
 `ClassTest`: canPrintAnUnresolvableTypeInASignature, `GenericsTest`: canPrintAnUnresolvableTypeParameterUnbounded,
 `InheritanceTest`: canPrintAnUnresolvableSupertraitFromItsSourceText and `DiagnosticsTest`:
 aFailedTypeLookupReportsItsReasonNotItsOwnText. Left open: an unresolvable **superclass** is fatal (`Java2Rust.test` throws
 `UnsolvedSymbolException`, no output), a **local's** unresolvable type prints bare (`let x: Foo = null;` — a different
-route than `describe(Type)`, no marker, no report), and an **array of** one keeps raw Java (`fs: /* Java */ Foo[],`).
-An initializer block now prints its body **translated, then commented out**: `InitInfo.render` describes it through
-the transpiler, `InitInfo.toString` comments every line through the new `RustItem.commented` and puts the reason on
-the block's own line, and `Diagnostics` gets one report per block (`… in <Type>#init: A static initializer block:
+  route than `describe(Type)`, no marker, no report), and an **array of** one keeps raw Java (`fs: /* Java */ Foo[],`).
+  An initializer block now prints its body **translated, then commented out**: `InitInfo.render` describes it through
+  the transpiler, `InitInfo.toString` comments every line through the new `RustItem.commented` and puts the reason on
+  the block's own line, and `Diagnostics` gets one report per block (`… in <Type>#init: A static initializer block:
 Rust has no equivalent, so its body is commented out`). Commented rather than live because the statements could never
-run where they print: Rust has no initializer block, a D-CONST module-level `static` is not an assignable binding, and
-a function standing in for the block would have no caller. Corpus (both trees, one recipe): the 19 blocks in 15 files
-(all static) went from **130 live `.class` lines of raw Java** — 206 `.class` occurrences in 27 files — to **0** live
-lines and **137** commented `java::lang::class_of::<T>()` calls in 7 files, with 62 `.class` lines left (54 line
-comments, 8 string literals); `stderr.log` 1,433 → **1,463** (+19 block reports, +12 `Cannot resolve this type` lines
-from a static block body newly analysed in `JavassistAnnotationMemberDeclaration#init`, −1 ambiguous call), `generated/`
+  run where they print: Rust has no initializer block, a D-CONST module-level `static` is not an assignable binding, and
+  a function standing in for the block would have no caller. Corpus (both trees, one recipe): the 19 blocks in 15 files
+  (all static) went from **130 live `.class` lines of raw Java** — 206 `.class` occurrences in 27 files — to **0** live
+  lines and **137** commented `java::lang::class_of::<T>()` calls in 7 files, with 62 `.class` lines left (54 line
+  comments, 8 string literals); `stderr.log` 1,433 → **1,463** (+19 block reports, +12 `Cannot resolve this type` lines
+  from a static block body newly analysed in `JavassistAnnotationMemberDeclaration#init`, −1 ambiguous call), `generated/`
 diff 20 files / 443+ / 363−, and two launches of the identical build are byte-identical. Covered by `ClassTest`:
 canCommentOutAStaticInitializerBlock, canCommentOutAnInstanceInitializerBlock, and `DiagnosticsTest`:
 anInitializerBlockIsReportedAndCommentedOut. Left open and pinned as measured: a static block's field write still prints
 `self.` (the static-member gap) and a static field whose only write was in a block prints the uninitializable
 `static F: &[i32];`.
-An array **value** now prints as a slice where the model declares one (D-ARR, `RustVisitor.sliceSite`): a `&[T]` parameter
-rejects a bare array value (`error[E0308]: expected &[i32], found [{integer}; 2]`), so the level whose bracket prints at a
-slice-typed **site** takes one `&` — a call argument (`printArguments`), a `return` from a member whose printed return type
-starts `&[` (`sliceReturn`), an assignment to a slice-typed field (`sliceTarget`, resolving the target's `ResolvedValueDeclaration`), and
-— through `JavaTranspiler.describe(expr, sliceSite)` — a static initializer (`StaticInfo.analyze`) and a constructor
-struct-literal entry (`FieldInfo.defaultValue`, reading its own type because fields are analyzed after a constructor renders).
-A spooned nested element carries its own `&` (`&[&[1, 2], &[3, 4]]`); a repeated `[…; N]` level does not, because rustc
-never context-types it (`&[&[0; 3]; 2]` is rejected, as is rustc's own suggestion — only the spelled `&[&[0; 3], &[0; 3]]`
+  An array **value** now prints as a slice where the model declares one (D-ARR, `RustVisitor.sliceSite`): a `&[T]` parameter
+  rejects a bare array value (`error[E0308]: expected &[i32], found [{integer}; 2]`), so the level whose bracket prints at a
+  slice-typed **site** takes one `&` — a call argument (`printArguments`), a `return` from a member whose printed return type
+  starts `&[` (`sliceReturn`), an assignment to a slice-typed field (`sliceTarget`, resolving the target's `ResolvedValueDeclaration`), and
+  — through `JavaTranspiler.describe(expr, sliceSite)` — a static initializer (`StaticInfo.analyze`) and a constructor
+  struct-literal entry (`FieldInfo.defaultValue`, reading its own type because fields are analyzed after a constructor renders).
+  A spooned nested element carries its own `&` (`&[&[1, 2], &[3, 4]]`); a repeated `[…; N]` level does not, because rustc
+  never context-types it (`&[&[0; 3]; 2]` is rejected, as is rustc's own suggestion — only the spelled `&[&[0; 3], &[0; 3]]`
 is accepted, and the corpus has no such site). Locals and `for` iterables stay bare. Three tests added (`ArrayTest`:
 canConvertArrayValuesAtSliceSites, canConvertArrayFieldIntoTheConstructorLiteral, cannotConvertAnArrayVariableAtASliceSite
-— the last pinning the unfixed named-variable gap) and four pins re-pinned from measured output (`self.m(&[1, 2])`,
+  — the last pinning the unfixed named-variable gap) and four pins re-pinned from measured output (`self.m(&[1, 2])`,
 `self.q(&[[0; 3]; 2])`, `return &[1, 2]`, `static F: &[i32] = &[3]`); `cli.Main tests tests` **179 valid / 4 invalid** (the
-same 4). Corpus: 38 `.rs` files differ, 584 insertions / 501 deletions, `stderr.log` 1,434 → **1,433** (`Cannot resolve
+  same 4). Corpus: 38 `.rs` files differ, 584 insertions / 501 deletions, `stderr.log` 1,434 → **1,433** (`Cannot resolve
 this call of` 1,007 → 1,006, `no package` 94, `several overloads match` 238); of the 179 array-typed statics the 134 that
-carried a bare value now print `&[…]` (0 bare left), 22 argument positions, 10 `self.field = &[…]` and 11 `return &[…]`
+  carried a bare value now print `&[…]` (0 bare left), 22 argument positions, 10 `self.field = &[…]` and 11 `return &[…]`
 print a reference, 49 lines carry nested `&[&[…]]`, and 0 `let` binding and 0 `for` iterable gained one — the 19 `[T; N]
 = [ … ]` locals are untouched. Struct fields declared `&[T]` still need a lifetime (`error[E0106]: missing lifetime specifier`),
-so field and return slice sites are pinned from the transpiler's output rather than compiled — see the finding in `NEXT.md`.
-A `use` line now names the module that **prints** its type: `RustImport.analyze` looks the imported
-type up in `NameRegistry` (`RustImport.type` = `registry.item(typeId())`, `typeId()` dropping the
-member segments through `belowType()` — 0 for `import T;` and `import static T.*;`, 1 for
+  so field and return slice sites are pinned from the transpiler's output rather than compiled — see the finding in `NEXT.md`.
+  A `use` line now names the module that **prints** its type: `RustImport.analyze` looks the imported
+  type up in `NameRegistry` (`RustImport.type` = `registry.item(typeId())`, `typeId()` dropping the
+  member segments through `belowType()` — 0 for `import T;` and `import static T.*;`, 1 for
 `import static T.m;`, -1 for a package's `import p.*;`, which never names a type) and
 `toString(RustJar)` prints `type.path()` in its own crate, `type.absolutePath()` from another —
-the per-**file** module (`use crate::com::app::command_line::Model;` for `CommandLine.Model`, whose
-D-T12 item lives in `command_line.rs` beside its owner). A member import hangs below its type
-(`use …::Helper::SHARED;`), an on-demand package import stays at the package
-(`use crate::com::app::other;`), and an unregistered type falls back to the package this run printed
-(`canFallBackToPackageLevelForAnUnregisteredType`). Measured over `generated/`: 4,209 live `use`
+  the per-**file** module (`use crate::com::app::command_line::Model;` for `CommandLine.Model`, whose
+  D-T12 item lives in `command_line.rs` beside its owner). A member import hangs below its type
+  (`use …::Helper::SHARED;`), an on-demand package import stays at the package
+  (`use crate::com::app::other;`), and an unregistered type falls back to the package this run printed
+  (`canFallBackToPackageLevelForAnUnregisteredType`). Measured over `generated/`: 4,209 live `use`
 lines name a type in its file module and 11 of the 105 commented lines are rescued (`no package`
 105 -> 94); 305 static-member lines still end below a type whose non-constant static prints at
-module level (D-CONST) and 367 name annotation declarations, which `DeclVisitor` never registers.
-A constructor now builds its value as a local and yields it: `ConstructorInfo.render` describes the body, then splices
+  module level (D-CONST) and 367 name annotation declarations, which `JavaPreanalyzer` never registers.
+  A constructor now builds its value as a local and yields it: `ConstructorInfo.render` describes the body, then splices
 `let mut self_ = <Class> { <one entry per field> };` in after the block’s `{` and ends the body with `self_` as the function’s value
-(`ConstructorInfo.RECEIVER`), because Rust has no binding for `self` before the value exists — `let mut self = …` is rejected outright
-(`error: `mut` must be followed by a named binding`). `RustVisitor.receiver()` prints `self_` in every `self` position inside a
-constructor body — an implied or explicit `this`, a field read, `super.<member>` (so `self_.base`) — and `RustVisitor.valuelessReturn`
+  (`ConstructorInfo.RECEIVER`), because Rust has no binding for `self` before the value exists — `let mut self = …` is rejected outright
+  (`error: `mut` must be followed by a named binding`). `RustVisitor.receiver()` prints `self_` in every `self` position inside a
+  constructor body — an implied or explicit `this`, a field read, `super.<member>` (so `self_.base`) — and `RustVisitor.valuelessReturn`
 turns a bare `return;` into `return self_` while an inner lambda’s / anonymous class’s bare return stays bare. A struct field never
-prints an initializer (`error[E0658]: default values on fields are experimental`), so `FieldInfo.toString` is bare and `FieldInfo.defaultValue`
+  prints an initializer (`error[E0658]: default values on fields are experimental`), so `FieldInfo.toString` is bare and `FieldInfo.defaultValue`
 moves the value into the literal — the initializer when it prints, otherwise Java’s zero for the type (`false` / `0` / the model’s `null`).
 `BaseFieldInfo.defaultValue` supplies `base: <superclass>::new()` for Java’s implicit `super()`, a real `super(<args>)` replaces that entry
-with the printed call and its own statement is suppressed through `ConstructorInfo.consumed` (node identity) so the composed half is built
-once, and a `this(<args>)` call becomes the whole binding instead (`let mut self_ = A::new(5);`). `ConstructorInfo.modeled` leaves
-interfaces, enum constants and anonymous classes on the old body-only form. `tests/ConstructorTest.java` (6 tests: the local binding,
-a defaulted entry per field, a unit struct’s bare name, `return self_`, a bare return kept inside a lambda, an initializer with no
-constructor) plus **14 pins re-pinned from measured output** (ArrayTest 1, ClassTest 2, InheritanceTest 4, InnerClassTest 1, LambdaTest
-2, LiteralTest 1, ModifierTest 1, SuperThisTest 2 — each one a struct field losing its `= value` or a `fn new` body gaining the binding).
+  with the printed call and its own statement is suppressed through `ConstructorInfo.consumed` (node identity) so the composed half is built
+  once, and a `this(<args>)` call becomes the whole binding instead (`let mut self_ = A::new(5);`). `ConstructorInfo.modeled` leaves
+  interfaces, enum constants and anonymous classes on the old body-only form. `tests/ConstructorTest.java` (6 tests: the local binding,
+  a defaulted entry per field, a unit struct’s bare name, `return self_`, a bare return kept inside a lambda, an initializer with no
+  constructor) plus **14 pins re-pinned from measured output** (ArrayTest 1, ClassTest 2, InheritanceTest 4, InnerClassTest 1, LambdaTest
+  2, LiteralTest 1, ModifierTest 1, SuperThisTest 2 — each one a struct field losing its `= value` or a `fn new` body gaining the binding).
 `cli.Main tests tests` 170 -> **176 valid / 4 invalid** (the same 4: two `PatternSwitchTest` previews, `let b: i32 = +20;`,
 `synchronized (self)`). Corpus: 725 `.rs` files differ, **10,324 insertions / 3,203 deletions**, `stderr.log` 1,442 -> **1,444** with the
-families at 1,006 / 238 / 105 (from 1,005 / 237 / 104) — the `no package` +1 is this change’s own
+  families at 1,006 / 238 / 105 (from 1,005 / 237 / 104) — the `no package` +1 is this change’s own
 `src/java2rust/ConstructorInfo.java:13:1: no package org.jspecify.annotations in this run` import line — and an identical second launch
-landed at 1,444 with the same family counts (90 one-sided lines, all the ambiguous-overload pair), so the +2 sits inside the band. Measured
-shapes: 1,495 `let mut self_` bindings (97 the unit-struct `let mut self_ = ExitCode;` form), 497 `base: <T>::new(` literal entries, 159
-struct-field defaults gone from the tree (130 carried into a literal, 29 landing nowhere in 6 structs that declare no constructor),
-**82 fielded structs print no `fn new` at all**, and 832 of the 1,495 bodies never mention `self_.` — the `unused_mut` noise of always
-binding `mut` — both tracked as findings below.
+  landed at 1,444 with the same family counts (90 one-sided lines, all the ambiguous-overload pair), so the +2 sits inside the band. Measured
+  shapes: 1,495 `let mut self_` bindings (97 the unit-struct `let mut self_ = ExitCode;` form), 497 `base: <T>::new(` literal entries, 159
+  struct-field defaults gone from the tree (130 carried into a literal, 29 landing nowhere in 6 structs that declare no constructor),
+  **82 fielded structs print no `fn new` at all**, and 832 of the 1,495 bodies never mention `self_.` — the `unused_mut` noise of always
+  binding `mut` — both tracked as findings below.
 
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **182 run, 182 pass, 0 fail, 0 errors** — no regressions.
-The composed `base: <superclass>` half stopped depending on declaration order. `DeclVisitor` added `BaseFieldInfo` while
-visiting the *subclass*, gated on `!composed.fields.isEmpty()`, so a superclass declared later in the crate contributed no
-half at all while the printed bodies kept walking the hop — `self.base.x` in a struct that never declares `base`. `JavaTranspiler.composeSupers`
+  The composed `base: <superclass>` half stopped depending on declaration order. `JavaPreanalyzer` added `BaseFieldInfo` while
+  visiting the *subclass*, gated on `!composed.fields.isEmpty()`, so a superclass declared later in the crate contributed no
+  half at all while the printed bodies kept walking the hop — `self.base.x` in a struct that never declares `base`. `JavaTranspiler.composeSupers`
 adds it now, after **every** crate is preanalyzed, over `NameRegistry.allItems()`, at `fields.add(0, …)` so the half stays first,
-for every class with a class superclass: **a superclass with no fields still gets one** (an inherited method and `super.<member>`
+  for every class with a class superclass: **a superclass with no fields still gets one** (an inherited method and `super.<member>`
 are reached through it — `struct B;` beside `struct A { base: B, }`), and a superclass this run never prints composes the assumed
-crate that owns it (D-JDK: `base: java::lang::RuntimeException` — the same crate `super(…)` delegation already calls). Interfaces
-and the implicit `java.lang.Object` superclass add nothing; the Object filter matters because javaparser resolves a bare `extends`
+  crate that owns it (D-JDK: `base: java::lang::RuntimeException` — the same crate `super(…)` delegation already calls). Interfaces
+  and the implicit `java.lang.Object` superclass add nothing; the Object filter matters because javaparser resolves a bare `extends`
 to it, and unfiltered the pass composed `base: java::lang::Object` on **every** class. Four pins that had encoded the gap were
-re-pinned from measured output (`InheritanceTest` canConvertSubclassDeclaredBeforeItsSuperclass / canConvertClassWithDefaultMethods
-/ canConvertClassWithStaticMethods and `SuperThisTest` canPrintConstructorDelegationAsANewCall — each `struct X;` -> `struct X {
+  re-pinned from measured output (`InheritanceTest` canConvertSubclassDeclaredBeforeItsSuperclass / canConvertClassWithDefaultMethods
+  / canConvertClassWithStaticMethods and `SuperThisTest` canPrintConstructorDelegationAsANewCall — each `struct X;` -> `struct X {
 base: <Super>, }`), three added: canReachAnInheritedMemberOfASuperclassDeclaredLater (a `self.base.x` read in the subclass
-declared first), canComposeABaseFieldForASuperclassWithoutFields, canComposeABaseFieldFromTheAssumedJdkCrate. `cli.Main tests tests`
+  declared first), canComposeABaseFieldForASuperclassWithoutFields, canComposeABaseFieldFromTheAssumedJdkCrate. `cli.Main tests tests`
 167 -> **170 valid / 4 invalid** (the same 4 `PatternSwitchTest` previews). Corpus: `base:` lines 193 -> **533**, 219 files read
 `self.base` and only **2** lack the field (119 on this word-boundary count, the 120 NEXT quoted counted a `self.baseType` prefix)
 — `str_tokenizer.rs:299` `super.clone()` in a class with no `extends` clause and `control_flow_logic.rs:268` inside an anonymous
-class, both now tracked as findings below. 313 `.rs` files differ, 730 insertions / 239 deletions (commons_lang3 63 files,
-javaparser_core 197, symbol_solver 45, picocli 1, `java_java2rust` 7); `stderr.log` 1,443 -> **1,442** with the ambiguous pair down to
-1,005 / 237 (from 1,007 / 239) and `no package` 103 -> **104** — that +1 is this change’s own `BaseFieldInfo` import line — and `ArrayUtils::clone(`
+  class, both now tracked as findings below. 313 `.rs` files differ, 730 insertions / 239 deletions (commons_lang3 63 files,
+  javaparser_core 197, symbol_solver 45, picocli 1, `java_java2rust` 7); `stderr.log` 1,443 -> **1,442** with the ambiguous pair down to
+  1,005 / 237 (from 1,007 / 239) and `no package` 103 -> **104** — that +1 is this change’s own `BaseFieldInfo` import line — and `ArrayUtils::clone(`
 flat at 46; a second launch of the same code through the `tests`-free direct recipe also landed at 1,442 (34 one-sided lines each
-way), so the −1 line is drift, not the fix.
+  way), so the −1 line is drift, not the fix.
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **179 run, 179 pass, 0 fail, 0 errors** — no regressions.
 `super.<member>` stopped printing the Rust keyword: `RustVisitor.visit(SuperExpr)` prints `self.base`, so a super call and
-a super field read both go through the D7 composed field — `super.m()` -> `self.base.m()`, `super.x` -> `self.base.x`.
-The path form was rejected on measurement: `impl crate::B for A` re-prints the subclass’s overriding `fn m`, so
+  a super field read both go through the D7 composed field — `super.m()` -> `self.base.m()`, `super.x` -> `self.base.x`.
+  The path form was rejected on measurement: `impl crate::B for A` re-prints the subclass’s overriding `fn m`, so
 `<Super>::m(self)` selects the override and recurses, while the field form selects `impl <Super>`’s own body — which
-is what Java’s `super.` dispatch means. The optional type name of `<Type>.super.<member>` (an outer instance, an interface
-hop) is dropped, exactly as the outer instance of `outer.super(…)` is dropped by constructor delegation. `DeclVisitor.onSelf`
+  is what Java’s `super.` dispatch means. The optional type name of `<Type>.super.<member>` (an outer instance, an interface
+  hop) is dropped, exactly as the outer instance of `outer.super(…)` is dropped by constructor delegation. `JavaPreanalyzer.onSelf`
 also classifies a `SuperExpr` receiver as the instance, so D-MUT follows a super call: in `generated/`, `RustPackage.analyze_types`
 and `RustJar.analyze_types` gained `&mut self` because they reach `RustItem.analyze_types` through `self.base` / their own fields.
-Covered by `SuperThisTest`: canPrintSuperFieldsAndCallsOnTheSameBase, canMakeAMutatingSuperCallTakeMutSelf and
-canDropTheTypeNameOfAQualifiedSuperCall (2 -> 5 methods), plus `canConvertSuperThisAccessToRust` re-pinned (its body line ->
+  Covered by `SuperThisTest`: canPrintSuperFieldsAndCallsOnTheSameBase, canMakeAMutatingSuperCallTakeMutSelf and
+  canDropTheTypeNameOfAQualifiedSuperCall (2 -> 5 methods), plus `canConvertSuperThisAccessToRust` re-pinned (its body line ->
 `self.base.m() + self.y`). `generated/` re-run (`mvn -q compile exec:java`): the 1,120 `super.` lines in 148 files NEXT counted
-are **19 in 13 files**, all doc-comment prose (`{@code super.toString()}`, javaparser’s own javadoc) and 0 live code; 1,101 of
-them became `self.base.` as a same-line replacement — 1,099 in the four Maven crates (`javaparser_core` 969, `commons_lang3`
+  are **19 in 13 files**, all doc-comment prose (`{@code super.toString()}`, javaparser’s own javadoc) and 0 live code; 1,101 of
+  them became `self.base.` as a same-line replacement — 1,099 in the four Maven crates (`javaparser_core` 969, `commons_lang3`
 103, `javaparser_symbol_solver_core` 17, `picocli` 10) plus 2 in `java_java2rust` — a 146-file `.rs` diff, 1,386 insertions /
-1,382 deletions (+4 is this repo’s own transpiled source, carrying the `onSelf` branch). `stderr.log` 1,437 -> **1,443**, all
-+6 inside the ambiguous-overload pair (1,001 -> 1,007 and 233 -> 239) with `Cannot analyze this constructor` 15, `Couldn’t describe
+  1,382 deletions (+4 is this repo’s own transpiled source, carrying the `onSelf` branch). `stderr.log` 1,437 -> **1,443**, all
+  +6 inside the ambiguous-overload pair (1,001 -> 1,007 and 233 -> 239) with `Cannot analyze this constructor` 15, `Couldn’t describe
 type` 19, `Unknown identifier` 10, `no package` 103 and `array_utils.rs`’s 46 `ArrayUtils::clone(` flat; the same code re-ran at
-1,454 (1,018 / 250) on the first of two launches, 217 differing lines all in that pair, so the movement is launch drift and no
-family appeared. `cli.Main tests tests` 164 -> **167 valid / 4 invalid** (the same 4 `PatternSwitchTest` previews). Newly visible
-and now the NEXT item: 220 files (was 203) read `self.base` while `base:` field declarations stay at 193, so **120** (was 104)
+  1,454 (1,018 / 250) on the first of two launches, 217 differing lines all in that pair, so the movement is launch drift and no
+  family appeared. `cli.Main tests tests` 164 -> **167 valid / 4 invalid** (the same 4 `PatternSwitchTest` previews). Newly visible
+  and now the NEXT item: 220 files (was 203) read `self.base` while `base:` field declarations stay at 193, so **120** (was 104)
 read a field that was never declared.
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **176 run, 176 pass, 0 fail, 0 errors** — no regressions.
 An array creation stopped printing a declaration fragment in an expression’s place: `RustVisitor.visit(ArrayCreationExpr)` printed `: <ty> = <fill>` on **every** visit, and its guard `!isNullOrEmpty(n.getLevels())` is always true (an `ArrayCreationExpr` carries one `ArrayCreationLevel` per bracket pair — measured `new int[]{1, 2}` -> levels=1, dimensionless=1), so the branch that visited the initializer’s values never ran: `int[] b = new int[]{1, 2}` printed `let b: [i32; ] = [0; ];` — values dropped, and a level with no dimension printed an empty `; `, which is not a type at all.
@@ -312,9 +312,9 @@ A fact worth keeping, measured with `rustc` rather than `rustfmt`: `[T; _]` is r
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **149 run, 149 pass, 0 fail, 0 errors** - the recorded 23-failure baseline set is now empty. All 23 were pins written before D-JDK (`185b885`) replaced the JDK aliases with crate paths, or before keyword escaping became a raw identifier: String/Object/List/Map/Set fields, parameters and returns now print `java::lang::String` / `&java::lang::Object` / `java::util::...`, the `loop` method and the `in` resource print `r#loop` / `r#in` (`Java2Rust.escapeKeyword`), and the functional-interface closure that mutates a field takes `&mut self` per D-MUT with no `/* Java */` fallback because `java::util::function::*` resolves. Two pins also got their boxed generic arguments back (`Function<Integer, Integer>`, `Supplier<Integer>`): a JDK generic that never resolves keeps its source form, while a resolved JDK generic still drops its type arguments - the generics gap `tests/JdkTypeTest.java` records, not a re-pin. No generator change was needed for any of them.
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **149 run, 126 pass, 23 fail, 0 errors** — the failure set is identical to the recorded baseline, no regressions. The corpus gained the two missing `-sources.jar`s (`javaparser-symbol-solver-core`, `picocli`) and its log came down 2,751 → 1,335 lines: `StaticInfo.analyze` reports an unresolvable static field type instead of letting javaparser's recursive type conversion kill the run before `generate`; the call graph and the printer use the same wording for an unresolvable call so `Diagnostics.error`'s dedup keeps one line per call; a `catch` arm binds the Java parameter's own name (`Err(ex @ Exception)`) instead of a hardcoded `e`; a method reference's qualifier (javaparser stores it in a `ClassOrInterfaceType` under a `TypeExpr`) and an `instanceof` pattern binding (`JavaParserTypePatternDeclaration`) no longer report a failed type lookup the printer falls back from anyway; `Diagnostics.reason` names the throwable class and reduces javaparser's name-only dumps to the kind the solver could not use. Covered by `ExceptionTest`: canConvertCatchParameterNameToRust; `DiagnosticsTest`: anUnresolvableStaticFieldTypeIsReportedNotFatal, anUnresolvableCallIsReportedOnce, aMethodReferenceQualifierIsNotReportedAsAType, anInstanceOfPatternBindingPrintsWithoutADiagnostic, diagnosticsKeepTheKindOfASolverNameDump (143 -> 149 methods).
 - As of **2026-11-05** (`mvn test`, freshly re-verified): **143 run, 120 pass, 23 fail, 0 errors** — the failure set is identical to the recorded baseline, no regressions. A diagnostic about a node now names that node: `Diagnostics.error(String, Node)` prefixes `<file>:<line>:<col> in <Type>#<member>: ` (file from the `RustData.UNIT_PATH` key `RustUnit` puts on the parsed `CompilationUnit`, position from `Node.getRange()` — positions are stored by default in javaparser 3.28.2, there is no `setStorePositions`), and `Diagnostics.reason(Throwable)` names the failure kind instead of forwarding javaparser's text. Positions make dedup per-occurrence: the 3-jar corpus log went 297 → 1,208 lines, which is what makes the category counts in `STDERR.md` real. Covered by `DiagnosticsTest`: diagnosticsPointAtTheOffendingNode, diagnosticsLeadWithTheUnsolvedSymbol, diagnosticsCallAnAmbiguityAnAmbiguity, diagnosticsLabelAThrowableWithoutAMessage (139 -> 143 methods).
-- As of **2026-11-04** (`mvn test`, freshly re-verified): **139 run, 116 pass, 23 fail, 0 errors** — the failure set is identical to the recorded baseline, no regressions. The stderr-noise investigation is complete: `Diagnostics` now prints one line per diagnostic (`oneLine` collapses whitespace and cuts at `MESSAGE_LIMIT` = 400, dedup keys on that printed form), construct-keyed sites moved from `errorEveryTime` to `error` (per-file/IO sites keep `errorEveryTime`), `DeclVisitor.visit(ThrowStmt)` guards the `null` lambda frame and `RustVisitor.visit(NameExpr)` the null `method`; the corpus log fell from 9532 lines (529 messages) to 297. The remaining categories and the open investigations live in `STDERR.md` at the repo root. Covered by `DiagnosticsTest`: diagnosticsCollapseEachMessageToOneLine, diagnosticsCutMessagesAtTheLimit, diagnosticsCollapseDumpVariants (136 -> 139 methods).
+- As of **2026-11-04** (`mvn test`, freshly re-verified): **139 run, 116 pass, 23 fail, 0 errors** — the failure set is identical to the recorded baseline, no regressions. The stderr-noise investigation is complete: `Diagnostics` now prints one line per diagnostic (`oneLine` collapses whitespace and cuts at `MESSAGE_LIMIT` = 400, dedup keys on that printed form), construct-keyed sites moved from `errorEveryTime` to `error` (per-file/IO sites keep `errorEveryTime`), `JavaPreanalyzer.visit(ThrowStmt)` guards the `null` lambda frame and `RustVisitor.visit(NameExpr)` the null `method`; the corpus log fell from 9532 lines (529 messages) to 297. The remaining categories and the open investigations live in `STDERR.md` at the repo root. Covered by `DiagnosticsTest`: diagnosticsCollapseEachMessageToOneLine, diagnosticsCutMessagesAtTheLimit, diagnosticsCollapseDumpVariants (136 -> 139 methods).
 - As of **2026-11-04** (`mvn test`, freshly re-verified after the module-name fix): **136 run, 113 pass, 23 fail, 0 errors** — the failure set is identical to the recorded baseline, no regressions. A Java package may be named after a Rust keyword (`type` is legal Java, `r#type` is required in Rust): every printed module path escapes the collision — the crate root's `mod` declaration, a type path segment, an import — while `RustPackage.id` and the file on disk keep the bare name, because `mod r#type;` reads `type.rs`. The `crate` root itself is a path qualifier and is never escaped (escaping it broke the D-PATH pins). Covered by `ImportPackageTest`: canEscapeKeywordModuleNames (135 -> 136 methods).
-- As of **2026-11-04** (`mvn test`, freshly re-verified): **135 run, 112 pass, 23 fail, 0 errors** — the failure set is identical to the 2026-11-03 one, no regressions. D7 field flattening is rolled back: a subclass composes its superclass as a `base: <superclass>` field (`src/java2rust/BaseFieldInfo.java`, `base: A` / `base: crate::B` via `RustItem.implPath`), inherited fields print as `self.base.` with one `base.` per hop (`RustVisitor.baseDepth` over `TypeInfo.supers`), and a method re-printed inside `impl <super> for <sub>` is re-rendered against the implementing struct so its body routes through that struct’s chain (`MethodInfo.toImplMethod(transpiler, target)`); `&mut self` follows writes through the chain (`DeclVisitor.reachableField`). A superclass with no fields contributes nothing (`struct B;` stays), behaviour already travels through the hierarchy traits. 5 `InheritanceTest`/`SuperThisTest` pins re-pinned and `canConvertInheritedFieldAccessToRust` added (134 -> 135 methods).
+- As of **2026-11-04** (`mvn test`, freshly re-verified): **135 run, 112 pass, 23 fail, 0 errors** — the failure set is identical to the 2026-11-03 one, no regressions. D7 field flattening is rolled back: a subclass composes its superclass as a `base: <superclass>` field (`src/java2rust/BaseFieldInfo.java`, `base: A` / `base: crate::B` via `RustItem.implPath`), inherited fields print as `self.base.` with one `base.` per hop (`RustVisitor.baseDepth` over `TypeInfo.supers`), and a method re-printed inside `impl <super> for <sub>` is re-rendered against the implementing struct so its body routes through that struct’s chain (`MethodInfo.toImplMethod(transpiler, target)`); `&mut self` follows writes through the chain (`JavaPreanalyzer.reachableField`). A superclass with no fields contributes nothing (`struct B;` stays), behaviour already travels through the hierarchy traits. 5 `InheritanceTest`/`SuperThisTest` pins re-pinned and `canConvertInheritedFieldAccessToRust` added (134 -> 135 methods).
 - As of **2026-11-03** (`mvn test`, freshly re-verified): **134 run, 111 pass, 23 fail, 0 errors**. The 23 are the unchanged pre-existing baseline set — `CollectionsFactoryTest` 1, `EnumTest` 1, `ExceptionTest` 1, `ExpressionTest` 1, `ForTest` 1, `GenericsTest` 2, `ImportPackageTest` 1, `InnerClassTest` 1, `LambdaTest` 3, `NameTest` 1, `PatternSwitchTest` 4, `StreamTest` 1, `StringTest` 2, `SwitchTest` 3 — classified from the surefire diffs: 19 stale pins that still expect the JDK aliases `185b885` cleared and that D-JDK now prints as `java::` crate paths (`String` -> `java::lang::String`, `Object` -> `&java::lang::Object`, `List` -> `java::util::List`), 2 pins expecting a trailing-underscore keyword (`loop_`, `in_`) where `r#loop`/`r#in` is printed, 2 pins expecting mapped generic arguments (`Function<i32, i32>` vs `Function<Integer, Integer>`). The 19 are re-pinning work, not generator work (the `tests` subcommand now reports each snippet’s position, so a pin can be rewritten in place). The `self`-parameter gap is closed by D-MUT (`ClassTest`: mutSelfPropagatesThroughCallsOnThis, 7 pins, Pass), type paths are crate-rooted by D-PATH (`ImportPackageTest`: canCrateRootTypePathsWithinACrate, canCrateNameTypePathsFromAnotherCrate, Pass), and D10's `format!` rewrite of string concatenation is rolled back — `+` stays `+` (the `java` crate is assumed to give `String` the matching `Add` operators; the T6 `t6-stringformat.md` pin conflicts are resolved) — none of which changes that set.
 - As of **2026-10-25** (T12, `mvn test`, freshly re-verified): **124 run, 124 pass, 0 fail, 0 errors** — the suite is fully green. T12 (inner/anonymous classes, WS9: member/local classes → top-level `struct` + `impl` (D-T12-1), SAM anonymous class → closure / non-SAM → `struct Anon;` + `impl Anon` + `Anon::new(…)` (D-T12-2), `java.lang.Object` → `()` kept per `PatternSwitchTest` pins (D-T12-3)) fixed all 3 `InnerClassTest` failures (`canConvertInnerClassesToRust`, `canConvertAnonymousClassToRust`, `canConvertAnonClassWithCtorArgsToRust` — re-pinned to the model's actual output; see `.qwen/handoffs/t12-inner-classes.md`). Prior state after T10: **124 run, 121 pass, 3 fail, 0 errors**; the remaining failing set was exactly `InnerClassTest` (3, T12's territory). T10 (enum completion, WS7: trailing comma on the last constant, constructor fields moved out of the enum body into match-based accessors in an `impl` block, enum methods in the `impl` block, bare enum names in type positions per D1) fixed the 3 remaining `EnumTest` failures (`canConvertEnumWithValuesToRust`, `enumDeclarationCreatesNewBlock`, `canConvertEnumWithMethodsToRust`); `canConvertEnumImplementsMultipleToRust` (green since T9) stayed green. Prior state after T9: **124 run, 116 pass, 8 fail, 0 errors** — T9 (inheritance model, WS6: class traits, supertraits, field flattening, impl-for blocks, D9 statics, D5 empty traits, `crate::` trait paths) fixed `ClassTest.putSelfAsParam`, all 8 failing `InheritanceTest` tests (the 2 D22 interface tests stayed green; the T11 contradictions are resolved by the new trait model), `SealedClassTest.canConvertSealedClassesToRust`, and — bonus — `EnumTest.canConvertEnumImplementsMultipleToRust`. **T9 also introduced 2 new contradictions** (documented in `.qwen/handoffs/t9-inheritance.md`; re-pins pending): `LambdaTest.canConvertMethodRefsToRust` (pin has `&self` on a static method; D9 drops it) and `SuperThisTest.canConvertSuperThisAccessToRust` (pin has a `base:` field and no hierarchy traits; D7/WS6 flattens fields and emits traits/impl-for blocks). Prior state after T8: 124 run, 107 pass, 17 fail, 0 errors.
 - After T8: **124 run, 107 pass, 17 fail, 0 errors**. T8 flipped all 7 of `ExceptionTest`'s failures to Pass (try/catch → match model: swallowing `Err(_)`/`Ok(_)` arms, parenthesized or-patterns, resource blocks, divergent return arms, and bare blank lines in method bodies). Prior state after T11: 98 pass / 26 fail (T11 flipped all of `AnnotationTest` (2), `CommentTest` (2 failing ones), `ArrayTest` (3) to Pass). **T11 also introduced 2 new contradictions:** `InheritanceTest.canConvertDefaultInterfaceMethodToRust` and `canConvertPrivateInterfaceMethodToRust` pinned the *broken* trait-body indentation (method bodies flush with `fn` / `}` at column 0) that T11's `RustInterface` re-indent fix (required by `CommentTest.noDuplicateJavadocComments`) removes; the new actual output is correct Rust — the pins need re-pinning (orchestrator decision; see `.qwen/handoffs/t11-comments-annotations-arrays.md`). Prior state after T7: 93 pass / 31 fail (T5 had been 91/33). See "Re-baselined 2026-10-24" below for why the failure count jumped from the 2026-09-16 baseline (125/109/16) to 49: the post-baseline commits re-pinned 34 test expectations to corrected Rust syntax the generator does not produce yet, 15 of the original 16 failures remain, and one previously-failing test (`CommentTest.canConvertLineComment`) now passes (15 + 34 = 49).
@@ -690,4 +690,4 @@ tests/OptionalTest.java` prints `=== tests/OptionalTest.java:7 OptionalTest.canC
 > Ordered by likely value / likelihood of passing:
 
 1. `EnumTest` — enum constants with class bodies (the multiple-interfaces half of the earlier item is now covered).
-2. `RecordTest` — record with a compact constructor (`public P { }`): measured, it no longer throws — it prints nothing and reports nothing, having no `DeclVisitor` visitor — so a pin would freeze that gap rather than a behaviour.
+2. `RecordTest` — record with a compact constructor (`public P { }`): measured, it no longer throws — it prints nothing and reports nothing, having no `JavaPreanalyzer` visitor — so a pin would freeze that gap rather than a behaviour.

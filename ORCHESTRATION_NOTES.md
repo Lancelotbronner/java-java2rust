@@ -240,7 +240,7 @@ T5 → T11 → T8 → T9 → T10 → T12**.
     actual output (byte-verified by the agent's probes); each test carries a
     D14/T12 comment. Old pins were TODO comments / unbalanced braces /
     unmatchable sketches (D14).
-  - Also fixed: `DeclVisitor.visit(VariableDeclarator)` now visits local-var
+  - Also fixed: `JavaPreanalyzer.visit(VariableDeclarator)` now visits local-var
     initializers (anon classes there were invisible to preanalyze since T2).
   - **Follow-ups (deferred):** non-SAM anons don't model the base type's
     interfaces; `isSam` counts declared methods only (miscounts multi-level

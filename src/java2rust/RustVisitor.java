@@ -2221,7 +2221,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	/// The same, for a scope that resolved as a type rather than a value: the
 	/// {@link visit(FieldAccessExpr, Object)} catch arm reaches here when javaparser cannot resolve
 	/// the whole chain, so only the scope's type id is known and the member id must be rebuilt as
-	/// `<owner id>.<member>` — the way {@link DeclVisitor} registers a nested type.
+	/// `<owner id>.<member>` — the way {@link JavaPreanalyzer} registers a nested type.
 	private @Nullable String typeMemberPath(String ownerId, String bare) {
 		final @Nullable String member = "%s.%s".formatted(ownerId, bare);
 		if (transpiler.registry.item(member) != null)
@@ -2231,7 +2231,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 	/// The registered name of a member, when that name is a path: a member id (`<owner id>.<member>`) is
 	/// registered under its declaring type’s path plus the member (see
-	/// {@link DeclVisitor#visit(VariableDeclarator, Object)}), so the path already names the scope —
+	/// {@link JavaPreanalyzer#visit(VariableDeclarator, Object)}), so the path already names the scope —
 	/// printing the scope as well splices the crate root into the middle of it. An id registered with
 	/// the bare member name (D1 enums, instance fields) keeps printing `<scope>.<member>`.
 	private @Nullable String memberPath(String id, String bare) {

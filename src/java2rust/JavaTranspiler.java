@@ -87,10 +87,10 @@ public final class JavaTranspiler {
 		//TODO: Also build id-to-module cache? for import resolution
 		for (RustJar jar : crates)
 			jar.preanalyze(this);
-		composeSupers();
 	}
 
 	public void analyze() {
+		composeSupers();
 		// D-MUT: `&mut self` must be settled before any signature is rendered.
 		propagateSelfMut();
 		// Signatures are printed inside other items’ type-level blocks (an `impl <super> for <sub>`
@@ -114,7 +114,7 @@ public final class JavaTranspiler {
 	/// {@link BaseFieldInfo}), which is what both an inherited field read
 	/// ({@link RustVisitor.baseDepth}) and `super.<member>`
 	/// ({@link RustVisitor.visit(SuperExpr, Object)}) print through. It runs after every
-	/// crate is preanalyzed rather than inside {@link DeclVisitor}: while a subclass is visited,
+	/// crate is preanalyzed rather than inside {@link JavaPreanalyzer}: while a subclass is visited,
 	/// a superclass declared later in the crate has no {@link RustItem} — let alone fields —
 	/// so the half was skipped there and the bodies read a field their struct never declared.
 	/// A registered class superclass always contributes a half, even one with no fields: an
@@ -129,14 +129,14 @@ public final class JavaTranspiler {
 				.findFirst()
 				.orElse(null);
 			if (first != null) {
-				item.fields.add(0, new BaseFieldInfo(first));
+				item.fields.addFirst(new BaseFieldInfo(first));
 				continue;
 			}
 			Optional<ResolvedClassDeclaration> sup = TypeInfo.superclass(item.resolved.asClass());
 			if (sup.isPresent() && !sup.get()
 				.getQualifiedName()
 				.equals("java.lang.Object") && typeMapper.isJdk(sup.get().getQualifiedName()))
-				item.fields.add(0, new BaseFieldInfo(sup.get().getQualifiedName()));
+				item.fields.addFirst(new BaseFieldInfo(sup.get().getQualifiedName()));
 		}
 	}
 
