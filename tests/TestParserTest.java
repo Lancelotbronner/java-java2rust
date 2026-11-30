@@ -1,8 +1,9 @@
 import cli.TestParser;
 import com.github.javaparser.ParserConfiguration;
+import org.junit.jupiter.api.Test;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
-import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -18,9 +19,9 @@ public class TestParserTest {
 	// so a position is only useful if the extractor follows a variable back to its own text block.
 	// LOCALS and INLINE each hold a whole test file, @@@ standing in for its quotes.
 	private static final String LOCALS = """
-
+		
 		public class SomeTest {
-
+		
 			@Test
 			public void pinWithLocals() {
 				String java = @@@
@@ -36,9 +37,9 @@ public class TestParserTest {
 
 	// The other shape the suite uses: both snippets written inline at the call site.
 	private static final String INLINE = """
-
+		
 		public class OtherTest {
-
+		
 			@Test
 			public void pinInline() {
 				Java2Rust.assertConversion(@@@
@@ -49,18 +50,6 @@ public class TestParserTest {
 			}
 		}
 		""".replaceAll(Q3, TBQ3);
-
-	// Writes the given contents as <name>.java in a temporary directory, then extracts its single
-	// pin.
-	private static TestParser.Test onlyPin(String contents, String name) throws Exception {
-		Path dir = Files.createTempDirectory("j2r-testparser");
-		Path file = dir.resolve(name + ".java");
-		Files.writeString(file, contents);
-		TestParser parser = new TestParser(ParserConfiguration.LanguageLevel.JAVA_25);
-		parser.process(file.toFile());
-		assertEquals(1, parser.tests.size());
-		return parser.tests.get(0);
-	}
 
 	@Test
 	public void followsLocalSnippetsToTheirOwnTextBlocks() throws Exception {
@@ -80,6 +69,18 @@ public class TestParserTest {
 		assertEquals("pub struct A;", rustRaw.replace("\"", "").strip());
 		assertTrue(test.java().end() < test.rust().start());
 		assertTrue(test.java().line() < test.where().line());
+	}
+
+	// Writes the given contents as <name>.java in a temporary directory, then extracts its single
+	// pin.
+	private static TestParser.Test onlyPin(String contents, String name) throws Exception {
+		Path dir = Files.createTempDirectory("j2r-testparser");
+		Path file = dir.resolve(name + ".java");
+		Files.writeString(file, contents);
+		TestParser parser = new TestParser(ParserConfiguration.LanguageLevel.JAVA_25);
+		parser.process(file.toFile());
+		assertEquals(1, parser.tests.size());
+		return parser.tests.get(0);
 	}
 
 	@Test

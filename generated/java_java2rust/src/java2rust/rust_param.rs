@@ -2,12 +2,12 @@ use javaparser_core::com::github::javaparser::ast::body::parameter::Parameter;
 
 pub struct RustParam {
 	java: javaparser_core::com::github::javaparser::ast::body::parameter::Parameter,
-	is_mutable: bool,
 	name: java::lang::String,
+	is_var_args: bool,
+	is_mutable: bool,
 	r#type: java::lang::String,
 	needs_ref: bool,
 	is_array: bool,
-	is_var_args: bool,
 	cache: java::lang::String,
 }
 
@@ -15,12 +15,12 @@ impl RustParam {
 	pub fn new(java: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter) -> crate::java2rust::rust_param::RustParam {
 		let mut self_ = RustParam {
 			java: null,
-			is_mutable: false,
 			name: null,
+			is_var_args: false,
+			is_mutable: false,
 			r#type: null,
 			needs_ref: false,
 			is_array: false,
-			is_var_args: false,
 			cache: null,
 		};
 

@@ -1,11 +1,6 @@
 package cli;
 
-import com.github.javaparser.JavaParser;
-import com.github.javaparser.ParseResult;
-import com.github.javaparser.ParserConfiguration;
-import com.github.javaparser.Problem;
-import com.github.javaparser.Position;
-import com.github.javaparser.Range;
+import com.github.javaparser.*;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.body.MethodDeclaration;
@@ -30,6 +25,92 @@ public class TestParser {
 	public TestParser(ParserConfiguration.LanguageLevel languageLevel) {
 		var config = new ParserConfiguration().setLanguageLevel(languageLevel);
 		parser = new JavaParser(config);
+	}
+
+	/// Resolves a call argument to the snippet it holds, following a local variable back to the
+	/// literal its value came from.
+	private static Snippet argSnippet(
+		Expression arg,
+		Where where,
+		String kind,
+		Map<String, Snippet> vars,
+		String contents,
+		int[] lineStart
+	) {
+		if (arg instanceof NameExpr n) {
+			Snippet v = vars.get(n.getNameAsString());
+			if (v == null)
+				System.err.printf(
+					"%s (%s): unresolved variable: %s%n",
+					where.describe(),
+					kind,
+					n.getNameAsString());
+			return v;
+		}
+		if (arg instanceof TextBlockLiteralExpr t)
+			return snippet(t.translateEscapes() + "\n", t, contents, lineStart);
+		if (arg instanceof StringLiteralExpr s)
+			return snippet(
+				new TextBlockLiteralExpr(s.getValue()).translateEscapes() + "\n",
+				s,
+				contents,
+				lineStart);
+		System.err.printf(
+			"%s (%s): non-literal arg: %s%n",
+			where.describe(),
+			kind,
+			arg.getClass().getSimpleName());
+		return null;
+	}
+
+	/// Pairs a snippet with the range its literal occupies in the file: `start` is the offset of the
+	/// literal first character, `end` one past the last, so the raw literal with its delimiters is
+	/// `contents.substring(start, end)`.
+	private static Snippet snippet(
+		String text,
+		Expression literal,
+		String contents,
+		int[] lineStart
+	) {
+		Optional<Range> range = literal.getRange();
+		if (range.isEmpty())
+			return new Snippet(canonical(text), 0, 0, -1, -1);
+		Range at = range.get();
+		return new Snippet(
+			canonical(text),
+			at.begin.line,
+			at.begin.column,
+			offset(lineStart, at.begin),
+			offset(lineStart, at.end) + 1);
+	}
+
+	/// A snippet as the tests compare it: trimmed, with exactly one trailing newline. A text block
+	/// may already end in a line terminator (or carry trailing indentation), hence the round trip.
+	private static String canonical(String text) {
+		return text.stripTrailing() + "\n";
+	}
+
+	/// The offset in the file of a (1-based) line:column position.
+	private static int offset(int[] lineStart, Position at) {
+		return lineStart[at.line - 1] + at.column - 1;
+	}
+
+	/// The line an assertConversion call sits on, for the warnings.
+	private static int callLine(MethodCallExpr call) {
+		return call.getRange().map(r -> r.begin.line).orElse(0);
+	}
+
+	/// `lineStart[n - 1]` is the offset in the file where line `n` begins.
+	private static int[] lineOffsets(String contents) {
+		List<Integer> starts = new ArrayList<>(1);
+		starts.add(0);
+		for (int i = 0; i < contents.length(); i++)
+			if (contents.charAt(i) == '\n')
+				starts.add(i + 1);
+		int[] offsets = new int[starts.size()];
+		for (int i = 0; i < starts.size(); i++)
+			offsets[i] = starts.get(i);
+		return offsets;
 	}
 
 	/// Parses a Java snippet, returning the result (including any problems).
@@ -81,9 +162,13 @@ public class TestParser {
 				for (VariableDeclarator v : method.findAll(VariableDeclarator.class))
 					if (v.getInitializer().isPresent())
 						if (v.getInitializer().get() instanceof TextBlockLiteralExpr t)
-							vars.put(v.getNameAsString(), snippet(t.getValue() + "\n", t, contents, lineStart));
+							vars.put(
+								v.getNameAsString(),
+								snippet(t.getValue() + "\n", t, contents, lineStart));
 						else if (v.getInitializer().get() instanceof StringLiteralExpr s)
-							vars.put(v.getNameAsString(), snippet(s.getValue() + "\n", s, contents, lineStart));
+							vars.put(
+								v.getNameAsString(),
+								snippet(s.getValue() + "\n", s, contents, lineStart));
 				for (MethodCallExpr call : method.findAll(MethodCallExpr.class)) {
 					if (!"assertConversion".equals(call.getNameAsString()))
 						continue;
@@ -97,8 +182,20 @@ public class TestParser {
 						continue;
 					}
 					Where where = new Where(path.toString(), callLine(call), suite, name, k);
-					Snippet java = argSnippet(callArgs.get(0), where, "java", vars, contents, lineStart);
-					Snippet rust = argSnippet(callArgs.get(1), where, "rust", vars, contents, lineStart);
+					Snippet java = argSnippet(
+						callArgs.get(0),
+						where,
+						"java",
+						vars,
+						contents,
+						lineStart);
+					Snippet rust = argSnippet(
+						callArgs.get(1),
+						where,
+						"rust",
+						vars,
+						contents,
+						lineStart);
 					if (java == null || rust == null)
 						continue;
 					Test test = new Test(where, java, rust);
@@ -107,75 +204,6 @@ public class TestParser {
 				}
 			}
 		}
-	}
-
-/// Resolves a call argument to the snippet it holds, following a local variable back to the
-/// literal its value came from.
-	private static Snippet argSnippet(
-		Expression arg,
-		Where where,
-		String kind,
-		Map<String, Snippet> vars,
-		String contents,
-		int[] lineStart
-	) {
-		if (arg instanceof NameExpr n) {
-			Snippet v = vars.get(n.getNameAsString());
-			if (v == null)
-				System.err.printf("%s (%s): unresolved variable: %s%n", where.describe(), kind, n.getNameAsString());
-			return v;
-		}
-		if (arg instanceof TextBlockLiteralExpr t)
-			return snippet(t.translateEscapes() + "\n", t, contents, lineStart);
-		if (arg instanceof StringLiteralExpr s)
-			return snippet(new TextBlockLiteralExpr(s.getValue()).translateEscapes() + "\n", s, contents, lineStart);
-		System.err.printf("%s (%s): non-literal arg: %s%n", where.describe(), kind, arg.getClass().getSimpleName());
-		return null;
-	}
-
-/// Pairs a snippet with the range its literal occupies in the file: `start` is the offset of the
-/// literal first character, `end` one past the last, so the raw literal with its delimiters is
-/// `contents.substring(start, end)`.
-	private static Snippet snippet(String text, Expression literal, String contents, int[] lineStart) {
-		Optional<Range> range = literal.getRange();
-		if (range.isEmpty())
-			return new Snippet(canonical(text), 0, 0, -1, -1);
-		Range at = range.get();
-		return new Snippet(
-			canonical(text),
-			at.begin.line,
-			at.begin.column,
-			offset(lineStart, at.begin),
-			offset(lineStart, at.end) + 1);
-	}
-
-/// A snippet as the tests compare it: trimmed, with exactly one trailing newline. A text block
-/// may already end in a line terminator (or carry trailing indentation), hence the round trip.
-	private static String canonical(String text) {
-		return text.stripTrailing() + "\n";
-	}
-
-/// The offset in the file of a (1-based) line:column position.
-	private static int offset(int[] lineStart, Position at) {
-		return lineStart[at.line - 1] + at.column - 1;
-	}
-
-/// The line an assertConversion call sits on, for the warnings.
-	private static int callLine(MethodCallExpr call) {
-		return call.getRange().map(r -> r.begin.line).orElse(0);
-	}
-
-/// `lineStart[n - 1]` is the offset in the file where line `n` begins.
-	private static int[] lineOffsets(String contents) {
-		List<Integer> starts = new ArrayList<>(1);
-		starts.add(0);
-		for (int i = 0; i < contents.length(); i++)
-			if (contents.charAt(i) == '\n')
-				starts.add(i + 1);
-		int[] offsets = new int[starts.size()];
-		for (int i = 0; i < starts.size(); i++)
-			offsets[i] = starts.get(i);
-		return offsets;
 	}
 
 	public record Test(Where where, Snippet java, Snippet rust) {}

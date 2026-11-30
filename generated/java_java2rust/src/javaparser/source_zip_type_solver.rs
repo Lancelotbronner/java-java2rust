@@ -1,19 +1,18 @@
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::cache::cache::Cache;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
-use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::cache::guava_cache::GuavaCache;
 use javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade;
 use javaparser_core::com::github::javaparser::utils::source_zip::SourceZip;
-// use com::google::common::cache::CacheBuilder;  // no such package in this run
 use commons_lang3::org::apache::commons::lang3::string_utils::StringUtils;
 use java::io::IOException;
 use java::nio::file::Path;
-use java::util;
+use java::util::ArrayList;
+use java::util::HashMap;
+use java::util::List;
+use java::util::Objects;
 
-/// @author Christophe Bronner
 pub struct SourceZipTypeSolver {
 	sources: javaparser_core::com::github::javaparser::utils::source_zip::SourceZip,
 	paths: java::util::List,

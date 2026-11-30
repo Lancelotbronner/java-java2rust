@@ -55,6 +55,33 @@ public class RustItem {
 			anon.setData(RustData.ITEM, this);
 	}
 
+	/// Comments out every line of rendered output, keeping blank lines bare
+	/// ({@link InitInfo} renders an initializer block only to comment it out — see
+	/// {@link InitInfo.render}).
+	public static String commented(String s) {
+		final String[] lines = s.split("\n", -1);
+		final StringBuilder sb = new StringBuilder();
+		for (int i = 0; i < lines.length; i++) {
+			if (i > 0)
+				sb.append('\n');
+			sb.append(lines[i].isEmpty() ? "//" : "// " + lines[i]);
+		}
+		return sb.toString();
+	}
+
+	/// Indents every line of a body one level, keeping blank lines bare
+	/// (a blanket `\n` → `\n\t` replace left a stray tab on them).
+	public static String reindent(String s) {
+		final String[] lines = s.split("\n", -1);
+		final StringBuilder sb = new StringBuilder();
+		for (int i = 0; i < lines.length; i++) {
+			if (i > 0)
+				sb.append(lines[i].isEmpty() ? "\n" : "\n\t");
+			sb.append(lines[i]);
+		}
+		return sb.toString();
+	}
+
 	/// Phase 1: this item’s statics, methods and fields.
 	public void analyzeMembers(JavaTranspiler transpiler) {
 		for (StaticInfo field : statics)
@@ -83,10 +110,6 @@ public class RustItem {
 		return null;
 	}
 
-	public String path() {
-		return "%s::%s".formatted(module.path, name);
-	}
-
 	/// D-PATH: this item’s path as it must be written from another crate: rooted at
 	/// the crate’s name instead of the `crate` root (see
 	/// {@link NameRegistry.nameOf}, which picks between {@link #path()} and this).
@@ -98,6 +121,10 @@ public class RustItem {
 	/// print their crate path, other items print bare.
 	public String implPath() {
 		return visibility == RustVisibility.PUB ? path() : name;
+	}
+
+	public String path() {
+		return "%s::%s".formatted(module.path, name);
 	}
 
 	public String name() {
@@ -190,33 +217,6 @@ public class RustItem {
 			methods.add(method);
 		}
 		return method;
-	}
-
-	/// Comments out every line of rendered output, keeping blank lines bare
-	/// ({@link InitInfo} renders an initializer block only to comment it out — see
-	/// {@link InitInfo.render}).
-	public static String commented(String s) {
-		final String[] lines = s.split("\n", -1);
-		final StringBuilder sb = new StringBuilder();
-		for (int i = 0; i < lines.length; i++) {
-			if (i > 0)
-					sb.append('\n');
-			sb.append(lines[i].isEmpty() ? "//" : "// " + lines[i]);
-		}
-		return sb.toString();
-	}
-
-	/// Indents every line of a body one level, keeping blank lines bare
-	/// (a blanket `\n` → `\n\t` replace left a stray tab on them).
-	public static String reindent(String s) {
-		final String[] lines = s.split("\n", -1);
-		final StringBuilder sb = new StringBuilder();
-		for (int i = 0; i < lines.length; i++) {
-			if (i > 0)
-				sb.append(lines[i].isEmpty() ? "\n" : "\n\t");
-			sb.append(lines[i]);
-		}
-		return sb.toString();
 	}
 
 	@Override

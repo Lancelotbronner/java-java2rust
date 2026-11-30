@@ -100,7 +100,7 @@ public class IfElseTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn abs(&self, x: i32) -> i32 {
 					return if x > 0 { x } else { -x };
@@ -123,7 +123,7 @@ public class IfElseTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn check(&self, x: i32) {
 					if x == 5 {
@@ -152,7 +152,7 @@ public class IfElseTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					fn m(&self, b: bool) -> i32 {
 						let mut x: i32 = 1;

@@ -52,12 +52,12 @@ impl RustPrinter {
 		self.indented = false;
 	}
 
-	pub fn delete_last(&self, count: i32) {
-		self.buf.delete(self.buf.length() - count, &self.buf.length());
-	}
-
 	fn make_indent(&self) {
 		self.buf.repeat(&Objects::requireNonNull(&String::valueOf(self.indentation)), &Math::max(0, self.level));
+	}
+
+	pub fn delete_last(&self, count: i32) {
+		self.buf.delete(self.buf.length() - count, &self.buf.length());
 	}
 
 	pub fn start_comment(&mut self) {

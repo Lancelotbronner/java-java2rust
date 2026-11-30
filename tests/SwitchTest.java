@@ -46,7 +46,7 @@ public class SwitchTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn square(&self, x: i32) -> i32 {
 					match x {
@@ -120,7 +120,7 @@ public class SwitchTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					fn switch_string(&self, s: &java::lang::String) -> i32 {
 						match s {
@@ -148,7 +148,7 @@ public class SwitchTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					gen fn m(&self, s: &java::lang::String) -> i32 {
 						return match s {
@@ -158,48 +158,50 @@ public class SwitchTest {
 					}
 				}""");
 	}
+
 	// D8/D21: a switch expression in tail position is a bare `match`, no `return`; arms indented
 	@Test
 	public void canConvertSwitchExpressionWithDefaultToRust() {
 		String java = """
-		public class A {
-			int m(int x) { return switch (x) { case 1 -> 10; case 2 -> 20; default -> 0; }; }
-		}
-		""";
+			public class A {
+				int m(int x) { return switch (x) { case 1 -> 10; case 2 -> 20; default -> 0; }; }
+			}
+			""";
 		String expected = """
-		pub struct A;
-
-		impl A {
-			fn m(&self, x: i32) -> i32 {
-				match x {
-					1 => 10,
-					2 => 20,
-					_ => 0,
+			pub struct A;
+			
+			impl A {
+				fn m(&self, x: i32) -> i32 {
+					match x {
+						1 => 10,
+						2 => 20,
+						_ => 0,
+					}
 				}
 			}
-		}
-		""";
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
 	// D8/D21: a switch expression in tail position is a bare `match`, no `return`; arms indented
 	@Test
 	public void canConvertSwitchExpressionNoDefaultToRust() {
 		String java = """
-		public class A {
-			int m(boolean x) { return switch (x) { case true -> 1; }; }
-		}
-		""";
+			public class A {
+				int m(boolean x) { return switch (x) { case true -> 1; }; }
+			}
+			""";
 		String expected = """
-		pub struct A;
-
-		impl A {
-			fn m(&self, x: bool) -> i32 {
-				match x {
-					true => 1,
+			pub struct A;
+			
+			impl A {
+				fn m(&self, x: bool) -> i32 {
+					match x {
+						true => 1,
+					}
 				}
 			}
-		}
-		""";
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

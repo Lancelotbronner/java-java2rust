@@ -31,30 +31,29 @@ public class AnnotationMemberInfo extends FunctionInfo {
 	/// (`<declaring type>.<name>()`), so the id follows the same convention
 	/// {@link MethodInfo}'s id gets from the solver.
 	private static String id(AnnotationMemberDeclaration java) {
-		TypeDeclaration<?> ty = ((TypeDeclaration<?>) java.getParentNode().get()).asTypeDeclaration();
-		return "%s.%s()".formatted(ty.getFullyQualifiedName().orElse(ty.getNameAsString()), java.getNameAsString());
+		TypeDeclaration<?> ty = ((TypeDeclaration<?>) java.getParentNode()
+			.get()).asTypeDeclaration();
+		return "%s.%s()".formatted(
+			ty.getFullyQualifiedName().orElse(ty.getNameAsString()),
+			java.getNameAsString());
 	}
 
 	@Override
 	protected void render(JavaTranspiler transpiler) {
 		try {
-			returnType = java.getType().isVoidType()
-				? ""
-				: " -> %s".formatted(transpiler.typeMapper.describe(java.getType()));
+			returnType = java.getType()
+				.isVoidType() ? "" : " -> %s".formatted(transpiler.typeMapper.describe(java.getType()));
 		} catch (Throwable e) {
 			returnType = "";
-			transpiler.diagnostics.error("Cannot analyze this annotation member: %s".formatted(Diagnostics.reason(e)), java);
+			transpiler.diagnostics.error(
+				"Cannot analyze this annotation member: %s".formatted(Diagnostics.reason(e)), java);
 		}
 		// `int id() default 3;` — the value is a fact about the source, and Rust traits have no
 		// default a method can carry, so the signature is printed without it and the drop is reported.
 		if (java.getDefaultValue().isPresent())
 			transpiler.diagnostics.error(
-				"An annotation member's default value: Rust traits have no default, so it is dropped", java);
-	}
-
-	@Override
-	boolean isStatic() {
-		return false;
+				"An annotation member's default value: Rust traits have no default, so it is dropped",
+				java);
 	}
 
 	@Override

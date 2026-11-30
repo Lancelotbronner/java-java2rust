@@ -20,7 +20,7 @@ public class ExceptionTest {
 		// drops the rethrow. `System` has no Rust mapping pending a design decision.
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn risky(&self) {
 					let r0 = 'try0: {
@@ -59,7 +59,7 @@ public class ExceptionTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn risky(&self) {
 					let r0 = 'try0: {
@@ -78,6 +78,7 @@ public class ExceptionTest {
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
 	// TODO: `IllegalStateException` is not resolved (E0433); the expected Java-name
 	// mapping is a design decision. The form is otherwise valid.
 	@Test
@@ -91,7 +92,7 @@ public class ExceptionTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn risky(&self) /* thrown(java.lang.IllegalStateException) */ {
 					return Err(IllegalStateException::new("bad"));
@@ -124,7 +125,7 @@ public class ExceptionTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					fn m(&self) /* thrown(java.lang.IllegalStateException) */ {
 						let r0 = 'try0: {
@@ -142,7 +143,7 @@ public class ExceptionTest {
 							Ok(_) => (),
 						}
 						System::out.println("end");
-
+				
 					}
 				}""");
 	}
@@ -169,7 +170,7 @@ public class ExceptionTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					fn m(&self) /* thrown(java.lang.IllegalStateException) */ {
 						let r0 = 'try0: {
@@ -215,7 +216,7 @@ public class ExceptionTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					fn m(&self) /* thrown(java.lang.Exception) */ {
 						let r0 = 'try0: {
@@ -247,12 +248,12 @@ public class ExceptionTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					fn m(&self) /* thrown(java.io.IOException) */ {
 						return Err(IOException::new("io"));
 					}
-
+				
 					fn n(&self) /* thrown(java.lang.IllegalStateException) */ {
 						return Err(IllegalStateException::new("ise"));
 					}
@@ -267,35 +268,36 @@ public class ExceptionTest {
 	@Test
 	public void canConvertMultiCatchOrSyntaxToRust() {
 		String java = """
-		public class A {
-			int m() { try { return 1; } catch (RuntimeException | Error e) { return 2; } }
-		}
-		""";
+			public class A {
+				int m() { try { return 1; } catch (RuntimeException | Error e) { return 2; } }
+			}
+			""";
 		String expected = """
-		pub struct A;
-		
-		impl A {
-			fn m(&self) -> i32 {
-				let r0 = 'try0: {
-					return 1;
-					break 'try0 Ok(());
-				};
-				match r0 {
-					Err(e) if java::lang::instance_of::<RuntimeException>(e) || java::lang::instance_of::<Error>(e) => {
-						return 2;
-					},
-					Err(_) => {
-						return 2;
-					},
-					Ok(_) => {
+			pub struct A;
+			
+			impl A {
+				fn m(&self) -> i32 {
+					let r0 = 'try0: {
 						return 1;
+						break 'try0 Ok(());
+					};
+					match r0 {
+						Err(e) if java::lang::instance_of::<RuntimeException>(e) || java::lang::instance_of::<Error>(e) => {
+							return 2;
+						},
+						Err(_) => {
+							return 2;
+						},
+						Ok(_) => {
+							return 1;
+						}
 					}
 				}
 			}
-		}
-		""";
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
 	// TODO: the generator wraps the two resource `let`s in a parenthesized
 	// expression (a parse error); the expectation uses a block so the resources
 	// drop at its end. `in` is a Rust keyword; the generator escapes it as the
@@ -305,36 +307,37 @@ public class ExceptionTest {
 	@Test
 	public void canConvertMultipleResourcesToRust() {
 		String java = """
-		public class A {
-			int m() throws java.io.IOException {
-				try (java.io.Reader in = new java.io.StringReader("a");
-				java.io.Writer out = new java.io.StringWriter()) {
-					out.write(in.toString());
+			public class A {
+				int m() throws java.io.IOException {
+					try (java.io.Reader in = new java.io.StringReader("a");
+					java.io.Writer out = new java.io.StringWriter()) {
+						out.write(in.toString());
+					}
+					return 1;
 				}
-				return 1;
 			}
-		}
-		""";
+			""";
 		String expected = """
-		pub struct A;
-		
-		impl A {
-			fn m(&self) -> i32 {
-				let r0 = 'try0: {
-					{ let r#in: Reader = StringReader::new("a");
-					let out: Writer = StringWriter::new(); out.write(&r#in.toString()); }
-					break 'try0 Ok(());
-				};
-				match r0 {
-					Err(_) => (),
-					Ok(_) => (),
+			pub struct A;
+			
+			impl A {
+				fn m(&self) -> i32 {
+					let r0 = 'try0: {
+						{ let r#in: Reader = StringReader::new("a");
+						let out: Writer = StringWriter::new(); out.write(&r#in.toString()); }
+						break 'try0 Ok(());
+					};
+					match r0 {
+						Err(_) => (),
+						Ok(_) => (),
+					}
+					return 1;
 				}
-				return 1;
 			}
-		}
-		""";
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
 	// TODO: the input was invalid Java (an `int` fn with no return); it now
 	// declares `void`. The generator cannot infer the type of the `var` resource
 	// (it emits `/* VarTypevar */` where a type is required — a parse error); the
@@ -344,30 +347,30 @@ public class ExceptionTest {
 	@Test
 	public void canConvertAutoCloseableLocalToRust() {
 		String java = """
-		public class A {
-			void n() throws Exception {
-				try (var r = new java.io.StringReader("b")) {
-					r.read();
+			public class A {
+				void n() throws Exception {
+					try (var r = new java.io.StringReader("b")) {
+						r.read();
+					}
 				}
 			}
-		}
-		""";
+			""";
 		String expected = """
-		pub struct A;
-
-		impl A {
-			fn n(&self) /* thrown(java.lang.Exception) */ {
-				let r0 = 'try0: {
-					{ let r: StringReader = StringReader::new("b"); r.read(); }
-					break 'try0 Ok(());
-				};
-				match r0 {
-					Err(_) => (),
-					Ok(_) => (),
+			pub struct A;
+			
+			impl A {
+				fn n(&self) /* thrown(java.lang.Exception) */ {
+					let r0 = 'try0: {
+						{ let r: StringReader = StringReader::new("b"); r.read(); }
+						break 'try0 Ok(());
+					};
+					match r0 {
+						Err(_) => (),
+						Ok(_) => (),
+					}
 				}
 			}
-		}
-		""";
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -381,53 +384,53 @@ public class ExceptionTest {
 	@Test
 	public void canConvertCatchArmRethrowWithFinallyToRust() {
 		String java = """
-		public class A {
-			void m() {
-				try {
-					run();
-				} catch (Throwable t) {
-					log(t);
-					throw t;
-				} finally {
-					clean();
+			public class A {
+				void m() {
+					try {
+						run();
+					} catch (Throwable t) {
+						log(t);
+						throw t;
+					} finally {
+						clean();
+					}
 				}
+			
+				void run() {}
+			
+				void log(Throwable t) {}
+			
+				void clean() {}
 			}
-
-			void run() {}
-
-			void log(Throwable t) {}
-
-			void clean() {}
-		}
-		""";
+			""";
 		String expected = """
-		pub struct A;
-
-		impl A {
-			fn m(&self) /* thrown(java.lang.Throwable) */ {
-				let r0 = 'try0: {
-					self.run();
-					break 'try0 Ok(());
-				};
-				match r0 {
-					Err(t) if java::lang::instance_of::<Throwable>(t) => {
-						self.log(t);
-						break 'try0 Err(t);
-					},
-					Err(_) => (),
-					Ok(_) => (),
+			pub struct A;
+			
+			impl A {
+				fn m(&self) /* thrown(java.lang.Throwable) */ {
+					let r0 = 'try0: {
+						self.run();
+						break 'try0 Ok(());
+					};
+					match r0 {
+						Err(t) if java::lang::instance_of::<Throwable>(t) => {
+							self.log(t);
+							break 'try0 Err(t);
+						},
+						Err(_) => (),
+						Ok(_) => (),
+					}
+					self.clean();
+			
 				}
-				self.clean();
-
+			
+				fn run(&self) {}
+			
+				fn log(&self, t: &java::lang::Throwable) {}
+			
+				fn clean(&self) {}
 			}
-
-			fn run(&self) {}
-
-			fn log(&self, t: &java::lang::Throwable) {}
-
-			fn clean(&self) {}
-		}
-		""";
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -451,12 +454,12 @@ public class ExceptionTest {
 			""";
 		String expected = """
 			pub struct A;
-
+			
 			impl A {
 				fn pick(&self, s: &java::lang::String) /* thrown(java.lang.Exception) */ {}
-
+			
 				fn pick(&self, o: &java::lang::Object) /* thrown(java.lang.Exception) */ {}
-
+			
 				fn n(&self) /* thrown(java.lang.Exception) */ {
 					let r0 = 'try0: {
 						if let Err(e) = self.pick(null) {
@@ -494,12 +497,12 @@ public class ExceptionTest {
 			""";
 		String expected = """
 			pub struct A;
-
+			
 			impl A {
 				fn pick(&self, s: &java::lang::String) /* thrown(java.lang.Exception) */ {}
-
+			
 				fn pick(&self, o: &java::lang::Object) {}
-
+			
 				fn n(&self) /* thrown(java.lang.Exception) */ {
 					let r0 = 'try0: {
 						self.pick(null);
@@ -538,12 +541,12 @@ public class ExceptionTest {
 			pub struct A {
 				other: crate::A,
 			}
-
+			
 			impl A {
 				fn pick(&self, s: &java::lang::String) /* thrown(java.lang.Exception) */ {}
-
+			
 				fn pick(&self, o: &java::lang::Object) /* thrown(java.lang.Exception) */ {}
-
+			
 				fn n(&self) /* thrown(java.lang.Exception) */ {
 					let r0 = 'try0: {
 						if let Err(e) = self.other.pick(null) {
@@ -576,7 +579,7 @@ public class ExceptionTest {
 			""";
 		String expected = """
 			pub struct A;
-
+			
 			impl A {
 				pub fn new() /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ -> crate::A {
 					let mut self_ = A;

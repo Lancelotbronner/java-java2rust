@@ -54,6 +54,35 @@ impl RustItem {
 		self_
 	}
 
+	/// /// Comments out every line of rendered output, keeping blank lines bare
+	/// /// ({@link InitInfo} renders an initializer block only to comment it out — see
+	/// /// {@link InitInfo.render}).
+	pub fn commented(s: &java::lang::String) -> java::lang::String {
+		/* final */ let lines: [String; _] = s.split("\n", -1);
+		/* final */ let sb: StringBuilder = StringBuilder::new();
+		for i in 0..lines.length {
+			if i > 0 {
+				sb.append('\n');
+			}
+			sb.append(if lines[i].isEmpty() { "//" } else { "// " + lines[i] });
+		}
+		return sb.toString();
+	}
+
+	/// /// Indents every line of a body one level, keeping blank lines bare
+	/// /// (a blanket `\n` → `\n\t` replace left a stray tab on them).
+	pub fn reindent(s: &java::lang::String) -> java::lang::String {
+		/* final */ let lines: [String; _] = s.split("\n", -1);
+		/* final */ let sb: StringBuilder = StringBuilder::new();
+		for i in 0..lines.length {
+			if i > 0 {
+				sb.append(if lines[i].isEmpty() { "\n" } else { "\n\t" });
+			}
+			sb.append(lines[i]);
+		}
+		return sb.toString();
+	}
+
 	/// /// Phase 1: this item’s statics, methods and fields.
 	pub fn analyze_members(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		for field in self.statics {
@@ -88,10 +117,6 @@ impl RustItem {
 		unimplemented!();
 	}
 
-	pub fn path(&self) -> java::lang::String {
-		return "%s::%s".formatted(self.module.path, self.name);
-	}
-
 	/// /// D-PATH: this item’s path as it must be written from another crate: rooted at
 	/// /// the crate’s name instead of the `crate` root (see
 	/// /// {@link NameRegistry.nameOf}, which picks between {@link #path()} and this).
@@ -103,6 +128,10 @@ impl RustItem {
 	/// /// print their crate path, other items print bare.
 	pub fn impl_path(&self) -> java::lang::String {
 		return if self.visibility == crate::java2rust::rust_visibility::PUB { self.path() } else { self.name };
+	}
+
+	pub fn path(&self) -> java::lang::String {
+		return "%s::%s".formatted(self.module.path, self.name);
 	}
 
 	pub fn name(&self) -> java::lang::String {
@@ -207,35 +236,6 @@ impl RustItem {
 			self.methods.add(method);
 		}
 		return method;
-	}
-
-	/// /// Comments out every line of rendered output, keeping blank lines bare
-	/// /// ({@link InitInfo} renders an initializer block only to comment it out — see
-	/// /// {@link InitInfo.render}).
-	pub fn commented(s: &java::lang::String) -> java::lang::String {
-		/* final */ let lines: [String; _] = s.split("\n", -1);
-		/* final */ let sb: StringBuilder = StringBuilder::new();
-		for i in 0..lines.length {
-			if i > 0 {
-				sb.append('\n');
-			}
-			sb.append(if lines[i].isEmpty() { "//" } else { "// " + lines[i] });
-		}
-		return sb.toString();
-	}
-
-	/// /// Indents every line of a body one level, keeping blank lines bare
-	/// /// (a blanket `\n` → `\n\t` replace left a stray tab on them).
-	pub fn reindent(s: &java::lang::String) -> java::lang::String {
-		/* final */ let lines: [String; _] = s.split("\n", -1);
-		/* final */ let sb: StringBuilder = StringBuilder::new();
-		for i in 0..lines.length {
-			if i > 0 {
-				sb.append(if lines[i].isEmpty() { "\n" } else { "\n\t" });
-			}
-			sb.append(lines[i]);
-		}
-		return sb.toString();
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

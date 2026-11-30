@@ -123,7 +123,7 @@ public class ExpressionTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn increment(&self, mut x: i32) {
 					x += 1;
@@ -147,7 +147,7 @@ public class ExpressionTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn assign(&self) {
 					let mut a: i32 = 0;
@@ -180,7 +180,7 @@ public class ExpressionTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					fn m(&self, a: i32, b: i32) -> i32 {
 						let mut r: i32 = a & b;
@@ -194,28 +194,29 @@ public class ExpressionTest {
 					}
 				}""");
 	}
+
 	@Test
 	public void canConvertPrecedenceShortCircuitToRust() {
 		String java = """
-		public class A {
-			boolean m(boolean a, boolean b, boolean c) {
-				boolean x = a && b || c;
-				x = x && (a || c);
-				return x;
+			public class A {
+				boolean m(boolean a, boolean b, boolean c) {
+					boolean x = a && b || c;
+					x = x && (a || c);
+					return x;
+				}
 			}
-		}
-		""";
+			""";
 		String expected = """
-		pub struct A;
-		
-		impl A {
-			fn m(&self, a: bool, b: bool, c: bool) -> bool {
-				let mut x: bool = a && b || c;
-				x = x && (a || c);
-				return x;
+			pub struct A;
+			
+			impl A {
+				fn m(&self, a: bool, b: bool, c: bool) -> bool {
+					let mut x: bool = a && b || c;
+					x = x && (a || c);
+					return x;
+				}
 			}
-		}
-		""";
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -223,96 +224,96 @@ public class ExpressionTest {
 	@Test
 	public void postfixDecrementInAConditionYieldsTheOldValue() {
 		String java = """
-		class A {
-			void m() {
-				int length = 3;
-				while (length-- > 0) {
-					f(length);
+			class A {
+				void m() {
+					int length = 3;
+					while (length-- > 0) {
+						f(length);
+					}
 				}
+				void f(int x) {}
 			}
-			void f(int x) {}
-		}
-		""";
+			""";
 		String expected = """
-		struct A;
-		
-		impl A {
-			fn m(&self) {
-				let mut length: i32 = 3;
-				while { let length_ = length; length -= 1; length_ } > 0 {
-					self.f(length);
+			struct A;
+			
+			impl A {
+				fn m(&self) {
+					let mut length: i32 = 3;
+					while { let length_ = length; length -= 1; length_ } > 0 {
+						self.f(length);
+					}
 				}
+			
+				fn f(&self, x: i32) {}
 			}
-		
-			fn f(&self, x: i32) {}
-		}
-		""";
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
 	@Test
 	public void anIncrementUsedAsAnArgumentKeepsJavaValueSemantics() {
 		String java = """
-		class A {
-			void m() {
-				int i = 0;
-				f(i++);
-				f(++i);
+			class A {
+				void m() {
+					int i = 0;
+					f(i++);
+					f(++i);
+				}
+				void f(int x) {}
 			}
-			void f(int x) {}
-		}
-		""";
+			""";
 		String expected = """
-		struct A;
-		
-		impl A {
-			fn m(&self) {
-				let mut i: i32 = 0;
-				self.f({ let i_ = i; i += 1; i_ });
-				self.f({ i += 1; i });
+			struct A;
+			
+			impl A {
+				fn m(&self) {
+					let mut i: i32 = 0;
+					self.f({ let i_ = i; i += 1; i_ });
+					self.f({ i += 1; i });
+				}
+			
+				fn f(&self, x: i32) {}
 			}
-		
-			fn f(&self, x: i32) {}
-		}
-		""";
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
 	@Test
 	public void aStandaloneIncrementStillPrintsAnAssignment() {
 		String java = """
-		class A {
-			void m() {
-				int i = 0;
-				int[] arr = new int[2];
-				arr[i++] = 1;
-				i++;
-				--i;
-				for (int j = 0; j < 3; j++) {
-					f(j);
+			class A {
+				void m() {
+					int i = 0;
+					int[] arr = new int[2];
+					arr[i++] = 1;
+					i++;
+					--i;
+					for (int j = 0; j < 3; j++) {
+						f(j);
+					}
 				}
+				void f(int x) {}
 			}
-			void f(int x) {}
-		}
-		""";
+			""";
 		String expected = """
-		struct A;
-		
-		impl A {
-			fn m(&self) {
-				let mut i: i32 = 0;
-				let arr: [i32; 2] = [0; 2];
-				arr[{ let i_ = i; i += 1; i_ }] = 1;
-				i += 1;
-				i -= 1;
-				for j in 0..3 {
-					self.f(j);
+			struct A;
+			
+			impl A {
+				fn m(&self) {
+					let mut i: i32 = 0;
+					let arr: [i32; 2] = [0; 2];
+					arr[{ let i_ = i; i += 1; i_ }] = 1;
+					i += 1;
+					i -= 1;
+					for j in 0..3 {
+						self.f(j);
+					}
 				}
+			
+				fn f(&self, x: i32) {}
 			}
-		
-			fn f(&self, x: i32) {}
-		}
-		""";
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

@@ -16,7 +16,7 @@ public class AnnotationTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					pub fn m<T>(&self, xs: &[T]) -> T {
 						return xs[0];
@@ -31,15 +31,15 @@ public class AnnotationTest {
 	public void testTestAnnotation() {
 		String java = "class A { @Test void testMethod() { int i; } }";
 		String expected = """
-	struct A;
-
-	impl A {
-		#[test]
-		fn test_method() {
-			let i: i32;
-		}
-	}
-	""";
+			struct A;
+			
+			impl A {
+				#[test]
+				fn test_method() {
+					let i: i32;
+				}
+			}
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -55,9 +55,9 @@ public class AnnotationTest {
 				@interface Command {
 					String value();
 				}
-
+			
 				Command cmd;
-
+			
 				void m(Command c) {}
 			}
 			""";
@@ -65,11 +65,11 @@ public class AnnotationTest {
 			struct A {
 				cmd: crate::Command,
 			}
-
+			
 			impl A {
 				fn m(&self, c: &crate::Command) {}
 			}
-
+			
 			trait Command {
 				fn value(&self) -> java::lang::String;
 			}
@@ -85,14 +85,14 @@ public class AnnotationTest {
 		String java = """
 			@interface Top {
 				String name();
-
+			
 				int[] counts() default {};
 			}
 			""";
 		String expected = """
 			trait Top {
 				fn name(&self) -> java::lang::String;
-
+			
 				fn counts(&self) -> &[i32];
 			}
 			""";

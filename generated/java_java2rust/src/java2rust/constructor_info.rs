@@ -3,10 +3,10 @@ use javaparser_core::com::github::javaparser::ast::body::constructor_declaration
 use javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
 use javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
 use javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
+use javaparser_core::com::github::javaparser::ast::stmt::statement::Statement;
 use javaparser_core::com::github::javaparser::ast::r#type::reference_type::ReferenceType;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
-use javaparser_core::com::github::javaparser::ast::stmt::statement::Statement;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util::stream::Collectors;
 
@@ -19,27 +19,27 @@ pub trait ConstructorInfo: crate::java2rust::function_info::FunctionInfo {
 	/// /// anon struct has no analyzed fields and {@link RustRender.renderEnum} does not print
 	/// /// an enum's constructors at all.
 	fn modeled(&self) -> bool;
-	/// /// The body with the value spliced in:
-	/// /// `{	let mut self_ = <binding>;	<statements>	self_	}` - the block keeps whatever
-	/// /// printed before its `{` (a comment), the statements mutate the local, and the trailing
-	/// /// `self_` is the function's value (a constructor prints `-> <class>`).
-	fn assemble(&self, block: &java::lang::String, binding: &java::lang::String) -> java::lang::String;
 	/// /// The value bound to {@link RECEIVER}: the sibling constructor a `this(…)` call
 	/// /// delegates to, or this item's struct literal - one entry per field from
 	/// /// {@link FieldInfo.defaultValue}, with the {@link BaseFieldInfo} entry taken from a
 	/// /// `super(…)` call instead of the implicit no-argument one Java supplies.
 	fn binding(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::lang::String;
+	/// /// The body with the value spliced in:
+	/// /// `{	let mut self_ = <binding>;	<statements>	self_	}` - the block keeps whatever
+	/// /// printed before its `{` (a comment), the statements mutate the local, and the trailing
+	/// /// `self_` is the function's value (a constructor prints `-> <class>`).
+	fn assemble(&self, block: &java::lang::String, binding: &java::lang::String) -> java::lang::String;
 	/// /// The delegation call that starts this constructor's body, if any - Java allows only
 	/// /// one of the two forms, and only as the first statement.
 	fn delegated(&self) -> javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
-	/// /// Whether this class composes its superclass at all - only then does a `super(…)`
-	/// /// call have a field to land in.
-	fn composes_base(&self) -> bool;
 	/// /// The struct literal of this item. A field the constructor never mentions still needs
 	/// /// an entry, hence {@link FieldInfo.defaultValue}; `call` replaces the `base` entry with
 	/// /// the superclass constructor Java would have called with these arguments. A unit struct
 	/// /// (no fields) is its own value.
 	fn literal(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, call: &java::lang::String) -> java::lang::String;
+	/// /// Whether this class composes its superclass at all - only then does a `super(…)`
+	/// /// call have a field to land in.
+	fn composes_base(&self) -> bool;
 }
 
 pub struct ConstructorInfo {
@@ -60,14 +60,14 @@ impl crate::java2rust::function_info::FunctionInfo for ConstructorInfo {
 		self.thrown(transpiler);
 		self.render(transpiler);
 	}
-	/// /// Whether this member is static, which decides how an unqualified call inside
-	/// /// it finds its receiver (a static member through its declaring type, an instance one
-	/// /// through `self`). Constructors are never static; methods and initializer blocks ask
-	/// /// their declaration.
-	fn is_static(&self) -> bool { false }
 	fn prepare(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		self.base.typarams.analyze(self.resolved, transpiler);
 		self.base.params.analyze(transpiler);
+	}
+	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+		for ty in self.java.get_thrown_exceptions() {
+			self.base.thrown.add(&ty.resolve());
+		}
 	}
 	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		for ty in self.java.get_thrown_exceptions() {
@@ -90,14 +90,14 @@ impl crate::java2rust::function_info::FunctionInfo for ConstructorInfo {
 			self.base.return_type = " /* thrown(%s) */%s".formatted(error_type, self.base.return_type);
 		}
 	}
+	/// /// Whether this member is static, which decides how an unqualified call inside
+	/// /// it finds its receiver (a static member through its declaring type, an instance one
+	/// /// through `self`). Constructors are never static; methods and initializer blocks ask
+	/// /// their declaration.
+	fn is_static(&self) -> bool { false }
 	fn item(&self) -> crate::java2rust::rust_item::RustItem { self.base.item }
 	fn params(&self) -> crate::java2rust::rust_params::RustParams { self.base.params }
 	fn calls(&self) -> crate::java2rust::rust_calls::RustCalls { self.base.calls }
-	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
-		for ty in self.java.get_thrown_exceptions() {
-			self.base.thrown.add(&ty.resolve());
-		}
-	}
 }
 
 impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
@@ -115,22 +115,6 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 			return true;
 		}
 		return java::lang::instance_of::<ClassOrInterfaceDeclaration>(self.base.item.java) && !d.is_interface();
-	}
-	/// /// The body with the value spliced in:
-	/// /// `{	let mut self_ = <binding>;	<statements>	self_	}` - the block keeps whatever
-	/// /// printed before its `{` (a comment), the statements mutate the local, and the trailing
-	/// /// `self_` is the function's value (a constructor prints `-> <class>`).
-	fn assemble(&self, block: &java::lang::String, binding: &java::lang::String) -> java::lang::String {
-		/* final */ let open: i32 = block.indexOf("{");
-		/* final */ let close: i32 = block.lastIndexOf("}");
-		if open < 0 || close <= open {
-			// No block to splice into: an unhandled construct printed in place of the body.
-			return block;
-		}
-		// The statements keep their own indentation; only the whitespace the block left
-		// before its `}` goes, so `self_` lands on the line after the last statement.
-		/* final */ let inner: String = block.substring(open + 1, close).replaceAll("[ \\t\\r\\n]+$", "");
-		return block.substring(0, open + 1) + "\n\tlet mut " + crate::java2rust::constructor_info::ConstructorInfo::RECEIVER + " = " + binding + ";" + (if inner.isEmpty() { "" } else { "\n" + inner }) + "\n\t" + crate::java2rust::constructor_info::ConstructorInfo::RECEIVER + "\n}";
 	}
 	/// /// The value bound to {@link RECEIVER}: the sibling constructor a `this(…)` call
 	/// /// delegates to, or this item's struct literal - one entry per field from
@@ -156,6 +140,22 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 		}
 		return self.literal(transpiler, call);
 	}
+	/// /// The body with the value spliced in:
+	/// /// `{	let mut self_ = <binding>;	<statements>	self_	}` - the block keeps whatever
+	/// /// printed before its `{` (a comment), the statements mutate the local, and the trailing
+	/// /// `self_` is the function's value (a constructor prints `-> <class>`).
+	fn assemble(&self, block: &java::lang::String, binding: &java::lang::String) -> java::lang::String {
+		/* final */ let open: i32 = block.indexOf("{");
+		/* final */ let close: i32 = block.lastIndexOf("}");
+		if open < 0 || close <= open {
+			// No block to splice into: an unhandled construct printed in place of the body.
+			return block;
+		}
+		// The statements keep their own indentation; only the whitespace the block left
+		// before its `}` goes, so `self_` lands on the line after the last statement.
+		/* final */ let inner: String = block.substring(open + 1, close).replaceAll("[ \\t\\r\\n]+$", "");
+		return block.substring(0, open + 1) + "\n\tlet mut " + crate::java2rust::constructor_info::ConstructorInfo::RECEIVER + " = " + binding + ";" + (if inner.isEmpty() { "" } else { "\n" + inner }) + "\n\t" + crate::java2rust::constructor_info::ConstructorInfo::RECEIVER + "\n}";
+	}
 	/// /// The delegation call that starts this constructor's body, if any - Java allows only
 	/// /// one of the two forms, and only as the first statement.
 	fn delegated(&self) -> javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
@@ -166,9 +166,6 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 		/* final */ let first: Statement = block.get_statements().get(0);
 		return if java::lang::instance_of::<ExplicitConstructorInvocationStmt>(first) { inv } else { null };
 	}
-	/// /// Whether this class composes its superclass at all - only then does a `super(…)`
-	/// /// call have a field to land in.
-	fn composes_base(&self) -> bool { self.base.item.fields.stream().anyMatch(|field| java::lang::instance_of::<BaseFieldInfo>(field)) }
 	/// /// The struct literal of this item. A field the constructor never mentions still needs
 	/// /// an entry, hence {@link FieldInfo.defaultValue}; `call` replaces the `base` entry with
 	/// /// the superclass constructor Java would have called with these arguments. A unit struct
@@ -186,6 +183,9 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 		sb.append("\t}");
 		return sb.toString();
 	}
+	/// /// Whether this class composes its superclass at all - only then does a `super(…)`
+	/// /// call have a field to land in.
+	fn composes_base(&self) -> bool { self.base.item.fields.stream().anyMatch(|field| java::lang::instance_of::<BaseFieldInfo>(field)) }
 }
 
 impl ConstructorInfo {

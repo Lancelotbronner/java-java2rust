@@ -35,7 +35,7 @@ public class ArrayTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn init(&self) {
 					let arr: [i32; _] = [1, 2, 3];
@@ -56,7 +56,7 @@ public class ArrayTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn init(&self) {
 					let a: [[i32; _]; _] = [[1, 2], [3, 4]];
@@ -73,7 +73,7 @@ public class ArrayTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn m(&self) {
 					let b: [i32; _] = [1, 2];
@@ -87,7 +87,7 @@ public class ArrayTest {
 			""";
 		String expected2 = """
 			struct A;
-
+			
 			impl A {
 				fn m(&self) {
 					let d: [[i32; _]; _] = [[1, 4, 5, 6], [1, 6]];
@@ -113,14 +113,14 @@ public class ArrayTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn m(&self, p: &[i32], q: &[&[i32]]) {
 					self.m(&[1, 2]);
 					self.q(&[[0; 3]; 2]);
 					self.return2();
 				}
-
+			
 				fn return2(&self) -> &[i32] {
 					return &[1, 2];
 				}
@@ -141,7 +141,7 @@ public class ArrayTest {
 			struct A {
 				f: &[i32],
 			}
-
+			
 			static F: &[i32] = &[3];
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -160,7 +160,7 @@ public class ArrayTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn m(&self, p: &[java::lang::String]) {
 					let b: [i32; _] = [1, 2];
@@ -173,7 +173,7 @@ public class ArrayTest {
 	}
 
 	/// The remaining slice sites: a multi-dimensional value keeps one `&` per level (`&[&[1, 2],
-	/// &[3, 4]]`, because a slice's element type is the component the model declares a slice of), a
+    /// &[3, 4]]`, because a slice's element type is the component the model declares a slice of), a
 	/// field assignment takes the reference the declared field type asks for, and a field's initializer
 	/// moves into the constructor's struct literal (cf. ConstructorTest) already at its slice shape.
 	/// The one site this design does NOT fix: a *named* array variable passed to a `&[T]` parameter -
@@ -192,16 +192,16 @@ public class ArrayTest {
 			struct A {
 				m: &[&[i32]],
 			}
-
+			
 			impl A {
 				fn g(&mut self) {
 					self.m = &[&[9, 10]];
 					self.n(&[&[11, 12]]);
 				}
-
+			
 				fn n(&self, q: &[&[i32]]) {}
 			}
-
+			
 			static M: &[&[i32]] = &[&[1, 2], &[3, 4]];
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -216,7 +216,7 @@ public class ArrayTest {
 			struct A {
 				f: &[i32],
 			}
-
+			
 			impl A {
 				fn new() -> crate::A {
 					let mut self_ = A {
@@ -241,7 +241,7 @@ public class ArrayTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn m(&self, p: &[i32]) {
 					let a: [i32; _] = [1, 2];

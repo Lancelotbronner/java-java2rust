@@ -46,6 +46,124 @@ public final class JavaTranspiler {
 		solvers.add(externalTypeSolver);
 	}
 
+	/// Runs the full pipeline (preanalyze + analyze) on a single Java source
+	/// string and returns the generated Rust. Shared by the JUnit test harness
+	/// and the `tests` CLI subcommand so there is one implementation of the
+	/// "transpile one snippet" path.
+	public static String transpile(String java, ParserConfiguration.LanguageLevel languageLevel) {
+		JavaTranspiler transpiler = new JavaTranspiler();
+		ParserConfiguration config = new ParserConfiguration();
+		config.setLanguageLevel(languageLevel);
+		config.setSymbolResolver(transpiler.solver);
+		StaticJavaParser.setConfiguration(config);
+		transpiler.addSourceCode("test.java", java);
+		transpiler.preanalyze();
+		transpiler.analyze();
+		StringBuilder sb = new StringBuilder();
+		RustJar crate = transpiler.crates.getFirst();
+		transpiler.registry.printing = crate.name;
+		for (RustUnit unit : crate.units) {
+			if (crate.units.size() > 1) {
+				sb.append("// ");
+				sb.append(unit.path);
+			}
+			sb.append("\n");
+			sb.append(unit);
+			sb.append("\n");
+		}
+		return sb.toString().trim();
+	}
+
+	public void addSourceCode(String filename, String code) {
+		if (crates.isEmpty()) {
+			crates.add(new RustJar("test", "test", Path.of("test"), diagnostics));
+		}
+		RustJar jar = crates.getFirst();
+		jar.addSourceCode(Path.of(filename), jar.lib, code);
+	}
+
+	public void preanalyze() {
+		externalTypeSolver.reload();
+		//TODO: Also build id-to-module cache? for import resolution
+		for (RustJar jar : crates)
+			jar.preanalyze(this);
+		composeSupers();
+	}
+
+	public void analyze() {
+		// D-MUT: `&mut self` must be settled before any signature is rendered.
+		propagateSelfMut();
+		// Signatures are printed inside other items’ type-level blocks (an `impl <super> for <sub>`
+		// block re-prints the superclass’s methods, wherever that class was declared), so every
+		// item analyzes its members before any item analyzes its types: otherwise a superclass
+		// declared after its subclass renders `null` parameters and return types.
+		for (RustJar jar : crates) {
+			// D-PATH: type paths cached while analyzing belong to the crate analyzed.
+			registry.printing = jar.name;
+			jar.analyzeMembers(this);
+		}
+		for (RustJar jar : crates) {
+			// D-PATH: type paths cached while analyzing belong to the crate analyzed.
+			registry.printing = jar.name;
+			jar.analyzeTypes(this);
+			//TODO: infer dependencies between crates?
+		}
+	}
+
+	/// D7: give every subclass its composed half (`struct A { base: B, … }`,
+	/// {@link BaseFieldInfo}), which is what both an inherited field read
+	/// ({@link RustVisitor.baseDepth}) and `super.<member>`
+	/// ({@link RustVisitor.visit(SuperExpr, Object)}) print through. It runs after every
+	/// crate is preanalyzed rather than inside {@link DeclVisitor}: while a subclass is visited,
+	/// a superclass declared later in the crate has no {@link RustItem} — let alone fields —
+	/// so the half was skipped there and the bodies read a field their struct never declared.
+	/// A registered class superclass always contributes a half, even one with no fields: an
+	/// inherited method is still called through it (`super.m()`). A superclass this run does not
+	/// print composes the assumed crate that owns it (D-JDK, cf. {@link TypeMapper.isJdk}).
+	private void composeSupers() {
+		for (RustItem item : registry.allItems()) {
+			if (!(item.java instanceof ClassOrInterfaceDeclaration d) || d.isInterface() || item.resolved == null)
+				continue;
+			RustItem first = TypeInfo.supers(item.resolved.asClass(), this)
+				.stream()
+				.findFirst()
+				.orElse(null);
+			if (first != null) {
+				item.fields.add(0, new BaseFieldInfo(first));
+				continue;
+			}
+			Optional<ResolvedClassDeclaration> sup = TypeInfo.superclass(item.resolved.asClass());
+			if (sup.isPresent() && !sup.get()
+				.getQualifiedName()
+				.equals("java.lang.Object") && typeMapper.isJdk(sup.get().getQualifiedName()))
+				item.fields.add(0, new BaseFieldInfo(sup.get().getQualifiedName()));
+		}
+	}
+
+	/// D-MUT: a method that calls a `&mut self` method through `this` — an implied
+	/// or explicit `this` receiver, or one of the class's own fields — must itself
+	/// take `&mut self`. Each pass follows one call edge, so repeat until nothing
+	/// changes; that also makes the result independent of declaration order and
+	/// covers indirect mutation (see {@link RustCalls.selfCalls}).
+	private void propagateSelfMut() {
+		boolean changed = true;
+		while (changed) {
+			changed = false;
+			for (FunctionInfo method : registry.allMethods()) {
+				if (method.params().isMutSelf())
+					continue;
+				for (ResolvedMethodDeclaration call : method.calls().selfCalls) {
+					FunctionInfo callee = registry.method(call);
+					if (callee != null && callee.params().isMutSelf()) {
+						method.params().mutateSelf();
+						changed = true;
+						break;
+					}
+				}
+			}
+		}
+	}
+
 	/// Finds the generated package a Java package path names, matching {@link RustPackage#id} exactly.
 	/// The path has to be the module spelling a run writes its directories in (`nodeTypes`
 	/// -> `node_types`, cf. {@link Java2Rust.packageId}): an id is built from the module names on
@@ -67,12 +185,10 @@ public final class JavaTranspiler {
 		if (components.length != 3)
 			throw new Exception("Invalid maven dependency string '" + maven + "'");
 		String[] path = components[0].split("\\.");
-		Path resolved = Paths
-			.get(System.getProperty("user.home"), ".m2")
+		Path resolved = Paths.get(System.getProperty("user.home"), ".m2")
 			.resolve("repository", path)
 			.resolve(components[1], components[2]);
-		Path sources = resolved
-			.resolve(components[1] + "-" + components[2] + "-sources.jar")
+		Path sources = resolved.resolve(components[1] + "-" + components[2] + "-sources.jar")
 			.toRealPath();
 
 		if (Files.exists(sources)) {
@@ -128,14 +244,6 @@ public final class JavaTranspiler {
 		System.out.printf("\tParsed %s source files%n", jar.units.size());
 	}
 
-	public void addSourceCode(String filename, String code) {
-		if (crates.isEmpty()) {
-			crates.add(new RustJar("test", "test", Path.of("test"), diagnostics));
-		}
-		RustJar jar = crates.getFirst();
-		jar.addSourceCode(Path.of(filename), jar.lib, code);
-	}
-
 	public void addScript(String filename, String code) {
 		if (crates.isEmpty())
 			crates.add(new RustJar("test", "test", Path.of("test"), diagnostics));
@@ -145,85 +253,6 @@ public final class JavaTranspiler {
 
 	public long numberOfTasksToAnalyze() {
 		return this.crates.size();
-	}
-
-	public void preanalyze() {
-		externalTypeSolver.reload();
-		//TODO: Also build id-to-module cache? for import resolution
-		for (RustJar jar : crates)
-			jar.preanalyze(this);
-		composeSupers();
-	}
-
-	/// D7: give every subclass its composed half (`struct A { base: B, … }`,
-	/// {@link BaseFieldInfo}), which is what both an inherited field read
-	/// ({@link RustVisitor.baseDepth}) and `super.<member>`
-	/// ({@link RustVisitor.visit(SuperExpr, Object)}) print through. It runs after every
-	/// crate is preanalyzed rather than inside {@link DeclVisitor}: while a subclass is visited,
-	/// a superclass declared later in the crate has no {@link RustItem} — let alone fields —
-	/// so the half was skipped there and the bodies read a field their struct never declared.
-	/// A registered class superclass always contributes a half, even one with no fields: an
-	/// inherited method is still called through it (`super.m()`). A superclass this run does not
-	/// print composes the assumed crate that owns it (D-JDK, cf. {@link TypeMapper.isJdk}).
-	private void composeSupers() {
-		for (RustItem item : registry.allItems()) {
-			if (!(item.java instanceof ClassOrInterfaceDeclaration d) || d.isInterface() || item.resolved == null)
-				continue;
-			RustItem first = TypeInfo.supers(item.resolved.asClass(), this).stream().findFirst().orElse(null);
-			if (first != null) {
-				item.fields.add(0, new BaseFieldInfo(first));
-				continue;
-			}
-			Optional<ResolvedClassDeclaration> sup = TypeInfo.superclass(item.resolved.asClass());
-			if (sup.isPresent()
-				&& !sup.get().getQualifiedName().equals("java.lang.Object")
-				&& typeMapper.isJdk(sup.get().getQualifiedName()))
-				item.fields.add(0, new BaseFieldInfo(sup.get().getQualifiedName()));
-		}
-	}
-
-	public void analyze() {
-		// D-MUT: `&mut self` must be settled before any signature is rendered.
-		propagateSelfMut();
-		// Signatures are printed inside other items’ type-level blocks (an `impl <super> for <sub>`
-		// block re-prints the superclass’s methods, wherever that class was declared), so every
-		// item analyzes its members before any item analyzes its types: otherwise a superclass
-		// declared after its subclass renders `null` parameters and return types.
-		for (RustJar jar : crates) {
-			// D-PATH: type paths cached while analyzing belong to the crate analyzed.
-			registry.printing = jar.name;
-			jar.analyzeMembers(this);
-		}
-		for (RustJar jar : crates) {
-			// D-PATH: type paths cached while analyzing belong to the crate analyzed.
-			registry.printing = jar.name;
-			jar.analyzeTypes(this);
-			//TODO: infer dependencies between crates?
-		}
-	}
-
-	/// D-MUT: a method that calls a `&mut self` method through `this` — an implied
-	/// or explicit `this` receiver, or one of the class's own fields — must itself
-	/// take `&mut self`. Each pass follows one call edge, so repeat until nothing
-	/// changes; that also makes the result independent of declaration order and
-	/// covers indirect mutation (see {@link RustCalls.selfCalls}).
-	private void propagateSelfMut() {
-		boolean changed = true;
-		while (changed) {
-			changed = false;
-			for (FunctionInfo method : registry.allMethods()) {
-				if (method.params().isMutSelf())
-					continue;
-				for (ResolvedMethodDeclaration call : method.calls().selfCalls) {
-					FunctionInfo callee = registry.method(call);
-					if (callee != null && callee.params().isMutSelf()) {
-						method.params().mutateSelf();
-						changed = true;
-						break;
-					}
-				}
-			}
-		}
 	}
 
 	public void generate(Path output) throws IOException {
@@ -240,34 +269,6 @@ public final class JavaTranspiler {
 	public void writeDiagnostics(Path output) throws IOException {
 		Files.createDirectories(output);
 		Files.writeString(output.resolve(Diagnostics.LOG_FILE), diagnostics.log());
-	}
-
-	/// Runs the full pipeline (preanalyze + analyze) on a single Java source
-	/// string and returns the generated Rust. Shared by the JUnit test harness
-	/// and the `tests` CLI subcommand so there is one implementation of the
-	/// "transpile one snippet" path.
-	public static String transpile(String java, ParserConfiguration.LanguageLevel languageLevel) {
-		JavaTranspiler transpiler = new JavaTranspiler();
-		ParserConfiguration config = new ParserConfiguration();
-		config.setLanguageLevel(languageLevel);
-		config.setSymbolResolver(transpiler.solver);
-		StaticJavaParser.setConfiguration(config);
-		transpiler.addSourceCode("test.java", java);
-		transpiler.preanalyze();
-		transpiler.analyze();
-		StringBuilder sb = new StringBuilder();
-		RustJar crate = transpiler.crates.getFirst();
-		transpiler.registry.printing = crate.name;
-		for (RustUnit unit : crate.units) {
-			if (crate.units.size() > 1) {
-				sb.append("// ");
-				sb.append(unit.path);
-			}
-			sb.append("\n");
-			sb.append(unit);
-			sb.append("\n");
-		}
-		return sb.toString().trim();
 	}
 
 	public String describe(Expression expr) {

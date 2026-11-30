@@ -49,6 +49,19 @@ public abstract class FunctionInfo {
 		render(transpiler);
 	}
 
+	/// Analyzes the type and value parameters (no-op when absent).
+	protected void prepare(JavaTranspiler transpiler) {}
+
+	public Set<ResolvedType> thrown() {
+		return thrown;
+	}
+
+	/// Adds the exceptions declared on the declaration.
+	protected void thrown(JavaTranspiler transpiler) {}
+
+	/// Renders the body and return type.
+	protected void render(JavaTranspiler transpiler) {}
+
 	/// Whether this member is static, which decides how an unqualified call inside
 	/// it finds its receiver (a static member through its declaring type, an instance one
 	/// through `self`). Constructors are never static; methods and initializer blocks ask
@@ -56,15 +69,6 @@ public abstract class FunctionInfo {
 	boolean isStatic() {
 		return false;
 	}
-
-	/// Analyzes the type and value parameters (no-op when absent).
-	protected void prepare(JavaTranspiler transpiler) {}
-
-	/// Adds the exceptions declared on the declaration.
-	protected void thrown(JavaTranspiler transpiler) {}
-
-	/// Renders the body and return type.
-	protected void render(JavaTranspiler transpiler) {}
 
 	public @Nullable RustItem item() {
 		return item;
@@ -76,9 +80,5 @@ public abstract class FunctionInfo {
 
 	public RustCalls calls() {
 		return calls;
-	}
-
-	public Set<ResolvedType> thrown() {
-		return thrown;
 	}
 }

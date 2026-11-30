@@ -13,7 +13,7 @@ public class StringTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn m(&self) {
 					let s: String = "hello";
@@ -36,7 +36,7 @@ public class StringTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn concat(&self, i: i32) {
 					let s: String = "5 choose " + i + " gdgahdgs";
@@ -65,7 +65,7 @@ public class StringTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					fn m(&self, s: &java::lang::String) /* thrown(java.io.IOException) */ {
 						let b: bool = s.isBlank();
@@ -95,7 +95,7 @@ public class StringTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					fn m(&self) -> java::lang::String {
 						let s: String = r#"

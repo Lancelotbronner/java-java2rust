@@ -15,7 +15,8 @@ public class InitInfo extends FunctionInfo {
 	}
 
 	private static String id(InitializerDeclaration java) {
-		TypeDeclaration<?> ty = ((BodyDeclaration<?>)(java.getParentNode().get())).asTypeDeclaration();
+		TypeDeclaration<?> ty = ((BodyDeclaration<?>) (java.getParentNode()
+			.get())).asTypeDeclaration();
 		return ty.getFullyQualifiedName().orElse(ty.getNameAsString());
 	}
 
@@ -37,11 +38,11 @@ public class InitInfo extends FunctionInfo {
 		} catch (Throwable e) {
 			body = "";
 			transpiler.diagnostics.error(
-					"Cannot analyze this initializer: %s".formatted(Diagnostics.reason(e)), java);
+				"Cannot analyze this initializer: %s".formatted(Diagnostics.reason(e)), java);
 		}
-		transpiler.diagnostics.error(
-					"%s initializer block: Rust has no equivalent, so its body is commented out"
-							.formatted(java.isStatic() ? "A static" : "An instance"), java);
+		transpiler.diagnostics.error("%s initializer block: Rust has no equivalent, so its body is commented out".formatted(
+				java.isStatic() ? "A static" : "An instance"),
+			java);
 	}
 
 	/// The block's own line plus the translated body, every line commented. The reason differs by
@@ -50,12 +51,13 @@ public class InitInfo extends FunctionInfo {
 	@Override
 	public String toString() {
 		final String commented = RustItem.commented("init %s".formatted(body));
-		final String reason = java.isStatic()
-					? "Rust has no static initializer"
-					: "Rust has no instance initializer, so its writes belong in the constructor";
+		final String reason = java.isStatic() ? "Rust has no static initializer" : "Rust has no instance initializer, so its writes belong in the constructor";
 		final int at = commented.indexOf('\n');
-		return at < 0
-					? "%s  // %s".formatted(commented, reason)
-					: "%s  // %s%s".formatted(commented.substring(0, at), reason, commented.substring(at));
+		return at < 0 ? "%s  // %s".formatted(
+			commented,
+			reason) : "%s  // %s%s".formatted(
+			commented.substring(0, at),
+			reason,
+			commented.substring(at));
 	}
 }

@@ -52,6 +52,14 @@ impl FieldInfo {
 		return crate::java2rust::field_info::FieldInfo::java_default(r#type);
 	}
 
+	/// /// D3: a call initializer (a factory call like `java.util.List.of("a")` or an object
+	/// /// creation) has no printable Rust form, so {@link defaultValue} falls back to Java's
+	/// /// own default; a lambda/method-reference/literal initializer prints there (a
+	/// /// `Supplier` field fed `|| "x"` in the constructor's literal).
+	fn is_call_initializer(e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression) -> bool {
+		return e.is_method_call_expr() || e.is_object_creation_expr();
+	}
+
 	/// /// Java's zero value for a field whose initializer cannot print.
 	fn java_default(rust_type: &java::lang::String) -> java::lang::String {
 		match rust_type {
@@ -59,14 +67,6 @@ impl FieldInfo {
 			"i8" | "i16" | "u16" | "i32" | "i64" | "f32" | "f64" => "0",
 			_ => "null",
 		}
-	}
-
-	/// /// D3: a call initializer (a factory call like `java.util.List.of("a")` or an object
-	/// /// creation) has no printable Rust form, so {@link defaultValue} falls back to Java's
-	/// /// own default; a lambda/method-reference/literal initializer prints there (a
-	/// /// `Supplier` field fed `|| "x"` in the constructor's literal).
-	fn is_call_initializer(e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression) -> bool {
-		return e.is_method_call_expr() || e.is_object_creation_expr();
 	}
 
 	/// /// A struct field is only `name: type`: a Rust field cannot carry a default value

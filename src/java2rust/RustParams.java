@@ -36,12 +36,14 @@ public class RustParams {
 	}
 
 	public boolean isMutSelf() {
-		if (self == null) return false;
+		if (self == null)
+			return false;
 		return self.isMut();
 	}
 
 	public void mutateSelf() {
-		if (self == null) return;
+		if (self == null)
+			return;
 		self = self.mut().get();
 		// The rendered parameter list has to pick the new `self` up.
 		cache = null;
@@ -54,19 +56,14 @@ public class RustParams {
 	}
 
 	public RustParam java(String name) {
-		return params
-			.stream()
+		return params.stream()
 			.filter(p -> Objects.equals(p.java.getNameAsString(), name))
 			.findFirst()
 			.orElse(null);
 	}
 
 	public RustParam java(Parameter parameter) {
-		return params
-			.stream()
-			.filter(p -> p.java == parameter)
-			.findFirst()
-			.orElse(null);
+		return params.stream().filter(p -> p.java == parameter).findFirst().orElse(null);
 	}
 
 	@Override

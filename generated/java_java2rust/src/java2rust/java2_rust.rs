@@ -1,9 +1,5 @@
-use javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration;
-use javaparser_core::com::github::javaparser::static_java_parser::StaticJavaParser;
-use javaparser_core::com::github::javaparser::ast::comments::block_comment::BlockComment;
 use javaparser_core::com::github::javaparser::ast::comments::comment::Comment;
 use javaparser_core::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment;
-use javaparser_core::com::github::javaparser::ast::comments::line_comment::LineComment;
 use commons_lang3::org::apache::commons::lang3::array_utils::ArrayUtils;
 use java::util::Set;
 use java::util::StringJoiner;
@@ -57,23 +53,16 @@ impl Java2Rust {
 		return sb.toString();
 	}
 
-	pub fn camel_case_to_snake_case(java: &java::lang::String) -> java::lang::String {
-		let sb: StringBuilder = StringBuilder::new();
-		let chars: [Character; _] = ArrayUtils::to_object(&java.toCharArray());
-		let mut i: i32 = 0;
-		for c in chars {
-			if Character::isUpperCase(c) {
-				// trailing capital: getX -> getx).
-				if i > 0 {
-					sb.append('_');
-				}
-				sb.append(&Character::toLowerCase(c));
-			} else {
-				sb.append(c);
-			}
-			i += 1;
+	/// /// A Java package path in the module spelling of the tree a run writes: every segment goes
+	/// /// through {@link moduleName}, because that is how the package's directory is named — which is
+	/// /// what {@link RustPackage#id} joins with dots and {@link JavaTranspiler#locate} matches against.
+	/// /// Keyword collisions stay unescaped, as in `id` (`mod r#type;` reads `type.rs`).
+	pub fn package_id(java_path: &java::lang::String) -> java::lang::String {
+		let segments: StringJoiner = StringJoiner::new(".");
+		for segment in java_path.split("\\.") {
+			segments.add(&crate::java2rust::java2_rust::Java2Rust::module_name(segment));
 		}
-		return sb.toString();
+		return segments.toString();
 	}
 
 	/// /// Normalizes a Java package or source-file name into a valid Rust module
@@ -94,16 +83,23 @@ impl Java2Rust {
 		return sb.toString();
 	}
 
-	/// /// A Java package path in the module spelling of the tree a run writes: every segment goes
-	/// /// through {@link moduleName}, because that is how the package's directory is named — which is
-	/// /// what {@link RustPackage#id} joins with dots and {@link JavaTranspiler#locate} matches against.
-	/// /// Keyword collisions stay unescaped, as in `id` (`mod r#type;` reads `type.rs`).
-	pub fn package_id(java_path: &java::lang::String) -> java::lang::String {
-		let segments: StringJoiner = StringJoiner::new(".");
-		for segment in java_path.split("\\.") {
-			segments.add(&crate::java2rust::java2_rust::Java2Rust::module_name(segment));
+	pub fn camel_case_to_snake_case(java: &java::lang::String) -> java::lang::String {
+		let sb: StringBuilder = StringBuilder::new();
+		let chars: [Character; _] = ArrayUtils::to_object(&java.toCharArray());
+		let mut i: i32 = 0;
+		for c in chars {
+			if Character::isUpperCase(c) {
+				// trailing capital: getX -> getx).
+				if i > 0 {
+					sb.append('_');
+				}
+				sb.append(&Character::toLowerCase(c));
+			} else {
+				sb.append(c);
+			}
+			i += 1;
 		}
-		return segments.toString();
+		return sb.toString();
 	}
 
 	/// /// identifier marker (`type` -> `r#type`); other names are returned unchanged.
@@ -128,6 +124,33 @@ impl Java2Rust {
 			}
 		}
 		return sb.toString();
+	}
+
+	/// /// Renders a package-level javadoc as a Rust inner doc comment (`///!`).
+	pub fn render_inner_comment(c: &javaparser_core::com::github::javaparser::ast::comments::comment::Comment) -> java::lang::String {
+		if c == null {
+			return "";
+		}
+		if c.is_javadoc_comment() {
+			let jc: JavadocComment = c.as_javadoc_comment()?;
+			let content: String = jc.get_content();
+			let sb: StringBuilder = StringBuilder::new();
+			for line in content.split("\n") {
+				let mut trimmed: String = line.trim();
+				if trimmed.startsWith("*") {
+					trimmed = trimmed.substring(1).trim();
+				}
+				if trimmed.isEmpty() {
+					continue;
+				}
+				if !sb.isEmpty() {
+					sb.append("\n");
+				}
+				sb.append("///! ").append(trimmed);
+			}
+			return sb.toString();
+		}
+		return crate::java2rust::java2_rust::Java2Rust::render_comment(c);
 	}
 
 	/// /// Renders a JavaParser comment as a Rust comment string.
@@ -159,33 +182,6 @@ impl Java2Rust {
 			return "/*" + c.as_block_comment()?.get_content() + "*/";
 		}
 		return "";
-	}
-
-	/// /// Renders a package-level javadoc as a Rust inner doc comment (`///!`).
-	pub fn render_inner_comment(c: &javaparser_core::com::github::javaparser::ast::comments::comment::Comment) -> java::lang::String {
-		if c == null {
-			return "";
-		}
-		if c.is_javadoc_comment() {
-			let jc: JavadocComment = c.as_javadoc_comment()?;
-			let content: String = jc.get_content();
-			let sb: StringBuilder = StringBuilder::new();
-			for line in content.split("\n") {
-				let mut trimmed: String = line.trim();
-				if trimmed.startsWith("*") {
-					trimmed = trimmed.substring(1).trim();
-				}
-				if trimmed.isEmpty() {
-					continue;
-				}
-				if !sb.isEmpty() {
-					sb.append("\n");
-				}
-				sb.append("///! ").append(trimmed);
-			}
-			return sb.toString();
-		}
-		return crate::java2rust::java2_rust::Java2Rust::render_comment(c)?;
 	}
 }
 

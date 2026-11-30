@@ -15,7 +15,7 @@ public class LiteralTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn literals(&self) {
 					let a: i32 = 10;
@@ -40,7 +40,7 @@ public class LiteralTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn doubles(&self) {
 					let a: f64 = 1.5;
@@ -64,7 +64,7 @@ public class LiteralTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn booleans(&self) {
 					let a: bool = true;
@@ -96,7 +96,7 @@ public class LiteralTest {
 					s: i16,
 					l: i64,
 				}
-
+				
 				impl A {
 					fn m(&self) {
 						let cc: char = '\\n';
@@ -116,10 +116,10 @@ public class LiteralTest {
 				Object type() {
 					return String.class;
 				}
-
+			
 				void use(final Object value) {
 				}
-
+			
 				void calls() {
 					use(String.class);
 					use(A.class);
@@ -129,14 +129,14 @@ public class LiteralTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn r#type(&self) -> java::lang::Object {
 					return java::lang::class_of::<String>();
 				}
-
+			
 				fn r#use(&self, value: &java::lang::Object) {}
-
+			
 				fn calls(&self) {
 					self.r#use(java::lang::class_of::<String>());
 					self.r#use(java::lang::class_of::<A>());
@@ -163,7 +163,7 @@ public class LiteralTest {
 			""";
 		String expected = """
 			struct B;
-
+			
 			impl B {
 				fn literals(&self) {
 					java::lang::class_of::<i32>();

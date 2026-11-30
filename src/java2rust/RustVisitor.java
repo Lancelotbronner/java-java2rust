@@ -1,22 +1,20 @@
 package java2rust;
 
-import com.github.javaparser.ast.*;
+import com.github.javaparser.ast.ArrayCreationLevel;
+import com.github.javaparser.ast.Modifier;
+import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.body.*;
 import com.github.javaparser.ast.comments.*;
 import com.github.javaparser.ast.expr.*;
 import com.github.javaparser.ast.stmt.*;
 import com.github.javaparser.ast.type.*;
 import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
+import com.github.javaparser.quality.NotNull;
 import com.github.javaparser.resolution.UnsolvedSymbolException;
 import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import com.github.javaparser.resolution.types.ResolvedType;
-import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParserEnumConstantDeclaration;
-import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParserFieldDeclaration;
-import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParserParameterDeclaration;
-import com.github.javaparser.quality.NotNull;
-import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParserVariableDeclaration;
-import com.github.javaparser.symbolsolver.javaparsermodel.declarations.JavaParserTypePatternDeclaration;
+import com.github.javaparser.symbolsolver.javaparsermodel.declarations.*;
 import com.github.javaparser.symbolsolver.reflectionmodel.ReflectionEnumConstantDeclaration;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
@@ -36,13 +34,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	private final Stack<String> tryBlock = new Stack<>();
 	public @Nullable RustItem item;
 	public @Nullable FunctionInfo method;
-	private boolean isVarDeclStmt = true;
-	private boolean isMutating = false;
-	private boolean lastSwitchEntry = false;
-	/// True while printing the initializer of a local array declaration: there {@link visit(ArrayCreationExpr)}
-	/// still prints the `: <ty> = ` head, because that is where a reference element type gets its
-	/// {@code Option<…>} wrap. Cleared before the values, so a creation nested in them prints its value only.
-	private boolean arrayDeclaration = false;
 	/// True while printing a value at a site that declares a slice: {@link TypeMapper} maps every
 	/// array type to `&[T]`, so an array value landing there prints `&[…; N]` - one `&` per bracket
 	/// level, since a slice's element type is the component the model declares a slice of too.
@@ -52,6 +43,13 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	/// prints the `[T; _]` head ({@link arrayDeclaration}) - and a `for` iterable stays bare,
 	/// because `&[…]` would make the loop variable a reference.
 	boolean sliceSite = false;
+	private boolean isVarDeclStmt = true;
+	private boolean isMutating = false;
+	private boolean lastSwitchEntry = false;
+	/// True while printing the initializer of a local array declaration: there {@link visit(ArrayCreationExpr)}
+	/// still prints the `: <ty> = ` head, because that is where a reference element type gets its
+	/// {@code Option<…>} wrap. Cleared before the values, so a creation nested in them prints its value only.
+	private boolean arrayDeclaration = false;
 
 	public RustVisitor(
 		JavaTranspiler transpiler
@@ -88,13 +86,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		String typeOrDefaultValue = defaultValue(type);
 		if (typeOrDefaultValue.equals("None"))
 			type = "Option<" + type + ">";
-		List<String> dims = n
-			.getLevels()
-			.stream()
-			.map(e -> acceptAndCut(e, arg))
+		List<String> dims = n.getLevels().stream().map(e -> acceptAndCut(e, arg))
 			// A level with no dimension is a size the model does not take (D4's `_`), never an empty one.
-			.map(e -> e.isEmpty() ? "_" : e)
-			.collect(Collectors.toList());
+			.map(e -> e.isEmpty() ? "_" : e).collect(Collectors.toList());
 
 		// An array creation is an expression: its value only, since the site that declares it printed
 		// the `<name>: <ty> = ` head already (a field, a static, a call or return argument). The one
@@ -203,6 +197,27 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			case SIGNED_RIGHT_SHIFT -> "/* signed */ >>=";
 			case UNSIGNED_RIGHT_SHIFT -> "/* unsigned */ >>=";
 		};
+	}
+
+	/// Whether an array value assigned here lands in a slice: the target resolves to a
+	/// field, whose Java array type the model prints as `&[T]` ({@link TypeMapper.describe}).
+	/// A local array variable is D4's `[T; _]` and an element assignment (`a[i] = …`) has no
+	/// slice to land in, so both stay bare - as does a target the solver cannot answer.
+	private boolean sliceTarget(final Expression target) {
+		final @Nullable ResolvedValueDeclaration value;
+		try {
+			value = switch (target) {
+				case FieldAccessExpr fa -> fa.resolve();
+				case NameExpr ne -> ne.resolve();
+				default -> null;
+			};
+		} catch (Throwable e) {
+			// The target does not resolve: leave the value as printed.
+			return false;
+		}
+		if (value == null || !value.isField())
+			return false;
+		return value.asField().getType().isArray();
 	}
 
 	// Java `+` prints as `+`, also when it concatenates strings: the `java` crate is
@@ -351,16 +366,15 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			// the solver can only fail, and the source-form print below reproduces the reference as
 			// written — valid Rust already — so the failed lookup is noise rather than a gap.
 			Node typeExpr = n.getParentNode().orElse(null);
-			Node reference = typeExpr instanceof TypeExpr ? typeExpr.getParentNode().orElse(null) : null;
+			Node reference = typeExpr instanceof TypeExpr ? typeExpr.getParentNode()
+				.orElse(null) : null;
 			if (!(reference instanceof MethodReferenceExpr))
 				transpiler.diagnostics.error(
 					"Cannot resolve this type '%s'%s: %s".formatted(
 						n.getName().asString(),
-						Character.isLowerCase(n.getNameAsString().charAt(0))
-							? ", which looks like a variable or a type parameter rather than a type"
-							: "",
-						Diagnostics.reason(e)),
-					n);
+						Character.isLowerCase(n.getNameAsString()
+							.charAt(0)) ? ", which looks like a variable or a type parameter rather than a type" : "",
+						Diagnostics.reason(e)), n);
 		}
 
 		// Unresolvable: existing source-form print.
@@ -378,6 +392,24 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 	}
 
+	/// The type arguments of a type printed from source syntax: none for a JDK type — the
+	/// assumed `java` crate mirrors JDK classes without Rust generic parameters, so
+	/// `List<String>` there reads as a comparison (a declared position already prints
+	/// `l: java::util::List` for the same reason) — and the source list for a class from
+	/// the sources being transpiled, which really does declare a parameter (`pub struct
+    /// Box<T>`). The qualified name decides: the resolved one when the solver answered,
+	/// the written one ({@link ClassOrInterfaceType.getNameWithScope}) when it did not.
+	private void printTypeArgsUnlessJdk(
+		final ClassOrInterfaceType n,
+		@NonNull String qualified,
+		final Object arg
+	) {
+		if (transpiler.typeMapper.isJdk(qualified) || n.isUsingDiamondOperator())
+			return;
+		if (n.getTypeArguments().isPresent())
+			printTypeArgs(n.getTypeArguments().get(), arg);
+	}
+
 	private void printTypeArgs(final List<Type> args, final Object arg) {
 		if (!isNullOrEmpty(args)) {
 			printer.print("<");
@@ -390,72 +422,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			}
 			printer.print(">");
 		}
-	}
-
-	/// The type arguments of a type printed from source syntax: none for a JDK type — the
-	/// assumed `java` crate mirrors JDK classes without Rust generic parameters, so
-	/// `List<String>` there reads as a comparison (a declared position already prints
-	/// `l: java::util::List` for the same reason) — and the source list for a class from
-	/// the sources being transpiled, which really does declare a parameter (`pub struct
-	/// Box<T>`). The qualified name decides: the resolved one when the solver answered,
-	/// the written one ({@link ClassOrInterfaceType.getNameWithScope}) when it did not.
-	private void printTypeArgsUnlessJdk(final ClassOrInterfaceType n, @NonNull String qualified, final Object arg) {
-		if (transpiler.typeMapper.isJdk(qualified) || n.isUsingDiamondOperator())
-			return;
-		if (n.getTypeArguments().isPresent())
-			printTypeArgs(n.getTypeArguments().get(), arg);
-	}
-
-	/// How an item prints as a static call receiver: its D-PATH type path (`crate::p::A`),
-	/// the same description a resolved static call gets from
-	/// {@link TypeMapper.describe} of `resolved.declaringType()`. Null when the owner has
-	/// nothing registered to describe (an anonymous class with no id).
-	private @Nullable String typeReceiver(@Nullable RustItem owner) {
-		if (owner == null)
-			return null;
-		if (owner.resolved != null)
-			return transpiler.typeMapper.describe(owner.resolved);
-		return transpiler.registry.nameOf(owner.id());
-	}
-
-	/// Prints a non-type call scope (receiver) through its normal visitor
-	/// path — simple names get snake_cased (`x_a_a`), `System.out`/`this.x`
-	/// print unchanged. Type scopes (static calls) use printTypeScope instead.
-	private void printScope(@Nullable Expression scope, final Object arg) {
-		if (scope == null)
-			return;
-		scope.accept(this, arg);
-	}
-
-	/// D2: a type scope on a static call strips to the simple name
-	/// (`java.util.List::of` → `List::of`). JavaParser parses dotted scopes
-	/// as FieldAccessExprs, and `FieldAccessExpr.resolve()` does not solve
-	/// package-qualified names, so the caller decides "this scope is a type"
-	/// from the resolved call (static + explicit scope) instead.
-	private void printTypeScope(@NotNull Expression scope, final Object arg) {
-		String full = fullDottedName(scope);
-		if (full != null)
-			printer.print(full.substring(full.lastIndexOf('.') + 1));
-		else
-			scope.accept(this, arg);
-	}
-
-	/// The full dotted name of a NameExpr / nested-FieldAccessExpr
-	/// expression (`java.util.List`), or null if the expression is some
-	/// other shape.
-	private @Nullable String fullDottedName(@NotNull Expression e) {
-		if (e.isNameExpr())
-			return e.asNameExpr().getNameAsString();
-		if (e.isFieldAccessExpr()) {
-			Expression sc = e.asFieldAccessExpr().getScope();
-			if (sc == null)
-				return e.asFieldAccessExpr().getNameAsString();
-			String prefix = fullDottedName(sc);
-			return prefix == null
-				? null
-				: prefix + "." + e.asFieldAccessExpr().getNameAsString();
-		}
-		return null;
 	}
 
 	@Override
@@ -476,16 +442,12 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	private void printTernaryBranch(final Expression e, final Object arg) {
 		if (e instanceof UnaryExpr ue) {
 			final UnaryExpr.Operator op = ue.getOperator();
-			if (op == UnaryExpr.Operator.POSTFIX_INCREMENT
-				|| op == UnaryExpr.Operator.PREFIX_INCREMENT
-				|| op == UnaryExpr.Operator.POSTFIX_DECREMENT
-				|| op == UnaryExpr.Operator.PREFIX_DECREMENT) {
+			if (op == UnaryExpr.Operator.POSTFIX_INCREMENT || op == UnaryExpr.Operator.PREFIX_INCREMENT || op == UnaryExpr.Operator.POSTFIX_DECREMENT || op == UnaryExpr.Operator.PREFIX_DECREMENT) {
 				printer.print("let v = ");
 				ue.getExpression().accept(this, arg);
 				printer.print("; ");
 				ue.getExpression().accept(this, arg);
-				printer.print(op == UnaryExpr.Operator.POSTFIX_INCREMENT
-					|| op == UnaryExpr.Operator.PREFIX_INCREMENT ? " += 1; v" : " -= 1; v");
+				printer.print(op == UnaryExpr.Operator.POSTFIX_INCREMENT || op == UnaryExpr.Operator.PREFIX_INCREMENT ? " += 1; v" : " -= 1; v");
 				return;
 			}
 		}
@@ -561,14 +523,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.print(")");
 	}
 
-	/// The name of the instance a member body reads `self` through. A constructor has no
-	/// `self` - Rust has no binding for the value before it exists - so its body works on the
-	/// local {@link ConstructorInfo.RECEIVER} that {@link ConstructorInfo.render} builds from
-	/// a struct literal.
-	private String receiver() {
-		return this.method instanceof ConstructorInfo ? ConstructorInfo.RECEIVER : "self";
-	}
-
 	@Override
 	public void visit(final ExplicitConstructorInvocationStmt n, final Object arg) {
 		final ConstructorInfo ctor = this.method instanceof ConstructorInfo info ? info : null;
@@ -615,12 +569,32 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		return d.getExtendedTypes().get(0).getName().asString();
 	}
 
+	private void printArguments(final List<Expression> args, final Object arg) {
+		printer.print("(");
+		if (!isNullOrEmpty(args)) {
+			for (final Iterator<Expression> i = args.iterator(); i.hasNext(); ) {
+				final Expression e = i.next();
+				if (e instanceof MethodCallExpr) {
+					printer.print("&");
+				}
+				// A parameter of an array type is declared `&[T]`, so an array value that is a
+				// call argument prints as a reference; see {@link sliceSite}.
+				sliceSite = e instanceof ArrayCreationExpr || e instanceof ArrayInitializerExpr;
+				e.accept(this, arg);
+				sliceSite = false;
+				if (i.hasNext()) {
+					printer.print(", ");
+				}
+			}
+		}
+		printer.print(")");
+	}
+
 	/// True for the enclosing declaration of a `super(…)` that has no `extends` clause,
 	/// i.e. one whose superclass is `java.lang.Object`.
 	private boolean declaresNoSuperclass(final ExplicitConstructorInvocationStmt n) {
-		return item != null
-			&& item.java instanceof ClassOrInterfaceDeclaration d
-			&& d.getExtendedTypes().isEmpty();
+		return item != null && item.java instanceof ClassOrInterfaceDeclaration d && d.getExtendedTypes()
+			.isEmpty();
 	}
 
 	@Override
@@ -673,15 +647,16 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			access = isStatic ? "::" : ".";
 			// `this.field` for a field held by a composed superclass walks its `base` chain.
 			if (value.isField() && n.getScope() instanceof ThisExpr)
-				hops = "base.".repeat(Math.max(0, baseDepth(value.asField().declaringType().getId())));
+				hops = "base.".repeat(Math.max(
+					0,
+					baseDepth(value.asField().declaringType().getId())));
 
 			// A registered static member is keyed by its declaring type (see {@link StaticInfo.id}),
 			// never by the member’s own type: that key only matched a static whose type is its
 			// declaring type (`Strings.CS`), where the spliced paths came from.
 			final @Nullable String declaring = declaringType(value);
 			if (isStatic && declaring != null) {
-				final @Nullable String path =
-					staticFieldPath(declaring, n.getNameAsString());
+				final @Nullable String path = staticFieldPath(declaring, n.getNameAsString());
 				if (path != null) {
 					name = path;
 					throughType = true;
@@ -712,16 +687,18 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				// not a field is reached where it is declared instead — see
 				// {@link typeMemberPath}.
 				final @Nullable String field = staticFieldPath(scope.describe(), name);
-				final @Nullable String path =
-					field != null ? field : typeMemberPath(scope.describe(), name);
+				final @Nullable String path = field != null ? field : typeMemberPath(
+					scope.describe(),
+					name);
 				if (path != null) {
 					name = path;
 					throughType = true;
 				}
 			} catch (Throwable e) {
 				transpiler.diagnostics.error(
-					"Cannot resolve this scoped name '%s': %s".formatted(name, Diagnostics.reason(e)),
-					n);
+					"Cannot resolve this scoped name '%s': %s".formatted(
+						name,
+						Diagnostics.reason(e)), n);
 			}
 		} catch (Throwable e) {
 			transpiler.diagnostics.error(
@@ -736,94 +713,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			n.getScope().accept(this, arg);
 			printer.print(access + hops + name);
 		}
-	}
-
-	/// The Java id of the type a resolved member was declared in, the way {@link StaticInfo}
-	/// keys a static field: its declaring type. Null for the declaration kinds that have none.
-	private @Nullable String declaringType(ResolvedValueDeclaration value) {
-		if (!value.isField())
-			return null;
-		return value.asField().declaringType().getId();
-	}
-
-	/// The registered name of a member, when that name is a path: a member id (`<owner id>.<member>`) is
-	/// registered under its declaring type’s path plus the member (see
-	/// {@link DeclVisitor#visit(VariableDeclarator, Object)}), so the path already names the scope —
-	/// printing the scope as well splices the crate root into the middle of it. An id registered with
-	/// the bare member name (D1 enums, instance fields) keeps printing `<scope>.<member>`.
-	private @Nullable String memberPath(String id, String bare) {
-		final @Nullable String found = transpiler.registry.nameOf(id);
-		return found != null && !found.equals(bare) ? found : null;
-	}
-
-	/// How a static field of a registered item is reached. D-CONST splits the two shapes:
-	/// a promoted constant is declared inside the item's `impl` block, so its path carries
-	/// the item's name (`crate::p::A::C`); a `static` global is declared beside the item —
-	/// Rust has no static inside `impl` — so its path stops at the module (`crate::p::f`).
-	/// The root follows D-PATH: `crate::` while the declaring crate is the one being printed,
-	/// that crate's name otherwise. Falls back to {@link memberPath} (an enum constant, a
-	/// member this run registered a name for but no static info behind) so the caller keeps
-	/// whatever path that spelling gives.
-	private @Nullable String staticFieldPath(String declaringId, String bare) {
-		final @Nullable RustItem owner = transpiler.registry.item(declaringId);
-		if (owner != null)
-			for (StaticInfo field : owner.statics)
-				if (field.name.equals(bare)) {
-					// Asked, not read: `isConst` is only filled in by {@link StaticInfo.analyze},
-					// and a reference printed before that leaves it false — the reference would then
-					// point at the module while the same static's own declaration prints a `const`
-					// inside the item. {@link StaticInfo.promotable} is the predicate that decides
-					// the declaration and caches its answer, so both spellings agree.
-					final boolean constant = field.promotable(transpiler);
-					final boolean sameCrate = transpiler.registry.printing == null
-						|| owner.module.crate.name.equals(transpiler.registry.printing);
-					final @Nullable String path = constant
-						? (sameCrate ? owner.path() : owner.absolutePath())
-						: (sameCrate ? owner.module.path : owner.module.absolute);
-					return "%s::%s".formatted(path, field.name);
-				}
-		return memberPath("%s.%s".formatted(declaringId, bare), bare);
-	}
-
-	/// Where a member that is not a value is reached: a nested type prints at its own module-level
-	/// location (D-T12 flattens member classes and nested enums into the file's module, so the
-	/// registered id `A.B.E` has no `crate::A::B` namespace in front of it) and an enum variant
-	/// prints under the enum's bare D1 name in the PascalCase spelling this run declared it with
-	/// (WS7). Unregistered ids — a JDK type in another crate — fall through to null so the caller
-	/// keeps printing the scope chain.
-	private @Nullable String memberTypePath(ResolvedValueDeclaration value, String bare) {
-		if (value.isType())
-			return transpiler.registry.nameOf(value.asType().getId());
-		if (!value.isEnumConstant())
-			return null;
-		return variantPath(value.getType().asReferenceType().getId(), bare);
-	}
-
-	/// The same, for a scope that resolved as a type rather than a value: the
-	/// {@link visit(FieldAccessExpr, Object)} catch arm reaches here when javaparser cannot resolve
-	/// the whole chain, so only the scope's type id is known and the member id must be rebuilt as
-	/// `<owner id>.<member>` — the way {@link DeclVisitor} registers a nested type.
-	private @Nullable String typeMemberPath(String ownerId, String bare) {
-		final @Nullable String member = "%s.%s".formatted(ownerId, bare);
-		if (transpiler.registry.item(member) != null)
-			return transpiler.registry.nameOf(member);
-		return variantPath(ownerId, bare);
-	}
-
-	/// How a constant of a registered enum is reached: `enum <Name> { PascalCase... }` declares the
-	/// variants, so a reference spells the enum's registered name plus {@link TypeInfo}'s stored
-	/// spelling — never the Java constant's raw `SCREAMING_CASE` name, which compiles against a
-	/// variant that does not exist. Null when the owner has no such variant (then it was not an
-	/// enum constant of a transpiled enum).
-	private @Nullable String variantPath(String enumId, String bare) {
-		final @Nullable RustItem owner = transpiler.registry.item(enumId);
-		if (owner == null)
-			return null;
-		final String variant = Java2Rust.toPascalCase(bare);
-		if (!owner.info.constants.contains(variant))
-			return null;
-		final @Nullable String path = transpiler.registry.nameOf(enumId);
-		return "%s::%s".formatted(path == null ? owner.name : path, variant);
 	}
 
 	@Override
@@ -922,29 +811,15 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	boolean isIncrementOf(final Expression e, final String varName) {
-		return e instanceof UnaryExpr ue && (ue.getOperator() == UnaryExpr.Operator.POSTFIX_INCREMENT || ue.getOperator() == UnaryExpr.Operator.PREFIX_INCREMENT) && isNameExpr(ue.getExpression(),
+		return e instanceof UnaryExpr ue && (ue.getOperator() == UnaryExpr.Operator.POSTFIX_INCREMENT || ue.getOperator() == UnaryExpr.Operator.PREFIX_INCREMENT) && isNameExpr(
+			ue.getExpression(),
 			varName);
 	}
 
 	boolean isDecrementOf(final Expression e, final String varName) {
-		return e instanceof UnaryExpr ue && (ue.getOperator() == UnaryExpr.Operator.POSTFIX_DECREMENT || ue.getOperator() == UnaryExpr.Operator.PREFIX_DECREMENT) && isNameExpr(ue.getExpression(),
+		return e instanceof UnaryExpr ue && (ue.getOperator() == UnaryExpr.Operator.POSTFIX_DECREMENT || ue.getOperator() == UnaryExpr.Operator.PREFIX_DECREMENT) && isNameExpr(
+			ue.getExpression(),
 			varName);
-	}
-
-	/// True if the local binding is mutated (assigned / ++ / --) anywhere in its
-	/// enclosing block, so the `let` must be rendered `let mut`.
-	boolean isLocalMutated(final SimpleName nameNode) {
-		String name = nameNode.getIdentifier();
-		Node scope = nameNode;
-		while (scope != null && !(scope instanceof BlockStmt))
-			scope = scope.getParentNode().orElse(null);
-		if (scope == null)
-			return false;
-		return !scope
-			.findAll(Node.class, node -> (node instanceof AssignExpr a && isNameExpr(a.getTarget(), name))
-				|| (node instanceof UnaryExpr u && (u.getOperator() == UnaryExpr.Operator.PREFIX_INCREMENT || u.getOperator() == UnaryExpr.Operator.PREFIX_DECREMENT || u.getOperator() == UnaryExpr.Operator.POSTFIX_INCREMENT || u.getOperator() == UnaryExpr.Operator.POSTFIX_DECREMENT)
-					&& isNameExpr(u.getExpression(), name)))
-			.isEmpty();
 	}
 
 	@Override
@@ -1037,62 +912,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.print(removePlusAndSuffix(n.getValue(), "l", "L"));
 	}
 
-	/// The methods this run registered that an unqualified call here could mean: every
-	/// method named here with this many arguments, declared by the enclosing member’s type
-	/// or one of its supertypes. javaparser’s own candidate list is walked in the JVM’s
-	/// identity-hash order, so which entry of it a launch reaches is not a fact that
-	/// survives two launches; this list is (see {@link propagates}, {@link report}).
-	private List<FunctionInfo> candidates(final MethodCallExpr n) {
-		final @Nullable RustItem owner = receiverItem(n);
-		if (owner == null)
-			return new ArrayList<>();
-		return owner.candidates(n, transpiler);
-	}
-
-	/// Which item a call's receiver belongs to: the type the call sits in when it is written
-	/// without a scope - or through `super`, whose chain already holds the composed supertypes
-	/// ({@link RustData.enclosingItem}) - else the item the scope's own type was registered as
-	/// ({@link NameRegistry.item}, keyed by qualified name; {@link RustItem}). A scope whose
-	/// type this run never declared - a JDK or dependency type - has no item: nothing here
-	/// can out-name that call, so javaparser's answer stands.
-	private @Nullable RustItem receiverItem(final MethodCallExpr n) {
-		final Expression scope = n.getScope().orElse(null);
-		if (scope == null || scope instanceof SuperExpr)
-			return RustData.enclosingItem(n);
-		try {
-			final @Nullable ResolvedType type = scope.calculateResolvedType();
-			if (type != null && type.isReferenceType())
-				return transpiler.registry.item(type.asReferenceType().getQualifiedName());
-		} catch (Throwable _) {
-			// The scope's type does not resolve either: nothing to out-name the call with.
-			return null;
-		}
-		return null;
-	}
-
-	/// D-DET: which error an unqualified call propagates, decided without javaparser.
-	/// javaparser’s most-applicable pass walks an overloaded call’s candidates in
-	/// identity-hash order, so one call site resolves to a throwing overload in one launch and
-	/// reports ambiguity in the next — and the printed `?` moves with the answer (measured
-	/// 2026-11-05 on an unchanged tree: `ArrayUtils.removeElement` and `addFirst` print
-	/// `remove(array, index)?` / `insert(0, array, element)?` in some launches and bare in
-	/// others). The call propagates when every candidate propagates — the answer any
-	/// plausible target gives; where they disagree, no `?`. Where nothing is registered to
-	/// decide between (a receiver this run never declared), javaparser’s answer is kept.
-	private @Nullable Set<ResolvedType> propagates(
-		final MethodCallExpr n,
-		final @Nullable Set<ResolvedType> javaparser
-	) {
-		final List<FunctionInfo> targets = candidates(n);
-		if (targets.isEmpty())
-			return javaparser;
-		for (FunctionInfo target : targets)
-			if (target.thrown().isEmpty())
-				// A plausible target that propagates nothing: the call is not a sure `?`.
-				return null;
-		return targets.get(0).thrown();
-	}
-
 	@Override
 	public void visit(final MethodCallExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
@@ -1129,8 +948,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			if (candidates(n).isEmpty())
 				transpiler.diagnostics.error(
 					"Cannot resolve this call of '%s' (%d argument(s)): %s".formatted(
-						n.getNameAsString(), n.getArguments().size(), Diagnostics.reason(e)),
-						n);
+						n.getNameAsString(),
+						n.getArguments().size(),
+						Diagnostics.reason(e)), n);
 			// Unresolved call: fall back to the raw name through the same
 			// snake_case/keyword path as resolved names.
 			name = toSnakeIfNecessary(name);
@@ -1143,7 +963,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				try {
 					String dotted = fullDottedName(n.getScope().get());
 					ResolvedType named = n.getScope().get().calculateResolvedType();
-					String qualified = named.isReferenceType() ? named.asReferenceType().getQualifiedName() : "";
+					String qualified = named.isReferenceType() ? named.asReferenceType()
+						.getQualifiedName() : "";
 					String last = dotted == null ? "" : dotted.substring(dotted.lastIndexOf('.') + 1);
 					if (!last.isEmpty() && (qualified.equals(dotted) || qualified.endsWith("." + last))) {
 						staticCall = true;
@@ -1234,8 +1055,10 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				// The lookup takes the Java name: a static is declared under it (see
 				// {@link StaticInfo#name}), so matching and printing that spelling is what keeps
 				// a camelCase static's reference equal to its own declaration.
-				final @Nullable String path =
-					staticFieldPath(resolved.asField().declaringType().getId(), n.getNameAsString());
+				final @Nullable String path = staticFieldPath(
+					resolved.asField()
+						.declaringType()
+						.getId(), n.getNameAsString());
 				if (path == null)
 					printer.print(name);
 				else
@@ -1247,7 +1070,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				int depth = baseDepth(resolved.asField().declaringType().getId());
 				if (depth >= 0) {
 					printer.print(receiver() + ".");
-						printer.print("base.".repeat(depth));
+					printer.print("base.".repeat(depth));
 				}
 				printer.print(name);
 			} else if (resolved instanceof JavaParserEnumConstantDeclaration || resolved instanceof ReflectionEnumConstantDeclaration) {
@@ -1257,7 +1080,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				// `method` is null when the expression is printed outside a method body (a
 				// field or `const` initializer): there is no signature to match the
 				// parameter against, so it keeps its bare name.
-				RustParam param = this.method == null ? null : this.method.params().java(java.getWrappedNode());
+				RustParam param = this.method == null ? null : this.method.params()
+					.java(java.getWrappedNode());
 				if (param != null) {
 					if (this.isMutating)
 						param.isMutable = true;
@@ -1270,15 +1094,13 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 					if (parent instanceof LambdaExpr || parent instanceof CatchClause) {} else if (this.method != null) {
 						//TODO: This may happen in sub-method declarations such as anonymous classes, use a method stack instead.
 						transpiler.diagnostics.error(
-							"'%s' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover"
-								.formatted(java.getWrappedNode().getNameAsString()),
+							"'%s' is a parameter of another declaration: this body sits in a nested one the printed signature does not cover".formatted(
+								java.getWrappedNode().getNameAsString()),
 							n);
 					}
 					printer.print(name);
 				}
-			} else if (resolved instanceof JavaParserVariableDeclaration
-					|| resolved instanceof JavaParserFieldDeclaration
-					|| resolved instanceof JavaParserTypePatternDeclaration) {
+			} else if (resolved instanceof JavaParserVariableDeclaration || resolved instanceof JavaParserFieldDeclaration || resolved instanceof JavaParserTypePatternDeclaration) {
 				//TODO: Get their values and add later
 				// A pattern variable (`o instanceof String s`) has nowhere to be bound by the printed
 				// type-only test, so its uses print bare like a local's: the real gap is the pattern
@@ -1286,8 +1108,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				printer.print(name);
 			} else {
 				transpiler.diagnostics.error(
-					"resolved to %s, a kind of declaration the printer does not handle (its type: %s)"
-						.formatted(resolved.getClass().getSimpleName(), resolved.getType()),
+					"resolved to %s, a kind of declaration the printer does not handle (its type: %s)".formatted(
+						resolved.getClass().getSimpleName(),
+						resolved.getType()),
 					n);
 				error = true;
 			}
@@ -1296,8 +1119,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			printer.print(name);
 		} catch (Throwable t) {
 			transpiler.diagnostics.error(
-				"Cannot resolve this name '%s': %s".formatted(name, Diagnostics.reason(t)),
-				n);
+				"Cannot resolve this name '%s': %s".formatted(
+					name,
+					Diagnostics.reason(t)), n);
 			error = true;
 		}
 
@@ -1305,52 +1129,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			printer.print(name);
 
 		printOrphanCommentsEnding(n);
-	}
-
-	/// How far up the composed superclass chain a field’s declaring class sits
-	/// from the class being printed: 0 for its own field, n for n `base.` hops,
-	/// -1 for a field of a class this one does not extend (printed bare).
-	private int baseDepth(String declaringId) {
-		try {
-			if (Objects.equals(item.id(), declaringId))
-				return 0;
-			int depth = 1;
-			for (RustItem sup : TypeInfo.supers(item.resolved.asClass(), transpiler)) {
-				if (Objects.equals(sup.id(), declaringId))
-					return depth;
-				depth++;
-			}
-			return -1;
-		} catch (Throwable t) {
-			return -1;
-		}
-	}
-
-	/// WS7: prints an enum constant as `<Enum>::<Variant>`; the enum name
-	/// comes from the registered IR item when available.
-	private void printEnumConstant(ResolvedValueDeclaration resolved) {
-		try {
-			String id = resolved.getType().asReferenceType().getId();
-			RustItem item = transpiler.registry.item(id);
-			if (item != null) {
-				printer.print(item.name);
-				printer.print("::");
-			}
-		} catch (Throwable t) {
-			transpiler.diagnostics.error("Cannot find the enum this constant belongs to: %s".formatted(Diagnostics.reason(t)));
-		}
-		printer.print(Java2Rust.toPascalCase(resolved.getName()));
-	}
-
-	/// True when the expression is a bare name resolving to an enum constant.
-	private static boolean isEnumConstant(@Nullable Expression e) {
-		if (e == null || !e.isNameExpr())
-			return false;
-		try {
-			return e.asNameExpr().resolve().isEnumConstant();
-		} catch (Throwable t) {
-			return false;
-		}
 	}
 
 	@Override
@@ -1392,38 +1170,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.print("::new");
 
 		printArguments(n.getArguments(), arg);
-	}
-
-	/// D-T12-2: renders a single-abstract-method anonymous class as a
-	/// closure; the SAM method's body statements become the closure body.
-	private void printAnonClosure(ObjectCreationExpr n, Object arg) {
-		MethodDeclaration m = n.getAnonymousClassBody().get().stream()
-			.filter(x -> x instanceof MethodDeclaration md && !md.isStatic() && md.getBody().isPresent())
-			.map(x -> (MethodDeclaration) x)
-			.findFirst()
-			.orElse(null);
-		String params = m == null
-			? ""
-			: m.getParameters().stream()
-				.map(p -> toSnakeIfNecessary(p.getNameAsString()))
-				.collect(Collectors.joining(", "));
-		if (m == null || m.getBody().get().getStatements().isEmpty()) {
-			printer.print("|");
-			printer.print(params);
-			printer.print("|");
-			printer.print(" {}");
-			return;
-		}
-		printer.print("|");
-		printer.print(params);
-		printer.println("| {");
-		printer.indent();
-		for (Statement s : m.getBody().get().getStatements()) {
-			s.accept(this, arg);
-			printer.println();
-		}
-		printer.unindent();
-		printer.print("}");
 	}
 
 	@Override
@@ -1548,7 +1294,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			// `return match …;` form is kept (see SwitchTest.canConvertYieldToRust).
 			if (n.getExpression().isPresent() && n.getExpression().get() instanceof SwitchExpr se) {
 				final boolean hasYield = !se.findAll(YieldStmt.class).isEmpty();
-				final boolean hasPatterns = se.getEntries().stream()
+				final boolean hasPatterns = se.getEntries()
+					.stream()
 					.flatMap(e -> e.getLabels().stream())
 					.anyMatch(l -> l.isTypePatternExpr() || l.isRecordPatternExpr());
 				if (hasPatterns) {
@@ -1587,27 +1334,15 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			printer.print(";");
 	}
 
-	/// Whether a `return;` here belongs to a constructor, which must yield the value it is
-	/// building. Walking out to the constructor declaration - stopping at an inner function
-	/// first, whose `return;` still belongs to a `-> ()` - keeps a lambda's or an anonymous
-	/// class's bare return bare.
-	private boolean valuelessReturn(final ReturnStmt n) {
-		if (n.getExpression().isPresent())
+	/// True when the expression is a bare name resolving to an enum constant.
+	private static boolean isEnumConstant(@Nullable Expression e) {
+		if (e == null || !e.isNameExpr())
 			return false;
-		final ConstructorInfo ctor = this.method instanceof ConstructorInfo info ? info : null;
-		if (ctor == null)
+		try {
+			return e.asNameExpr().resolve().isEnumConstant();
+		} catch (Throwable t) {
 			return false;
-		for (Node parent = n.getParentNode().orElse(null); parent != null;
-			parent = parent.getParentNode().orElse(null)) {
-			if (parent == ctor.java)
-				return true;
-			if (parent instanceof LambdaExpr
-				|| parent instanceof ObjectCreationExpr
-				|| parent instanceof MethodDeclaration
-				|| parent instanceof InitializerDeclaration)
-				return false;
 		}
-		return false;
 	}
 
 	/// Prints a tail-position switch expression as `match …` (arms indented
@@ -1626,6 +1361,37 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 		printer.unindent();
 		printer.print("}");
+	}
+
+	/// Whether a `return` here hands back a slice: the rendered return type of the member
+	/// ({@link FunctionInfo.returnType}, which carries the ` -> ` prefix) names one. Void and
+	/// the thrown-comment form of it have no arrow, so they read as false.
+	private boolean sliceReturn() {
+		final String type = this.method != null ? this.method.returnType : null;
+		if (type == null)
+			return false;
+		final int arrow = type.lastIndexOf("-> ");
+		return arrow >= 0 && type.substring(arrow + 3).startsWith("&[");
+	}
+
+	/// Whether a `return;` here belongs to a constructor, which must yield the value it is
+	/// building. Walking out to the constructor declaration - stopping at an inner function
+	/// first, whose `return;` still belongs to a `-> ()` - keeps a lambda's or an anonymous
+	/// class's bare return bare.
+	private boolean valuelessReturn(final ReturnStmt n) {
+		if (n.getExpression().isPresent())
+			return false;
+		final ConstructorInfo ctor = this.method instanceof ConstructorInfo info ? info : null;
+		if (ctor == null)
+			return false;
+		for (Node parent = n.getParentNode()
+			.orElse(null); parent != null; parent = parent.getParentNode().orElse(null)) {
+			if (parent == ctor.java)
+				return true;
+			if (parent instanceof LambdaExpr || parent instanceof ObjectCreationExpr || parent instanceof MethodDeclaration || parent instanceof InitializerDeclaration)
+				return false;
+		}
+		return false;
 	}
 
 	@Override
@@ -1672,10 +1438,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.print(" => ");
 
 		// Arrow cases with a block body arrive wrapped in a single BlockStmt.
-		final List<Statement> stmts = (n.getStatements().size() == 1
-			&& n.getStatements().get(0) instanceof BlockStmt b)
-				? b.getStatements()
-				: n.getStatements();
+		final List<Statement> stmts = (n.getStatements().size() == 1 && n.getStatements()
+			.get(0) instanceof BlockStmt b) ? b.getStatements() : n.getStatements();
 		final boolean isLast = this.lastSwitchEntry;
 
 		// Single return / expression statement -> value form
@@ -1828,9 +1592,11 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			// `return` in the last catch clause / try body is re-emitted in the
 			// `Err(_)` / `Ok(_)` arms so every arm diverges
 			// (canConvertMultiCatchOrSyntaxToRust).
-			final ReturnStmt catchReturn = n.getCatchClauses().isEmpty()
-				? null
-				: lastReturn(n.getCatchClauses().get(n.getCatchClauses().size() - 1).getBody().getStatements());
+			final ReturnStmt catchReturn = n.getCatchClauses()
+				.isEmpty() ? null : lastReturn(n.getCatchClauses()
+				.get(n.getCatchClauses().size() - 1)
+				.getBody()
+				.getStatements());
 			if (catchReturn != null) {
 				printer.println("Err(_) => {");
 				printer.indent();
@@ -1863,6 +1629,30 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				printer.println();
 			}
 		}
+	}
+
+	/// Prints a try-with-resources declaration as `let name: Type = init`
+	/// (name keyword-escaped; a `var` resource takes its initializer's
+	/// resolved type).
+	private void printResource(final VariableDeclarationExpr decl, final Object arg) {
+		final VariableDeclarator v = decl.getVariables().get(0);
+		printer.print("let ");
+		printer.print(Java2Rust.escapeKeyword(v.getName().asString()));
+		printer.print(": ");
+		if (v.getType() instanceof VarType && v.getInitializer().isPresent()) {
+			try {
+				final ResolvedType ty = v.getInitializer().get().calculateResolvedType();
+				if (ty.isReferenceType())
+					printer.print(this.transpiler.typeMapper.typeName(ty.asReferenceType()));
+			} catch (Throwable e) {
+				transpiler.diagnostics.error(
+					"Cannot resolve this resource's type: %s".formatted(Diagnostics.reason(e)), v);
+			}
+		} else {
+			v.getType().accept(this, arg);
+		}
+		printer.print(" = ");
+		v.getInitializer().ifPresent(i -> i.accept(this, arg));
 	}
 
 	/// A catch arm's filter, printed as the arm's guard (`Err(e) if <test> =>`) so a payload that fails the
@@ -1898,31 +1688,6 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.print(")");
 	}
 
-	/// Prints a try-with-resources declaration as `let name: Type = init`
-	/// (name keyword-escaped; a `var` resource takes its initializer's
-	/// resolved type).
-	private void printResource(final VariableDeclarationExpr decl, final Object arg) {
-		final VariableDeclarator v = decl.getVariables().get(0);
-		printer.print("let ");
-		printer.print(Java2Rust.escapeKeyword(v.getName().asString()));
-		printer.print(": ");
-		if (v.getType() instanceof VarType && v.getInitializer().isPresent()) {
-			try {
-				final ResolvedType ty = v.getInitializer().get().calculateResolvedType();
-				if (ty.isReferenceType())
-					printer.print(this.transpiler.typeMapper.typeName(ty.asReferenceType()));
-			} catch (Throwable e) {
-				transpiler.diagnostics.error(
-					"Cannot resolve this resource's type: %s".formatted(Diagnostics.reason(e)),
-					v);
-			}
-		} else {
-			v.getType().accept(this, arg);
-		}
-		printer.print(" = ");
-		v.getInitializer().ifPresent(i -> i.accept(this, arg));
-	}
-
 	/// Last `return` statement in a body, or null.
 	private static ReturnStmt lastReturn(final List<Statement> stmts) {
 		ReturnStmt r = null;
@@ -1951,8 +1716,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		printer.print(n.getName().asString());
 		if (!isNullOrEmpty(n.getTypeBound())) {
 			printer.print(" extends ");
-			for (final Iterator<ClassOrInterfaceType> i = n
-				.getTypeBound()
+			for (final Iterator<ClassOrInterfaceType> i = n.getTypeBound()
 				.iterator(); i.hasNext(); ) {
 				final ClassOrInterfaceType c = i.next();
 				c.accept(this, arg);
@@ -1973,11 +1737,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		// yields the new value, a postfix one parks the old value in a temp named after its target.
 		boolean embedded = isEmbeddedInStmt(n);
 		boolean prefix = switch (n.getOperator()) {
-			case PREFIX_INCREMENT, PREFIX_DECREMENT ->
-				true;
-			default ->
-				false;
-			};
+			case PREFIX_INCREMENT, PREFIX_DECREMENT -> true;
+			default -> false;
+		};
 		switch (n.getOperator()) {
 		case PLUS:
 			printer.print("+");
@@ -2006,13 +1768,10 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		n.getExpression().accept(this, arg);
 
 		String step = switch (n.getOperator()) {
-			case PREFIX_INCREMENT, POSTFIX_INCREMENT ->
-				" += 1";
-			case PREFIX_DECREMENT, POSTFIX_DECREMENT ->
-				" -= 1";
-			default ->
-				"";
-			};
+			case PREFIX_INCREMENT, POSTFIX_INCREMENT -> " += 1";
+			case PREFIX_DECREMENT, POSTFIX_DECREMENT -> " -= 1";
+			default -> "";
+		};
 		switch (n.getOperator()) {
 		case PREFIX_INCREMENT:
 		case PREFIX_DECREMENT:
@@ -2072,10 +1831,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			printer.print("mut ");
 
 		visit(n.getName(), arg);
-		boolean isInitializedArray = n.getInitializer().isPresent() && (n
-			.getInitializer()
-			.get() instanceof ArrayInitializerExpr || n
-			.getInitializer()
+		boolean isInitializedArray = n.getInitializer().isPresent() && (n.getInitializer()
+			.get() instanceof ArrayInitializerExpr || n.getInitializer()
 			.get() instanceof ArrayCreationExpr);
 		// `var` declarations infer their type — no `: <type>` annotation.
 		if (arg instanceof Type t && !(t instanceof VarType) && !isInitializedArray) {
@@ -2088,10 +1845,29 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			// The head (`: <ty> = `) of an array creation is this visit's own, only for a local:
 			// a field, a static and an expression position already have the declaring site's text in front
 			// of them. See {@link visit(ArrayCreationExpr)}.
-			arrayDeclaration = isInitializedArray && n.getInitializer().get() instanceof ArrayCreationExpr;
+			arrayDeclaration = isInitializedArray && n.getInitializer()
+				.get() instanceof ArrayCreationExpr;
 			n.getInitializer().get().accept(this, arg);
 			arrayDeclaration = false;
 		}
+	}
+
+	/// True if the local binding is mutated (assigned / ++ / --) anywhere in its
+	/// enclosing block, so the `let` must be rendered `let mut`.
+	boolean isLocalMutated(final SimpleName nameNode) {
+		String name = nameNode.getIdentifier();
+		Node scope = nameNode;
+		while (scope != null && !(scope instanceof BlockStmt))
+			scope = scope.getParentNode().orElse(null);
+		if (scope == null)
+			return false;
+		return !scope.findAll(
+			Node.class,
+			node -> (node instanceof AssignExpr a && isNameExpr(
+				a.getTarget(),
+				name)) || (node instanceof UnaryExpr u && (u.getOperator() == UnaryExpr.Operator.PREFIX_INCREMENT || u.getOperator() == UnaryExpr.Operator.PREFIX_DECREMENT || u.getOperator() == UnaryExpr.Operator.POSTFIX_INCREMENT || u.getOperator() == UnaryExpr.Operator.POSTFIX_DECREMENT) && isNameExpr(
+				u.getExpression(),
+				name))).isEmpty();
 	}
 
 	@Override
@@ -2336,6 +2112,31 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		return Java2Rust.escapeKeyword(Java2Rust.identifier(n));
 	}
 
+	/// The name of the instance a member body reads `self` through. A constructor has no
+	/// `self` - Rust has no binding for the value before it exists - so its body works on the
+	/// local {@link ConstructorInfo.RECEIVER} that {@link ConstructorInfo.render} builds from
+	/// a struct literal.
+	private String receiver() {
+		return this.method instanceof ConstructorInfo ? ConstructorInfo.RECEIVER : "self";
+	}
+
+	/// WS7: prints an enum constant as `<Enum>::<Variant>`; the enum name
+	/// comes from the registered IR item when available.
+	private void printEnumConstant(ResolvedValueDeclaration resolved) {
+		try {
+			String id = resolved.getType().asReferenceType().getId();
+			RustItem item = transpiler.registry.item(id);
+			if (item != null) {
+				printer.print(item.name);
+				printer.print("::");
+			}
+		} catch (Throwable t) {
+			transpiler.diagnostics.error("Cannot find the enum this constant belongs to: %s".formatted(
+				Diagnostics.reason(t)));
+		}
+		printer.print(Java2Rust.toPascalCase(resolved.getName()));
+	}
+
 	private void encapsulateIfNotBlock(Statement n, final Object arg) {
 		if (n instanceof BlockStmt) {
 			n.accept(this, arg);
@@ -2349,57 +2150,109 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 	}
 
-	private void printArguments(final List<Expression> args, final Object arg) {
-		printer.print("(");
-		if (!isNullOrEmpty(args)) {
-			for (final Iterator<Expression> i = args.iterator(); i.hasNext(); ) {
-				final Expression e = i.next();
-				if (e instanceof MethodCallExpr) {
-					printer.print("&");
-				}
-				// A parameter of an array type is declared `&[T]`, so an array value that is a
-				// call argument prints as a reference; see {@link sliceSite}.
-				sliceSite = e instanceof ArrayCreationExpr || e instanceof ArrayInitializerExpr;
-				e.accept(this, arg);
-				sliceSite = false;
-				if (i.hasNext()) {
-					printer.print(", ");
-				}
-			}
-		}
-		printer.print(")");
-	}
-
-	/// Whether a `return` here hands back a slice: the rendered return type of the member
-	/// ({@link FunctionInfo.returnType}, which carries the ` -> ` prefix) names one. Void and
-	/// the thrown-comment form of it have no arrow, so they read as false.
-	private boolean sliceReturn() {
-		final String type = this.method != null ? this.method.returnType : null;
-		if (type == null)
-			return false;
-		final int arrow = type.lastIndexOf("-> ");
-		return arrow >= 0 && type.substring(arrow + 3).startsWith("&[");
-	}
-
-	/// Whether an array value assigned here lands in a slice: the target resolves to a
-	/// field, whose Java array type the model prints as `&[T]` ({@link TypeMapper.describe}).
-	/// A local array variable is D4's `[T; _]` and an element assignment (`a[i] = …`) has no
-	/// slice to land in, so both stay bare - as does a target the solver cannot answer.
-	private boolean sliceTarget(final Expression target) {
-		final @Nullable ResolvedValueDeclaration value;
+	/// How far up the composed superclass chain a field’s declaring class sits
+	/// from the class being printed: 0 for its own field, n for n `base.` hops,
+	/// -1 for a field of a class this one does not extend (printed bare).
+	private int baseDepth(String declaringId) {
 		try {
-			value = switch (target) {
-				case FieldAccessExpr fa -> fa.resolve();
-				case NameExpr ne -> ne.resolve();
-				default -> null;
-			};
-		} catch (Throwable e) {
-			// The target does not resolve: leave the value as printed.
-			return false;
+			if (Objects.equals(item.id(), declaringId))
+				return 0;
+			int depth = 1;
+			for (RustItem sup : TypeInfo.supers(item.resolved.asClass(), transpiler)) {
+				if (Objects.equals(sup.id(), declaringId))
+					return depth;
+				depth++;
+			}
+			return -1;
+		} catch (Throwable t) {
+			return -1;
 		}
-		if (value == null || !value.isField())
-			return false;
-		return value.asField().getType().isArray();
+	}
+
+	/// The Java id of the type a resolved member was declared in, the way {@link StaticInfo}
+	/// keys a static field: its declaring type. Null for the declaration kinds that have none.
+	private @Nullable String declaringType(ResolvedValueDeclaration value) {
+		if (!value.isField())
+			return null;
+		return value.asField().declaringType().getId();
+	}
+
+	/// How a static field of a registered item is reached. D-CONST splits the two shapes:
+	/// a promoted constant is declared inside the item's `impl` block, so its path carries
+	/// the item's name (`crate::p::A::C`); a `static` global is declared beside the item —
+	/// Rust has no static inside `impl` — so its path stops at the module (`crate::p::f`).
+	/// The root follows D-PATH: `crate::` while the declaring crate is the one being printed,
+	/// that crate's name otherwise. Falls back to {@link memberPath} (an enum constant, a
+	/// member this run registered a name for but no static info behind) so the caller keeps
+	/// whatever path that spelling gives.
+	private @Nullable String staticFieldPath(String declaringId, String bare) {
+		final @Nullable RustItem owner = transpiler.registry.item(declaringId);
+		if (owner != null)
+			for (StaticInfo field : owner.statics)
+				if (field.name.equals(bare)) {
+					// Asked, not read: `isConst` is only filled in by {@link StaticInfo.analyze},
+					// and a reference printed before that leaves it false — the reference would then
+					// point at the module while the same static's own declaration prints a `const`
+					// inside the item. {@link StaticInfo.promotable} is the predicate that decides
+					// the declaration and caches its answer, so both spellings agree.
+					final boolean constant = field.promotable(transpiler);
+					final boolean sameCrate = transpiler.registry.printing == null || owner.module.crate.name.equals(
+						transpiler.registry.printing);
+					final @Nullable String path = constant ? (sameCrate ? owner.path() : owner.absolutePath()) : (sameCrate ? owner.module.path : owner.module.absolute);
+					return "%s::%s".formatted(path, field.name);
+				}
+		return memberPath("%s.%s".formatted(declaringId, bare), bare);
+	}
+
+	/// Where a member that is not a value is reached: a nested type prints at its own module-level
+	/// location (D-T12 flattens member classes and nested enums into the file's module, so the
+	/// registered id `A.B.E` has no `crate::A::B` namespace in front of it) and an enum variant
+	/// prints under the enum's bare D1 name in the PascalCase spelling this run declared it with
+	/// (WS7). Unregistered ids — a JDK type in another crate — fall through to null so the caller
+	/// keeps printing the scope chain.
+	private @Nullable String memberTypePath(ResolvedValueDeclaration value, String bare) {
+		if (value.isType())
+			return transpiler.registry.nameOf(value.asType().getId());
+		if (!value.isEnumConstant())
+			return null;
+		return variantPath(value.getType().asReferenceType().getId(), bare);
+	}
+
+	/// The same, for a scope that resolved as a type rather than a value: the
+	/// {@link visit(FieldAccessExpr, Object)} catch arm reaches here when javaparser cannot resolve
+	/// the whole chain, so only the scope's type id is known and the member id must be rebuilt as
+	/// `<owner id>.<member>` — the way {@link DeclVisitor} registers a nested type.
+	private @Nullable String typeMemberPath(String ownerId, String bare) {
+		final @Nullable String member = "%s.%s".formatted(ownerId, bare);
+		if (transpiler.registry.item(member) != null)
+			return transpiler.registry.nameOf(member);
+		return variantPath(ownerId, bare);
+	}
+
+	/// The registered name of a member, when that name is a path: a member id (`<owner id>.<member>`) is
+	/// registered under its declaring type’s path plus the member (see
+	/// {@link DeclVisitor#visit(VariableDeclarator, Object)}), so the path already names the scope —
+	/// printing the scope as well splices the crate root into the middle of it. An id registered with
+	/// the bare member name (D1 enums, instance fields) keeps printing `<scope>.<member>`.
+	private @Nullable String memberPath(String id, String bare) {
+		final @Nullable String found = transpiler.registry.nameOf(id);
+		return found != null && !found.equals(bare) ? found : null;
+	}
+
+	/// How a constant of a registered enum is reached: `enum <Name> { PascalCase... }` declares the
+	/// variants, so a reference spells the enum's registered name plus {@link TypeInfo}'s stored
+	/// spelling — never the Java constant's raw `SCREAMING_CASE` name, which compiles against a
+	/// variant that does not exist. Null when the owner has no such variant (then it was not an
+	/// enum constant of a transpiled enum).
+	private @Nullable String variantPath(String enumId, String bare) {
+		final @Nullable RustItem owner = transpiler.registry.item(enumId);
+		if (owner == null)
+			return null;
+		final String variant = Java2Rust.toPascalCase(bare);
+		if (!owner.info.constants.contains(variant))
+			return null;
+		final @Nullable String path = transpiler.registry.nameOf(enumId);
+		return "%s::%s".formatted(path == null ? owner.name : path, variant);
 	}
 
 	void printBodyUnwrapped(final Statement n, final Object arg) {
@@ -2506,6 +2359,146 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		if (javacomment != null) {
 			javacomment.accept(this, arg);
 		}
+	}
+
+	/// How an item prints as a static call receiver: its D-PATH type path (`crate::p::A`),
+	/// the same description a resolved static call gets from
+	/// {@link TypeMapper.describe} of `resolved.declaringType()`. Null when the owner has
+	/// nothing registered to describe (an anonymous class with no id).
+	private @Nullable String typeReceiver(@Nullable RustItem owner) {
+		if (owner == null)
+			return null;
+		if (owner.resolved != null)
+			return transpiler.typeMapper.describe(owner.resolved);
+		return transpiler.registry.nameOf(owner.id());
+	}
+
+	/// Prints a non-type call scope (receiver) through its normal visitor
+	/// path — simple names get snake_cased (`x_a_a`), `System.out`/`this.x`
+	/// print unchanged. Type scopes (static calls) use printTypeScope instead.
+	private void printScope(@Nullable Expression scope, final Object arg) {
+		if (scope == null)
+			return;
+		scope.accept(this, arg);
+	}
+
+	/// D2: a type scope on a static call strips to the simple name
+	/// (`java.util.List::of` → `List::of`). JavaParser parses dotted scopes
+	/// as FieldAccessExprs, and `FieldAccessExpr.resolve()` does not solve
+	/// package-qualified names, so the caller decides "this scope is a type"
+	/// from the resolved call (static + explicit scope) instead.
+	private void printTypeScope(@NotNull Expression scope, final Object arg) {
+		String full = fullDottedName(scope);
+		if (full != null)
+			printer.print(full.substring(full.lastIndexOf('.') + 1));
+		else
+			scope.accept(this, arg);
+	}
+
+	/// The full dotted name of a NameExpr / nested-FieldAccessExpr
+	/// expression (`java.util.List`), or null if the expression is some
+	/// other shape.
+	private @Nullable String fullDottedName(@NotNull Expression e) {
+		if (e.isNameExpr())
+			return e.asNameExpr().getNameAsString();
+		if (e.isFieldAccessExpr()) {
+			Expression sc = e.asFieldAccessExpr().getScope();
+			if (sc == null)
+				return e.asFieldAccessExpr().getNameAsString();
+			String prefix = fullDottedName(sc);
+			return prefix == null ? null : prefix + "." + e.asFieldAccessExpr().getNameAsString();
+		}
+		return null;
+	}
+
+	/// The methods this run registered that an unqualified call here could mean: every
+	/// method named here with this many arguments, declared by the enclosing member’s type
+	/// or one of its supertypes. javaparser’s own candidate list is walked in the JVM’s
+	/// identity-hash order, so which entry of it a launch reaches is not a fact that
+	/// survives two launches; this list is (see {@link propagates}, {@link report}).
+	private List<FunctionInfo> candidates(final MethodCallExpr n) {
+		final @Nullable RustItem owner = receiverItem(n);
+		if (owner == null)
+			return new ArrayList<>();
+		return owner.candidates(n, transpiler);
+	}
+
+	/// Which item a call's receiver belongs to: the type the call sits in when it is written
+	/// without a scope - or through `super`, whose chain already holds the composed supertypes
+	/// ({@link RustData.enclosingItem}) - else the item the scope's own type was registered as
+	/// ({@link NameRegistry.item}, keyed by qualified name; {@link RustItem}). A scope whose
+	/// type this run never declared - a JDK or dependency type - has no item: nothing here
+	/// can out-name that call, so javaparser's answer stands.
+	private @Nullable RustItem receiverItem(final MethodCallExpr n) {
+		final Expression scope = n.getScope().orElse(null);
+		if (scope == null || scope instanceof SuperExpr)
+			return RustData.enclosingItem(n);
+		try {
+			final @Nullable ResolvedType type = scope.calculateResolvedType();
+			if (type != null && type.isReferenceType())
+				return transpiler.registry.item(type.asReferenceType().getQualifiedName());
+		} catch (Throwable _) {
+			// The scope's type does not resolve either: nothing to out-name the call with.
+			return null;
+		}
+		return null;
+	}
+
+	/// D-DET: which error an unqualified call propagates, decided without javaparser.
+	/// javaparser’s most-applicable pass walks an overloaded call’s candidates in
+	/// identity-hash order, so one call site resolves to a throwing overload in one launch and
+	/// reports ambiguity in the next — and the printed `?` moves with the answer (measured
+	/// 2026-11-05 on an unchanged tree: `ArrayUtils.removeElement` and `addFirst` print
+	/// `remove(array, index)?` / `insert(0, array, element)?` in some launches and bare in
+	/// others). The call propagates when every candidate propagates — the answer any
+	/// plausible target gives; where they disagree, no `?`. Where nothing is registered to
+	/// decide between (a receiver this run never declared), javaparser’s answer is kept.
+	private @Nullable Set<ResolvedType> propagates(
+		final MethodCallExpr n,
+		final @Nullable Set<ResolvedType> javaparser
+	) {
+		final List<FunctionInfo> targets = candidates(n);
+		if (targets.isEmpty())
+			return javaparser;
+		for (FunctionInfo target : targets)
+			if (target.thrown().isEmpty())
+				// A plausible target that propagates nothing: the call is not a sure `?`.
+				return null;
+		return targets.get(0).thrown();
+	}
+
+	/// D-T12-2: renders a single-abstract-method anonymous class as a
+	/// closure; the SAM method's body statements become the closure body.
+	private void printAnonClosure(ObjectCreationExpr n, Object arg) {
+		MethodDeclaration m = n.getAnonymousClassBody()
+			.get()
+			.stream()
+			.filter(x -> x instanceof MethodDeclaration md && !md.isStatic() && md.getBody()
+				.isPresent())
+			.map(x -> (MethodDeclaration) x)
+			.findFirst()
+			.orElse(null);
+		String params = m == null ? "" : m.getParameters()
+			.stream()
+			.map(p -> toSnakeIfNecessary(p.getNameAsString()))
+			.collect(Collectors.joining(", "));
+		if (m == null || m.getBody().get().getStatements().isEmpty()) {
+			printer.print("|");
+			printer.print(params);
+			printer.print("|");
+			printer.print(" {}");
+			return;
+		}
+		printer.print("|");
+		printer.print(params);
+		printer.println("| {");
+		printer.indent();
+		for (Statement s : m.getBody().get().getStatements()) {
+			s.accept(this, arg);
+			printer.println();
+		}
+		printer.unindent();
+		printer.print("}");
 	}
 
 	private boolean stopHistorySearch(Node n) {

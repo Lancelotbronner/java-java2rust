@@ -27,11 +27,10 @@ impl crate::java2rust::function_info::FunctionInfo for InitInfo {
 		self.thrown(transpiler);
 		self.render(transpiler);
 	}
-	fn is_static(&self) -> bool { self.java.is_static() }
 	/// /// Analyzes the type and value parameters (no-op when absent).
 	fn prepare(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
-	/// /// Adds the exceptions declared on the declaration.
-	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
+	fn thrown(&self) -> java::util::Set { self.base.thrown }
+	fn thrown(&self) -> java::util::Set { self.base.thrown }
 	/// /// Renders the body through the transpiler, so a reader of {@link toString} sees the model's
 	/// /// own call shapes rather than raw Java (`X.class` — `java::lang::class_of::<T>()`,
 	/// /// `new X()` — `<T>::new(…)`), and reports the block itself as the construct Rust cannot
@@ -53,11 +52,10 @@ impl crate::java2rust::function_info::FunctionInfo for InitInfo {
 		}
 		transpiler.diagnostics.error(&"%s initializer block: Rust has no equivalent, so its body is commented out".formatted(if self.java.is_static() { "A static" } else { "An instance" }), self.java);
 	}
+	fn is_static(&self) -> bool { self.java.is_static() }
 	fn item(&self) -> crate::java2rust::rust_item::RustItem { self.base.item }
 	fn params(&self) -> crate::java2rust::rust_params::RustParams { self.base.params }
 	fn calls(&self) -> crate::java2rust::rust_calls::RustCalls { self.base.calls }
-	/// /// Adds the exceptions declared on the declaration.
-	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
 }
 
 impl crate::java2rust::init_info::InitInfo for InitInfo {

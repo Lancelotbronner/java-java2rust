@@ -12,20 +12,20 @@ use java::util::Map;
 /// /// Unregistered ids print as {@code /* Java */}.
 pub struct NameRegistry {
 	diagnostics: crate::java2rust::diagnostics::Diagnostics,
-	printing: java::lang::String,
 	names: java::util::Map,
 	items: java::util::Map,
 	methods: java::util::Map,
+	printing: java::lang::String,
 }
 
 impl NameRegistry {
 	pub fn new(diagnostics: &crate::java2rust::diagnostics::Diagnostics) -> crate::java2rust::name_registry::NameRegistry {
 		let mut self_ = NameRegistry {
 			diagnostics: null,
-			printing: null,
 			names: null,
 			items: null,
 			methods: null,
+			printing: null,
 		};
 
 		self_.diagnostics = diagnostics;
@@ -49,11 +49,6 @@ impl NameRegistry {
 	pub fn name_of(&self, id: &java::lang::String) -> java::lang::String {
 		let name: String = self.names.get(id);
 		return if name == null { null } else { self.qualified(id, name) };
-	}
-
-	pub fn name_of(&self, id: &java::lang::String, default_value: &java::lang::String) -> java::lang::String {
-		let name: String = self.names.get(id);
-		return if name == null { default_value } else { self.qualified(id, name) };
 	}
 
 	/// /// D-PATH: a registered path that crosses crates is rooted at the declaring crate’s
@@ -81,6 +76,11 @@ impl NameRegistry {
 			return name;
 		}
 		return item.absolute_path() + name.substring(&path.length());
+	}
+
+	pub fn name_of(&self, id: &java::lang::String, default_value: &java::lang::String) -> java::lang::String {
+		let name: String = self.names.get(id);
+		return if name == null { default_value } else { self.qualified(id, name) };
 	}
 
 	pub fn register(&self, method: &crate::java2rust::function_info::FunctionInfo) {

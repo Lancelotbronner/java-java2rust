@@ -49,18 +49,18 @@ public final class RustImport {
 		type = transpiler.registry.item(typeId());
 	}
 
-	/// How many segments of the import name sit below its package: the type — plus its member for
-	/// a static import — while `import a.b.*;` names the package itself and `import static a.b.T.*;`
-	/// stops at the type.
-	private int below() {
-		return java.isAsterisk() ? (java.isStatic() ? 1 : 0) : (java.isStatic() ? 2 : 1);
-	}
-
-	/// How many segments of the import name sit below the *type* it names: none for a single-type
-	/// import and for `import static a.b.T.*;`, the member for `import static a.b.T.m;`, and negative
-	/// for `import a.b.*;`, which names no type at all.
-	private int belowType() {
-		return java.isAsterisk() && !java.isStatic() ? -1 : below() - 1;
+	/// The package this import asks for, in the module spelling a run would have written it as
+	/// (cf. {@link RustPackage#id}), null when it asks for none: everything below the package is
+	/// a type — plus its member for a static import — while `import a.b.*;` names the package
+	/// itself and `import static a.b.T.*;` stops at the type.
+	private @Nullable String packageId() {
+		String[] segments = java.getNameAsString().split("\\.");
+		if (segments.length <= below())
+			return null;
+		StringJoiner head = new StringJoiner(".");
+		for (int at = 0; at < segments.length - below(); at++)
+			head.add(segments[at]);
+		return Java2Rust.packageId(head.toString());
 	}
 
 	/// The Java id of the type this import names — the name with its member dropped for a static import
@@ -76,35 +76,18 @@ public final class RustImport {
 		return head.toString();
 	}
 
-	/// The package this import asks for, in the module spelling a run would have written it as
-	/// (cf. {@link RustPackage#id}), null when it asks for none: everything below the package is
-	/// a type — plus its member for a static import — while `import a.b.*;` names the package
-	/// itself and `import static a.b.T.*;` stops at the type.
-	private @Nullable String packageId() {
-		String[] segments = java.getNameAsString().split("\\.");
-		if (segments.length <= below())
-			return null;
-		StringJoiner head = new StringJoiner(".");
-		for (int at = 0; at < segments.length - below(); at++)
-			head.add(segments[at]);
-		return Java2Rust.packageId(head.toString());
+	/// How many segments of the import name sit below its package: the type — plus its member for
+	/// a static import — while `import a.b.*;` names the package itself and `import static a.b.T.*;`
+	/// stops at the type.
+	private int below() {
+		return java.isAsterisk() ? (java.isStatic() ? 1 : 0) : (java.isStatic() ? 2 : 1);
 	}
 
-	/// The last {@code count} segments of the import name, each escaped when it collides with a Rust
-	/// keyword: the segments below its package ({@link below}) or, one fewer, below its type
-	/// ({@link belowType}).
-	private String tail(int count) {
-		String[] segments = java.getNameAsString().split("\\.");
-		StringJoiner tail = new StringJoiner("::");
-		for (int at = segments.length - count; at < segments.length; at++)
-			tail.add(Java2Rust.escapeKeyword(segments[at]));
-		return tail.toString();
-	}
-
-	/// The segments the import adds below its package: the type — and its member for a static
-	/// import — each escaped when it collides with a Rust keyword.
-	private String tail() {
-		return tail(below());
+	/// How many segments of the import name sit below the *type* it names: none for a single-type
+	/// import and for `import static a.b.T.*;`, the member for `import static a.b.T.m;`, and negative
+	/// for `import a.b.*;`, which names no type at all.
+	private int belowType() {
+		return java.isAsterisk() && !java.isStatic() ? -1 : below() - 1;
 	}
 
 	public String toString(RustJar crate) {
@@ -124,9 +107,9 @@ public final class RustImport {
 			// would be, while D-T12 flattens the item into the file module beside its owner.
 			String home = crate == type.module.crate ? type.path() : type.absolutePath();
 			final String member = belowType() <= 0 ? "" : "::" + tail(belowType());
-			return java.isAsterisk()
-				? "use %s::*;".formatted(home)
-				: "use %s%s;".formatted(home, member);
+			return java.isAsterisk() ? "use %s::*;".formatted(home) : "use %s%s;".formatted(
+				home,
+				member);
 		}
 		if (pkg == null) {
 			// A `use` of a package this run never printed cannot resolve in Rust either: the
@@ -145,9 +128,26 @@ public final class RustImport {
 		// on disk (`nodeTypes` -> `node_types`), not the Java spelling the import literal carries.
 		// An on-demand import of a package stops at that package.
 		String rooted = crate == pkg.crate ? pkg.path : pkg.absolute;
-		return java.isAsterisk()
-			? "use %s;".formatted(rooted)
-			: "use %s::%s;".formatted(rooted, tail());
+		return java.isAsterisk() ? "use %s;".formatted(rooted) : "use %s::%s;".formatted(
+			rooted,
+			tail());
+	}
+
+	/// The last {@code count} segments of the import name, each escaped when it collides with a Rust
+	/// keyword: the segments below its package ({@link below}) or, one fewer, below its type
+	/// ({@link belowType}).
+	private String tail(int count) {
+		String[] segments = java.getNameAsString().split("\\.");
+		StringJoiner tail = new StringJoiner("::");
+		for (int at = segments.length - count; at < segments.length; at++)
+			tail.add(Java2Rust.escapeKeyword(segments[at]));
+		return tail.toString();
+	}
+
+	/// The segments the import adds below its package: the type — and its member for a static
+	/// import — each escaped when it collides with a Rust keyword.
+	private String tail() {
+		return tail(below());
 	}
 
 	@Override

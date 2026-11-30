@@ -1,14 +1,13 @@
-import java.nio.file.Files;
-import java.nio.file.Path;
-
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
 import java2rust.Diagnostics;
 import java2rust.JavaTranspiler;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ImportPackageTest {
 
@@ -49,19 +48,19 @@ public class ImportPackageTest {
 		Java2Rust.assertConversion(
 			"""
 				package org.apache;
-			
+				
 				import javassist.CtClass;
 				import java.util.List;
-			
+				
 				public class A {
 					void log(List<String> q) { }
 				}
 				""", """
 				// use javassist::CtClass;  // no such package in this run
 				use java::util::List;
-			
+				
 				pub struct A;
-			
+				
 				impl A {
 					fn log(&self, q: &java::util::List) {}
 				}""");
@@ -79,17 +78,17 @@ public class ImportPackageTest {
 		Java2Rust.assertConversion(
 			"""
 				package org.apache;
-			
+				
 				import org.jspecify.annotations.NonNull;
-			
+				
 				public class A {
 					void log(@NonNull String m) { }
 				}
 				""", """
 				// use org::jspecify::annotations::NonNull;  // no such package in this run
-			
+				
 				pub struct A;
-			
+				
 				impl A {
 					fn log(&self, m: &java::lang::String) {}
 				}""");
@@ -140,26 +139,39 @@ public class ImportPackageTest {
 			"package other;\nimport type.Holder;\npublic class A {\n\tprivate Holder h;\n}\n");
 		Path output = source.resolve("out");
 		generate(output, source);
-		
+
 		assertEquals(
 			"""
 				pub mod other;
 				pub mod r#type;
-				""".trim(),
-			Files.readString(output.resolve("kw_src/src/lib.rs")).trim());
+				""".trim(), Files.readString(output.resolve("kw_src/src/lib.rs")).trim());
 		assertTrue(
 			Files.exists(output.resolve("kw_src/src/type/holder.rs")),
 			"expected the module file on disk to keep the unescaped name");
-		
+
 		assertEquals(
 			"""
 				use crate::r#type::holder::Holder;
-
+				
 				pub struct A {
 					h: crate::r#type::holder::Holder,
 				}
-				""".trim(),
-			Files.readString(output.resolve("kw_src/src/other/a.rs")).trim());
+				""".trim(), Files.readString(output.resolve("kw_src/src/other/a.rs")).trim());
+	}
+
+	/// Runs the pipeline over source directories, with the symbol resolver configured
+	/// the way {@link JavaTranspiler.transpile} does it for a single snippet.
+	private static void generate(Path output, Path... crates) throws Exception {
+		JavaTranspiler transpiler = new JavaTranspiler();
+		ParserConfiguration config = new ParserConfiguration();
+		config.setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_25);
+		config.setSymbolResolver(transpiler.solver);
+		StaticJavaParser.setConfiguration(config);
+		for (Path crate : crates)
+			transpiler.addSourceDirectory(crate.toFile());
+		transpiler.preanalyze();
+		transpiler.analyze();
+		transpiler.generate(output);
 	}
 
 	// D-PATH: a printed type path is crate-rooted — `crate::` followed by the module
@@ -186,7 +198,7 @@ public class ImportPackageTest {
 				pub struct A {
 					p: crate::org::apache::commons::lang3::system_properties::SystemProperties,
 				}
-
+				
 				impl A {
 					pub fn m(&self, q: &crate::org::apache::commons::lang3::system_properties::SystemProperties) {}
 				}
@@ -213,12 +225,11 @@ public class ImportPackageTest {
 		assertEquals(
 			"""
 				use lib_src::org::other::helper::Helper;
-
+				
 				pub struct A {
 					h: lib_src::org::other::helper::Helper,
 				}
-				""".trim(),
-			Files.readString(output.resolve("app_src/src/com/app/a.rs")).trim());
+				""".trim(), Files.readString(output.resolve("app_src/src/com/app/a.rs")).trim());
 	}
 
 	// A static member belongs to its declaring type, so a qualified access prints that type’s D-PATH
@@ -234,12 +245,12 @@ public class ImportPackageTest {
 		Java2Rust.assertConversion(
 			"""
 				package p;
-
+				
 				public class A {
 					public static A SHARED = null;
 					public static String NAME = "x";
 					public static final int COUNT = 3;
-
+				
 					public void m(A a) {
 						if (a == A.SHARED) {}
 						if (A.NAME == null) {}
@@ -248,19 +259,19 @@ public class ImportPackageTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					pub const COUNT: i32 = 3;
-
+				
 					pub fn m(&self, a: &crate::A) {
 						if a == crate::SHARED {}
 						if crate::NAME == null {}
 						if crate::A::COUNT == 3 {}
 					}
 				}
-
+				
 				pub static SHARED: crate::A = null;
-
+				
 				pub static NAME: java::lang::String = "x";
 				""");
 	}
@@ -287,9 +298,9 @@ public class ImportPackageTest {
 		assertEquals(
 			"""
 				use crate::org::other::helper::Helper;
-
+				
 				pub struct A;
-
+				
 				impl A {
 					pub fn m(&self, h: &crate::org::other::helper::Helper) {
 						if h == crate::org::other::helper::SHARED {}
@@ -297,8 +308,7 @@ public class ImportPackageTest {
 						if crate::org::other::helper::Helper::COUNT == 3 {}
 					}
 				}
-				""".trim(),
-			Files.readString(output.resolve("static_src/src/com/app/a.rs")).trim());
+				""".trim(), Files.readString(output.resolve("static_src/src/com/app/a.rs")).trim());
 	}
 
 	// D-PATH from another crate: that member path is rooted at the declaring crate’s name,
@@ -323,9 +333,9 @@ public class ImportPackageTest {
 		assertEquals(
 			"""
 				use lib_src::org::other::helper::Helper;
-
+				
 				pub struct A;
-
+				
 				impl A {
 					pub fn m(&self, h: &lib_src::org::other::helper::Helper) {
 						if h == lib_src::org::other::helper::SHARED {}
@@ -333,8 +343,7 @@ public class ImportPackageTest {
 						if lib_src::org::other::helper::Helper::COUNT == 3 {}
 					}
 				}
-				""".trim(),
-			Files.readString(output.resolve("app_src/src/com/app/a.rs")).trim());
+				""".trim(), Files.readString(output.resolve("app_src/src/com/app/a.rs")).trim());
 	}
 
 	// A `use` line has to end where its type is printed: a run makes a module per package
@@ -349,16 +358,15 @@ public class ImportPackageTest {
 		Path source = Files.createTempDirectory("j2r").resolve("home_src");
 		Files.createDirectories(source.resolve("src/com/app/nested"));
 		Files.writeString(
-			source.resolve("src/com/app/CommandLine.java"),
-			"""
+			source.resolve("src/com/app/CommandLine.java"), """
 				package com.app;
 				
 				public class CommandLine {
 					private Model m;
-					
+				
 					public class Model {
 						private Spec s;
-						
+				
 						public class Spec {
 							private int x;
 						}
@@ -366,8 +374,7 @@ public class ImportPackageTest {
 				}
 				""");
 		Files.writeString(
-			source.resolve("src/com/app/Helper.java"),
-			"""
+			source.resolve("src/com/app/Helper.java"), """
 				package com.app;
 				
 				public class Helper {
@@ -376,8 +383,7 @@ public class ImportPackageTest {
 				}
 				""");
 		Files.writeString(
-			source.resolve("src/com/app/nested/Thing.java"),
-			"""
+			source.resolve("src/com/app/nested/Thing.java"), """
 				package com.app.nested;
 				
 				public class Thing {
@@ -385,8 +391,7 @@ public class ImportPackageTest {
 				}
 				""");
 		Files.writeString(
-			source.resolve("src/com/app/A.java"),
-			"""
+			source.resolve("src/com/app/A.java"), """
 				package com.app;
 				
 				import com.app.CommandLine.Model;
@@ -415,12 +420,11 @@ public class ImportPackageTest {
 				impl A {
 					pub fn z(&self, m: &crate::com::app::command_line::Model, s: &crate::com::app::command_line::Spec, t: &crate::com::app::nested::thing::Thing) {}
 				}
-				""".trim(),
-			Files.readString(output.resolve("home_src/src/com/app/a.rs")).trim());
+				""".trim(), Files.readString(output.resolve("home_src/src/com/app/a.rs")).trim());
 		// The nested imports used to be commented out with `no package
 		// com.app.command_line.model in this run`.
 		String log = Files.readString(output.resolve(Diagnostics.LOG_FILE));
-		assertTrue(!log.contains("no package"), "expected no missing-package report: " + log);
+		assertFalse(log.contains("no package"), "expected no missing-package report: " + log);
 	}
 
 	// Nothing of that name is registered when the run never parsed the type, so the import
@@ -432,8 +436,7 @@ public class ImportPackageTest {
 		Path source = Files.createTempDirectory("j2r").resolve("fallback_src");
 		Files.createDirectories(source.resolve("src/com/app"));
 		Files.writeString(
-			source.resolve("src/com/app/A.java"),
-			"""
+			source.resolve("src/com/app/A.java"), """
 				package com.app;
 				
 				import com.app.Missing;
@@ -454,19 +457,5 @@ public class ImportPackageTest {
 				}
 				""".trim(),
 			Files.readString(output.resolve("fallback_src/src/com/app/a.rs")).trim());
-	}
-		/// Runs the pipeline over source directories, with the symbol resolver configured
-	/// the way {@link JavaTranspiler.transpile} does it for a single snippet.
-	private static void generate(Path output, Path... crates) throws Exception {
-		JavaTranspiler transpiler = new JavaTranspiler();
-		ParserConfiguration config = new ParserConfiguration();
-		config.setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_25);
-		config.setSymbolResolver(transpiler.solver);
-		StaticJavaParser.setConfiguration(config);
-		for (Path crate : crates)
-			transpiler.addSourceDirectory(crate.toFile());
-		transpiler.preanalyze();
-		transpiler.analyze();
-		transpiler.generate(output);
 	}
 }

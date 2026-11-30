@@ -32,13 +32,13 @@ public class GenericsTest {
 					}
 				
 					fn take<T>(&self, l: &java::util::List) {}
-
+				
 					fn take_super<T>(&self, l: &java::util::List) {}
-
+				
 					fn m(&self) -> java::util::Map {
 						unimplemented!();
 					}
-
+				
 					fn calls(&self) {
 						self.id(1);
 						let o: Optional = Optional::of(1);
@@ -56,7 +56,7 @@ public class GenericsTest {
 			""";
 		String expected = """
 			struct D;
-
+			
 			struct A<B, C, E> {
 				i: C,
 			}
@@ -102,9 +102,9 @@ public class GenericsTest {
 				struct Box<T> {
 					value: T,
 				}
-
+				
 				struct A;
-
+				
 				impl A {
 					fn m(&self) {
 						let q: List = ArrayList::new();
@@ -124,7 +124,7 @@ public class GenericsTest {
 			""";
 		String expected = """
 			struct A<T>;
-
+			
 			trait B<T> {}
 			""";
 		Java2Rust.assertConversion(java, expected);

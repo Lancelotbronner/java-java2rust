@@ -17,13 +17,7 @@ import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import com.github.javaparser.resolution.types.ResolvedType;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ListIterator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Stack;
+import java.util.*;
 
 public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	public final JavaTranspiler transpiler;
@@ -32,9 +26,10 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	private final Stack<FieldDeclaration> fields = new Stack<>();
 	private final Stack<FunctionInfo> functions = new Stack<>();
 	private final Map<RustItem, Integer> orphanCursors = new HashMap<>();
-	private boolean isMutableScope;
 	/// The unit's original source text (for constructs the AST drops).
 	private final String source;
+	private boolean isMutableScope;
+	private int anonCount;
 
 	public DeclVisitor(JavaTranspiler transpiler, RustPackage module, String source) {
 		this.transpiler = transpiler;
@@ -42,88 +37,10 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		modules.push(module);
 	}
 
-	private List<Comment> getParentOrphans(RustItem item) {
-		// Record declarations and anonymous classes are not attributed
-		// orphans (parity with the old per-class rendering).
-		if (item.java instanceof ClassOrInterfaceDeclaration d)
-			return d.getOrphanComments();
-		if (item.java instanceof EnumDeclaration e)
-			return e.getOrphanComments();
-		return List.of();
-	}
-
-	@Override
-	public void visit(AssignExpr n, Object arg) {
-		isMutableScope = true;
-		n.getTarget().accept(this, arg);
-		isMutableScope = false;
-		n.getValue().accept(this, arg);
-	}
-
-	@Override
-	public void visit(UnaryExpr n, Object arg) {
-		if (n.getOperator() == UnaryExpr.Operator.POSTFIX_INCREMENT
-			|| n.getOperator() == UnaryExpr.Operator.PREFIX_INCREMENT
-			|| n.getOperator() == UnaryExpr.Operator.POSTFIX_DECREMENT
-			|| n.getOperator() == UnaryExpr.Operator.PREFIX_DECREMENT) {
-			isMutableScope = true;
-			n.getExpression().accept(this, arg);
-			isMutableScope = false;
-		} else
-			super.visit(n, arg);
-	}
-
-	@Override
-	public void visit(PackageDeclaration n, Object arg) {
-		// A javadoc directly above `package` attaches to the CompilationUnit
-		// (not the PackageDeclaration), so consult both comment slots.
-		Node root = n.findRootNode();
-		Comment unit = root instanceof CompilationUnit cu ? cu.getComment().orElse(null) : null;
-		modules.peek().setPackageComment(n.getComment().orElse(null), unit);
-		super.visit(n, arg);
-	}
-
-	@Override
-	public void visit(ClassOrInterfaceDeclaration n, Object arg) {
-		RustItem item;
-		if (n.isInterface()) {
-			item = modules
-				.peek()
-				.trait(
-					n.getNameAsString(),
-					n,
-					n.resolve().asInterface(),
-					RustVisibility.pub(n.isPublic()));
-		} else {
-			ResolvedClassDeclaration decl = n.resolve().asClass();
-			item = modules
-				.peek()
-				.clazz(
-					n.getNameAsString(),
-					n,
-					decl,
-					RustVisibility.pub(n.isPublic()));
-			// The composed half (`struct A { base: B, … }`, {@link BaseFieldInfo}) is NOT
-			// added here: a superclass declared later in the crate has no {@link RustItem}
-			// and no fields yet while its subclass is being visited, so the pass that adds
-			// every half runs after preanalyze ({@link JavaTranspiler.composeSupers}).
-		}
-		transpiler.registry.register(item);
-
-		items.push(item);
-		super.visit(n, arg);
-		items.pop();
-	}
-
 	@Override
 	public void visit(AnnotationDeclaration n, Object arg) {
-		RustItem item = modules
-			.peek()
-			.annotation(
-				n.getNameAsString(),
-				n,
-				n.resolve(),
-				RustVisibility.pub(n.isPublic()));
+		RustItem item = modules.peek()
+			.annotation(n.getNameAsString(), n, n.resolve(), RustVisibility.pub(n.isPublic()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
 		transpiler.registry.register(item);
@@ -139,6 +56,39 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 	}
 
 	@Override
+	public void visit(AssignExpr n, Object arg) {
+		isMutableScope = true;
+		n.getTarget().accept(this, arg);
+		isMutableScope = false;
+		n.getValue().accept(this, arg);
+	}
+
+	@Override
+	public void visit(ClassOrInterfaceDeclaration n, Object arg) {
+		RustItem item;
+		if (n.isInterface()) {
+			item = modules.peek().trait(
+				n.getNameAsString(),
+				n,
+				n.resolve().asInterface(),
+				RustVisibility.pub(n.isPublic()));
+		} else {
+			ResolvedClassDeclaration decl = n.resolve().asClass();
+			item = modules.peek()
+				.clazz(n.getNameAsString(), n, decl, RustVisibility.pub(n.isPublic()));
+			// The composed half (`struct A { base: B, … }`, {@link BaseFieldInfo}) is NOT
+			// added here: a superclass declared later in the crate has no {@link RustItem}
+			// and no fields yet while its subclass is being visited, so the pass that adds
+			// every half runs after preanalyze ({@link JavaTranspiler.composeSupers}).
+		}
+		transpiler.registry.register(item);
+
+		items.push(item);
+		super.visit(n, arg);
+		items.pop();
+	}
+
+	@Override
 	public void visit(ConstructorDeclaration n, Object arg) {
 		try {
 			ConstructorInfo method = items.peek().constructor(n);
@@ -147,9 +97,17 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			super.visit(n, arg);
 			functions.pop();
 		} catch (Throwable e) {
-			transpiler.diagnostics.error("Cannot analyze this constructor: %s".formatted(Diagnostics.reason(e)), n);
+			transpiler.diagnostics.error(
+				"Cannot analyze this constructor: %s".formatted(Diagnostics.reason(e)), n);
 			//TODO: push error method.
 		}
+	}
+
+	@Override
+	public void visit(EnumConstantDeclaration n, Object arg) {
+		if (items.peek().java instanceof EnumDeclaration)
+			items.peek().info.constant(n.getNameAsString(), n.getArguments());
+		super.visit(n, arg);
 	}
 
 	@Override
@@ -162,13 +120,6 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		items.push(item);
 		super.visit(n, arg);
 		items.pop();
-	}
-
-	@Override
-	public void visit(EnumConstantDeclaration n, Object arg) {
-		if (items.peek().java instanceof EnumDeclaration)
-			items.peek().info.constant(n.getNameAsString(), n.getArguments());
-		super.visit(n, arg);
 	}
 
 	/// The JavaParser AST drops the `;` that separates an enum's constants
@@ -219,7 +170,8 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			super.visit(n, arg);
 			functions.pop();
 		} catch (Throwable e) {
-			transpiler.diagnostics.error("Cannot analyze this initializer: %s".formatted(Diagnostics.reason(e)), n);
+			transpiler.diagnostics.error(
+				"Cannot analyze this initializer: %s".formatted(Diagnostics.reason(e)), n);
 			//TODO: push error method.
 		}
 	}
@@ -231,14 +183,16 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			while (n1.isPresent() && !(n1.get() instanceof BodyDeclaration<?>))
 				n1 = n1.get().getParentNode();
 			if (n1.isEmpty())
-				transpiler.diagnostics.error("This call sits outside any declaration, so the call graph cannot record it", n);
+				transpiler.diagnostics.error(
+					"This call sits outside any declaration, so the call graph cannot record it",
+					n);
 			else if (n1.get() instanceof EnumConstantDeclaration decl)
 				return; //TODO: Handle enum constant decls
 			else
 				transpiler.diagnostics.error(
-					"This call sits inside %s rather than a function body, so the call graph cannot record it"
-						.formatted(n1.map(n2 -> n2.getMetaModel().getTypeName()).orElse("UNKNOWN")),
-						n);
+					"This call sits inside %s rather than a function body, so the call graph cannot record it".formatted(
+						n1.map(n2 -> n2.getMetaModel().getTypeName()).orElse("UNKNOWN")),
+					n);
 			return;
 		}
 		FunctionInfo function = owner();
@@ -276,14 +230,6 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 				return info;
 		}
 		return null;
-	}
-
-	/// Marks the enclosing instance mutated (`&self` → `&mut self`).
-	private void mutateInstance() {
-		FunctionInfo info = owner();
-		if (info == null)
-			return;
-		info.params().mutateSelf();
 	}
 
 	/// D-MUT: whether a method call's receiver is this instance: an implied `this`,
@@ -368,9 +314,20 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 			super.visit(n, arg);
 			functions.pop();
 		} catch (Throwable e) {
-			transpiler.diagnostics.error("Cannot analyze this method: %s".formatted(Diagnostics.reason(e)), n);
+			transpiler.diagnostics.error(
+				"Cannot analyze this method: %s".formatted(Diagnostics.reason(e)), n);
 			//TODO: push error method.
 		}
+	}
+
+	private List<Comment> getParentOrphans(RustItem item) {
+		// Record declarations and anonymous classes are not attributed
+		// orphans (parity with the old per-class rendering).
+		if (item.java instanceof ClassOrInterfaceDeclaration d)
+			return d.getOrphanComments();
+		if (item.java instanceof EnumDeclaration e)
+			return e.getOrphanComments();
+		return List.of();
 	}
 
 	@Override
@@ -394,29 +351,12 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		super.visit(n, arg);
 	}
 
-	@Override
-	public void visit(ThisExpr n, Object arg) {
-		if (!isMutableScope)
+	/// Marks the enclosing instance mutated (`&self` → `&mut self`).
+	private void mutateInstance() {
+		FunctionInfo info = owner();
+		if (info == null)
 			return;
-		//TODO: handle type name
-		mutateInstance();
-		super.visit(n, arg);
-	}
-
-	@Override
-	public void visit(ThrowStmt n, Object arg) {
-		super.visit(n, arg);
-		// No frame: a throw outside a method (a field initializer's
-		// lambda, say) has no `thrown(...)` list to record.
-		FunctionInfo method = functions.peek();
-		if (method == null)
-			return;
-		try {
-			ResolvedType ty = n.getExpression().calculateResolvedType();
-			method.thrown().add(ty);
-		} catch (Throwable e) {
-			transpiler.diagnostics.error("Cannot resolve the thrown expression: %s".formatted(Diagnostics.reason(e)), n);
-		}
+		info.params().mutateSelf();
 	}
 
 	@Override
@@ -442,11 +382,50 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		items.pop();
 	}
 
-	private int anonCount;
+	@Override
+	public void visit(PackageDeclaration n, Object arg) {
+		// A javadoc directly above `package` attaches to the CompilationUnit
+		// (not the PackageDeclaration), so consult both comment slots.
+		Node root = n.findRootNode();
+		Comment unit = root instanceof CompilationUnit cu ? cu.getComment().orElse(null) : null;
+		modules.peek().setPackageComment(n.getComment().orElse(null), unit);
+		super.visit(n, arg);
+	}
 
-	private String anonName() {
-		anonCount++;
-		return anonCount == 1 ? "Anon" : "Anon_%d".formatted(anonCount);
+	@Override
+	public void visit(ThisExpr n, Object arg) {
+		if (!isMutableScope)
+			return;
+		//TODO: handle type name
+		mutateInstance();
+		super.visit(n, arg);
+	}
+
+	@Override
+	public void visit(ThrowStmt n, Object arg) {
+		super.visit(n, arg);
+		// No frame: a throw outside a method (a field initializer's
+		// lambda, say) has no `thrown(...)` list to record.
+		FunctionInfo method = functions.peek();
+		if (method == null)
+			return;
+		try {
+			ResolvedType ty = n.getExpression().calculateResolvedType();
+			method.thrown().add(ty);
+		} catch (Throwable e) {
+			transpiler.diagnostics.error(
+				"Cannot resolve the thrown expression: %s".formatted(Diagnostics.reason(e)), n);
+		}
+	}
+
+	@Override
+	public void visit(UnaryExpr n, Object arg) {
+		if (n.getOperator() == UnaryExpr.Operator.POSTFIX_INCREMENT || n.getOperator() == UnaryExpr.Operator.PREFIX_INCREMENT || n.getOperator() == UnaryExpr.Operator.POSTFIX_DECREMENT || n.getOperator() == UnaryExpr.Operator.PREFIX_DECREMENT) {
+			isMutableScope = true;
+			n.getExpression().accept(this, arg);
+			isMutableScope = false;
+		} else
+			super.visit(n, arg);
 	}
 
 	@Override
@@ -486,8 +465,7 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 
 	@Override
 	public void visit(RecordDeclaration n, Object arg) {
-		RustItem item = modules
-			.peek()
+		RustItem item = modules.peek()
 			.record(
 				n.getNameAsString(),
 				n,
@@ -507,5 +485,10 @@ public class DeclVisitor extends VoidVisitorAdapter<Object> {
 		items.push(item);
 		super.visit(n, arg);
 		items.pop();
+	}
+
+	private String anonName() {
+		anonCount++;
+		return anonCount == 1 ? "Anon" : "Anon_%d".formatted(anonCount);
 	}
 }

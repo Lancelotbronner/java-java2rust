@@ -54,6 +54,19 @@ impl FunctionInfo {
 		self.render(transpiler);
 	}
 
+	/// /// Analyzes the type and value parameters (no-op when absent).
+	fn prepare(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
+
+	pub fn thrown(&self) -> java::util::Set {
+		return self.thrown;
+	}
+
+	/// /// Adds the exceptions declared on the declaration.
+	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
+
+	/// /// Renders the body and return type.
+	fn render(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
+
 	/// /// Whether this member is static, which decides how an unqualified call inside
 	/// /// it finds its receiver (a static member through its declaring type, an instance one
 	/// /// through `self`). Constructors are never static; methods and initializer blocks ask
@@ -61,15 +74,6 @@ impl FunctionInfo {
 	fn is_static(&self) -> bool {
 		return false;
 	}
-
-	/// /// Analyzes the type and value parameters (no-op when absent).
-	fn prepare(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
-
-	/// /// Adds the exceptions declared on the declaration.
-	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
-
-	/// /// Renders the body and return type.
-	fn render(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
 
 	pub fn item(&self) -> crate::java2rust::rust_item::RustItem {
 		return self.item;
@@ -81,9 +85,5 @@ impl FunctionInfo {
 
 	pub fn calls(&self) -> crate::java2rust::rust_calls::RustCalls {
 		return self.calls;
-	}
-
-	pub fn thrown(&self) -> java::util::Set {
-		return self.thrown;
 	}
 }

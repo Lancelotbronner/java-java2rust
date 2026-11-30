@@ -245,7 +245,7 @@ public class ForTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn skip_even(&self) {
 					for i in 0..10 {
@@ -277,7 +277,7 @@ public class ForTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn r#loop(&self) {
 					let mut i: i32 = 0;
@@ -292,67 +292,69 @@ public class ForTest {
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
 	@Test
 	public void canConvertLabeledContinueInnerToRust() {
 		String java = """
-		public class A {
-			void m() {
-				outer: for (int i = 0; i < 10; i++) {
-					for (int j = 0; j < 10; j++) {
-						if (j == 5) continue outer;
-					}
-				}
-			}
-		}
-		""";
-		String expected = """
-		pub struct A;
-		
-		impl A {
-			fn m(&self) {
-				'outer: for i in 0..10 {
-					for j in 0..10 {
-						if j == 5 {
-							continue 'outer;
+			public class A {
+				void m() {
+					outer: for (int i = 0; i < 10; i++) {
+						for (int j = 0; j < 10; j++) {
+							if (j == 5) continue outer;
 						}
 					}
 				}
 			}
-		}
-		""";
+			""";
+		String expected = """
+			pub struct A;
+			
+			impl A {
+				fn m(&self) {
+					'outer: for i in 0..10 {
+						for j in 0..10 {
+							if j == 5 {
+								continue 'outer;
+							}
+						}
+					}
+				}
+			}
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
 	// TODO: the generator emits by-value parameters without `mut`; `x++`
 	// (E0384, immutable argument) requires a `mut` parameter in Rust.
 	@Test
 	public void canConvertDoWhileWithBreakToRust() {
 		String java = """
-		public class A {
-			void m(int x) {
-				do {
-					if (x < 0) break;
-					x++;
-				} while (x < 10);
+			public class A {
+				void m(int x) {
+					do {
+						if (x < 0) break;
+						x++;
+					} while (x < 10);
+				}
 			}
-		}
-		""";
+			""";
 		String expected = """
-		pub struct A;
-
-		impl A {
-			fn m(&self, mut x: i32) {
-				loop {
-					if x < 0 {
-						break;
-					}
-					x += 1;
-					if !(x < 10) {
-						break;
+			pub struct A;
+			
+			impl A {
+				fn m(&self, mut x: i32) {
+					loop {
+						if x < 0 {
+							break;
+						}
+						x += 1;
+						if !(x < 10) {
+							break;
+						}
 					}
 				}
 			}
-		}
-		""";
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

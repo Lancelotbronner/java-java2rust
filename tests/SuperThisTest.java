@@ -24,28 +24,28 @@ public class SuperThisTest {
 				pub trait B {
 					fn m(&self) -> i32;
 				}
-
+				
 				pub struct B {
 					x: i32,
 				}
-
+				
 				impl crate::B for B {
 					fn m(&self) -> i32 { 1 }
 				}
-
+				
 				pub trait A: crate::B {
 					fn m2(&self) -> i32;
 				}
-
+				
 				pub struct A {
 					base: crate::B,
 					y: i32,
 				}
-
+				
 				impl crate::B for A {
 					fn m(&self) -> i32 { 1 }
 				}
-
+				
 				impl crate::A for A {
 					fn m2(&self) -> i32 { self.base.m() + self.y }
 				}""");
@@ -69,28 +69,28 @@ public class SuperThisTest {
 				trait B {
 					fn m(&self) -> i32;
 				}
-
+				
 				struct B {
 					x: i32,
 				}
-
+				
 				impl B for B {
 					fn m(&self) -> i32 { 1 }
 				}
-
+				
 				trait A: B {
 					fn m2(&self) -> i32;
 				}
-
+				
 				struct A {
 					base: B,
 					y: i32,
 				}
-
+				
 				impl B for A {
 					fn m(&self) -> i32 { 1 }
 				}
-
+				
 				impl A for A {
 					fn m2(&self) -> i32 { self.base.m() + self.base.x + self.y }
 				}""");
@@ -115,28 +115,28 @@ public class SuperThisTest {
 				trait B {
 					fn bump(&mut self);
 				}
-
+				
 				struct B {
 					x: i32,
 				}
-
+				
 				impl B for B {
 					fn bump(&mut self) { self.x = self.x + 1 }
 				}
-
+				
 				trait A: B {
 					fn n(&mut self);
 					fn q(&mut self) -> i32;
 				}
-
+				
 				struct A {
 					base: B,
 				}
-
+				
 				impl B for A {
 					fn bump(&mut self) { self.base.x = self.base.x + 1 }
 				}
-
+				
 				impl A for A {
 					fn n(&mut self) { self.base.bump() }
 					fn q(&mut self) -> i32 {
@@ -162,15 +162,15 @@ public class SuperThisTest {
 				}
 				""", """
 				struct Outer;
-
+				
 				impl Outer {
 					fn m(&self) -> i32 {
 						return 1;
 					}
 				}
-
+				
 				struct Inner;
-
+				
 				impl Inner {
 					fn n(&self) -> i32 {
 						return self.base.m();
@@ -195,18 +195,18 @@ public class SuperThisTest {
 				pub struct Blown {
 					base: java::lang::RuntimeException,
 				}
-
+				
 				impl Blown {
 					fn new(message: &java::lang::String) -> crate::Blown {
 						let mut self_ = Blown {
 							base: RuntimeException::new(message),
 						};
-
+				
 						self_.hashCode();
 						self_
 					}
 				}
-
+				
 				impl java::io::Serializable for Blown {}""");
 	}
 

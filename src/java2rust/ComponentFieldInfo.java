@@ -19,18 +19,18 @@ public class ComponentFieldInfo extends FieldInfo {
 	}
 
 	@Override
+	public void analyze(JavaTranspiler transpiler) {
+		// The component's own type node: the declarator above is detached from the parsed
+		// unit, so describing its type could not resolve (D-JDK paths need the solver).
+		rustType = transpiler.typeMapper.describe(component.getType());
+	}
+
+	@Override
 	String defaultValue(JavaTranspiler transpiler) {
 		// A component has no initializer, so the struct literal a record constructor builds
 		// takes Java's zero value for the component's own type — described from the component
 		// node for the same reason as {@link analyze}.
 		return javaDefault(transpiler.typeMapper.describe(component.getType()));
-	}
-
-	@Override
-	public void analyze(JavaTranspiler transpiler) {
-		// The component's own type node: the declarator above is detached from the parsed
-		// unit, so describing its type could not resolve (D-JDK paths need the solver).
-		rustType = transpiler.typeMapper.describe(component.getType());
 	}
 
 }

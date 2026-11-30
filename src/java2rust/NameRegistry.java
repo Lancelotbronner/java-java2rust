@@ -15,13 +15,13 @@ import java.util.Map;
 /// Unregistered ids print as {@code /* Java */}.
 public final class NameRegistry {
 	public final Diagnostics diagnostics;
+	private final Map<String, String> names = new HashMap<>();
+	private final Map<String, RustItem> items = new HashMap<>();
+	private final Map<String, FunctionInfo> methods = new HashMap<>();
 	/// The crate currently being analyzed and printed: a type from that crate is named
 	/// through `crate::`, a type from another crate through that crate’s own name
 	/// (D-PATH, cf. {@link RustImport}). Set by {@link JavaTranspiler}, once per crate.
 	public @Nullable String printing;
-	private final Map<String, String> names = new HashMap<>();
-	private final Map<String, RustItem> items = new HashMap<>();
-	private final Map<String, FunctionInfo> methods = new HashMap<>();
 
 	public NameRegistry(Diagnostics diagnostics) {
 		this.diagnostics = diagnostics;
@@ -46,11 +46,6 @@ public final class NameRegistry {
 		return name == null ? null : qualified(id, name);
 	}
 
-	public @Nullable String nameOf(String id, String defaultValue) {
-		String name = names.get(id);
-		return name == null ? defaultValue : qualified(id, name);
-	}
-
 	/// D-PATH: a registered path that crosses crates is rooted at the declaring crate’s
 	/// name instead of `crate`. Only a name that is itself a registered path qualifies:
 	/// an id re-registered with a bare simple name (D1 enums, instance fields) keeps printing bare.
@@ -73,11 +68,15 @@ public final class NameRegistry {
 				}
 			}
 		}
-		if (item == null || item.module == null || printing == null
-			|| item.module.crate.name.equals(printing)
-			|| !name.equals(path) && !name.startsWith(path + "::"))
+		if (item == null || item.module == null || printing == null || item.module.crate.name.equals(
+			printing) || !name.equals(path) && !name.startsWith(path + "::"))
 			return name;
 		return item.absolutePath() + name.substring(path.length());
+	}
+
+	public @Nullable String nameOf(String id, String defaultValue) {
+		String name = names.get(id);
+		return name == null ? defaultValue : qualified(id, name);
 	}
 
 	public void register(FunctionInfo method) {
@@ -97,13 +96,15 @@ public final class NameRegistry {
 
 	/// Every registered method info, for passes that walk the whole call graph
 	/// (see {@link JavaTranspiler.propagateSelfMut}).
-	@NonNull public Collection<FunctionInfo> allMethods() {
+	@NonNull
+	public Collection<FunctionInfo> allMethods() {
 		return methods.values();
 	}
 
 	/// Every registered IR item, for passes that walk the whole type graph
 	/// (see {@link JavaTranspiler.composeSupers}).
-	@NonNull public Collection<RustItem> allItems() {
+	@NonNull
+	public Collection<RustItem> allItems() {
 		return items.values();
 	}
 

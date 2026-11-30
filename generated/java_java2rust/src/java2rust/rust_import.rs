@@ -51,18 +51,20 @@ impl RustImport {
 		self.r#type = transpiler.registry.item(&self.type_id());
 	}
 
-	/// /// How many segments of the import name sit below its package: the type — plus its member for
-	/// /// a static import — while `import a.b.*;` names the package itself and `import static a.b.T.*;`
-	/// /// stops at the type.
-	fn below(&self) -> i32 {
-		return if self.java.is_asterisk() { (if self.java.is_static() { 1 } else { 0 }) } else { (if self.java.is_static() { 2 } else { 1 }) };
-	}
-
-	/// /// How many segments of the import name sit below the *type* it names: none for a single-type
-	/// /// import and for `import static a.b.T.*;`, the member for `import static a.b.T.m;`, and negative
-	/// /// for `import a.b.*;`, which names no type at all.
-	fn below_type(&self) -> i32 {
-		return if self.java.is_asterisk() && !self.java.is_static() { -1 } else { self.below() - 1 };
+	/// /// The package this import asks for, in the module spelling a run would have written it as
+	/// /// (cf. {@link RustPackage#id}), null when it asks for none: everything below the package is
+	/// /// a type — plus its member for a static import — while `import a.b.*;` names the package
+	/// /// itself and `import static a.b.T.*;` stops at the type.
+	fn package_id(&self) -> java::lang::String {
+		let segments: [String; _] = self.java.get_name_as_string().split("\\.");
+		if segments.length <= self.below() {
+			unimplemented!();
+		}
+		let head: StringJoiner = StringJoiner::new(".");
+		for at in 0..segments.length - self.below() {
+			head.add(segments[at]);
+		}
+		return Java2Rust::package_id(&head.toString());
 	}
 
 	/// /// The Java id of the type this import names — the name with its member dropped for a static import
@@ -80,38 +82,18 @@ impl RustImport {
 		return head.toString();
 	}
 
-	/// /// The package this import asks for, in the module spelling a run would have written it as
-	/// /// (cf. {@link RustPackage#id}), null when it asks for none: everything below the package is
-	/// /// a type — plus its member for a static import — while `import a.b.*;` names the package
-	/// /// itself and `import static a.b.T.*;` stops at the type.
-	fn package_id(&self) -> java::lang::String {
-		let segments: [String; _] = self.java.get_name_as_string().split("\\.");
-		if segments.length <= self.below() {
-			unimplemented!();
-		}
-		let head: StringJoiner = StringJoiner::new(".");
-		for at in 0..segments.length - self.below() {
-			head.add(segments[at]);
-		}
-		return Java2Rust::package_id(&head.toString());
+	/// /// How many segments of the import name sit below its package: the type — plus its member for
+	/// /// a static import — while `import a.b.*;` names the package itself and `import static a.b.T.*;`
+	/// /// stops at the type.
+	fn below(&self) -> i32 {
+		return if self.java.is_asterisk() { (if self.java.is_static() { 1 } else { 0 }) } else { (if self.java.is_static() { 2 } else { 1 }) };
 	}
 
-	/// /// The last {@code count} segments of the import name, each escaped when it collides with a Rust
-	/// /// keyword: the segments below its package ({@link below}) or, one fewer, below its type
-	/// /// ({@link belowType}).
-	fn tail(&self, count: i32) -> java::lang::String {
-		let segments: [String; _] = self.java.get_name_as_string().split("\\.");
-		let tail: StringJoiner = StringJoiner::new("::");
-		for at in segments.length - count..segments.length {
-			tail.add(&Java2Rust::escape_keyword(segments[at]));
-		}
-		return tail.toString();
-	}
-
-	/// /// The segments the import adds below its package: the type — and its member for a static
-	/// /// import — each escaped when it collides with a Rust keyword.
-	fn tail(&self) -> java::lang::String {
-		return self.tail(&self.below());
+	/// /// How many segments of the import name sit below the *type* it names: none for a single-type
+	/// /// import and for `import static a.b.T.*;`, the member for `import static a.b.T.m;`, and negative
+	/// /// for `import a.b.*;`, which names no type at all.
+	fn below_type(&self) -> i32 {
+		return if self.java.is_asterisk() && !self.java.is_static() { -1 } else { self.below() - 1 };
 	}
 
 	pub fn to_string(&self, r#crate: &crate::java2rust::rust_jar::RustJar) -> java::lang::String {
@@ -150,6 +132,24 @@ impl RustImport {
 		// An on-demand import of a package stops at that package.
 		let rooted: String = if r#crate == self.pkg.crate { self.pkg.path } else { self.pkg.absolute };
 		return if self.java.is_asterisk() { "use %s;".formatted(rooted) } else { "use %s::%s;".formatted(rooted, &self.tail()) };
+	}
+
+	/// /// The last {@code count} segments of the import name, each escaped when it collides with a Rust
+	/// /// keyword: the segments below its package ({@link below}) or, one fewer, below its type
+	/// /// ({@link belowType}).
+	fn tail(&self, count: i32) -> java::lang::String {
+		let segments: [String; _] = self.java.get_name_as_string().split("\\.");
+		let tail: StringJoiner = StringJoiner::new("::");
+		for at in segments.length - count..segments.length {
+			tail.add(&Java2Rust::escape_keyword(segments[at]));
+		}
+		return tail.toString();
+	}
+
+	/// /// The segments the import adds below its package: the type — and its member for a static
+	/// /// import — each escaped when it collides with a Rust keyword.
+	fn tail(&self) -> java::lang::String {
+		return self.tail(&self.below());
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

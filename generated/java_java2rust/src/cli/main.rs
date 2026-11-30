@@ -18,7 +18,6 @@ pub struct Main {
 }
 
 impl Main {
-	// public: exec-maven-plugin's reflective invocation requires a public main
 	pub fn main(args: &[java::lang::String]) {
 		let exit_code: i32 = CommandLine::new(Main::new()).execute(args);
 		System::exit(exit_code);

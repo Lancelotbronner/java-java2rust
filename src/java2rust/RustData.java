@@ -7,10 +7,9 @@ import com.github.javaparser.ast.body.ConstructorDeclaration;
 import com.github.javaparser.ast.body.InitializerDeclaration;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.body.VariableDeclarator;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
-
-import org.jspecify.annotations.Nullable;
 
 /// Keys and accessors for the Rust info attached to Java AST nodes.
 /// javaparser stores node data in an identity-keyed map, so each kind of
@@ -69,8 +68,7 @@ public final class RustData {
 	/// The source file of the unit a node belongs to, or null for a node the
 	/// transpiler built itself instead of parsing.
 	public static @Nullable Path unitPath(Node node) {
-		return node
-			.findCompilationUnit()
+		return node.findCompilationUnit()
 			.flatMap((CompilationUnit unit) -> unit.findData(UNIT_PATH))
 			.orElse(null);
 	}

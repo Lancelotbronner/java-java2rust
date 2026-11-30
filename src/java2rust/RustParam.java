@@ -4,12 +4,12 @@ import com.github.javaparser.ast.body.Parameter;
 
 public class RustParam {
 	public final Parameter java;
-	public boolean isMutable;
 	public final String name;
+	private final boolean isVarArgs;
+	public boolean isMutable;
 	private String type;
 	private boolean needsRef;
 	private boolean isArray;
-	private final boolean isVarArgs;
 	private String cache;
 
 	public RustParam(Parameter java) {
@@ -34,9 +34,7 @@ public class RustParam {
 		StringBuilder sb = new StringBuilder();
 		if (isArray) {
 			// describe(int[]) returns &[T]; for mutable, transform to &mut [T]
-			String refType = (isMutable && type.startsWith("&"))
-				? "&mut " + type.substring(1)
-				: type;
+			String refType = (isMutable && type.startsWith("&")) ? "&mut " + type.substring(1) : type;
 			sb.append(name).append(": ").append(refType);
 		} else if (needsRef) {
 			// Non-array reference types: name: &Type or name: &mut Type

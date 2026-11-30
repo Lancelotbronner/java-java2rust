@@ -43,7 +43,7 @@ public class BlockTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn m(&self) {
 					{

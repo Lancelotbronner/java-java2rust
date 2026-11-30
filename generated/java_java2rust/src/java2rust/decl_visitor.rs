@@ -14,16 +14,9 @@ use javaparser_core::com::github::javaparser::resolution::declarations::resolved
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
-use java::util::ListIterator;
-use java::util::HashMap;
-use java::util::List;
-use java::util::Map;
-use java::util::Objects;
-use java::util::Optional;
-use java::util::Stack;
+use java::util;
 
 pub trait DeclVisitor: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter {
-	fn get_parent_orphans(&self, item: &crate::java2rust::rust_item::RustItem) -> java::util::List;
 	/// /// The JavaParser AST drops the `;` that separates an enum's constants
 	/// /// from its members; recover it from the source text (a `;` before the
 	/// /// next `}` after the last constant).
@@ -32,8 +25,6 @@ pub trait DeclVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// method frame, looking through lambda frames — a closure captures the
 	/// /// enclosing `this`, so writing through it mutates that instance.
 	fn owner(&self) -> crate::java2rust::function_info::FunctionInfo;
-	/// /// Marks the enclosing instance mutated (`&self` → `&mut self`).
-	fn mutate_instance(&self);
 	/// /// D-MUT: whether a method call's receiver is this instance: an implied `this`,
 	/// /// an explicit `this`, or a field owned by the enclosing class — a Rust field is
 	/// /// stored by value, so mutating through it mutates `self`. A bare name that
@@ -45,6 +36,9 @@ pub trait DeclVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// enclosing class or held by one of its composed superclasses (a `base` hop
 	/// /// per step up the chain) — writing through either mutates the instance.
 	fn reachable_field(&self, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) -> bool;
+	fn get_parent_orphans(&self, item: &crate::java2rust::rust_item::RustItem) -> java::util::List;
+	/// /// Marks the enclosing instance mutated (`&self` → `&mut self`).
+	fn mutate_instance(&self);
 	fn anon_name(&mut self) -> java::lang::String;
 }
 
@@ -56,643 +50,1560 @@ pub struct DeclVisitor {
 	fields: java::util::Stack,
 	functions: java::util::Stack,
 	orphan_cursors: java::util::Map,
-	is_mutable_scope: bool,
 	source: java::lang::String,
+	is_mutable_scope: bool,
 	anon_count: i32,
 }
 
 impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for DeclVisitor {
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
-	}
-	fn visit(&mut self, n: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::AssignExpr, arg: &java::lang::Object) {
-		self.is_mutable_scope = true;
-		n.get_target().accept(self, arg);
-		self.is_mutable_scope = false;
-		n.get_value().accept(self, arg);
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
+	}
+	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
+		// Without a registered id every use of the type prints the unknown-type marker
+		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
+		self.transpiler.registry.register(item);
+		// {@link visit(MethodDeclaration, Object)} never reaches them.
+		for member in n.get_members() {
+			if java::lang::instance_of::<AnnotationMemberDeclaration>(member) {
+				item.methods.add(AnnotationMemberInfo::new(item, m));
+			}
+		}
+		self.items.push(item);
+		self.base.visit(n, arg);
+		self.items.pop();
 	}
 }
 
 impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
-	fn get_parent_orphans(&self, item: &crate::java2rust::rust_item::RustItem) -> java::util::List {
-		// orphans (parity with the old per-class rendering).
-		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(item.java) {
-			return d.get_orphan_comments();
-		}
-		if java::lang::instance_of::<EnumDeclaration>(item.java) {
-			return e.get_orphan_comments();
-		}
-		return List::of();
-	}
 	/// /// The JavaParser AST drops the `;` that separates an enum's constants
 	/// /// from its members; recover it from the source text (a `;` before the
 	/// /// next `}` after the last constant).
@@ -730,14 +1641,6 @@ impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 			}
 		}
 		unimplemented!();
-	}
-	/// /// Marks the enclosing instance mutated (`&self` → `&mut self`).
-	fn mutate_instance(&self) {
-		let info: FunctionInfo = self.owner();
-		if info == null {
-			return;
-		}
-		info.params().mutate_self();
 	}
 	/// /// D-MUT: whether a method call's receiver is this instance: an implied `this`,
 	/// /// an explicit `this`, or a field owned by the enclosing class — a Rust field is
@@ -831,6 +1734,24 @@ impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 			}
 		}
 	}
+	fn get_parent_orphans(&self, item: &crate::java2rust::rust_item::RustItem) -> java::util::List {
+		// orphans (parity with the old per-class rendering).
+		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(item.java) {
+			return d.get_orphan_comments();
+		}
+		if java::lang::instance_of::<EnumDeclaration>(item.java) {
+			return e.get_orphan_comments();
+		}
+		return List::of();
+	}
+	/// /// Marks the enclosing instance mutated (`&self` → `&mut self`).
+	fn mutate_instance(&self) {
+		let info: FunctionInfo = self.owner();
+		if info == null {
+			return;
+		}
+		info.params().mutate_self();
+	}
 	fn anon_name(&mut self) -> java::lang::String {
 		self.anon_count += 1;
 		return if self.anon_count == 1 { "Anon" } else { "Anon_%d".formatted(self.anon_count) };
@@ -847,8 +1768,8 @@ impl DeclVisitor {
 			fields: null,
 			functions: null,
 			orphan_cursors: null,
-			is_mutable_scope: false,
 			source: null,
+			is_mutable_scope: false,
 			anon_count: 0,
 		};
 

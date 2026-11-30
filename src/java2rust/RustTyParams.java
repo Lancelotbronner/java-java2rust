@@ -37,20 +37,19 @@ public class RustTyParams {
 					ResolvedType bt = bound.getType();
 					if (bt.isReferenceType()) {
 						ResolvedReferenceType ref = bt.asReferenceType();
-						boolean isTrait = ref
-							.getTypeDeclaration()
+						boolean isTrait = ref.getTypeDeclaration()
 							.map(ResolvedReferenceTypeDeclaration::isInterface)
 							.orElse(false);
-						if (!isTrait
-								&& transpiler.registry.nameOf(ref.getId()) != null)
+						if (!isTrait && transpiler.registry.nameOf(ref.getId()) != null)
 							continue;
 					}
 					bounds.add(transpiler.typeMapper.describe(bt));
 				}
 				params.add(new Pair<>(param.getName(), bounds.toString()));
 			} catch (Throwable e) {
-				transpiler.diagnostics.error(
-					"Cannot resolve the bounds of type parameter '%s': %s".formatted(param.getName(), Diagnostics.reason(e)));
+				transpiler.diagnostics.error("Cannot resolve the bounds of type parameter '%s': %s".formatted(
+					param.getName(),
+					Diagnostics.reason(e)));
 				// A bound has nowhere to put a comment, so the parameter prints unbounded
 				// and the report above is where the failed bound goes.
 				params.add(new Pair<>(param.getName(), ""));

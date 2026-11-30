@@ -7,13 +7,13 @@ use javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeD
 use javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr;
 use javaparser_core::com::github::javaparser::resolution::method_ambiguity_exception::MethodAmbiguityException;
 use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
+// use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::nio::file::Path;
 use java::util::ArrayList;
-use java::util::List;
-use java::util::regex::Pattern;
-// use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util::LinkedHashSet;
+use java::util::List;
 use java::util::Set;
+use java::util::regex::Pattern;
 
 /// /// Collects diagnostic messages during the pipeline and mirrors them to
 /// /// stderr. Every message is recorded as a single line: javaparser's resolution
@@ -29,65 +29,6 @@ impl Diagnostics {
 	pub const LOG_FILE: java::lang::String = "stderr.log";
 
 	pub const MESSAGE_LIMIT: i32 = 400;
-
-	/// /// Registers where a `--sources` entry or a sources jar was read from, so a
-	/// /// diagnostic about a unit under it names that unit relative to the root:
-	/// /// `src/java2rust/RustCalls.java` for a source directory, `picocli-4.7.7-sources.jar/picocli/CommandLine.java`
-	/// /// for a jar entry — the jar's own file name is what identifies the dependency, the
-	/// /// repository layout above it is not information.
-	pub fn source_root(&self, root: &java::nio::file::Path) {
-		self.roots.add(root);
-	}
-
-	/// /// `file` as a diagnostic prints it: the subpath under the longest registered root
-	/// /// that contains it — prefixed with that root's own file name when the root is a jar
-	/// /// entry, since the entry alone would not say which dependency it came from — or the
-	/// /// path unchanged when no root matches (a unit parsed from a string, for one).
-	pub fn display(&self, file: &java::nio::file::Path) -> java::lang::String {
-		let path: String = file.toString();
-		let mut sub: String = null;
-		let mut prefix: String = null;
-		let mut jar: String = "";
-		for root in self.roots {
-			let root_path: String = root.toString();
-			if !path.startsWith(root_path + "/") || (prefix != null && root_path.length() <= prefix.length()) {
-				continue;
-			}
-			prefix = root_path;
-			sub = path.substring(root_path.length() + 1);
-			let name: String = root.getFileName().toString();
-			jar = if name.endsWith(".jar") { name + "/" } else { "" };
-		}
-		return if sub == null { path } else { jar + sub };
-	}
-
-	/// /// Prints the message to stderr the first time this message is seen; later
-	/// /// duplicates are recorded but not printed.
-	pub fn error(&self, message: &java::lang::String) {
-		let printed: String = crate::java2rust::diagnostics::Diagnostics::one_line(message);
-		if self.seen.add(printed) {
-			System::err.println(printed);
-		}
-	}
-
-	/// /// Prints the message to stderr on every call (no deduplication); the printed
-	/// /// line is stored once.
-	pub fn error_every_time(&self, message: &java::lang::String) {
-		self.seen.add(&crate::java2rust::diagnostics::Diagnostics::one_line(message));
-		System::err.println(&crate::java2rust::diagnostics::Diagnostics::one_line(message));
-	}
-
-	/// /// Records a diagnostic about a Java node together with where that node sits:
-	/// /// the unit's file, the node's line and column, and the declaration being printed.
-	/// /// javaparser's resolution failures only name what stayed unknown, which is not
-	/// /// enough to go back and read the source.
-	pub fn error(&self, message: &java::lang::String, at: &javaparser_core::com::github::javaparser::ast::node::Node) {
-		let r#where: String = self.locate(at);
-		if r#where.isEmpty() {
-			self.error(message);
-		}else {self.error(r#where + message);
-		}
-	}
 
 	/// /// Why a resolution attempt failed, named by kind. javaparser's own text puts
 	/// /// the decisive symbol at the end of the expression it failed in — where
@@ -115,13 +56,6 @@ impl Diagnostics {
 		return "%s: %s".formatted(&e.getClass().getSimpleName(), message);
 	}
 
-	/// /// The name's own last segment: after the package dots, before an identity hash.
-	fn kind(dump: &java::lang::String) -> java::lang::String {
-		let at: i32 = dump.lastIndexOf('@');
-		let dot: i32 = dump.lastIndexOf('.', at);
-		return dump.substring(dot + 1, if at < 0 { dump.length() } else { at });
-	}
-
 	/// /// An unsolved symbol is either a bare name the solver never heard of or a whole sentence
 	/// /// the solver wrote for itself (javaparser's symbol solver puts those in the same slot); say
 	/// /// which of the two it is, since the sentence already explains itself.
@@ -130,6 +64,52 @@ impl Diagnostics {
 			return "'%s' is unknown to the symbol solver: nothing of that name is in scope here".formatted(name);
 		}
 		return "the symbol solver gave up: " + name;
+	}
+
+	/// /// The name's own last segment: after the package dots, before an identity hash.
+	fn kind(dump: &java::lang::String) -> java::lang::String {
+		let at: i32 = dump.lastIndexOf('@');
+		let dot: i32 = dump.lastIndexOf('.', at);
+		return dump.substring(dot + 1, if at < 0 { dump.length() } else { at });
+	}
+
+	/// /// Registers where a `--sources` entry or a sources jar was read from, so a
+	/// /// diagnostic about a unit under it names that unit relative to the root:
+	/// /// `src/java2rust/RustCalls.java` for a source directory, `picocli-4.7.7-sources.jar/picocli/CommandLine.java`
+	/// /// for a jar entry — the jar's own file name is what identifies the dependency, the
+	/// /// repository layout above it is not information.
+	pub fn source_root(&self, root: &java::nio::file::Path) {
+		self.roots.add(root);
+	}
+
+	/// /// Prints the message to stderr on every call (no deduplication); the printed
+	/// /// line is stored once.
+	pub fn error_every_time(&self, message: &java::lang::String) {
+		self.seen.add(&crate::java2rust::diagnostics::Diagnostics::one_line(message));
+		System::err.println(&crate::java2rust::diagnostics::Diagnostics::one_line(message));
+	}
+
+	/// /// The printed form of a message: whitespace runs — including a dumped node's
+	/// /// newlines — collapse to single spaces, and anything past {@link MESSAGE_LIMIT}
+	/// /// is replaced by an ellipsis.
+	fn one_line(message: &java::lang::String) -> java::lang::String {
+		let line: String = message.strip().replaceAll("\\s+", " ");
+		if line.length() <= crate::java2rust::diagnostics::Diagnostics::MESSAGE_LIMIT {
+			return line;
+		}
+		return line.substring(0, crate::java2rust::diagnostics::Diagnostics::MESSAGE_LIMIT) + "…";
+	}
+
+	/// /// Records a diagnostic about a Java node together with where that node sits:
+	/// /// the unit's file, the node's line and column, and the declaration being printed.
+	/// /// javaparser's resolution failures only name what stayed unknown, which is not
+	/// /// enough to go back and read the source.
+	pub fn error(&self, message: &java::lang::String, at: &javaparser_core::com::github::javaparser::ast::node::Node) {
+		let r#where: String = self.locate(at);
+		if r#where.isEmpty() {
+			self.error(message);
+		}else {self.error(r#where + message);
+		}
 	}
 
 	/// /// Where a node is, as `<file>:<line>:<col> in <Type>#<member>`; empty when
@@ -163,6 +143,37 @@ impl Diagnostics {
 		}
 		sb.append(": ");
 		return sb.toString();
+	}
+
+	/// /// Prints the message to stderr the first time this message is seen; later
+	/// /// duplicates are recorded but not printed.
+	pub fn error(&self, message: &java::lang::String) {
+		let printed: String = crate::java2rust::diagnostics::Diagnostics::one_line(message);
+		if self.seen.add(printed) {
+			System::err.println(printed);
+		}
+	}
+
+	/// /// `file` as a diagnostic prints it: the subpath under the longest registered root
+	/// /// that contains it — prefixed with that root's own file name when the root is a jar
+	/// /// entry, since the entry alone would not say which dependency it came from — or the
+	/// /// path unchanged when no root matches (a unit parsed from a string, for one).
+	pub fn display(&self, file: &java::nio::file::Path) -> java::lang::String {
+		let path: String = file.toString();
+		let mut sub: String = null;
+		let mut prefix: String = null;
+		let mut jar: String = "";
+		for root in self.roots {
+			let root_path: String = root.toString();
+			if !path.startsWith(root_path + "/") || (prefix != null && root_path.length() <= prefix.length()) {
+				continue;
+			}
+			prefix = root_path;
+			sub = path.substring(root_path.length() + 1);
+			let name: String = root.getFileName().toString();
+			jar = if name.endsWith(".jar") { name + "/" } else { "" };
+		}
+		return if sub == null { path } else { jar + sub };
 	}
 
 	/// /// The declaration a node sits in, as `Type` for a field or type body and
@@ -213,17 +224,6 @@ impl Diagnostics {
 		}
 		return sb.toString();
 	}
-
-	/// /// The printed form of a message: whitespace runs — including a dumped node's
-	/// /// newlines — collapse to single spaces, and anything past {@link MESSAGE_LIMIT}
-	/// /// is replaced by an ellipsis.
-	fn one_line(message: &java::lang::String) -> java::lang::String {
-		let line: String = message.strip().replaceAll("\\s+", " ");
-		if line.length() <= crate::java2rust::diagnostics::Diagnostics::MESSAGE_LIMIT {
-			return line;
-		}
-		return line.substring(0, crate::java2rust::diagnostics::Diagnostics::MESSAGE_LIMIT) + "…";
-	}
 }
 
-static SOLVER_NAME_DUMP: java::util::regex::Pattern = Pattern::compile("[a-z0-9$]+(\\.[a-zA-Z0-9$]+)+(\\@[0-9a-f]+)?");
+static SOLVER_NAME_DUMP: java::util::regex::Pattern = Pattern::compile("[a-z0-9$]+(\\.[a-zA-Z0-9$]+)+(@[0-9a-f]+)?");

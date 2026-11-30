@@ -93,15 +93,15 @@ impl RustJar {
 		self.main.analyze_types(transpiler);
 	}
 
-	pub fn generate(&self, path: &java::nio::file::Path) /* thrown(java.io.IOException) */ {
+	pub fn generate(&self, path: &java::nio::file::Path) /* thrown(java.io.IOException | java.lang.IllegalStateException) */ {
 		let r#crate: Path = path.resolve(self.name);
 		let src: Path = r#crate.resolve("src");
 		Files::createDirectories(src);
 		if !self.lib.is_empty() {
-			self.lib.generate(src);
+			self.lib.generate(src)?;
 		}
 		if !self.main.is_empty() {
-			self.main.generate(src);
+			self.main.generate(src)?;
 		}
 		//TODO: version, metadata, dependencies, etc.
 		Files::writeString(&r#crate.resolve("Cargo.toml"), &self.cargo());

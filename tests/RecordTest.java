@@ -35,13 +35,13 @@ public class RecordTest {
 				x: i32,
 				label: java::lang::String,
 			}
-
+			
 			impl Point {
 				fn describe(&self) -> java::lang::String {
 					return self.label + ":" + self.x;
 				}
 			}
-
+			
 			#[derive(Debug, Hash, Eq, PartialEq)]
 			struct Box {
 				data: &[i32],
@@ -72,20 +72,20 @@ public class RecordTest {
 					a: i32,
 					b: java::lang::String,
 				}
-
+				
 				impl P {
 					pub fn is_big(&self) -> bool {
 						return self.a > 10;
 					}
-
+				
 					pub fn equals(&self, o: &java::lang::Object) -> bool {
 						return true;
 					}
-
+				
 					pub fn hash_code(&self) -> i32 {
 						return 1;
 					}
-
+				
 					pub fn to_string(&self) -> java::lang::String {
 						return "P";
 					}
@@ -110,20 +110,21 @@ public class RecordTest {
 				pub trait Big {
 					fn big(&self) -> bool;
 				}
-
+				
 				#[derive(Debug, Hash, Eq, PartialEq)]
 				pub struct P2 {
 					a: i32,
 				}
-
+				
 				impl P2 {
 					pub fn big(&self) -> bool {
 						return self.a > 10;
 					}
 				}
-
+				
 				impl crate::Big for P2 {}""");
 	}
+
 	// A record may implement several interfaces; the blocks print in javaparser's
 	// declaration order, and each is named the way the same-crate rule names a class's trait:
 	// bare for a package-private one, crate-rooted for a pub one.
@@ -138,28 +139,29 @@ public class RecordTest {
 			""";
 		String expected = """
 			trait Small {}
-
+			
 			pub trait Big {
 				fn big(&self) -> bool;
 			}
-
+			
 			#[derive(Debug, Hash, Eq, PartialEq)]
 			pub struct Q {
 				a: i32,
 			}
-
+			
 			impl Q {
 				pub fn big(&self) -> bool {
 					return self.a > 10;
 				}
 			}
-
+			
 			impl Small for Q {}
-
+			
 			impl crate::Big for Q {}
 			""";
 		Java2Rust.assertConversion(java, expected);
 	}
+
 	// A record is a type like any other: declaring it must register it, or every
 	// field, parameter and return of its type prints as an unknown-type placeholder while
 	// the struct itself renders fine.
@@ -167,7 +169,7 @@ public class RecordTest {
 	public void canPrintARecordUsedInSignatures() {
 		String java = """
 			record Snippet(String text, int line) {}
-
+			
 			class Other {
 				Snippet snippet;
 				void m(Snippet s) {
@@ -181,11 +183,11 @@ public class RecordTest {
 				text: java::lang::String,
 				line: i32,
 			}
-
+			
 			struct Other {
 				snippet: crate::Snippet,
 			}
-
+			
 			impl Other {
 				fn m(&mut self, s: &crate::Snippet) {
 					self.snippet = s;
@@ -211,7 +213,7 @@ public class RecordTest {
 				struct TestParser {
 					r#where: crate::Where,
 				}
-
+				
 				#[derive(Debug, Hash, Eq, PartialEq)]
 				pub struct Where {
 					file: java::lang::String,
@@ -222,32 +224,32 @@ public class RecordTest {
 	@Test
 	public void canConvertRecordCustomMethodsToRust() {
 		String java = """
-		public record P(int a) {
-			@Override public boolean equals(Object o) { return true; }
-			@Override public int hashCode() { return a; }
-			@Override public String toString() { return String.valueOf(a); }
-		}
-		""";
+			public record P(int a) {
+				@Override public boolean equals(Object o) { return true; }
+				@Override public int hashCode() { return a; }
+				@Override public String toString() { return String.valueOf(a); }
+			}
+			""";
 		String expected = """
-		#[derive(Debug, Hash, Eq, PartialEq)]
-		pub struct P {
-			a: i32,
-		}
-
-		impl P {
-			pub fn equals(&self, o: &java::lang::Object) -> bool {
-				return true;
+			#[derive(Debug, Hash, Eq, PartialEq)]
+			pub struct P {
+				a: i32,
 			}
-
-			pub fn hash_code(&self) -> i32 {
-				return self.a;
+			
+			impl P {
+				pub fn equals(&self, o: &java::lang::Object) -> bool {
+					return true;
+				}
+			
+				pub fn hash_code(&self) -> i32 {
+					return self.a;
+				}
+			
+				pub fn to_string(&self) -> java::lang::String {
+					return String::valueOf(self.a);
+				}
 			}
-
-			pub fn to_string(&self) -> java::lang::String {
-				return String::valueOf(self.a);
-			}
-		}
-		""";
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -256,28 +258,28 @@ public class RecordTest {
 	@Test
 	public void canPrintARecordsBodyStaticsToRust() {
 		String java = """
-		public record P(int a) {
-			public static final int LIMIT = 7;
-			static int s = 2;
-			public int seven() { return 7; }
-		}
-		""";
-		String expected = """
-		#[derive(Debug, Hash, Eq, PartialEq)]
-		pub struct P {
-			a: i32,
-		}
-
-		impl P {
-			pub const LIMIT: i32 = 7;
-
-			pub fn seven(&self) -> i32 {
-				return 7;
+			public record P(int a) {
+				public static final int LIMIT = 7;
+				static int s = 2;
+				public int seven() { return 7; }
 			}
-		}
-
-		static s: i32 = 2;
-		""";
+			""";
+		String expected = """
+			#[derive(Debug, Hash, Eq, PartialEq)]
+			pub struct P {
+				a: i32,
+			}
+			
+			impl P {
+				pub const LIMIT: i32 = 7;
+			
+				pub fn seven(&self) -> i32 {
+					return 7;
+				}
+			}
+			
+			static s: i32 = 2;
+			""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

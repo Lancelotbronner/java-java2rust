@@ -27,10 +27,9 @@ public class BaseFieldInfo extends FieldInfo {
 	/// — and an inherited member reached through `self.base` lives on it exactly as a JDK
 	/// parameter type does (cf. {@link TypeMapper}).
 	BaseFieldInfo(String qualifiedName) {
-		super(
-			new VariableDeclarator(
-				new ClassOrInterfaceType(qualifiedName.substring(qualifiedName.lastIndexOf('.') + 1)),
-				"base"));
+		super(new VariableDeclarator(
+			new ClassOrInterfaceType(qualifiedName.substring(qualifiedName.lastIndexOf('.') + 1)),
+			"base"));
 		this.superclass = null;
 		this.assumed = qualifiedName.replace(".", "::");
 	}

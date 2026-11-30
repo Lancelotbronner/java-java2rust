@@ -14,7 +14,7 @@ public class LambdaTest {
 		// D1: resolvable types print as bare simple names (java::lang::Runnable → Runnable)
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn process(&self) {
 					let r: Runnable = || System::out.println("hello");
@@ -36,7 +36,7 @@ public class LambdaTest {
 		// D1: resolvable types print as bare simple names; wrappers unbox (Integer → i32)
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn process(&self) {
 					let f: Function = |x| x * 2;
@@ -57,7 +57,7 @@ public class LambdaTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn process(&self) {
 					let r: Runnable = || System::out.println("hello");
@@ -90,7 +90,7 @@ public class LambdaTest {
 					b: java::util::function::BiFunction,
 					conv: crate::Converter,
 				}
-
+				
 				trait Converter {
 					fn convert(&self, x: i32) -> java::lang::String;
 				}""");
@@ -110,18 +110,18 @@ public class LambdaTest {
 					static void n() {}
 				}
 				""", """
-					pub struct A {
-						r1: java::lang::Runnable,
-						r2: java::lang::Runnable,
-						s: java::util::function::Supplier,
-					}
-
-					impl A {
-						fn m(&self) {}
-
-						fn n() {}
-					}
-					""");
+				pub struct A {
+					r1: java::lang::Runnable,
+					r2: java::lang::Runnable,
+					s: java::util::function::Supplier,
+				}
+				
+				impl A {
+					fn m(&self) {}
+				
+					fn n() {}
+				}
+				""");
 	}
 
 	@Test
@@ -143,7 +143,7 @@ public class LambdaTest {
 				pub struct A {
 					x: i32,
 				}
-
+				
 				impl A {
 					fn m(&mut self) -> i32 {
 						let s: Supplier = || {

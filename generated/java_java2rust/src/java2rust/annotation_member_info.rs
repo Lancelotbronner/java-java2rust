@@ -29,11 +29,10 @@ impl crate::java2rust::function_info::FunctionInfo for AnnotationMemberInfo {
 		self.thrown(transpiler);
 		self.render(transpiler);
 	}
-	fn is_static(&self) -> bool { false }
 	/// /// Analyzes the type and value parameters (no-op when absent).
 	fn prepare(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
-	/// /// Adds the exceptions declared on the declaration.
-	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
+	fn thrown(&self) -> java::util::Set { self.base.thrown }
+	fn thrown(&self) -> java::util::Set { self.base.thrown }
 	fn render(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		let r0 = 'try0: {
 			self.base.return_type = if self.java.get_type().is_void_type() { "" } else { " -> %s".formatted(&transpiler.typeMapper.describe(&self.java.get_type())) };
@@ -52,11 +51,14 @@ impl crate::java2rust::function_info::FunctionInfo for AnnotationMemberInfo {
 			transpiler.diagnostics.error("An annotation member's default value: Rust traits have no default, so it is dropped", self.java);
 		}
 	}
+	/// /// Whether this member is static, which decides how an unqualified call inside
+	/// /// it finds its receiver (a static member through its declaring type, an instance one
+	/// /// through `self`). Constructors are never static; methods and initializer blocks ask
+	/// /// their declaration.
+	fn is_static(&self) -> bool { false }
 	fn item(&self) -> crate::java2rust::rust_item::RustItem { self.base.item }
 	fn params(&self) -> crate::java2rust::rust_params::RustParams { self.base.params }
 	fn calls(&self) -> crate::java2rust::rust_calls::RustCalls { self.base.calls }
-	/// /// Adds the exceptions declared on the declaration.
-	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
 }
 
 impl crate::java2rust::annotation_member_info::AnnotationMemberInfo for AnnotationMemberInfo {

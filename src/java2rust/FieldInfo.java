@@ -37,13 +37,22 @@ public class FieldInfo {
 				// An array field is declared `&[T]`, so its value in the constructor's struct
 				// literal prints as a reference (cf. RustVisitor's `sliceSite`). The type is read
 				// locally: a constructor renders its literal before the fields are analyzed.
-				final String type = rustType != null ? rustType : transpiler.typeMapper.describe(java.getType());
+				final String type = rustType != null ? rustType : transpiler.typeMapper.describe(
+					java.getType());
 				rustInitializer = transpiler.describe(initializer, type.startsWith("&["));
 			}
 			return rustInitializer;
 		}
 		String type = rustType != null ? rustType : transpiler.typeMapper.describe(java.getType());
 		return javaDefault(type);
+	}
+
+	/// D3: a call initializer (a factory call like `java.util.List.of("a")` or an object
+	/// creation) has no printable Rust form, so {@link defaultValue} falls back to Java's
+	/// own default; a lambda/method-reference/literal initializer prints there (a
+	/// `Supplier` field fed `|| "x"` in the constructor's literal).
+	private static boolean isCallInitializer(@NotNull Expression e) {
+		return e.isMethodCallExpr() || e.isObjectCreationExpr();
 	}
 
 	/// Java's zero value for a field whose initializer cannot print.
@@ -53,14 +62,6 @@ public class FieldInfo {
 			case "i8", "i16", "u16", "i32", "i64", "f32", "f64" -> "0";
 			default -> "null";
 		};
-	}
-
-	/// D3: a call initializer (a factory call like `java.util.List.of("a")` or an object
-	/// creation) has no printable Rust form, so {@link defaultValue} falls back to Java's
-	/// own default; a lambda/method-reference/literal initializer prints there (a
-	/// `Supplier` field fed `|| "x"` in the constructor's literal).
-	private static boolean isCallInitializer(@NotNull Expression e) {
-		return e.isMethodCallExpr() || e.isObjectCreationExpr();
 	}
 
 	/// A struct field is only `name: type`: a Rust field cannot carry a default value

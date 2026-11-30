@@ -27,10 +27,10 @@ public final class RustPackage extends RustItem {
 	/// this module is spelled from another crate (cf. {@link RustImport}).
 	public final String absolute;
 	public final RustJar crate;
-	private String packageComment;
 	private final List<RustImport> imports = new ArrayList<>();
 	private final List<RustPackage> subpackages = new ArrayList<>();
 	private final List<RustItem> items = new ArrayList<>();
+	private String packageComment;
 
 	RustPackage(String name, RustPackage module, RustVisibility visibility, RustJar crate) {
 		super(name, module, visibility, null, null, null);
@@ -45,13 +45,38 @@ public final class RustPackage extends RustItem {
 		// disk keep the bare name, since `mod r#type;` reads `type.rs`. The `crate` root
 		// is a path qualifier, not an identifier, so it never escapes.
 		List<String> rooted = ancestors().map(RustPackage::use).toList().reversed();
-		List<String> printed = rooted.stream().map(s -> s.equals("crate") ? s : Java2Rust.escapeKeyword(s)).toList();
+		List<String> printed = rooted.stream()
+			.map(s -> s.equals("crate") ? s : Java2Rust.escapeKeyword(s))
+			.toList();
 		path = StringUtils.join(printed, "::");
 		List<String> foreign = printed.subList(1, printed.size());
 		String root = Java2Rust.escapeKeyword(crate.name);
-		absolute = foreign.isEmpty()
-			? root
-			: "%s::%s".formatted(root, StringUtils.join(foreign, "::"));
+		absolute = foreign.isEmpty() ? root : "%s::%s".formatted(
+			root,
+			StringUtils.join(foreign, "::"));
+	}
+
+	/// Returns a stream that iterates through parent modules starting at the current module.
+	public Stream<RustPackage> ancestorsWithoutTop() {
+		return Stream.iterate(this, Objects::nonNull, RustPackage::moduleIfNotTop);
+	}
+
+	public String use() {
+		if (module == null)
+			return "crate";
+		else
+			return name;
+	}
+
+	/// Returns a stream that iterates through parent modules starting at the current module.
+	public Stream<RustPackage> ancestors() {
+		return Stream.iterate(this, Objects::nonNull, m -> m.module);
+	}
+
+	private RustPackage moduleIfNotTop() {
+		if (module == null)
+			return null;
+		return module.module == null ? null : module;
 	}
 
 	public boolean isEmpty() {
@@ -74,9 +99,8 @@ public final class RustPackage extends RustItem {
 				javadoc = nested;
 		}
 		String inner = Java2Rust.renderInnerComment(javadoc);
-		String comment = direct != null && !direct.isJavadocComment()
-			? Java2Rust.renderComment(direct)
-			: "";
+		String comment = direct != null && !direct.isJavadocComment() ? Java2Rust.renderComment(
+			direct) : "";
 		StringBuilder sb = new StringBuilder();
 		if (!inner.isEmpty())
 			sb.append(inner);
@@ -87,29 +111,6 @@ public final class RustPackage extends RustItem {
 		}
 		if (!sb.isEmpty())
 			packageComment = sb.toString();
-	}
-
-	/// Returns a stream that iterates through parent modules starting at the current module.
-	public Stream<RustPackage> ancestors() {
-		return Stream.iterate(this, Objects::nonNull, m -> m.module);
-	}
-
-	private RustPackage moduleIfNotTop() {
-		if (module == null)
-			return null;
-		return module.module == null ? null : module;
-	}
-
-	/// Returns a stream that iterates through parent modules starting at the current module.
-	public Stream<RustPackage> ancestorsWithoutTop() {
-		return Stream.iterate(this, Objects::nonNull, RustPackage::moduleIfNotTop);
-	}
-
-	public String use() {
-		if (module == null)
-			return "crate";
-		else
-			return name;
 	}
 
 	public @Nullable RustPackage locate(@NonNull String path) {
@@ -146,28 +147,19 @@ public final class RustPackage extends RustItem {
 	/// Creates and returns a directory new submodule.
 	public RustPackage submodule(String name, RustVisibility visibility) {
 		String module = Java2Rust.moduleName(name);
-		Optional<RustPackage> existing = subpackages
-			.stream()
+		Optional<RustPackage> existing = subpackages.stream()
 			.filter(m -> Objects.equals(m.name, module))
 			.findFirst();
 		if (existing.isPresent())
 			return existing.get();
-		RustPackage mod = new RustPackage(
-			module,
-			this,
-			visibility,
-			crate);
+		RustPackage mod = new RustPackage(module, this, visibility, crate);
 		subpackages.add(mod);
 		return mod;
 	}
 
 	/// Creates and returns a local module.
 	public RustPackage mod(String name, RustVisibility visibility) {
-		RustPackage mod = new RustPackage(
-			Java2Rust.moduleName(name),
-			this,
-			visibility,
-			crate);
+		RustPackage mod = new RustPackage(Java2Rust.moduleName(name), this, visibility, crate);
 		items.add(mod);
 		return mod;
 	}
@@ -231,10 +223,7 @@ public final class RustPackage extends RustItem {
 	}
 
 	/// Declares and returns a new enum.
-	public RustItem enumeration(
-		EnumDeclaration java,
-		boolean semicolon
-	) {
+	public RustItem enumeration(EnumDeclaration java, boolean semicolon) {
 		//TODO: Ensure trait name is PascalCase
 		RustItem item = new RustItem(
 			java.getNameAsString(),
@@ -286,6 +275,36 @@ public final class RustPackage extends RustItem {
 		return path;
 	}
 
+	@Override
+	public String toString() {
+		StringBuilder sb = new StringBuilder();
+
+		if (packageComment != null)
+			sb.append(packageComment).append("\n\n");
+
+		if (!subpackages.isEmpty()) {
+			for (RustPackage submodule : subpackages)
+				sb.append("%smod %s;\n".formatted(
+					submodule.visibility,
+					Java2Rust.escapeKeyword(submodule.name)));
+		}
+
+		if (!imports.isEmpty()) {
+			for (RustImport imp : imports)
+				sb.append("%s\n".formatted(imp.toString(crate)));
+			sb.append("\n");
+		}
+
+		if (!items.isEmpty()) {
+			StringJoiner items = new StringJoiner("\n\n");
+			for (RustItem item : this.items)
+				items.add(item.toString());
+			sb.append(items);
+		}
+
+		return sb.toString();
+	}
+
 	public void generate(Path parent) {
 		Path dir;
 		Path file;
@@ -310,33 +329,5 @@ public final class RustPackage extends RustItem {
 
 		for (RustPackage mod : subpackages)
 			mod.generate(dir);
-	}
-
-	@Override
-	public String toString() {
-		StringBuilder sb = new StringBuilder();
-
-		if (packageComment != null)
-			sb.append(packageComment).append("\n\n");
-
-		if (!subpackages.isEmpty()) {
-			for (RustPackage submodule : subpackages)
-				sb.append("%smod %s;\n".formatted(submodule.visibility, Java2Rust.escapeKeyword(submodule.name)));
-		}
-
-		if (!imports.isEmpty()) {
-			for (RustImport imp : imports)
-				sb.append("%s\n".formatted(imp.toString(crate)));
-			sb.append("\n");
-		}
-
-		if (!items.isEmpty()) {
-			StringJoiner items = new StringJoiner("\n\n");
-			for (RustItem item : this.items)
-				items.add(item.toString());
-			sb.append(items);
-		}
-
-		return sb.toString();
 	}
 }

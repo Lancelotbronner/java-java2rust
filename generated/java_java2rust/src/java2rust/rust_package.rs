@@ -18,18 +18,18 @@ use java::util;
 use java::util::stream::Stream;
 
 pub trait RustPackage: crate::java2rust::rust_item::RustItem {
+	/// /// Returns a stream that iterates through parent modules starting at the current module.
+	fn ancestors_without_top(&self) -> java::util::stream::Stream;
+	fn r#use(&self) -> java::lang::String;
+	/// /// Returns a stream that iterates through parent modules starting at the current module.
+	fn ancestors(&self) -> java::util::stream::Stream;
+	fn module_if_not_top(&self) -> crate::java2rust::rust_package::RustPackage;
 	fn is_empty(&self) -> bool;
 	/// /// Stores the package-level comment(s): `direct` is attached to the
 	/// /// PackageDeclaration, `unit` to the CompilationUnit (a javadoc directly
 	/// /// above `package` ends up there). The javadoc renders as inner doc
 	/// /// comments (`///!`) first, then any direct non-javadoc comment.
 	fn set_package_comment(&mut self, direct: &javaparser_core::com::github::javaparser::ast::comments::comment::Comment, unit: &javaparser_core::com::github::javaparser::ast::comments::comment::Comment) /* thrown(java.lang.IllegalStateException) */;
-	/// /// Returns a stream that iterates through parent modules starting at the current module.
-	fn ancestors(&self) -> java::util::stream::Stream;
-	fn module_if_not_top(&self) -> crate::java2rust::rust_package::RustPackage;
-	/// /// Returns a stream that iterates through parent modules starting at the current module.
-	fn ancestors_without_top(&self) -> java::util::stream::Stream;
-	fn r#use(&self) -> java::lang::String;
 	fn locate(&self, path: &java::lang::String) -> crate::java2rust::rust_package::RustPackage;
 	fn delete(&self);
 	fn parent(&self) -> crate::java2rust::rust_package::RustPackage;
@@ -57,7 +57,7 @@ pub trait RustPackage: crate::java2rust::rust_item::RustItem {
 	fn enumeration(&self, java: &javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, semicolon: bool) -> crate::java2rust::rust_item::RustItem;
 	/// /// Declares and returns a new use.
 	fn r#use(&self, java: &javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> crate::java2rust::rust_import::RustImport;
-	fn generate(&self, parent: &java::nio::file::Path);
+	fn generate(&self, parent: &java::nio::file::Path) /* thrown(java.lang.IllegalStateException) */;
 }
 
 pub struct RustPackage {
@@ -66,10 +66,10 @@ pub struct RustPackage {
 	path: java::lang::String,
 	absolute: java::lang::String,
 	r#crate: crate::java2rust::rust_jar::RustJar,
-	package_comment: java::lang::String,
 	imports: java::util::List,
 	subpackages: java::util::List,
 	items: java::util::List,
+	package_comment: java::lang::String,
 }
 
 impl crate::java2rust::rust_item::RustItem for RustPackage {
@@ -96,7 +96,6 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 		}
 	}
 	fn id(&self) -> java::lang::String { self.path }
-	fn path(&self) -> java::lang::String { self.path }
 	/// /// D-PATH: this item’s path as it must be written from another crate: rooted at
 	/// /// the crate’s name instead of the `crate` root (see
 	/// /// {@link NameRegistry.nameOf}, which picks between {@link #path()} and this).
@@ -104,6 +103,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 	/// /// Path used in supertrait / `impl … for …` positions: `pub` items
 	/// /// print their crate path, other items print bare.
 	fn impl_path(&self) -> java::lang::String { if self.base.visibility == crate::java2rust::rust_visibility::PUB { self.path() } else { self.base.name } }
+	fn path(&self) -> java::lang::String { self.path }
 	fn name(&self) -> java::lang::String { self.base.name }
 	/// /// The field info for an instance field declarator, created (and stored
 	/// /// on the node) when the declarator is first visited.
@@ -226,6 +226,22 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 }
 
 impl crate::java2rust::rust_package::RustPackage for RustPackage {
+	/// /// Returns a stream that iterates through parent modules starting at the current module.
+	fn ancestors_without_top(&self) -> java::util::stream::Stream { Stream::iterate(self, Objects::nonNull, RustPackage::moduleIfNotTop) }
+	fn r#use(&self) -> java::lang::String {
+		if self.base.module == null {
+			return "crate";
+		}else {return self.base.name;
+		}
+	}
+	/// /// Returns a stream that iterates through parent modules starting at the current module.
+	fn ancestors(&self) -> java::util::stream::Stream { Stream::iterate(self, Objects::nonNull, |m| m::module) }
+	fn module_if_not_top(&self) -> crate::java2rust::rust_package::RustPackage {
+		if self.base.module == null {
+			unimplemented!();
+		}
+		return if self.base.module.module == null { null } else { self.base.module };
+	}
 	fn is_empty(&self) -> bool { self.items.isEmpty() && self.subpackages.isEmpty() }
 	/// /// Stores the package-level comment(s): `direct` is attached to the
 	/// /// PackageDeclaration, `unit` to the CompilationUnit (a javadoc directly
@@ -257,22 +273,6 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 		}
 		if !sb.isEmpty() {
 			self.package_comment = sb.toString();
-		}
-	}
-	/// /// Returns a stream that iterates through parent modules starting at the current module.
-	fn ancestors(&self) -> java::util::stream::Stream { Stream::iterate(self, Objects::nonNull, |m| m::module) }
-	fn module_if_not_top(&self) -> crate::java2rust::rust_package::RustPackage {
-		if self.base.module == null {
-			unimplemented!();
-		}
-		return if self.base.module.module == null { null } else { self.base.module };
-	}
-	/// /// Returns a stream that iterates through parent modules starting at the current module.
-	fn ancestors_without_top(&self) -> java::util::stream::Stream { Stream::iterate(self, Objects::nonNull, RustPackage::moduleIfNotTop) }
-	fn r#use(&self) -> java::lang::String {
-		if self.base.module == null {
-			return "crate";
-		}else {return self.base.name;
 		}
 	}
 	fn locate(&self, path: &java::lang::String) -> crate::java2rust::rust_package::RustPackage {
@@ -356,7 +356,7 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 		}else {return self.base.name;
 		}
 	}
-	fn generate(&self, parent: &java::nio::file::Path) {
+	fn generate(&self, parent: &java::nio::file::Path) /* thrown(java.lang.IllegalStateException) */ {
 		let mut dir: Path;
 		let mut file: Path;
 		if self.base.module == null {
@@ -371,7 +371,10 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 		}
 		let r0 = 'try0: {
 			Files::createDirectories(dir);
-			Files::writeString(file, &self.to_string());
+			Files::writeString(file, &match self.to_string() {
+				Err(e) => break 'try0 Err(e),
+				Ok(s) => s,
+			});
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -382,7 +385,9 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 			Ok(_) => (),
 		}
 		for r#mod in self.subpackages {
-			r#mod.generate(dir);
+			if let Err(e) = r#mod.generate(dir) {
+				return Err(e);
+			};
 		}
 	}
 }
@@ -395,10 +400,10 @@ impl RustPackage {
 			path: null,
 			absolute: null,
 			r#crate: null,
-			package_comment: null,
 			imports: null,
 			subpackages: null,
 			items: null,
+			package_comment: null,
 		};
 
 		self_.crate = r#crate;

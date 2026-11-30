@@ -15,6 +15,8 @@ import java.util.StringJoiner;
 /// nodes. Reads cached data only — never calls {@code transpiler.describe}.
 public final class RustRender {
 
+	private RustRender() {}
+
 	public static String render(RustItem item) {
 		if (item.java instanceof ClassOrInterfaceDeclaration d)
 			return d.isInterface() ? renderTrait(item) : renderClass(item);
@@ -29,6 +31,18 @@ public final class RustRender {
 		if (item.anon != null)
 			return renderAnon(item);
 		throw new IllegalStateException("No Java node for item %s".formatted(item.name));
+	}
+
+	private static String renderTrait(RustItem item) {
+		return renderTrait(
+			item.name,
+			item.visibility,
+			item.info.supertraits,
+			item.info.typeParams,
+			item.fields,
+			item.methods,
+			item.java.getComment().orElse(null),
+			false);
 	}
 
 	private static String renderClass(RustItem item) {
@@ -85,90 +99,6 @@ public final class RustRender {
 		return sb.toString();
 	}
 
-	/// The pre-rendered `impl … for … {}` blocks + problems, `""` when there
-	/// are none; the caller-appended prefix is folded in here.
-	private static String renderImpls(TypeInfo info) {
-		if (info.impls.isEmpty() && info.implProblems.isEmpty())
-			return "";
-		StringJoiner traits = new StringJoiner("\n\n");
-		for (String trait : info.impls)
-			traits.add(trait);
-		StringJoiner problems = new StringJoiner("\n", "/* ", " */");
-		problems.setEmptyValue("");
-		for (String problem : info.implProblems)
-			problems.add(problem);
-		return "\n\n" + traits + problems;
-	}
-
-	private static String renderTrait(RustItem item) {
-		return renderTrait(
-			item.name,
-			item.visibility,
-			item.info.supertraits,
-			item.info.typeParams,
-			item.fields,
-			item.methods,
-			item.java.getComment().orElse(null),
-			false);
-	}
-
-	/// Shared by interface items and the pre-rendered own-trait of classes
-	/// (which renders bodyless, without the class comment).
-	static String renderTrait(
-		String name,
-		RustVisibility visibility,
-		List<String> supertraits,
-		List<String> typeParams,
-		List<FieldInfo> fields,
-		List<? extends FunctionInfo> methods,
-		@Nullable Comment comment,
-		boolean classTrait
-	) {
-		StringBuilder sb = new StringBuilder();
-		// Class traits do not repeat the class comment.
-		if (!classTrait)
-			sb.append(commentPrefix(comment));
-		sb.append(visibility);
-		sb.append("trait ");
-		sb.append(name);
-		if (!supertraits.isEmpty())
-			sb.append(": ").append(String.join(", ", supertraits));
-
-		StringJoiner params = new StringJoiner(", ", "<", ">");
-		params.setEmptyValue("");
-		for (String param : typeParams)
-			params.add(param);
-		sb.append(params);
-
-		// D5: empty traits get braces (`trait X;` is a Rust parse error).
-		if (fields.isEmpty() && methods.isEmpty()) {
-			sb.append(" {}");
-			return sb.toString();
-		}
-		sb.append(" {\n");
-		for (FieldInfo field : fields) {
-			sb.append('\t');
-			sb.append(field);
-			sb.append(",\n");
-		}
-		boolean first = true;
-		for (FunctionInfo method : methods) {
-			// Blank line between methods: always for interfaces, never for
-			// class traits (their entries render bodyless).
-			if (!first && !classTrait)
-				sb.append('\n');
-			first = false;
-			String rendered = method instanceof MethodInfo rm
-				? (classTrait ? rm.toClassTraitMethod() : rm.toTraitMethod())
-				: method.toString();
-			sb.append('\t');
-			sb.append(rendered.replace("\n", "\n\t"));
-			sb.append('\n');
-		}
-		sb.append('}');
-		return sb.toString();
-	}
-
 	private static String renderEnum(RustItem item) {
 		TypeInfo info = item.info;
 		StringBuilder sb = new StringBuilder();
@@ -189,8 +119,8 @@ public final class RustRender {
 		// WS7: the impl block holds the enum's methods only when every one of
 		// them has a valid Rust form (public, non-abstract); otherwise the
 		// methods are omitted (see canConvertAbstractEnumImplementsToRust).
-		boolean emitMethods = !rustMethods.isEmpty()
-			&& rustMethods.stream().allMatch(m -> m.java.isPublic() && m.java.getBody().isPresent());
+		boolean emitMethods = !rustMethods.isEmpty() && rustMethods.stream()
+			.allMatch(m -> m.java.isPublic() && m.java.getBody().isPresent());
 		boolean hasArgs = info.constantArgs.stream().anyMatch(args -> !args.isEmpty());
 
 		List<String> implEntries = new ArrayList<>();
@@ -205,8 +135,7 @@ public final class RustRender {
 		// Trailing comma on the last constant when the Java declaration had a
 		// `;` and the Rust output represents everything after it (an impl
 		// block follows) or nothing does (no methods to omit).
-		boolean lastComma = info.semicolon
-			&& (emitMethods || (hasArgs && !item.fields.isEmpty()) || rustMethods.isEmpty());
+		boolean lastComma = info.semicolon && (emitMethods || (hasArgs && !item.fields.isEmpty()) || rustMethods.isEmpty());
 
 		sb.append(" {\n");
 		for (int i = 0; i < info.constants.size(); i++) {
@@ -224,23 +153,6 @@ public final class RustRender {
 			impl.add("\t" + RustItem.reindent(entry));
 		sb.append(impl);
 
-		return sb.toString();
-	}
-
-	/// WS7: constructor fields move out of the enum body into a match-based
-	/// accessor (`pub fn code(self) -> i32 { match self { … } }`).
-	private static String accessor(RustItem item, TypeInfo info, FieldInfo field, int index) {
-		StringBuilder sb = new StringBuilder();
-		sb.append("pub fn ").append(field.name).append("(self) -> ")
-			.append(field.rustType != null ? field.rustType : "/* Java */").append(" {\n");
-		sb.append("\tmatch self {\n");
-		for (int i = 0; i < info.constants.size(); i++) {
-			List<String> args = info.argValues.get(i);
-			String value = index < args.size() ? args.get(index) : "()";
-			sb.append("\t\t").append(item.name).append("::").append(info.constants.get(i))
-				.append(" => ").append(value).append(",\n");
-		}
-		sb.append("\t}\n}");
 		return sb.toString();
 	}
 
@@ -300,11 +212,65 @@ public final class RustRender {
 		StringBuilder sb = new StringBuilder("struct ").append(item.name).append(";\n");
 		if (item.methods.isEmpty())
 			return sb.toString();
-		StringJoiner impl = new StringJoiner(
-			"\n\n", "\nimpl %s {\n".formatted(item.name), "\n}");
+		StringJoiner impl = new StringJoiner("\n\n", "\nimpl %s {\n".formatted(item.name), "\n}");
 		for (FunctionInfo method : item.methods)
 			impl.add("\t" + RustItem.reindent(method.toString()));
 		sb.append(impl);
+		return sb.toString();
+	}
+
+	/// Shared by interface items and the pre-rendered own-trait of classes
+	/// (which renders bodyless, without the class comment).
+	static String renderTrait(
+		String name,
+		RustVisibility visibility,
+		List<String> supertraits,
+		List<String> typeParams,
+		List<FieldInfo> fields,
+		List<? extends FunctionInfo> methods,
+		@Nullable Comment comment,
+		boolean classTrait
+	) {
+		StringBuilder sb = new StringBuilder();
+		// Class traits do not repeat the class comment.
+		if (!classTrait)
+			sb.append(commentPrefix(comment));
+		sb.append(visibility);
+		sb.append("trait ");
+		sb.append(name);
+		if (!supertraits.isEmpty())
+			sb.append(": ").append(String.join(", ", supertraits));
+
+		StringJoiner params = new StringJoiner(", ", "<", ">");
+		params.setEmptyValue("");
+		for (String param : typeParams)
+			params.add(param);
+		sb.append(params);
+
+		// D5: empty traits get braces (`trait X;` is a Rust parse error).
+		if (fields.isEmpty() && methods.isEmpty()) {
+			sb.append(" {}");
+			return sb.toString();
+		}
+		sb.append(" {\n");
+		for (FieldInfo field : fields) {
+			sb.append('\t');
+			sb.append(field);
+			sb.append(",\n");
+		}
+		boolean first = true;
+		for (FunctionInfo method : methods) {
+			// Blank line between methods: always for interfaces, never for
+			// class traits (their entries render bodyless).
+			if (!first && !classTrait)
+				sb.append('\n');
+			first = false;
+			String rendered = method instanceof MethodInfo rm ? (classTrait ? rm.toClassTraitMethod() : rm.toTraitMethod()) : method.toString();
+			sb.append('\t');
+			sb.append(rendered.replace("\n", "\n\t"));
+			sb.append('\n');
+		}
+		sb.append('}');
 		return sb.toString();
 	}
 
@@ -313,5 +279,43 @@ public final class RustRender {
 		return rendered.isEmpty() ? "" : rendered + "\n";
 	}
 
-	private RustRender() {}
+	/// The pre-rendered `impl … for … {}` blocks + problems, `""` when there
+	/// are none; the caller-appended prefix is folded in here.
+	private static String renderImpls(TypeInfo info) {
+		if (info.impls.isEmpty() && info.implProblems.isEmpty())
+			return "";
+		StringJoiner traits = new StringJoiner("\n\n");
+		for (String trait : info.impls)
+			traits.add(trait);
+		StringJoiner problems = new StringJoiner("\n", "/* ", " */");
+		problems.setEmptyValue("");
+		for (String problem : info.implProblems)
+			problems.add(problem);
+		return "\n\n" + traits + problems;
+	}
+
+	/// WS7: constructor fields move out of the enum body into a match-based
+	/// accessor (`pub fn code(self) -> i32 { match self { … } }`).
+	private static String accessor(RustItem item, TypeInfo info, FieldInfo field, int index) {
+		StringBuilder sb = new StringBuilder();
+		sb.append("pub fn ")
+			.append(field.name)
+			.append("(self) -> ")
+			.append(field.rustType != null ? field.rustType : "/* Java */")
+			.append(" {\n");
+		sb.append("\tmatch self {\n");
+		for (int i = 0; i < info.constants.size(); i++) {
+			List<String> args = info.argValues.get(i);
+			String value = index < args.size() ? args.get(index) : "()";
+			sb.append("\t\t")
+				.append(item.name)
+				.append("::")
+				.append(info.constants.get(i))
+				.append(" => ")
+				.append(value)
+				.append(",\n");
+		}
+		sb.append("\t}\n}");
+		return sb.toString();
+	}
 }

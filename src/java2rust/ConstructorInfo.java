@@ -5,27 +5,24 @@ import com.github.javaparser.ast.body.ConstructorDeclaration;
 import com.github.javaparser.ast.body.RecordDeclaration;
 import com.github.javaparser.ast.stmt.BlockStmt;
 import com.github.javaparser.ast.stmt.ExplicitConstructorInvocationStmt;
+import com.github.javaparser.ast.stmt.Statement;
 import com.github.javaparser.ast.type.ReferenceType;
 import com.github.javaparser.resolution.declarations.ResolvedConstructorDeclaration;
 import com.github.javaparser.resolution.types.ResolvedType;
-import com.github.javaparser.ast.stmt.Statement;
-
 import org.jspecify.annotations.Nullable;
 
 import java.util.stream.Collectors;
 
 /// Info for a `ConstructorDeclaration`, stored on the node (see {@link RustData}).
 public class ConstructorInfo extends FunctionInfo {
-	public final ConstructorDeclaration java;
-	public final ResolvedConstructorDeclaration resolved;
-
 	/// The instance a constructor body builds, named `self_`. Rust has no `self` before
 	/// the value exists - `let mut self = …` is not even a binding (`error: `mut` must be
-	/// followed by a named binding`) - so the constructor creates a local from a struct
+    /// followed by a named binding`) - so the constructor creates a local from a struct
 	/// literal, mutates that, and finishes with it as the function's value. {@link RustVisitor}
 	/// prints this name wherever a member body would print `self`.
 	public static final String RECEIVER = "self_";
-
+	public final ConstructorDeclaration java;
+	public final ResolvedConstructorDeclaration resolved;
 	/// The `super(…)`/`this(…)` call {@link render} folded into the struct literal instead
 	/// of printing it as a body statement; {@link RustVisitor} recognizes it here so the
 	/// composed {@link BaseFieldInfo} half is built exactly once.
@@ -75,8 +72,7 @@ public class ConstructorInfo extends FunctionInfo {
 		if (binding != null)
 			body = assemble(body, binding);
 		if (!thrown.isEmpty()) {
-			String errorType = thrown
-				.stream()
+			String errorType = thrown.stream()
 				.map(ResolvedType::describe)
 				.sorted()
 				.collect(Collectors.joining(" | "));
@@ -97,6 +93,31 @@ public class ConstructorInfo extends FunctionInfo {
 		return item.java instanceof ClassOrInterfaceDeclaration d && !d.isInterface();
 	}
 
+	/// The value bound to {@link RECEIVER}: the sibling constructor a `this(…)` call
+	/// delegates to, or this item's struct literal - one entry per field from
+	/// {@link FieldInfo.defaultValue}, with the {@link BaseFieldInfo} entry taken from a
+	/// `super(…)` call instead of the implicit no-argument one Java supplies.
+	private String binding(JavaTranspiler transpiler) {
+		final ExplicitConstructorInvocationStmt inv = delegated();
+		if (inv == null)
+			return literal(transpiler, null);
+		// Described while {@link consumed} is still unset, so {@link RustVisitor} prints it
+		// as the plain `<class>::new(<args>)` call every other construction is.
+		final String printed = transpiler.describe(inv, this).trim();
+		final String call = printed.endsWith(";") ? printed.substring(
+			0,
+			printed.length() - 1) : printed;
+		if (!(call.contains("::new") && (inv.isThis() || composesBase())))
+			// Nothing to fold in: `outer.super(…)` printed a comment, a `super(…)` of a class
+			// with no composed half builds no field - the statement stays in the body.
+			return literal(transpiler, null);
+		consumed = inv;
+		if (inv.isThis())
+			// The sibling constructor already filled in every field, this half included.
+			return call;
+		return literal(transpiler, call);
+	}
+
 	/// The body with the value spliced in:
 	/// `{	let mut self_ = <binding>;	<statements>	self_	}` - the block keeps whatever
 	/// printed before its `{` (a comment), the statements mutate the local, and the trailing
@@ -109,35 +130,10 @@ public class ConstructorInfo extends FunctionInfo {
 			return block;
 		// The statements keep their own indentation; only the whitespace the block left
 		// before its `}` goes, so `self_` lands on the line after the last statement.
-		final String inner =
-			block.substring(open + 1, close).replaceAll("[ \\t\\r\\n]+$", "");
-		return block.substring(0, open + 1)
-			+ "\n\tlet mut " + RECEIVER + " = " + binding + ";"
-			+ (inner.isEmpty() ? "" : "\n" + inner)
-			+ "\n\t" + RECEIVER + "\n}";
-	}
-
-	/// The value bound to {@link RECEIVER}: the sibling constructor a `this(…)` call
-	/// delegates to, or this item's struct literal - one entry per field from
-	/// {@link FieldInfo.defaultValue}, with the {@link BaseFieldInfo} entry taken from a
-	/// `super(…)` call instead of the implicit no-argument one Java supplies.
-	private String binding(JavaTranspiler transpiler) {
-		final ExplicitConstructorInvocationStmt inv = delegated();
-		if (inv == null)
-			return literal(transpiler, null);
-		// Described while {@link consumed} is still unset, so {@link RustVisitor} prints it
-		// as the plain `<class>::new(<args>)` call every other construction is.
-		final String printed = transpiler.describe(inv, this).trim();
-		final String call = printed.endsWith(";") ? printed.substring(0, printed.length() - 1) : printed;
-		if (!(call.contains("::new") && (inv.isThis() || composesBase())))
-			// Nothing to fold in: `outer.super(…)` printed a comment, a `super(…)` of a class
-			// with no composed half builds no field - the statement stays in the body.
-			return literal(transpiler, null);
-		consumed = inv;
-		if (inv.isThis())
-			// The sibling constructor already filled in every field, this half included.
-			return call;
-		return literal(transpiler, call);
+		final String inner = block.substring(open + 1, close).replaceAll("[ \\t\\r\\n]+$", "");
+		return block.substring(
+			0,
+			open + 1) + "\n\tlet mut " + RECEIVER + " = " + binding + ";" + (inner.isEmpty() ? "" : "\n" + inner) + "\n\t" + RECEIVER + "\n}";
 	}
 
 	/// The delegation call that starts this constructor's body, if any - Java allows only
@@ -150,12 +146,6 @@ public class ConstructorInfo extends FunctionInfo {
 		return first instanceof ExplicitConstructorInvocationStmt inv ? inv : null;
 	}
 
-	/// Whether this class composes its superclass at all - only then does a `super(…)`
-	/// call have a field to land in.
-	private boolean composesBase() {
-		return item.fields.stream().anyMatch(field -> field instanceof BaseFieldInfo);
-	}
-
 	/// The struct literal of this item. A field the constructor never mentions still needs
 	/// an entry, hence {@link FieldInfo.defaultValue}; `call` replaces the `base` entry with
 	/// the superclass constructor Java would have called with these arguments. A unit struct
@@ -166,13 +156,17 @@ public class ConstructorInfo extends FunctionInfo {
 		final StringBuilder sb = new StringBuilder();
 		sb.append(item.name).append(" {\n");
 		for (FieldInfo field : item.fields) {
-			final String value =
-				call != null && field instanceof BaseFieldInfo
-					? call
-					: field.defaultValue(transpiler);
+			final String value = call != null && field instanceof BaseFieldInfo ? call : field.defaultValue(
+				transpiler);
 			sb.append("\t\t").append(field.name).append(": ").append(value).append(",\n");
 		}
 		sb.append("\t}");
 		return sb.toString();
+	}
+
+	/// Whether this class composes its superclass at all - only then does a `super(…)`
+	/// call have a field to land in.
+	private boolean composesBase() {
+		return item.fields.stream().anyMatch(field -> field instanceof BaseFieldInfo);
 	}
 }

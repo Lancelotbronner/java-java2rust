@@ -2,11 +2,7 @@ use javaparser_core::com::github::javaparser::ast::body::method_declaration::Met
 use javaparser_core::com::github::javaparser::ast::comments::comment::Comment;
 use javaparser_core::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr;
 use javaparser_core::com::github::javaparser::ast::expr::expression::Expression;
-use javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
-use javaparser_core::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
-use javaparser_core::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt;
-use javaparser_core::com::github::javaparser::ast::stmt::statement::Statement;
-use javaparser_core::com::github::javaparser::ast::stmt::yield_stmt::YieldStmt;
+use javaparser_core::com::github::javaparser::ast::stmt;
 use javaparser_core::com::github::javaparser::ast::r#type::reference_type::ReferenceType;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
@@ -22,22 +18,22 @@ pub trait MethodInfo: crate::java2rust::function_info::FunctionInfo {
 	/// /// the body for another struct, whose `self` reaches inherited fields through
 	/// /// `base`; null keeps the declaring class.
 	fn inline_body(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, target: &crate::java2rust::rust_item::RustItem) -> java::lang::String;
+	fn to_string(&self) -> java::lang::String;
 	fn comment_prefix(&self) -> java::lang::String;
 	fn attributes_prefix(&self) -> java::lang::String;
 	fn has_body(&self) -> bool;
-	fn to_string(&self) -> java::lang::String;
 	/// /// Renders this method as a trait method declaration (no `pub` visibility).
 	fn to_trait_method(&self) -> java::lang::String;
 	/// /// Renders this method as a class-trait entry: the body is dropped even
 	/// /// when present (implementations live in the impl-for blocks).
 	fn to_class_trait_method(&self) -> java::lang::String;
-	/// /// Renders this method as an impl-block entry: no `pub` visibility,
-	/// /// one-statement bodies inline, abstract methods get an empty body.
-	fn to_impl_method(&self) -> java::lang::String;
 	/// /// Renders this method as the impl-block entry of another struct: the body is
 	/// /// re-rendered with that struct as the owner of `self`, which is what routes an
 	/// /// inherited field through the struct’s `base` chain.
 	fn to_impl_method(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, target: &crate::java2rust::rust_item::RustItem) -> java::lang::String;
+	/// /// Renders this method as an impl-block entry: no `pub` visibility,
+	/// /// one-statement bodies inline, abstract methods get an empty body.
+	fn to_impl_method(&self) -> java::lang::String;
 	/// /// The method’s body block rendered with `target` as the owner of `self`.
 	fn body_for(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, target: &crate::java2rust::rust_item::RustItem) -> java::lang::String;
 }
@@ -63,10 +59,14 @@ impl crate::java2rust::function_info::FunctionInfo for MethodInfo {
 		self.thrown(transpiler);
 		self.render(transpiler);
 	}
-	fn is_static(&self) -> bool { self.java.is_static() }
 	fn prepare(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		self.base.typarams.analyze(self.resolved, transpiler);
 		self.base.params.analyze(transpiler);
+	}
+	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+		for ty in self.java.get_thrown_exceptions() {
+			self.base.thrown.add(&ty.resolve());
+		}
 	}
 	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
 		for ty in self.java.get_thrown_exceptions() {
@@ -86,14 +86,10 @@ impl crate::java2rust::function_info::FunctionInfo for MethodInfo {
 			self.base.return_type = " /* thrown(%s) */%s".formatted(error_type, self.base.return_type);
 		}
 	}
+	fn is_static(&self) -> bool { self.java.is_static() }
 	fn item(&self) -> crate::java2rust::rust_item::RustItem { self.base.item }
 	fn params(&self) -> crate::java2rust::rust_params::RustParams { self.base.params }
 	fn calls(&self) -> crate::java2rust::rust_calls::RustCalls { self.base.calls }
-	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
-		for ty in self.java.get_thrown_exceptions() {
-			self.base.thrown.add(&ty.resolve());
-		}
-	}
 }
 
 impl crate::java2rust::method_info::MethodInfo for MethodInfo {
@@ -132,6 +128,7 @@ impl crate::java2rust::method_info::MethodInfo for MethodInfo {
 			}
 		}
 	}
+	fn to_string(&self) -> java::lang::String { self.comment_prefix() + self.attributes_prefix() + self.base.visibility + (if self.is_gen { "gen fn " } else { "fn " }) + self.base.name + self.base.typarams + self.base.params + self.base.return_type + (if self.has_body() { self.base.body } else { " {}" }) }
 	fn comment_prefix(&self) -> java::lang::String {
 		let sb: StringBuilder = StringBuilder::new();
 		for orphan in self.orphans {
@@ -154,22 +151,33 @@ impl crate::java2rust::method_info::MethodInfo for MethodInfo {
 		return sb.toString();
 	}
 	fn has_body(&self) -> bool { self.java.get_body().isPresent() }
-	fn to_string(&self) -> java::lang::String { self.comment_prefix() + self.attributes_prefix() + self.base.visibility + (if self.is_gen { "gen fn " } else { "fn " }) + self.base.name + self.base.typarams + self.base.params + self.base.return_type + (if self.has_body() { self.base.body } else { " {}" }) }
 	/// /// Renders this method as a trait method declaration (no `pub` visibility).
 	fn to_trait_method(&self) -> java::lang::String { self.comment_prefix() + "fn " + self.base.name + self.base.typarams + self.base.params + self.base.return_type + (if self.has_body() { self.base.body } else { ";" }) }
 	/// /// Renders this method as a class-trait entry: the body is dropped even
 	/// /// when present (implementations live in the impl-for blocks).
 	fn to_class_trait_method(&self) -> java::lang::String { self.comment_prefix() + "fn " + self.base.name + self.base.typarams + self.base.params + self.base.return_type + ";" }
-	/// /// Renders this method as an impl-block entry: no `pub` visibility,
-	/// /// one-statement bodies inline, abstract methods get an empty body.
-	fn to_impl_method(&self) -> java::lang::String {
-		let b: String = if self.inline != null { " { " + self.inline + " }" } else { (if self.has_body() { self.base.body } else { " {}" }) };
+	/// /// Renders this method as the impl-block entry of another struct: the body is
+	/// /// re-rendered with that struct as the owner of `self`, which is what routes an
+	/// /// inherited field through the struct’s `base` chain.
+	fn to_impl_method(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, target: &crate::java2rust::rust_item::RustItem) -> java::lang::String {
+		if target == null || target == self.base.item {
+			return self.to_impl_method();
+		}
+		let inlined: String = if self.has_body() { self.inline_body(transpiler, target) } else { null };
+		let block: String = if inlined != null { null } else { self.body_for(transpiler, target) };
+		let b: String = if inlined != null { " { " + inlined + " }" } else { (if block != null { block } else { " {}" }) };
 		return self.comment_prefix() + "fn " + self.base.name + self.base.typarams + self.base.params + self.base.return_type + b;
 	}
-	/// /// Renders this method as an impl-block entry: no `pub` visibility,
-	/// /// one-statement bodies inline, abstract methods get an empty body.
-	fn to_impl_method(&self) -> java::lang::String {
-		let b: String = if self.inline != null { " { " + self.inline + " }" } else { (if self.has_body() { self.base.body } else { " {}" }) };
+	/// /// Renders this method as the impl-block entry of another struct: the body is
+	/// /// re-rendered with that struct as the owner of `self`, which is what routes an
+	/// /// inherited field through the struct’s `base` chain.
+	fn to_impl_method(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, target: &crate::java2rust::rust_item::RustItem) -> java::lang::String {
+		if target == null || target == self.base.item {
+			return self.to_impl_method();
+		}
+		let inlined: String = if self.has_body() { self.inline_body(transpiler, target) } else { null };
+		let block: String = if inlined != null { null } else { self.body_for(transpiler, target) };
+		let b: String = if inlined != null { " { " + inlined + " }" } else { (if block != null { block } else { " {}" }) };
 		return self.comment_prefix() + "fn " + self.base.name + self.base.typarams + self.base.params + self.base.return_type + b;
 	}
 	/// /// The method’s body block rendered with `target` as the owner of `self`.
@@ -182,7 +190,7 @@ impl crate::java2rust::method_info::MethodInfo for MethodInfo {
 		v.method = self;
 		v.item = target;
 		block.accept(v, null);
-		return " " + v.to_string();
+		return " " + v;
 	}
 }
 

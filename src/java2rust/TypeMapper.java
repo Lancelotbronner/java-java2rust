@@ -23,8 +23,9 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 				return describe(ty);
 		} catch (Throwable e) {
 			diagnostics.error(
-				"Couldn't describe type '%s': %s".formatted(type, Diagnostics.reason(e)),
-				type);
+				"Couldn't describe type '%s': %s".formatted(
+					type,
+					Diagnostics.reason(e)), type);
 		}
 		// javaparser's own resolution text — one sentence per type, sometimes a whole node
 		// dump — has no home in a Rust signature: the report above carries it, the program
@@ -77,14 +78,12 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 		try {
 			ResolvedType ty = type.resolve();
 			if (ty.isReferenceType()) {
-				ResolvedReferenceTypeDeclaration decl = ty
-					.asReferenceType()
+				ResolvedReferenceTypeDeclaration decl = ty.asReferenceType()
 					.getTypeDeclaration()
 					.orElse(null);
 				if (decl instanceof ResolvedInterfaceDeclaration iface) {
 					// Abstract = declared, not static, not default.
-					long abstracts = iface
-						.getDeclaredMethods()
+					long abstracts = iface.getDeclaredMethods()
 						.stream()
 						.filter(m -> !m.isStatic() && !m.isDefaultMethod())
 						.count();
@@ -93,8 +92,8 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 			}
 		} catch (Throwable t) {
 			diagnostics.error(
-				"Cannot tell whether this type has a single abstract method: %s".formatted(Diagnostics.reason(t)),
-				type);
+				"Cannot tell whether this type has a single abstract method: %s".formatted(
+					Diagnostics.reason(t)), type);
 		}
 		return false;
 	}

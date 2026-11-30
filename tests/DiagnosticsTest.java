@@ -1,10 +1,3 @@
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipOutputStream;
-
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.resolution.MethodAmbiguityException;
@@ -13,8 +6,14 @@ import java2rust.Diagnostics;
 import java2rust.JavaTranspiler;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class DiagnosticsTest {
 
@@ -23,11 +22,10 @@ public class DiagnosticsTest {
 	@Test
 	public void diagnosticsArePersistedWithGeneratedSources() throws Exception {
 		ByteArrayOutputStream printed = new ByteArrayOutputStream();
-		String persisted =
-			logOf(
-				Files.createTempDirectory("j2r").resolve("diag_src"),
-				"package a;\npublic class A { UnknownType f; }\n",
-				printed);
+		String persisted = logOf(
+			Files.createTempDirectory("j2r").resolve("diag_src"),
+			"package a;\npublic class A { UnknownType f; }\n",
+			printed);
 		assertTrue(
 			persisted.contains("Couldn't describe type"),
 			"expected the unresolvable field type in " + persisted);
@@ -37,56 +35,16 @@ public class DiagnosticsTest {
 					persisted.contains(line),
 					"stderr output not persisted in stderr.log: " + line);
 	}
-	// {@link JavaTranspiler.locate} walks up the qualifier chain, so an import of a package this
-	// run never generated still matches a shallow package of the crate being printed: the use line
-	// has to stay a comment — its module path is not on disk — and stderr has to name the package
-	// that is missing.
-	@Test
-	public void useOfAPackageThisRunNeverGeneratedIsReported() throws Exception {
-		Path source = Files.createTempDirectory("j2r").resolve("use_src");
-		String log =
-			logOf(
-				source,
-				"package a;\n\nimport a.bogus.C;\n\npublic class A { }\n",
-				new ByteArrayOutputStream());
-		assertTrue(
-			log.contains("no package a.bogus in this run"),
-			"expected the missing package in " + log);
-		String printed =
-			Files.readString(source.resolve("out/use_src/src/a/a.rs"));
-		assertTrue(
-			printed.contains("// use a::bogus::C;  // no such package in this run"),
-			"expected the use line to stay a comment");
-	}
-	// A static initializer block has no Rust equivalent: the run has to say so on stderr
-	// rather than stay silent about the writes it cannot express, and the translated body
-	// has to stay a comment in the crate rather than print as live Java.
-	@Test
-	public void anInitializerBlockIsReportedAndCommentedOut() throws Exception {
-		Path source = Files.createTempDirectory("j2r").resolve("init_src");
-		String log =
-			logOf(
-				source,
-				"package a;\npublic class A { static int f; static { f = 1; } }\n",
-				new ByteArrayOutputStream());
-		assertTrue(
-			log.contains("A static initializer block: Rust has no equivalent"),
-			"expected the initializer block in " + log);
-		String printed =
-			Files.readString(source.resolve("out/init_src/src/a/a.rs"));
-		assertTrue(
-			printed.contains("// init {  // Rust has no static initializer"),
-			"expected the initializer block to stay a comment in " + printed);
-	}
 
 	/// Writes `java` to `<source>/src/a/A.java` and runs the whole pipeline over
 	/// it, returning the log written into `stderr.log` beside the generated crates
 	/// in `<source>/out`; the run's stderr is captured into `printed` so a test
 	/// can compare the two.
 	private static String logOf(
-			final Path source,
-			final String java,
-			final ByteArrayOutputStream printed) throws Exception {
+		final Path source,
+		final String java,
+		final ByteArrayOutputStream printed
+	) throws Exception {
 		Files.createDirectories(source.resolve("src/a"));
 		Files.writeString(source.resolve("src/a/A.java"), java);
 		Path output = source.resolve("out");
@@ -107,6 +65,45 @@ public class DiagnosticsTest {
 			System.setErr(original);
 		}
 		return Files.readString(output.resolve(Diagnostics.LOG_FILE));
+	}
+
+	// {@link JavaTranspiler.locate} walks up the qualifier chain, so an import of a package this
+	// run never generated still matches a shallow package of the crate being printed: the use line
+	// has to stay a comment — its module path is not on disk — and stderr has to name the package
+	// that is missing.
+	@Test
+	public void useOfAPackageThisRunNeverGeneratedIsReported() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("use_src");
+		String log = logOf(
+			source,
+			"package a;\n\nimport a.bogus.C;\n\npublic class A { }\n",
+			new ByteArrayOutputStream());
+		assertTrue(
+			log.contains("no package a.bogus in this run"),
+			"expected the missing package in " + log);
+		String printed = Files.readString(source.resolve("out/use_src/src/a/a.rs"));
+		assertTrue(
+			printed.contains("// use a::bogus::C;  // no such package in this run"),
+			"expected the use line to stay a comment");
+	}
+
+	// A static initializer block has no Rust equivalent: the run has to say so on stderr
+	// rather than stay silent about the writes it cannot express, and the translated body
+	// has to stay a comment in the crate rather than print as live Java.
+	@Test
+	public void anInitializerBlockIsReportedAndCommentedOut() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("init_src");
+		String log = logOf(
+			source,
+			"package a;\npublic class A { static int f; static { f = 1; } }\n",
+			new ByteArrayOutputStream());
+		assertTrue(
+			log.contains("A static initializer block: Rust has no equivalent"),
+			"expected the initializer block in " + log);
+		String printed = Files.readString(source.resolve("out/init_src/src/a/a.rs"));
+		assertTrue(
+			printed.contains("// init {  // Rust has no static initializer"),
+			"expected the initializer block to stay a comment in " + printed);
 	}
 
 	// javaparser's resolution exceptions embed whole node dumps, so one diagnostic
@@ -134,7 +131,8 @@ public class DiagnosticsTest {
 	@Test
 	public void diagnosticsCollapseDumpVariants() {
 		Diagnostics diagnostics = new Diagnostics();
-		String head = "Ambiguous method call: cannot find a most applicable method: " + "a".repeat(Diagnostics.MESSAGE_LIMIT);
+		String head = "Ambiguous method call: cannot find a most applicable method: " + "a".repeat(
+			Diagnostics.MESSAGE_LIMIT);
 		diagnostics.errorEveryTime(head + "first tail");
 		diagnostics.errorEveryTime(head + "second tail");
 		assertEquals(1, diagnostics.log().split("\n").length);
@@ -158,14 +156,14 @@ public class DiagnosticsTest {
 			entries.putNextEntry(new ZipEntry("a/A.java"));
 			entries.write(java.getBytes());
 		}
-	
+
 		JavaTranspiler transpiler = new JavaTranspiler();
 		ParserConfiguration config = new ParserConfiguration();
 		config.setLanguageLevel(ParserConfiguration.LanguageLevel.JAVA_25);
 		config.setSymbolResolver(transpiler.solver);
 		StaticJavaParser.setConfiguration(config);
 		transpiler.addSourceZip("probe:probe:1.0", "probe", zip);
-	
+
 		Path output = dir.resolve("out");
 		PrintStream original = System.err;
 		try {
@@ -176,15 +174,16 @@ public class DiagnosticsTest {
 		} finally {
 			System.setErr(original);
 		}
-	
+
 		String log = Files.readString(output.resolve(Diagnostics.LOG_FILE));
 		assertTrue(
 			log.contains("probe-1.0-sources.jar/a/A.java:4:13 in A#m: "),
 			"expected the jar entry named by its own file in " + log);
-		assertTrue(
-			!log.contains(dir.toString()),
+		assertFalse(
+			log.contains(dir.toString()),
 			"expected the repository directory itself not to be printed in " + log);
 	}
+
 	// One unit can match two roots — a sources jar sitting inside a `--sources`
 	// directory — and the longer match must win: the jar's name is what identifies
 	// the dependency, so the entry may not be printed against the directory that merely
@@ -195,12 +194,11 @@ public class DiagnosticsTest {
 		Path zip = dir.resolve("probe-1.0-sources.jar");
 		String java = """
 			package a;
-
+			
 			public class A {
 				void m() { missingCall(); }
 			}
-			"""
-			;
+			""";
 		try (ZipOutputStream entries = new ZipOutputStream(Files.newOutputStream(zip))) {
 			entries.putNextEntry(new ZipEntry("a/A.java"));
 			entries.write(java.getBytes());
@@ -235,6 +233,7 @@ public class DiagnosticsTest {
 			log.contains("src/a/B.java:4:13 in B#m: "),
 			"expected the plain unit against its sources directory in " + log);
 	}
+
 	// A diagnostic about a printed construct says where it came from: the unit's
 	// path, the node's line and column, and the declaration being printed, so it
 	// can be read against the source rather than against the visitor that caught
@@ -246,7 +245,7 @@ public class DiagnosticsTest {
 		Path source = Files.createTempDirectory("j2r").resolve("pos_src");
 		String java = """
 			package a;
-
+			
 			public class A {
 				UnknownType f;
 				void m() { missingCall(); }
@@ -260,8 +259,8 @@ public class DiagnosticsTest {
 		assertTrue(
 			log.contains("src/a/A.java:5:13 in A#m: "),
 			"expected the unresolved call's position and enclosing method in " + log);
-		assertTrue(
-			!log.contains(source.toString()),
+		assertFalse(
+			log.contains(source.toString()),
 			"expected the sources directory itself not to be printed in " + log);
 	}
 
@@ -275,19 +274,20 @@ public class DiagnosticsTest {
 		Path source = Files.createTempDirectory("j2r").resolve("static_src");
 		String java = """
 			package a;
-
+			
 			public class A {
 				static Map<String, Missing> m = null;
 			}
-			"""
-		;
+			""";
 		String log = logOf(source, java, new ByteArrayOutputStream());
 
 		assertTrue(
-			log.contains("src/a/A.java:4:30 in A: Cannot resolve the declared type of this static field"),
+			log.contains(
+				"src/a/A.java:4:30 in A: Cannot resolve the declared type of this static field"),
 			"expected the static field and its failed type in " + log);
-		long generated =
-			Files.walk(source.resolve("out")).filter((Path entry) -> entry.toString().endsWith("/a/a.rs")).count();
+		long generated = Files.walk(source.resolve("out"))
+			.filter((Path entry) -> entry.toString().endsWith("/a/a.rs"))
+			.count();
 		assertEquals(1, (int) generated, "expected the unit to be generated: " + log);
 	}
 
@@ -300,13 +300,12 @@ public class DiagnosticsTest {
 	public void anUnresolvableCallIsReportedOnce() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("call_src");
 		String java = """
-			public class A {
-				void m() {
-					missingCall(1);
+				public class A {
+					void m() {
+						missingCall(1);
+					}
 				}
-			}
-		"""
-		;
+			""";
 		String log = logOf(source, java, new ByteArrayOutputStream());
 		int reported = 0;
 		for (String line : log.split("\n"))
@@ -325,18 +324,17 @@ public class DiagnosticsTest {
 		Path source = Files.createTempDirectory("j2r").resolve("ref_src");
 		String java = """
 			package a;
-
+			
 			public class A {
 				void m(String s) {
 					run(s::toString);
 				}
 				void run(Object r) { }
 			}
-			"""
-		;
+			""";
 		String log = logOf(source, java, new ByteArrayOutputStream());
-		assertTrue(
-			!log.contains("Cannot resolve this type"),
+		assertFalse(
+			log.contains("Cannot resolve this type"),
 			"expected no failed type for the method reference's qualifier: " + log);
 	}
 
@@ -350,7 +348,7 @@ public class DiagnosticsTest {
 		Path source = Files.createTempDirectory("j2r").resolve("pattern_src");
 		String java = """
 			package a;
-
+			
 			public class A {
 				void m(Object o) {
 					if (o instanceof String s) {
@@ -358,11 +356,10 @@ public class DiagnosticsTest {
 					}
 				}
 			}
-			"""
-		;
+			""";
 		String log = logOf(source, java, new ByteArrayOutputStream());
-		assertTrue(
-			!log.contains("declaration the printer does not handle"),
+		assertFalse(
+			log.contains("declaration the printer does not handle"),
 			"expected no report for the pattern binding: " + log);
 	}
 
@@ -371,8 +368,9 @@ public class DiagnosticsTest {
 	// drops: the reason reorders it to the front.
 	@Test
 	public void diagnosticsLeadWithTheUnsolvedSymbol() {
-		String reason = Diagnostics.reason(
-			new UnsolvedSymbolException("foo", "a".repeat(Diagnostics.MESSAGE_LIMIT)));
+		String reason = Diagnostics.reason(new UnsolvedSymbolException(
+			"foo",
+			"a".repeat(Diagnostics.MESSAGE_LIMIT)));
 		assertTrue(reason.startsWith("'foo'"), reason);
 	}
 
@@ -380,8 +378,7 @@ public class DiagnosticsTest {
 	// not as a dump of every candidate's javacard and body.
 	@Test
 	public void diagnosticsCallAnAmbiguityAnAmbiguity() {
-		String reason = Diagnostics.reason(
-			new MethodAmbiguityException("a".repeat(Diagnostics.MESSAGE_LIMIT)));
+		String reason = Diagnostics.reason(new MethodAmbiguityException("a".repeat(Diagnostics.MESSAGE_LIMIT)));
 		assertTrue(reason.contains("overload"), reason);
 	}
 
@@ -391,10 +388,12 @@ public class DiagnosticsTest {
 	public void diagnosticsLabelAThrowableWithoutAMessage() {
 		assertEquals(
 			"NullPointerException with no message",
-				Diagnostics.reason(new NullPointerException()));
+			Diagnostics.reason(new NullPointerException()));
 		// The class also leads a message: which throwable fired is the clue that separates
 		// "the solver refused this step" from "the solver found no such name".
-		assertEquals("IllegalStateException: bad state", Diagnostics.reason(new IllegalStateException("bad state")));
+		assertEquals(
+			"IllegalStateException: bad state",
+			Diagnostics.reason(new IllegalStateException("bad state")));
 	}
 
 	// javaparser's context classes throw with a qualified name as the whole message — a declaration's
@@ -404,13 +403,12 @@ public class DiagnosticsTest {
 	@Test
 	public void diagnosticsKeepTheKindOfASolverNameDump() {
 		String dump = Diagnostics.reason(new UnsupportedOperationException(
-			"com.github.javaparser.symbolsolver.javaparsermodel.declarations"
-				+ ".JavaParserAnnotationDeclaration@76ba9e72"));
+			"com.github.javaparser.symbolsolver.javaparsermodel.declarations" + ".JavaParserAnnotationDeclaration@76ba9e72"));
 		assertTrue(dump.contains("JavaParserAnnotationDeclaration"), dump);
 		assertTrue(dump.contains("cannot use"), dump);
-		assertTrue(!dump.contains("@76ba9e72"), dump);
-		String name = Diagnostics.reason(
-			new UnsupportedOperationException("com.github.javaparser.resolution.types.ResolvedLambdaConstraintType"));
+		assertFalse(dump.contains("@76ba9e72"), dump);
+		String name = Diagnostics.reason(new UnsupportedOperationException(
+			"com.github.javaparser.resolution.types.ResolvedLambdaConstraintType"));
 		assertTrue(name.contains("ResolvedLambdaConstraintType"), name);
 	}
 
@@ -422,12 +420,11 @@ public class DiagnosticsTest {
 		Path source = Files.createTempDirectory("j2r").resolve("solver_src");
 		String java = """
 			package a;
-
+			
 			public class A {
 				Foo f;
 			}
-			"""
-		;
+			""";
 		String log = logOf(source, java, new ByteArrayOutputStream());
 		assertTrue(
 			log.contains("Couldn't describe type 'Foo': 'Foo' is unknown to the symbol solver"),
@@ -436,8 +433,8 @@ public class DiagnosticsTest {
 		assertTrue(
 			printed.contains("f: /* Java */ Foo,"),
 			"expected the marker in the crate: " + printed);
-		assertTrue(
-			!printed.contains("Unsolved symbol"),
+		assertFalse(
+			printed.contains("Unsolved symbol"),
 			"expected javaparser's text not to reach the crate: " + printed);
 	}
 
@@ -447,20 +444,19 @@ public class DiagnosticsTest {
 	@Test
 	public void aRecordTypeInASignaturePrintsItsRegisteredPath() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("record_src");
-		String log =
-			logOf(
-				source,
-				"package a;\n\npublic record Snippet(String text, int line) {\n}\n\npublic class A {\n\tSnippet snippet;\n}\n",
-				new ByteArrayOutputStream());
-		assertTrue(
-			!log.contains("Unknown identifier"),
+		String log = logOf(
+			source,
+			"package a;\n\npublic record Snippet(String text, int line) {\n}\n\npublic class A {\n\tSnippet snippet;\n}\n",
+			new ByteArrayOutputStream());
+		assertFalse(
+			log.contains("Unknown identifier"),
 			"expected the record to be registered, log was: " + log);
 		String printed = Files.readString(source.resolve("out/record_src/src/a/a.rs"));
 		assertTrue(
 			printed.contains("snippet: crate::a::a::Snippet,"),
 			"expected the registered path in " + printed);
-		assertTrue(
-			!printed.contains("/* Java */"),
+		assertFalse(
+			printed.contains("/* Java */"),
 			"expected no unknown-type placeholder in " + printed);
 	}
 
@@ -471,16 +467,16 @@ public class DiagnosticsTest {
 	@Test
 	public void aParseProblemIsReportedAndTheUnitStillTranspiles() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("parse_src");
-		String log =
-			logOf(
-				source,
-				"package a;\n\npublic record Snippet(String text, int line) {\n\tString method;\n}\n\npublic class A {\n\tSnippet snippet;\n}\n",
-				new ByteArrayOutputStream());
+		String log = logOf(
+			source,
+			"package a;\n\npublic record Snippet(String text, int line) {\n\tString method;\n}\n\npublic class A {\n\tSnippet snippet;\n}\n",
+			new ByteArrayOutputStream());
 		assertTrue(
-			log.contains("parse problem: (line 3,col 1) Record Declarations must have zero non-static fields."),
+			log.contains(
+				"parse problem: (line 3,col 1) Record Declarations must have zero non-static fields."),
 			"expected the parse problem, with javaparser's position, in " + log);
-		assertTrue(
-			!log.contains("Symbol resolution not configured"),
+		assertFalse(
+			log.contains("Symbol resolution not configured"),
 			"expected resolution to survive the parse problem, log was: " + log);
 		String printed = Files.readString(source.resolve("out/parse_src/src/a/a.rs"));
 		assertTrue(
@@ -501,7 +497,7 @@ public class DiagnosticsTest {
 		Path source = Files.createTempDirectory("j2r").resolve("ambiguous_src");
 		String java = """
 			package a;
-
+			
 				public class A {
 					void n() {
 						pick(null);
@@ -509,9 +505,11 @@ public class DiagnosticsTest {
 					void pick(String s) throws Exception { }
 					void pick(Object o) { }
 				}
-				"""
-			;
-		assertEquals("", logOf(source, java, new ByteArrayOutputStream()), "expected no diagnostic for a call this run can name");
+			""";
+		assertEquals(
+			"",
+			logOf(source, java, new ByteArrayOutputStream()),
+			"expected no diagnostic for a call this run can name");
 	}
 
 	// A call this run cannot name - no member of that name in the enclosing type or its
@@ -523,14 +521,13 @@ public class DiagnosticsTest {
 		Path source = Files.createTempDirectory("j2r").resolve("unnameable_src");
 		String java = """
 			package a;
-
+			
 				public class A {
 					void n() {
 						nope(null);
 					}
 				}
-				"""
-			;
+			""";
 		String log = logOf(source, java, new ByteArrayOutputStream());
 		int reported = 0;
 		for (String line : log.split("\\n"))
@@ -538,10 +535,12 @@ public class DiagnosticsTest {
 				reported++;
 		assertEquals(1, reported, "expected one line for the unnameable call: " + log);
 		assertTrue(
-			log.contains("src/a/A.java:5:4 in A#n: Cannot resolve this call of 'nope' (1 argument(s))"),
+			log.contains(
+				"src/a/A.java:5:4 in A#n: Cannot resolve this call of 'nope' (1 argument(s))"),
 			"expected the printer's line with the node's position in " + log);
 		assertTrue(
-			Files.readString(source.resolve("out/unnameable_src/src/a/a.rs")).contains("self.nope(null);"),
+			Files.readString(source.resolve("out/unnameable_src/src/a/a.rs"))
+				.contains("self.nope(null);"),
 			"expected the call to keep printing through the fallback");
 	}
 

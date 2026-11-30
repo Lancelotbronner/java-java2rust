@@ -88,7 +88,7 @@ public class CommentTest {
 				}
 				""", """
 				pub struct C;
-
+				
 				impl C {
 					fn m(&self) {
 						// a line comment

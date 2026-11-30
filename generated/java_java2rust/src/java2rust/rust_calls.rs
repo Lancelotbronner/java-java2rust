@@ -7,8 +7,8 @@ use java::util::Set;
 pub struct RustCalls {
 	callers: java::util::Set,
 	callees: java::util::Set,
-	unresolved_calls: java::util::Set,
 	self_calls: java::util::Set,
+	unresolved_calls: java::util::Set,
 }
 
 impl RustCalls {

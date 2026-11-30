@@ -9,16 +9,14 @@ import com.github.javaparser.ast.body.TypeDeclaration;
 import com.github.javaparser.ast.expr.ObjectCreationExpr;
 import com.github.javaparser.resolution.MethodAmbiguityException;
 import com.github.javaparser.resolution.UnsolvedSymbolException;
+import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.regex.Pattern;
-
-import org.jspecify.annotations.Nullable;
-
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /// Collects diagnostic messages during the pipeline and mirrors them to
 /// stderr. Every message is recorded as a single line: javaparser's resolution
@@ -33,72 +31,18 @@ public final class Diagnostics {
 	/// an ellipsis. The head of a diagnostic identifies the construct, the tail
 	/// (usually a dumped node) does not.
 	public static final int MESSAGE_LIMIT = 400;
-
+	/// A message that is nothing but a qualified java name, its identity hash optional: javaparser
+	/// throws these from its context classes (`ResolvedLambdaConstraintType`,
+	/// `…JavaParserAnnotationDeclaration@76ba9e72`).
+	private static final Pattern SOLVER_NAME_DUMP = Pattern.compile(
+		"[a-z0-9$]+(\\.[a-zA-Z0-9$]+)+(@[0-9a-f]+)?");
 	/// Every message produced by this run, deduplicated by its printed form,
 	/// in first-seen order.
 	private final Set<String> seen = new LinkedHashSet<>();
-
 	/// Roots that printed source paths are made relative to, in registration order.
 	/// A whole user path — `/Users/<name>/.m2/repository/info/picocli/picocli/4.7.7/…` —
 	/// states nothing a reader can act on and pushes the message itself off the line.
 	private final List<Path> roots = new ArrayList<>();
-
-	/// Registers where a `--sources` entry or a sources jar was read from, so a
-	/// diagnostic about a unit under it names that unit relative to the root:
-	/// `src/java2rust/RustCalls.java` for a source directory, `picocli-4.7.7-sources.jar/picocli/CommandLine.java`
-	/// for a jar entry — the jar's own file name is what identifies the dependency, the
-	/// repository layout above it is not information.
-	public void sourceRoot(final Path root) {
-		roots.add(root);
-	}
-
-	/// `file` as a diagnostic prints it: the subpath under the longest registered root
-	/// that contains it — prefixed with that root's own file name when the root is a jar
-	/// entry, since the entry alone would not say which dependency it came from — or the
-	/// path unchanged when no root matches (a unit parsed from a string, for one).
-	public String display(final Path file) {
-		String path = file.toString();
-		String sub = null;
-		String prefix = null;
-		String jar = "";
-		for (Path root : roots) {
-			String rootPath = root.toString();
-			if (!path.startsWith(rootPath + "/") || (prefix != null && rootPath.length() <= prefix.length()))
-				continue;
-			prefix = rootPath;
-			sub = path.substring(rootPath.length() + 1);
-			String name = root.getFileName().toString();
-			jar = name.endsWith(".jar") ? name + "/" : "";
-		}
-		return sub == null ? path : jar + sub;
-	}
-
-	/// Prints the message to stderr the first time this message is seen; later
-	/// duplicates are recorded but not printed.
-	public void error(final String message) {
-		String printed = oneLine(message);
-		if (seen.add(printed))
-			System.err.println(printed);
-	}
-
-	/// Prints the message to stderr on every call (no deduplication); the printed
-	/// line is stored once.
-	public void errorEveryTime(final String message) {
-		seen.add(oneLine(message));
-		System.err.println(oneLine(message));
-	}
-
-	/// Records a diagnostic about a Java node together with where that node sits:
-	/// the unit's file, the node's line and column, and the declaration being printed.
-	/// javaparser's resolution failures only name what stayed unknown, which is not
-	/// enough to go back and read the source.
-	public void error(final String message, final @Nullable Node at) {
-		String where = locate(at);
-		if (where.isEmpty())
-			error(message);
-		else
-			error(where + message);
-	}
 
 	/// Why a resolution attempt failed, named by kind. javaparser's own text puts
 	/// the decisive symbol at the end of the expression it failed in — where
@@ -124,12 +68,16 @@ public final class Diagnostics {
 		// solver refused a resolution step rather than failed to find a name.
 		return "%s: %s".formatted(e.getClass().getSimpleName(), message);
 	}
-	
-	/// A message that is nothing but a qualified java name, its identity hash optional: javaparser
-	/// throws these from its context classes (`ResolvedLambdaConstraintType`,
-	/// `…JavaParserAnnotationDeclaration@76ba9e72`).
-	private static final Pattern SOLVER_NAME_DUMP =
-		Pattern.compile("[a-z0-9$]+(\\.[a-zA-Z0-9$]+)+(\\@[0-9a-f]+)?");
+
+	/// An unsolved symbol is either a bare name the solver never heard of or a whole sentence
+	/// the solver wrote for itself (javaparser's symbol solver puts those in the same slot); say
+	/// which of the two it is, since the sentence already explains itself.
+	private static String explain(final String name) {
+		if (!name.contains(" "))
+			return "'%s' is unknown to the symbol solver: nothing of that name is in scope here".formatted(
+				name);
+		return "the symbol solver gave up: " + name;
+	}
 
 	/// The name's own last segment: after the package dots, before an identity hash.
 	private static String kind(final String dump) {
@@ -138,13 +86,42 @@ public final class Diagnostics {
 		return dump.substring(dot + 1, at < 0 ? dump.length() : at);
 	}
 
-	/// An unsolved symbol is either a bare name the solver never heard of or a whole sentence
-	/// the solver wrote for itself (javaparser's symbol solver puts those in the same slot); say
-	/// which of the two it is, since the sentence already explains itself.
-	private static String explain(final String name) {
-		if (!name.contains(" "))
-			return "'%s' is unknown to the symbol solver: nothing of that name is in scope here".formatted(name);
-		return "the symbol solver gave up: " + name;
+	/// Registers where a `--sources` entry or a sources jar was read from, so a
+	/// diagnostic about a unit under it names that unit relative to the root:
+	/// `src/java2rust/RustCalls.java` for a source directory, `picocli-4.7.7-sources.jar/picocli/CommandLine.java`
+	/// for a jar entry — the jar's own file name is what identifies the dependency, the
+	/// repository layout above it is not information.
+	public void sourceRoot(final Path root) {
+		roots.add(root);
+	}
+
+	/// Prints the message to stderr on every call (no deduplication); the printed
+	/// line is stored once.
+	public void errorEveryTime(final String message) {
+		seen.add(oneLine(message));
+		System.err.println(oneLine(message));
+	}
+
+	/// The printed form of a message: whitespace runs — including a dumped node's
+	/// newlines — collapse to single spaces, and anything past {@link MESSAGE_LIMIT}
+	/// is replaced by an ellipsis.
+	private static String oneLine(final String message) {
+		String line = message.strip().replaceAll("\\s+", " ");
+		if (line.length() <= MESSAGE_LIMIT)
+			return line;
+		return line.substring(0, MESSAGE_LIMIT) + "…";
+	}
+
+	/// Records a diagnostic about a Java node together with where that node sits:
+	/// the unit's file, the node's line and column, and the declaration being printed.
+	/// javaparser's resolution failures only name what stayed unknown, which is not
+	/// enough to go back and read the source.
+	public void error(final String message, final @Nullable Node at) {
+		String where = locate(at);
+		if (where.isEmpty())
+			error(message);
+		else
+			error(where + message);
 	}
 
 	/// Where a node is, as `<file>:<line>:<col> in <Type>#<member>`; empty when
@@ -173,6 +150,35 @@ public final class Diagnostics {
 			return "";
 		sb.append(": ");
 		return sb.toString();
+	}
+
+	/// Prints the message to stderr the first time this message is seen; later
+	/// duplicates are recorded but not printed.
+	public void error(final String message) {
+		String printed = oneLine(message);
+		if (seen.add(printed))
+			System.err.println(printed);
+	}
+
+	/// `file` as a diagnostic prints it: the subpath under the longest registered root
+	/// that contains it — prefixed with that root's own file name when the root is a jar
+	/// entry, since the entry alone would not say which dependency it came from — or the
+	/// path unchanged when no root matches (a unit parsed from a string, for one).
+	public String display(final Path file) {
+		String path = file.toString();
+		String sub = null;
+		String prefix = null;
+		String jar = "";
+		for (Path root : roots) {
+			String rootPath = root.toString();
+			if (!path.startsWith(rootPath + "/") || (prefix != null && rootPath.length() <= prefix.length()))
+				continue;
+			prefix = rootPath;
+			sub = path.substring(rootPath.length() + 1);
+			String name = root.getFileName().toString();
+			jar = name.endsWith(".jar") ? name + "/" : "";
+		}
+		return sub == null ? path : jar + sub;
 	}
 
 	/// The declaration a node sits in, as `Type` for a field or type body and
@@ -212,15 +218,5 @@ public final class Diagnostics {
 		for (String message : seen)
 			sb.append(message).append('\n');
 		return sb.toString();
-	}
-
-	/// The printed form of a message: whitespace runs — including a dumped node's
-	/// newlines — collapse to single spaces, and anything past {@link MESSAGE_LIMIT}
-	/// is replaced by an ellipsis.
-	private static String oneLine(final String message) {
-		String line = message.strip().replaceAll("\\s+", " ");
-		if (line.length() <= MESSAGE_LIMIT)
-			return line;
-		return line.substring(0, MESSAGE_LIMIT) + "…";
 	}
 }

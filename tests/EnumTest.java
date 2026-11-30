@@ -94,7 +94,7 @@ public class EnumTest {
 				pub fn desc(&self) -> java::lang::String {
 					return "c";
 				}
-
+			
 				pub fn find(s: &java::lang::String) -> Color {
 					return Color::Red
 				}

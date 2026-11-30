@@ -21,7 +21,6 @@ public class Main implements Runnable {
 	@Option(names = "--language")
 	private ParserConfiguration.LanguageLevel languageLevel = ParserConfiguration.LanguageLevel.JAVA_25;
 
-	// public: exec-maven-plugin's reflective invocation requires a public main
 	public static void main(String[] args) {
 		int exitCode = new CommandLine(new Main()).execute(args);
 		System.exit(exitCode);
@@ -139,8 +138,7 @@ public class Main implements Runnable {
 
 	/// Runs `input` through rustfmt, returning the formatted output or null on failure.
 	private String rustfmt(String input, TestParser.Test test) {
-		String rustfmtPath = Paths
-			.get(System.getProperty("user.home"), ".cargo", "bin", "rustfmt")
+		String rustfmtPath = Paths.get(System.getProperty("user.home"), ".cargo", "bin", "rustfmt")
 			.toString();
 		try {
 			Process process = new ProcessBuilder(

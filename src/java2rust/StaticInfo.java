@@ -2,13 +2,7 @@ package java2rust;
 
 import com.github.javaparser.ast.body.FieldDeclaration;
 import com.github.javaparser.ast.body.VariableDeclarator;
-import com.github.javaparser.ast.expr.BinaryExpr;
-import com.github.javaparser.ast.expr.CastExpr;
-import com.github.javaparser.ast.expr.Expression;
-import com.github.javaparser.ast.expr.FieldAccessExpr;
-import com.github.javaparser.ast.expr.LiteralExpr;
-import com.github.javaparser.ast.expr.NameExpr;
-import com.github.javaparser.ast.expr.UnaryExpr;
+import com.github.javaparser.ast.expr.*;
 import com.github.javaparser.resolution.declarations.ResolvedFieldDeclaration;
 import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import org.jspecify.annotations.NonNull;
@@ -44,43 +38,6 @@ public class StaticInfo {
 		id = resolved.declaringType().getId() + "." + declarator.getNameAsString();
 	}
 
-	public void analyze(JavaTranspiler transpiler) {
-		this.rustType = describeType(transpiler);
-		if (java.getInitializer().isPresent())
-			// An array static is declared `&[T]`, so its initializer prints as a reference
-			// (cf. RustVisitor's `sliceSite`).
-			this.rustInitializer =
-				transpiler.describe(java.getInitializer().get(), rustType.startsWith("&["));
-		this.isConst = promotable(transpiler);
-	}
-
-	/// The static's type in Rust. javaparser converts a field type's arguments recursively
-	/// and throws when one of them is unknown, so the solver's answer is taken inside a
-	/// catch: the run keeps going, the crate is still generated, and the field falls back
-	/// to the type as printed from the AST.
-	private String describeType(JavaTranspiler transpiler) {
-		try {
-			return transpiler.typeMapper.describe(resolved.getType());
-		} catch (Throwable e) {
-			transpiler.diagnostics.error(
-				"Cannot resolve the declared type of this static field: %s".formatted(Diagnostics.reason(e)), java);
-			return transpiler.typeMapper.describe(java.getType());
-		}
-	}
-
-	/// D-CONST: whether this static may be promoted to a Rust `const`: Java declared it
-	/// `final` and its initializer is a compile-time constant. The answer is cached; while
-	/// it is being computed this static counts as not constant, which breaks cycles between
-	/// initializers that refer to each other.
-	boolean promotable(JavaTranspiler transpiler) {
-		if (promoted != null)
-			return promoted;
-		promoted = Boolean.FALSE;
-		final @Nullable Expression initializer = java.getInitializer().orElse(null);
-		promoted = javaFinal && initializer != null && constant(initializer, transpiler);
-		return promoted;
-	}
-
 	/// D-CONST: whether an expression is a compile-time constant: literals combined by
 	/// operators and casts, plus references to another constant static — own code through
 	/// the {@link NameRegistry}, the JDK through D-JDK (the assumed `java` crate holds a
@@ -92,11 +49,9 @@ public class StaticInfo {
 			return constant(b.getLeft(), transpiler) && constant(b.getRight(), transpiler);
 		// ++/-- are side effects, so they cannot take part in a constant.
 		if (expr instanceof UnaryExpr u)
-			return (u.getOperator() == UnaryExpr.Operator.PLUS
-				|| u.getOperator() == UnaryExpr.Operator.MINUS
-				|| u.getOperator() == UnaryExpr.Operator.LOGICAL_COMPLEMENT
-				|| u.getOperator() == UnaryExpr.Operator.BITWISE_COMPLEMENT)
-				&& constant(u.getExpression(), transpiler);
+			return (u.getOperator() == UnaryExpr.Operator.PLUS || u.getOperator() == UnaryExpr.Operator.MINUS || u.getOperator() == UnaryExpr.Operator.LOGICAL_COMPLEMENT || u.getOperator() == UnaryExpr.Operator.BITWISE_COMPLEMENT) && constant(
+				u.getExpression(),
+				transpiler);
 		if (expr instanceof CastExpr c)
 			return constant(c.getExpression(), transpiler);
 		final @Nullable ResolvedFieldDeclaration field = fieldDeclaration(expr);
@@ -129,6 +84,45 @@ public class StaticInfo {
 		} catch (Throwable t) {
 			return null;
 		}
+	}
+
+	public void analyze(JavaTranspiler transpiler) {
+		this.rustType = describeType(transpiler);
+		if (java.getInitializer().isPresent())
+			// An array static is declared `&[T]`, so its initializer prints as a reference
+			// (cf. RustVisitor's `sliceSite`).
+			this.rustInitializer = transpiler.describe(
+				java.getInitializer().get(),
+				rustType.startsWith("&["));
+		this.isConst = promotable(transpiler);
+	}
+
+	/// The static's type in Rust. javaparser converts a field type's arguments recursively
+	/// and throws when one of them is unknown, so the solver's answer is taken inside a
+	/// catch: the run keeps going, the crate is still generated, and the field falls back
+	/// to the type as printed from the AST.
+	private String describeType(JavaTranspiler transpiler) {
+		try {
+			return transpiler.typeMapper.describe(resolved.getType());
+		} catch (Throwable e) {
+			transpiler.diagnostics.error(
+				"Cannot resolve the declared type of this static field: %s".formatted(Diagnostics.reason(
+					e)), java);
+			return transpiler.typeMapper.describe(java.getType());
+		}
+	}
+
+	/// D-CONST: whether this static may be promoted to a Rust `const`: Java declared it
+	/// `final` and its initializer is a compile-time constant. The answer is cached; while
+	/// it is being computed this static counts as not constant, which breaks cycles between
+	/// initializers that refer to each other.
+	boolean promotable(JavaTranspiler transpiler) {
+		if (promoted != null)
+			return promoted;
+		promoted = Boolean.FALSE;
+		final @Nullable Expression initializer = java.getInitializer().orElse(null);
+		promoted = javaFinal && initializer != null && constant(initializer, transpiler);
+		return promoted;
 	}
 
 	@Override

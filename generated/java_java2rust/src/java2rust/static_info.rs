@@ -1,12 +1,6 @@
 use javaparser_core::com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
-use javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr;
-use javaparser_core::com::github::javaparser::ast::expr::cast_expr::CastExpr;
-use javaparser_core::com::github::javaparser::ast::expr::expression::Expression;
-use javaparser_core::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr;
-use javaparser_core::com::github::javaparser::ast::expr::literal_expr::LiteralExpr;
-use javaparser_core::com::github::javaparser::ast::expr::name_expr::NameExpr;
-use javaparser_core::com::github::javaparser::ast::expr::unary_expr::UnaryExpr;
+use javaparser_core::com::github::javaparser::ast::expr;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
 // use org::jspecify::annotations::NonNull;  // no such package in this run
@@ -50,53 +44,6 @@ impl StaticInfo {
 		self_.rust_type = declarator.get_type_as_string();
 		self_.id = self_.resolved.declaring_type().get_id() + "." + declarator.get_name_as_string();
 		self_
-	}
-
-	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
-		self.rustType = self.describe_type(transpiler);
-		if self.java.get_initializer().isPresent() {
-			// An array static is declared `&[T]`, so its initializer prints as a reference
-			// (cf. RustVisitor's `sliceSite`).
-			self.rustInitializer = transpiler.describe(&self.java.get_initializer().get(), &self.rust_type.startsWith("&["));
-		}
-		self.isConst = self.promotable(transpiler);
-	}
-
-	/// /// The static's type in Rust. javaparser converts a field type's arguments recursively
-	/// /// and throws when one of them is unknown, so the solver's answer is taken inside a
-	/// /// catch: the run keeps going, the crate is still generated, and the field falls back
-	/// /// to the type as printed from the AST.
-	fn describe_type(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::lang::String {
-		let r0 = 'try0: {
-			return transpiler.typeMapper.describe(&self.resolved.get_type());
-			break 'try0 Ok(());
-		};
-		match r0 {
-			Err(e) if java::lang::instance_of::<Throwable>(e) => {
-				transpiler.diagnostics.error(&"Cannot resolve the declared type of this static field: %s".formatted(&Diagnostics::reason(e)), self.java);
-				return transpiler.typeMapper.describe(&self.java.get_type());
-			},
-			Err(_) => {
-				return transpiler.typeMapper.describe(&self.java.get_type());
-			},
-			Ok(_) => {
-				return transpiler.typeMapper.describe(&self.resolved.get_type());
-			}
-		}
-	}
-
-	/// /// D-CONST: whether this static may be promoted to a Rust `const`: Java declared it
-	/// /// `final` and its initializer is a compile-time constant. The answer is cached; while
-	/// /// it is being computed this static counts as not constant, which breaks cycles between
-	/// /// initializers that refer to each other.
-	fn promotable(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> bool {
-		if self.promoted != null {
-			return self.promoted;
-		}
-		self.promoted = Boolean::FALSE;
-		/* final */ let initializer: Expression = self.java.get_initializer().orElse(null);
-		self.promoted = self.java_final && initializer != null && crate::java2rust::static_info::StaticInfo::constant(initializer, transpiler);
-		return self.promoted;
 	}
 
 	/// /// D-CONST: whether an expression is a compile-time constant: literals combined by
@@ -170,6 +117,53 @@ impl StaticInfo {
 				};
 			}
 		}
+	}
+
+	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+		self.rustType = self.describe_type(transpiler);
+		if self.java.get_initializer().isPresent() {
+			// An array static is declared `&[T]`, so its initializer prints as a reference
+			// (cf. RustVisitor's `sliceSite`).
+			self.rustInitializer = transpiler.describe(&self.java.get_initializer().get(), &self.rust_type.startsWith("&["));
+		}
+		self.isConst = self.promotable(transpiler);
+	}
+
+	/// /// The static's type in Rust. javaparser converts a field type's arguments recursively
+	/// /// and throws when one of them is unknown, so the solver's answer is taken inside a
+	/// /// catch: the run keeps going, the crate is still generated, and the field falls back
+	/// /// to the type as printed from the AST.
+	fn describe_type(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::lang::String {
+		let r0 = 'try0: {
+			return transpiler.typeMapper.describe(&self.resolved.get_type());
+			break 'try0 Ok(());
+		};
+		match r0 {
+			Err(e) if java::lang::instance_of::<Throwable>(e) => {
+				transpiler.diagnostics.error(&"Cannot resolve the declared type of this static field: %s".formatted(&Diagnostics::reason(e)), self.java);
+				return transpiler.typeMapper.describe(&self.java.get_type());
+			},
+			Err(_) => {
+				return transpiler.typeMapper.describe(&self.java.get_type());
+			},
+			Ok(_) => {
+				return transpiler.typeMapper.describe(&self.resolved.get_type());
+			}
+		}
+	}
+
+	/// /// D-CONST: whether this static may be promoted to a Rust `const`: Java declared it
+	/// /// `final` and its initializer is a compile-time constant. The answer is cached; while
+	/// /// it is being computed this static counts as not constant, which breaks cycles between
+	/// /// initializers that refer to each other.
+	fn promotable(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> bool {
+		if self.promoted != null {
+			return self.promoted;
+		}
+		self.promoted = Boolean::FALSE;
+		/* final */ let initializer: Expression = self.java.get_initializer().orElse(null);
+		self.promoted = self.java_final && initializer != null && crate::java2rust::static_info::StaticInfo::constant(initializer, transpiler);
+		return self.promoted;
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

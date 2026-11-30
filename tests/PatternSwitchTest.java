@@ -87,7 +87,7 @@ public class PatternSwitchTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					fn m(&self, o: &java::lang::Object) {
 						if java::lang::instance_of::<String>(o) {
@@ -120,9 +120,9 @@ public class PatternSwitchTest {
 					a: i32,
 					b: i32,
 				}
-
+				
 				pub struct A;
-
+				
 				impl A {
 					fn sum(&self, o: &java::lang::Object) -> i32 {
 						if java::lang::instance_of::<Pair>(o) {
@@ -144,7 +144,7 @@ public class PatternSwitchTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					fn m(&self, o: &java::lang::Object) -> bool {
 						return java::lang::instance_of::<String>(o);
@@ -163,7 +163,7 @@ public class PatternSwitchTest {
 				}
 				""", """
 				pub struct A;
-
+				
 				impl A {
 					fn m(&self, o: &java::lang::Object, s: &java::lang::String) -> bool {
 						return java::lang::instance_of::<Integer>(o) && !(java::lang::instance_of::<Comparable>(s));

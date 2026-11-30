@@ -18,13 +18,13 @@ public class ConstructorTest {
 			struct A {
 				x: i32,
 			}
-
+			
 			impl A {
 				fn new(x: i32) -> crate::A {
 					let mut self_ = A {
 						x: 0,
 					};
-
+			
 					self_.x = x;
 					self_
 				}
@@ -47,7 +47,7 @@ public class ConstructorTest {
 				b: bool,
 				s: java::lang::String,
 			}
-
+			
 			impl A {
 				fn new() -> crate::A {
 					let mut self_ = A {
@@ -56,7 +56,7 @@ public class ConstructorTest {
 						b: false,
 						s: null,
 					};
-
+			
 					self_.j = 2;
 					self_
 				}
@@ -73,7 +73,7 @@ public class ConstructorTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn new() -> crate::A {
 					let mut self_ = A;
@@ -94,13 +94,13 @@ public class ConstructorTest {
 			struct A {
 				x: i32,
 			}
-
+			
 			impl A {
 				fn new(x: i32) -> crate::A {
 					let mut self_ = A {
 						x: 0,
 					};
-
+			
 					if x == 0 {
 						return self_;
 					}
@@ -120,11 +120,11 @@ public class ConstructorTest {
 			""";
 		String expected = """
 			struct A;
-
+			
 			impl A {
 				fn new() -> crate::A {
 					let mut self_ = A;
-
+			
 					let r: Runnable = || {
 						return;
 					};

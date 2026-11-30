@@ -14,7 +14,7 @@ public class JdkTypeTest {
 				public class A {
 					String s;
 					java.util.List<String> items;
-
+				
 					public java.util.Optional<String> pick(String key) {
 						return java.util.Optional.of(key);
 					}
@@ -24,13 +24,12 @@ public class JdkTypeTest {
 					s: java::lang::String,
 					items: java::util::List,
 				}
-
+				
 				impl A {
 					pub fn pick(&self, key: &java::lang::String) -> java::util::Optional {
 						return Optional::of(key);
 					}
-				}"""
-			);
+				}""");
 	}
 
 	// Primitives keep their Rust mapping; boxed JDK classes follow the `java` crate instead,
@@ -51,8 +50,7 @@ public class JdkTypeTest {
 					n: java::lang::Integer,
 					flag: bool,
 					boxed: java::lang::Boolean,
-				}"""
-			);
+				}""");
 	}
 
 }

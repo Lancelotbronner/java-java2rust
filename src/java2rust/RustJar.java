@@ -38,12 +38,8 @@ public final class RustJar {
 	}
 
 	/// Parses a source jar, creating units for each source file within.
-	public static RustJar sources(
-		String id,
-		String name,
-		SourceZip jar,
-		Diagnostics diagnostics
-	) throws IOException {
+	public static RustJar sources(String id, String name, SourceZip jar, Diagnostics diagnostics)
+		throws IOException {
 		RustJar crate = new RustJar(id, name, jar.getZipPath(), diagnostics);
 		jar.setParserConfiguration(StaticJavaParser.getParserConfiguration());
 		jar.parse((SourceZip.Callback) (relativeZipEntryPath, result) -> {

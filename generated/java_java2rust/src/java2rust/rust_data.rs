@@ -5,8 +5,8 @@ use javaparser_core::com::github::javaparser::ast::body::constructor_declaration
 use javaparser_core::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
-use java::nio::file::Path;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
+use java::nio::file::Path;
 
 /// /// Keys and accessors for the Rust info attached to Java AST nodes.
 /// /// javaparser stores node data in an identity-keyed map, so each kind of

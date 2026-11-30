@@ -4,11 +4,7 @@ import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.comments.Comment;
 import com.github.javaparser.ast.expr.AnnotationExpr;
 import com.github.javaparser.ast.expr.Expression;
-import com.github.javaparser.ast.stmt.BlockStmt;
-import com.github.javaparser.ast.stmt.ExpressionStmt;
-import com.github.javaparser.ast.stmt.ReturnStmt;
-import com.github.javaparser.ast.stmt.Statement;
-import com.github.javaparser.ast.stmt.YieldStmt;
+import com.github.javaparser.ast.stmt.*;
 import com.github.javaparser.ast.type.ReferenceType;
 import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import com.github.javaparser.resolution.types.ResolvedType;
@@ -50,8 +46,23 @@ public class MethodInfo extends FunctionInfo {
 		// and `mutateSelf()` is a no-op when `self` is null.
 		if (attributes.contains("#[test]"))
 			params.self = null;
-		isGen = java.getBody().isPresent()
-			&& !java.getBody().get().findAll(YieldStmt.class).isEmpty();
+		isGen = java.getBody().isPresent() && !java.getBody()
+			.get()
+			.findAll(YieldStmt.class)
+			.isEmpty();
+	}
+
+	/// Maps a Java annotation to its Rust attribute; null if it has no Rust counterpart.
+	private static String toRustAttribute(AnnotationExpr a) {
+		return switch (a.getName().getIdentifier()) {
+			case "Test" -> "#[test]";
+			default -> null;
+		};
+	}
+
+	@Override
+	boolean isStatic() {
+		return java.isStatic();
 	}
 
 	@Override
@@ -78,8 +89,7 @@ public class MethodInfo extends FunctionInfo {
 		// not carry the thrown comment (its Err model is open — see the
 		// divergent match arms in RustVisitor.visit(TryStmt)); void fns keep it.
 		if (!thrown.isEmpty() && java.getType().isVoidType()) {
-			String errorType = thrown
-				.stream()
+			String errorType = thrown.stream()
 				.map(ResolvedType::describe)
 				.sorted()
 				.collect(Collectors.joining(" | "));
@@ -96,9 +106,8 @@ public class MethodInfo extends FunctionInfo {
 		if (b.getStatements().size() != 1)
 			return null;
 		Statement s = b.getStatements().get(0);
-		Expression expr = s instanceof ReturnStmt r
-			? r.getExpression().orElse(null)
-			: s instanceof ExpressionStmt e ? e.getExpression() : null;
+		Expression expr = s instanceof ReturnStmt r ? r.getExpression()
+			.orElse(null) : s instanceof ExpressionStmt e ? e.getExpression() : null;
 		if (expr == null)
 			return null;
 		try {
@@ -108,9 +117,15 @@ public class MethodInfo extends FunctionInfo {
 			expr.accept(v, null);
 			return v.toString();
 		} catch (Throwable t) {
-			transpiler.diagnostics.error("Cannot print this inlined body: %s".formatted(Diagnostics.reason(t)), expr);
+			transpiler.diagnostics.error(
+				"Cannot print this inlined body: %s".formatted(Diagnostics.reason(t)), expr);
 			return null;
 		}
+	}
+
+	@Override
+	public String toString() {
+		return commentPrefix() + attributesPrefix() + visibility + (isGen ? "gen fn " : "fn ") + name + typarams + params + returnType + (hasBody() ? body : " {}");
 	}
 
 	private String commentPrefix() {
@@ -137,24 +152,6 @@ public class MethodInfo extends FunctionInfo {
 		return java.getBody().isPresent();
 	}
 
-	/// Maps a Java annotation to its Rust attribute; null if it has no Rust counterpart.
-	private static String toRustAttribute(AnnotationExpr a) {
-		return switch (a.getName().getIdentifier()) {
-			case "Test" -> "#[test]";
-			default -> null;
-		};
-	}
-
-	@Override
-	boolean isStatic() {
-		return java.isStatic();
-	}
-
-	@Override
-	public String toString() {
-		return commentPrefix() + attributesPrefix() + visibility + (isGen ? "gen fn " : "fn ") + name + typarams + params + returnType + (hasBody() ? body : " {}");
-	}
-
 	/// Renders this method as a trait method declaration (no `pub` visibility).
 	public String toTraitMethod() {
 		return commentPrefix() + "fn " + name + typarams + params + returnType + (hasBody() ? body : ";");
@@ -164,13 +161,6 @@ public class MethodInfo extends FunctionInfo {
 	/// when present (implementations live in the impl-for blocks).
 	public String toClassTraitMethod() {
 		return commentPrefix() + "fn " + name + typarams + params + returnType + ";";
-	}
-
-	/// Renders this method as an impl-block entry: no `pub` visibility,
-	/// one-statement bodies inline, abstract methods get an empty body.
-	public String toImplMethod() {
-		String b = inline != null ? " { " + inline + " }" : (hasBody() ? body : " {}");
-		return commentPrefix() + "fn " + name + typarams + params + returnType + b;
 	}
 
 	/// Renders this method as the impl-block entry of another struct: the body is
@@ -185,6 +175,13 @@ public class MethodInfo extends FunctionInfo {
 		return commentPrefix() + "fn " + name + typarams + params + returnType + b;
 	}
 
+	/// Renders this method as an impl-block entry: no `pub` visibility,
+	/// one-statement bodies inline, abstract methods get an empty body.
+	public String toImplMethod() {
+		String b = inline != null ? " { " + inline + " }" : (hasBody() ? body : " {}");
+		return commentPrefix() + "fn " + name + typarams + params + returnType + b;
+	}
+
 	/// The method’s body block rendered with `target` as the owner of `self`.
 	private String bodyFor(JavaTranspiler transpiler, RustItem target) {
 		BlockStmt block = java.getBody().orElse(null);
@@ -194,6 +191,6 @@ public class MethodInfo extends FunctionInfo {
 		v.method = this;
 		v.item = target;
 		block.accept(v, null);
-		return " " + v.toString();
+		return " " + v;
 	}
 }
