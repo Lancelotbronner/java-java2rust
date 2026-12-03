@@ -59,30 +59,23 @@ public class RustTyParams {
 		boundsCache = toRustBounds();
 	}
 
-	/// `struct A<B: C, D>` becomes `<B, D>`
-	private String toRustImpl() {
+	private String render(boolean includeBounds) {
 		StringJoiner params = new StringJoiner(", ", "<", ">");
 		params.setEmptyValue("");
 		for (Pair<String, String> param : this.params) {
-			params.add(param.a);
+			params.add(includeBounds && !param.b.isEmpty() ? param.a + ": " + param.b : param.a);
 		}
 		return params.toString();
 	}
 
+	/// `struct A<B: C, D>` becomes `<B, D>`
+	private String toRustImpl() {
+		return render(false);
+	}
+
 	/// `struct A<B: C, D>` becomes `<B: C, D>`
 	private String toRustBounds() {
-		StringJoiner params = new StringJoiner(", ", "<", ">");
-		params.setEmptyValue("");
-		for (Pair<String, String> param : this.params) {
-			StringBuilder sb = new StringBuilder();
-			sb.append(param.a);
-			if (!param.b.isEmpty()) {
-				sb.append(": ");
-				sb.append(param.b);
-			}
-			params.add(sb.toString());
-		}
-		return params.toString();
+		return render(true);
 	}
 
 	public String toImpl() {

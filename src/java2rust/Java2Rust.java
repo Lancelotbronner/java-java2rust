@@ -8,20 +8,6 @@ import java.util.Set;
 import java.util.StringJoiner;
 
 public class Java2Rust {
-	/*
-	public static String convert(CompilationUnit unit, RustModule mod) {
-		IdTrackerVisitor idTrackerVisitor = new IdTrackerVisitor();
-		IdTracker idTracker = new IdTracker();
-		idTrackerVisitor.visit(unit, idTracker);
-		TypeTrackerVisitor typeTrackerVisitor = new TypeTrackerVisitor(idTracker);
-		typeTrackerVisitor.visit(unit, null);
-
-		RustVisitor dumper = new RustVisitor();
-		dumper.visit(unit, null);
-		return dumper.getSource();
-	}
-	 */
-
 	/// Rust keywords and reserved words that must not be used as identifiers.
 	private static final Set<String> RUST_KEYWORDS = Set.of(
 		"as",
