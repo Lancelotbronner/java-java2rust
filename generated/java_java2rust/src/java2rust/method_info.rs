@@ -116,7 +116,7 @@ impl crate::java2rust::method_info::MethodInfo for MethodInfo {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(t) if java::lang::instance_of::<Throwable>(t) => {
+			Err(t) if java::lang::instance_of::<RuntimeException>(t) || java::lang::instance_of::<StackOverflowError>(t) => {
 				transpiler.diagnostics.error(&"Cannot print this inlined body: %s".formatted(&Diagnostics::reason(t)), expr);
 				unimplemented!();
 			},

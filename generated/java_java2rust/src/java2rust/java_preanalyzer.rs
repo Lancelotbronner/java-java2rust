@@ -1680,7 +1680,7 @@ impl crate::java2rust::java_preanalyzer::JavaPreanalyzer for JavaPreanalyzer {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(_) if java::lang::instance_of::<Throwable>(_) => {
+			Err(_) if java::lang::instance_of::<RuntimeException>(_) || java::lang::instance_of::<StackOverflowError>(_) => {
 				return false;
 			},
 			Err(_) => {
@@ -1726,7 +1726,7 @@ impl crate::java2rust::java_preanalyzer::JavaPreanalyzer for JavaPreanalyzer {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(_) if java::lang::instance_of::<Throwable>(_) => {
+			Err(_) if java::lang::instance_of::<RuntimeException>(_) || java::lang::instance_of::<StackOverflowError>(_) => {
 				return false;
 			},
 			Err(_) => {

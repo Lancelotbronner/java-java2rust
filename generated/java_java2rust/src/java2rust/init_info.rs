@@ -43,7 +43,7 @@ impl crate::java2rust::function_info::FunctionInfo for InitInfo {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e) if java::lang::instance_of::<Throwable>(e) => {
+			Err(e) if java::lang::instance_of::<RuntimeException>(e) || java::lang::instance_of::<StackOverflowError>(e) => {
 				self.base.body = "";
 				transpiler.diagnostics.error(&"Cannot analyze this initializer: %s".formatted(&Diagnostics::reason(e)), self.java);
 			},

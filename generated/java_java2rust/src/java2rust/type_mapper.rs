@@ -26,7 +26,7 @@ impl TypeMapper {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e) if java::lang::instance_of::<Throwable>(e) => {
+			Err(e) if java::lang::instance_of::<RuntimeException>(e) || java::lang::instance_of::<StackOverflowError>(e) => {
 				self.diagnostics.error(&"Couldn't describe type '%s': %s".formatted(r#type, &Diagnostics::reason(e)), r#type);
 			},
 			Err(_) => (),
@@ -99,7 +99,7 @@ impl TypeMapper {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(t) if java::lang::instance_of::<Throwable>(t) => {
+			Err(t) if java::lang::instance_of::<RuntimeException>(t) || java::lang::instance_of::<StackOverflowError>(t) => {
 				self.diagnostics.error(&"Cannot tell whether this type has a single abstract method: %s".formatted(&Diagnostics::reason(t)), r#type);
 			},
 			Err(_) => (),

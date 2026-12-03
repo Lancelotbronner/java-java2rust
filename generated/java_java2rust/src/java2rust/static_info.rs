@@ -104,7 +104,7 @@ impl StaticInfo {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(t) if java::lang::instance_of::<Throwable>(t) => {
+			Err(t) if java::lang::instance_of::<RuntimeException>(t) || java::lang::instance_of::<StackOverflowError>(t) => {
 				unimplemented!();
 			},
 			Err(_) => {
@@ -139,7 +139,7 @@ impl StaticInfo {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e) if java::lang::instance_of::<Throwable>(e) => {
+			Err(e) if java::lang::instance_of::<RuntimeException>(e) || java::lang::instance_of::<StackOverflowError>(e) => {
 				transpiler.diagnostics.error(&"Cannot resolve the declared type of this static field: %s".formatted(&Diagnostics::reason(e)), self.java);
 				return transpiler.typeMapper.describe(&self.java.get_type());
 			},

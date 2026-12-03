@@ -46,7 +46,7 @@ public class RustTyParams {
 					bounds.add(transpiler.typeMapper.describe(bt));
 				}
 				params.add(new Pair<>(param.getName(), bounds.toString()));
-			} catch (RuntimeException e) {
+			} catch (RuntimeException | StackOverflowError e) {
 				transpiler.diagnostics.error("Cannot resolve the bounds of type parameter '%s': %s".formatted(
 					param.getName(),
 					Diagnostics.reason(e)));

@@ -114,7 +114,7 @@ public class RustItem {
 	/// the crate’s name instead of the `crate` root (see
 	/// {@link NameRegistry.nameOf}, which picks between {@link #path()} and this).
 	public String absolutePath() {
-		return "%s::%s".formatted(module.absolute, name);
+		return module.absolute.child(name).toString();
 	}
 
 	/// Path used in supertrait / `impl … for …` positions: `pub` items
@@ -124,7 +124,7 @@ public class RustItem {
 	}
 
 	public String path() {
-		return "%s::%s".formatted(module.path, name);
+		return module.path.child(name).toString();
 	}
 
 	public String name() {
@@ -193,7 +193,7 @@ public class RustItem {
 		try {
 			if (resolved != null)
 				chain.addAll(TypeInfo.supers(resolved.asClass(), transpiler));
-		} catch (RuntimeException _) {
+		} catch (RuntimeException | StackOverflowError _) {
 			// Not class-like: the chain is this item.
 		}
 		return chain;

@@ -127,7 +127,7 @@ public final class RustImport {
 		// crate, {@link RustPackage#absolute} from another one — so the module segments are the names
 		// on disk (`nodeTypes` -> `node_types`), not the Java spelling the import literal carries.
 		// An on-demand import of a package stops at that package.
-		String rooted = crate == pkg.crate ? pkg.path : pkg.absolute;
+		String rooted = crate == pkg.crate ? pkg.path.toString() : pkg.absolute.toString();
 		return java.isAsterisk() ? "use %s;".formatted(rooted) : "use %s::%s;".formatted(
 			rooted,
 			tail());

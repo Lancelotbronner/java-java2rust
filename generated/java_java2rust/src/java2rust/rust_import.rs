@@ -130,7 +130,7 @@ impl RustImport {
 		// crate, {@link RustPackage#absolute} from another one — so the module segments are the names
 		// on disk (`nodeTypes` -> `node_types`), not the Java spelling the import literal carries.
 		// An on-demand import of a package stops at that package.
-		let rooted: String = if r#crate == self.pkg.crate { self.pkg.path } else { self.pkg.absolute };
+		let rooted: String = if r#crate == self.pkg.crate { self.pkg.path.to_string() } else { self.pkg.absolute.to_string() };
 		return if self.java.is_asterisk() { "use %s;".formatted(rooted) } else { "use %s::%s;".formatted(rooted, &self.tail()) };
 	}
 

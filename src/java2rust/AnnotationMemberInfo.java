@@ -43,7 +43,7 @@ public class AnnotationMemberInfo extends FunctionInfo {
 		try {
 			returnType = java.getType()
 				.isVoidType() ? "" : " -> %s".formatted(transpiler.typeMapper.describe(java.getType()));
-		} catch (RuntimeException e) {
+		} catch (RuntimeException | StackOverflowError e) {
 			returnType = "";
 			transpiler.diagnostics.error(
 				"Cannot analyze this annotation member: %s".formatted(Diagnostics.reason(e)), java);

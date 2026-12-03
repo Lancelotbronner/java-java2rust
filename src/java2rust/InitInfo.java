@@ -35,7 +35,7 @@ public class InitInfo extends FunctionInfo {
 	protected void render(JavaTranspiler transpiler) {
 		try {
 			body = transpiler.describe(java.getBody(), this);
-		} catch (RuntimeException e) {
+		} catch (RuntimeException | StackOverflowError e) {
 			body = "";
 			transpiler.diagnostics.error(
 				"Cannot analyze this initializer: %s".formatted(Diagnostics.reason(e)), java);

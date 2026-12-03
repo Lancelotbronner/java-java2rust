@@ -121,7 +121,7 @@ impl RustItem {
 	/// /// the crate’s name instead of the `crate` root (see
 	/// /// {@link NameRegistry.nameOf}, which picks between {@link #path()} and this).
 	pub fn absolute_path(&self) -> java::lang::String {
-		return "%s::%s".formatted(self.module.absolute, self.name);
+		return self.module.absolute.child(self.name).to_string();
 	}
 
 	/// /// Path used in supertrait / `impl … for …` positions: `pub` items
@@ -131,7 +131,7 @@ impl RustItem {
 	}
 
 	pub fn path(&self) -> java::lang::String {
-		return "%s::%s".formatted(self.module.path, self.name);
+		return self.module.path.child(self.name).to_string();
 	}
 
 	pub fn name(&self) -> java::lang::String {
@@ -210,7 +210,7 @@ impl RustItem {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(_) if java::lang::instance_of::<Throwable>(_) => {// Not class-like: the chain is this item.
+			Err(_) if java::lang::instance_of::<RuntimeException>(_) || java::lang::instance_of::<StackOverflowError>(_) => {// Not class-like: the chain is this item.
 			},
 			Err(_) => (),
 			Ok(_) => (),

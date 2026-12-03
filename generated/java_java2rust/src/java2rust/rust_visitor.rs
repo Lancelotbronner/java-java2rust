@@ -960,7 +960,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(e) if java::lang::instance_of::<Throwable>(e) => {
+			Err(e) if java::lang::instance_of::<RuntimeException>(e) || java::lang::instance_of::<StackOverflowError>(e) => {
 				// The target does not resolve: leave the value as printed.
 				return false;
 			},
@@ -1162,7 +1162,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e) if java::lang::instance_of::<Throwable>(e) => {
+				Err(e) if java::lang::instance_of::<RuntimeException>(e) || java::lang::instance_of::<StackOverflowError>(e) => {
 					self.transpiler.diagnostics.error(&"Cannot resolve this resource's type: %s".formatted(&Diagnostics::reason(e)), v);
 				},
 				Err(_) => (),
@@ -1263,7 +1263,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(t) if java::lang::instance_of::<Throwable>(t) => {
+			Err(t) if java::lang::instance_of::<RuntimeException>(t) || java::lang::instance_of::<StackOverflowError>(t) => {
 				self.transpiler.diagnostics.error(&"Cannot find the enum this constant belongs to: %s".formatted(&Diagnostics::reason(t)));
 			},
 			Err(_) => (),
@@ -1305,7 +1305,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(t) if java::lang::instance_of::<Throwable>(t) => {
+			Err(t) if java::lang::instance_of::<RuntimeException>(t) || java::lang::instance_of::<StackOverflowError>(t) => {
 				return -1;
 			},
 			Err(_) => {
@@ -1344,7 +1344,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 					// the declaration and caches its answer, so both spellings agree.
 					/* final */ let constant: bool = field.promotable(self.transpiler);
 					/* final */ let same_crate: bool = self.transpiler.registry.printing == null || owner.module.crate.name.equals(self.transpiler.registry.printing);
-					/* final */ let path: String = if constant { (if same_crate { owner.path() } else { owner.absolute_path() }) } else { (if same_crate { owner.module.path } else { owner.module.absolute }) };
+					/* final */ let path: String = if constant { (if same_crate { owner.path() } else { owner.absolute_path() }) } else { (if same_crate { owner.module.path.to_string() } else { owner.module.absolute.to_string() }) };
 					return "%s::%s".formatted(path, field.name);
 				}
 			}
@@ -1589,7 +1589,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(_) if java::lang::instance_of::<Throwable>(_) => {
+			Err(_) if java::lang::instance_of::<RuntimeException>(_) || java::lang::instance_of::<StackOverflowError>(_) => {
 				// The scope's type does not resolve either: nothing to out-name the call with.
 				unimplemented!();
 			},
@@ -1736,7 +1736,7 @@ impl RustVisitor {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(t) if java::lang::instance_of::<Throwable>(t) => {
+			Err(t) if java::lang::instance_of::<RuntimeException>(t) || java::lang::instance_of::<StackOverflowError>(t) => {
 				return false;
 			},
 			Err(_) => {

@@ -54,7 +54,7 @@ impl RustTyParams {
 				break 'try0 Ok(());
 			};
 			match r0 {
-				Err(e) if java::lang::instance_of::<Throwable>(e) => {
+				Err(e) if java::lang::instance_of::<RuntimeException>(e) || java::lang::instance_of::<StackOverflowError>(e) => {
 					transpiler.diagnostics.error(&"Cannot resolve the bounds of type parameter '%s': %s".formatted(&param.get_name(), &Diagnostics::reason(e)));
 					// A bound has nowhere to put a comment, so the parameter prints unbounded
 					// and the report above is where the failed bound goes.

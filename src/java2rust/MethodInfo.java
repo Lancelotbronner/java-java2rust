@@ -116,7 +116,7 @@ public class MethodInfo extends FunctionInfo {
 			v.item = target != null ? target : item;
 			expr.accept(v, null);
 			return v.toString();
-		} catch (RuntimeException t) {
+		} catch (RuntimeException | StackOverflowError t) {
 			transpiler.diagnostics.error(
 				"Cannot print this inlined body: %s".formatted(Diagnostics.reason(t)), expr);
 			return null;

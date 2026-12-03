@@ -79,7 +79,7 @@ public class TypeInfo {
 				RustItem supertrait = transpiler.registry.item(ref.getId());
 				supertraits.add(supertrait != null ? supertrait.implPath() : transpiler.typeMapper.typeName(
 					ref));
-			} catch (RuntimeException e) {
+			} catch (RuntimeException | StackOverflowError e) {
 				transpiler.diagnostics.error(
 					"Cannot resolve this supertrait: %s".formatted(
 						Diagnostics.reason(e)), t);
@@ -102,7 +102,7 @@ public class TypeInfo {
 					bounds.add(transpiler.typeMapper.describe(bound.getType()));
 				sb.append(bounds);
 				typeParams.add(sb.toString());
-			} catch (RuntimeException e) {
+			} catch (RuntimeException | StackOverflowError e) {
 				transpiler.diagnostics.error("Cannot resolve the bounds of type parameter '%s': %s".formatted(
 					param.getName(),
 					Diagnostics.reason(e)));
@@ -143,7 +143,7 @@ public class TypeInfo {
 	) {
 		try {
 			analyzeImpls(item, interfaces.get(), transpiler);
-		} catch (RuntimeException e) {
+		} catch (RuntimeException | StackOverflowError e) {
 			transpiler.diagnostics.error(
 				"Cannot resolve the interfaces this type implements: %s".formatted(Diagnostics.reason(
 					e)), item.java);
@@ -207,7 +207,7 @@ public class TypeInfo {
 					trait != null ? trait.implPath() : transpiler.typeMapper.describe(i),
 					item.name,
 					typarams.toImpl()));
-			} catch (RuntimeException e) {
+			} catch (RuntimeException | StackOverflowError e) {
 				transpiler.diagnostics.error(
 					"Cannot resolve this implemented interface: %s".formatted(Diagnostics.reason(e)),
 					item.java);

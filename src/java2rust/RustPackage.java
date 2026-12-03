@@ -20,10 +20,10 @@ import java.util.stream.Stream;
 
 public final class RustPackage extends RustItem {
 	public final String id;
-	public final String path;
+	public final RustPath path;
 	/// D-PATH: the module path rooted at this crate’s name — how a type in
 	/// this module is spelled from another crate (cf. {@link RustImport}).
-	public final String absolute;
+	public final RustPath absolute;
 	public final RustJar crate;
 	private final List<RustImport> imports = new ArrayList<>();
 	private final List<RustPackage> subpackages = new ArrayList<>();
@@ -43,15 +43,13 @@ public final class RustPackage extends RustItem {
 		// disk keep the bare name, since `mod r#type;` reads `type.rs`. The `crate` root
 		// is a path qualifier, not an identifier, so it never escapes.
 		List<String> rooted = ancestors().map(RustPackage::use).toList().reversed();
+		path = RustPath.rooted(rooted);
 		List<String> printed = rooted.stream()
 			.map(s -> s.equals("crate") ? s : Java2Rust.escapeKeyword(s))
 			.toList();
-		path = StringUtils.join(printed, "::");
 		List<String> foreign = printed.subList(1, printed.size());
 		String root = Java2Rust.escapeKeyword(crate.name);
-		absolute = foreign.isEmpty() ? root : "%s::%s".formatted(
-			root,
-			StringUtils.join(foreign, "::"));
+		absolute = RustPath.rooted(foreign.isEmpty() ? List.of(root) : prepend(root, foreign));
 	}
 
 	/// Returns a stream that iterates through parent modules starting at the current module.
@@ -75,6 +73,13 @@ public final class RustPackage extends RustItem {
 		if (module == null)
 			return null;
 		return module.module == null ? null : module;
+	}
+
+	private static List<String> prepend(String head, List<String> tail) {
+		List<String> values = new ArrayList<>(tail.size() + 1);
+		values.add(head);
+		values.addAll(tail);
+		return values;
 	}
 
 	public boolean isEmpty() {
@@ -265,12 +270,12 @@ public final class RustPackage extends RustItem {
 
 	@Override
 	public String id() {
-		return path;
+		return path.toString();
 	}
 
 	@Override
 	public String path() {
-		return path;
+		return path.toString();
 	}
 
 	@Override

@@ -88,7 +88,7 @@ public class StaticInfo {
 			if (value == null || !value.isField())
 				return null;
 			return value.asField();
-		} catch (RuntimeException t) {
+		} catch (RuntimeException | StackOverflowError t) {
 			return null;
 		}
 	}
@@ -111,7 +111,7 @@ public class StaticInfo {
 	private String describeType(JavaTranspiler transpiler) {
 		try {
 			return transpiler.typeMapper.describe(resolved.getType());
-		} catch (RuntimeException e) {
+		} catch (RuntimeException | StackOverflowError e) {
 			transpiler.diagnostics.error(
 				"Cannot resolve the declared type of this static field: %s".formatted(Diagnostics.reason(
 					e)), java);

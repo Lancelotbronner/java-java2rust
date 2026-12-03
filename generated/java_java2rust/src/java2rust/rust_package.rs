@@ -61,8 +61,8 @@ pub trait RustPackage: crate::java2rust::rust_item::RustItem {
 pub struct RustPackage {
 	base: crate::java2rust::rust_item::RustItem,
 	id: java::lang::String,
-	path: java::lang::String,
-	absolute: java::lang::String,
+	path: crate::java2rust::rust_path::RustPath,
+	absolute: crate::java2rust::rust_path::RustPath,
 	r#crate: crate::java2rust::rust_jar::RustJar,
 	imports: java::util::List,
 	subpackages: java::util::List,
@@ -93,15 +93,15 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 			r#mod.analyze_types(transpiler);
 		}
 	}
-	fn id(&self) -> java::lang::String { self.path }
+	fn id(&self) -> java::lang::String { self.path.to_string() }
 	/// /// D-PATH: this item’s path as it must be written from another crate: rooted at
 	/// /// the crate’s name instead of the `crate` root (see
 	/// /// {@link NameRegistry.nameOf}, which picks between {@link #path()} and this).
-	fn absolute_path(&self) -> java::lang::String { "%s::%s".formatted(self.base.module.absolute, self.base.name) }
+	fn absolute_path(&self) -> java::lang::String { self.base.module.absolute.child(self.base.name).to_string() }
 	/// /// Path used in supertrait / `impl … for …` positions: `pub` items
 	/// /// print their crate path, other items print bare.
 	fn impl_path(&self) -> java::lang::String { if self.base.visibility == crate::java2rust::rust_visibility::PUB { self.path() } else { self.base.name } }
-	fn path(&self) -> java::lang::String { self.path }
+	fn path(&self) -> java::lang::String { self.path.to_string() }
 	fn name(&self) -> java::lang::String { self.base.name }
 	/// /// The field info for an instance field declarator, created (and stored
 	/// /// on the node) when the declarator is first visited.
@@ -171,7 +171,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(_) if java::lang::instance_of::<Throwable>(_) => {// Not class-like: the chain is this item.
+			Err(_) if java::lang::instance_of::<RuntimeException>(_) || java::lang::instance_of::<StackOverflowError>(_) => {// Not class-like: the chain is this item.
 			},
 			Err(_) => (),
 			Ok(_) => (),
@@ -399,11 +399,18 @@ impl RustPackage {
 		// disk keep the bare name, since `mod r#type;` reads `type.rs`. The `crate` root
 		// is a path qualifier, not an identifier, so it never escapes.
 		let rooted: List = self_.ancestors().map(RustPackage::use).toList().reversed();
+		self_.path = RustPath::rooted(rooted);
 		let printed: List = rooted.stream().map(|s| if s.equals("crate") { s } else { Java2Rust::escape_keyword(s) }).to_list();
-		self_.path = StringUtils::join(printed, "::");
 		let foreign: List = printed.subList(1, &printed.size());
 		let root: String = Java2Rust::escape_keyword(r#crate.name);
-		self_.absolute = if foreign.isEmpty() { root } else { "%s::%s".formatted(root, &StringUtils::join(foreign, "::")) };
+		self_.absolute = RustPath::rooted(if foreign.isEmpty() { List::of(root) } else { crate::java2rust::rust_package::RustPackage::prepend(root, foreign) });
 		self_
+	}
+
+	fn prepend(head: &java::lang::String, tail: &java::util::List) -> java::util::List {
+		let values: List = ArrayList::new(tail.size() + 1);
+		values.add(head);
+		values.addAll(tail);
+		return values;
 	}
 }

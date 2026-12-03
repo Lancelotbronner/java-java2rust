@@ -20,6 +20,7 @@ pub mod crate_output_plan;
 pub mod constructor_info;
 pub mod diagnostics;
 pub mod rust_statement_renderer;
+pub mod rust_path;
 pub mod rust_item;
 pub mod rust_render;
 pub mod java_transpiler;
