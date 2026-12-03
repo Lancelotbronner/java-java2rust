@@ -284,7 +284,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ex
 		if self.base.base.wrapped_node.get_name().to_string()?.equals(name) {
 			let type_of_scope: ResolvedType = JavaParserFacade::get(self.base.base.type_solver).get_type(scope)?;
 			if type_of_scope.is_array() && crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::field_access_context::FieldAccessContext::ARRAY_LENGTH_FIELD_NAME.equals(name) {
-				return Optional::of(Value::new(ResolvedPrimitiveType::Int, crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::field_access_context::FieldAccessContext::ARRAY_LENGTH_FIELD_NAME));
+				return Optional::of(Value::new(javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Int, crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::field_access_context::FieldAccessContext::ARRAY_LENGTH_FIELD_NAME));
 			}
 			if type_of_scope.is_reference_type() {
 				return self.solve_symbol_as_value(name, &type_of_scope.as_reference_type()?);

@@ -18,17 +18,17 @@ use java::util::List;
 pub trait ModifierValidator: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator {
 	fn validate_class_modifiers(&self, n: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter);
 	fn validate_interface_modifiers(&self, n: &crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter);
-	fn validate_modifiers<T: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers+crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange>(&self, n: T, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter, allowed_modifiers: &mut [Keyword]);
-	fn remove_modifier_from_array(&self, m: &Keyword, allowed_modifiers: &mut [Keyword]) -> &[Keyword];
+	fn validate_modifiers<T: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers+crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange>(&self, n: T, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter, allowed_modifiers: &mut [crate::com::github::javaparser::ast::modifier::Keyword]);
+	fn remove_modifier_from_array(&self, m: &crate::com::github::javaparser::ast::modifier::Keyword, allowed_modifiers: &mut [crate::com::github::javaparser::ast::modifier::Keyword]) -> &[crate::com::github::javaparser::ast::modifier::Keyword];
 	fn array_contains(&self, items: &[java::lang::Object], search_item: &java::lang::Object) -> bool;
-	fn validate_at_most_one_of<T: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers+crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange>(&self, t: T, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter, modifiers: &[Keyword]);
+	fn validate_at_most_one_of<T: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers+crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange>(&self, t: T, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter, modifiers: &[crate::com::github::javaparser::ast::modifier::Keyword]);
 }
 
 pub struct ModifierValidator {
 	base: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator,
-	interface_with_nothing_special: &[Keyword],
-	interface_with_static_and_default: &[Keyword],
-	interface_with_static_and_default_and_private: &[Keyword],
+	interface_with_nothing_special: &[crate::com::github::javaparser::ast::modifier::Keyword],
+	interface_with_static_and_default: &[crate::com::github::javaparser::ast::modifier::Keyword],
+	interface_with_static_and_default_and_private: &[crate::com::github::javaparser::ast::modifier::Keyword],
 	has_strictfp: bool,
 	has_default_and_static_interface_methods: bool,
 	has_private_interface_methods: bool,
@@ -882,7 +882,7 @@ impl crate::com::github::javaparser::ast::validator::language_level_validations:
 			self.validate_modifiers(n, reporter, Keyword::Public, Keyword::Protected, Keyword::Private, Keyword::Abstract, Keyword::Static, Keyword::Strictfp, Keyword::Sealed, Keyword::NonSealed);
 		}
 	}
-	fn validate_modifiers<T: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers+crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange>(&self, n: T, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter, allowed_modifiers: &mut [Keyword]) {
+	fn validate_modifiers<T: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers+crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange>(&self, n: T, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter, allowed_modifiers: &mut [crate::com::github::javaparser::ast::modifier::Keyword]) {
 		self.validate_at_most_one_of(n, reporter, Keyword::Public, Keyword::Protected, Keyword::Private);
 		self.validate_at_most_one_of(n, reporter, Keyword::Final, Keyword::Abstract);
 		if self.has_strictfp {
@@ -896,7 +896,7 @@ impl crate::com::github::javaparser::ast::validator::language_level_validations:
 			}
 		}
 	}
-	fn remove_modifier_from_array(&self, m: &Keyword, allowed_modifiers: &mut [Keyword]) -> &[Keyword] {
+	fn remove_modifier_from_array(&self, m: &crate::com::github::javaparser::ast::modifier::Keyword, allowed_modifiers: &mut [crate::com::github::javaparser::ast::modifier::Keyword]) -> &[crate::com::github::javaparser::ast::modifier::Keyword] {
 		/* final */ let new_modifiers: List = ArrayList::new(&java::util::Arrays::asList(allowed_modifiers));
 		new_modifiers.remove(m);
 		allowed_modifiers = new_modifiers.toArray(&[None; 0]);
@@ -910,7 +910,7 @@ impl crate::com::github::javaparser::ast::validator::language_level_validations:
 		}
 		return false;
 	}
-	fn validate_at_most_one_of<T: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers+crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange>(&self, t: T, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter, modifiers: &[Keyword]) {
+	fn validate_at_most_one_of<T: crate::com::github::javaparser::ast::node_types::node_with_modifiers::NodeWithModifiers+crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange>(&self, t: T, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter, modifiers: &[crate::com::github::javaparser::ast::modifier::Keyword]) {
 		let found_modifiers: List = ArrayList::new();
 		for m in modifiers {
 			if t.has_modifier(m) {

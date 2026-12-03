@@ -15,7 +15,7 @@ pub trait NumericEntityUnescaper: crate::org::apache::commons::lang3::text::tran
 	/// Tests whether the passed in option is currently set.
 	/// @param option to check state of.
 	/// @return whether the option is set.
-	fn is_set(&self, option: &OPTION) -> bool;
+	fn is_set(&self, option: &crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::OPTION) -> bool;
 }
 
 pub struct NumericEntityUnescaper {
@@ -47,10 +47,10 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 			}
 			/* final */ let semi_next: bool = end != seq_end && input.charAt(end) == ';';
 			if !semi_next {
-				if self.is_set(OPTION::Semicolonrequired) {
+				if self.is_set(crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::OPTION::Semicolonrequired) {
 					return 0;
 				}
-				if self.is_set(OPTION::Errorifnosemicolon) {
+				if self.is_set(crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::OPTION::Errorifnosemicolon) {
 					return Err(IllegalArgumentException::new("Semi-colon required at end of numeric entity"));
 				}
 			}
@@ -106,10 +106,10 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 			}
 			/* final */ let semi_next: bool = end != seq_end && input.charAt(end) == ';';
 			if !semi_next {
-				if self.is_set(OPTION::Semicolonrequired) {
+				if self.is_set(crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::OPTION::Semicolonrequired) {
 					return 0;
 				}
-				if self.is_set(OPTION::Errorifnosemicolon) {
+				if self.is_set(crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::OPTION::Errorifnosemicolon) {
 					return Err(IllegalArgumentException::new("Semi-colon required at end of numeric entity"));
 				}
 			}
@@ -165,10 +165,10 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 			}
 			/* final */ let semi_next: bool = end != seq_end && input.charAt(end) == ';';
 			if !semi_next {
-				if self.is_set(OPTION::Semicolonrequired) {
+				if self.is_set(crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::OPTION::Semicolonrequired) {
 					return 0;
 				}
-				if self.is_set(OPTION::Errorifnosemicolon) {
+				if self.is_set(crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::OPTION::Errorifnosemicolon) {
 					return Err(IllegalArgumentException::new("Semi-colon required at end of numeric entity"));
 				}
 			}
@@ -216,11 +216,11 @@ impl crate::org::apache::commons::lang3::text::translate::numeric_entity_unescap
 	/// Tests whether the passed in option is currently set.
 	/// @param option to check state of.
 	/// @return whether the option is set.
-	fn is_set(&self, option: &OPTION) -> bool { self.options != null && self.options.contains(option) }
+	fn is_set(&self, option: &crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::OPTION) -> bool { self.options != null && self.options.contains(option) }
 }
 
 impl NumericEntityUnescaper {
-	pub fn new(options: &[OPTION]) -> crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::NumericEntityUnescaper {
+	pub fn new(options: &[crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::OPTION]) -> crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::NumericEntityUnescaper {
 		let mut self_ = NumericEntityUnescaper {
 			base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::new(),
 			options: null,
@@ -229,7 +229,7 @@ impl NumericEntityUnescaper {
 		if options.length > 0 {
 			self_.options = EnumSet::copyOf(&Arrays::asList(options));
 		} else {
-			self_.options = EnumSet::copyOf(&Collections::singletonList(OPTION::Semicolonrequired));
+			self_.options = EnumSet::copyOf(&Collections::singletonList(crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::OPTION::Semicolonrequired));
 		}
 		self_
 	}

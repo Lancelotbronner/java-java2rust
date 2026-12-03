@@ -127,7 +127,7 @@ impl<T> Range {
 		Objects::requireNonNull(element1, "element1");
 		Objects::requireNonNull(element2, "element2");
 		if comp == null {
-			self_.comparator = ComparableComparator::Instance;
+			self_.comparator = crate::org::apache::commons::lang3::range::ComparableComparator::Instance;
 		} else {
 			self_.comparator = comp;
 		}
@@ -338,7 +338,7 @@ impl<T> Range {
 	/// method is the only way to check if a null comparator was specified.</p>
 	/// @return true if using natural ordering.
 	pub fn is_natural_ordering(&self) -> bool {
-		return self.comparator == ComparableComparator::Instance;
+		return self.comparator == crate::org::apache::commons::lang3::range::ComparableComparator::Instance;
 	}
 
 	/// Tests whether this range is overlapped by the specified range.

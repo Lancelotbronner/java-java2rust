@@ -6,7 +6,7 @@ use crate::com::github::javaparser::utils::utils::Utils::screamingToCamelCase;
 /// For example <code>{@link String}</code>
 pub struct JavadocInlineTag {
 	tag_name: java::lang::String,
-	r#type: Type,
+	r#type: crate::com::github::javaparser::javadoc::description::javadoc_inline_tag::Type,
 	content: java::lang::String,
 }
 
@@ -25,7 +25,7 @@ impl JavadocInlineTag {
 		return JavadocInlineTag::new(tag_name, r#type, content);
 	}
 
-	pub fn new(tag_name: &java::lang::String, r#type: &Type, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::description::javadoc_inline_tag::JavadocInlineTag {
+	pub fn new(tag_name: &java::lang::String, r#type: &crate::com::github::javaparser::javadoc::description::javadoc_inline_tag::Type, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::description::javadoc_inline_tag::JavadocInlineTag {
 		let mut self_ = JavadocInlineTag {
 			tag_name: null,
 			r#type: null,
@@ -38,7 +38,7 @@ impl JavadocInlineTag {
 		self_
 	}
 
-	pub fn get_type(&self) -> Type {
+	pub fn get_type(&self) -> crate::com::github::javaparser::javadoc::description::javadoc_inline_tag::Type {
 		return self.r#type;
 	}
 

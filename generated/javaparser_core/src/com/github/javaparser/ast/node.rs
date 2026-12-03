@@ -103,7 +103,7 @@ pub struct Node {
 	data: java::util::IdentityHashMap,
 	comment: crate::com::github::javaparser::ast::comments::comment::Comment,
 	observers: java::util::ArrayList,
-	parsed: Parsedness,
+	parsed: crate::com::github::javaparser::ast::node::Parsedness,
 }
 
 impl Node {
@@ -197,7 +197,7 @@ impl Node {
 		if self.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::Range, self.range, range);
+		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Range, self.range, range);
 		self.range = range;
 		return self;
 	}
@@ -208,7 +208,7 @@ impl Node {
 		if self.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::Comment, self.comment, comment);
+		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment, self.comment, comment);
 		if self.comment != null {
 			self.comment.set_commented_node(null)?;
 		}
@@ -235,12 +235,12 @@ impl Node {
 	pub fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -288,7 +288,7 @@ impl Node {
 	}
 
 	pub fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
-		self.notify_property_change(ObservableProperty::Comment, null, comment);
+		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment, null, comment);
 		self.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
@@ -296,7 +296,7 @@ impl Node {
 	pub fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.orphan_comments.remove(comment);
 		if removed {
-			self.notify_property_change(ObservableProperty::Comment, comment, null);
+			self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment, comment, null);
 			comment.set_parent_node(null);
 			self.orphan_comments.trimToSize();
 		}
@@ -499,7 +499,7 @@ impl Node {
 		}
 	}
 
-	pub fn notify_property_change<P>(&self, property: &ObservableProperty, old_value: P, new_value: P) {
+	pub fn notify_property_change<P>(&self, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, old_value: P, new_value: P) {
 		self.observers.forEach(|o| o.property_change(self, property, old_value, new_value));
 	}
 
@@ -517,7 +517,7 @@ impl Node {
 
 	/// Register a new observer for the given node. Depending on the mode specified also descendants, existing
 	/// and new, could be observed. For more details see <i>ObserverRegistrationMode</i>.
-	pub fn register(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver, mode: &ObserverRegistrationMode) /* thrown(java.lang.IllegalArgumentException | java.lang.UnsupportedOperationException) */ {
+	pub fn register(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver, mode: &crate::com::github::javaparser::ast::node::ObserverRegistrationMode) /* thrown(java.lang.IllegalArgumentException | java.lang.UnsupportedOperationException) */ {
 		if mode == null {
 			return Err(IllegalArgumentException::new("Mode should be not null"));
 		}
@@ -583,12 +583,12 @@ impl Node {
 
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
-	pub fn get_parsed(&self) -> Parsedness {
+	pub fn get_parsed(&self) -> crate::com::github::javaparser::ast::node::Parsedness {
 		return self.parsed;
 	}
 
 	/// Used by the parser to flag unparsable nodes.
-	pub fn set_parsed(&mut self, parsed: &Parsedness) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn set_parsed(&mut self, parsed: &crate::com::github::javaparser::ast::node::Parsedness) -> crate::com::github::javaparser::ast::node::Node {
 		self.parsed = parsed;
 		return self;
 	}
@@ -624,14 +624,14 @@ impl Node {
 		return Optional::empty();
 	}
 
-	pub fn get_line_ending_style_or_default(&self, default_line_separator: &LineSeparator) -> LineSeparator {
+	pub fn get_line_ending_style_or_default(&self, default_line_separator: &crate::com::github::javaparser::utils::line_separator::LineSeparator) -> crate::com::github::javaparser::utils::line_separator::LineSeparator {
 		if self.get_line_ending_style().is_standard_eol() {
 			return self.get_line_ending_style();
 		}
 		return default_line_separator;
 	}
 
-	pub fn get_line_ending_style(&self) -> LineSeparator {
+	pub fn get_line_ending_style(&self) -> crate::com::github::javaparser::utils::line_separator::LineSeparator {
 		let mut current: Node = self;
 		// First check this node
 		if current.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
@@ -646,7 +646,7 @@ impl Node {
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
-		return LineSeparator::System;
+		return crate::com::github::javaparser::utils::line_separator::LineSeparator::System;
 	}
 
 	pub fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver {
@@ -658,7 +658,7 @@ impl Node {
 		}).orElseThrow(|| IllegalStateException::new("The node is not inserted in a CompilationUnit"));
 	}
 
-	fn tree_iterator(&self, traversal: &TreeTraversal) -> java::util::Iterator {
+	fn tree_iterator(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::Iterator {
 		match traversal {
 			TreeTraversal::Breadthfirst => BreadthFirstIterator::new(self),
 			TreeTraversal::Postorder => PostOrderIterator::new(self),
@@ -671,12 +671,12 @@ impl Node {
 		}
 	}
 
-	fn tree_iterable(&self, traversal: &TreeTraversal) -> java::lang::Iterable {
+	fn tree_iterable(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::lang::Iterable {
 		return || self.tree_iterator(traversal)?;
 	}
 
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	pub fn stream(&self, traversal: &TreeTraversal) -> java::util::stream::Stream {
+	pub fn stream(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::stream::Stream {
 		return StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false);
 	}
 
@@ -687,7 +687,7 @@ impl Node {
 
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	pub fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn walk(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
 		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
@@ -701,7 +701,7 @@ impl Node {
 
 	/// Walks the AST with pre-order traversal, calling the consumer for every node of type "nodeType".
 	pub fn walk<T>(&self, node_type: &java::lang::Class, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
-		self.walk(TreeTraversal::Preorder, |node| {
+		self.walk(crate::com::github::javaparser::ast::node::TreeTraversal::Preorder, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				consumer.accept(&node_type.cast(node));
 			}
@@ -716,7 +716,7 @@ impl Node {
 	}
 
 	/// Walks the AST with specified traversal order, returning all nodes of type "nodeType".
-	pub fn find_all<T>(&self, node_type: &java::lang::Class, traversal: &TreeTraversal) -> java::util::List {
+	pub fn find_all<T>(&self, node_type: &java::lang::Class, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::List {
 		/* final */ let found: List = ArrayList::new();
 		self.walk(traversal, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
@@ -740,7 +740,7 @@ impl Node {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	pub fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+	pub fn find_first<T>(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
@@ -752,7 +752,7 @@ impl Node {
 
 	/// Walks the AST with pre-order traversal, returning the first node of type "nodeType" or empty() if none is found.
 	pub fn find_first<N>(&self, node_type: &java::lang::Class) -> java::util::Optional {
-		return self.find_first(TreeTraversal::Preorder, |node| {
+		return self.find_first(crate::com::github::javaparser::ast::node::TreeTraversal::Preorder, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				return Optional::of(&node_type.cast(node));
 			}
@@ -763,7 +763,7 @@ impl Node {
 	/// Walks the AST with pre-order traversal, returning the first node of type "nodeType" that matches "predicate" or empty() if none is
 	/// found.
 	pub fn find_first<N>(&self, node_type: &java::lang::Class, predicate: &java::util::function::Predicate) -> java::util::Optional {
-		return self.find_first(TreeTraversal::Preorder, |node| {
+		return self.find_first(crate::com::github::javaparser::ast::node::TreeTraversal::Preorder, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				/* final */ let cast_node: N = node_type.cast(node);
 				if predicate.test(cast_node) {
@@ -857,7 +857,7 @@ pub static NODE_BY_BEGIN_POSITION: java::util::Comparator = |a, b| {
 	return 0;
 };
 
-static prettyPrinterNoCommentsConfiguration: crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration = DefaultPrinterConfiguration::new().remove_option(DefaultConfigurationOption::new(ConfigOption::PrintComments));
+static prettyPrinterNoCommentsConfiguration: crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration = DefaultPrinterConfiguration::new().remove_option(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintComments));
 
 pub static SYMBOL_RESOLVER_KEY: crate::com::github::javaparser::ast::data_key::DataKey = Anon::new();
 

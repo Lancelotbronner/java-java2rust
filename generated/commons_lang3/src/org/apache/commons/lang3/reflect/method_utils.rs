@@ -426,7 +426,7 @@ impl MethodUtils {
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
 	/// @since 3.2
-	pub fn get_override_hierarchy(method: &java::lang::reflect::Method, interfaces_behavior: &Interfaces) -> java::util::Set {
+	pub fn get_override_hierarchy(method: &java::lang::reflect::Method, interfaces_behavior: &crate::org::apache::commons::lang3::class_utils::Interfaces) -> java::util::Set {
 		Objects::requireNonNull(method, "method");
 		/* final */ let result: Set = LinkedHashSet::new();
 		result.add(method);

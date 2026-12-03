@@ -66,7 +66,7 @@ impl JavaVersion {
 			JavaVersion::Java24 => 24,
 			JavaVersion::Java25 => 25,
 			JavaVersion::Java26 => 26,
-			JavaVersion::JavaRecent => JavaVersion::max_version(),
+			JavaVersion::JavaRecent => crate::org::apache::commons::lang3::java_version::JavaVersion::max_version(),
 		}
 	}
 
@@ -100,7 +100,7 @@ impl JavaVersion {
 			JavaVersion::Java24 => "24",
 			JavaVersion::Java25 => "25",
 			JavaVersion::Java26 => "26",
-			JavaVersion::JavaRecent => Float::toString(&JavaVersion::max_version()),
+			JavaVersion::JavaRecent => Float::toString(&crate::org::apache::commons::lang3::java_version::JavaVersion::max_version()),
 		}
 	}
 }

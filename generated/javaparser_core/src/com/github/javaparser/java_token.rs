@@ -103,7 +103,7 @@ impl JavaToken {
 			content = content.substring(1, content.length() - 1);
 		}
 		if TokenTypes::is_end_of_line_token(kind) {
-			content = LineSeparator::System.as_raw_string();
+			content = crate::com::github::javaparser::utils::line_separator::LineSeparator::System.as_raw_string();
 		} else if TokenTypes::is_whitespace(kind) {
 			content = " ";
 		}
@@ -193,7 +193,7 @@ impl JavaToken {
 		return self == crate::com::github::javaparser::java_token::INVALID;
 	}
 
-	pub fn get_category(&self) -> Category {
+	pub fn get_category(&self) -> crate::com::github::javaparser::java_token::Category {
 		return TokenTypes::get_category(self.kind)?;
 	}
 
@@ -652,7 +652,7 @@ impl Kind {
 		}
 	}
 
-	pub fn value_of(kind: i32) -> Kind {
+	pub fn value_of(kind: i32) -> crate::com::github::javaparser::java_token::Kind {
 		match kind {
 			152 => Kind::UnnamedPlaceholder,
 			151 => Kind::CtrlZ,

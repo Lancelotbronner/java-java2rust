@@ -129,11 +129,11 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// The same, for a scope that resolved as a type rather than a value: the
 	/// /// {@link visit(FieldAccessExpr, Object)} catch arm reaches here when javaparser cannot resolve
 	/// /// the whole chain, so only the scope's type id is known and the member id must be rebuilt as
-	/// /// `<owner id>.<member>` — the way {@link DeclVisitor} registers a nested type.
+	/// /// `<owner id>.<member>` — the way {@link JavaPreanalyzer} registers a nested type.
 	fn type_member_path(&self, owner_id: &java::lang::String, bare: &java::lang::String) -> java::lang::String;
 	/// /// The registered name of a member, when that name is a path: a member id (`<owner id>.<member>`) is
 	/// /// registered under its declaring type’s path plus the member (see
-	/// /// {@link DeclVisitor#visit(VariableDeclarator, Object)}), so the path already names the scope —
+	/// /// {@link JavaPreanalyzer#visit(VariableDeclarator, Object)}), so the path already names the scope —
 	/// /// printing the scope as well splices the crate root into the middle of it. An id registered with
 	/// /// the bare member name (D1 enums, instance fields) keeps printing `<scope>.<member>`.
 	fn member_path(&self, id: &java::lang::String, bare: &java::lang::String) -> java::lang::String;
@@ -1015,12 +1015,12 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 	fn print_ternary_branch(&mut self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, arg: &java::lang::Object) {
 		if java::lang::instance_of::<UnaryExpr>(e) {
 			/* final */ let op: Operator = ue.get_operator();
-			if op == Operator::PostfixIncrement || op == Operator::PrefixIncrement || op == Operator::PostfixDecrement || op == Operator::PrefixDecrement {
+			if op == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PostfixIncrement || op == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PrefixIncrement || op == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PostfixDecrement || op == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PrefixDecrement {
 				self.printer.print("let v = ");
 				ue.get_expression().accept(self, arg);
 				self.printer.print("; ");
 				ue.get_expression().accept(self, arg);
-				self.printer.print(if op == Operator::PostfixIncrement || op == Operator::PrefixIncrement { " += 1; v" } else { " -= 1; v" });
+				self.printer.print(if op == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PostfixIncrement || op == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PrefixIncrement { " += 1; v" } else { " -= 1; v" });
 				return;
 			}
 		}
@@ -1085,8 +1085,8 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 	/// /// i.e. one whose superclass is `java.lang.Object`.
 	fn declares_no_superclass(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt) -> bool { self.item != null && java::lang::instance_of::<ClassOrInterfaceDeclaration>(self.item.java) && d.get_extended_types().is_empty() }
 	fn is_name_expr(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<NameExpr>(e) && ne.get_name_as_string().equals(var_name) }
-	fn is_increment_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<UnaryExpr>(e) && (ue.get_operator() == Operator::PostfixIncrement || ue.get_operator() == Operator::PrefixIncrement) && self.is_name_expr(&ue.get_expression(), var_name) }
-	fn is_decrement_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<UnaryExpr>(e) && (ue.get_operator() == Operator::PostfixDecrement || ue.get_operator() == Operator::PrefixDecrement) && self.is_name_expr(&ue.get_expression(), var_name) }
+	fn is_increment_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<UnaryExpr>(e) && (ue.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PostfixIncrement || ue.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PrefixIncrement) && self.is_name_expr(&ue.get_expression(), var_name) }
+	fn is_decrement_of(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, var_name: &java::lang::String) -> bool { java::lang::instance_of::<UnaryExpr>(e) && (ue.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PostfixDecrement || ue.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PrefixDecrement) && self.is_name_expr(&ue.get_expression(), var_name) }
 	/// /// Prints a tail-position switch expression as `match …` (arms indented
 	/// /// one level), with a `return` prefix only when `withReturn`.
 	fn print_tail_match(&mut self, se: &javaparser_core::com::github::javaparser::ast::expr::switch_expr::SwitchExpr, arg: &java::lang::Object, with_return: bool) {
@@ -1216,7 +1216,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		if scope == null {
 			return false;
 		}
-		return !scope.find_all(java::lang::class_of::<Node>(), |node| (java::lang::instance_of::<AssignExpr>(node) && self.is_name_expr(&a.get_target(), name)) || (java::lang::instance_of::<UnaryExpr>(node) && (u.get_operator() == Operator::PrefixIncrement || u.get_operator() == Operator::PrefixDecrement || u.get_operator() == Operator::PostfixIncrement || u.get_operator() == Operator::PostfixDecrement) && self.is_name_expr(&u.get_expression(), name)))?.isEmpty();
+		return !scope.find_all(java::lang::class_of::<Node>(), |node| (java::lang::instance_of::<AssignExpr>(node) && self.is_name_expr(&a.get_target(), name)) || (java::lang::instance_of::<UnaryExpr>(node) && (u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PrefixIncrement || u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PrefixDecrement || u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PostfixIncrement || u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::PostfixDecrement) && self.is_name_expr(&u.get_expression(), name)))?.isEmpty();
 	}
 	fn is_embedded_in_stmt(&self, n: &javaparser_core::com::github::javaparser::ast::expr::unary_expr::UnaryExpr) -> bool {
 		let parent: Node = n.get_parent_node().get();
@@ -1369,7 +1369,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 	/// /// The same, for a scope that resolved as a type rather than a value: the
 	/// /// {@link visit(FieldAccessExpr, Object)} catch arm reaches here when javaparser cannot resolve
 	/// /// the whole chain, so only the scope's type id is known and the member id must be rebuilt as
-	/// /// `<owner id>.<member>` — the way {@link DeclVisitor} registers a nested type.
+	/// /// `<owner id>.<member>` — the way {@link JavaPreanalyzer} registers a nested type.
 	fn type_member_path(&self, owner_id: &java::lang::String, bare: &java::lang::String) -> java::lang::String {
 		/* final */ let member: String = "%s.%s".formatted(owner_id, bare);
 		if self.transpiler.registry.item(member) != null {
@@ -1379,7 +1379,7 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 	}
 	/// /// The registered name of a member, when that name is a path: a member id (`<owner id>.<member>`) is
 	/// /// registered under its declaring type’s path plus the member (see
-	/// /// {@link DeclVisitor#visit(VariableDeclarator, Object)}), so the path already names the scope —
+	/// /// {@link JavaPreanalyzer#visit(VariableDeclarator, Object)}), so the path already names the scope —
 	/// /// printing the scope as well splices the crate root into the middle of it. An id registered with
 	/// /// the bare member name (D1 enums, instance fields) keeps printing `<scope>.<member>`.
 	fn member_path(&self, id: &java::lang::String, bare: &java::lang::String) -> java::lang::String {
@@ -1669,7 +1669,7 @@ impl RustVisitor {
 		self_
 	}
 
-	fn description_of(op: &Operator) -> java::lang::String {
+	fn description_of(op: &javaparser_core::com::github::javaparser::ast::expr::assign_expr::Operator) -> java::lang::String {
 		match op {
 			Operator::Assign => "=",
 			Operator::BinaryAnd => "&=",
@@ -1686,7 +1686,7 @@ impl RustVisitor {
 		}
 	}
 
-	fn description_of(op: &Operator) -> java::lang::String {
+	fn description_of(op: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator) -> java::lang::String {
 		match op {
 			Operator::Or => "||",
 			Operator::And => "&&",
@@ -1710,7 +1710,7 @@ impl RustVisitor {
 		}
 	}
 
-	pub fn description_of(primitive: &Primitive) -> java::lang::String {
+	pub fn description_of(primitive: &javaparser_core::com::github::javaparser::ast::r#type::primitive_type::Primitive) -> java::lang::String {
 		match primitive {
 			Primitive::Boolean => "bool",
 			Primitive::Byte => "i8",

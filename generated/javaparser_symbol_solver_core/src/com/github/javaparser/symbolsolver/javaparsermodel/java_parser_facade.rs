@@ -498,10 +498,10 @@ impl JavaParserFacade {
 		return Err(UnsupportedOperationException::new("Unable to resolve method reference " + method_reference_expr + " with param types " + param_types + ". Candidates found: " + candidate_methods.size() + " method(s) named '" + method_name + "' in type " + type_of_scope));
 	}
 
-	fn get_binary_type_concrete(&self, left: &javaparser_core::com::github::javaparser::ast::node::Node, right: &javaparser_core::com::github::javaparser::ast::node::Node, solve_lambdas: bool, operator: &Operator) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn get_binary_type_concrete(&self, left: &javaparser_core::com::github::javaparser::ast::node::Node, right: &javaparser_core::com::github::javaparser::ast::node::Node, solve_lambdas: bool, operator: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		let left_type: ResolvedType = self.get_type_concrete(left, solve_lambdas)?;
 		let right_type: ResolvedType = self.get_type_concrete(right, solve_lambdas)?;
-		if operator == Operator::Plus {
+		if operator == javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Plus {
 			let is_left_string: bool = left_type.is_reference_type() && left_type.as_reference_type()?.get_qualified_name().equals(crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JAVA_LANG_STRING);
 			let is_right_string: bool = right_type.is_reference_type() && right_type.as_reference_type()?.get_qualified_name().equals(crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JAVA_LANG_STRING);
 			if is_left_string || is_right_string {

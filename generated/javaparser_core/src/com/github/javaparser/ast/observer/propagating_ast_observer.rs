@@ -14,16 +14,16 @@ impl PropagatingAstObserver {
 		return Anon::new();
 	}
 
-	pub fn property_change(&self, observed_node: &crate::com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) {
+	pub fn property_change(&self, observed_node: &crate::com::github::javaparser::ast::node::Node, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) {
 		self.consider_removing(old_value);
 		self.consider_adding(new_value);
 		self.concrete_property_change(observed_node, property, old_value, new_value);
 	}
 
-	pub fn list_change(&self, observed_node: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &ListChangeType, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) {
-		if r#type == ListChangeType::Removal {
+	pub fn list_change(&self, observed_node: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::observer::ast_observer::ListChangeType, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) {
+		if r#type == crate::com::github::javaparser::ast::observer::ast_observer::ListChangeType::Removal {
 			self.consider_removing(node_added_or_removed);
-		} else if r#type == ListChangeType::Addition {
+		} else if r#type == crate::com::github::javaparser::ast::observer::ast_observer::ListChangeType::Addition {
 			self.consider_adding(node_added_or_removed);
 		}
 		self.concrete_list_change(observed_node, r#type, index, node_added_or_removed);
@@ -38,10 +38,10 @@ impl PropagatingAstObserver {
 		self.concrete_list_replacement(observed_node, index, old_node, new_node);
 	}
 
-	pub fn concrete_property_change(&self, observed_node: &crate::com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) {// do nothing
+	pub fn concrete_property_change(&self, observed_node: &crate::com::github::javaparser::ast::node::Node, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) {// do nothing
 	}
 
-	pub fn concrete_list_change(&self, observed_node: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &ListChangeType, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) {// do nothing
+	pub fn concrete_list_change(&self, observed_node: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::observer::ast_observer::ListChangeType, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) {// do nothing
 	}
 
 	pub fn concrete_list_replacement(&self, observed_node: &crate::com::github::javaparser::ast::node_list::NodeList, index: i32, old_value: &crate::com::github::javaparser::ast::node::Node, new_value: &crate::com::github::javaparser::ast::node::Node) {// do nothing
@@ -72,11 +72,11 @@ impl crate::com::github::javaparser::ast::observer::ast_observer::AstObserver fo
 struct Anon;
 
 impl Anon {
-	pub fn concrete_property_change(&self, observed_node: &crate::com::github::javaparser::ast::node::Node, property: &ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) {
+	pub fn concrete_property_change(&self, observed_node: &crate::com::github::javaparser::ast::node::Node, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) {
 		observer.property_change(observed_node, property, old_value, new_value);
 	}
 
-	pub fn concrete_list_change(&self, observed_node: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &ListChangeType, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) {
+	pub fn concrete_list_change(&self, observed_node: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::observer::ast_observer::ListChangeType, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) {
 		observer.list_change(observed_node, r#type, index, node_added_or_removed);
 	}
 

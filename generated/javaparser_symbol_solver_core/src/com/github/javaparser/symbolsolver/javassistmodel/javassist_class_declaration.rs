@@ -56,7 +56,7 @@ pub trait JavassistClassDeclaration: crate::com::github::javaparser::symbolsolve
 	fn is_interface(&self) -> bool;
 	fn to_string(&self) -> java::lang::String;
 	fn get_type_parameters(&self) -> java::util::List;
-	fn access_specifier(&self) -> AccessSpecifier;
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 	fn get_constructors(&self) -> java::util::List;
 	fn container_type(&self) -> java::util::Optional;
 	fn internal_types(&self) -> java::util::Set;
@@ -241,7 +241,7 @@ impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_cla
 	fn is_interface(&self) -> bool { self.ct_class.is_interface() }
 	fn to_string(&self) -> java::lang::String { "JavassistClassDeclaration {" + self.ct_class.get_name() + '}' }
 	fn get_type_parameters(&self) -> java::util::List { self.javassist_type_declaration_adapter.get_type_parameters()? }
-	fn access_specifier(&self) -> AccessSpecifier { JavassistFactory::modifiers_to_access_level(&self.ct_class.get_modifiers()) }
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier { JavassistFactory::modifiers_to_access_level(&self.ct_class.get_modifiers()) }
 	fn get_constructors(&self) -> java::util::List { self.javassist_type_declaration_adapter.get_constructors() }
 	fn container_type(&self) -> java::util::Optional { self.javassist_type_declaration_adapter.container_type()? }
 	fn internal_types(&self) -> java::util::Set { self.javassist_type_declaration_adapter.internal_types()? }

@@ -23,7 +23,7 @@ use java::util::stream::Collectors;
 
 /// @author Federico Tomassetti
 pub trait JavassistEnumDeclaration: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration {
-	fn access_specifier(&self) -> AccessSpecifier;
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 	fn get_package_name(&self) -> java::lang::String;
 	fn get_class_name(&self) -> java::lang::String;
 	fn get_qualified_name(&self) -> java::lang::String;
@@ -100,7 +100,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 }
 
 impl crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_enum_declaration::JavassistEnumDeclaration for JavassistEnumDeclaration {
-	fn access_specifier(&self) -> AccessSpecifier { JavassistFactory::modifiers_to_access_level(&self.ct_class.get_modifiers()) }
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier { JavassistFactory::modifiers_to_access_level(&self.ct_class.get_modifiers()) }
 	fn get_package_name(&self) -> java::lang::String { self.ct_class.get_package_name() }
 	fn get_class_name(&self) -> java::lang::String {
 		let name: String = self.ct_class.get_name().replace('$', '.');

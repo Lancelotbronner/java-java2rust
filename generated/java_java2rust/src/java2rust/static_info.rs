@@ -51,18 +51,18 @@ impl StaticInfo {
 	/// /// the {@link NameRegistry}, the JDK through D-JDK (the assumed `java` crate holds a
 	/// /// primitive static as a const, e.g. `Integer.MAX_VALUE`).
 	fn constant(expr: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> bool {
-		if java::lang::instance_of::<LiteralExpr>(expr) {
-			return true;
-		}
-		if java::lang::instance_of::<BinaryExpr>(expr) {
-			return crate::java2rust::static_info::StaticInfo::constant(&b.get_left(), transpiler) && crate::java2rust::static_info::StaticInfo::constant(&b.get_right(), transpiler);
-		}
-		// ++/-- are side effects, so they cannot take part in a constant.
-		if java::lang::instance_of::<UnaryExpr>(expr) {
-			return (u.get_operator() == Operator::Plus || u.get_operator() == Operator::Minus || u.get_operator() == Operator::LogicalComplement || u.get_operator() == Operator::BitwiseComplement) && crate::java2rust::static_info::StaticInfo::constant(&u.get_expression(), transpiler);
-		}
-		if java::lang::instance_of::<CastExpr>(expr) {
-			return crate::java2rust::static_info::StaticInfo::constant(&c.get_expression(), transpiler);
+		match expr {
+			/* TypePatternExprLiteralExpr _
+			*/  => true,
+			/* TypePatternExprBinaryExpr b
+			*/  => crate::java2rust::static_info::StaticInfo::constant(&b.get_left(), transpiler) && crate::java2rust::static_info::StaticInfo::constant(&b.get_right(), transpiler),
+			// ++/-- are side effects, so they cannot take part in a constant.
+			/* TypePatternExprUnaryExpr u
+			*/  => (u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::Plus || u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::Minus || u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::LogicalComplement || u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::BitwiseComplement) && crate::java2rust::static_info::StaticInfo::constant(&u.get_expression(), transpiler),
+			/* TypePatternExprCastExpr c
+			*/  => crate::java2rust::static_info::StaticInfo::constant(&c.get_expression(), transpiler),
+			_ => {
+			}
 		}
 		/* final */ let field: ResolvedFieldDeclaration = crate::java2rust::static_info::StaticInfo::field_declaration(expr);
 		if field == null {

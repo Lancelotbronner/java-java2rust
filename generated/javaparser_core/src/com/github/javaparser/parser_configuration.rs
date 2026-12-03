@@ -30,7 +30,7 @@ pub struct ParserConfiguration {
 	preprocess_unicode_escapes: bool,
 	symbol_resolver: crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver,
 	tab_size: i32,
-	language_level: LanguageLevel,
+	language_level: crate::com::github::javaparser::parser_configuration::LanguageLevel,
 	character_encoding: java::nio::charset::Charset,
 	processors: java::util::List,
 }
@@ -140,12 +140,12 @@ impl ParserConfiguration {
 		return self.processors;
 	}
 
-	pub fn set_language_level(&mut self, language_level: &LanguageLevel) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn set_language_level(&mut self, language_level: &crate::com::github::javaparser::parser_configuration::LanguageLevel) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		self.languageLevel = language_level;
 		return self;
 	}
 
-	pub fn get_language_level(&self) -> LanguageLevel {
+	pub fn get_language_level(&self) -> crate::com::github::javaparser::parser_configuration::LanguageLevel {
 		return self.language_level;
 	}
 

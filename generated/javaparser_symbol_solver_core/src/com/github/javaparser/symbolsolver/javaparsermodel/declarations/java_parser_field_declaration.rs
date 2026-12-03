@@ -47,11 +47,11 @@ impl JavaParserFieldDeclaration {
 	}
 
 	pub fn is_static(&self) -> bool {
-		return self.wrapped_node.has_modifier(Keyword::Static);
+		return self.wrapped_node.has_modifier(javaparser_core::com::github::javaparser::ast::modifier::Keyword::Static);
 	}
 
 	pub fn is_volatile(&self) -> bool {
-		return self.wrapped_node.has_modifier(Keyword::Volatile);
+		return self.wrapped_node.has_modifier(javaparser_core::com::github::javaparser::ast::modifier::Keyword::Volatile);
 	}
 
 	pub fn is_field(&self) -> bool {
@@ -72,7 +72,7 @@ impl JavaParserFieldDeclaration {
 		return "JavaParserFieldDeclaration{" + self.get_name() + "}";
 	}
 
-	pub fn access_specifier(&self) -> AccessSpecifier {
+	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
 		return self.wrapped_node.get_access_specifier();
 	}
 

@@ -14,928 +14,928 @@ impl crate::com::github::javaparser::ast::visitor::generic_visitor_with_defaults
 	fn default_action(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult { PatternVariableResult::new() }
 	fn default_action(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult { PatternVariableResult::new() }
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();
 	}
 	fn visit(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::BinaryExpr, unused: &java::lang::Void) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_result::PatternVariableResult {
-		if expression.get_operator().equals(Operator::And) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::And) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_and(expression);
 		}
-		if expression.get_operator().equals(Operator::Or) {
+		if expression.get_operator().equals(javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Or) {
 			return crate::com::github::javaparser::symbolsolver::javaparsermodel::pattern_variable_visitor::PatternVariableVisitor::get_variables_introduced_by_or(expression);
 		}
 		return PatternVariableResult::new();

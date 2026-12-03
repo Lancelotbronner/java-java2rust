@@ -58,14 +58,11 @@ types themselves is the generics gap `tests/Coverage.md` tracks.
 `tests` subcommand reports each snippet's position in its test file, which is what makes a
 stale expectation rewritable in place.
 
-## Roadmap
+## Open work
 
-- Tools to re-pin a stale expectation in place (cli.TestParser already records each snippet's `[start, end)` offsets)
-- More tests for what is supposed to work right now, ensure they all pass
-- Generate a `Cargo.toml` workspace containing all generated crates
-- Ensure all printed types use the full path
-- Generate a `rustc.log` which documents the build errors
-- Complete transpilation from Java to idiomatic Rust.
+See [`docs/NEXT.md`](docs/NEXT.md) for recorded findings and follow-up work.
+`tests/Coverage.md` tracks which Java constructs are exercised and their current
+status.
 
 ## Usage
 

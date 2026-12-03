@@ -61,7 +61,7 @@ impl JavassistFieldDeclaration {
 		return false;
 	}
 
-	pub fn access_specifier(&self) -> AccessSpecifier {
+	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
 		return JavassistFactory::modifiers_to_access_level(&self.ct_field.get_modifiers());
 	}
 

@@ -106,7 +106,7 @@ pub trait ResolvedType {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a Type variable", self)));
 	}
 
-	fn as_primitive(&self) -> ResolvedPrimitiveType {
+	fn as_primitive(&self) -> crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a Primitive type", self)));
 	}
 

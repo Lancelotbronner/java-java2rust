@@ -65,39 +65,39 @@ impl ArchUtils {
 	}
 
 	fn init__aarch_64_bit() /* thrown(java.lang.IllegalStateException) */ {
-		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Arch::Bit64, Type::Aarch64), "aarch64")?;
+		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(crate::org::apache::commons::lang3::arch::processor::Arch::Bit64, crate::org::apache::commons::lang3::arch::processor::Type::Aarch64), "aarch64")?;
 	}
 
 	fn init__i_a64_32_bit() /* thrown(java.lang.IllegalStateException) */ {
-		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Arch::Bit32, Type::Ia64), "ia64_32", "ia64n")?;
+		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(crate::org::apache::commons::lang3::arch::processor::Arch::Bit32, crate::org::apache::commons::lang3::arch::processor::Type::Ia64), "ia64_32", "ia64n")?;
 	}
 
 	fn init__i_a64_64_bit() /* thrown(java.lang.IllegalStateException) */ {
-		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Arch::Bit64, Type::Ia64), "ia64", "ia64w")?;
+		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(crate::org::apache::commons::lang3::arch::processor::Arch::Bit64, crate::org::apache::commons::lang3::arch::processor::Type::Ia64), "ia64", "ia64w")?;
 	}
 
 	fn init__p_p_c_32_bit() /* thrown(java.lang.IllegalStateException) */ {
-		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Arch::Bit32, Type::Ppc), "ppc", "power", "powerpc", "power_pc", "power_rs")?;
+		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(crate::org::apache::commons::lang3::arch::processor::Arch::Bit32, crate::org::apache::commons::lang3::arch::processor::Type::Ppc), "ppc", "power", "powerpc", "power_pc", "power_rs")?;
 	}
 
 	fn init__p_p_c_64_bit() /* thrown(java.lang.IllegalStateException) */ {
-		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Arch::Bit64, Type::Ppc), "ppc64", "power64", "powerpc64", "power_pc64", "power_rs64")?;
+		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(crate::org::apache::commons::lang3::arch::processor::Arch::Bit64, crate::org::apache::commons::lang3::arch::processor::Type::Ppc), "ppc64", "power64", "powerpc64", "power_pc64", "power_rs64")?;
 	}
 
 	fn init__r_i_s_c_v_32_bit() /* thrown(java.lang.IllegalStateException) */ {
-		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Arch::Bit32, Type::RiscV), "riscv32")?;
+		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(crate::org::apache::commons::lang3::arch::processor::Arch::Bit32, crate::org::apache::commons::lang3::arch::processor::Type::RiscV), "riscv32")?;
 	}
 
 	fn init__r_i_s_c_v_64_bit() /* thrown(java.lang.IllegalStateException) */ {
-		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Arch::Bit64, Type::RiscV), "riscv64")?;
+		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(crate::org::apache::commons::lang3::arch::processor::Arch::Bit64, crate::org::apache::commons::lang3::arch::processor::Type::RiscV), "riscv64")?;
 	}
 
 	fn init__x86_32_bit() /* thrown(java.lang.IllegalStateException) */ {
-		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Arch::Bit32, Type::X86), "x86", "i386", "i486", "i586", "i686", "pentium")?;
+		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(crate::org::apache::commons::lang3::arch::processor::Arch::Bit32, crate::org::apache::commons::lang3::arch::processor::Type::X86), "x86", "i386", "i486", "i586", "i686", "pentium")?;
 	}
 
 	fn init__x86_64_bit() /* thrown(java.lang.IllegalStateException) */ {
-		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(Arch::Bit64, Type::X86), "x86_64", "amd64", "em64t", "universal")?;
+		crate::org::apache::commons::lang3::arch_utils::ArchUtils::add_processors(Processor::new(crate::org::apache::commons::lang3::arch::processor::Arch::Bit64, crate::org::apache::commons::lang3::arch::processor::Type::X86), "x86_64", "amd64", "em64t", "universal")?;
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::arch_utils::ArchUtils {

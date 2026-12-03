@@ -50,8 +50,8 @@ impl LineEndingProcessingProvider {
 		return direct;
 	}
 
-	pub fn get_detected_line_ending(&self) -> LineSeparator {
-		return LineSeparator::get_line_ending(&self.eol_counts.getOrDefault(LineSeparator::Cr, 0), &self.eol_counts.getOrDefault(LineSeparator::Lf, 0), &self.eol_counts.getOrDefault(LineSeparator::Crlf, 0));
+	pub fn get_detected_line_ending(&self) -> crate::com::github::javaparser::utils::line_separator::LineSeparator {
+		return LineSeparator::get_line_ending(&self.eol_counts.getOrDefault(crate::com::github::javaparser::utils::line_separator::LineSeparator::Cr, 0), &self.eol_counts.getOrDefault(crate::com::github::javaparser::utils::line_separator::LineSeparator::Lf, 0), &self.eol_counts.getOrDefault(crate::com::github::javaparser::utils::line_separator::LineSeparator::Crlf, 0));
 	}
 
 	fn is_buffer_empty(&self) -> bool {
@@ -91,10 +91,10 @@ impl LineEndingProcessingProvider {
 				self.eol_counts.putIfAbsent(line_separator, 0);
 				self.eol_counts.put(line_separator, self.eol_counts.get(line_separator) + 1);
 				// line separator
-				if line_separator == LineSeparator::Lf {
-					if previous_line_separator == LineSeparator::Cr {
-						self.eol_counts.putIfAbsent(LineSeparator::Crlf, 0);
-						self.eol_counts.put(LineSeparator::Crlf, self.eol_counts.get(LineSeparator::Crlf) + 1);
+				if line_separator == crate::com::github::javaparser::utils::line_separator::LineSeparator::Lf {
+					if previous_line_separator == crate::com::github::javaparser::utils::line_separator::LineSeparator::Cr {
+						self.eol_counts.putIfAbsent(crate::com::github::javaparser::utils::line_separator::LineSeparator::Crlf, 0);
+						self.eol_counts.put(crate::com::github::javaparser::utils::line_separator::LineSeparator::Crlf, self.eol_counts.get(crate::com::github::javaparser::utils::line_separator::LineSeparator::Crlf) + 1);
 					}
 				}
 				// If "this" (current) char <strong>is</strong> a line separator, set the next loop's "previous" to this

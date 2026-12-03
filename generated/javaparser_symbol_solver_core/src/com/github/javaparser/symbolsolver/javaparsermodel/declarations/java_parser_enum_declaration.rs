@@ -63,7 +63,7 @@ pub trait JavaParserEnumDeclaration: crate::com::github::javaparser::symbolsolve
 	/// @return A visitable JavaParser node wrapped by this object.
 	fn get_wrapped_node(&self) -> javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
 	fn get_enum_constants(&self) -> java::util::List;
-	fn access_specifier(&self) -> AccessSpecifier;
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 	fn internal_types(&self) -> java::util::Set;
 	fn container_type(&self) -> java::util::Optional;
 	fn get_constructors(&self) -> java::util::List;
@@ -261,7 +261,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	/// @return A visitable JavaParser node wrapped by this object.
 	fn get_wrapped_node(&self) -> javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.wrapped_node }
 	fn get_enum_constants(&self) -> java::util::List { self.wrapped_node.get_entries().stream().map(|entry| JavaParserEnumConstantDeclaration::new(entry, self.type_solver)).collect(&Collectors::toList()) }
-	fn access_specifier(&self) -> AccessSpecifier { self.wrapped_node.get_access_specifier() }
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier { self.wrapped_node.get_access_specifier() }
 	fn internal_types(&self) -> java::util::Set { self.java_parser_type_adapter.internal_types() }
 	fn container_type(&self) -> java::util::Optional { self.java_parser_type_adapter.container_type() }
 	fn get_constructors(&self) -> java::util::List { AstResolutionUtils::get_constructors(self.wrappedNode, self.type_solver, self) }
@@ -385,7 +385,7 @@ impl ValuesMethod {
 		return Collections::emptyList();
 	}
 
-	pub fn access_specifier(&self) -> AccessSpecifier {
+	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
 		return self.enum_declaration.get_wrapped_node().get_access_specifier();
 	}
 
@@ -492,8 +492,8 @@ impl ValueOfMethod {
 		return Collections::emptyList();
 	}
 
-	pub fn access_specifier(&self) -> AccessSpecifier {
-		return AccessSpecifier::Public;
+	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
+		return javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Public;
 	}
 
 	pub fn get_number_of_specified_exceptions(&self) -> i32 {

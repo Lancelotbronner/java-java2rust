@@ -6,17 +6,17 @@ use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
 /// @since 3.24.5
 pub struct UpgradeJavaMessage {
 	reason: java::lang::String,
-	level: LanguageLevel,
+	level: crate::com::github::javaparser::parser_configuration::LanguageLevel,
 	upgrade_needed: bool,
 }
 
 impl UpgradeJavaMessage {
-	fn new(reason: &java::lang::String, level: &LanguageLevel) -> crate::com::github::javaparser::ast::validator::language_level_validations::upgrade_java_message::UpgradeJavaMessage {
+	fn new(reason: &java::lang::String, level: &crate::com::github::javaparser::parser_configuration::LanguageLevel) -> crate::com::github::javaparser::ast::validator::language_level_validations::upgrade_java_message::UpgradeJavaMessage {
 		let mut self_ = UpgradeJavaMessage::new(reason, level, true);
 		self_
 	}
 
-	fn new(reason: &java::lang::String, level: &LanguageLevel, upgrade_needed: bool) -> crate::com::github::javaparser::ast::validator::language_level_validations::upgrade_java_message::UpgradeJavaMessage {
+	fn new(reason: &java::lang::String, level: &crate::com::github::javaparser::parser_configuration::LanguageLevel, upgrade_needed: bool) -> crate::com::github::javaparser::ast::validator::language_level_validations::upgrade_java_message::UpgradeJavaMessage {
 		let mut self_ = UpgradeJavaMessage {
 			reason: null,
 			level: null,

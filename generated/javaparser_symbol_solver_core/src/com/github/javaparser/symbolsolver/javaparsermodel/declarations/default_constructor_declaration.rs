@@ -40,8 +40,8 @@ impl<N: javaparser_core::com::github::javaparser::resolution::declarations::reso
 		return self.declaring_type.get_name();
 	}
 
-	pub fn access_specifier(&self) -> AccessSpecifier {
-		return AccessSpecifier::Public;
+	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
+		return javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Public;
 	}
 
 	pub fn get_type_parameters(&self) -> java::util::List {

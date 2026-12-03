@@ -90,7 +90,7 @@ pub trait JavaParserRecordDeclaration: crate::com::github::javaparser::symbolsol
 	/// Returns the JavaParser node associated with this JavaParserClassDeclaration.
 	/// @return A visitable JavaParser node wrapped by this object.
 	fn get_wrapped_node(&self) -> javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
-	fn access_specifier(&self) -> AccessSpecifier;
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 	fn to_ast(&self) -> java::util::Optional;
 	/// ///
 	/// /// Protected methods
@@ -387,7 +387,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	/// Returns the JavaParser node associated with this JavaParserClassDeclaration.
 	/// @return A visitable JavaParser node wrapped by this object.
 	fn get_wrapped_node(&self) -> javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration { self.wrapped_node }
-	fn access_specifier(&self) -> AccessSpecifier { self.wrapped_node.get_access_specifier() }
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier { self.wrapped_node.get_access_specifier() }
 	fn to_ast(&self) -> java::util::Optional { Optional::of(self.wrapped_node) }
 	/// ///
 	/// /// Protected methods
@@ -480,7 +480,7 @@ impl crate::com::github::javaparser::resolution::declarations::resolved_type_par
 struct Anon;
 
 impl Anon {
-	pub fn access_specifier(&self) -> AccessSpecifier {
+	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
 		return f.access_specifier();
 	}
 
@@ -524,8 +524,8 @@ impl Anon_2 {
 		return wrapped_node.resolve();
 	}
 
-	pub fn access_specifier(&self) -> AccessSpecifier {
-		return AccessSpecifier::Private;
+	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
+		return javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Private;
 	}
 
 	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
@@ -557,8 +557,8 @@ impl ImplicitGetterMethod {
 		self_
 	}
 
-	pub fn access_specifier(&self) -> AccessSpecifier {
-		return AccessSpecifier::Public;
+	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
+		return javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Public;
 	}
 
 	pub fn get_name(&self) -> java::lang::String {
@@ -649,8 +649,8 @@ impl CanonicalRecordConstructor {
 		self_
 	}
 
-	pub fn access_specifier(&self) -> AccessSpecifier {
-		return AccessSpecifier::Public;
+	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
+		return javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Public;
 	}
 
 	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {

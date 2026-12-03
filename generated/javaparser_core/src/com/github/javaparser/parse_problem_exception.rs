@@ -28,7 +28,7 @@ impl ParseProblemException {
 	fn create_message(problems: &java::util::List) -> java::lang::String {
 		let message: StringBuilder = StringBuilder::new();
 		for problem in problems {
-			message.append(&problem.to_string()).append(LineSeparator::System);
+			message.append(&problem.to_string()).append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
 		}
 		return message.toString();
 	}

@@ -341,13 +341,13 @@ impl ResolvedReferenceType {
 	/// Fields which are visible to inheritors. They include all inherited fields which are visible to this
 	/// type plus all declared fields which are not private.
 	pub fn get_all_fields_visible_to_inheritors(&self) -> java::util::List {
-		let res: List = LinkedList::new(&self.get_declared_fields().stream().filter(|f| f.access_specifier() != AccessSpecifier::Private).collect(&Collectors::toList()));
+		let res: List = LinkedList::new(&self.get_declared_fields().stream().filter(|f| f.access_specifier() != crate::com::github::javaparser::ast::access_specifier::AccessSpecifier::Private).collect(&Collectors::toList()));
 		self.get_direct_ancestors().forEach(|a| res.addAll(&a.get_all_fields_visible_to_inheritors()));
 		return res;
 	}
 
 	pub fn get_all_methods_visible_to_inheritors(&self) -> java::util::List {
-		return self.get_all_methods().stream().filter(|m| m.access_specifier() != AccessSpecifier::Private).collect(&Collectors::toList());
+		return self.get_all_methods().stream().filter(|m| m.access_specifier() != crate::com::github::javaparser::ast::access_specifier::AccessSpecifier::Private).collect(&Collectors::toList());
 	}
 
 	//
@@ -486,7 +486,7 @@ impl ResolvedReferenceType {
 	     * Returns true if the reference type can be unboxed to the specified primitive type
 	     * For example : Integer to int
 	     */
-	pub fn is_unboxable_to(&self, primitive_type: &ResolvedPrimitiveType) -> bool {
+	pub fn is_unboxable_to(&self, primitive_type: &crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType) -> bool {
 		return primitive_type.get_box_type_q_name().equals(&self.as_reference_type().describe());
 	}
 

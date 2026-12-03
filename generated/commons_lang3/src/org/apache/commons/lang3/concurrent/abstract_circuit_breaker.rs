@@ -16,8 +16,8 @@ impl<T> AbstractCircuitBreaker {
 	/// Converts the given state value to a boolean <em>open</em> property.
 	/// @param state the state to be converted
 	/// @return the boolean open flag
-	fn is_open(state: &State) -> bool {
-		return state == State::Open;
+	fn is_open(state: &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State) -> bool {
+		return state == crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State::Open;
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker {
@@ -41,7 +41,7 @@ impl<T> AbstractCircuitBreaker {
 	/// Changes the internal state of this circuit breaker. If there is actually a change
 	/// of the state value, all registered change listeners are notified.
 	/// @param newState the new state to be set
-	fn change_state(&self, new_state: &State) {
+	fn change_state(&self, new_state: &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State) {
 		if self.state.compareAndSet(&new_state.opposite_state(), new_state) {
 			self.change_support.firePropertyChange(crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::PROPERTY_NAME, !crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state), &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state));
 		}
@@ -52,7 +52,7 @@ impl<T> AbstractCircuitBreaker {
 
 	/// {@inheritDoc}
 	pub fn close(&self) {
-		self.change_state(State::Closed);
+		self.change_state(crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State::Closed);
 	}
 
 	/// {@inheritDoc}
@@ -70,7 +70,7 @@ impl<T> AbstractCircuitBreaker {
 
 	/// {@inheritDoc}
 	pub fn open(&self) {
-		self.change_state(State::Open);
+		self.change_state(crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State::Open);
 	}
 
 	/// Removes the specified change listener from this circuit breaker.

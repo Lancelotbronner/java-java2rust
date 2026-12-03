@@ -167,7 +167,7 @@ impl DateUtils {
 	/// @since 2.5
 	pub fn ceiling(calendar: &java::util::Calendar, field: i32) -> java::util::Calendar {
 		Objects::requireNonNull(calendar, "calendar");
-		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(calendar.clone() as Calendar, field, ModifyType::Ceiling)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(calendar.clone() as Calendar, field, crate::org::apache::commons::lang3::time::date_utils::ModifyType::Ceiling)?;
 	}
 
 	/// Gets a date ceiling, leaving the field specified as the most
@@ -183,7 +183,7 @@ impl DateUtils {
 	/// @throws ArithmeticException if the year is over 280 million.
 	/// @since 2.5
 	pub fn ceiling(date: &java::util::Date, field: i32) -> java::util::Date {
-		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(&crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date), field, ModifyType::Ceiling)?.getTime();
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(&crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date), field, crate::org::apache::commons::lang3::time::date_utils::ModifyType::Ceiling)?.getTime();
 	}
 
 	/// Gets a date ceiling, leaving the field specified as the most
@@ -809,7 +809,7 @@ impl DateUtils {
 	/// @param modType  type to truncate, round or ceiling.
 	/// @return the given calendar.
 	/// @throws ArithmeticException if the year is over 280 million.
-	fn modify(val: &java::util::Calendar, field: i32, mod_type: &ModifyType) -> java::util::Calendar {
+	fn modify(val: &java::util::Calendar, field: i32, mod_type: &crate::org::apache::commons::lang3::time::date_utils::ModifyType) -> java::util::Calendar {
 		if val.get(Calendar::YEAR) > 280000000 {
 			return Err(ArithmeticException::new("Calendar value too large for accurate calculations"));
 		}
@@ -826,7 +826,7 @@ impl DateUtils {
 		let mut done: bool = false;
 		// truncate milliseconds
 		/* final */ let millisecs: i32 = val.get(Calendar::MILLISECOND);
-		if ModifyType::Truncate == mod_type || millisecs < 500 {
+		if crate::org::apache::commons::lang3::time::date_utils::ModifyType::Truncate == mod_type || millisecs < 500 {
 			time -= millisecs;
 		}
 		if field == Calendar::SECOND {
@@ -834,7 +834,7 @@ impl DateUtils {
 		}
 		// truncate seconds
 		/* final */ let seconds: i32 = val.get(Calendar::SECOND);
-		if !done && (ModifyType::Truncate == mod_type || seconds < 30) {
+		if !done && (crate::org::apache::commons::lang3::time::date_utils::ModifyType::Truncate == mod_type || seconds < 30) {
 			time = time - seconds * 1000;
 		}
 		if field == Calendar::MINUTE {
@@ -842,7 +842,7 @@ impl DateUtils {
 		}
 		// truncate minutes
 		/* final */ let minutes: i32 = val.get(Calendar::MINUTE);
-		if !done && (ModifyType::Truncate == mod_type || minutes < 30) {
+		if !done && (crate::org::apache::commons::lang3::time::date_utils::ModifyType::Truncate == mod_type || minutes < 30) {
 			time = time - minutes * 60000;
 		}
 		// reset time
@@ -856,7 +856,7 @@ impl DateUtils {
 			for /* final */ element in a_field {
 				if element == field {
 					//This is our field... we stop looping
-					if mod_type == ModifyType::Ceiling || mod_type == ModifyType::Round && round_up {
+					if mod_type == crate::org::apache::commons::lang3::time::date_utils::ModifyType::Ceiling || mod_type == crate::org::apache::commons::lang3::time::date_utils::ModifyType::Round && round_up {
 						if field == crate::org::apache::commons::lang3::time::date_utils::DateUtils::SEMI_MONTH {
 							//  we subtract 15 days and add 1 month
 							if val.get(Calendar::DATE) == 1 {
@@ -1065,7 +1065,7 @@ impl DateUtils {
 	/// @throws ArithmeticException if the year is over 280 million.
 	pub fn round(calendar: &java::util::Calendar, field: i32) -> java::util::Calendar {
 		Objects::requireNonNull(calendar, "calendar");
-		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(calendar.clone() as Calendar, field, ModifyType::Round)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(calendar.clone() as Calendar, field, crate::org::apache::commons::lang3::time::date_utils::ModifyType::Round)?;
 	}
 
 	/// Rounds a date, leaving the field specified as the most
@@ -1091,7 +1091,7 @@ impl DateUtils {
 	/// @throws NullPointerException if the date is null.
 	/// @throws ArithmeticException if the year is over 280 million.
 	pub fn round(date: &java::util::Date, field: i32) -> java::util::Date {
-		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(&crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date), field, ModifyType::Round)?.getTime();
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(&crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date), field, crate::org::apache::commons::lang3::time::date_utils::ModifyType::Round)?.getTime();
 	}
 
 	/// Rounds a date, leaving the field specified as the most
@@ -1327,7 +1327,7 @@ impl DateUtils {
 	/// @throws ArithmeticException if the year is over 280 million.
 	pub fn truncate(date: &java::util::Calendar, field: i32) -> java::util::Calendar {
 		Objects::requireNonNull(date, "date");
-		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(date.clone() as Calendar, field, ModifyType::Truncate)?;
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(date.clone() as Calendar, field, crate::org::apache::commons::lang3::time::date_utils::ModifyType::Truncate)?;
 	}
 
 	/// Truncates a date, leaving the field specified as the most
@@ -1342,7 +1342,7 @@ impl DateUtils {
 	/// @throws NullPointerException if the date is {@code null}.
 	/// @throws ArithmeticException if the year is over 280 million.
 	pub fn truncate(date: &java::util::Date, field: i32) -> java::util::Date {
-		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(&crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date), field, ModifyType::Truncate)?.getTime();
+		return crate::org::apache::commons::lang3::time::date_utils::DateUtils::modify(&crate::org::apache::commons::lang3::time::date_utils::DateUtils::to_calendar(date), field, crate::org::apache::commons::lang3::time::date_utils::ModifyType::Truncate)?.getTime();
 	}
 
 	/// Truncates a date, leaving the field specified as the most

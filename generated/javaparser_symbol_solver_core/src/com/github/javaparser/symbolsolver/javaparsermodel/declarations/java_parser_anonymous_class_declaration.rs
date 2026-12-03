@@ -33,7 +33,7 @@ pub trait JavaParserAnonymousClassDeclaration: crate::com::github::javaparser::s
 	fn get_super_class(&self) -> java::util::Optional;
 	fn get_interfaces(&self) -> java::util::List;
 	fn get_constructors(&self) -> java::util::List;
-	fn access_specifier(&self) -> AccessSpecifier;
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List;
 	fn get_all_fields(&self) -> java::util::List;
 	fn get_declared_methods(&self) -> java::util::Set;
@@ -154,7 +154,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		}
 		return self.super_type_declaration.as_reference_type()?.get_constructors();
 	}
-	fn access_specifier(&self) -> AccessSpecifier { AccessSpecifier::Private }
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier { javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Private }
 	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List {
 		let builder: ImmutableList.Builder<ResolvedReferenceType> = ImmutableList.builder();
 		// Only add the super type if it is present (e.g. java.lang.Object has no super class)

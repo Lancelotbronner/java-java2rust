@@ -10,12 +10,12 @@ use java::util::Map;
 /// It is not possible to have both a lower and an upper bound at the same time.
 /// @author Federico Tomassetti
 pub struct ResolvedWildcard {
-	r#type: BoundType,
+	r#type: crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType,
 	bounded_type: crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 }
 
 impl ResolvedWildcard {
-	fn new(r#type: &BoundType, bounded_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
+	fn new(r#type: &crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType, bounded_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
 		let mut self_ = ResolvedWildcard {
 			r#type: null,
 			bounded_type: null,
@@ -33,11 +33,11 @@ impl ResolvedWildcard {
 	}
 
 	pub fn super_bound(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
-		return ResolvedWildcard::new(BoundType::Super, r#type);
+		return ResolvedWildcard::new(crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Super, r#type);
 	}
 
 	pub fn extends_bound(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
-		return ResolvedWildcard::new(BoundType::Extends, r#type);
+		return ResolvedWildcard::new(crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Extends, r#type);
 	}
 
 	pub fn to_string(&self) -> java::lang::String {
@@ -79,21 +79,21 @@ impl ResolvedWildcard {
 		if self.r#type == null {
 			return "?";
 		}
-		if self.r#type == BoundType::Super {
+		if self.r#type == crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Super {
 			return "? super " + self.bounded_type.describe();
 		}
-		if self.r#type == BoundType::Extends {
+		if self.r#type == crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Extends {
 			return "? extends " + self.bounded_type.describe();
 		}
 		return Err(UnsupportedOperationException::new());
 	}
 
 	pub fn is_super(&self) -> bool {
-		return self.r#type == BoundType::Super;
+		return self.r#type == crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Super;
 	}
 
 	pub fn is_extends(&self) -> bool {
-		return self.r#type == BoundType::Extends;
+		return self.r#type == crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Extends;
 	}
 
 	pub fn is_bounded(&self) -> bool {
@@ -112,10 +112,10 @@ impl ResolvedWildcard {
 			// other.asReferenceType().getQualifiedName().equals(Object.class.getCanonicalName());
 			return false;
 		}
-		if self.r#type == BoundType::Super {
+		if self.r#type == crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Super {
 			return self.bounded_type.is_assignable_by(other);
 		}
-		if self.r#type == BoundType::Extends {
+		if self.r#type == crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Extends {
 			return false;
 		}
 		return Err(RuntimeException::new());

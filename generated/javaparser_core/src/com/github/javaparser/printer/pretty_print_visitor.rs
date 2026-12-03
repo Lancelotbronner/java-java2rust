@@ -1236,7 +1236,7 @@ impl PrettyPrintVisitor {
 		self.print_orphan_comments_before_this_child_node(n)?;
 		self.print_comment(&n.get_comment(), arg);
 		// old/new switch
-		/* final */ let separator: String = if (n.get_type() == Type::StatementGroup) { ":" } else { " ->" };
+		/* final */ let separator: String = if (n.get_type() == crate::com::github::javaparser::ast::stmt::switch_entry::Type::StatementGroup) { ":" } else { " ->" };
 		if crate::com::github::javaparser::utils::utils::Utils::is_null_or_empty(&n.get_labels()) {
 			self.printer.print("default" + separator);
 		} else {

@@ -21,7 +21,7 @@ pub struct TestParser {
 }
 
 impl TestParser {
-	pub fn new(language_level: &LanguageLevel) -> crate::cli::test_parser::TestParser {
+	pub fn new(language_level: &javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel) -> crate::cli::test_parser::TestParser {
 		let mut self_ = TestParser {
 			parser: null,
 			tests: null,

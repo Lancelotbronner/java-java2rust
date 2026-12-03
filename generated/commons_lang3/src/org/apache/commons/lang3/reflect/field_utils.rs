@@ -530,7 +530,7 @@ impl FieldUtils {
 		};
 		match r0 {
 			Err(e) if java::lang::instance_of::<NoSuchFieldException>(e) || java::lang::instance_of::<IllegalAccessException>(e) => {
-				if SystemUtils::is_java_version_at_least(JavaVersion::Java12) {
+				if SystemUtils::is_java_version_at_least(crate::org::apache::commons::lang3::java_version::JavaVersion::Java12) {
 					break 'try1 Err(UnsupportedOperationException::new("In java 12+ final cannot be removed.", e));
 				}
 			// else no exception is thrown because we can modify final.

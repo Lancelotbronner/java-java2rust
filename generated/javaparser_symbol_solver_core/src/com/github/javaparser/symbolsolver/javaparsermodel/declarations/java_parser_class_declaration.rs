@@ -78,7 +78,7 @@ pub trait JavaParserClassDeclaration: crate::com::github::javaparser::symbolsolv
 	/// Returns the JavaParser node associated with this JavaParserClassDeclaration.
 	/// @return A visitable JavaParser node wrapped by this object.
 	fn get_wrapped_node(&self) -> javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
-	fn access_specifier(&self) -> AccessSpecifier;
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 	fn to_ast(&self) -> java::util::Optional;
 	fn internal_types(&self) -> java::util::Set;
 	fn container_type(&self) -> java::util::Optional;
@@ -378,7 +378,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	/// Returns the JavaParser node associated with this JavaParserClassDeclaration.
 	/// @return A visitable JavaParser node wrapped by this object.
 	fn get_wrapped_node(&self) -> javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration { self.wrapped_node }
-	fn access_specifier(&self) -> AccessSpecifier { self.wrapped_node.get_access_specifier() }
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier { self.wrapped_node.get_access_specifier() }
 	fn to_ast(&self) -> java::util::Optional { Optional::of(self.wrapped_node) }
 	fn internal_types(&self) -> java::util::Set { self.java_parser_type_adapter.internal_types() }
 	fn container_type(&self) -> java::util::Optional { self.java_parser_type_adapter.container_type() }
@@ -458,7 +458,7 @@ impl crate::com::github::javaparser::resolution::logic::method_resolution_capabi
 struct Anon;
 
 impl Anon {
-	pub fn access_specifier(&self) -> AccessSpecifier {
+	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
 		return f.access_specifier();
 	}
 

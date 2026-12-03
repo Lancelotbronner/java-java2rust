@@ -103,8 +103,8 @@ impl ConfigOption {
 			ConfigOption::ColumnAlignFirstMethodChain => (),
 			ConfigOption::IndentCaseInSwitch => (),
 			ConfigOption::MaxEnumConstantsToAlignHorizontally => Integer::valueOf(5),
-			ConfigOption::EndOfLineCharacter => LineSeparator::System.as_raw_string(),
-			ConfigOption::Indentation => Indentation::new(IndentType::Spaces, 4),
+			ConfigOption::EndOfLineCharacter => crate::com::github::javaparser::utils::line_separator::LineSeparator::System.as_raw_string(),
+			ConfigOption::Indentation => Indentation::new(crate::com::github::javaparser::printer::configuration::indentation::IndentType::Spaces, 4),
 			ConfigOption::IndentPrintArraysOfAnnotations => (),
 		}
 	}

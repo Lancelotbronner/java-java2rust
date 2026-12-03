@@ -1,6 +1,6 @@
 /// This class defines the characteristics of an indentation: the type (space, tabs..) and the size (How many characters must be used to indent the code).
 pub struct Indentation {
-	r#type: IndentType,
+	r#type: crate::com::github::javaparser::printer::configuration::indentation::IndentType,
 	size: i32,
 	formatted_indentation: java::lang::String,
 }
@@ -8,7 +8,7 @@ pub struct Indentation {
 impl Indentation {
 	const DEFAULT_SIZE: i32 = 4;
 
-	pub fn new(r#type: &IndentType, size: i32) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
+	pub fn new(r#type: &crate::com::github::javaparser::printer::configuration::indentation::IndentType, size: i32) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
 		let mut self_ = Indentation {
 			r#type: null,
 			size: 0,
@@ -21,7 +21,7 @@ impl Indentation {
 		self_
 	}
 
-	pub fn new(r#type: &IndentType) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
+	pub fn new(r#type: &crate::com::github::javaparser::printer::configuration::indentation::IndentType) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
 		let mut self_ = Indentation::new(r#type, crate::com::github::javaparser::printer::configuration::indentation::Indentation::DEFAULT_SIZE);
 		self_
 	}
@@ -42,13 +42,13 @@ impl Indentation {
 	/*
 	     * set the type of the indentation (spaces, tabs...)
 	     */
-	pub fn set_type(&mut self, r#type: &IndentType) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
+	pub fn set_type(&mut self, r#type: &crate::com::github::javaparser::printer::configuration::indentation::IndentType) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
 		self.type = r#type;
 		self.format();
 		return self;
 	}
 
-	pub fn get_type(&self) -> IndentType {
+	pub fn get_type(&self) -> crate::com::github::javaparser::printer::configuration::indentation::IndentType {
 		return self.r#type;
 	}
 

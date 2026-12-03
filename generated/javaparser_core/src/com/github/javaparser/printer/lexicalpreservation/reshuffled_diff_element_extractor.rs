@@ -173,16 +173,16 @@ impl ReshuffledDiffElementExtractor {
 							has_same_next_element = elements.get(&csm_element_list_iterator.next_index()).is_corresponding_element(next_text_element);
 						}
 						if has_same_previous_element && has_same_next_element {
-							potential_matches.putIfAbsent(MatchClassification::All, current_text_element_index);
+							potential_matches.putIfAbsent(crate::com::github::javaparser::printer::lexicalpreservation::reshuffled_diff_element_extractor::MatchClassification::All, current_text_element_index);
 						} else if has_same_previous_element {
-							potential_matches.putIfAbsent(MatchClassification::PreviousAndSame, current_text_element_index);
+							potential_matches.putIfAbsent(crate::com::github::javaparser::printer::lexicalpreservation::reshuffled_diff_element_extractor::MatchClassification::PreviousAndSame, current_text_element_index);
 						} else if has_same_next_element {
-							potential_matches.putIfAbsent(MatchClassification::NextAndSame, current_text_element_index);
+							potential_matches.putIfAbsent(crate::com::github::javaparser::printer::lexicalpreservation::reshuffled_diff_element_extractor::MatchClassification::NextAndSame, current_text_element_index);
 						} else {
-							potential_matches.putIfAbsent(MatchClassification::SameOnly, current_text_element_index);
+							potential_matches.putIfAbsent(crate::com::github::javaparser::printer::lexicalpreservation::reshuffled_diff_element_extractor::MatchClassification::SameOnly, current_text_element_index);
 						}
 					} else if self.is_almost_corresponding_element(text_element, csm_element) {
-						potential_matches.putIfAbsent(MatchClassification::Almost, current_text_element_index);
+						potential_matches.putIfAbsent(crate::com::github::javaparser::printer::lexicalpreservation::reshuffled_diff_element_extractor::MatchClassification::Almost, current_text_element_index);
 					}
 				}
 			}

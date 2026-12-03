@@ -14,16 +14,16 @@ use java::lang::reflect::Modifier;
 pub struct JavassistFactory;
 
 impl JavassistFactory {
-	fn modifiers_to_access_level(modifiers: i32) -> AccessSpecifier {
+	fn modifiers_to_access_level(modifiers: i32) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
 		if Modifier::isPublic(modifiers) {
-			return AccessSpecifier::Public;
+			return javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Public;
 		}
 		if Modifier::isProtected(modifiers) {
-			return AccessSpecifier::Protected;
+			return javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Protected;
 		}
 		if Modifier::isPrivate(modifiers) {
-			return AccessSpecifier::Private;
+			return javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Private;
 		}
-		return AccessSpecifier::None;
+		return javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::None;
 	}
 }

@@ -116,7 +116,7 @@ pub trait EventCountCircuitBreaker: crate::org::apache::commons::lang3::concurre
 	/// Changes the state of this circuit breaker and also initializes a new
 	/// {@link CheckIntervalData} object.
 	/// @param newState the new state to be set
-	fn change_state_and_start_new_check_interval(&self, new_state: &State);
+	fn change_state_and_start_new_check_interval(&self, new_state: &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State);
 	/// Gets the interval (in nanoseconds) for checking for the closing threshold.
 	/// @return the opening check interval
 	fn get_closing_interval(&self) -> i64;
@@ -145,7 +145,7 @@ pub trait EventCountCircuitBreaker: crate::org::apache::commons::lang3::concurre
 	/// @param currentState the current state of the circuit breaker
 	/// @param time the current time
 	/// @return the updated {@link CheckIntervalData} object
-	fn next_check_interval_data(&self, increment: i32, current_data: &crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::CheckIntervalData, current_state: &State, time: i64) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::CheckIntervalData;
+	fn next_check_interval_data(&self, increment: i32, current_data: &crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::CheckIntervalData, current_state: &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State, time: i64) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::CheckIntervalData;
 	/// Actually checks the state of this circuit breaker and executes a state transition
 	/// if necessary.
 	/// @param increment the increment for the internal counter
@@ -179,7 +179,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::A
 	/// Changes the internal state of this circuit breaker. If there is actually a change
 	/// of the state value, all registered change listeners are notified.
 	/// @param newState the new state to be set
-	fn change_state(&self, new_state: &State) {
+	fn change_state(&self, new_state: &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State) {
 		if self.base.state.compareAndSet(&new_state.opposite_state(), new_state) {
 			self.base.change_support.firePropertyChange(crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::PROPERTY_NAME, !crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state), &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker::is_open(new_state));
 		}
@@ -232,7 +232,7 @@ impl crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker
 	/// Changes the state of this circuit breaker and also initializes a new
 	/// {@link CheckIntervalData} object.
 	/// @param newState the new state to be set
-	fn change_state_and_start_new_check_interval(&self, new_state: &State) {
+	fn change_state_and_start_new_check_interval(&self, new_state: &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State) {
 		self.change_state(new_state);
 		self.check_interval_data.set(CheckIntervalData::new(0, &self.nano_time()));
 	}
@@ -264,7 +264,7 @@ impl crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker
 	/// @param currentState the current state of the circuit breaker
 	/// @param time the current time
 	/// @return the updated {@link CheckIntervalData} object
-	fn next_check_interval_data(&self, increment: i32, current_data: &crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::CheckIntervalData, current_state: &State, time: i64) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::CheckIntervalData {
+	fn next_check_interval_data(&self, increment: i32, current_data: &crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::CheckIntervalData, current_state: &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State, time: i64) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::CheckIntervalData {
 		/* final */ let mut next_data: CheckIntervalData;
 		if crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker::state_strategy(current_state).is_check_interval_finished(self, current_data, time) {
 			next_data = CheckIntervalData::new(increment, time);
@@ -313,8 +313,8 @@ impl EventCountCircuitBreaker {
 	/// @return the strategy map
 	fn create_strategy_map() -> java::util::Map {
 		/* final */ let map: Map = EnumMap::new(java::lang::class_of::<State>());
-		map.put(State::Closed, StateStrategyClosed::new());
-		map.put(State::Open, StateStrategyOpen::new());
+		map.put(crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State::Closed, StateStrategyClosed::new());
+		map.put(crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State::Open, StateStrategyOpen::new());
 		return map;
 	}
 
@@ -322,7 +322,7 @@ impl EventCountCircuitBreaker {
 	/// @param state the state
 	/// @return the corresponding {@link AbstractStateStrategy}
 	/// @throws CircuitBreakingException if the strategy cannot be resolved
-	fn state_strategy(state: &State) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::AbstractStateStrategy {
+	fn state_strategy(state: &crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::AbstractStateStrategy {
 		return crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::STRATEGY_MAP.get(state);
 	}
 

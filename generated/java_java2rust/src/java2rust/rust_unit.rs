@@ -81,7 +81,7 @@ impl RustUnit {
 				Ok(_) => (),
 			}
 		}
-		self.java.get_result().get().accept(DeclVisitor::new(transpiler, self.pkg, src), null);
+		self.java.get_result().get().accept(JavaPreanalyzer::new(transpiler, self.pkg, src), null);
 	}
 
 	pub fn is_successful(&self) -> bool {

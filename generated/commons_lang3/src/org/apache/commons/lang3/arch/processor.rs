@@ -2,12 +2,12 @@
 /// some properties like architecture and type of the microprocessor.
 /// @since 3.6
 pub struct Processor {
-	arch: Arch,
-	r#type: Type,
+	arch: crate::org::apache::commons::lang3::arch::processor::Arch,
+	r#type: crate::org::apache::commons::lang3::arch::processor::Type,
 }
 
 impl Processor {
-	pub fn new(arch: &Arch, r#type: &Type) -> crate::org::apache::commons::lang3::arch::processor::Processor {
+	pub fn new(arch: &crate::org::apache::commons::lang3::arch::processor::Arch, r#type: &crate::org::apache::commons::lang3::arch::processor::Type) -> crate::org::apache::commons::lang3::arch::processor::Processor {
 		let mut self_ = Processor {
 			arch: null,
 			r#type: null,
@@ -22,7 +22,7 @@ impl Processor {
 	/// The processor architecture defines, if the processor has
 	/// a 32 or 64 bit architecture.
 	/// @return A {@link Arch} enum.
-	pub fn get_arch(&self) -> Arch {
+	pub fn get_arch(&self) -> crate::org::apache::commons::lang3::arch::processor::Arch {
 		return self.arch;
 	}
 
@@ -30,52 +30,52 @@ impl Processor {
 	/// The processor type defines, if the processor is for example
 	/// an x86 or PPA.
 	/// @return A {@link Type} enum.
-	pub fn get_type(&self) -> Type {
+	pub fn get_type(&self) -> crate::org::apache::commons::lang3::arch::processor::Type {
 		return self.r#type;
 	}
 
 	/// Tests if {@link Processor} is 32 bit.
 	/// @return {@code true}, if {@link Processor} is {@link Arch#BIT_32}, else {@code false}.
 	pub fn is32_bit(&self) -> bool {
-		return Arch::Bit32 == self.arch;
+		return crate::org::apache::commons::lang3::arch::processor::Arch::Bit32 == self.arch;
 	}
 
 	/// Tests if {@link Processor} is 64 bit.
 	/// @return {@code true}, if {@link Processor} is {@link Arch#BIT_64}, else {@code false}.
 	pub fn is64_bit(&self) -> bool {
-		return Arch::Bit64 == self.arch;
+		return crate::org::apache::commons::lang3::arch::processor::Arch::Bit64 == self.arch;
 	}
 
 	/// Tests if {@link Processor} is type of Aarch64.
 	/// @return {@code true}, if {@link Processor} is {@link Type#AARCH_64}, else {@code false}.
 	/// @since 3.13.0
 	pub fn is_aarch64(&self) -> bool {
-		return Type::Aarch64 == self.r#type;
+		return crate::org::apache::commons::lang3::arch::processor::Type::Aarch64 == self.r#type;
 	}
 
 	/// Tests if {@link Processor} is type of Intel Itanium.
 	/// @return {@code true}. if {@link Processor} is {@link Type#IA_64}, else {@code false}.
 	pub fn is_i_a64(&self) -> bool {
-		return Type::Ia64 == self.r#type;
+		return crate::org::apache::commons::lang3::arch::processor::Type::Ia64 == self.r#type;
 	}
 
 	/// Tests if {@link Processor} is type of Power PC.
 	/// @return {@code true}. if {@link Processor} is {@link Type#PPC}, else {@code false}.
 	pub fn is_p_p_c(&self) -> bool {
-		return Type::Ppc == self.r#type;
+		return crate::org::apache::commons::lang3::arch::processor::Type::Ppc == self.r#type;
 	}
 
 	/// Tests if {@link Processor} is type of RISC-V.
 	/// @return {@code true}. if {@link Processor} is {@link Type#RISC_V}, else {@code false}.
 	/// @since 3.14.0
 	pub fn is_r_i_s_c_v(&self) -> bool {
-		return Type::RiscV == self.r#type;
+		return crate::org::apache::commons::lang3::arch::processor::Type::RiscV == self.r#type;
 	}
 
 	/// Tests if {@link Processor} is type of x86.
 	/// @return {@code true}, if {@link Processor} is {@link Type#X86}, else {@code false}.
 	pub fn is_x86(&self) -> bool {
-		return Type::X86 == self.r#type;
+		return crate::org::apache::commons::lang3::arch::processor::Type::X86 == self.r#type;
 	}
 
 	pub fn to_string(&self) -> java::lang::String {

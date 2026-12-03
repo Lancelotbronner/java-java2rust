@@ -64,7 +64,7 @@ pub trait ReflectionRecordDeclaration: crate::com::github::javaparser::symbolsol
 	fn get_all_interfaces(&self) -> java::util::List;
 	fn is_interface(&self) -> bool;
 	fn get_type_parameters(&self) -> java::util::List;
-	fn access_specifier(&self) -> AccessSpecifier;
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 	fn get_constructors(&self) -> java::util::List;
 	fn container_type(&self) -> java::util::Optional;
 	fn internal_types(&self) -> java::util::Set;
@@ -304,7 +304,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 	}
 	fn is_interface(&self) -> bool { self.clazz.isInterface() }
 	fn get_type_parameters(&self) -> java::util::List { self.reflection_class_adapter.get_type_parameters() }
-	fn access_specifier(&self) -> AccessSpecifier { ReflectionFactory::modifiers_to_access_level(&self.clazz.getModifiers()) }
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier { ReflectionFactory::modifiers_to_access_level(&self.clazz.getModifiers()) }
 	fn get_constructors(&self) -> java::util::List { self.reflection_class_adapter.get_constructors() }
 	fn container_type(&self) -> java::util::Optional { self.reflection_class_adapter.container_type()? }
 	fn internal_types(&self) -> java::util::Set { Arrays::stream(&self.clazz.getDeclaredClasses()).map(|ic| ReflectionFactory::type_declaration_for(ic, self.type_solver)?).collect(&Collectors::toSet()) }

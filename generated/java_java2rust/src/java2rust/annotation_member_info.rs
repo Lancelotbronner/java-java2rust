@@ -4,7 +4,7 @@ use java::util::List;
 
 /// /// An annotation member (`String value()` in `@interface X { String value(); }`), printed as a
 /// /// trait method. javaparser keeps annotation members in their own {@link AnnotationMemberDeclaration}:
-/// /// it is not a {@link MethodDeclaration}, so {@link DeclVisitor#visit(MethodDeclaration, Object)} never
+/// /// it is not a {@link MethodDeclaration}, so {@link JavaPreanalyzer#visit(MethodDeclaration, Object)} never
 /// /// builds a {@link MethodInfo} for one and an annotation's trait body had nothing to print. The
 /// /// member is abstract, never generic and takes no parameters, so {@link render} only reads the
 /// /// return type — from the member's own type node, which is inside the parsed unit and therefore

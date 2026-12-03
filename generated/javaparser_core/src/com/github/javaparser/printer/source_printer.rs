@@ -30,7 +30,7 @@ impl SourcePrinter {
 	}
 
 	fn new(configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
-		let mut self_ = SourcePrinter::new(&configuration.get(DefaultConfigurationOption::new(ConfigOption::Indentation)).get().as_value(), &configuration.get(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter)).get().as_string());
+		let mut self_ = SourcePrinter::new(&configuration.get(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::Indentation)).get().as_value(), &configuration.get(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter)).get().as_string());
 		self_
 	}
 
@@ -89,7 +89,7 @@ impl SourcePrinter {
 			},
 			IndentType::TabsWithSpaceAlign => {
 				while new_indent.length() < column {
-					new_indent.append(&IndentType::Spaces.get_car());
+					new_indent.append(&crate::com::github::javaparser::printer::configuration::indentation::IndentType::Spaces.get_car());
 				}
 			},
 			IndentType::Tabs => {
@@ -100,12 +100,12 @@ impl SourcePrinter {
 					logical_indent_length += current_indent_type.get_width();
 				}
 				while logical_indent_length < column {
-					new_indent.append(&IndentType::Spaces.get_car());
+					new_indent.append(&crate::com::github::javaparser::printer::configuration::indentation::IndentType::Spaces.get_car());
 					logical_indent_length += 1;
 				}
 				let full_tab: StringBuilder = StringBuilder::new();
 				for i in 0..current_indent_type.get_width() {
-					full_tab.append(&IndentType::Spaces.get_car());
+					full_tab.append(&crate::com::github::javaparser::printer::configuration::indentation::IndentType::Spaces.get_car());
 				}
 				let full_tab_string: String = full_tab.toString();
 				if (new_indent.length() >= current_indent_type.get_width()) && new_indent.substring(new_indent.length() - current_indent_type.get_width()).equals(full_tab_string) {

@@ -6,15 +6,15 @@ use crate::com::github::javaparser::ast::observer::observable_property::Observab
 use crate::com::github::javaparser::printer::source_printer::SourcePrinter;
 
 pub struct CsmAttribute {
-	property: ObservableProperty,
+	property: crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty,
 }
 
 impl CsmAttribute {
-	pub fn get_property(&self) -> ObservableProperty {
+	pub fn get_property(&self) -> crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty {
 		return self.property;
 	}
 
-	pub fn new(property: &ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_attribute::CsmAttribute {
+	pub fn new(property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_attribute::CsmAttribute {
 		let mut self_ = CsmAttribute {
 			property: null,
 		};

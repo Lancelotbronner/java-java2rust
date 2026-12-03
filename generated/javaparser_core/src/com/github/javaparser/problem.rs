@@ -28,12 +28,12 @@ impl Problem {
 	pub fn to_string(&self) -> java::lang::String {
 		/* final */ let str: StringBuilder = StringBuilder::new(&self.get_verbose_message());
 		if self.cause != null {
-			str.append(LineSeparator::System).append("Problem stacktrace : ").append(LineSeparator::System);
+			str.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System).append("Problem stacktrace : ").append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
 			for i in 0..self.cause.getStackTrace().length {
 				let ste: StackTraceElement = self.cause.getStackTrace()[i];
 				str.append("  ").append(&ste.toString());
 				if i + 1 != self.cause.getStackTrace().length {
-					str.append(LineSeparator::System);
+					str.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
 				}
 			}
 		}

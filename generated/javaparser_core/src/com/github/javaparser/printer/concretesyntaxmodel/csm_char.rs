@@ -3,11 +3,11 @@ use crate::com::github::javaparser::ast::observer::observable_property::Observab
 use crate::com::github::javaparser::printer::source_printer::SourcePrinter;
 
 pub struct CsmChar {
-	property: ObservableProperty,
+	property: crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty,
 }
 
 impl CsmChar {
-	pub fn new(property: &ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_char::CsmChar {
+	pub fn new(property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_char::CsmChar {
 		let mut self_ = CsmChar {
 			property: null,
 		};
@@ -16,7 +16,7 @@ impl CsmChar {
 		self_
 	}
 
-	pub fn get_property(&self) -> ObservableProperty {
+	pub fn get_property(&self) -> crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty {
 		return self.property;
 	}
 

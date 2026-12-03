@@ -70,13 +70,6 @@ public final class RustJar {
 		units.add(unit);
 	}
 
-	public void addScript(Path path, RustPackage pkg, String code) {
-		JavaParser parser = new JavaParser(StaticJavaParser.getParserConfiguration());
-		RustUnit unit = new RustUnit(this, path, pkg, parser.parse(code));
-		unit.source = code;
-		units.add(unit);
-	}
-
 	//TODO: The transpiler will directly parse source Jars and Java files into CompilationUnit and go through DeclVisitor.
 	// Then the analysis can be made on the workspace as a whole.
 	// Then the Rust hierarchy will be written to files.

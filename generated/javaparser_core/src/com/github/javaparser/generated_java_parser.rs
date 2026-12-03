@@ -755,7 +755,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_bracket_pair(&mut self, origin: &Origin) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayBracketPair;
+	fn array_bracket_pair(&mut self, origin: &crate::com::github::javaparser::ast::r#type::array_type::Origin) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayBracketPair;
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-4.html#jls-4.9
 	/// <blockquote>
 	/// An intersection type takes the form T1 & ... & Tn (n > 0), where Ti (1 ≤ i ≤ n) are types.
@@ -877,7 +877,7 @@ trait GeneratedJavaParser: GeneratedJavaParserBase {
 	/// (one of)
 	/// =  *=  /=  %=  +=  -=  <<=  >>=  >>>=  &=  ^=  |=
 	/// }<pre>
-	fn assignment_operator(&mut self) -> Operator;
+	fn assignment_operator(&mut self) -> crate::com::github::javaparser::ast::expr::assign_expr::Operator;
 	/// // TODO: Examine further re: missing(?) {@code LambdaExpression} or whether it is permissive enough to include it.
 	/// https://docs.oracle.com/javase/specs/jls/se15/html/jls-15.html#jls-15.25
 	/// <pre>{@code
@@ -2936,7 +2936,7 @@ impl GeneratedJavaParserBase for GeneratedJavaParser {
 			compact_class.set_token_range(token_range);
 		}
 		compact_class.set_compact(true);
-		compact_class.add_modifier(Keyword::Final);
+		compact_class.add_modifier(crate::com::github::javaparser::ast::modifier::Keyword::Final);
 		for body_declaration in body_declarations {
 			compact_class.add_member(body_declaration);
 		}
@@ -3613,77 +3613,77 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				PUBLIC => {
 					self.jj_consume_token(PUBLIC)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Public));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Public));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				STATIC => {
 					self.jj_consume_token(STATIC)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Static));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Static));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				PROTECTED => {
 					self.jj_consume_token(PROTECTED)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Protected));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Protected));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				PRIVATE => {
 					self.jj_consume_token(PRIVATE)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Private));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Private));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				FINAL => {
 					self.jj_consume_token(FINAL)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Final));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Final));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				ABSTRACT => {
 					self.jj_consume_token(ABSTRACT)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Abstract));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Abstract));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				SYNCHRONIZED => {
 					self.jj_consume_token(SYNCHRONIZED)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Synchronized));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Synchronized));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				NATIVE => {
 					self.jj_consume_token(NATIVE)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Native));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Native));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				TRANSIENT => {
 					self.jj_consume_token(TRANSIENT)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Transient));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Transient));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				VOLATILE => {
 					self.jj_consume_token(VOLATILE)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Volatile));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Volatile));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				STRICTFP => {
 					self.jj_consume_token(STRICTFP)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Strictfp));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Strictfp));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				TRANSITIVE => {
 					self.jj_consume_token(TRANSITIVE)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Transitive));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Transitive));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				_DEFAULT => {
 					self.jj_consume_token(_DEFAULT)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Default));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Default));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				SEALED => {
 					self.jj_consume_token(SEALED)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::Sealed));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::Sealed));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				NON_SEALED => {
 					self.jj_consume_token(NON_SEALED)?;
-					self.add(modifiers, Modifier::new(&self.token_range(), Keyword::NonSealed));
+					self.add(modifiers, Modifier::new(&self.token_range(), crate::com::github::javaparser::ast::modifier::Keyword::NonSealed));
 					begin = self.or_if_invalid(begin, &self.token());
 				},
 				AT => {
@@ -6998,7 +6998,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// Dims:
 	/// {Annotation} [ ] {{Annotation} [ ]}
 	/// }</pre>
-	fn array_bracket_pair(&mut self, origin: &Origin) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayBracketPair {
+	fn array_bracket_pair(&mut self, origin: &crate::com::github::javaparser::ast::r#type::array_type::Origin) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayBracketPair {
 		let mut annotations: NodeList<AnnotationExpr>;
 		let mut begin: JavaToken = crate::com::github::javaparser::java_token::INVALID;
 		annotations = self.annotations()?;
@@ -7413,35 +7413,35 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			BOOLEAN => {
 				self.jj_consume_token(BOOLEAN)?;
-				ret = PrimitiveType::new(&self.token_range(), Primitive::Boolean, annotations);
+				ret = PrimitiveType::new(&self.token_range(), crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Boolean, annotations);
 			},
 			CHAR => {
 				self.jj_consume_token(CHAR)?;
-				ret = PrimitiveType::new(&self.token_range(), Primitive::Char, annotations);
+				ret = PrimitiveType::new(&self.token_range(), crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Char, annotations);
 			},
 			BYTE => {
 				self.jj_consume_token(BYTE)?;
-				ret = PrimitiveType::new(&self.token_range(), Primitive::Byte, annotations);
+				ret = PrimitiveType::new(&self.token_range(), crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Byte, annotations);
 			},
 			SHORT => {
 				self.jj_consume_token(SHORT)?;
-				ret = PrimitiveType::new(&self.token_range(), Primitive::Short, annotations);
+				ret = PrimitiveType::new(&self.token_range(), crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Short, annotations);
 			},
 			INT => {
 				self.jj_consume_token(INT)?;
-				ret = PrimitiveType::new(&self.token_range(), Primitive::Int, annotations);
+				ret = PrimitiveType::new(&self.token_range(), crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Int, annotations);
 			},
 			LONG => {
 				self.jj_consume_token(LONG)?;
-				ret = PrimitiveType::new(&self.token_range(), Primitive::Long, annotations);
+				ret = PrimitiveType::new(&self.token_range(), crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Long, annotations);
 			},
 			FLOAT => {
 				self.jj_consume_token(FLOAT)?;
-				ret = PrimitiveType::new(&self.token_range(), Primitive::Float, annotations);
+				ret = PrimitiveType::new(&self.token_range(), crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Float, annotations);
 			},
 			DOUBLE => {
 				self.jj_consume_token(DOUBLE)?;
-				ret = PrimitiveType::new(&self.token_range(), Primitive::Double, annotations);
+				ret = PrimitiveType::new(&self.token_range(), crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Double, annotations);
 			},
 			_ => {
 				self.jj_la1[77] = self.jj_gen;
@@ -7830,56 +7830,56 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 	/// (one of)
 	/// =  *=  /=  %=  +=  -=  <<=  >>=  >>>=  &=  ^=  |=
 	/// }<pre>
-	fn assignment_operator(&mut self) -> Operator {
+	fn assignment_operator(&mut self) -> crate::com::github::javaparser::ast::expr::assign_expr::Operator {
 		let mut ret: Operator;
 		match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 			ASSIGN => {
 				self.jj_consume_token(ASSIGN)?;
-				ret = Operator::Assign;
+				ret = crate::com::github::javaparser::ast::expr::assign_expr::Operator::Assign;
 			},
 			STARASSIGN => {
 				self.jj_consume_token(STARASSIGN)?;
-				ret = Operator::Multiply;
+				ret = crate::com::github::javaparser::ast::expr::assign_expr::Operator::Multiply;
 			},
 			SLASHASSIGN => {
 				self.jj_consume_token(SLASHASSIGN)?;
-				ret = Operator::Divide;
+				ret = crate::com::github::javaparser::ast::expr::assign_expr::Operator::Divide;
 			},
 			REMASSIGN => {
 				self.jj_consume_token(REMASSIGN)?;
-				ret = Operator::Remainder;
+				ret = crate::com::github::javaparser::ast::expr::assign_expr::Operator::Remainder;
 			},
 			PLUSASSIGN => {
 				self.jj_consume_token(PLUSASSIGN)?;
-				ret = Operator::Plus;
+				ret = crate::com::github::javaparser::ast::expr::assign_expr::Operator::Plus;
 			},
 			MINUSASSIGN => {
 				self.jj_consume_token(MINUSASSIGN)?;
-				ret = Operator::Minus;
+				ret = crate::com::github::javaparser::ast::expr::assign_expr::Operator::Minus;
 			},
 			LSHIFTASSIGN => {
 				self.jj_consume_token(LSHIFTASSIGN)?;
-				ret = Operator::LeftShift;
+				ret = crate::com::github::javaparser::ast::expr::assign_expr::Operator::LeftShift;
 			},
 			RSIGNEDSHIFTASSIGN => {
 				self.jj_consume_token(RSIGNEDSHIFTASSIGN)?;
-				ret = Operator::SignedRightShift;
+				ret = crate::com::github::javaparser::ast::expr::assign_expr::Operator::SignedRightShift;
 			},
 			RUNSIGNEDSHIFTASSIGN => {
 				self.jj_consume_token(RUNSIGNEDSHIFTASSIGN)?;
-				ret = Operator::UnsignedRightShift;
+				ret = crate::com::github::javaparser::ast::expr::assign_expr::Operator::UnsignedRightShift;
 			},
 			ANDASSIGN => {
 				self.jj_consume_token(ANDASSIGN)?;
-				ret = Operator::BinaryAnd;
+				ret = crate::com::github::javaparser::ast::expr::assign_expr::Operator::BinaryAnd;
 			},
 			XORASSIGN => {
 				self.jj_consume_token(XORASSIGN)?;
-				ret = Operator::Xor;
+				ret = crate::com::github::javaparser::ast::expr::assign_expr::Operator::Xor;
 			},
 			ORASSIGN => {
 				self.jj_consume_token(ORASSIGN)?;
-				ret = Operator::BinaryOr;
+				ret = crate::com::github::javaparser::ast::expr::assign_expr::Operator::BinaryOr;
 			},
 			_ => {
 				self.jj_la1[84] = self.jj_gen;
@@ -7952,7 +7952,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			}
 			self.jj_consume_token(SC_OR)?;
 			right = self.conditional_and_expression()?;
-			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, Operator::Or);
+			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, crate::com::github::javaparser::ast::expr::binary_expr::Operator::Or);
 		}
 		{
 			if "" != null {
@@ -7998,7 +7998,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			}
 			self.jj_consume_token(SC_AND)?;
 			right = self.inclusive_or_expression()?;
-			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, Operator::And);
+			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, crate::com::github::javaparser::ast::expr::binary_expr::Operator::And);
 		}
 		{
 			if "" != null {
@@ -8039,7 +8039,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			}
 			self.jj_consume_token(BIT_OR)?;
 			right = self.exclusive_or_expression()?;
-			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, Operator::BinaryOr);
+			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, crate::com::github::javaparser::ast::expr::binary_expr::Operator::BinaryOr);
 		}
 		{
 			if "" != null {
@@ -8080,7 +8080,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			}
 			self.jj_consume_token(XOR)?;
 			right = self.and_expression()?;
-			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, Operator::Xor);
+			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, crate::com::github::javaparser::ast::expr::binary_expr::Operator::Xor);
 		}
 		{
 			if "" != null {
@@ -8121,7 +8121,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			}
 			self.jj_consume_token(BIT_AND)?;
 			right = self.equality_expression()?;
-			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, Operator::BinaryAnd);
+			ret = BinaryExpr::new(&self.range(ret, &self.token()), ret, right, crate::com::github::javaparser::ast::expr::binary_expr::Operator::BinaryAnd);
 		}
 		{
 			if "" != null {
@@ -8170,11 +8170,11 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				EQ => {
 					self.jj_consume_token(EQ)?;
-					op = Operator::Equals;
+					op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::Equals;
 				},
 				NE => {
 					self.jj_consume_token(NE)?;
-					op = Operator::NotEquals;
+					op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::NotEquals;
 				},
 				_ => {
 					self.jj_la1[92] = self.jj_gen;
@@ -8740,19 +8740,19 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				LT => {
 					self.jj_consume_token(LT)?;
-					op = Operator::Less;
+					op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::Less;
 				},
 				GT => {
 					self.jj_consume_token(GT)?;
-					op = Operator::Greater;
+					op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::Greater;
 				},
 				LE => {
 					self.jj_consume_token(LE)?;
-					op = Operator::LessEquals;
+					op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::LessEquals;
 				},
 				GE => {
 					self.jj_consume_token(GE)?;
-					op = Operator::GreaterEquals;
+					op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::GreaterEquals;
 				},
 				_ => {
 					self.jj_la1[100] = self.jj_gen;
@@ -8790,16 +8790,16 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				LSHIFT => {
 					self.jj_consume_token(LSHIFT)?;
-					op = Operator::LeftShift;
+					op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::LeftShift;
 				},
 				_ => {
 					self.jj_la1[101] = self.jj_gen;
 					if self.jj_2_38(1) {
 						self.r_s_i_g_n_e_d_s_h_i_f_t()?;
-						op = Operator::SignedRightShift;
+						op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::SignedRightShift;
 					} else if self.jj_2_39(1) {
 						self.r_u_n_s_i_g_n_e_d_s_h_i_f_t()?;
-						op = Operator::UnsignedRightShift;
+						op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::UnsignedRightShift;
 					} else {
 						self.jj_consume_token(-1)?;
 						return Err(ParseException::new());
@@ -8842,11 +8842,11 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				PLUS => {
 					self.jj_consume_token(PLUS)?;
-					op = Operator::Plus;
+					op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::Plus;
 				},
 				MINUS => {
 					self.jj_consume_token(MINUS)?;
-					op = Operator::Minus;
+					op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::Minus;
 				},
 				_ => {
 					self.jj_la1[103] = self.jj_gen;
@@ -8893,15 +8893,15 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				STAR => {
 					self.jj_consume_token(STAR)?;
-					op = Operator::Multiply;
+					op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::Multiply;
 				},
 				SLASH => {
 					self.jj_consume_token(SLASH)?;
-					op = Operator::Divide;
+					op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::Divide;
 				},
 				REM => {
 					self.jj_consume_token(REM)?;
-					op = Operator::Remainder;
+					op = crate::com::github::javaparser::ast::expr::binary_expr::Operator::Remainder;
 				},
 				_ => {
 					self.jj_la1[105] = self.jj_gen;
@@ -8955,12 +8955,12 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 					PLUS => {
 						self.jj_consume_token(PLUS)?;
-						op = Operator::Plus;
+						op = crate::com::github::javaparser::ast::expr::unary_expr::Operator::Plus;
 						begin = self.token();
 					},
 					MINUS => {
 						self.jj_consume_token(MINUS)?;
-						op = Operator::Minus;
+						op = crate::com::github::javaparser::ast::expr::unary_expr::Operator::Minus;
 						begin = self.token();
 					},
 					_ => {
@@ -9089,7 +9089,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		self.jj_consume_token(INCR)?;
 		begin = self.token();
 		ret = self.unary_expression()?;
-		ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, Operator::PrefixIncrement);
+		ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, crate::com::github::javaparser::ast::expr::unary_expr::Operator::PrefixIncrement);
 		{
 			if "" != null {
 				return ret;
@@ -9108,7 +9108,7 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 		self.jj_consume_token(DECR)?;
 		begin = self.token();
 		ret = self.unary_expression()?;
-		ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, Operator::PrefixDecrement);
+		ret = UnaryExpr::new(&self.range(begin, &self.token()), ret, crate::com::github::javaparser::ast::expr::unary_expr::Operator::PrefixDecrement);
 		{
 			if "" != null {
 				return ret;
@@ -9136,12 +9136,12 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 				match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 					TILDE => {
 						self.jj_consume_token(TILDE)?;
-						op = Operator::BitwiseComplement;
+						op = crate::com::github::javaparser::ast::expr::unary_expr::Operator::BitwiseComplement;
 						begin = self.token();
 					},
 					BANG => {
 						self.jj_consume_token(BANG)?;
-						op = Operator::LogicalComplement;
+						op = crate::com::github::javaparser::ast::expr::unary_expr::Operator::LogicalComplement;
 						begin = self.token();
 					},
 					_ => {
@@ -9281,11 +9281,11 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 			match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 				INCR => {
 					self.jj_consume_token(INCR)?;
-					op = Operator::PostfixIncrement;
+					op = crate::com::github::javaparser::ast::expr::unary_expr::Operator::PostfixIncrement;
 				},
 				DECR => {
 					self.jj_consume_token(DECR)?;
-					op = Operator::PostfixDecrement;
+					op = crate::com::github::javaparser::ast::expr::unary_expr::Operator::PostfixDecrement;
 				},
 				_ => {
 					self.jj_la1[111] = self.jj_gen;
@@ -11478,11 +11478,11 @@ impl GeneratedJavaParser for GeneratedJavaParser {
 							match if self.jj_ntk == -1 { self.jj_ntk_f() } else { self.jj_ntk } {
 								INCR => {
 									self.jj_consume_token(INCR)?;
-									expr = UnaryExpr::new(&self.range(expr, &self.token()), expr, Operator::PostfixIncrement);
+									expr = UnaryExpr::new(&self.range(expr, &self.token()), expr, crate::com::github::javaparser::ast::expr::unary_expr::Operator::PostfixIncrement);
 								},
 								DECR => {
 									self.jj_consume_token(DECR)?;
-									expr = UnaryExpr::new(&self.range(expr, &self.token()), expr, Operator::PostfixDecrement);
+									expr = UnaryExpr::new(&self.range(expr, &self.token()), expr, crate::com::github::javaparser::ast::expr::unary_expr::Operator::PostfixDecrement);
 								},
 								ASSIGN => {
 								},

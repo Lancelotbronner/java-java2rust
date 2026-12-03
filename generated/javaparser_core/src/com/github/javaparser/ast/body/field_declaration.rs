@@ -128,7 +128,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 		if self.base.base.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::Range, self.base.base.range, range);
+		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Range, self.base.base.range, range);
 		self.base.base.range = range;
 		return self;
 	}
@@ -138,7 +138,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 		if self.base.base.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::Comment, self.base.base.comment, comment);
+		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment, self.base.base.comment, comment);
 		if self.base.base.comment != null {
 			self.base.base.comment.set_commented_node(null)?;
 		}
@@ -158,12 +158,12 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -174,12 +174,12 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -199,14 +199,14 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.base.child_nodes) }
 	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
-		self.notify_property_change(ObservableProperty::Comment, null, comment);
+		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment, null, comment);
 		self.base.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
 	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.base.orphan_comments.remove(comment);
 		if removed {
-			self.notify_property_change(ObservableProperty::Comment, comment, null);
+			self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment, comment, null);
 			comment.set_parent_node(null);
 			self.base.base.orphan_comments.trimToSize();
 		}
@@ -400,7 +400,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn notify_property_change<P>(&self, property: &ObservableProperty, old_value: P, new_value: P) { self.base.base.observers.forEach(|o| o.property_change(self, property, old_value, new_value)) }
+	fn notify_property_change<P>(&self, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, old_value: P, new_value: P) { self.base.base.observers.forEach(|o| o.property_change(self, property, old_value, new_value)) }
 	fn unregister(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
 		self.base.base.observers.remove(observer);
 		self.base.base.observers.trimToSize();
@@ -454,9 +454,9 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::field_declaration_meta_model::FieldDeclarationMetaModel { crate::com::github::javaparser::metamodel::java_parser_meta_model::fieldDeclarationMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
-	fn get_parsed(&self) -> Parsedness { self.base.base.parsed }
+	fn get_parsed(&self) -> crate::com::github::javaparser::ast::node::Parsedness { self.base.base.parsed }
 	/// Used by the parser to flag unparsable nodes.
-	fn set_parsed(&mut self, parsed: &Parsedness) -> crate::com::github::javaparser::ast::node::Node {
+	fn set_parsed(&mut self, parsed: &crate::com::github::javaparser::ast::node::Parsedness) -> crate::com::github::javaparser::ast::node::Node {
 		self.base.base.parsed = parsed;
 		return self;
 	}
@@ -494,13 +494,13 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 		}
 		return Optional::empty();
 	}
-	fn get_line_ending_style_or_default(&self, default_line_separator: &LineSeparator) -> LineSeparator {
+	fn get_line_ending_style_or_default(&self, default_line_separator: &crate::com::github::javaparser::utils::line_separator::LineSeparator) -> crate::com::github::javaparser::utils::line_separator::LineSeparator {
 		if self.get_line_ending_style()?.is_standard_eol() {
 			return self.get_line_ending_style()?;
 		}
 		return default_line_separator;
 	}
-	fn get_line_ending_style(&self) -> LineSeparator {
+	fn get_line_ending_style(&self) -> crate::com::github::javaparser::utils::line_separator::LineSeparator {
 		let mut current: Node = self;
 		// First check this node
 		if current.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
@@ -515,7 +515,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
-		return LineSeparator::System;
+		return crate::com::github::javaparser::utils::line_separator::LineSeparator::System;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
@@ -523,7 +523,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 		}
 		return Err(IllegalStateException::new("Symbol resolution not configured: to configure consider setting a SymbolResolver in the ParserConfiguration"));
 	}).orElseThrow(|| IllegalStateException::new("The node is not inserted in a CompilationUnit")) }
-	fn tree_iterator(&self, traversal: &TreeTraversal) -> java::util::Iterator {
+	fn tree_iterator(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::Iterator {
 		match traversal {
 			TreeTraversal::Breadthfirst => BreadthFirstIterator::new(self),
 			TreeTraversal::Postorder => PostOrderIterator::new(self),
@@ -535,14 +535,14 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 			}
 		}
 	}
-	fn tree_iterable(&self, traversal: &TreeTraversal) -> java::lang::Iterable { || self.tree_iterator(traversal)? }
+	fn tree_iterable(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::lang::Iterable { || self.tree_iterator(traversal)? }
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	fn stream(&self, traversal: &TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
+	fn stream(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	fn stream(&self, traversal: &TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
+	fn stream(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn walk(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
 		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
@@ -550,7 +550,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	}
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn walk(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
 		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
@@ -558,7 +558,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	}
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn walk(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
 		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
@@ -585,7 +585,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+	fn find_first<T>(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
@@ -597,7 +597,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+	fn find_first<T>(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
@@ -609,7 +609,7 @@ impl crate::com::github::javaparser::ast::node::Node for FieldDeclaration {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+	fn find_first<T>(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
@@ -667,7 +667,7 @@ impl crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaratio
 		if annotations == self.base.annotations {
 			return self as T;
 		}
-		self.notify_property_change(ObservableProperty::Annotations, self.base.annotations, annotations);
+		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Annotations, self.base.annotations, annotations);
 		if self.base.annotations != null {
 			self.base.annotations.set_parent_node(null);
 		}
@@ -766,7 +766,7 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 		if modifiers == self.modifiers {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::Modifiers, self.modifiers, modifiers);
+		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Modifiers, self.modifiers, modifiers);
 		if self.modifiers != null {
 			self.modifiers.set_parent_node(null);
 		}
@@ -779,7 +779,7 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 		if variables == self.variables {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::Variables, self.variables, variables);
+		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Variables, self.variables, variables);
 		if self.variables != null {
 			self.variables.set_parent_node(null);
 		}
@@ -805,7 +805,7 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 		let field_name: String = variable.get_name_as_string();
 		let field_name_upper: String = field_name.toUpperCase().substring(0, 1) + field_name.substring(1, &field_name.length());
 		/* final */ let mut getter: MethodDeclaration;
-		getter = parent_class.map(|clazz| clazz.add_method("get" + field_name_upper, Keyword::Public)).orElseGet(|| parent_enum.get().add_method("get" + field_name_upper, Keyword::Public));
+		getter = parent_class.map(|clazz| clazz.add_method("get" + field_name_upper, crate::com::github::javaparser::ast::modifier::Keyword::Public)).orElseGet(|| parent_enum.get().add_method("get" + field_name_upper, crate::com::github::javaparser::ast::modifier::Keyword::Public));
 		getter.set_type(&variable.get_type());
 		let block_stmt: BlockStmt = BlockStmt::new();
 		getter.set_body(block_stmt);
@@ -830,18 +830,18 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 		let field_name: String = variable.get_name_as_string();
 		let field_name_upper: String = field_name.toUpperCase().substring(0, 1) + field_name.substring(1, &field_name.length());
 		/* final */ let mut setter: MethodDeclaration;
-		setter = parent_class.map(|clazz| clazz.add_method("set" + field_name_upper, Keyword::Public)).orElseGet(|| parent_enum.get().add_method("set" + field_name_upper, Keyword::Public));
+		setter = parent_class.map(|clazz| clazz.add_method("set" + field_name_upper, crate::com::github::javaparser::ast::modifier::Keyword::Public)).orElseGet(|| parent_enum.get().add_method("set" + field_name_upper, crate::com::github::javaparser::ast::modifier::Keyword::Public));
 		setter.set_type(VoidType::new());
 		setter.get_parameters().add(Parameter::new(&variable.get_type(), field_name));
 		let block_stmt2: BlockStmt = BlockStmt::new();
 		setter.set_body(block_stmt2);
-		block_stmt2.add_statement(AssignExpr::new(NameExpr::new("this." + field_name), NameExpr::new(field_name), Operator::Assign));
+		block_stmt2.add_statement(AssignExpr::new(NameExpr::new("this." + field_name), NameExpr::new(field_name), crate::com::github::javaparser::ast::expr::assign_expr::Operator::Assign));
 		return setter;
 	}
-	fn is_transient(&self) -> bool { self.has_modifier(Keyword::Transient) }
-	fn is_volatile(&self) -> bool { self.has_modifier(Keyword::Volatile) }
-	fn set_transient(&self, set: bool) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration { self.set_modifier(Keyword::Transient, set) }
-	fn set_volatile(&self, set: bool) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration { self.set_modifier(Keyword::Volatile, set) }
+	fn is_transient(&self) -> bool { self.has_modifier(crate::com::github::javaparser::ast::modifier::Keyword::Transient) }
+	fn is_volatile(&self) -> bool { self.has_modifier(crate::com::github::javaparser::ast::modifier::Keyword::Volatile) }
+	fn set_transient(&self, set: bool) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration { self.set_modifier(crate::com::github::javaparser::ast::modifier::Keyword::Transient, set) }
+	fn set_volatile(&self, set: bool) -> crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration { self.set_modifier(crate::com::github::javaparser::ast::modifier::Keyword::Volatile, set) }
 	/*
 	     * Every field declaration in the body of an interface is implicitly public, static, and final.
 	     */
@@ -849,11 +849,11 @@ impl crate::com::github::javaparser::ast::body::field_declaration::FieldDeclarat
 	/*
 	     * Every field declaration in the body of an interface is implicitly public, static, and final.
 	     */
-	fn is_final(&self) -> bool { self.has_modifier(Keyword::Final) || self.is_declared_in_interface() }
+	fn is_final(&self) -> bool { self.has_modifier(crate::com::github::javaparser::ast::modifier::Keyword::Final) || self.is_declared_in_interface() }
 	/*
 	     * Every field declaration in the body of an interface is implicitly public, static, and final.
 	     */
-	fn is_public(&self) -> bool { self.has_modifier(Keyword::Public) || self.is_declared_in_interface() }
+	fn is_public(&self) -> bool { self.has_modifier(crate::com::github::javaparser::ast::modifier::Keyword::Public) || self.is_declared_in_interface() }
 	/*
 	     * Returns true if the field is declared in an interface
 	     */

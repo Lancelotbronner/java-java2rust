@@ -899,7 +899,7 @@ impl ClassUtils {
 	/// @return Iterable an Iterable over the class hierarchy of the given class
 	/// @since 3.2
 	pub fn hierarchy(r#type: &java::lang::Class) -> java::lang::Iterable {
-		return crate::org::apache::commons::lang3::class_utils::ClassUtils::hierarchy(r#type, Interfaces::Exclude);
+		return crate::org::apache::commons::lang3::class_utils::ClassUtils::hierarchy(r#type, crate::org::apache::commons::lang3::class_utils::Interfaces::Exclude);
 	}
 
 	/// Gets an {@link Iterable} that can iterate over a class hierarchy in ascending (subclass to superclass) order.
@@ -907,12 +907,12 @@ impl ClassUtils {
 	/// @param interfacesBehavior switch indicating whether to include or exclude interfaces
 	/// @return Iterable an Iterable over the class hierarchy of the given class
 	/// @since 3.2
-	pub fn hierarchy(r#type: &java::lang::Class, interfaces_behavior: &Interfaces) -> java::lang::Iterable {
+	pub fn hierarchy(r#type: &java::lang::Class, interfaces_behavior: &crate::org::apache::commons::lang3::class_utils::Interfaces) -> java::lang::Iterable {
 		/* final */ let classes: Iterable = || {
 			/* final */ let next: AtomicReference = AtomicReference::new(r#type);
 			return Anon::new();
 		};
-		if interfaces_behavior != Interfaces::Include {
+		if interfaces_behavior != crate::org::apache::commons::lang3::class_utils::Interfaces::Include {
 			return classes;
 		}
 		return || {

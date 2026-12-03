@@ -10,16 +10,18 @@ use javaparser_core::com::github::javaparser::ast::expr;
 use javaparser_core::com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt;
 use javaparser_core::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter;
 use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
-use javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration;
+use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+// use org::jspecify::annotations::NonNull;  // no such package in this run
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util;
 
-pub trait DeclVisitor: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter {
+pub trait JavaPreanalyzer: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter {
 	/// /// The JavaParser AST drops the `;` that separates an enum's constants
 	/// /// from its members; recover it from the source text (a `;` before the
 	/// /// next `}` after the last constant).
+	//TODO: This is probably not useful?
 	fn enum_semicolon(&self, n: &javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration) -> bool;
 	/// /// The method a call or a `this`-based write belongs to: the innermost
 	/// /// method frame, looking through lambda frames — a closure captures the
@@ -42,7 +44,7 @@ pub trait DeclVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	fn anon_name(&mut self) -> java::lang::String;
 }
 
-pub struct DeclVisitor {
+pub struct JavaPreanalyzer {
 	base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter,
 	transpiler: crate::java2rust::java_transpiler::JavaTranspiler,
 	modules: java::util::Stack,
@@ -55,7 +57,7 @@ pub struct DeclVisitor {
 	anon_count: i32,
 }
 
-impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for DeclVisitor {
+impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for JavaPreanalyzer {
 	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
@@ -1603,20 +1605,21 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 	}
 }
 
-impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
+impl crate::java2rust::java_preanalyzer::JavaPreanalyzer for JavaPreanalyzer {
 	/// /// The JavaParser AST drops the `;` that separates an enum's constants
 	/// /// from its members; recover it from the source text (a `;` before the
 	/// /// next `}` after the last constant).
+	//TODO: This is probably not useful?
 	fn enum_semicolon(&self, n: &javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration) -> bool {
 		if self.source == null || n.get_entries().is_empty() || !n.get_range().isPresent() {
 			return false;
 		}
 		let range: Range = n.get_range().get();
-		let to: i32 = Math::min(&crate::java2rust::decl_visitor::DeclVisitor::offset(self.source, range.end), &self.source.length());
+		let to: i32 = Math::min(&crate::java2rust::java_preanalyzer::JavaPreanalyzer::offset(self.source, range.end), &self.source.length());
 		let mut from: i32 = 0;
 		let entry: Range = n.get_entries().get_last().get().get_range().orElse(null);
 		if entry != null {
-			from = Math::min(&crate::java2rust::decl_visitor::DeclVisitor::offset(self.source, entry.end), to);
+			from = Math::min(&crate::java2rust::java_preanalyzer::JavaPreanalyzer::offset(self.source, entry.end), to);
 		}
 		for i in from..to {
 			let c: char = self.source.charAt(i);
@@ -1653,15 +1656,15 @@ impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 			return true;
 		}
 		while scope != null {
-			if java::lang::instance_of::<ThisExpr>(scope) {
-				return true;
-			}
-			if java::lang::instance_of::<SuperExpr>(scope) {
-				// the instance’s composed `base` half
-				return true;
-			}
-			if java::lang::instance_of::<NameExpr>(scope) {
-				return self.instance_field(name);
+			match scope {
+				/* TypePatternExprThisExpr _
+				*/  => true,
+				/* TypePatternExprSuperExpr _
+				*/  => true,
+				/* TypePatternExprNameExpr name
+				*/  => self.instance_field(name),
+				_ => {
+				}
 			}
 			if !(java::lang::instance_of::<FieldAccessExpr>(scope)) {
 				return false;
@@ -1758,9 +1761,9 @@ impl crate::java2rust::decl_visitor::DeclVisitor for DeclVisitor {
 	}
 }
 
-impl DeclVisitor {
-	pub fn new(transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, module: &crate::java2rust::rust_package::RustPackage, source: &java::lang::String) -> crate::java2rust::decl_visitor::DeclVisitor {
-		let mut self_ = DeclVisitor {
+impl JavaPreanalyzer {
+	pub fn new(transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, module: &crate::java2rust::rust_package::RustPackage, source: &java::lang::String) -> crate::java2rust::java_preanalyzer::JavaPreanalyzer {
+		let mut self_ = JavaPreanalyzer {
 			base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter::new(),
 			transpiler: null,
 			modules: null,
@@ -1796,4 +1799,4 @@ impl DeclVisitor {
 	}
 }
 
-impl crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor for DeclVisitor {}
+impl crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor for JavaPreanalyzer {}

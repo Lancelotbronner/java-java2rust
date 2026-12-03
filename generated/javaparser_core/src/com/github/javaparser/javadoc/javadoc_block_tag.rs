@@ -12,14 +12,14 @@ use java::util::Optional;
 /// {@code @since v0.0.1}
 /// {@code @author Jim O'Java}
 pub struct JavadocBlockTag {
-	r#type: Type,
+	r#type: crate::com::github::javaparser::javadoc::javadoc_block_tag::Type,
 	content: crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription,
 	name: java::util::Optional,
 	tag_name: java::lang::String,
 }
 
 impl JavadocBlockTag {
-	pub fn new(r#type: &Type, content: &mut java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
+	pub fn new(r#type: &crate::com::github::javaparser::javadoc::javadoc_block_tag::Type, content: &mut java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
 		let mut self_ = JavadocBlockTag {
 			r#type: null,
 			content: null,
@@ -45,10 +45,10 @@ impl JavadocBlockTag {
 	}
 
 	pub fn create_param_block_tag(param_name: &java::lang::String, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
-		return JavadocBlockTag::new(Type::Param, param_name + " " + content);
+		return JavadocBlockTag::new(crate::com::github::javaparser::javadoc::javadoc_block_tag::Type::Param, param_name + " " + content);
 	}
 
-	pub fn get_type(&self) -> Type {
+	pub fn get_type(&self) -> crate::com::github::javaparser::javadoc::javadoc_block_tag::Type {
 		return self.r#type;
 	}
 

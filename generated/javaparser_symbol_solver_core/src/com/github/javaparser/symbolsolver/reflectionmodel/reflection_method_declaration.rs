@@ -107,7 +107,7 @@ impl ReflectionMethodDeclaration {
 		return Modifier::isStatic(&self.method.getModifiers());
 	}
 
-	pub fn access_specifier(&self) -> AccessSpecifier {
+	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
 		return ReflectionFactory::modifiers_to_access_level(&self.method.getModifiers());
 	}
 

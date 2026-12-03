@@ -24,18 +24,18 @@ impl JavadocParser {
 	}
 
 	pub fn parse(comment_content: &java::lang::String, is_markdown_comment: bool) -> crate::com::github::javaparser::javadoc::javadoc::Javadoc {
-		let clean_lines: List = crate::com::github::javaparser::javadoc_parser::JavadocParser::clean_lines(&crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(comment_content, LineSeparator::System), is_markdown_comment);
+		let clean_lines: List = crate::com::github::javaparser::javadoc_parser::JavadocParser::clean_lines(&crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(comment_content, crate::com::github::javaparser::utils::line_separator::LineSeparator::System), is_markdown_comment);
 		let index_of_first_block_tag: i32 = clean_lines.stream().filter(JavadocParser::isABlockLine).map(cleanLines::indexOf).findFirst().orElse(-1);
 		let mut block_lines: List;
 		let mut description_text: String;
 		if index_of_first_block_tag == -1 {
-			description_text = crate::com::github::javaparser::javadoc_parser::JavadocParser::trim_right(&String::join(&LineSeparator::System.as_raw_string(), clean_lines));
+			description_text = crate::com::github::javaparser::javadoc_parser::JavadocParser::trim_right(&String::join(&crate::com::github::javaparser::utils::line_separator::LineSeparator::System.as_raw_string(), clean_lines));
 			block_lines = Collections::emptyList();
 		} else {
-			description_text = crate::com::github::javaparser::javadoc_parser::JavadocParser::trim_right(&String::join(&LineSeparator::System.as_raw_string(), &clean_lines.subList(0, index_of_first_block_tag)));
+			description_text = crate::com::github::javaparser::javadoc_parser::JavadocParser::trim_right(&String::join(&crate::com::github::javaparser::utils::line_separator::LineSeparator::System.as_raw_string(), &clean_lines.subList(0, index_of_first_block_tag)));
 			// Combine cleaned lines, but only starting with the first block tag till the end
 			// In this combined string it is easier to handle multiple lines which actually belong together
-			let tag_block: String = clean_lines.subList(index_of_first_block_tag, &clean_lines.size()).stream().collect(&Collectors::joining(&LineSeparator::System.as_raw_string()));
+			let tag_block: String = clean_lines.subList(index_of_first_block_tag, &clean_lines.size()).stream().collect(&Collectors::joining(&crate::com::github::javaparser::utils::line_separator::LineSeparator::System.as_raw_string()));
 			// Split up the entire tag back again, considering now that some lines belong to the same block tag.
 			// The pattern splits the block at each new line starting with the '@' symbol, thus the symbol
 			// then needs to be added again so that the block parsers handles everything correctly.
@@ -65,7 +65,7 @@ impl JavadocParser {
 	}
 
 	fn clean_lines(content: &java::lang::String, is_markdown_comment: bool) -> java::util::List {
-		let lines: [String; _] = content.split(&LineSeparator::System.as_raw_string());
+		let lines: [String; _] = content.split(&crate::com::github::javaparser::utils::line_separator::LineSeparator::System.as_raw_string());
 		if lines.length == 0 {
 			return Collections::emptyList();
 		}

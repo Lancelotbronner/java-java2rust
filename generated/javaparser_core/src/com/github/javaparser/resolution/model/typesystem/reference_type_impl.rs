@@ -360,11 +360,11 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 	/// Fields which are visible to inheritors. They include all inherited fields which are visible to this
 	/// type plus all declared fields which are not private.
 	fn get_all_fields_visible_to_inheritors(&self) -> java::util::List {
-		let res: List = LinkedList::new(&self.get_declared_fields().stream().filter(|f| f.access_specifier() != AccessSpecifier::Private).collect(&Collectors::toList()));
+		let res: List = LinkedList::new(&self.get_declared_fields().stream().filter(|f| f.access_specifier() != crate::com::github::javaparser::ast::access_specifier::AccessSpecifier::Private).collect(&Collectors::toList()));
 		self.get_direct_ancestors().forEach(|a| res.addAll(&a.get_all_fields_visible_to_inheritors()));
 		return res;
 	}
-	fn get_all_methods_visible_to_inheritors(&self) -> java::util::List { self.get_all_methods().stream().filter(|m| m.access_specifier() != AccessSpecifier::Private).collect(&Collectors::toList()) }
+	fn get_all_methods_visible_to_inheritors(&self) -> java::util::List { self.get_all_methods().stream().filter(|m| m.access_specifier() != crate::com::github::javaparser::ast::access_specifier::AccessSpecifier::Private).collect(&Collectors::toList()) }
 	fn create(&self, type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters_corrected: &java::util::List) -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType { ReferenceTypeImpl::new(type_declaration, type_parameters_corrected) }
 	fn create(&self, type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters_corrected: &java::util::List) -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType { ReferenceTypeImpl::new(type_declaration, type_parameters_corrected) }
 	fn create(&self, type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters_corrected: &java::util::List) -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType { ReferenceTypeImpl::new(type_declaration, type_parameters_corrected) }
@@ -466,7 +466,7 @@ impl crate::com::github::javaparser::resolution::types::resolved_reference_type:
 	     * Returns true if the reference type can be unboxed to the specified primitive type
 	     * For example : Integer to int
 	     */
-	fn is_unboxable_to(&self, primitive_type: &ResolvedPrimitiveType) -> bool { primitive_type.get_box_type_q_name().equals(&self.as_reference_type().describe()) }
+	fn is_unboxable_to(&self, primitive_type: &crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType) -> bool { primitive_type.get_box_type_q_name().equals(&self.as_reference_type().describe()) }
 	/*
 	     * Returns the optional corresponding primitive type
 	     */

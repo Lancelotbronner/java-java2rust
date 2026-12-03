@@ -68,14 +68,14 @@ impl Javadoc {
 		let sb: StringBuilder = StringBuilder::new();
 		if !self.description.is_empty() {
 			sb.append(&self.description.to_text());
-			sb.append(LineSeparator::System);
+			sb.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
 		}
 		if !self.block_tags.isEmpty() {
-			sb.append(LineSeparator::System);
+			sb.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
 		}
 		self.block_tags.forEach(|bt| {
 			sb.append(&bt.to_text());
-			sb.append(LineSeparator::System);
+			sb.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
 		});
 		return sb.toString();
 	}
@@ -93,15 +93,15 @@ impl Javadoc {
 			}
 		}
 		let sb: StringBuilder = StringBuilder::new();
-		sb.append(LineSeparator::System);
+		sb.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
 		/* final */ let text: String = self.to_text();
 		let comment_prefix: String = if self.is_markdown_comment { "/// " } else { " * " };
 		if !text.isEmpty() {
-			for line in text.split(&LineSeparator::System.as_raw_string()) {
+			for line in text.split(&crate::com::github::javaparser::utils::line_separator::LineSeparator::System.as_raw_string()) {
 				sb.append(indentation);
 				sb.append(comment_prefix);
 				sb.append(line);
-				sb.append(LineSeparator::System);
+				sb.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
 			}
 		}
 		if self.is_markdown_comment {

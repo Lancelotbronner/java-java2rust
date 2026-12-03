@@ -379,11 +379,11 @@ impl<N> NodeList {
 	}
 
 	fn notify_element_added(&self, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) {
-		self.observers.forEach(|o| o.list_change(self, ListChangeType::Addition, index, node_added_or_removed));
+		self.observers.forEach(|o| o.list_change(self, crate::com::github::javaparser::ast::observer::ast_observer::ListChangeType::Addition, index, node_added_or_removed));
 	}
 
 	fn notify_element_removed(&self, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) {
-		self.observers.forEach(|o| o.list_change(self, ListChangeType::Removal, index, node_added_or_removed));
+		self.observers.forEach(|o| o.list_change(self, crate::com::github::javaparser::ast::observer::ast_observer::ListChangeType::Removal, index, node_added_or_removed));
 	}
 
 	fn notify_element_replaced(&self, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) {

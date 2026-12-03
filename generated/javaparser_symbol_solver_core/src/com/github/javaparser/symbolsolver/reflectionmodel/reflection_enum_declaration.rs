@@ -28,7 +28,7 @@ pub trait ReflectionEnumDeclaration: crate::com::github::javaparser::symbolsolve
 	/// ///
 	/// /// Public methods
 	/// ///
-	fn access_specifier(&self) -> AccessSpecifier;
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 	fn container_type(&self) -> java::util::Optional;
 	fn get_package_name(&self) -> java::lang::String;
 	fn get_class_name(&self) -> java::lang::String;
@@ -109,7 +109,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_e
 	/// ///
 	/// /// Public methods
 	/// ///
-	fn access_specifier(&self) -> AccessSpecifier { ReflectionFactory::modifiers_to_access_level(&self.clazz.getModifiers()) }
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier { ReflectionFactory::modifiers_to_access_level(&self.clazz.getModifiers()) }
 	fn container_type(&self) -> java::util::Optional { self.reflection_class_adapter.container_type()? }
 	fn get_package_name(&self) -> java::lang::String {
 		if self.clazz.getPackage() != null {

@@ -235,20 +235,13 @@ public final class JavaTranspiler {
 			FilenameUtils.removeExtension(input.getName()),
 			src.toPath(),
 			diagnostics);
-		addJar(jar);
 		if (directories.contains(src))
 			return;
+		addJar(jar);
 		diagnostics.sourceRoot(input.toPath());
-		if (!addItem(src, src, jar, jar.lib))
+		if (!addItem(src, jar, jar.lib))
 			return;
 		System.out.printf("\tParsed %s source files%n", jar.units.size());
-	}
-
-	public void addScript(String filename, String code) {
-		if (crates.isEmpty())
-			crates.add(new RustJar("test", "test", Path.of("test"), diagnostics));
-		RustJar jar = crates.getFirst();
-		jar.addSourceCode(Path.of(filename), jar.lib, code);
 	}
 
 	public long numberOfTasksToAnalyze() {
@@ -298,16 +291,16 @@ public final class JavaTranspiler {
 		return visitor.toString();
 	}
 
-	private boolean addSubItem(File input, File root, RustJar jar, RustPackage parentModule) {
+	private boolean addSubItem(File input, RustJar jar, RustPackage parentModule) {
 		String moduleName = FilenameUtils.removeExtension(input.getName());
 		RustPackage module = parentModule.submodule(moduleName, RustVisibility.PUB);
-		boolean added = addItem(input, root, jar, module);
+		boolean added = addItem(input, jar, module);
 		if (!added)
 			module.delete();
 		return added;
 	}
 
-	private boolean addItem(File input, File root, RustJar jar, RustPackage module) {
+	private boolean addItem(File input, RustJar jar, RustPackage module) {
 		File[] children = input.listFiles();
 		if (children == null) {
 			if (input.getPath().endsWith(".java")) {
@@ -323,7 +316,7 @@ public final class JavaTranspiler {
 
 		boolean containsSource = false;
 		for (File file : children)
-			if (addSubItem(file, root, jar, module))
+			if (addSubItem(file, jar, module))
 				containsSource = true;
 		if (containsSource)
 			directories.add(input);

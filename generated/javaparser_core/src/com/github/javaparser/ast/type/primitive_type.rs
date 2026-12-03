@@ -28,15 +28,15 @@ use java::util::function::Consumer;
 pub trait PrimitiveType: crate::com::github::javaparser::ast::r#type::r#type::Type {
 	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
 	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_type(&self) -> Primitive;
+	fn get_type(&self) -> crate::com::github::javaparser::ast::r#type::primitive_type::Primitive;
 	fn to_boxed_type(&self) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
-	fn set_type(&mut self, r#type: &Primitive) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType;
+	fn set_type(&mut self, r#type: &crate::com::github::javaparser::ast::r#type::primitive_type::Primitive) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType;
 	fn convert_to_usage(&self, context: &crate::com::github::javaparser::resolution::context::Context) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 }
 
 pub struct PrimitiveType {
 	base: crate::com::github::javaparser::ast::r#type::r#type::Type,
-	r#type: Primitive,
+	r#type: crate::com::github::javaparser::ast::r#type::primitive_type::Primitive,
 }
 
 impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
@@ -82,7 +82,7 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 		if self.base.base.range == range {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::Range, self.base.base.range, range);
+		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Range, self.base.base.range, range);
 		self.base.base.range = range;
 		return self;
 	}
@@ -92,7 +92,7 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 		if self.base.base.comment == comment {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::Comment, self.base.base.comment, comment);
+		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment, self.base.base.comment, comment);
 		if self.base.base.comment != null {
 			self.base.base.comment.set_commented_node(null)?;
 		}
@@ -112,12 +112,12 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -128,12 +128,12 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 	fn to_string(&self) -> java::lang::String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
-			let line_separator: LineSeparator = self.get_line_ending_style_or_default(LineSeparator::System);
+			let line_separator: LineSeparator = self.get_line_ending_style_or_default(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
 			if java::lang::instance_of::<ConfigurablePrinter>(printer) {
 				let configurable_printer: ConfigurablePrinter = printer as ConfigurablePrinter;
 				let config: PrinterConfiguration = configurable_printer.get_configuration();
 				if config != null {
-					config.add_option(DefaultConfigurationOption::new(ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
+					config.add_option(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter, &line_separator.as_raw_string()));
 					configurable_printer.set_configuration(config);
 				}
 			}
@@ -153,14 +153,14 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 	/// @return all nodes that have this node as their parent.
 	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.base.child_nodes) }
 	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
-		self.notify_property_change(ObservableProperty::Comment, null, comment);
+		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment, null, comment);
 		self.base.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
 	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
 		let removed: bool = self.base.base.orphan_comments.remove(comment);
 		if removed {
-			self.notify_property_change(ObservableProperty::Comment, comment, null);
+			self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment, comment, null);
 			comment.set_parent_node(null);
 			self.base.base.orphan_comments.trimToSize();
 		}
@@ -342,7 +342,7 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn notify_property_change<P>(&self, property: &ObservableProperty, old_value: P, new_value: P) { self.base.base.observers.forEach(|o| o.property_change(self, property, old_value, new_value)) }
+	fn notify_property_change<P>(&self, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, old_value: P, new_value: P) { self.base.base.observers.forEach(|o| o.property_change(self, property, old_value, new_value)) }
 	fn unregister(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
 		self.base.base.observers.remove(observer);
 		self.base.base.observers.trimToSize();
@@ -390,9 +390,9 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::primitive_type_meta_model::PrimitiveTypeMetaModel { crate::com::github::javaparser::metamodel::java_parser_meta_model::primitiveTypeMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
-	fn get_parsed(&self) -> Parsedness { self.base.base.parsed }
+	fn get_parsed(&self) -> crate::com::github::javaparser::ast::node::Parsedness { self.base.base.parsed }
 	/// Used by the parser to flag unparsable nodes.
-	fn set_parsed(&mut self, parsed: &Parsedness) -> crate::com::github::javaparser::ast::node::Node {
+	fn set_parsed(&mut self, parsed: &crate::com::github::javaparser::ast::node::Parsedness) -> crate::com::github::javaparser::ast::node::Node {
 		self.base.base.parsed = parsed;
 		return self;
 	}
@@ -424,13 +424,13 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 		}
 		return Optional::empty();
 	}
-	fn get_line_ending_style_or_default(&self, default_line_separator: &LineSeparator) -> LineSeparator {
+	fn get_line_ending_style_or_default(&self, default_line_separator: &crate::com::github::javaparser::utils::line_separator::LineSeparator) -> crate::com::github::javaparser::utils::line_separator::LineSeparator {
 		if self.get_line_ending_style()?.is_standard_eol() {
 			return self.get_line_ending_style()?;
 		}
 		return default_line_separator;
 	}
-	fn get_line_ending_style(&self) -> LineSeparator {
+	fn get_line_ending_style(&self) -> crate::com::github::javaparser::utils::line_separator::LineSeparator {
 		let mut current: Node = self;
 		// First check this node
 		if current.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
@@ -445,7 +445,7 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 			}
 		}
 		// Default to the system line separator if it's not already set within the parsed node/code.
-		return LineSeparator::System;
+		return crate::com::github::javaparser::utils::line_separator::LineSeparator::System;
 	}
 	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
@@ -453,7 +453,7 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 		}
 		return Err(IllegalStateException::new("Symbol resolution not configured: to configure consider setting a SymbolResolver in the ParserConfiguration"));
 	}).orElseThrow(|| IllegalStateException::new("The node is not inserted in a CompilationUnit")) }
-	fn tree_iterator(&self, traversal: &TreeTraversal) -> java::util::Iterator {
+	fn tree_iterator(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::Iterator {
 		match traversal {
 			TreeTraversal::Breadthfirst => BreadthFirstIterator::new(self),
 			TreeTraversal::Postorder => PostOrderIterator::new(self),
@@ -465,14 +465,14 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 			}
 		}
 	}
-	fn tree_iterable(&self, traversal: &TreeTraversal) -> java::lang::Iterable { || self.tree_iterator(traversal)? }
+	fn tree_iterable(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::lang::Iterable { || self.tree_iterator(traversal)? }
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	fn stream(&self, traversal: &TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
+	fn stream(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	fn stream(&self, traversal: &TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
+	fn stream(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn walk(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
 		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
@@ -480,7 +480,7 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 	}
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn walk(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
 		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
@@ -488,7 +488,7 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 	}
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn walk(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
 		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
@@ -515,7 +515,7 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+	fn find_first<T>(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
@@ -527,7 +527,7 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+	fn find_first<T>(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
@@ -539,7 +539,7 @@ impl crate::com::github::javaparser::ast::node::Node for PrimitiveType {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+	fn find_first<T>(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
 		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
@@ -652,7 +652,7 @@ impl crate::com::github::javaparser::ast::r#type::r#type::Type for PrimitiveType
 	fn if_unknown_type(&self, action: &java::util::function::Consumer) {}
 	fn if_void_type(&self, action: &java::util::function::Consumer) {}
 	fn if_wildcard_type(&self, action: &java::util::function::Consumer) {}
-	fn resolve(&self) -> ResolvedPrimitiveType { self.get_symbol_resolver()?.to_resolved_type(self, java::lang::class_of::<ResolvedPrimitiveType>()) }
+	fn resolve(&self) -> crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType { self.get_symbol_resolver()?.to_resolved_type(self, java::lang::class_of::<ResolvedPrimitiveType>()) }
 	fn to_array_type(&self) -> java::util::Optional { Optional::empty() }
 	fn to_class_or_interface_type(&self) -> java::util::Optional { Optional::empty() }
 	fn to_intersection_type(&self) -> java::util::Optional { Optional::empty() }
@@ -674,14 +674,14 @@ impl crate::com::github::javaparser::ast::r#type::r#type::Type for PrimitiveType
 impl crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType for PrimitiveType {
 	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
 	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_type(&self) -> Primitive { self.r#type }
+	fn get_type(&self) -> crate::com::github::javaparser::ast::r#type::primitive_type::Primitive { self.r#type }
 	fn to_boxed_type(&self) -> crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType { self.r#type.to_boxed_type() }
-	fn set_type(&mut self, r#type: &Primitive) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
+	fn set_type(&mut self, r#type: &crate::com::github::javaparser::ast::r#type::primitive_type::Primitive) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
 		if r#type == self.type {
 			return self;
 		}
-		self.notify_property_change(ObservableProperty::Type, self.type, r#type);
+		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Type, self.type, r#type);
 		self.type = r#type;
 		return self;
 	}
@@ -690,35 +690,35 @@ impl crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType 
 
 impl PrimitiveType {
 	pub fn boolean_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::Boolean);
+		return PrimitiveType::new(crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Boolean);
 	}
 
 	pub fn char_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::Char);
+		return PrimitiveType::new(crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Char);
 	}
 
 	pub fn byte_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::Byte);
+		return PrimitiveType::new(crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Byte);
 	}
 
 	pub fn short_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::Short);
+		return PrimitiveType::new(crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Short);
 	}
 
 	pub fn int_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::Int);
+		return PrimitiveType::new(crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Int);
 	}
 
 	pub fn long_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::Long);
+		return PrimitiveType::new(crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Long);
 	}
 
 	pub fn float_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::Float);
+		return PrimitiveType::new(crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Float);
 	}
 
 	pub fn double_type() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		return PrimitiveType::new(Primitive::Double);
+		return PrimitiveType::new(crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Double);
 	}
 
 	// init {  // Rust has no static initializer
@@ -728,21 +728,21 @@ impl PrimitiveType {
 	// }
 
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		let mut self_ = PrimitiveType::new(null, Primitive::Int, NodeList::new());
+		let mut self_ = PrimitiveType::new(null, crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Int, NodeList::new());
 		self_
 	}
 
-	pub fn new(r#type: &Primitive) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
+	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::primitive_type::Primitive) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
 		let mut self_ = PrimitiveType::new(null, r#type, NodeList::new());
 		self_
 	}
 
-	pub fn new(r#type: &Primitive, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
+	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::primitive_type::Primitive, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
 		let mut self_ = PrimitiveType::new(null, r#type, annotations);
 		self_
 	}
 
-	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &Primitive, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
+	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &crate::com::github::javaparser::ast::r#type::primitive_type::Primitive, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
 		let mut self_ = PrimitiveType {
 			base: Type::new(token_range, annotations),
 			r#type: null,
@@ -830,7 +830,7 @@ impl Primitive {
 	         * "long").
 	         */
 	pub fn by_type_name(name: &java::lang::String) -> java::util::Optional {
-		for primitive in Primitive::values() {
+		for primitive in crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::values() {
 			if primitive.name().toLowerCase().equals(name) {
 				return Optional::of(primitive);
 			}

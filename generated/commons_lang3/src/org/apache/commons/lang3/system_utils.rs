@@ -261,7 +261,7 @@ impl SystemUtils {
 	/// </p>
 	/// @param requiredVersion the required version, for example 1.31f.
 	/// @return {@code true} if the actual version is equal or greater than the required version.
-	pub fn is_java_version_at_least(required_version: &JavaVersion) -> bool {
+	pub fn is_java_version_at_least(required_version: &crate::org::apache::commons::lang3::java_version::JavaVersion) -> bool {
 		return crate::org::apache::commons::lang3::system_utils::JAVA_SPECIFICATION_VERSION_AS_ENUM != null && crate::org::apache::commons::lang3::system_utils::JAVA_SPECIFICATION_VERSION_AS_ENUM.at_least(required_version);
 	}
 
@@ -272,7 +272,7 @@ impl SystemUtils {
 	/// @param requiredVersion the required version, for example 1.31f.
 	/// @return {@code true} if the actual version is equal or less than the required version.
 	/// @since 3.9
-	pub fn is_java_version_at_most(required_version: &JavaVersion) -> bool {
+	pub fn is_java_version_at_most(required_version: &crate::org::apache::commons::lang3::java_version::JavaVersion) -> bool {
 		return crate::org::apache::commons::lang3::system_utils::JAVA_SPECIFICATION_VERSION_AS_ENUM != null && crate::org::apache::commons::lang3::system_utils::JAVA_SPECIFICATION_VERSION_AS_ENUM.at_most(required_version);
 	}
 
@@ -387,7 +387,7 @@ pub static JAVA_SPECIFICATION_VENDOR: java::lang::String = SystemProperties::get
 
 pub static JAVA_SPECIFICATION_VERSION: java::lang::String = SystemProperties::get_java_specification_version();
 
-static JAVA_SPECIFICATION_VERSION_AS_ENUM: JavaVersion = JavaVersion::get(crate::org::apache::commons::lang3::system_utils::JAVA_SPECIFICATION_VERSION);
+static JAVA_SPECIFICATION_VERSION_AS_ENUM: crate::org::apache::commons::lang3::java_version::JavaVersion = JavaVersion::get(crate::org::apache::commons::lang3::system_utils::JAVA_SPECIFICATION_VERSION);
 
 pub static JAVA_UTIL_PREFS_PREFERENCES_FACTORY: java::lang::String = SystemProperties::get_java_util_prefs_preferences_factory();
 

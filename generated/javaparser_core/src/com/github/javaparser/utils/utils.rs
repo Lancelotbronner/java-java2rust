@@ -206,7 +206,7 @@ impl Utils {
 	}
 
 	/// @return content, with all kinds of EOL characters replaced by desiredEndOfLineCharacter
-	pub fn normalize_eol_in_text_block(content: &java::lang::String, desired_end_of_line_character: &LineSeparator) -> java::lang::String {
+	pub fn normalize_eol_in_text_block(content: &java::lang::String, desired_end_of_line_character: &crate::com::github::javaparser::utils::line_separator::LineSeparator) -> java::lang::String {
 		return crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(content, &desired_end_of_line_character.as_raw_string());
 	}
 
@@ -229,6 +229,6 @@ impl Utils {
 
 	/// Checks, if the parent is a unary expression with a minus operator. Used to check for negative literals.
 	pub fn has_unary_minus_as_parent(n: &crate::com::github::javaparser::ast::node::Node) -> bool {
-		return n.get_parent_node().filter(|parent| java::lang::instance_of::<UnaryExpr>(parent)).map(|parent| parent as UnaryExpr).map(|unary_expr| unary_expr.get_operator() == Operator::Minus).orElse(false);
+		return n.get_parent_node().filter(|parent| java::lang::instance_of::<UnaryExpr>(parent)).map(|parent| parent as UnaryExpr).map(|unary_expr| unary_expr.get_operator() == crate::com::github::javaparser::ast::expr::unary_expr::Operator::Minus).orElse(false);
 	}
 }

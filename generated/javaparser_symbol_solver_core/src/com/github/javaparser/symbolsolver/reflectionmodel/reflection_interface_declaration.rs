@@ -142,7 +142,7 @@ pub trait ReflectionInterfaceDeclaration: crate::com::github::javaparser::symbol
 	fn as_interface(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration;
 	fn has_directly_annotation(&self, canonical_name: &java::lang::String) -> bool;
 	fn get_type_parameters(&self) -> java::util::List;
-	fn access_specifier(&self) -> AccessSpecifier;
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 	fn get_constructors(&self) -> java::util::List;
 }
 
@@ -472,7 +472,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	fn as_interface(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration { self }
 	fn has_directly_annotation(&self, canonical_name: &java::lang::String) -> bool { self.reflection_class_adapter.has_directly_annotation(canonical_name) }
 	fn get_type_parameters(&self) -> java::util::List { self.reflection_class_adapter.get_type_parameters() }
-	fn access_specifier(&self) -> AccessSpecifier { ReflectionFactory::modifiers_to_access_level(&self.clazz.getModifiers()) }
+	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier { ReflectionFactory::modifiers_to_access_level(&self.clazz.getModifiers()) }
 	fn get_constructors(&self) -> java::util::List { Collections::emptyList() }
 }
 

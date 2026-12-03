@@ -98,12 +98,12 @@ impl TypeHelper {
 		return t.is_assignable_by(s);
 	}
 
-	pub fn to_boxed_type(primitive_type: &ResolvedPrimitiveType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn to_boxed_type(primitive_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		return Err(UnsupportedOperationException::new());
 	}
 
 	// get the resolved boxed type of the specified primitive type
-	pub fn to_boxed_type(primitive_type: &ResolvedPrimitiveType, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn to_boxed_type(primitive_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
 		let type_declaration: SymbolReference<ResolvedReferenceTypeDeclaration> = type_solver.try_to_solve_type(&primitive_type.get_box_type_q_name());
 		return ReferenceTypeImpl::new(&type_declaration.get_corresponding_declaration());
 	}

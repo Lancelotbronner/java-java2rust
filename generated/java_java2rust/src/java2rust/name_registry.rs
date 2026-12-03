@@ -56,7 +56,7 @@ impl NameRegistry {
 	/// /// an id re-registered with a bare simple name (D1 enums, instance fields) keeps printing bare.
 	/// /// A static member’s id is `<declaring type id>.<member>` (see {@link StaticInfo.id})
 	/// /// and its registered name is the declaring type’s path plus the member (see
-	/// /// {@link DeclVisitor#visit(VariableDeclarator, Object)}), so the owner supplies the path
+	/// /// {@link JavaPreanalyzer#visit(VariableDeclarator, Object)}), so the owner supplies the path
 	/// /// whose root gets swapped.
 	fn qualified(&self, id: &java::lang::String, name: &java::lang::String) -> java::lang::String {
 		let mut item: RustItem = self.items.get(id);

@@ -26,7 +26,7 @@ pub mod rust_param;
 pub mod type_info;
 pub mod annotation_member_info;
 pub mod type_mapper;
+pub mod java_preanalyzer;
 pub mod rust_params;
 pub mod rust_visitor;
-pub mod decl_visitor;
 pub mod rust_jar;

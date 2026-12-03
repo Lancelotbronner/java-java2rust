@@ -4,15 +4,15 @@ use crate::com::github::javaparser::printer::concrete_syntax_model::ConcreteSynt
 use crate::com::github::javaparser::printer::source_printer::SourcePrinter;
 
 pub struct CsmSingleReference {
-	property: ObservableProperty,
+	property: crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty,
 }
 
 impl CsmSingleReference {
-	pub fn get_property(&self) -> ObservableProperty {
+	pub fn get_property(&self) -> crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty {
 		return self.property;
 	}
 
-	pub fn new(property: &ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_single_reference::CsmSingleReference {
+	pub fn new(property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_single_reference::CsmSingleReference {
 		let mut self_ = CsmSingleReference {
 			property: null,
 		};

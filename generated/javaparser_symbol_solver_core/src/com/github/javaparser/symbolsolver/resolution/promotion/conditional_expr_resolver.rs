@@ -29,4 +29,4 @@ impl ConditionalExprResolver {
 	}
 }
 
-static TYPE_BOOLEAN: ResolvedPrimitiveType = ResolvedPrimitiveType::Boolean;
+static TYPE_BOOLEAN: javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType = javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Boolean;

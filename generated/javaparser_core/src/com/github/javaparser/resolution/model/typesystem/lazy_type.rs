@@ -78,7 +78,7 @@ impl LazyType {
 		return self.get_type().as_type_variable()?;
 	}
 
-	pub fn as_primitive(&mut self) -> ResolvedPrimitiveType {
+	pub fn as_primitive(&mut self) -> crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType {
 		return self.get_type().as_primitive()?;
 	}
 

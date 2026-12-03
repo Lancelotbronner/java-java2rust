@@ -478,7 +478,7 @@ pub trait Callback {
 	/// @param localPath the path to the file that was parsed, relative to the source root path.
 	/// @param absolutePath the absolute path to the file that was parsed.
 	/// @param result the result of parsing the file.
-	fn process(&self, local_path: &java::nio::file::Path, absolute_path: &java::nio::file::Path, result: &crate::com::github::javaparser::parse_result::ParseResult) -> Result;
+	fn process(&self, local_path: &java::nio::file::Path, absolute_path: &java::nio::file::Path, result: &crate::com::github::javaparser::parse_result::ParseResult) -> crate::com::github::javaparser::utils::source_root::Result;
 }
 
 enum Result {

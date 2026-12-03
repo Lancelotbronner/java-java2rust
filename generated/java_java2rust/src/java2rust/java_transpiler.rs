@@ -57,7 +57,7 @@ impl JavaTranspiler {
 	/// /// string and returns the generated Rust. Shared by the JUnit test harness
 	/// /// and the `tests` CLI subcommand so there is one implementation of the
 	/// /// "transpile one snippet" path.
-	pub fn transpile(java: &java::lang::String, language_level: &LanguageLevel) -> java::lang::String {
+	pub fn transpile(java: &java::lang::String, language_level: &javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel) -> java::lang::String {
 		let transpiler: JavaTranspiler = JavaTranspiler::new();
 		let config: ParserConfiguration = ParserConfiguration::new();
 		config.set_language_level(language_level);
@@ -95,10 +95,10 @@ impl JavaTranspiler {
 		for jar in self.crates {
 			jar.preanalyze(self);
 		}
-		self.compose_supers();
 	}
 
 	pub fn analyze(&mut self) {
+		self.compose_supers();
 		// D-MUT: `&mut self` must be settled before any signature is rendered.
 		self.propagate_self_mut();
 		// declared after its subclass renders `null` parameters and return types.
@@ -119,7 +119,7 @@ impl JavaTranspiler {
 	/// /// {@link BaseFieldInfo}), which is what both an inherited field read
 	/// /// ({@link RustVisitor.baseDepth}) and `super.<member>`
 	/// /// ({@link RustVisitor.visit(SuperExpr, Object)}) print through. It runs after every
-	/// /// crate is preanalyzed rather than inside {@link DeclVisitor}: while a subclass is visited,
+	/// /// crate is preanalyzed rather than inside {@link JavaPreanalyzer}: while a subclass is visited,
 	/// /// a superclass declared later in the crate has no {@link RustItem} — let alone fields —
 	/// /// so the half was skipped there and the bodies read a field their struct never declared.
 	/// /// A registered class superclass always contributes a half, even one with no fields: an
@@ -132,12 +132,12 @@ impl JavaTranspiler {
 			}
 			let first: RustItem = TypeInfo::supers(&item.resolved.as_class()?, self).stream().findFirst().orElse(null);
 			if first != null {
-				item.fields.add(0, BaseFieldInfo::new(first));
+				item.fields.addFirst(BaseFieldInfo::new(first));
 				continue;
 			}
 			let sup: Optional = TypeInfo::superclass(&item.resolved.as_class()?);
 			if sup.isPresent() && !sup.get().get_qualified_name().equals("java.lang.Object") && self.type_mapper.is_jdk(&sup.get().get_qualified_name()) {
-				item.fields.add(0, BaseFieldInfo::new(&sup.get().get_qualified_name()));
+				item.fields.addFirst(BaseFieldInfo::new(&sup.get().get_qualified_name()));
 			}
 		}
 	}
@@ -231,23 +231,15 @@ impl JavaTranspiler {
 	pub fn add_source_directory(&self, input: &java::io::File) {
 		let src: File = input.toPath().resolve("src").toFile();
 		let jar: RustJar = RustJar::new(&input.getAbsolutePath(), &FilenameUtils.remove_extension(&input.getName()), &src.toPath(), self.diagnostics);
-		self.add_jar(jar);
 		if self.directories.contains(src) {
 			return;
 		}
+		self.add_jar(jar);
 		self.diagnostics.source_root(&input.toPath());
-		if !self.add_item(src, src, jar, jar.lib) {
+		if !self.add_item(src, jar, jar.lib) {
 			return;
 		}
 		System::out.printf("\tParsed %s source files%n", &jar.units.size());
-	}
-
-	pub fn add_script(&self, filename: &java::lang::String, code: &java::lang::String) {
-		if self.crates.isEmpty() {
-			self.crates.add(RustJar::new("test", "test", &Path::of("test"), self.diagnostics));
-		}
-		let jar: RustJar = self.crates.getFirst();
-		jar.add_source_code(&Path::of(filename), jar.lib, code);
 	}
 
 	pub fn number_of_tasks_to_analyze(&self) -> i64 {
@@ -300,17 +292,17 @@ impl JavaTranspiler {
 		return visitor.to_string();
 	}
 
-	fn add_sub_item(&self, input: &java::io::File, root: &java::io::File, jar: &crate::java2rust::rust_jar::RustJar, parent_module: &crate::java2rust::rust_package::RustPackage) -> bool {
+	fn add_sub_item(&self, input: &java::io::File, jar: &crate::java2rust::rust_jar::RustJar, parent_module: &crate::java2rust::rust_package::RustPackage) -> bool {
 		let module_name: String = FilenameUtils.remove_extension(&input.getName());
 		let module: RustPackage = parent_module.submodule(module_name, crate::java2rust::rust_visibility::PUB);
-		let added: bool = self.add_item(input, root, jar, module);
+		let added: bool = self.add_item(input, jar, module);
 		if !added {
 			module.delete();
 		}
 		return added;
 	}
 
-	fn add_item(&self, input: &java::io::File, root: &java::io::File, jar: &crate::java2rust::rust_jar::RustJar, module: &crate::java2rust::rust_package::RustPackage) -> bool {
+	fn add_item(&self, input: &java::io::File, jar: &crate::java2rust::rust_jar::RustJar, module: &crate::java2rust::rust_package::RustPackage) -> bool {
 		let children: [File; _] = input.listFiles();
 		if children == null {
 			if input.getPath().endsWith(".java") {
@@ -331,7 +323,7 @@ impl JavaTranspiler {
 		}
 		let mut contains_source: bool = false;
 		for file in children {
-			if self.add_sub_item(file, root, jar, module) {
+			if self.add_sub_item(file, jar, module) {
 				contains_source = true;
 			}
 		}

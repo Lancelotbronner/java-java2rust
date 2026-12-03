@@ -45,7 +45,7 @@ use java::util::Set;
 use java::util::stream::Collectors;
 
 pub trait TypeExtractor: crate::com::github::javaparser::symbolsolver::javaparsermodel::default_visitor_adapter::DefaultVisitorAdapter {
-	fn is_compatible(&self, resolved_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, primitive_type: &ResolvedPrimitiveType) -> bool;
+	fn is_compatible(&self, resolved_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, primitive_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType) -> bool;
 	/// Java Parser can't differentiate between packages, internal types, and fields.
 	/// All three are lumped together into FieldAccessExpr. We need to differentiate them.
 	fn solve_dot_expression_type(&self, parent_type: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, node: &javaparser_core::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
@@ -993,7 +993,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::default_visi
 }
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extractor::TypeExtractor for TypeExtractor {
-	fn is_compatible(&self, resolved_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, primitive_type: &ResolvedPrimitiveType) -> bool { (resolved_type.is_primitive() && resolved_type.as_primitive()?.equals(primitive_type)) || (resolved_type.is_reference_type() && resolved_type.as_reference_type()?.is_unboxable_to(primitive_type)) }
+	fn is_compatible(&self, resolved_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, primitive_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType) -> bool { (resolved_type.is_primitive() && resolved_type.as_primitive()?.equals(primitive_type)) || (resolved_type.is_reference_type() && resolved_type.as_reference_type()?.is_unboxable_to(primitive_type)) }
 	/// Java Parser can't differentiate between packages, internal types, and fields.
 	/// All three are lumped together into FieldAccessExpr. We need to differentiate them.
 	fn solve_dot_expression_type(&self, parent_type: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, node: &javaparser_core::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {

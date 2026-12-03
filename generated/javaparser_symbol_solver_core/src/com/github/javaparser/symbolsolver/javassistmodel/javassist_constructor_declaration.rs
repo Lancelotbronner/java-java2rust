@@ -52,7 +52,7 @@ impl JavassistConstructorDeclaration {
 		return self.method_like_adaper.get_type_parameters();
 	}
 
-	pub fn access_specifier(&self) -> AccessSpecifier {
+	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
 		return JavassistFactory::modifiers_to_access_level(&self.ct_constructor.get_modifiers());
 	}
 

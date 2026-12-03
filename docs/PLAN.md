@@ -1,4 +1,9 @@
-# PLAN — AST-Attached (DataKey) Architecture
+# AST-Attached (DataKey) Architecture
+
+This is the design record for the completed migration, not an active plan. The
+implementation landed in November 2026; phase descriptions and test counts below
+are historical acceptance criteria. Current behavior and test status live in
+`AGENTS.md`, `README.md`, and `tests/Coverage.md`.
 
 Migration off the shadow `Rust*` IR tree: instead of duplicating the Java AST
 into a parallel object tree (`RustClass`/`RustMethod`/`RustField`/…), computed
@@ -26,8 +31,7 @@ This repo's `javaparser-core-3.28.2` jar is a **custom build**; it has **no**
   `getData` (throws if absent) / `removeData` — a lazily created
   `IdentityHashMap<DataKey, Object>` per node.
 - Keys are matched by **reference**: each data kind gets exactly one
-  `static final DataKey` instance. (The dead `RustPrinter.PRINTER_KEY` is a
-  prior attempt at exactly this pattern.)
+  `static final DataKey` instance.
 - Data lives on the node instance ⇒ process-local only, no serialization —
   fine for a transpiler.
 
@@ -92,7 +96,7 @@ declarators + ancestor-chain declarators farthest-first, deduped by node
 identity (FieldInfo-on-node makes the sharing that the old code did by
 copying `RustField` references natural).
 
-## Behavior pins (tests are exact-output pins; 124/124 must stay green)
+## Behavior pins (historical migration acceptance criteria)
 
 - **WS4** thrown-exception comment only on void fns/constructors.
 - **D3** call initializers (`MethodCallExpr`/`ObjectCreationExpr`) dropped
@@ -112,7 +116,7 @@ copying `RustField` references natural).
   super.analyze → fields → typarams → own-trait/impls computation → impl-for
   blocks. Rendering must not call `transpiler.describe`.
 
-## Phases (each ends with `mvn -q test` → 124/124 green)
+## Migration phases (completed)
 
 1. **Functions.** Add `RustData`, `FunctionInfo`, `MethodInfo`,
    `ConstructorInfo`, `InitInfo`. `JavaPreanalyzer` creates + stores them
@@ -137,7 +141,7 @@ copying `RustField` references natural).
    (dedup, mirrors to stderr — default behavior unchanged). Update
    `AGENTS.md` (architecture section + this file's status) and README notes.
 
-## Final verification
+## Final verification at migration time
 
 - `mvn -q test` — 124/124.
 - `mvn -q compile exec:java` regeneration of `generated/` spot-check (same
@@ -148,8 +152,8 @@ copying `RustField` references natural).
 
 ## Status
 
-**Complete** (finished 2026-11-08). All five phases landed, each gated by
-`mvn test` → 124/124. Final verification: `generated/` regenerated with
+**Complete** (finished 2026-11-08). All five phases landed. At that time, each
+phase was gated by `mvn test` → 124/124. Final verification: `generated/` regenerated with
 `mvn -q compile exec:java` and spot-checked; `tests/Coverage.md` unchanged
 (exact-output pins are untouched). `AGENTS.md` is now the kept-current
 architecture reference; this file is kept for the design rationale.

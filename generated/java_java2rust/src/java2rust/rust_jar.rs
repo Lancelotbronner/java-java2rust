@@ -67,13 +67,6 @@ impl RustJar {
 		self.units.add(unit);
 	}
 
-	pub fn add_script(&self, path: &java::nio::file::Path, pkg: &crate::java2rust::rust_package::RustPackage, code: &java::lang::String) /* thrown(java.lang.AssertionError) */ {
-		let parser: JavaParser = JavaParser::new(&StaticJavaParser::get_parser_configuration());
-		let unit: RustUnit = RustUnit::new(self, path, pkg, &parser.parse(code)?);
-		unit.source = code;
-		self.units.add(unit);
-	}
-
 	//TODO: The transpiler will directly parse source Jars and Java files into CompilationUnit and go through DeclVisitor.
 	// Then the analysis can be made on the workspace as a whole.
 	// Then the Rust hierarchy will be written to files.

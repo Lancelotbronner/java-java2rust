@@ -108,7 +108,7 @@ impl JavaParserMethodDeclaration {
 		return self.wrapped_node;
 	}
 
-	pub fn access_specifier(&self) -> AccessSpecifier {
+	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
 		return self.wrapped_node.get_access_specifier();
 	}
 

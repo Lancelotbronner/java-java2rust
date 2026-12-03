@@ -37,21 +37,21 @@ impl TokenTypes {
 	}
 
 	/// @return the kind of EOL token to use on the platform you're running on.
-	pub fn eol_token_kind(line_separator: &LineSeparator) -> i32 {
-		if line_separator.equals_string(LineSeparator::Lf) {
+	pub fn eol_token_kind(line_separator: &crate::com::github::javaparser::utils::line_separator::LineSeparator) -> i32 {
+		if line_separator.equals_string(crate::com::github::javaparser::utils::line_separator::LineSeparator::Lf) {
 			return UNIX_EOL;
 		}
-		if line_separator.equals_string(LineSeparator::Crlf) {
+		if line_separator.equals_string(crate::com::github::javaparser::utils::line_separator::LineSeparator::Crlf) {
 			return WINDOWS_EOL;
 		}
-		if line_separator.equals_string(LineSeparator::Cr) {
+		if line_separator.equals_string(crate::com::github::javaparser::utils::line_separator::LineSeparator::Cr) {
 			return OLD_MAC_EOL;
 		}
 		return Err(AssertionError::new("Unknown EOL character sequence"));
 	}
 
 	pub fn eol_token_kind() -> i32 {
-		return crate::com::github::javaparser::token_types::TokenTypes::eol_token_kind(LineSeparator::System)?;
+		return crate::com::github::javaparser::token_types::TokenTypes::eol_token_kind(crate::com::github::javaparser::utils::line_separator::LineSeparator::System)?;
 	}
 
 	/// @return the token kind for a single space.
@@ -61,23 +61,23 @@ impl TokenTypes {
 
 	/// Category of a token, a little more detailed than
 	/// <a href="https://docs.oracle.com/javase/specs/jls/se8/html/jls-3.html#jls-3.5">The JLS</a>.
-	pub fn get_category(kind: i32) -> Category {
+	pub fn get_category(kind: i32) -> crate::com::github::javaparser::java_token::Category {
 		match kind {
 			WINDOWS_EOL => {
 			},
 			UNIX_EOL => {
 			},
-			OLD_MAC_EOL => Category::Eol,
+			OLD_MAC_EOL => crate::com::github::javaparser::java_token::Category::Eol,
 			EOF => {
 			},
 			SPACE => {
 			},
-			CTRL_Z => Category::WhitespaceNoEol,
+			CTRL_Z => crate::com::github::javaparser::java_token::Category::WhitespaceNoEol,
 			SINGLE_LINE_COMMENT => {
 			},
 			JAVADOC_COMMENT => {
 			},
-			MULTI_LINE_COMMENT => Category::Comment,
+			MULTI_LINE_COMMENT => crate::com::github::javaparser::java_token::Category::Comment,
 			ABSTRACT => {
 			},
 			ASSERT => {
@@ -208,7 +208,7 @@ impl TokenTypes {
 			},
 			NON_SEALED => {
 			},
-			WHEN => Category::Keyword,
+			WHEN => crate::com::github::javaparser::java_token::Category::Keyword,
 			LONG_LITERAL => {
 			},
 			INTEGER_LITERAL => {
@@ -243,8 +243,8 @@ impl TokenTypes {
 			},
 			NULL => {
 			},
-			UNNAMED_PLACEHOLDER => Category::Literal,
-			IDENTIFIER => Category::Identifier,
+			UNNAMED_PLACEHOLDER => crate::com::github::javaparser::java_token::Category::Literal,
+			IDENTIFIER => crate::com::github::javaparser::java_token::Category::Identifier,
 			LPAREN => {
 			},
 			RPAREN => {
@@ -267,7 +267,7 @@ impl TokenTypes {
 			},
 			AT => {
 			},
-			DOUBLECOLON => Category::Separator,
+			DOUBLECOLON => crate::com::github::javaparser::java_token::Category::Separator,
 			ASSIGN => {
 			},
 			LT => {
@@ -342,7 +342,7 @@ impl TokenTypes {
 			},
 			RSIGNEDSHIFT => {
 			},
-			GT => Category::Operator,
+			GT => crate::com::github::javaparser::java_token::Category::Operator,
 			// The following are tokens that are only used internally by the lexer
 			ENTER_JAVADOC_COMMENT => {
 			},

@@ -140,7 +140,7 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 	/// /// this name and this arity, declared by this item or reachable through its
 	/// /// supertypes. javaparser's own candidate walk runs in the JVM's identity-hash order,
 	/// /// so which entry of it a launch settles on is not a fact that survives two launches;
-	/// /// this list is (see {@link RustVisitor.propagates}, {@link DeclVisitor}). The call's
+	/// /// this list is (see {@link RustVisitor.propagates}, {@link JavaPreanalyzer}). The call's
 	/// /// own spelling goes through the naming its members were registered under - `MethodInfo`
 	/// /// snake_cases its declaration - so `appendDetail` matches `append_detail`.
 	fn candidates(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::util::List {

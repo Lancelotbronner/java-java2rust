@@ -114,7 +114,7 @@ pub trait ResolvedReferenceTypeDeclaration: crate::com::github::javaparser::reso
 
 	/// Return a list of all fields declared and the inherited ones which are not private.
 	fn get_visible_fields(&self) -> java::util::List {
-		return self.get_all_fields().stream().filter(|f| f.declaring_type().equals(self) || f.access_specifier() != AccessSpecifier::Private).collect(&Collectors::toList());
+		return self.get_all_fields().stream().filter(|f| f.declaring_type().equals(self) || f.access_specifier() != crate::com::github::javaparser::ast::access_specifier::AccessSpecifier::Private).collect(&Collectors::toList());
 	}
 
 	/// Return a list of all the non static fields, either declared or inherited.

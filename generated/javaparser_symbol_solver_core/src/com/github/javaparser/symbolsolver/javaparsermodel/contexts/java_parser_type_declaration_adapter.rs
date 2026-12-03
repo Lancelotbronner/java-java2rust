@@ -179,7 +179,7 @@ impl JavaParserTypeDeclarationAdapter {
 							Ok(s) => s,
 						};
 						if java::lang::instance_of::<HasAccessSpecifier>(resolved_reference_type_declaration) {
-							visible = (resolved_reference_type_declaration as HasAccessSpecifier).access_specifier() != AccessSpecifier::Private;
+							visible = (resolved_reference_type_declaration as HasAccessSpecifier).access_specifier() != javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Private;
 						}
 					}
 					if internal_type_declaration.get_name().equals(name) {

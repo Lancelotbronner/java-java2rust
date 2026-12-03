@@ -6,12 +6,12 @@ use java::util::Optional;
 
 /// The removal of an element from a list.
 pub struct ListRemovalChange {
-	observable_property: ObservableProperty,
+	observable_property: crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty,
 	index: i32,
 }
 
 impl ListRemovalChange {
-	pub fn new(observable_property: &ObservableProperty, index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::changes::list_removal_change::ListRemovalChange {
+	pub fn new(observable_property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::changes::list_removal_change::ListRemovalChange {
 		let mut self_ = ListRemovalChange {
 			observable_property: null,
 			index: 0,
@@ -22,7 +22,7 @@ impl ListRemovalChange {
 		self_
 	}
 
-	pub fn get_value(&self, property: &ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {
+	pub fn get_value(&self, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {
 		if property == self.observable_property {
 			let mut current_raw_value: Object = NoChange::new().get_value(property, node);
 			if java::lang::instance_of::<Optional>(current_raw_value) {
@@ -63,7 +63,7 @@ impl ListRemovalChange {
 		return r1.equals(r2);
 	}
 
-	pub fn get_property(&self) -> ObservableProperty {
+	pub fn get_property(&self) -> crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty {
 		return self.observable_property;
 	}
 }

@@ -5,17 +5,17 @@ use crate::com::github::javaparser::utils::utils::Utils;
  * An option is a pair of ConfigOption and a currentValue
  */
 pub struct DefaultConfigurationOption {
-	config_option: ConfigOption,
+	config_option: crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption,
 	current_value: java::lang::Object,
 }
 
 impl DefaultConfigurationOption {
-	pub fn new(config_option: &ConfigOption) -> crate::com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
+	pub fn new(config_option: &crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption) -> crate::com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
 		let mut self_ = DefaultConfigurationOption::new(config_option, null);
 		self_
 	}
 
-	pub fn new(config_option: &ConfigOption, value: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
+	pub fn new(config_option: &crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption, value: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
 		let mut self_ = DefaultConfigurationOption {
 			config_option: null,
 			current_value: null,

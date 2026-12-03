@@ -695,7 +695,7 @@ impl Difference {
 		let next_token: JavaToken = next.get();
 		let kind: Kind = Kind::value_of(&next_token.get_kind())?;
 		if self.is_diamond_operator(kind) {
-			if Kind::Gt.equals(kind) {
+			if crate::com::github::javaparser::java_token::Kind::Gt.equals(kind) {
 				nested_diamond_operator -= 1;
 			}else {nested_diamond_operator += 1;
 			}
@@ -724,7 +724,7 @@ impl Difference {
 		let next_token: JavaToken = next.get();
 		let kind: Kind = Kind::value_of(&next_token.get_kind())?;
 		if self.is_bracket(kind) {
-			if Kind::Rbracket.equals(kind) {
+			if crate::com::github::javaparser::java_token::Kind::Rbracket.equals(kind) {
 				array_level -= 1;
 			}
 		}
@@ -739,15 +739,15 @@ impl Difference {
 	/*
 	     * Returns true if the token is possibly a diamond operator
 	     */
-	fn is_diamond_operator(&self, kind: &Kind) -> bool {
-		return Kind::Gt.equals(kind) || Kind::Lt.equals(kind);
+	fn is_diamond_operator(&self, kind: &crate::com::github::javaparser::java_token::Kind) -> bool {
+		return crate::com::github::javaparser::java_token::Kind::Gt.equals(kind) || crate::com::github::javaparser::java_token::Kind::Lt.equals(kind);
 	}
 
 	/*
 	     * Returns true if the token is a bracket
 	     */
-	fn is_bracket(&self, kind: &Kind) -> bool {
-		return Kind::Lbracket.equals(kind) || Kind::Rbracket.equals(kind);
+	fn is_bracket(&self, kind: &crate::com::github::javaparser::java_token::Kind) -> bool {
+		return crate::com::github::javaparser::java_token::Kind::Lbracket.equals(kind) || crate::com::github::javaparser::java_token::Kind::Rbracket.equals(kind);
 	}
 
 	fn next_is_right_brace(&self, index: i32) -> bool {

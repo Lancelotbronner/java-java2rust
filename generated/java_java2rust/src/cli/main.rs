@@ -14,7 +14,7 @@ use java::nio::file::Paths;
 use java::util::Arrays;
 
 pub struct Main {
-	language_level: LanguageLevel,
+	language_level: javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel,
 }
 
 impl Main {
@@ -70,11 +70,11 @@ impl Main {
 			System::out.printf("=> %s\n", source);
 			transpiler.add_source_directory(source);
 		}
-		System::out.printf("==> Processing %s Java files...\n", &transpiler.crates.size());
+		System::out.printf("==> Processing %s crates...\n", &transpiler.crates.size());
 		transpiler.preanalyze();
-		System::out.printf("==> Analyzing %s Java files...\n", &transpiler.number_of_tasks_to_analyze());
+		System::out.printf("==> Analyzing %s crates...\n", &transpiler.number_of_tasks_to_analyze());
 		transpiler.analyze();
-		System::out.printf("==> Generating '%s' crates...\n", &transpiler.crates.size());
+		System::out.printf("==> Generating %s crates...\n", &transpiler.crates.size());
 		for jar in transpiler.crates {
 			System::out.printf("\t%s\n", jar.name);
 		}
