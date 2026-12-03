@@ -10,6 +10,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.StringJoiner;
+import java.util.function.Predicate;
 
 /// Renders Rust items from the analysis data attached to their Java AST
 /// nodes. Reads cached data only — never calls {@code transpiler.describe}.
@@ -47,56 +48,11 @@ public final class RustRender {
 
 	private static String renderClass(RustItem item) {
 		TypeInfo info = item.info;
-		StringBuilder sb = new StringBuilder();
-		sb.append(commentPrefix(item.java.getComment().orElse(null)));
+		StringBuilder prefix = new StringBuilder(commentPrefix(item.java.getComment().orElse(null)));
 		if (info.ownTrait != null)
-			sb.append(info.ownTrait).append("\n\n");
-		sb.append(item.visibility);
-		sb.append("struct ");
-		sb.append(item.name);
-		sb.append(info.typarams);
-
-		if (item.fields.isEmpty())
-			sb.append(';');
-		else {
-			sb.append(" {\n");
-			for (FieldInfo field : item.fields) {
-				sb.append('\t');
-				sb.append(field);
-				sb.append(",\n");
-			}
-			sb.append('}');
-		}
-
-		// Chain impl-for blocks: after the struct, before the inherent impl.
-		for (String block : info.traitImpls)
-			sb.append("\n\n").append(block);
-
-		StringJoiner impl = new StringJoiner(
-			"\n\n",
-			"\n\nimpl%s %s {\n".formatted(info.typarams, item.name),
-			"\n}");
-		impl.setEmptyValue("");
-		// D-CONST: promoted constants belong to the impl; a `static` global does not
-		// exist inside `impl` at all, so it is rendered after the item.
-		List<String> globals = new ArrayList<>();
-		for (StaticInfo field : item.statics)
-			if (field.isConst)
-				impl.add("\t" + RustItem.reindent(field.toString()));
-			else
-				globals.add(field.toString());
-		for (FunctionInfo method : item.methods)
-			// Own-trait instance methods live in the impl-for blocks.
-			if (info.ownTrait == null || !(method instanceof MethodInfo m && !m.java.isStatic()))
-				impl.add("\t" + RustItem.reindent(method.toString()));
-		sb.append(impl);
-
-		sb.append(renderImpls(info));
-
-		for (String global : globals)
-			sb.append("\n\n").append(global);
-
-		return sb.toString();
+			prefix.append(info.ownTrait).append("\n\n");
+		return renderStruct(item, prefix.toString(), true,
+			method -> info.ownTrait == null || !(method instanceof MethodInfo m && !m.java.isStatic()));
 	}
 
 	private static String renderEnum(RustItem item) {
@@ -157,29 +113,37 @@ public final class RustRender {
 	}
 
 	private static String renderRecord(RustItem item) {
-		TypeInfo info = item.info;
-		StringBuilder sb = new StringBuilder();
-
 		// No comment on records (parity with the old RustRecord rendering).
-		sb.append("#[derive(Debug, Hash, Eq, PartialEq)]\n");
-		sb.append(item.visibility);
-		sb.append("struct ");
-		sb.append(item.name);
-		sb.append(info.typarams);
+		return renderStruct(item, "#[derive(Debug, Hash, Eq, PartialEq)]\n", false, _ -> true);
+	}
 
-		// Only the field list is optional: a record without instance fields still has methods, statics and
-		// interface impl blocks, so the header closes here and the render continues.
+	/// Shared class and record layout. Static constants and methods belong in the inherent impl;
+	/// mutable statics are module items and follow all impl blocks.
+	private static String renderStruct(
+		RustItem item,
+		String prefix,
+		boolean includeTraitImpls,
+		Predicate<FunctionInfo> includeMethod
+	) {
+		TypeInfo info = item.info;
+		StringBuilder sb = new StringBuilder(prefix)
+			.append(item.visibility)
+			.append("struct ")
+			.append(item.name)
+			.append(info.typarams);
+
 		if (item.fields.isEmpty())
 			sb.append(';');
 		else {
 			sb.append(" {\n");
-			for (FieldInfo field : item.fields) {
-				sb.append('\t');
-				sb.append(field);
-				sb.append(",\n");
-			}
+			for (FieldInfo field : item.fields)
+				sb.append('\t').append(field).append(",\n");
 			sb.append('}');
 		}
+
+		if (includeTraitImpls)
+			for (String block : info.traitImpls)
+				sb.append("\n\n").append(block);
 
 		StringJoiner impl = new StringJoiner(
 			"\n\n",
@@ -194,7 +158,8 @@ public final class RustRender {
 			else
 				globals.add(field.toString());
 		for (FunctionInfo method : item.methods)
-			impl.add("\t" + RustItem.reindent(method.toString()));
+			if (includeMethod.test(method))
+				impl.add("\t" + RustItem.reindent(method.toString()));
 		sb.append(impl);
 
 		sb.append(renderImpls(info));

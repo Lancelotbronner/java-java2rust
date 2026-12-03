@@ -54,7 +54,7 @@ public class RecordTest {
 	// A record body declares ordinary members: they are visited, analyzed and printed in the
 	// record's impl block exactly like a class's — the render used to stop at the struct header
 	// whenever it had no instance fields. The compact constructor in the snippet is still skipped
-	// (no DeclVisitor); the header components print as the struct's fields.
+	// (no JavaPreanalyzer visitor); the header components print as the struct's fields.
 	@Test
 	public void canConvertRecordWithBodyToRust() {
 		Java2Rust.assertConversion(

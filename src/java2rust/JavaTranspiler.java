@@ -188,20 +188,19 @@ public final class JavaTranspiler {
 		Path resolved = Paths.get(System.getProperty("user.home"), ".m2")
 			.resolve("repository", path)
 			.resolve(components[1], components[2]);
-		Path sources = resolved.resolve(components[1] + "-" + components[2] + "-sources.jar")
-			.toRealPath();
+		Path sources = resolved.resolve(components[1] + "-" + components[2] + "-sources.jar");
 
 		if (Files.exists(sources)) {
-			addSourceZip(maven, components[1], sources);
+			addSourceZip(maven, components[1], sources.toRealPath());
 			return;
 		}
 		System.out.println("\tCould not locate sources jar");
 
-		Path jar = resolved.resolve(components[1] + "-" + components[2] + ".jar").toRealPath();
+		Path jar = resolved.resolve(components[1] + "-" + components[2] + ".jar");
 		if (!Files.exists(jar))
 			throw new Exception("Could not locate '%s' at '%s'".formatted(maven, jar));
 		System.out.println("\tRegistered jar");
-		solvers.add(new JarTypeSolver(jar));
+		solvers.add(new JarTypeSolver(jar.toRealPath()));
 	}
 
 	public void addSourceZip(String id, String name, Path path) throws IOException {

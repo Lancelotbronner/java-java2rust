@@ -1162,7 +1162,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 
 		if (n.getAnonymousClassBody().isPresent()) {
-			// D-T12-2: the body is a top-level `struct Anon` (DeclVisitor).
+			// D-T12-2: the body is a top-level `struct Anon` (JavaPreanalyzer).
 			printer.print(n.findData(RustData.ANON_NAME).orElse("Anon"));
 		} else {
 			n.getType().accept(this, arg);
@@ -1699,7 +1699,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 	@Override
 	public void visit(LocalClassDeclarationStmt n, Object arg) {
-		// D-T12-1: member/local classes print as top-level structs (DeclVisitor).
+		// D-T12-1: member/local classes print as top-level structs (JavaPreanalyzer).
 	}
 
 	@Override

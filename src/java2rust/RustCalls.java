@@ -35,7 +35,7 @@ public class RustCalls {
 		final ResolvedMethodDeclaration resolved = expr.resolve();
 		unresolvedCalls.add(resolved);
 		// A static member is called on the type, not the instance — even where the call is
-		// written without a scope ({@link DeclVisitor.onSelf} reads that as `this`) — so it
+		// written without a scope ({@link JavaPreanalyzer#onSelf} reads that as `this`) — so it
 		// can never be what forces `&mut self` on the caller.
 		if (onSelf && !resolved.isStatic())
 			selfCalls.add(resolved);

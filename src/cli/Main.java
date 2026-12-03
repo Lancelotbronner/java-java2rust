@@ -44,16 +44,19 @@ public class Main implements Runnable {
 		JavaTranspiler transpiler = new JavaTranspiler();
 		config.setSymbolResolver(transpiler.solver);
 
-		for (int i = 0; i < sources.length; i++) {
+		File[] sourceFiles = sources == null ? new File[0] : sources;
+		String[] dependencies = maven == null ? new String[0] : maven;
+
+		for (int i = 0; i < sourceFiles.length; i++) {
 			try {
-				sources[i] = sources[i].getCanonicalFile();
+				sourceFiles[i] = sourceFiles[i].getCanonicalFile();
 			} catch (IOException e) {
 				transpiler.diagnostics.errorEveryTime("Failed to resolve sources: %s".formatted(e));
 			}
 		}
 
 		boolean hasError = false;
-		for (String dep : maven) {
+		for (String dep : dependencies) {
 			System.out.println("=> " + dep);
 			try {
 				transpiler.addMavenDependency(dep);
@@ -65,7 +68,7 @@ public class Main implements Runnable {
 		if (hasError)
 			return;
 
-		for (File source : sources) {
+		for (File source : sourceFiles) {
 			System.out.printf("=> %s\n", source);
 			transpiler.addSourceDirectory(source);
 		}

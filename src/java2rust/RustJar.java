@@ -70,10 +70,6 @@ public final class RustJar {
 		units.add(unit);
 	}
 
-	//TODO: The transpiler will directly parse source Jars and Java files into CompilationUnit and go through DeclVisitor.
-	// Then the analysis can be made on the workspace as a whole.
-	// Then the Rust hierarchy will be written to files.
-
 	public void preanalyze(JavaTranspiler transpiler) {
 		for (RustUnit unit : units)
 			unit.preanalyze(transpiler);

@@ -81,7 +81,7 @@ most frequent "lines" in the old log.
    events, where each occurrence is a different file and the count matters: `cli/Main.java` 52/62/86 (source
    resolution, per-file analysis, writing), `RustPackage.java:283`, `JavaTranspiler.java:264`.
 3. **`JavaPreanalyzer.visit(ThrowStmt)` null frame.** `functions` holds a `null` frame for lambdas
-   (`DeclVisitor.java:447`), so `functions.peek()` was null and `method.thrown()` threw
+   (`JavaPreanalyzer`), so `functions.peek()` was null and `method.thrown()` threw
    `Cannot invoke "java2rust.FunctionInfo.thrown()" because "method" is null` (2 log lines). The frame is now
    checked: a throw outside any frame simply has no `thrown(…)...` list to record.
 4. **`RustVisitor.visit(NameExpr)` parameter branch.** `this.method` is null when an expression prints outside a

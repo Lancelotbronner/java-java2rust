@@ -526,7 +526,7 @@ finding at the end of this file.
 ## Finding: a record's components were in `getParameters()`, never in the field list
 
 Resolved 2026-11-05, closing the first item (deleted here): one `ComponentFieldInfo` per `getParameters()` entry now
-joins `RustItem.fields` in `JavaPreanalyzer.visit(RecordDeclaration)` (`src/java2rust/DeclVisitor.java:465`), before
+joins `RustItem.fields` in `JavaPreanalyzer.visit(RecordDeclaration)` (`src/java2rust/JavaPreanalyzer.java`), before
 `super.visit(n, arg)` — so the components print first and any body declaration after them, and the renderer the previous
 finding fixed (`RustRender.renderRecord`, which already printed `fields` when non-empty) renders them.
 

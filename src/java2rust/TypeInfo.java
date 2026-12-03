@@ -13,6 +13,7 @@ import com.github.javaparser.resolution.types.ResolvedReferenceType;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
+import java.util.function.Supplier;
 
 /// Type-level analysis data for a {@link RustItem}, attached to (and read
 /// from) the item's Java AST node. Computed once by {@link #analyze} and
@@ -113,13 +114,7 @@ public class TypeInfo {
 	private void analyzeClass(RustItem item, JavaTranspiler transpiler) {
 		typarams.analyze(item.resolved.asClass(), transpiler);
 		analyzeTrait(item, transpiler);
-		try {
-			analyzeImpls(item, item.resolved.asClass().getAllInterfaces(), transpiler);
-		} catch (Throwable e) {
-			transpiler.diagnostics.error(
-				"Cannot resolve the interfaces this type implements: %s".formatted(Diagnostics.reason(
-					e)), item.java);
-		}
+		analyzeImplementedInterfaces(item, () -> item.resolved.asClass().getAllInterfaces(), transpiler);
 	}
 
 	private void analyzeEnum(RustItem item, JavaTranspiler transpiler) {
@@ -136,8 +131,18 @@ public class TypeInfo {
 		// record declaration (it returns null, while its neighbour getInterfaces walks the
 		// declaration's implemented types), so the blocks went missing without any diagnostic.
 		typarams.analyze(item.resolved.asRecord(), transpiler);
+		analyzeImplementedInterfaces(item, () -> item.resolved.asRecord().getInterfaces(), transpiler);
+	}
+
+	/// Resolving a class or record's implemented-interface list may fail as a whole; the
+	/// individual entries are then handled by {@link #analyzeImpls}.
+	private void analyzeImplementedInterfaces(
+		RustItem item,
+		Supplier<List<ResolvedReferenceType>> interfaces,
+		JavaTranspiler transpiler
+	) {
 		try {
-			analyzeImpls(item, item.resolved.asRecord().getInterfaces(), transpiler);
+			analyzeImpls(item, interfaces.get(), transpiler);
 		} catch (Throwable e) {
 			transpiler.diagnostics.error(
 				"Cannot resolve the interfaces this type implements: %s".formatted(Diagnostics.reason(
