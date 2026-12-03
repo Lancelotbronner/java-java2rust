@@ -91,7 +91,7 @@ public class JavaPreanalyzer extends VoidVisitorAdapter<Object> {
 			functions.push(method);
 			super.visit(n, arg);
 			functions.pop();
-		} catch (Throwable e) {
+		} catch (RuntimeException e) {
 			String msg = "Cannot analyze this constructor: %s".formatted(Diagnostics.reason(e));
 			transpiler.diagnostics.error(msg, n);
 		}
@@ -163,7 +163,7 @@ public class JavaPreanalyzer extends VoidVisitorAdapter<Object> {
 			functions.push(method);
 			super.visit(n, arg);
 			functions.pop();
-		} catch (Throwable e) {
+		} catch (RuntimeException e) {
 			String msg = "Cannot analyze this initializer: %s".formatted(Diagnostics.reason(e));
 			transpiler.diagnostics.error(msg, n);
 		}
@@ -196,7 +196,7 @@ public class JavaPreanalyzer extends VoidVisitorAdapter<Object> {
 			return; //TODO: handle lambdas
 		try {
 			function.calls().addCallee(n, onSelf(n));
-		} catch (Throwable e) {
+		} catch (RuntimeException e) {
 			// An unresolvable call must not abort the body: its field writes
 			// would never mark `&mut self`.
 			// Same wording as the printer uses for this very call (RustVisitor.visit(MethodCallExpr)
@@ -263,7 +263,7 @@ public class JavaPreanalyzer extends VoidVisitorAdapter<Object> {
 	private boolean instanceField(NameExpr n) {
 		try {
 			return reachableField(n.resolve());
-		} catch (Throwable _) {
+		} catch (RuntimeException _) {
 			return false;
 		}
 	}
@@ -288,7 +288,7 @@ public class JavaPreanalyzer extends VoidVisitorAdapter<Object> {
 				if (Objects.equals(sup.id(), declaringId))
 					return true;
 			return false;
-		} catch (Throwable _) {
+		} catch (RuntimeException _) {
 			return false;
 		}
 	}
@@ -318,7 +318,7 @@ public class JavaPreanalyzer extends VoidVisitorAdapter<Object> {
 			functions.push(method);
 			super.visit(n, arg);
 			functions.pop();
-		} catch (Throwable e) {
+		} catch (RuntimeException e) {
 			transpiler.diagnostics.error(
 				"Cannot analyze this method: %s".formatted(Diagnostics.reason(e)), n);
 		}
@@ -416,7 +416,7 @@ public class JavaPreanalyzer extends VoidVisitorAdapter<Object> {
 		try {
 			ResolvedType ty = n.getExpression().calculateResolvedType();
 			method.thrown().add(ty);
-		} catch (Throwable e) {
+		} catch (RuntimeException e) {
 			transpiler.diagnostics.error(
 				"Cannot resolve the thrown expression: %s".formatted(Diagnostics.reason(e)), n);
 		}

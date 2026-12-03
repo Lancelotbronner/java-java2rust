@@ -1,3 +1,0 @@
-pub mod method_usage_resolution_capability;
-pub mod symbol_resolution_capability;
-pub mod type_variable_resolution_capability;

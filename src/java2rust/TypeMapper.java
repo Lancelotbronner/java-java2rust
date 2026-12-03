@@ -21,7 +21,7 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 			ResolvedType ty = type.resolve();
 			if (ty != null)
 				return describe(ty);
-		} catch (Throwable e) {
+		} catch (RuntimeException e) {
 			diagnostics.error(
 				"Couldn't describe type '%s': %s".formatted(
 					type,
@@ -90,7 +90,7 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 					return abstracts == 1;
 				}
 			}
-		} catch (Throwable t) {
+		} catch (RuntimeException t) {
 			diagnostics.error(
 				"Cannot tell whether this type has a single abstract method: %s".formatted(
 					Diagnostics.reason(t)), type);

@@ -1,1 +1,0 @@
-pub mod method_declaration_common_logic;

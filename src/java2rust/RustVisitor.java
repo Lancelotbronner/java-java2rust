@@ -211,7 +211,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				case NameExpr ne -> ne.resolve();
 				default -> null;
 			};
-		} catch (Throwable e) {
+		} catch (RuntimeException e) {
 			// The target does not resolve: leave the value as printed.
 			return false;
 		}
@@ -360,7 +360,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				printTypeArgsUnlessJdk(n, ty.asReferenceType().getQualifiedName(), arg);
 				return;
 			}
-		} catch (Throwable e) {
+		} catch (RuntimeException e) {
 			// javaparser stores a method reference's left-hand side as a TypeExpr over a ClassOrInterfaceType,
 			// so `r::addOrphanComment` puts the *expression* `r` in that type slot: it is never a type,
 			// the solver can only fail, and the source-form print below reproduces the reference as
@@ -694,13 +694,13 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 					name = path;
 					throughType = true;
 				}
-			} catch (Throwable e) {
+			} catch (RuntimeException e) {
 				transpiler.diagnostics.error(
 					"Cannot resolve this scoped name '%s': %s".formatted(
 						name,
 						Diagnostics.reason(e)), n);
 			}
-		} catch (Throwable e) {
+		} catch (RuntimeException e) {
 			transpiler.diagnostics.error(
 				"Cannot resolve this field access '%s': %s".formatted(name, Diagnostics.reason(e)),
 				n);
@@ -938,7 +938,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 			if (n.getScope().isEmpty())
 				scope = resolved.isStatic() ? transpiler.typeMapper.describe(resolved.declaringType()) : receiver();
-		} catch (Throwable e) {
+		} catch (RuntimeException e) {
 			// D-DET: javaparser refusing an overloaded call is not a fact about this run -
 			// its candidate walk follows the JVM's identity-hash order, so the same site refuses
 			// on one launch and resolves on the next, and stderr.log is tracked beside the crates
@@ -970,7 +970,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 						staticCall = true;
 						access = "::";
 					}
-				} catch (Throwable _) {
+				} catch (RuntimeException _) {
 					// The scope does not resolve either: leave the call as it printed.
 				}
 			else
@@ -1117,7 +1117,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		} catch (UnsolvedSymbolException e) {
 			//TODO: Check that this name actually resolves to a type first
 			printer.print(name);
-		} catch (Throwable t) {
+		} catch (RuntimeException t) {
 			transpiler.diagnostics.error(
 				"Cannot resolve this name '%s': %s".formatted(
 					name,
@@ -1340,7 +1340,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			return false;
 		try {
 			return e.asNameExpr().resolve().isEnumConstant();
-		} catch (Throwable t) {
+		} catch (RuntimeException t) {
 			return false;
 		}
 	}
@@ -1644,7 +1644,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				final ResolvedType ty = v.getInitializer().get().calculateResolvedType();
 				if (ty.isReferenceType())
 					printer.print(this.transpiler.typeMapper.typeName(ty.asReferenceType()));
-			} catch (Throwable e) {
+			} catch (RuntimeException e) {
 				transpiler.diagnostics.error(
 					"Cannot resolve this resource's type: %s".formatted(Diagnostics.reason(e)), v);
 			}
@@ -2130,7 +2130,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				printer.print(item.name);
 				printer.print("::");
 			}
-		} catch (Throwable t) {
+		} catch (RuntimeException t) {
 			transpiler.diagnostics.error("Cannot find the enum this constant belongs to: %s".formatted(
 				Diagnostics.reason(t)));
 		}
@@ -2164,7 +2164,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				depth++;
 			}
 			return -1;
-		} catch (Throwable t) {
+		} catch (RuntimeException t) {
 			return -1;
 		}
 	}
@@ -2437,7 +2437,7 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			final @Nullable ResolvedType type = scope.calculateResolvedType();
 			if (type != null && type.isReferenceType())
 				return transpiler.registry.item(type.asReferenceType().getQualifiedName());
-		} catch (Throwable _) {
+		} catch (RuntimeException _) {
 			// The scope's type does not resolve either: nothing to out-name the call with.
 			return null;
 		}

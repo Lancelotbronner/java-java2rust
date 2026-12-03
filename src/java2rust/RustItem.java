@@ -193,7 +193,7 @@ public class RustItem {
 		try {
 			if (resolved != null)
 				chain.addAll(TypeInfo.supers(resolved.asClass(), transpiler));
-		} catch (Throwable _) {
+		} catch (RuntimeException _) {
 			// Not class-like: the chain is this item.
 		}
 		return chain;
