@@ -3,7 +3,6 @@ package cli;
 import com.github.javaparser.ParseResult;
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.Problem;
-import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.CompilationUnit;
 import java2rust.JavaTranspiler;
 import java2rust.RustJar;
@@ -37,12 +36,7 @@ public class Main implements Runnable {
 				new CommandLine(this),
 				"Missing required parameter: <output>");
 
-		ParserConfiguration config = new ParserConfiguration();
-		config.setLanguageLevel(languageLevel);
-		StaticJavaParser.setConfiguration(config);
-
-		JavaTranspiler transpiler = new JavaTranspiler();
-		config.setSymbolResolver(transpiler.solver);
+		JavaTranspiler transpiler = new JavaTranspiler(languageLevel);
 
 		File[] sourceFiles = sources == null ? new File[0] : sources;
 		String[] dependencies = maven == null ? new String[0] : maven;

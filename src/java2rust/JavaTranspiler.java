@@ -1,7 +1,6 @@
 package java2rust;
 
 import com.github.javaparser.ParserConfiguration;
-import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.stmt.Statement;
@@ -27,6 +26,8 @@ import java.util.*;
 public final class JavaTranspiler {
 	/// All diagnostic output (stderr) goes through this collector.
 	public final Diagnostics diagnostics = new Diagnostics();
+	/// Parser configuration owned by this transpilation run.
+	public final ParserConfiguration parserConfiguration = new ParserConfiguration();
 	/// Type id → Rust name / IR item; qualified signature → {@link FunctionInfo}.
 	public final NameRegistry registry = new NameRegistry(diagnostics);
 	/// Java type → printed Rust name.
@@ -39,11 +40,17 @@ public final class JavaTranspiler {
 	private final Set<File> directories = new HashSet<>();
 
 	public JavaTranspiler() {
+		this(ParserConfiguration.LanguageLevel.JAVA_25);
+	}
+
+	public JavaTranspiler(ParserConfiguration.LanguageLevel languageLevel) {
+		parserConfiguration.setLanguageLevel(languageLevel);
 		this.solver = new JavaSymbolSolver(solvers);
 		solvers.setExceptionHandler(CombinedTypeSolver.ExceptionHandlers.IGNORE_ALL);
 		solvers.add(new ReflectionTypeSolver());
 		externalTypeSolver = new TranspilerTypeSolver(this);
 		solvers.add(externalTypeSolver);
+		parserConfiguration.setSymbolResolver(solver);
 	}
 
 	/// Runs the full pipeline (preanalyze + analyze) on a single Java source
@@ -51,11 +58,7 @@ public final class JavaTranspiler {
 	/// and the `tests` CLI subcommand so there is one implementation of the
 	/// "transpile one snippet" path.
 	public static String transpile(String java, ParserConfiguration.LanguageLevel languageLevel) {
-		JavaTranspiler transpiler = new JavaTranspiler();
-		ParserConfiguration config = new ParserConfiguration();
-		config.setLanguageLevel(languageLevel);
-		config.setSymbolResolver(transpiler.solver);
-		StaticJavaParser.setConfiguration(config);
+		JavaTranspiler transpiler = new JavaTranspiler(languageLevel);
 		transpiler.addSourceCode("test.java", java);
 		transpiler.preanalyze();
 		transpiler.analyze();
@@ -76,7 +79,7 @@ public final class JavaTranspiler {
 
 	public void addSourceCode(String filename, String code) {
 		if (crates.isEmpty()) {
-			crates.add(new RustJar("test", "test", Path.of("test"), diagnostics));
+			crates.add(new RustJar("test", "test", Path.of("test"), diagnostics, parserConfiguration));
 		}
 		RustJar jar = crates.getFirst();
 		jar.addSourceCode(Path.of(filename), jar.lib, code);
@@ -207,7 +210,7 @@ public final class JavaTranspiler {
 		// A unit inside the jar is addressed as <jar path>/<entry>; the log shortens it to
 		// <jar file name>/<entry> (see {@link Diagnostics.sourceRoot}).
 		diagnostics.sourceRoot(path);
-		SourceZip zip = new SourceZip(path, StaticJavaParser.getParserConfiguration());
+		SourceZip zip = new SourceZip(path, parserConfiguration);
 		SourceZipTypeSolver solver = new SourceZipTypeSolver(zip);
 		solvers.add(solver);
 
@@ -218,7 +221,7 @@ public final class JavaTranspiler {
 		System.out.printf("\tParsed %s source files%n", solver.paths.size());
 		System.out.printf("\tRegistered %s types%n", solver.types.size());
 
-		RustJar jar = RustJar.sources(id, name, zip, diagnostics);
+		RustJar jar = RustJar.sources(id, name, zip, diagnostics, parserConfiguration);
 		addJar(jar);
 	}
 
@@ -233,7 +236,8 @@ public final class JavaTranspiler {
 			input.getAbsolutePath(),
 			FilenameUtils.removeExtension(input.getName()),
 			src.toPath(),
-			diagnostics);
+			diagnostics,
+			parserConfiguration);
 		if (directories.contains(src))
 			return;
 		addJar(jar);

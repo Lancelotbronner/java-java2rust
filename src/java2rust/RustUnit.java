@@ -3,7 +3,6 @@ package java2rust;
 import com.github.javaparser.JavaParser;
 import com.github.javaparser.ParseResult;
 import com.github.javaparser.Problem;
-import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.resolution.SymbolResolver;
@@ -24,8 +23,7 @@ public final class RustUnit {
 	public @Nullable String source;
 
 	public RustUnit(RustJar jar, RustPackage pkg, Path path) throws IOException {
-		JavaParser parser = new JavaParser(StaticJavaParser.getParserConfiguration());
-		this(jar, path, pkg, parser.parse(path));
+		this(jar, path, pkg, new JavaParser(jar.parserConfiguration).parse(path));
 	}
 
 	public RustUnit(RustJar jar, Path path, RustPackage pkg, ParseResult<CompilationUnit> java) {
@@ -45,7 +43,7 @@ public final class RustUnit {
 			// with "Symbol resolution not configured". Re-attach it and keep the AST: a partly valid
 			// file still transpiles and its problems print as "// FIXME:" from {@link toString}.
 			if (!java.isSuccessful())
-				StaticJavaParser.getParserConfiguration()
+				jar.parserConfiguration
 					.getSymbolResolver()
 					.ifPresent((SymbolResolver solver) -> unit.setData(
 						Node.SYMBOL_RESOLVER_KEY,

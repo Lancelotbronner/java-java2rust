@@ -1,7 +1,7 @@
 package java2rust;
 
 import com.github.javaparser.JavaParser;
-import com.github.javaparser.StaticJavaParser;
+import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.utils.SourceZip;
 import org.apache.commons.io.FilenameUtils;
 import org.jspecify.annotations.NonNull;
@@ -27,21 +27,23 @@ public final class RustJar {
 	public final @NonNull RustPackage main;
 	/// Where this crate's diagnostics go (stderr + the generated `stderr.log`).
 	public final Diagnostics diagnostics;
+	public final ParserConfiguration parserConfiguration;
 
-	public RustJar(String id, String name, Path path, Diagnostics diagnostics) {
+	public RustJar(String id, String name, Path path, Diagnostics diagnostics, ParserConfiguration parserConfiguration) {
 		this.id = id;
 		this.name = Java2Rust.camelCaseToSnakeCase(name).replace("-", "_");
 		this.path = path;
 		this.diagnostics = diagnostics;
+		this.parserConfiguration = parserConfiguration;
 		this.lib = new RustPackage(this.name, null, RustVisibility.INFERRED, this);
 		this.main = new RustPackage(this.name, null, RustVisibility.INFERRED, this);
 	}
 
 	/// Parses a source jar, creating units for each source file within.
-	public static RustJar sources(String id, String name, SourceZip jar, Diagnostics diagnostics)
+	public static RustJar sources(String id, String name, SourceZip jar, Diagnostics diagnostics, ParserConfiguration parserConfiguration)
 		throws IOException {
-		RustJar crate = new RustJar(id, name, jar.getZipPath(), diagnostics);
-		jar.setParserConfiguration(StaticJavaParser.getParserConfiguration());
+		RustJar crate = new RustJar(id, name, jar.getZipPath(), diagnostics, parserConfiguration);
+		jar.setParserConfiguration(parserConfiguration);
 		jar.parse((SourceZip.Callback) (relativeZipEntryPath, result) -> {
 			RustPackage pkg = crate.lib;
 			for (Path trunk : relativeZipEntryPath)
@@ -64,7 +66,7 @@ public final class RustJar {
 	}
 
 	public void addSourceCode(Path path, RustPackage pkg, String code) {
-		JavaParser parser = new JavaParser(StaticJavaParser.getParserConfiguration());
+		JavaParser parser = new JavaParser(parserConfiguration);
 		RustUnit unit = new RustUnit(this, path, pkg, parser.parse(code));
 		unit.source = code;
 		units.add(unit);
