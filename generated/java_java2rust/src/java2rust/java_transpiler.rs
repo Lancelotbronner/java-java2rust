@@ -68,8 +68,8 @@ impl JavaTranspiler {
 	pub fn transpile(java: &java::lang::String, language_level: &javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel) -> java::lang::String {
 		let transpiler: JavaTranspiler = JavaTranspiler::new(language_level);
 		transpiler.add_source_code("test.java", java);
-		transpiler.preanalyze();
-		transpiler.analyze();
+		let preanalysis: PreanalysisResult = transpiler.preanalyze();
+		transpiler.analyze(preanalysis);
 		let sb: StringBuilder = StringBuilder::new();
 		let r#crate: RustJar = transpiler.crates.getFirst();
 		transpiler.registry.printing = r#crate.name;
@@ -93,15 +93,16 @@ impl JavaTranspiler {
 		jar.add_source_code(&Path::of(filename), jar.lib, code);
 	}
 
-	pub fn preanalyze(&self) {
+	pub fn preanalyze(&self) -> crate::java2rust::preanalysis_result::PreanalysisResult {
 		self.external_type_solver.reload();
 		//TODO: Also build id-to-module cache? for import resolution
 		for jar in self.crates {
 			jar.preanalyze(self);
 		}
+		return PreanalysisResult::snapshot(self.crates, &self.registry.all_items());
 	}
 
-	pub fn analyze(&mut self) {
+	pub fn analyze(&mut self, preanalysis: &crate::java2rust::preanalysis_result::PreanalysisResult) -> crate::java2rust::analysis_result::AnalysisResult {
 		self.compose_supers();
 		// D-MUT: `&mut self` must be settled before any signature is rendered.
 		self.propagate_self_mut();
@@ -117,6 +118,11 @@ impl JavaTranspiler {
 			jar.analyze_types(self);
 		//TODO: infer dependencies between crates?
 		}
+		return AnalysisResult::new(preanalysis, &List::copyOf(&self.registry.all_methods()));
+	}
+
+	pub fn analyze(&mut self) -> crate::java2rust::analysis_result::AnalysisResult {
+		return self.analyze(&PreanalysisResult::snapshot(self.crates, &self.registry.all_items()));
 	}
 
 	/// /// D7: give every subclass its composed half (`struct A { base: B, … }`,
@@ -250,7 +256,7 @@ impl JavaTranspiler {
 		return self.crates.size();
 	}
 
-	pub fn generate(&mut self, output: &java::nio::file::Path) /* thrown(java.io.IOException | java.lang.IllegalStateException) */ {
+	pub fn generate(&mut self, output: &java::nio::file::Path, analysis: &crate::java2rust::analysis_result::AnalysisResult) /* thrown(java.io.IOException | java.lang.IllegalStateException) */ {
 		let files: Map = LinkedHashMap::new();
 		for jar in self.crates {
 			// D-PATH: a printed type path is rooted at `crate` only for its own crate.
@@ -268,6 +274,10 @@ impl JavaTranspiler {
 			Files::writeString(destination, &file.getValue());
 		}
 		self.write_diagnostics(output);
+	}
+
+	pub fn generate(&mut self, output: &java::nio::file::Path) /* thrown(java.io.IOException | java.lang.IllegalStateException) */ {
+		self.generate(output, AnalysisResult::new(&PreanalysisResult::snapshot(self.crates, &self.registry.all_items()), &List::copyOf(&self.registry.all_methods())))?;
 	}
 
 	/// /// Writes the collected diagnostics into `stderr.log`, beside the generated

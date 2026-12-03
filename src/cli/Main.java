@@ -68,16 +68,16 @@ public class Main implements Runnable {
 		}
 
 		System.out.printf("==> Processing %s crates...\n", transpiler.crates.size());
-		transpiler.preanalyze();
+		var preanalysis = transpiler.preanalyze();
 
 		System.out.printf("==> Analyzing %s crates...\n", transpiler.numberOfTasksToAnalyze());
-		transpiler.analyze();
+		var analysis = transpiler.analyze(preanalysis);
 
 		System.out.printf("==> Generating %s crates...\n", transpiler.crates.size());
 		for (RustJar jar : transpiler.crates)
 			System.out.printf("\t%s\n", jar.name);
 		try {
-			transpiler.generate(output.toPath());
+			transpiler.generate(output.toPath(), analysis);
 		} catch (IOException e) {
 			transpiler.diagnostics.errorEveryTime("\tFailed to write: %s".formatted(e.getLocalizedMessage()));
 		}

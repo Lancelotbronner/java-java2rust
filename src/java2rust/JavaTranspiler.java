@@ -60,8 +60,8 @@ public final class JavaTranspiler {
 	public static String transpile(String java, ParserConfiguration.LanguageLevel languageLevel) {
 		JavaTranspiler transpiler = new JavaTranspiler(languageLevel);
 		transpiler.addSourceCode("test.java", java);
-		transpiler.preanalyze();
-		transpiler.analyze();
+		PreanalysisResult preanalysis = transpiler.preanalyze();
+		transpiler.analyze(preanalysis);
 		StringBuilder sb = new StringBuilder();
 		RustJar crate = transpiler.crates.getFirst();
 		transpiler.registry.printing = crate.name;
@@ -85,14 +85,15 @@ public final class JavaTranspiler {
 		jar.addSourceCode(Path.of(filename), jar.lib, code);
 	}
 
-	public void preanalyze() {
+	public PreanalysisResult preanalyze() {
 		externalTypeSolver.reload();
 		//TODO: Also build id-to-module cache? for import resolution
 		for (RustJar jar : crates)
 			jar.preanalyze(this);
+		return PreanalysisResult.snapshot(crates, registry.allItems());
 	}
 
-	public void analyze() {
+	public AnalysisResult analyze(PreanalysisResult preanalysis) {
 		composeSupers();
 		// D-MUT: `&mut self` must be settled before any signature is rendered.
 		propagateSelfMut();
@@ -111,6 +112,11 @@ public final class JavaTranspiler {
 			jar.analyzeTypes(this);
 			//TODO: infer dependencies between crates?
 		}
+		return new AnalysisResult(preanalysis, List.copyOf(registry.allMethods()));
+	}
+
+	public AnalysisResult analyze() {
+		return analyze(PreanalysisResult.snapshot(crates, registry.allItems()));
 	}
 
 	/// D7: give every subclass its composed half (`struct A { base: B, … }`,
@@ -251,7 +257,7 @@ public final class JavaTranspiler {
 		return this.crates.size();
 	}
 
-	public void generate(Path output) throws IOException {
+	public void generate(Path output, AnalysisResult analysis) throws IOException {
 		Map<Path, String> files = new LinkedHashMap<>();
 		for (RustJar jar : crates) {
 			// D-PATH: a printed type path is rooted at `crate` only for its own crate.
@@ -268,6 +274,12 @@ public final class JavaTranspiler {
 			Files.writeString(destination, file.getValue());
 		}
 		writeDiagnostics(output);
+	}
+
+	public void generate(Path output) throws IOException {
+		generate(output, new AnalysisResult(
+			PreanalysisResult.snapshot(crates, registry.allItems()),
+			List.copyOf(registry.allMethods())));
 	}
 
 	/// Writes the collected diagnostics into `stderr.log`, beside the generated

@@ -68,15 +68,15 @@ impl Main {
 			transpiler.add_source_directory(source);
 		}
 		System::out.printf("==> Processing %s crates...\n", &transpiler.crates.size());
-		transpiler.preanalyze();
+		let preanalysis = transpiler.preanalyze();
 		System::out.printf("==> Analyzing %s crates...\n", &transpiler.number_of_tasks_to_analyze());
-		transpiler.analyze();
+		let analysis = transpiler.analyze(preanalysis);
 		System::out.printf("==> Generating %s crates...\n", &transpiler.crates.size());
 		for jar in transpiler.crates {
 			System::out.printf("\t%s\n", jar.name);
 		}
 		let r2 = 'try2: {
-			if let Err(e) = transpiler.generate(&output.toPath()) {
+			if let Err(e) = transpiler.generate(&output.toPath(), analysis) {
 				return Err(e);
 			};
 			break 'try2 Ok(());
