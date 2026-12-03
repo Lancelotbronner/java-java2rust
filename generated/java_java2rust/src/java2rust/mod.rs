@@ -14,6 +14,7 @@ pub mod component_field_info;
 pub mod transpiler_type_solver;
 pub mod name_registry;
 pub mod rust_unit;
+pub mod crate_output_plan;
 pub mod constructor_info;
 pub mod diagnostics;
 pub mod rust_item;

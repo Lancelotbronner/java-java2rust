@@ -250,11 +250,22 @@ impl JavaTranspiler {
 		return self.crates.size();
 	}
 
-	pub fn generate(&mut self, output: &java::nio::file::Path) /* thrown(java.io.IOException) */ {
+	pub fn generate(&mut self, output: &java::nio::file::Path) /* thrown(java.io.IOException | java.lang.IllegalStateException) */ {
+		let files: Map = LinkedHashMap::new();
 		for jar in self.crates {
 			// D-PATH: a printed type path is rooted at `crate` only for its own crate.
 			self.registry.printing = jar.name;
-			jar.generate(output);
+			for file in jar.output_plan().files().entrySet() {
+				let destination: Path = Path::of(jar.name).resolve(&file.getKey()).normalize();
+				if files.putIfAbsent(destination, &file.getValue()) != null {
+					return Err(IllegalStateException::new("Output path collision: " + destination));
+				}
+			}
+		}
+		for file in files.entrySet() {
+			let destination: Path = output.resolve(&file.getKey());
+			Files::createDirectories(&destination.getParent());
+			Files::writeString(destination, &file.getValue());
 		}
 		self.write_diagnostics(output);
 	}

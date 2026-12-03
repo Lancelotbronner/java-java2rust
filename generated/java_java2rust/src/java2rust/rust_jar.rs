@@ -86,18 +86,17 @@ impl RustJar {
 		self.main.analyze_types(transpiler);
 	}
 
-	pub fn generate(&self, path: &java::nio::file::Path) /* thrown(java.io.IOException | java.lang.IllegalStateException) */ {
-		let r#crate: Path = path.resolve(self.name);
-		let src: Path = r#crate.resolve("src");
-		Files::createDirectories(src);
+	pub fn output_plan(&self) -> crate::java2rust::crate_output_plan::CrateOutputPlan {
+		let plan: Builder = Builder::new();
 		if !self.lib.is_empty() {
-			self.lib.generate(src)?;
+			self.lib.collect_outputs(plan, &Path::of("src"))?;
 		}
 		if !self.main.is_empty() {
-			self.main.generate(src)?;
+			self.main.collect_outputs(plan, &Path::of("src"))?;
 		}
 		//TODO: version, metadata, dependencies, etc.
-		Files::writeString(&r#crate.resolve("Cargo.toml"), &self.cargo());
+		plan.add(&Path::of("Cargo.toml"), &self.cargo())?;
+		return plan.build();
 	}
 
 	pub fn cargo(&self) -> java::lang::String {

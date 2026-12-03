@@ -87,17 +87,16 @@ public final class RustJar {
 		main.analyzeTypes(transpiler);
 	}
 
-	public void generate(Path path) throws IOException {
-		Path crate = path.resolve(name);
-		Path src = crate.resolve("src");
-		Files.createDirectories(src);
+	public CrateOutputPlan outputPlan() {
+		CrateOutputPlan.Builder plan = new CrateOutputPlan.Builder();
 		if (!lib.isEmpty())
-			lib.generate(src);
+			lib.collectOutputs(plan, Path.of("src"));
 		if (!main.isEmpty())
-			main.generate(src);
+			main.collectOutputs(plan, Path.of("src"));
 
 		//TODO: version, metadata, dependencies, etc.
-		Files.writeString(crate.resolve("Cargo.toml"), cargo());
+		plan.add(Path.of("Cargo.toml"), cargo());
+		return plan.build();
 	}
 
 	public String cargo() {

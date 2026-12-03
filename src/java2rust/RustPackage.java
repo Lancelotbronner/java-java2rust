@@ -14,8 +14,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 import java.util.stream.Stream;
@@ -305,7 +303,7 @@ public final class RustPackage extends RustItem {
 		return sb.toString();
 	}
 
-	public void generate(Path parent) {
+	void collectOutputs(CrateOutputPlan.Builder plan, Path parent) {
 		Path dir;
 		Path file;
 
@@ -320,14 +318,9 @@ public final class RustPackage extends RustItem {
 			file = dir.resolve("mod.rs");
 		}
 
-		try {
-			Files.createDirectories(dir);
-			Files.writeString(file, toString());
-		} catch (IOException e) {
-			crate.diagnostics.errorEveryTime(e.getLocalizedMessage());
-		}
+		plan.add(file, toString());
 
 		for (RustPackage mod : subpackages)
-			mod.generate(dir);
+			mod.collectOutputs(plan, dir);
 	}
 }

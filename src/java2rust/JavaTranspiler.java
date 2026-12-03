@@ -252,10 +252,20 @@ public final class JavaTranspiler {
 	}
 
 	public void generate(Path output) throws IOException {
+		Map<Path, String> files = new LinkedHashMap<>();
 		for (RustJar jar : crates) {
 			// D-PATH: a printed type path is rooted at `crate` only for its own crate.
 			registry.printing = jar.name;
-			jar.generate(output);
+			for (Map.Entry<Path, String> file : jar.outputPlan().files().entrySet()) {
+				Path destination = Path.of(jar.name).resolve(file.getKey()).normalize();
+				if (files.putIfAbsent(destination, file.getValue()) != null)
+					throw new IllegalStateException("Output path collision: " + destination);
+			}
+		}
+		for (Map.Entry<Path, String> file : files.entrySet()) {
+			Path destination = output.resolve(file.getKey());
+			Files.createDirectories(destination.getParent());
+			Files.writeString(destination, file.getValue());
 		}
 		writeDiagnostics(output);
 	}

@@ -11,8 +11,6 @@ use javaparser_core::com::github::javaparser::resolution::declarations::resolved
 use commons_lang3::org::apache::commons::lang3::string_utils::StringUtils;
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 // use org::jspecify::annotations::Nullable;  // no such package in this run
-use java::io::IOException;
-use java::nio::file::Files;
 use java::nio::file::Path;
 use java::util;
 use java::util::stream::Stream;
@@ -57,7 +55,7 @@ pub trait RustPackage: crate::java2rust::rust_item::RustItem {
 	fn enumeration(&self, java: &javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, semicolon: bool) -> crate::java2rust::rust_item::RustItem;
 	/// /// Declares and returns a new use.
 	fn r#use(&self, java: &javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> crate::java2rust::rust_import::RustImport;
-	fn generate(&self, parent: &java::nio::file::Path) /* thrown(java.lang.IllegalStateException) */;
+	fn collect_outputs(&self, plan: &crate::java2rust::crate_output_plan::Builder, parent: &java::nio::file::Path) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */;
 }
 
 pub struct RustPackage {
@@ -356,7 +354,7 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 		}else {return self.base.name;
 		}
 	}
-	fn generate(&self, parent: &java::nio::file::Path) /* thrown(java.lang.IllegalStateException) */ {
+	fn collect_outputs(&self, plan: &crate::java2rust::crate_output_plan::Builder, parent: &java::nio::file::Path) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ {
 		let mut dir: Path;
 		let mut file: Path;
 		if self.base.module == null {
@@ -369,25 +367,9 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 			dir = parent.resolve(self.base.name);
 			file = dir.resolve("mod.rs");
 		}
-		let r0 = 'try0: {
-			Files::createDirectories(dir);
-			Files::writeString(file, &match self.to_string() {
-				Err(e) => break 'try0 Err(e),
-				Ok(s) => s,
-			});
-			break 'try0 Ok(());
-		};
-		match r0 {
-			Err(e) if java::lang::instance_of::<IOException>(e) => {
-				self.r#crate.diagnostics.error_every_time(&e.getLocalizedMessage());
-			},
-			Err(_) => (),
-			Ok(_) => (),
-		}
+		plan.add(file, &self.to_string()?)?;
 		for r#mod in self.subpackages {
-			if let Err(e) = r#mod.generate(dir) {
-				return Err(e);
-			};
+			r#mod.collect_outputs(plan, dir)?;
 		}
 	}
 }

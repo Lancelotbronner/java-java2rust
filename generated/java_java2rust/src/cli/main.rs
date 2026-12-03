@@ -22,7 +22,7 @@ impl Main {
 		System::exit(exit_code);
 	}
 
-	fn transpile(&self, output: &java::io::File, sources: &[java::io::File], maven: &[java::lang::String]) /* thrown(java.io.IOException | java.lang.Exception | picocli.CommandLine.ParameterException) */ {
+	fn transpile(&self, output: &java::io::File, sources: &[java::io::File], maven: &[java::lang::String]) /* thrown(java.io.IOException | java.lang.Exception | java.lang.IllegalStateException | picocli.CommandLine.ParameterException) */ {
 		if output == null {
 			return Err(ParameterException::new(CommandLine::new(self), "Missing required parameter: <output>"));
 		}
