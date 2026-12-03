@@ -1,0 +1,56 @@
+use crate::com::github::javaparser::ast::node::Node;
+use crate::com::github::javaparser::printer::source_printer::SourcePrinter;
+use java::util::List;
+use java::util::Objects;
+use java::util::stream::Collectors;
+
+/// A group of elements that could be in any order.
+pub struct CsmMix {
+	elements: java::util::List,
+}
+
+impl CsmMix {
+	pub fn new(elements: &java::util::List) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix {
+		let mut self_ = CsmMix {
+			elements: null,
+		};
+
+		if elements == null {
+			return Err(NullPointerException::new());
+		}
+		if elements.stream().anyMatch(Objects::isNull) {
+			return Err(IllegalArgumentException::new("Null element in the mix"));
+		}
+		self_.elements = elements;
+		self_
+	}
+
+	pub fn get_elements(&self) -> java::util::List {
+		return self.elements;
+	}
+
+	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) {
+		self.elements.forEach(|e| e.pretty_print(node, printer));
+	}
+
+	pub fn equals(&self, o: &java::lang::Object) -> bool {
+		if self == o {
+			return true;
+		}
+		if o == null || self.getClass() != o.getClass() {
+			return false;
+		}
+		let csm_mix: CsmMix = o as CsmMix;
+		return if self.elements != null { self.elements.equals(csm_mix.elements) } else { csm_mix.elements == null };
+	}
+
+	pub fn hash_code(&self) -> i32 {
+		return if self.elements != null { self.elements.hashCode() } else { 0 };
+	}
+
+	pub fn to_string(&self) -> java::lang::String {
+		return self.elements.stream().map(|e| e.toString()).collect(&Collectors::joining(",", "CsmMix[", "]"));
+	}
+}
+
+impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmMix {}
