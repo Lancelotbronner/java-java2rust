@@ -298,23 +298,14 @@ impl JavaTranspiler {
 		if expr == null {
 			return "";
 		}
-		let visitor: RustVisitor = RustVisitor::new(self);
-		visitor.sliceSite = slice_site;
-		expr.accept(visitor, null);
-		return visitor.to_string();
+		return RustExpressionRenderer::new(self).render(expr, slice_site);
 	}
 
 	pub fn describe(&self, stmt: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement, method: &crate::java2rust::function_info::FunctionInfo) -> java::lang::String {
 		if stmt == null {
 			return "";
 		}
-		let visitor: RustVisitor = RustVisitor::new(self);
-		visitor.method = method;
-		if method != null {
-			visitor.item = method.item();
-		}
-		stmt.accept(visitor, null);
-		return visitor.to_string();
+		return RustStatementRenderer::new(self).render(stmt, method);
 	}
 
 	fn add_sub_item(&self, input: &java::io::File, jar: &crate::java2rust::rust_jar::RustJar, parent_module: &crate::java2rust::rust_package::RustPackage) -> bool {

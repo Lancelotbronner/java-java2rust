@@ -299,21 +299,13 @@ public final class JavaTranspiler {
 	public String describe(Expression expr, boolean sliceSite) {
 		if (expr == null)
 			return "";
-		RustVisitor visitor = new RustVisitor(this);
-		visitor.sliceSite = sliceSite;
-		expr.accept(visitor, null);
-		return visitor.toString();
+		return new RustExpressionRenderer(this).render(expr, sliceSite);
 	}
 
 	public String describe(Statement stmt, @Nullable FunctionInfo method) {
 		if (stmt == null)
 			return "";
-		RustVisitor visitor = new RustVisitor(this);
-		visitor.method = method;
-		if (method != null)
-			visitor.item = method.item();
-		stmt.accept(visitor, null);
-		return visitor.toString();
+		return new RustStatementRenderer(this).render(stmt, method);
 	}
 
 	private boolean addSubItem(File input, RustJar jar, RustPackage parentModule) {
