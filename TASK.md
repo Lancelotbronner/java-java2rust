@@ -1,10 +1,10 @@
-I’d organize the larger rewrite around **explicit pipeline data and phase boundaries**. The current code works across several crates, but important state is spread across the mutable AST, registries, visitors, and a shared parser configuration. That makes a change in one phase hard to reason about without tracing the whole pipeline.
+I’d organize the remaining rewrite around **explicit pipeline data and phase boundaries**. Important state is still spread across the mutable AST, registries, and visitors, which makes a change in one phase hard to reason about without tracing the whole pipeline.
 
 ### 1. Give each transpilation run its own context
 
-Move the `CombinedTypeSolver`, parser configuration, diagnostics, registries, and current crate into a `TranspilationContext`. Pass that context to the phases that need it.
+Move the `CombinedTypeSolver`, parser configuration, diagnostics, registries, and current crate into a `TranspilationContext`, and pass that context explicitly to the phases that need it.
 
-Today, `StaticJavaParser` configuration and `NameRegistry.printing` are mutable shared state. A context would make parser setup and crate-relative path decisions explicit, and make it easier to run independent transpilation jobs without state leaking between them.
+`JavaTranspiler` already owns a per-run `ParserConfiguration` (replacing `StaticJavaParser`), so the remaining shared mutable state is `NameRegistry.printing`. Passing the active crate or context explicitly would make crate-relative path decisions clear and allow independent transpilation jobs without state leaking between them.
 
 ### 2. Make phase outputs explicit
 
@@ -14,7 +14,7 @@ Keep preanalysis, call analysis, type analysis, and rendering, but have each pha
 - Analysis produces resolved type, field, method, and call-graph data.
 - Rendering consumes that data and returns Rust source plus diagnostics.
 
-Right now, much of that information is attached to JavaParser nodes through `RustData` keys, while `RustItem` also keeps mutable member lists. That split makes ownership unclear. I’d either make the AST-attached data the single source of truth or introduce a typed analysis model with a clear lifetime. I would avoid keeping both representations in sync.
+Right now, much of that information is attached to JavaParser nodes through `RustData` keys, while `RustItem` also keeps mutable member lists (`fields`, `methods`, `statics`) and `PreanalysisResult` / `AnalysisResult` remain unused. That split makes ownership unclear. I would make the AST-attached data the single source of truth instead of keeping both representations in sync.
 
 > User: The AST-attached data should be the single source of truth.
 
@@ -26,14 +26,10 @@ The visitor could return structured render results such as text plus required im
 
 ### 4. Replace broad exception handling with deliberate failure paths
 
-There are many `catch (Throwable)` blocks that keep conversion going, but also hide programming errors such as `NullPointerException`. I’d define where JavaParser resolution failures are expected, catch those there, and report them through a common result type. Unexpected failures should remain visible with enough source location to debug them.
+Unexpected JVM `Error`s (other than `StackOverflowError`) now surface, and outputs are staged through `Bundle` before writing, but `catch (RuntimeException | StackOverflowError)` blocks still hide programming errors such as `NullPointerException`. I’d define where JavaParser resolution failures are expected, catch only those there, and report them through a common result type so unexpected runtime failures remain visible with source location.
 
-### 5. Centralize naming and path handling
+### 5. Finish centralizing naming and path handling
 
-Type IDs, Java package spellings, sanitized Rust module names, crate roots, and keyword escaping are handled in several places. I’d introduce typed path/name values and one mapping from Java declarations to Rust paths. `NameRegistry`, `RustPackage`, and `RustImport` could then share those rules instead of reconstructing path strings.
+`RustPath` now validates and escapes module/item path segments for `RustPackage` and `RustItem`, while `NameRegistry`, `RustImport`, and `RustVisitor` still build or slice raw path strings in several places. I’d finish migrating those sites onto one shared mapping from Java declarations and packages to `RustPath`.
 
-### 6. Make generation a separate, inspectable step
-
-Have analysis produce a crate output plan—files, contents, and diagnostics—before writing anything. That makes it easier to detect path collisions, compare output across runs, and test rendering without filesystem effects.
-
-I’d sequence this carefully: first establish the current test and generated-output baseline, then extract the run context and path model, then split rendering, and finally change phase data ownership. The seven failures from the full test run should be characterized before using the suite as a regression signal for those changes.
+I’d sequence the remaining work carefully: first characterize the seven failures from the full test run (`EnumTest` and `InnerClassTest`) before using the suite as a regression signal, then extract `TranspilationContext` and finish unifying path construction, then split rendering, and finally remove redundant mutable lists from `RustItem`.

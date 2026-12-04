@@ -60,8 +60,8 @@ public final class JavaTranspiler {
 	public static String transpile(String java, ParserConfiguration.LanguageLevel languageLevel) {
 		JavaTranspiler transpiler = new JavaTranspiler(languageLevel);
 		transpiler.addSourceCode("test.java", java);
-		PreanalysisResult preanalysis = transpiler.preanalyze();
-		transpiler.analyze(preanalysis);
+		transpiler.preanalyze();
+		transpiler.analyze();
 		StringBuilder sb = new StringBuilder();
 		RustJar crate = transpiler.crates.getFirst();
 		transpiler.registry.printing = crate.name;
@@ -79,21 +79,25 @@ public final class JavaTranspiler {
 
 	public void addSourceCode(String filename, String code) {
 		if (crates.isEmpty()) {
-			crates.add(new RustJar("test", "test", Path.of("test"), diagnostics, parserConfiguration));
+			crates.add(new RustJar(
+				"test",
+				"test",
+				Path.of("test"),
+				diagnostics,
+				parserConfiguration));
 		}
 		RustJar jar = crates.getFirst();
 		jar.addSourceCode(Path.of(filename), jar.lib, code);
 	}
 
-	public PreanalysisResult preanalyze() {
+	public void preanalyze() {
 		externalTypeSolver.reload();
 		//TODO: Also build id-to-module cache? for import resolution
 		for (RustJar jar : crates)
 			jar.preanalyze(this);
-		return PreanalysisResult.snapshot(crates, registry.allItems());
 	}
 
-	public AnalysisResult analyze(PreanalysisResult preanalysis) {
+	public void analyze() {
 		composeSupers();
 		// D-MUT: `&mut self` must be settled before any signature is rendered.
 		propagateSelfMut();
@@ -112,11 +116,6 @@ public final class JavaTranspiler {
 			jar.analyzeTypes(this);
 			//TODO: infer dependencies between crates?
 		}
-		return new AnalysisResult(preanalysis, List.copyOf(registry.allMethods()));
-	}
-
-	public AnalysisResult analyze() {
-		return analyze(PreanalysisResult.snapshot(crates, registry.allItems()));
 	}
 
 	/// D7: give every subclass its composed half (`struct A { base: B, … }`,
@@ -257,36 +256,16 @@ public final class JavaTranspiler {
 		return this.crates.size();
 	}
 
-	public void generate(Path output, AnalysisResult analysis) throws IOException {
-		Map<Path, String> files = new LinkedHashMap<>();
-		for (RustJar jar : crates) {
-			// D-PATH: a printed type path is rooted at `crate` only for its own crate.
-			registry.printing = jar.name;
-			for (Map.Entry<Path, String> file : jar.outputPlan().files().entrySet()) {
-				Path destination = Path.of(jar.name).resolve(file.getKey()).normalize();
-				if (files.putIfAbsent(destination, file.getValue()) != null)
-					throw new IllegalStateException("Output path collision: " + destination);
-			}
-		}
-		for (Map.Entry<Path, String> file : files.entrySet()) {
-			Path destination = output.resolve(file.getKey());
-			Files.createDirectories(destination.getParent());
-			Files.writeString(destination, file.getValue());
-		}
-		writeDiagnostics(output);
-	}
-
 	public void generate(Path output) throws IOException {
-		generate(output, new AnalysisResult(
-			PreanalysisResult.snapshot(crates, registry.allItems()),
-			List.copyOf(registry.allMethods())));
-	}
+		Bundle bundle = new Bundle();
 
-	/// Writes the collected diagnostics into `stderr.log`, beside the generated
-	/// crates, so a run's errors can be reviewed after its stderr is gone.
-	public void writeDiagnostics(Path output) throws IOException {
-		Files.createDirectories(output);
-		Files.writeString(output.resolve(Diagnostics.LOG_FILE), diagnostics.log());
+		for (RustJar jar : crates) {
+			registry.printing = jar.name;
+			jar.generate(bundle, Path.of(jar.name));
+		}
+
+		bundle.add(Path.of(Diagnostics.LOG_FILE), diagnostics.log());
+		bundle.write(output);
 	}
 
 	public String describe(Expression expr) {
@@ -299,13 +278,21 @@ public final class JavaTranspiler {
 	public String describe(Expression expr, boolean sliceSite) {
 		if (expr == null)
 			return "";
-		return new RustExpressionRenderer(this).render(expr, sliceSite);
+		RustVisitor visitor = new RustVisitor(this);
+		visitor.sliceSite = sliceSite;
+		expr.accept(visitor, null);
+		return visitor.toString();
 	}
 
 	public String describe(Statement stmt, @Nullable FunctionInfo method) {
 		if (stmt == null)
 			return "";
-		return new RustStatementRenderer(this).render(stmt, method);
+		RustVisitor visitor = new RustVisitor(this);
+		visitor.method = method;
+		if (method != null)
+			visitor.item = method.item();
+		stmt.accept(visitor, null);
+		return visitor.toString();
 	}
 
 	private boolean addSubItem(File input, RustJar jar, RustPackage parentModule) {

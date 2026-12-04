@@ -2,7 +2,7 @@
 
 This document maps the Java language features exercised by the tests, the Java
 release that introduced each feature, and features that remain uncovered. The
-suite has 222 passing tests across 33 test files as of 2026-11-05. The feature
+suite has 222 tests across 33 test files as of 2026-12-03 (215 passing, 7 failing: 4 in `EnumTest`, 3 in `InnerClassTest`). The feature
 map below is the current reference; intermediate run-by-run history is omitted.
 
 ## Test files
@@ -39,6 +39,9 @@ map below is the current reference; intermediate run-by-run history is omitted.
 | `StringTest.java` | 4 | string literal, concat, `String` methods (Java 11), text blocks |
 | `SuperThisTest.java` | 5 | `super.` / `this.` access through the composed base (call, field, dropped type name), `&mut self` through a super call, constructor delegation |
 | `VarTest.java` | 1 | `var` inference |
+| `ConstructorTest.java` | 6 | constructors (`self_` local struct literal, defaulting fields, unit struct, bare `return;`, lambdas, initializers without constructor) |
+| `JdkTypeTest.java` | 2 | JDK types printed as `java` crate paths while primitives keep Rust mapping |
+| `TestParserTest.java` | 2 | snippet extraction and source positions for the `tests` subcommand |
 
 ## Covered features
 
@@ -68,8 +71,8 @@ map below is the current reference; intermediate run-by-run history is omitted.
 | Enum (simple, cases only) | 5 | `EnumTest`: canConvertSimpleEnumToRust | Pass |
 | Enum with constructor / values | 5 | `EnumTest`: canConvertEnumWithValuesToRust | Pass (T10: ctor fields → match accessor in `impl`) |
 | Nested enum inside class | 5 | `EnumTest`: enumDeclarationCreatesNewBlock | Pass (T10) |
-| Enum with methods / abstract enum / `implements` | 5 | `EnumTest`: canConvertEnumWithMethodsToRust, canConvertAbstractEnumImplementsToRust | Pass (both) |
-| Enum `values()` / `valueOf()` | 5 | `EnumTest`: canConvertEnumValuesValueOfToRust | Pass |
+| Enum with methods / `implements` / multiple `implements` | 5 | `EnumTest`: canConvertEnumWithMethodsToRust, canConvertEnumImplementsToRust, canConvertEnumImplementsMultipleToRust | Fail (all 3) |
+| Enum `values()` / `valueOf()` | 5 | `EnumTest`: canConvertEnumValuesValueOfToRust | Fail |
 | Binary operators `+ - * /` | 1.0 | `ExpressionTest`: canConvertBinaryExpressionsToRust | Pass |
 | Comparison operators `== != < > <= >=` | 1.0 | `ExpressionTest`: canConvertComparisonOperatorsToRust | Pass |
 | Logical operators `&& \|\| !` | 1.0 | `ExpressionTest`: canConvertLogicalOperatorsToRust | Pass |
@@ -129,7 +132,7 @@ map below is the current reference; intermediate run-by-run history is omitted.
 | A record's interfaces printed as impl-for blocks (declaration order, bare vs crate-rooted trait naming, a JDK interface by its path) | 16 | `RecordTest`: canPrintRecordImplementsMultipleInterfaces | Pass |
 | Inner / member classes | 1.0 | `InnerClassTest`: canConvertInnerClassesToRust | Pass (T12: member/local classes → top-level `struct` + `impl`, D-T12-1) |
 | Anonymous class expressions | 1.0 | `InnerClassTest`: canConvertAnonymousClassToRust, canConvertAnonClassWithCtorArgsToRust | Pass (both; Object prints as `&java::lang::Object`) |
-| Members of a nested type (`A.B.C.COUNT`, `A.B.E.FIRST`) printed by their registered path | 1.0 | `InnerClassTest`: canPrintNestedTypeMembersByTheirPath | Pass (a static keeps its D-CONST path — `crate::COUNT`; a nested type / variant stops short of the enclosing types — `E::First`) |
+| Members of a nested type (`A.B.C.COUNT`, `A.B.E.FIRST`) printed by their registered path | 1.0 | `InnerClassTest`: canPrintNestedTypeMembersByTheirPath | Fail (a static keeps its D-CONST path — `crate::COUNT`; a nested type / variant stops short of the enclosing types — `E::First`) |
 | `super.` / `this.` qualified member access (→ `self.base.<member>`) | 1.0 | `SuperThisTest`: canConvertSuperThisAccessToRust, canPrintSuperFieldsAndCallsOnTheSameBase, canDropTheTypeNameOfAQualifiedSuperCall | Pass (T9 contradiction resolved by a later re-pin; `super.<member>` lowers to the D7 composed base, `<Type>.super.<member>` keeps that form and drops its type name) |
 | `&mut self` propagated through a call on `super` (D-MUT) | 1.0 | `SuperThisTest`: canMakeAMutatingSuperCallTakeMutSelf | Pass (a super receiver counts as the instance, so the caller and the re-printed superclass method both take `&mut self`) |
 | Constructor-delegation statements (`this(…)` / `super(…)`) | 1.4 | `SuperThisTest`: canPrintConstructorDelegationAsANewCall, `InheritanceTest`: canConvertConstructorDelegationToRust | Pass (both; `this` calls the item struct's `new`, `super` the declared superclass's — a `super()` of a class with no `extends` clause prints nothing) |
@@ -158,7 +161,7 @@ map below is the current reference; intermediate run-by-run history is omitted.
 | `use` lines rooted at the module spelling this run printed (a package path normalized through `moduleName`: `a.barBaz` -> `crate::a::bar_baz`) | 1.0 | `ImportPackageTest`: canCrateNameTypePathsFromAnotherCrate, canEscapeKeywordModuleNames, canPrintAStaticMemberOfAnotherCrateRootedAtThatCrate | Pass |
 | An `import` of a package this run never printed stays a comment; stderr names the missing package | 1.0 | `ImportPackageTest`: canCommentOutAnImportOfACrateThisRunNeverGenerated, canCommentOutAnImportWhosePackageMatchesOnlyShallowly; `DiagnosticsTest`: useOfAPackageThisRunNeverGeneratedIsReported | Pass |
 | Member reached through its declaring type: static field, nested class, enum constant — path printed whole, never spliced behind the scope (a static's path is the one D-CONST declared it at: item path for a `const`, module path for a global) | 1.0 | `ImportPackageTest`: canPrintAStaticMemberThroughItsDeclaringType, canPrintAStaticMemberOfAnotherModuleInTheSameCrate, canPrintAStaticMemberOfAnotherCrateRootedAtThatCrate | Pass |
-| A nested type or enum variant reached where the flattening printed it (`Column.Overflow.WRAP` → `Overflow::Wrap`, `A.E.FIRST` → `E::First`) (D-NEST) | 1.0 | `InnerClassTest`: canReachANestedEnumVariantAtItsOwnEnum, canReachANestedTypeFromAnotherClassAtItsOwnPath | Pass (a `use` line's last segment still spells the variant raw; a JDK nested chain keeps the Java nesting) |
+| A nested type or enum variant reached where the flattening printed it (`Column.Overflow.WRAP` → `Overflow::Wrap`, `A.E.FIRST` → `E::First`) (D-NEST) | 1.0 | `InnerClassTest`: canReachANestedEnumVariantAtItsOwnEnum, canReachANestedTypeFromAnotherClassAtItsOwnPath | Fail (both; a `use` line's last segment still spells the variant raw; a JDK nested chain keeps the Java nesting) |
 | A `use` line names the module this run prints its type in (the per-file module; a nested class after D-T12; a member import hangs below its type; an on-demand package import stays put) | 1.0 | `ImportPackageTest`: canNameAnImportByTheModuleThatPrintsItsType, canFallBackToPackageLevelForAnUnregisteredType | Pass |
 | JDK types as `java` crate paths, primitives still mapped (D-JDK) | 1.0 | `JdkTypeTest`: jdkTypesPrintAsJavaCratePaths, primitivesKeepRustMappingWhileBoxedTypesFollowTheJdkCrate | Pass |
 | Diagnostic persistence (`stderr.log` beside generated crates; one line per message, `MESSAGE_LIMIT` cut) | — | `DiagnosticsTest`: diagnosticsArePersistedWithGeneratedSources, diagnosticsCollapseEachMessageToOneLine, diagnosticsCutMessagesAtTheLimit, diagnosticsCollapseDumpVariants | Pass |
@@ -209,8 +212,8 @@ default `JAVA_25` language level (preview/failed JEPs):
 ## Historical notes
 
 The former failure timeline and documentation-discrepancy ledger were removed.
-They described intermediate test baselines that conflict with the current
-222/222 passing status above. Repository history retains that chronology.
+They described earlier intermediate test baselines rather than the current
+215/222 passing status above. Repository history retains that chronology.
 
 ## Remaining suggested gaps
 

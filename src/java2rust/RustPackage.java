@@ -308,7 +308,7 @@ public final class RustPackage extends RustItem {
 		return sb.toString();
 	}
 
-	void collectOutputs(CrateOutputPlan.Builder plan, Path parent) {
+	void generate(Bundle bundle, Path parent) {
 		Path dir;
 		Path file;
 
@@ -323,9 +323,9 @@ public final class RustPackage extends RustItem {
 			file = dir.resolve("mod.rs");
 		}
 
-		plan.add(file, toString());
+		bundle.add(file, toString());
 
 		for (RustPackage mod : subpackages)
-			mod.collectOutputs(plan, dir);
+			mod.generate(bundle, dir);
 	}
 }

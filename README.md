@@ -28,7 +28,7 @@ JavaParser AST nodes via `DataKey` storage (`RustData`), not a parallel IR
 tree; `NameRegistry` (type id → name/item, method signature → `FunctionInfo`)
 and `TypeMapper` (Java type → printed Rust name) are the shared registries,
 and diagnostics go through a small `Diagnostics` collector — one line per message (deduplicated, cut at `MESSAGE_LIMIT`).
-See `PLAN.md` for the design rationale.
+See [`docs/PLAN.md`](docs/PLAN.md) for the design rationale.
 
 ## Progress
 
@@ -46,8 +46,8 @@ The suite is 33 JUnit test classes (222 tests): `Java2Rust.assertConversion(java
 language construct, plus `TestParserTest` (the `tests` subcommand's snippet extraction) and
 `DiagnosticsTest` (the `stderr.log` written beside the generated crates, and its one-line-per-message,
 node-positioned form whose path is relative to the sources directory or `-sources.jar` it was read from).
-As of 2026-11-05 (`mvn test`): **222 run, 222 pass, 0 fail, 0 errors** — the recorded baseline failure
-set is empty, so a new failure is a regression on sight. The 23 pins that carried it were written before D-JDK
+As of 2026-12-03 (`mvn test`): **222 run, 215 pass, 7 fail, 0 errors** (4 failures in `EnumTest`,
+3 in `InnerClassTest`). The 23 pins that were previously updated were written before D-JDK
 (`185b885`) replaced the JDK aliases with crate paths and before keyword escaping became a raw identifier;
 they are now pinned to the model's output (`java::lang::String`, `&java::lang::Object`, `java::util::…`,
 `r#loop`/`r#in`, `&mut self` for a mutating closure). A JDK type never carries its Java type arguments — the type arguments of a *resolved* type are off

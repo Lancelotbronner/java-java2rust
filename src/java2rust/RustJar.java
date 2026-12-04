@@ -7,7 +7,6 @@ import org.apache.commons.io.FilenameUtils;
 import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -87,19 +86,19 @@ public final class RustJar {
 		main.analyzeTypes(transpiler);
 	}
 
-	public CrateOutputPlan outputPlan() {
-		CrateOutputPlan.Builder plan = new CrateOutputPlan.Builder();
-		if (!lib.isEmpty())
-			lib.collectOutputs(plan, Path.of("src"));
-		if (!main.isEmpty())
-			main.collectOutputs(plan, Path.of("src"));
+	public void generate(Bundle bundle, Path root) {
+		Path src = root.resolve("src");
 
-		//TODO: version, metadata, dependencies, etc.
-		plan.add(Path.of("Cargo.toml"), cargo());
-		return plan.build();
+		if (!lib.isEmpty())
+			lib.generate(bundle, src);
+		if (!main.isEmpty())
+			main.generate(bundle, src);
+
+		bundle.add(root.resolve("Cargo.toml"), cargo());
 	}
 
 	public String cargo() {
+		//TODO: version, metadata, dependencies, etc.
 		return """
 			[package]
 			name = "%s"

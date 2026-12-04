@@ -6,7 +6,7 @@ Deep detail lives in the docs, not here: `docs/PLAN.md` (the 2026-11 AST-attache
 
 ## Build system
 
-Maven (`pom.xml`); dependencies and the non-standard layout mirror `java2rust.iml` (`.idea/libraries/*.xml`). IDEA project JDK is 25 (`maven.compiler.release=25`). Single `src/` folder; tests live in `tests/` (both configured in the pom).
+Maven (`pom.xml`); configures dependencies, JDK 25 (`maven.compiler.release=25`), single `src/` source folder, and `tests/` test folder.
 
 | Maven coordinate | Version |
 |---|---|
@@ -53,15 +53,16 @@ java -cp "target/classes:$(cat /tmp/cp.txt)" cli.Main tests tests/IfElseTest.jav
 mvn -q test
 ```
 
-As of 2026-11-05: **222 run, 222 pass, 0 fail, 0 errors** — the baseline failure set is empty, so a new failure is a regression on sight. Don't "fix" the generator to match a test without checking which side is intended.
+As of 2026-12-03: **222 run, 215 pass, 7 fail, 0 errors** (4 failures in `EnumTest`, 3 in `InnerClassTest`). Don't "fix" the generator to match a test without checking which side is intended.
 
 ## Architecture
 
-Pipeline: `JavaTranspiler` drives `preanalyze()` → `analyze()` → `generate()` over one `RustJar` per crate. `preanalyze()` ends with `composeSupers()` (every subclass gets its composed `base` half once all crates are registered); `analyze()` opens with `propagateSelfMut()` (settles `&mut self` over the per-function call graph).
+Pipeline: `JavaTranspiler` drives `preanalyze()` → `analyze()` → `generate()` over one `RustJar` per crate. `analyze()` opens with `composeSupers()` (every subclass gets its composed `base` half once all crates are registered) and `propagateSelfMut()` (settles `&mut self` over the per-function call graph), then runs `analyzeMembers()` and `analyzeTypes()` per crate.
 
 - `src/cli/Main.java` — picocli entry point; `transpile` writes crates, `tests` validates snippets.
 - `src/cli/TestParser.java` — parses test sources, pairs each `assertConversion` call with its snippets (file, call line, suite, method, ordinal; each snippet carries its own literal's line/column and `[start, end)` offsets, so a pin can be rewritten in place).
-- `src/java2rust/JavaTranspiler.java` — the driver: the `crates` list, the `CombinedTypeSolver` (Reflection + `TranspilerTypeSolver` + per-jar solvers), and the shared registries — `NameRegistry` (type id → Rust name/`RustItem`; qualified signature → `FunctionInfo`; `allItems()` is how whole-graph passes see the type tree; `printing` = the crate being analyzed, which decides a registered path's `crate::` vs `<crate>::` root), `TypeMapper` (Java type → printed Rust name) and `Diagnostics` (stderr: one line per diagnostic, deduplicated, capped at `MESSAGE_LIMIT`). The only `RustVisitor` entry points are `describe(Expression)` and `describe(Statement, FunctionInfo)`.
+- `src/java2rust/JavaTranspiler.java` — the driver: the `crates` list, per-run `ParserConfiguration`, the `CombinedTypeSolver` (Reflection + `TranspilerTypeSolver` + per-jar solvers), and the shared registries — `NameRegistry` (type id → Rust name/`RustItem`; qualified signature → `FunctionInfo`; `allItems()` is how whole-graph passes see the type tree; `printing` = the crate being analyzed, which decides a registered path's `crate::` vs `<crate>::` root), `TypeMapper` (Java type → printed Rust name) and `Diagnostics` (stderr: one line per diagnostic, deduplicated, capped at `MESSAGE_LIMIT`). `generate(Path)` stages crate outputs and `stderr.log` in `Bundle` (`src/java2rust/Bundle.java`) before writing. The `RustVisitor` entry points are `describe(Expression)` / `describe(Expression, boolean)` and `describe(Statement, FunctionInfo)`.
+- `src/java2rust/RustPath.java` — validated, keyword-escaped Rust path builder used by `RustPackage` and `RustItem`.
 - `src/java2rust/JavaPreanalyzer.java` — walks each `CompilationUnit`, builds the module tree (`RustJar` → `RustPackage` → `RustUnit` → `RustItem`) and registers every name with the `NameRegistry`.
 - `src/java2rust/RustVisitor.java` — the heart of the transpiler; converts AST statements/expressions/types/comments into printed Rust. Declaration-level visits were removed in the 2026-11 sweep.
 - IR classes — no shadow tree; computed info lives on the Java AST nodes via `RustData` `DataKey`s (`TypeInfo` on `TypeDeclaration`; `FunctionInfo` + `MethodInfo`/`ConstructorInfo`/`InitInfo`/`AnnotationMemberInfo` on their declaration nodes; `FieldInfo`/`StaticInfo` — plus their `BaseFieldInfo`/`ComponentFieldInfo` stand-ins — on `VariableDeclarator`). `RustRender` renders.
