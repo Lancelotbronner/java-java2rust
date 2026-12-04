@@ -2,10 +2,7 @@ import org.junit.jupiter.api.Test;
 
 public class SuperThisTest {
 
-	// D24 (re-pinned after the D7 rollback): the subclass composes its superclass as
-	// `base: crate::B` and `super.m()` lowers to a call on that field, so the superclass's
-	// own implementation is selected rather than the subclass's override (see the D7 notes in
-	// AGENTS.md). Hierarchy traits + impl-for blocks are emitted (D-T9-1/2/3).
+	// A subclass stores its superclass in `base`; `super` member access resolves through that field.
 	@Test
 	public void canConvertSuperThisAccessToRust() {
 		Java2Rust.assertConversion(

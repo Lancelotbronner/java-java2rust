@@ -89,8 +89,7 @@ public class ClassTest {
 		Java2Rust.assertConversion(java2, expected2);
 	}
 
-	// D9: static methods take no self (old pin had `&self`; the re-pinned
-	// canConvertClassWithStaticMethods / EnumTest both omit self)
+	// Instance methods take `&self`; static methods have no receiver.
 	@Test
 	public void putSelfAsParam() {
 		String java = """

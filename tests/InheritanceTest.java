@@ -239,9 +239,8 @@ public class InheritanceTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// Rollback of D7: the subclass struct holds its superclass as `base`; a field of
-	// the superclass is read and written through `self.base.`, and that write is what
-	// makes `write` take `&mut self`.
+	// Inherited fields are accessed through the composed `base` field; writes to them
+	// require mutable access to the subclass instance.
 	@Test
 	public void canConvertInheritedFieldAccessToRust() {
 		String java = """

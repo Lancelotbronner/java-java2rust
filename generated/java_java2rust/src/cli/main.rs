@@ -22,7 +22,7 @@ impl Main {
 		System::exit(exit_code);
 	}
 
-	fn transpile(&self, output: &java::io::File, sources: &[java::io::File], maven: &[java::lang::String]) /* thrown(java.io.IOException | java.lang.Exception | java.lang.IllegalStateException | picocli.CommandLine.ParameterException) */ {
+	fn transpile(&self, output: &java::io::File, sources: &[java::io::File], maven: &[java::lang::String]) /* thrown(java.io.IOException | java.lang.Exception | java.lang.IllegalArgumentException | java.lang.IllegalStateException | picocli.CommandLine.ParameterException) */ {
 		if output == null {
 			return Err(ParameterException::new(CommandLine::new(self), "Missing required parameter: <output>"));
 		}
@@ -68,15 +68,15 @@ impl Main {
 			transpiler.add_source_directory(source);
 		}
 		System::out.printf("==> Processing %s crates...\n", &transpiler.crates.size());
-		let preanalysis = transpiler.preanalyze();
+		transpiler.preanalyze();
 		System::out.printf("==> Analyzing %s crates...\n", &transpiler.number_of_tasks_to_analyze());
-		let analysis = transpiler.analyze(preanalysis);
+		transpiler.analyze();
 		System::out.printf("==> Generating %s crates...\n", &transpiler.crates.size());
 		for jar in transpiler.crates {
 			System::out.printf("\t%s\n", jar.name);
 		}
 		let r2 = 'try2: {
-			if let Err(e) = transpiler.generate(&output.toPath(), analysis) {
+			if let Err(e) = transpiler.generate(&output.toPath()) {
 				return Err(e);
 			};
 			break 'try2 Ok(());

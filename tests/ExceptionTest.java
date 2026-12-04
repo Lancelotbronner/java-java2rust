@@ -40,10 +40,8 @@ public class ExceptionTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// The Rust `match` arm is what binds the exception, so the arm must use the
-	// Java catch parameter's own name: it used to hardcode `e`, leaving every body
-	// that names its parameter differently referring to a variable the generated code
-	// never declares.
+	// The `match` arm binds the exception, so it uses the Java catch parameter's
+	// name and the body refers to that same binding.
 	@Test
 	public void canConvertCatchParameterNameToRust() {
 		String java = """
@@ -434,11 +432,8 @@ public class ExceptionTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// D-DET: an overloaded call the solver cannot break apart - a `null` argument fits both
-	// `pick(String)` and `pick(Object)` - takes its error propagation from what this run
-	// registered under that name and arity, not from whichever candidate javaparser's
-	// identity-hash-ordered walk reached first. Both candidates throw, so the call propagates
-	// and the site prints the same way in every launch.
+	// D-DET: propagation is decided from the candidates this run registered. Since both
+	// overloads declare exceptions, this call propagates.
 	@Test
 	public void canConvertAmbiguousCallToRustWhenEveryOverloadThrows() {
 		String java = """
@@ -478,10 +473,8 @@ public class ExceptionTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// The other half of the same decision: a call is a sure `?` only when every method it
-	// could mean propagates. Here `pick(Object)` propagates nothing, so the ambiguous call
-	// prints bare rather than borrowing the one throwing overload javaparser happens to try
-	// first (which is what used to move the `?` between launches).
+	// A call gets `?` only when every candidate propagates. Since `pick(Object)` does not,
+	// this ambiguous call prints bare.
 	@Test
 	public void canConvertAmbiguousCallToRustWhenAnOverloadDoesNotThrow() {
 		String java = """
@@ -565,11 +558,7 @@ public class ExceptionTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// The other half of the drift: `FunctionInfo.thrown` hashes by identity, so a
-	// constructor's `throws` list used to join in whatever order that launch produced -
-	// the `/* thrown(A | B) */` comments of two `fn new` lines in the corpus reversed
-	// between launches. `ConstructorInfo.render` sorts it, as `MethodInfo.render` already did;
-	// the source order (`IllegalStateException` first) is deliberately not the sorted one.
+	// Constructor `throws` types are rendered in sorted order, independent of source order.
 	@Test
 	public void canConvertConstructorThrowsListToRustInSortedOrder() {
 		String java = """

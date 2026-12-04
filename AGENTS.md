@@ -1,8 +1,8 @@
 # java2rust
 
-A Java → Rust nightly transpiler, written in Java. It uses JavaParser (3.28.2) with its symbol solver to convert Java sources — files, directories, or Maven sources jars — into compilable Rust crates. This fork was rewritten from scratch (the original forked code only serves as a feature reminder, it isn't called).
+A Java → Rust nightly transpiler, written in Java. It uses JavaParser (3.28.2) with its symbol solver to convert Java sources — files, directories, or Maven sources jars — into compilable Rust crates.
 
-Deep detail lives in the docs, not here: `docs/PLAN.md` (the 2026-11 AST-attached, DataKey re-architecture), `tests/Coverage.md` (the kept-current map of which constructs are exercised, passing, failing), `docs/STDERR.md` (where the diagnostics come from and their families), `docs/NEXT.md` (open findings and the next-step queue).
+Deep detail lives in the docs, not here: `docs/PLAN.md` (AST-attached `DataKey` design rationale), `tests/Coverage.md` (the kept-current map of which constructs are exercised, passing, failing), `docs/STDERR.md` (where the diagnostics come from and their families), `docs/NEXT.md` (open findings and the next-step queue).
 
 ## Build system
 
@@ -53,7 +53,7 @@ java -cp "target/classes:$(cat /tmp/cp.txt)" cli.Main tests tests/IfElseTest.jav
 mvn -q test
 ```
 
-As of 2026-12-03: **222 run, 215 pass, 7 fail, 0 errors** (4 failures in `EnumTest`, 3 in `InnerClassTest`). Don't "fix" the generator to match a test without checking which side is intended.
+Don't "fix" the generator to match a test without checking which side is intended.
 
 ## Architecture
 
@@ -64,7 +64,7 @@ Pipeline: `JavaTranspiler` drives `preanalyze()` → `analyze()` → `generate()
 - `src/java2rust/JavaTranspiler.java` — the driver: the `crates` list, per-run `ParserConfiguration`, the `CombinedTypeSolver` (Reflection + `TranspilerTypeSolver` + per-jar solvers), and the shared registries — `NameRegistry` (type id → Rust name/`RustItem`; qualified signature → `FunctionInfo`; `allItems()` is how whole-graph passes see the type tree; `printing` = the crate being analyzed, which decides a registered path's `crate::` vs `<crate>::` root), `TypeMapper` (Java type → printed Rust name) and `Diagnostics` (stderr: one line per diagnostic, deduplicated, capped at `MESSAGE_LIMIT`). `generate(Path)` stages crate outputs and `stderr.log` in `Bundle` (`src/java2rust/Bundle.java`) before writing. The `RustVisitor` entry points are `describe(Expression)` / `describe(Expression, boolean)` and `describe(Statement, FunctionInfo)`.
 - `src/java2rust/RustPath.java` — validated, keyword-escaped Rust path builder used by `RustPackage` and `RustItem`.
 - `src/java2rust/JavaPreanalyzer.java` — walks each `CompilationUnit`, builds the module tree (`RustJar` → `RustPackage` → `RustUnit` → `RustItem`) and registers every name with the `NameRegistry`.
-- `src/java2rust/RustVisitor.java` — the heart of the transpiler; converts AST statements/expressions/types/comments into printed Rust. Declaration-level visits were removed in the 2026-11 sweep.
+- `src/java2rust/RustVisitor.java` — the heart of the transpiler; converts AST statements/expressions/types/comments into printed Rust. Declarations are rendered by `RustRender`.
 - IR classes — no shadow tree; computed info lives on the Java AST nodes via `RustData` `DataKey`s (`TypeInfo` on `TypeDeclaration`; `FunctionInfo` + `MethodInfo`/`ConstructorInfo`/`InitInfo`/`AnnotationMemberInfo` on their declaration nodes; `FieldInfo`/`StaticInfo` — plus their `BaseFieldInfo`/`ComponentFieldInfo` stand-ins — on `VariableDeclarator`). `RustRender` renders.
 - `src/java2rust/RustCalls.java` — the per-function call graph: thrown exceptions plus `selfCalls` (calls made on the enclosing instance), which `propagateSelfMut` propagates to callers.
 - `src/java2rust/TranspilerTypeSolver.java` — feedback loop: resolves already-transpiled types back into the symbol solver so later analysis sees the Rust names.
@@ -76,7 +76,7 @@ Pipeline: `JavaTranspiler` drives `preanalyze()` → `analyze()` → `generate()
 - Primitives map directly: `byte`→`i8`, `short`→`i16`, `char`→`u16`, `int`→`i32`, `long`→`i64`, `boolean`→`bool`, `float`→`f32`, `double`→`f64`; `T[]`→`&[T]`; `void`→`()`.
 - The JDK is never transpiled (D-JDK): a `java` crate mirroring it is assumed, so a JDK binary name is already the path into that crate (`List` → `java::util::List`, `String` → `&java::lang::String` as a parameter). JDK types never carry Java type arguments — in a declared position (`l: java::util::List`) and in source syntax alike (`let l: List = ArrayList::new();`).
 - Arrays print their value, not the head: `new int[]{1, 2}` → `[1, 2]` (an initializer carries the size; a local declaration prints the head), `new int[2][3]` → `[[0; 3]; 2]`. An array **value** carries a `&` on the level whose bracket prints at a slice site (`return &[1, 2];`); a local declaration or `for` iterable stays bare.
-- Java `+` string concatenation prints as plain `+` — the `java` crate is assumed to declare the matching `Add` operators for `String` (`format!` was tried and rolled back).
+- Java `+` string concatenation prints as plain `+` — the `java` crate is assumed to declare the matching `Add` operators for `String`.
 - `instanceof` and `.class` print as assumed-crate calls: `x instanceof T` → `java::lang::instance_of::<T>(x)`; `X.class` → `java::lang::class_of::<T>()`. A pattern binding (`o instanceof String s`) prints the type-only test.
 - A `catch` clause prints as a guarded `match` arm — `Err(<name>) if java::lang::instance_of::<T>(<name>) => { … }` — one call per multi-catch alternative joined by `||`, because Rust cannot filter an arm by type. try-with-resources emits scoped `let`s in a block.
 - Constructors build their value as a **local**, never through `self`: `fn new(…) -> <Class> { let mut self_ = <Class> { field: value, … }; … self_ }` — every field gets one entry in that literal (its initializer or Java's zero), because Rust has no `self` before the value exists and a struct field cannot carry a default. `this(args)`/`super(args)` delegation prints a call of the class's `new`; a `super()` of a class with no `extends` clause prints nothing.

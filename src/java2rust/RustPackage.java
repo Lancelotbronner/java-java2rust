@@ -36,8 +36,7 @@ public final class RustPackage extends RustItem {
 		List<String> trunk = ancestorsWithoutTop().map(RustPackage::use).toList().reversed();
 		id = StringUtils.join(trunk, ".");
 		// D-PATH: a printed module path is crate-rooted: `ancestors()` keeps the crate
-		// package, whose {@link RustPackage#use} is `crate`, so a nested package no longer
-		// drops the crate segment (see {@link NameRegistry.nameOf}).
+		// package, whose {@link RustPackage#use} is `crate` (see {@link NameRegistry.nameOf}).
 		// A module name may collide with a Rust keyword (`type` is a legal Java
 		// identifier): the printed segments are escaped as `r#type` — `id` and the file on
 		// disk keep the bare name, since `mod r#type;` reads `type.rs`. The `crate` root

@@ -291,11 +291,8 @@ public class DiagnosticsTest {
 		assertEquals(1, (int) generated, "expected the unit to be generated: " + log);
 	}
 
-	// Both phases resolve every call; only the printer reports one the solver cannot resolve
-	// (D-DET): mid-preanalysis this run's own members are still being registered, so a call of a
-	// member declared below its caller cannot be judged there, and javaparser's own answer for
-	// an overloaded call walks identity hashes and moves between launches. `error` still
-	// deduplicates by its printed form, so an unresolvable call keeps one line in the log.
+	// The printer checks unresolvable calls against the registered candidates and reports
+	// one positioned resolution diagnostic.
 	@Test
 	public void anUnresolvableCallIsReportedOnce() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("call_src");
@@ -438,9 +435,7 @@ public class DiagnosticsTest {
 			"expected javaparser's text not to reach the crate: " + printed);
 	}
 
-	// A record is the one declaration kind the preanalyze pass did not register: its own
-	// struct rendered while every field, parameter and return of its type printed the
-	// unknown-type placeholder and stderr called the name an "Unknown identifier".
+	// A record type used in another declaration's signature resolves to its registered path.
 	@Test
 	public void aRecordTypeInASignaturePrintsItsRegisteredPath() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("record_src");
@@ -460,10 +455,8 @@ public class DiagnosticsTest {
 			"expected no unknown-type placeholder in " + printed);
 	}
 
-	// A record may not declare a non-static field (javac 25: "field declaration must be static"),
-	// so javaparser's parse of this file is unsuccessful — and javaparser puts the configured symbol
-	// solver into a CompilationUnit only for a successful parse, so the whole file used to lose resolution
-	// and the run aborted in TranspilerTypeSolver.reload with "Symbol resolution not configured".
+	// An invalid non-static record field produces a parse problem, but the unit retains its
+	// symbol solver so the record type and body field can still resolve during transpilation.
 	@Test
 	public void aParseProblemIsReportedAndTheUnitStillTranspiles() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("parse_src");
@@ -487,11 +480,8 @@ public class DiagnosticsTest {
 			"expected the record's body field in " + printed);
 	}
 
-	// D-DET: an ambiguous call this run can name is no longer a diagnostic. javaparser's
-	// most-applicable pass walks `pick(String)` and `pick(Object)` in identity-hash order,
-	// so one launch refused `pick(null)` and the next resolved it - and the refused half printed
-	// a line into the tracked `stderr.log`. The enclosing type declares both members, so this
-	// run decides the call itself and says nothing about it.
+	// D-DET: both overloads are registered on the enclosing type, so this run can name
+	// the call and does not report it as an unresolved resolution failure.
 	@Test
 	public void anAmbiguousCallThisRunCanNameReportsNothing() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("ambiguous_src");
@@ -512,10 +502,8 @@ public class DiagnosticsTest {
 			"expected no diagnostic for a call this run can name");
 	}
 
-	// A call this run cannot name - no member of that name in the enclosing type or its
-	// supertypes - still gets exactly one line, now from the printer alone (the preanalyze
-	// report was the launch-dependent half of that pair). The wording and the node's position
-	// are unchanged, so the corpus's `Cannot resolve this call of` family stays countable.
+	// A call with no registered candidate is reported once at the printing site, with
+	// its fallback output and source position retained.
 	@Test
 	public void anUnnameableCallIsStillReportedOnce() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("unnameable_src");

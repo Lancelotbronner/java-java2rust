@@ -30,10 +30,9 @@ impl Diagnostics {
 
 	pub const MESSAGE_LIMIT: i32 = 400;
 
-	/// /// Why a resolution attempt failed, named by kind. javaparser's own text puts
-	/// /// the decisive symbol at the end of the expression it failed in — where
-	/// /// {@link MESSAGE_LIMIT} cuts it off — embeds whole node dumps nobody reads, and
-	/// /// is empty for some failures, which used to print as "null".
+	/// /// Why a resolution attempt failed, named by kind. javaparser's own text can put
+	/// /// the decisive symbol past {@link MESSAGE_LIMIT}, embed whole node dumps, or be
+	/// /// empty, so the failure kind and useful symbol are reported separately.
 	pub fn reason(e: &java::lang::Throwable) -> java::lang::String {
 		if java::lang::instance_of::<StackOverflowError>(e) {
 			return "the resolution recursed until the stack ran out: a type that ends up referring to itself";
@@ -114,7 +113,7 @@ impl Diagnostics {
 
 	/// /// Where a node is, as `<file>:<line>:<col> in <Type>#<member>`; empty when
 	/// /// neither the file nor the node's range is known, which leaves the message
-	/// /// with its old, construct-only shape.
+	/// /// unpositioned.
 	fn locate(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::lang::String {
 		if node == null {
 			return "";

@@ -1,6 +1,6 @@
 # Next Tasks
 
-Open findings and follow-up edges after the completed 2026-11 migrations (AST-attached `RustData`, D-DET, D-STATIC, D-NEST, D-REC, D-ANN, D-PARSE, D-MSG). See [`../TASK.md`](../TASK.md) for the structural refactor queue and [`STDERR.md`](STDERR.md) for corpus diagnostic families.
+Open findings and follow-up edges across the pipeline, Rust lowering, and diagnostics. See [`TASK.md`](TASK.md) for architectural proposals and [`STDERR.md`](STDERR.md) for diagnostic families.
 
 ## CLI & Phase-Order Findings
 

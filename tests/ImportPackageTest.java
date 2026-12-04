@@ -66,13 +66,8 @@ public class ImportPackageTest {
 				}""");
 	}
 
-	// An import of a package this run never generated — here commons_lang3-style `org.jspecify`,
-	// which the `--maven` list registers as neither sources nor a crate — used to print a live
-	// `use` of a module that does not exist on disk. {@link JavaTranspiler.locate} walks up the
-	// qualifier chain, so on disk the import matches commons_lang3's `org` and prints
-	// `use crate::org::jspecify::annotations::NonNull;` (the corpus has 25 such lines in
-	// `rust_package.rs` and friends); the disk-driven test in {@link DiagnosticsTest} pins that
-	// shape, while from a string source nothing matches at all and it prints unrooted.
+	// An import whose package is not present in the parsed sources stays commented out.
+	// Its printed path reflects the source root when the imported package is known.
 	@Test
 	public void canCommentOutAnImportWhosePackageMatchesOnlyShallowly() {
 		Java2Rust.assertConversion(
@@ -174,9 +169,7 @@ public class ImportPackageTest {
 		transpiler.generate(output);
 	}
 
-	// D-PATH: a printed type path is crate-rooted — `crate::` followed by the module
-	// path from the crate root — so a nested Java package cannot drop the crate segment
-	// (it used to print `org::apache::commons::lang3::…`, which resolves nowhere).
+	// D-PATH: an in-crate type path starts at `crate::`, followed by its module path.
 	@Test
 	public void canCrateRootTypePathsWithinACrate() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("path_src");
@@ -311,8 +304,7 @@ public class ImportPackageTest {
 				""".trim(), Files.readString(output.resolve("static_src/src/com/app/a.rs")).trim());
 	}
 
-	// D-PATH from another crate: that member path is rooted at the declaring crate’s name,
-	// not at `crate` — the root a static’s registered name used to keep.
+	// D-PATH from another crate: member paths start at the declaring crate's name, not `crate`.
 	// D-CONST decides how far the path goes: `COUNT` is a compile-time constant, so it is a `const`
 	// inside the item's `impl` block and keeps the type segment, while `SHARED` and `NAME` are
 	// printed as module-level `static`s beside the item - their member path ends at the module.
@@ -421,16 +413,13 @@ public class ImportPackageTest {
 					pub fn z(&self, m: &crate::com::app::command_line::Model, s: &crate::com::app::command_line::Spec, t: &crate::com::app::nested::thing::Thing) {}
 				}
 				""".trim(), Files.readString(output.resolve("home_src/src/com/app/a.rs")).trim());
-		// The nested imports used to be commented out with `no package
-		// com.app.command_line.model in this run`.
+		// The generated package and flattened nested types resolve without missing-package diagnostics.
 		String log = Files.readString(output.resolve(Diagnostics.LOG_FILE));
 		assertFalse(log.contains("no package"), "expected no missing-package report: " + log);
 	}
 
-	// Nothing of that name is registered when the run never parsed the type, so the import
-	// keeps its own segments, D-PATH rooted at the package that is on disk — the shape before
-	// the type lookup. It still names a module that declares no type: that gap is a type this
-	// run does not have, which {@link NameRegistry} cannot invent.
+	// With no registered type, the import falls back to its package path. The path may still
+	// name a type missing from this run, which {@link NameRegistry} cannot invent.
 	@Test
 	public void canFallBackToPackageLevelForAnUnregisteredType() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("fallback_src");

@@ -2,8 +2,7 @@
 
 This document maps the Java language features exercised by the tests, the Java
 release that introduced each feature, and features that remain uncovered. The
-suite has 222 tests across 33 test files as of 2026-12-03 (215 passing, 7 failing: 4 in `EnumTest`, 3 in `InnerClassTest`). The feature
-map below is the current reference; intermediate run-by-run history is omitted.
+feature map below is the current reference.
 
 ## Test files
 
@@ -60,7 +59,7 @@ map below is the current reference; intermediate run-by-run history is omitted.
 | `do-while` | 1.0 | `ForTest`: canConvertDoWhileToRust | Pass |
 | Labeled `break` / `continue` | 1.0 | `ForTest`: canConvertBreakWithLabelToRust, canConvertContinueToRust | Pass |
 | Switch **statement** (label + fallthrough, blocks) | 1.0 | `SwitchTest`: canConvertSwitchToMatch, canConvertSwitchWithBlocks | Pass (both) |
-| Switch **expression** (arrow) | 14 | `SwitchTest`: canConvertSwitchExpressionToMatch | Pass (D8 tail form; the `WithDefault`/`NoDefault` sibling pins still fail on an arm-indentation conflict, see T5 note below) |
+| Switch **expression** (arrow) | 14 | `SwitchTest`: canConvertSwitchExpressionToMatch | Pass (tail-position `match` form) |
 | Switch on `String` | 7 | `SwitchTest`: canConvertSwitchOnStringToRust | Pass |
 | `yield` in switch expressions | 13 | `SwitchTest`: canConvertYieldToRust | Pass (the nightly `gen fn` form is as intended) |
 | Array declaration / access | 1.0 | `ArrayTest`: canConvertArrayAccessToRust, canConvertArrayDeclaration | Pass |
@@ -69,14 +68,14 @@ map below is the current reference; intermediate run-by-run history is omitted.
 | Array creation (`new T[]{…}`, `new T[n][m]`, in a field/static/local) | 1.0 | `ArrayTest`: canConvertArrayCreationInExpressionPosition, canConvertArrayCreationInFieldAndStatic, canConvertArrayCreationLocalDeclaration | Pass (only a local also prints its `: <ty> = ` head; elsewhere the value is the whole print) |
 | Array value at a slice site (argument, `return`, static, field assignment, literal entry) | 1.0 | `ArrayTest`: canConvertArrayValuesAtSliceSites, canConvertArrayFieldIntoTheConstructorLiteral, cannotConvertAnArrayVariableAtASliceSite | Pass (the value takes one `&` per level; a **named** variable at a `&[T]` parameter still needs `&a`, pinned as the gap) |
 | Enum (simple, cases only) | 5 | `EnumTest`: canConvertSimpleEnumToRust | Pass |
-| Enum with constructor / values | 5 | `EnumTest`: canConvertEnumWithValuesToRust | Pass (T10: ctor fields → match accessor in `impl`) |
-| Nested enum inside class | 5 | `EnumTest`: enumDeclarationCreatesNewBlock | Pass (T10) |
+| Enum with constructor / values | 5 | `EnumTest`: canConvertEnumWithValuesToRust | Pass (constructor fields are exposed through match accessors) |
+| Nested enum inside class | 5 | `EnumTest`: enumDeclarationCreatesNewBlock | Pass |
 | Enum with methods / `implements` / multiple `implements` | 5 | `EnumTest`: canConvertEnumWithMethodsToRust, canConvertEnumImplementsToRust, canConvertEnumImplementsMultipleToRust | Fail (all 3) |
 | Enum `values()` / `valueOf()` | 5 | `EnumTest`: canConvertEnumValuesValueOfToRust | Fail |
 | Binary operators `+ - * /` | 1.0 | `ExpressionTest`: canConvertBinaryExpressionsToRust | Pass |
 | Comparison operators `== != < > <= >=` | 1.0 | `ExpressionTest`: canConvertComparisonOperatorsToRust | Pass |
 | Logical operators `&& \|\| !` | 1.0 | `ExpressionTest`: canConvertLogicalOperatorsToRust | Pass |
-| String concatenation `+` (kept as `+`; D10 rolled back) | 1.0 | `ExpressionTest`: canConvertStringConcatenationToRust, `StringTest`: canConvertStringConcatenationToRust | Pass (both; D10 stays rolled back, `+` stays `+`) |
+| String concatenation `+` | 1.0 | `ExpressionTest`: canConvertStringConcatenationToRust, `StringTest`: canConvertStringConcatenationToRust | Pass (both) |
 | Unary `++` / `--` | 1.0 | `ExpressionTest`: canConvertUnaryOperatorsToRust | Pass |
 | Increment/decrement whose value is read (`while (i-- > 0)`, `f(i++)`, `arr[i++] = x`) | 1.0 | `ExpressionTest`: postfixDecrementInAConditionYieldsTheOldValue, anIncrementUsedAsAnArgumentKeepsJavaValueSemantics, aStandaloneIncrementStillPrintsAnAssignment | Pass |
 | Compound assignment `+= -=` | 1.0 | `ExpressionTest`: canConvertAssignmentOperatorsToRust | Pass |
@@ -86,7 +85,7 @@ map below is the current reference; intermediate run-by-run history is omitted.
 | Class literal `X.class` (reference, primitive, array) | 2.0 | `LiteralTest`: canConvertClassLiterals, canConvertPrimitiveAndArrayClassLiterals | Pass (`java::lang::class_of::<T>()` into the assumed `java` crate; the type argument stays D1-bare, a primitive keeps its alias, an array keeps the `[T; _]` fragment) |
 | Class with fields (with/without initializer) | 1.0 | `ClassTest`: canConvertFieldDeclaration | Pass |
 | Field with `final` | 1.0 | `ClassTest`: canConvertClassWithFinalVariables | Pass |
-| Generic type params (`<B, C extends D>`) | 5 | `GenericsTest`: canConvertGenerics | Pass (class bounds dropped, T3) |
+| Generic type params (`<B, C extends D>`) | 5 | `GenericsTest`: canConvertGenerics | Pass (class bounds are dropped) |
 | Generics bounds on methods / wildcards | 5 | `GenericsTest`: canConvertGenericsBoundsAndWildcardsToRust | Pass (the Number bound prints as the `java::lang::Number` path) |
 | Nested generic instantiations | 5 | `GenericsTest`: canConvertNestedGenericsToRust | Pass (the JDK generic still prints without its type arguments - the generics gap) |
 | A JDK type in source syntax (D-JDK) | 21 | `GenericsTest`: canDropTypeArgumentsOfJdkTypesPrintedFromSourceSyntax | Pass (a JDK name never carries type arguments in the output - a declared position and a local annotation alike; a generic class from the sources keeps them) |
@@ -100,7 +99,7 @@ map below is the current reference; intermediate run-by-run history is omitted.
 | Local block / nested block / scope | 1.0 | `BlockTest`: canConvertBlockStatementsToRust, canConvertBlockWithDeclarationsToRust | Pass |
 | Lambda `Runnable` / closure | 8 | `LambdaTest`: canConvertLambdaToRust, canConvertLambdaWithParamsToRust, canConvertLambdaClosureToRust | Pass (all three; the `Function` annotation prints without its type arguments per D-JDK) |
 | Functional interfaces, `Supplier`/`Consumer`/`Predicate`/`BiFunction` | 8 | `LambdaTest`: canConvertFunctionalInterfacesToRust | Pass (the `java::util::function::*` paths resolve, so no `/* Java */` fallback; the closure takes `&mut self` per D-MUT) |
-| Method references (`::`) | 8 | `LambdaTest`: canConvertMethodRefsToRust | Pass (T9 contradiction resolved; re-pinned for D-JDK on 2026-11-02: the fields print `java::lang::Runnable` / `java::util::function::Supplier`) |
+| Method references (`::`) | 8 | `LambdaTest`: canConvertMethodRefsToRust | Pass (JDK types print as `java::` paths) |
 | `return` in lambda with side effects | 8 | `LambdaTest`: canConvertLambdaReturnSideEffectToRust | Pass |
 | Interface (→ `pub trait`) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, `CommentTest`: noDuplicateJavadocComments | Pass / Pass |
 | Class `implements` interface(s) | 1.0 | `InheritanceTest`: canConvertInterfaceWithImplements, canConvertClassWithMultipleImplementations | Pass |
@@ -109,8 +108,8 @@ map below is the current reference; intermediate run-by-run history is omitted.
 | Superclass signatures analyzed before a subclass's `impl <super> for <sub>` block | 1.0 | `InheritanceTest`: canConvertSubclassDeclaredBeforeItsSuperclass | Pass |
 | Inherited field access through `base` (`self.base.`) | 1.0 | `InheritanceTest`: canConvertInheritedFieldAccessToRust, `SuperThisTest`: canConvertSuperThisAccessToRust | Pass |
 | `static` methods on inherited class | 1.0 | `InheritanceTest`: canConvertClassWithStaticMethods | Pass |
-| Default methods on interfaces | 8 | `InheritanceTest`: canConvertDefaultInterfaceMethodToRust | Pass (T9 resolved the T11 contradiction: trait body, D5 braces and `impl crate::I` all match the pin) |
-| Private interface methods | 9 | `InheritanceTest`: canConvertPrivateInterfaceMethodToRust | Pass (T9 resolved the T11 contradiction, as above) |
+| Default methods on interfaces | 8 | `InheritanceTest`: canConvertDefaultInterfaceMethodToRust | Pass |
+| Private interface methods | 9 | `InheritanceTest`: canConvertPrivateInterfaceMethodToRust | Pass |
 | `@Override` (annotation, ignored) | 6 | `InheritanceTest`: canConvertInheritance | Pass |
 | `try` / `catch` | 1.4 | `ExceptionTest`: canConvertTryCatchToRust | Pass |
 | `catch` parameter bound by name in the `Err(<name>)` arm, filtered by `if java::lang::instance_of::<Type>(<name>)` | 1.0 | `ExceptionTest`: canConvertCatchParameterNameToRust | Pass |
@@ -121,7 +120,7 @@ map below is the current reference; intermediate run-by-run history is omitted.
 | `try-with-resources` | 7 | `ExceptionTest`: canConvertTryWithResourcesToRust | Pass |
 | Checked vs unchecked exceptions | 1.0 | `ExceptionTest`: canConvertCheckedUncheckedExceptionsToRust | Pass |
 | An ambiguous call (several overloads match) propagating from the candidates this run registered — every one throwing ⇒ `?`, a non-throwing candidate ⇒ bare, an unscoped / field-scoped receiver both matching | 1.0 | `ExceptionTest`: canConvertAmbiguousCallToRustWhenEveryOverloadThrows, canConvertAmbiguousCallToRustWhenAnOverloadDoesNotThrow, canConvertAmbiguousCallOnAFieldToRust | Pass |
-| A constructor's declared `throws` list printed in sorted order (so the comment does not move between launches) | 1.0 | `ExceptionTest`: canConvertConstructorThrowsListToRustInSortedOrder | Pass |
+| A constructor's declared `throws` list printed in sorted order | 1.0 | `ExceptionTest`: canConvertConstructorThrowsListToRustInSortedOrder | Pass |
 | Javadoc on member (→ `///`) | 1.0 | `CommentTest`: noDuplicateJavadocComments | Pass |
 | Javadoc on package (→ `///!`) | 1.0 | `CommentTest`: packageDeclarationJavadoc | Pass |
 | Markdown doc comments (JEP 540) | 25 | `CommentTest`: canConvertMarkdownDocCommentsToRust | Pass |
@@ -130,10 +129,10 @@ map below is the current reference; intermediate run-by-run history is omitted.
 | Record with explicit body | 16 | `RecordTest`: canConvertRecordWithBodyToRust | Pass |
 | Record `implements` | 16 | `RecordTest`: canConvertRecordImplementsToRust | Pass |
 | A record's interfaces printed as impl-for blocks (declaration order, bare vs crate-rooted trait naming, a JDK interface by its path) | 16 | `RecordTest`: canPrintRecordImplementsMultipleInterfaces | Pass |
-| Inner / member classes | 1.0 | `InnerClassTest`: canConvertInnerClassesToRust | Pass (T12: member/local classes → top-level `struct` + `impl`, D-T12-1) |
+| Inner / member classes | 1.0 | `InnerClassTest`: canConvertInnerClassesToRust | Pass (member/local classes become top-level `struct` + `impl`) |
 | Anonymous class expressions | 1.0 | `InnerClassTest`: canConvertAnonymousClassToRust, canConvertAnonClassWithCtorArgsToRust | Pass (both; Object prints as `&java::lang::Object`) |
 | Members of a nested type (`A.B.C.COUNT`, `A.B.E.FIRST`) printed by their registered path | 1.0 | `InnerClassTest`: canPrintNestedTypeMembersByTheirPath | Fail (a static keeps its D-CONST path — `crate::COUNT`; a nested type / variant stops short of the enclosing types — `E::First`) |
-| `super.` / `this.` qualified member access (→ `self.base.<member>`) | 1.0 | `SuperThisTest`: canConvertSuperThisAccessToRust, canPrintSuperFieldsAndCallsOnTheSameBase, canDropTheTypeNameOfAQualifiedSuperCall | Pass (T9 contradiction resolved by a later re-pin; `super.<member>` lowers to the D7 composed base, `<Type>.super.<member>` keeps that form and drops its type name) |
+| `super.` / `this.` qualified member access (→ `self.base.<member>`) | 1.0 | `SuperThisTest`: canConvertSuperThisAccessToRust, canPrintSuperFieldsAndCallsOnTheSameBase, canDropTheTypeNameOfAQualifiedSuperCall | Pass (`super.<member>` uses the composed base; `<Type>.super.<member>` drops its type name) |
 | `&mut self` propagated through a call on `super` (D-MUT) | 1.0 | `SuperThisTest`: canMakeAMutatingSuperCallTakeMutSelf | Pass (a super receiver counts as the instance, so the caller and the re-printed superclass method both take `&mut self`) |
 | Constructor-delegation statements (`this(…)` / `super(…)`) | 1.4 | `SuperThisTest`: canPrintConstructorDelegationAsANewCall, `InheritanceTest`: canConvertConstructorDelegationToRust | Pass (both; `this` calls the item struct's `new`, `super` the declared superclass's — a `super()` of a class with no `extends` clause prints nothing) |
 | Constructor bodies (the value built as a `self_` local from a struct literal) | 1.0 | `ConstructorTest`: canBindTheInstanceAsALocal, canDefaultEveryFieldInTheLiteral, canYieldAUnitStruct, canReturnTheValueFromABareReturn, canKeepABareReturnInsideALambda, canDropAnInitializerWithNoConstructor | Pass (the literal carries one entry per field — the initializer when it prints, Java's zero otherwise, since a Rust struct field cannot hold a default (`error[E0658]`); a `super(args)` fills the composed `base:` entry, a `this(args)` call becomes the whole binding, a bare `return;` yields `self_`, and with no constructor the initializer lands nowhere) |
@@ -142,8 +141,8 @@ map below is the current reference; intermediate run-by-run history is omitted.
 | Pattern matching `switch` (guarded) | 21 | `PatternSwitchTest`: canConvertPatternSwitchToRust, canConvertGuardedPatternsToRust | Pass (both) |
 | Record patterns | 21 | `PatternSwitchTest`: canConvertRecordPatternToRust | Pass |
 | `instanceof` (operator) | 1 | `PatternSwitchTest`: canPrintAnInstanceOfAsTheJavaCrateFunction, canPrintAnInstanceOfInsideACompoundCondition | Pass (`java::lang::instance_of::<T>(x)` into the assumed `java` crate; the type argument stays D1-bare) |
-| Pattern matching for `instanceof` | 16 | `PatternSwitchTest`: canConvertInstanceofPatternToRust | Pass (the pin expects the Integer binding, which D1 never rewrote; the test itself prints as the type-only `instance_of::<String>(o)`) |
-| Sealed / non-sealed classes | 17 | `SealedClassTest`: canConvertSealedClassesToRust | Pass (T9: `sealed`/`non-sealed` drop as unprinted modifiers, D5 `pub trait I {}`, `impl crate::I for A {}`) |
+| Pattern matching for `instanceof` | 16 | `PatternSwitchTest`: canConvertInstanceofPatternToRust | Pass (the pattern binding is omitted; the type-only test prints as `instance_of::<String>(o)`) |
+| Sealed / non-sealed classes | 17 | `SealedClassTest`: canConvertSealedClassesToRust | Pass (`sealed` and `non-sealed` are omitted) |
 | `List.of` / `Map.of` / `Set.of` | 9 | `CollectionsFactoryTest`: canConvertCollectionsFactoriesToRust | Pass (JDK paths without type arguments, as the generator prints) |
 | `var` local inference | 10 | `VarTest`: canConvertVarInferenceToRust | Pass |
 | `Optional` / `isEmpty()` | 8/12 | `OptionalTest`: canConvertOptionalToRust | Pass |
@@ -209,15 +208,9 @@ default `JAVA_25` language level (preview/failed JEPs):
 | Unnamed classes & instance `main` (preview) | 22 | 445 |
 | Flexible constructor bodies (preview) | 25 | 513 |
 
-## Historical notes
-
-The former failure timeline and documentation-discrepancy ledger were removed.
-They described earlier intermediate test baselines rather than the current
-215/222 passing status above. Repository history retains that chronology.
-
 ## Remaining suggested gaps
 
 > Ordered by likely value / likelihood of passing:
 
-1. `EnumTest` — enum constants with class bodies (the multiple-interfaces half of the earlier item is now covered).
-2. `RecordTest` — record with a compact constructor (`public P { }`): measured, it no longer throws — it prints nothing and reports nothing, having no `JavaPreanalyzer` visitor — so a pin would freeze that gap rather than a behaviour.
+1. `EnumTest` — enum constants with class bodies.
+2. `RecordTest` — record with a compact constructor (`public P { }`): it prints nothing and reports nothing because `JavaPreanalyzer` has no visitor for it.

@@ -23,8 +23,8 @@ public class StringTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// D10's `format!` rewrite is rolled back: `+` stays `+` (the `java` crate is
-	// assumed to give `String` the matching `Add` operators).
+	// String concatenation stays as `+`; the assumed `java` crate provides matching
+	// `Add` operators.
 	@Test
 	public void canConvertStringConcatenationToRust() {
 		String java = """

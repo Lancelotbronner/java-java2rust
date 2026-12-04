@@ -36,8 +36,7 @@ public class CommentTest {
 				""");
 	}
 
-	// D11: re-pin `License` → `Licence` (verbatim from the source; the old pin was a
-	// typo no generator change can satisfy — emitting `///!` at all is WS8's job)
+	// Package javadoc prints as crate-level `///!`; class javadoc prints as `///`.
 	@Test
 	public void packageDeclarationJavadoc() {
 		Java2Rust.assertConversion(

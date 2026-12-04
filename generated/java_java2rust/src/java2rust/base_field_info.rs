@@ -4,8 +4,7 @@ use javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_ty
 
 /// /// The composed superclass field of a subclass struct (`base: <superclass>`).
 /// /// Rust has no class inheritance, so a Java `extends` becomes an inline field
-/// /// holding the superclass struct — the rollback of D7, which copied the
-/// /// inherited fields into the subclass instead.
+/// /// holding the superclass struct.
 pub trait BaseFieldInfo: crate::java2rust::field_info::FieldInfo {}
 
 pub struct BaseFieldInfo {

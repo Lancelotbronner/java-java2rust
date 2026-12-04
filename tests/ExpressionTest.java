@@ -85,9 +85,8 @@ public class ExpressionTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// Java `+` string concatenation prints as `+`: the `java` crate is assumed to give
-	// `String` the matching `Add` operators (D10's `format!` rewrite rolled back). `System`
-	// has no Rust mapping pending a design decision.
+	// Java string concatenation stays as `+`; the assumed `java` crate provides matching
+	// `Add` operators. `System` has no Rust mapping in this conversion.
 	@Test
 	public void canConvertStringConcatenationToRust() {
 		String java = """

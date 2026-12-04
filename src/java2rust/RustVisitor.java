@@ -220,9 +220,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		return value.asField().getType().isArray();
 	}
 
-	// Java `+` prints as `+`, also when it concatenates strings: the `java` crate is
-	// assumed to declare the matching `Add` operators. D10 rewrote such a chain into
-	// `format!(…)`; rolled back, it broke more expressions than it fixed.
+	// Java `+` prints as `+`, including string concatenation: the `java` crate is
+	// assumed to declare the matching `Add` operators.
 	@Override
 	public void visit(final BinaryExpr n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
@@ -939,12 +938,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			if (n.getScope().isEmpty())
 				scope = resolved.isStatic() ? transpiler.typeMapper.describe(resolved.declaringType()) : receiver();
 		} catch (RuntimeException | StackOverflowError e) {
-			// D-DET: javaparser refusing an overloaded call is not a fact about this run -
-			// its candidate walk follows the JVM's identity-hash order, so the same site refuses
-			// on one launch and resolves on the next, and stderr.log is tracked beside the crates
-			// it came from. The report belongs to a call this run cannot name either: nothing is
-			// registered under that name and arity in the receiver's type and its supertypes (see
-			// {@link candidates}).
+			// D-DET: report the resolution failure only when this run has no registered
+			// candidates for the call (see {@link candidates}).
 			if (candidates(n).isEmpty())
 				transpiler.diagnostics.error(
 					"Cannot resolve this call of '%s' (%d argument(s)): %s".formatted(
@@ -993,10 +988,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				}
 		}
 
-		// D-DET: the `?` below is decided by what this run registered for the call rather
-		// than by javaparser's tie-break, so it stops moving between launches (see
-		// {@link propagates}). Where nothing is registered under that name and arity - a JDK
-		// or dependency receiver - javaparser's answer is kept.
+		// D-DET: decide `?` from the candidates this run registered (see {@link propagates});
+		// when none are registered, keep javaparser's result.
 		thrown = propagates(n, thrown);
 
 		if (isWithinTry && thrown != null)
@@ -1064,9 +1057,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				else
 					printer.print(path);
 			} else if (resolved.isField() && item != null) {
-				// The enclosing class's own field prints as `self.`, one inherited through
-				// the composed superclass as `self.base.` (one `base.` per hop — D7
-				// rollback); a field of an unrelated class stays bare (D-T12-1).
+				// An own field uses `self.`, inherited fields use one `self.base.` hop per
+				// superclass, and fields of unrelated classes stay bare.
 				int depth = baseDepth(resolved.asField().declaringType().getId());
 				if (depth >= 0) {
 					printer.print(receiver() + ".");
@@ -2413,9 +2405,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 	/// The methods this run registered that an unqualified call here could mean: every
 	/// method named here with this many arguments, declared by the enclosing member’s type
-	/// or one of its supertypes. javaparser’s own candidate list is walked in the JVM’s
-	/// identity-hash order, so which entry of it a launch reaches is not a fact that
-	/// survives two launches; this list is (see {@link propagates}, {@link report}).
+	/// or one of its supertypes. This set is used for call propagation and diagnostics
+	/// (see {@link propagates}, {@link report}).
 	private List<FunctionInfo> candidates(final MethodCallExpr n) {
 		final @Nullable RustItem owner = receiverItem(n);
 		if (owner == null)
@@ -2444,15 +2435,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		return null;
 	}
 
-	/// D-DET: which error an unqualified call propagates, decided without javaparser.
-	/// javaparser’s most-applicable pass walks an overloaded call’s candidates in
-	/// identity-hash order, so one call site resolves to a throwing overload in one launch and
-	/// reports ambiguity in the next — and the printed `?` moves with the answer (measured
-	/// 2026-11-05 on an unchanged tree: `ArrayUtils.removeElement` and `addFirst` print
-	/// `remove(array, index)?` / `insert(0, array, element)?` in some launches and bare in
-	/// others). The call propagates when every candidate propagates — the answer any
-	/// plausible target gives; where they disagree, no `?`. Where nothing is registered to
-	/// decide between (a receiver this run never declared), javaparser’s answer is kept.
+	/// D-DET: for registered candidates, a call propagates only when each candidate
+	/// declares thrown exceptions. If no candidates are registered for the receiver,
+	/// javaparser's resolution result is used.
 	private @Nullable Set<ResolvedType> propagates(
 		final MethodCallExpr n,
 		final @Nullable Set<ResolvedType> javaparser

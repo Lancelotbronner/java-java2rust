@@ -6,8 +6,7 @@ import org.jspecify.annotations.Nullable;
 
 /// The composed superclass field of a subclass struct (`base: <superclass>`).
 /// Rust has no class inheritance, so a Java `extends` becomes an inline field
-/// holding the superclass struct — the rollback of D7, which copied the
-/// inherited fields into the subclass instead.
+/// holding the superclass struct.
 public class BaseFieldInfo extends FieldInfo {
 	/// The superclass whose struct this field holds; null when this run prints no item
 	/// for it and an assumed crate owns that type (D-JDK).

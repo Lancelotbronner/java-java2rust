@@ -55,7 +55,7 @@ pub trait RustPackage: crate::java2rust::rust_item::RustItem {
 	fn enumeration(&self, java: &javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, semicolon: bool) -> crate::java2rust::rust_item::RustItem;
 	/// /// Declares and returns a new use.
 	fn r#use(&self, java: &javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> crate::java2rust::rust_import::RustImport;
-	fn collect_outputs(&self, plan: &crate::java2rust::crate_output_plan::Builder, parent: &java::nio::file::Path) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */;
+	fn generate(&self, bundle: &crate::java2rust::bundle::Bundle, parent: &java::nio::file::Path) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */;
 }
 
 pub struct RustPackage {
@@ -136,11 +136,8 @@ impl crate::java2rust::rust_item::RustItem for RustPackage {
 	}
 	/// /// D-DET: the methods a call written here could mean: every registered method with
 	/// /// this name and this arity, declared by this item or reachable through its
-	/// /// supertypes. javaparser's own candidate walk runs in the JVM's identity-hash order,
-	/// /// so which entry of it a launch settles on is not a fact that survives two launches;
-	/// /// this list is (see {@link RustVisitor.propagates}, {@link JavaPreanalyzer}). The call's
-	/// /// own spelling goes through the naming its members were registered under - `MethodInfo`
-	/// /// snake_cases its declaration - so `appendDetail` matches `append_detail`.
+	/// /// supertypes. The call's name is normalized like its declaration (`MethodInfo`
+	/// /// snake_cases it), so `appendDetail` matches `append_detail`.
 	fn candidates(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::util::List {
 		/* final */ let list: List = ArrayList::new();
 		/* final */ let name: String = Java2Rust::escape_keyword(&Java2Rust::camel_case_to_snake_case(&n.get_name_as_string()));
@@ -354,7 +351,7 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 		}else {return self.base.name;
 		}
 	}
-	fn collect_outputs(&self, plan: &crate::java2rust::crate_output_plan::Builder, parent: &java::nio::file::Path) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ {
+	fn generate(&self, bundle: &crate::java2rust::bundle::Bundle, parent: &java::nio::file::Path) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ {
 		let mut dir: Path;
 		let mut file: Path;
 		if self.base.module == null {
@@ -367,9 +364,9 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 			dir = parent.resolve(self.base.name);
 			file = dir.resolve("mod.rs");
 		}
-		plan.add(file, &self.to_string()?)?;
+		bundle.add(file, &self.to_string()?)?;
 		for r#mod in self.subpackages {
-			r#mod.collect_outputs(plan, dir)?;
+			r#mod.generate(bundle, dir)?;
 		}
 	}
 }
@@ -392,8 +389,7 @@ impl RustPackage {
 		let trunk: List = self_.ancestors_without_top().map(RustPackage::use).toList().reversed();
 		self_.id = StringUtils::join(trunk, ".");
 		// D-PATH: a printed module path is crate-rooted: `ancestors()` keeps the crate
-		// package, whose {@link RustPackage#use} is `crate`, so a nested package no longer
-		// drops the crate segment (see {@link NameRegistry.nameOf}).
+		// package, whose {@link RustPackage#use} is `crate` (see {@link NameRegistry.nameOf}).
 		// A module name may collide with a Rust keyword (`type` is a legal Java
 		// identifier): the printed segments are escaped as `r#type` — `id` and the file on
 		// disk keep the bare name, since `mod r#type;` reads `type.rs`. The `crate` root

@@ -122,10 +122,8 @@ public record TypeMapper(NameRegistry registry, Diagnostics diagnostics) {
 			// java::util::Map::Entry).
 			return id.replace(".", "::");
 		diagnostics.error("Unknown identifier (not related to type solving) '%s'".formatted(id));
-		// D-MSG: the model's one unknown-type marker, the shape `describe(Type)` prints for
-		// an unresolvable type. The path is only a guess, kept in Rust syntax the way the
-		// D-JDK branch above prints it; the empty comment that used to trail it added no
-		// information and made the slot read as a broken comment pair.
+		// D-MSG: the model's one unknown-type marker, using a guessed path in the same Rust
+		// syntax as the D-JDK branch above.
 		return "/* Java */ %s".formatted(id.replace(".", "::"));
 	}
 

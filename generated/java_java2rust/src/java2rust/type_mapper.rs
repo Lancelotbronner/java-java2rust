@@ -132,7 +132,7 @@ impl TypeMapper {
 			return id.replace(".", "::");
 		}
 		self.diagnostics.error(&"Unknown identifier (not related to type solving) '%s'".formatted(id));
-		// information and made the slot read as a broken comment pair.
+		// syntax as the D-JDK branch above.
 		return "/* Java */ %s".formatted(&id.replace(".", "::"));
 	}
 

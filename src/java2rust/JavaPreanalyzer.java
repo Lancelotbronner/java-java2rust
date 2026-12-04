@@ -197,20 +197,8 @@ public class JavaPreanalyzer extends VoidVisitorAdapter<Object> {
 		try {
 			function.calls().addCallee(n, onSelf(n));
 		} catch (RuntimeException | StackOverflowError e) {
-			// An unresolvable call must not abort the body: its field writes
-			// would never mark `&mut self`.
-			// Same wording as the printer uses for this very call (RustVisitor.visit(MethodCallExpr)
-			// — `error` deduplicates by printed form, so an unresolvable call costs one line
-			// in the log instead of one per phase.
-			// D-DET: and not reported here. javaparser's refusal of an overloaded call
-			// follows the JVM's identity-hash order, so the same site refuses on one launch and
-			// resolves on the next, and this point cannot judge the call either: names are still
-			// being registered, so a member declared later in its own type is invisible (`ArrayUtils.addFirst`
-			// calls `insert` below it). The printer owns that line once every name is registered
-			// - same wording, and `error` deduplicates by printed form, so a site still costs one
-			// line (see {@link RustVisitor}, {@link RustItem.candidates}). A body the printer never
-			// prints - a member whose own analysis failed, already reported as such - loses its
-			// share of the line.
+			// Keep call-graph resolution failures from aborting analysis. The printer
+			// decides how to report the call after all names are registered.
 			String msg = "Cannot record method call: %s".formatted(Diagnostics.reason(e));
 			transpiler.diagnostics.error(msg, n);
 		}

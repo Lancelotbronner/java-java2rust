@@ -1,8 +1,5 @@
 # Java to Rust
 
-This fork was rewritten from scratch.
-The forked code serves only as a reminder for features to implement, it isn't called anywhere.
-
 ## Features (and Caveats)
 
 > Note: Currently only nightly Rust is targeted, that means unsafe or experimental features can and should be used.
@@ -30,39 +27,13 @@ and `TypeMapper` (Java type → printed Rust name) are the shared registries,
 and diagnostics go through a small `Diagnostics` collector — one line per message (deduplicated, cut at `MESSAGE_LIMIT`).
 See [`docs/PLAN.md`](docs/PLAN.md) for the design rationale.
 
-## Progress
+## Tests
 
-You can see the current state of things in the `generated` folder which is the transpiled project itself.
-I generate it with the following command:
-
-```sh
-java2rust transpile generated --sources . --maven com.github.javaparser:javaparser-core:3.28.2 --maven org.apache.commons:commons-lang3:3.20.0 --maven com.github.javaparser:javaparser-symbol-solver-core:3.28.2 --maven info.picocli:picocli:4.7.7
-```
-(or `mvn -q compile exec:java`, which runs the same command via `exec-maven-plugin`)
-
-## Test status
-
-The suite is 33 JUnit test classes (222 tests): `Java2Rust.assertConversion(java, rust)` assertions per
-language construct, plus `TestParserTest` (the `tests` subcommand's snippet extraction) and
-`DiagnosticsTest` (the `stderr.log` written beside the generated crates, and its one-line-per-message,
-node-positioned form whose path is relative to the sources directory or `-sources.jar` it was read from).
-As of 2026-12-03 (`mvn test`): **222 run, 215 pass, 7 fail, 0 errors** (4 failures in `EnumTest`,
-3 in `InnerClassTest`). The 23 pins that were previously updated were written before D-JDK
-(`185b885`) replaced the JDK aliases with crate paths and before keyword escaping became a raw identifier;
-they are now pinned to the model's output (`java::lang::String`, `&java::lang::Object`, `java::util::…`,
-`r#loop`/`r#in`, `&mut self` for a mutating closure). A JDK type never carries its Java type arguments — the type arguments of a *resolved* type are off
-(`List<String>` prints as `java::util::List`) and so is the list written from source syntax (`let l: List =
-ArrayList::new();`), because the assumed crate declares no Rust generic parameters; the genericity of JDK
-types themselves is the generics gap `tests/Coverage.md` tracks.
-`tests/Coverage.md` is the canonical, kept-current map of which constructs pass/fail; the
-`tests` subcommand reports each snippet's position in its test file, which is what makes a
-stale expectation rewritable in place.
+Run the JUnit suite with `mvn -q test`. `tests/Coverage.md` maps the tested Java constructs and their current status.
 
 ## Open work
 
-See [`docs/NEXT.md`](docs/NEXT.md) for recorded findings and follow-up work.
-`tests/Coverage.md` tracks which Java constructs are exercised and their current
-status.
+See [`docs/NEXT.md`](docs/NEXT.md) for current findings and follow-up work.
 
 ## Usage
 

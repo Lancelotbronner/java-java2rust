@@ -167,11 +167,8 @@ public class RustItem {
 
 	/// D-DET: the methods a call written here could mean: every registered method with
 	/// this name and this arity, declared by this item or reachable through its
-	/// supertypes. javaparser's own candidate walk runs in the JVM's identity-hash order,
-	/// so which entry of it a launch settles on is not a fact that survives two launches;
-	/// this list is (see {@link RustVisitor.propagates}, {@link JavaPreanalyzer}). The call's
-	/// own spelling goes through the naming its members were registered under - `MethodInfo`
-	/// snake_cases its declaration - so `appendDetail` matches `append_detail`.
+	/// supertypes. The call's name is normalized like its declaration (`MethodInfo`
+	/// snake_cases it), so `appendDetail` matches `append_detail`.
 	public List<FunctionInfo> candidates(final MethodCallExpr n, final JavaTranspiler transpiler) {
 		final List<FunctionInfo> list = new ArrayList<>();
 		final String name = Java2Rust.escapeKeyword(Java2Rust.camelCaseToSnakeCase(n.getNameAsString()));

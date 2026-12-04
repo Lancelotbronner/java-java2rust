@@ -175,9 +175,8 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	fn full_dotted_name(&self, e: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression) -> java::lang::String;
 	/// /// The methods this run registered that an unqualified call here could mean: every
 	/// /// method named here with this many arguments, declared by the enclosing member’s type
-	/// /// or one of its supertypes. javaparser’s own candidate list is walked in the JVM’s
-	/// /// identity-hash order, so which entry of it a launch reaches is not a fact that
-	/// /// survives two launches; this list is (see {@link propagates}, {@link report}).
+	/// /// or one of its supertypes. This set is used for call propagation and diagnostics
+	/// /// (see {@link propagates}, {@link report}).
 	fn candidates(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> java::util::List;
 	/// /// Which item a call's receiver belongs to: the type the call sits in when it is written
 	/// /// without a scope - or through `super`, whose chain already holds the composed supertypes
@@ -186,15 +185,9 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 	/// /// type this run never declared - a JDK or dependency type - has no item: nothing here
 	/// /// can out-name that call, so javaparser's answer stands.
 	fn receiver_item(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> crate::java2rust::rust_item::RustItem;
-	/// /// D-DET: which error an unqualified call propagates, decided without javaparser.
-	/// /// javaparser’s most-applicable pass walks an overloaded call’s candidates in
-	/// /// identity-hash order, so one call site resolves to a throwing overload in one launch and
-	/// /// reports ambiguity in the next — and the printed `?` moves with the answer (measured
-	/// /// 2026-11-05 on an unchanged tree: `ArrayUtils.removeElement` and `addFirst` print
-	/// /// `remove(array, index)?` / `insert(0, array, element)?` in some launches and bare in
-	/// /// others). The call propagates when every candidate propagates — the answer any
-	/// /// plausible target gives; where they disagree, no `?`. Where nothing is registered to
-	/// /// decide between (a receiver this run never declared), javaparser’s answer is kept.
+	/// /// D-DET: for registered candidates, a call propagates only when each candidate
+	/// /// declares thrown exceptions. If no candidates are registered for the receiver,
+	/// /// javaparser's resolution result is used.
 	fn propagates(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, javaparser: &java::util::Set) -> java::util::Set;
 	/// /// D-T12-2: renders a single-abstract-method anonymous class as a
 	/// /// closure; the SAM method's body statements become the closure body.
@@ -1557,9 +1550,8 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 	}
 	/// /// The methods this run registered that an unqualified call here could mean: every
 	/// /// method named here with this many arguments, declared by the enclosing member’s type
-	/// /// or one of its supertypes. javaparser’s own candidate list is walked in the JVM’s
-	/// /// identity-hash order, so which entry of it a launch reaches is not a fact that
-	/// /// survives two launches; this list is (see {@link propagates}, {@link report}).
+	/// /// or one of its supertypes. This set is used for call propagation and diagnostics
+	/// /// (see {@link propagates}, {@link report}).
 	fn candidates(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> java::util::List {
 		/* final */ let owner: RustItem = self.receiver_item(n);
 		if owner == null {
@@ -1601,15 +1593,9 @@ impl crate::java2rust::rust_visitor::RustVisitor for RustVisitor {
 		}
 		unimplemented!();
 	}
-	/// /// D-DET: which error an unqualified call propagates, decided without javaparser.
-	/// /// javaparser’s most-applicable pass walks an overloaded call’s candidates in
-	/// /// identity-hash order, so one call site resolves to a throwing overload in one launch and
-	/// /// reports ambiguity in the next — and the printed `?` moves with the answer (measured
-	/// /// 2026-11-05 on an unchanged tree: `ArrayUtils.removeElement` and `addFirst` print
-	/// /// `remove(array, index)?` / `insert(0, array, element)?` in some launches and bare in
-	/// /// others). The call propagates when every candidate propagates — the answer any
-	/// /// plausible target gives; where they disagree, no `?`. Where nothing is registered to
-	/// /// decide between (a receiver this run never declared), javaparser’s answer is kept.
+	/// /// D-DET: for registered candidates, a call propagates only when each candidate
+	/// /// declares thrown exceptions. If no candidates are registered for the receiver,
+	/// /// javaparser's resolution result is used.
 	fn propagates(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, javaparser: &java::util::Set) -> java::util::Set {
 		/* final */ let targets: List = self.candidates(n);
 		if targets.isEmpty() {

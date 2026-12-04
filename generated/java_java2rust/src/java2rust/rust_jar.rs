@@ -4,7 +4,6 @@ use javaparser_core::com::github::javaparser::utils::source_zip::SourceZip;
 // use org::apache::commons::io::FilenameUtils;  // no such package in this run
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 use java::io::IOException;
-use java::nio::file::Files;
 use java::nio::file::Path;
 use java::util::ArrayList;
 use java::util::List;
@@ -86,20 +85,19 @@ impl RustJar {
 		self.main.analyze_types(transpiler);
 	}
 
-	pub fn output_plan(&self) -> crate::java2rust::crate_output_plan::CrateOutputPlan {
-		let plan: Builder = Builder::new();
+	pub fn generate(&self, bundle: &crate::java2rust::bundle::Bundle, root: &java::nio::file::Path) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ {
+		let src: Path = root.resolve("src");
 		if !self.lib.is_empty() {
-			self.lib.collect_outputs(plan, &Path::of("src"))?;
+			self.lib.generate(bundle, src)?;
 		}
 		if !self.main.is_empty() {
-			self.main.collect_outputs(plan, &Path::of("src"))?;
+			self.main.generate(bundle, src)?;
 		}
-		//TODO: version, metadata, dependencies, etc.
-		plan.add(&Path::of("Cargo.toml"), &self.cargo())?;
-		return plan.build();
+		bundle.add(&root.resolve("Cargo.toml"), &self.cargo())?;
 	}
 
 	pub fn cargo(&self) -> java::lang::String {
+		//TODO: version, metadata, dependencies, etc.
 		return r#"
 		[package]
 		name = "%s"
