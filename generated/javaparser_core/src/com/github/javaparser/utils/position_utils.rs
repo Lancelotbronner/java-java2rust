@@ -16,9 +16,8 @@ pub struct PositionUtils;
 
 impl PositionUtils {
 	fn new() -> crate::com::github::javaparser::utils::position_utils::PositionUtils {
-		let mut self_ = PositionUtils;
 	// prevent instantiation
-		self_
+		PositionUtils
 	}
 
 	pub fn sort_by_begin_position<T>(nodes: &java::util::List) {

@@ -2469,8 +2469,7 @@ impl SystemProperties {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::system_properties::SystemProperties {
-		let mut self_ = SystemProperties;
 	// empty
-		self_
+		SystemProperties
 	}
 }

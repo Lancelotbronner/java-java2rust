@@ -640,18 +640,15 @@ impl crate::com::github::javaparser::ast::package_declaration::PackageDeclaratio
 
 impl PackageDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::package_declaration::PackageDeclaration {
-		let mut self_ = PackageDeclaration::new(null, NodeList::new(), Name::new());
-		self_
+		PackageDeclaration::new(null, NodeList::new(), Name::new())
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::package_declaration::PackageDeclaration {
-		let mut self_ = PackageDeclaration::new(null, NodeList::new(), name);
-		self_
+		PackageDeclaration::new(null, NodeList::new(), name)
 	}
 
 	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::package_declaration::PackageDeclaration {
-		let mut self_ = PackageDeclaration::new(null, annotations, name);
-		self_
+		PackageDeclaration::new(null, annotations, name)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::package_declaration::PackageDeclaration {

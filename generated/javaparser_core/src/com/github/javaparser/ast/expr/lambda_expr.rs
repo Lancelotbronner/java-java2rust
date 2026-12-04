@@ -983,33 +983,27 @@ impl crate::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr for Lamb
 
 impl LambdaExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr {
-		let mut self_ = LambdaExpr::new(null, NodeList::new(), ReturnStmt::new(), false);
-		self_
+		LambdaExpr::new(null, NodeList::new(), ReturnStmt::new(), false)
 	}
 
 	pub fn new(parameter: &crate::com::github::javaparser::ast::body::parameter::Parameter, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr {
-		let mut self_ = LambdaExpr::new(null, NodeList::new(parameter), body, false);
-		self_
+		LambdaExpr::new(null, NodeList::new(parameter), body, false)
 	}
 
 	pub fn new(parameters: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr {
-		let mut self_ = LambdaExpr::new(null, parameters, body, true);
-		self_
+		LambdaExpr::new(null, parameters, body, true)
 	}
 
 	pub fn new(parameter: &crate::com::github::javaparser::ast::body::parameter::Parameter, body: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr {
-		let mut self_ = LambdaExpr::new(null, NodeList::new(parameter), ExpressionStmt::new(body), false);
-		self_
+		LambdaExpr::new(null, NodeList::new(parameter), ExpressionStmt::new(body), false)
 	}
 
 	pub fn new(parameters: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr {
-		let mut self_ = LambdaExpr::new(null, parameters, ExpressionStmt::new(body), true);
-		self_
+		LambdaExpr::new(null, parameters, ExpressionStmt::new(body), true)
 	}
 
 	pub fn new(parameters: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::stmt::statement::Statement, is_enclosing_parameters: bool) -> crate::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr {
-		let mut self_ = LambdaExpr::new(null, parameters, body, is_enclosing_parameters);
-		self_
+		LambdaExpr::new(null, parameters, body, is_enclosing_parameters)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::stmt::statement::Statement, is_enclosing_parameters: bool) -> crate::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr {

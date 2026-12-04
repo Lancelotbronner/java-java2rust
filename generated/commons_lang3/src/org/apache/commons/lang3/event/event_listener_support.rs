@@ -62,17 +62,15 @@ impl<L> EventListenerSupport {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
-		let mut self_ = EventListenerSupport {
+		EventListenerSupport {
 			proxy: null,
 			prototype_array: null,
 			..
-		};
-		self_
+		}
 	}
 
 	pub fn new(listener_interface: &java::lang::Class) -> crate::org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
-		let mut self_ = EventListenerSupport::new(listener_interface, &Thread::currentThread().getContextClassLoader());
-		self_
+		EventListenerSupport::new(listener_interface, &Thread::currentThread().getContextClassLoader())
 	}
 
 	pub fn new(listener_interface: &java::lang::Class, class_loader: &java::lang::ClassLoader) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
@@ -212,8 +210,7 @@ struct ProxyInvocationHandler {
 
 impl ProxyInvocationHandler {
 	pub fn new() -> crate::org::apache::commons::lang3::event::event_listener_support::ProxyInvocationHandler {
-		let mut self_ = ProxyInvocationHandler::new(ExceptionUtils::rethrow);
-		self_
+		ProxyInvocationHandler::new(ExceptionUtils::rethrow)
 	}
 
 	pub fn new(handler: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::event::event_listener_support::ProxyInvocationHandler {

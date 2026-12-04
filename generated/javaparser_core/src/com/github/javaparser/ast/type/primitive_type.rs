@@ -728,18 +728,15 @@ impl PrimitiveType {
 	// }
 
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		let mut self_ = PrimitiveType::new(null, crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Int, NodeList::new());
-		self_
+		PrimitiveType::new(null, crate::com::github::javaparser::ast::r#type::primitive_type::Primitive::Int, NodeList::new())
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::primitive_type::Primitive) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		let mut self_ = PrimitiveType::new(null, r#type, NodeList::new());
-		self_
+		PrimitiveType::new(null, r#type, NodeList::new())
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::primitive_type::Primitive, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {
-		let mut self_ = PrimitiveType::new(null, r#type, annotations);
-		self_
+		PrimitiveType::new(null, r#type, annotations)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &crate::com::github::javaparser::ast::r#type::primitive_type::Primitive, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType {

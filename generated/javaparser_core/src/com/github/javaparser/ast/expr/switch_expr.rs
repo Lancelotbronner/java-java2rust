@@ -950,13 +950,11 @@ impl crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr for Swit
 
 impl SwitchExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr {
-		let mut self_ = SwitchExpr::new(null, NameExpr::new(), NodeList::new());
-		self_
+		SwitchExpr::new(null, NameExpr::new(), NodeList::new())
 	}
 
 	pub fn new(selector: &crate::com::github::javaparser::ast::expr::expression::Expression, entries: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr {
-		let mut self_ = SwitchExpr::new(null, selector, entries);
-		self_
+		SwitchExpr::new(null, selector, entries)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, selector: &crate::com::github::javaparser::ast::expr::expression::Expression, entries: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr {

@@ -18,10 +18,8 @@ pub struct IndentationCalculator;
 
 impl IndentationCalculator {
 	fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::printer::lexicalpreservation::indentation_calculator::IndentationCalculator {
-		let mut self_ = IndentationCalculator;
-
 		return Err(AssertionError::new("IndentationCalculator is a utility class and should not be instantiated"));
-		self_
+		IndentationCalculator
 	}
 
 	/// Computes the indentation that should be used based on the elements preceding

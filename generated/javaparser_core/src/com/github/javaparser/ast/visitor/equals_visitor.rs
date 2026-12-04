@@ -21,9 +21,8 @@ impl EqualsVisitor {
 	}
 
 	fn new() -> crate::com::github::javaparser::ast::visitor::equals_visitor::EqualsVisitor {
-		let mut self_ = EqualsVisitor;
 	// hide constructor
-		self_
+		EqualsVisitor
 	}
 
 	/// Check for equality that can be applied to each kind of node,

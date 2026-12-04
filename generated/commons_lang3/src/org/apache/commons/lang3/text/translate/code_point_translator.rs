@@ -52,10 +52,9 @@ impl crate::org::apache::commons::lang3::text::translate::code_point_translator:
 
 impl CodePointTranslator {
 	pub fn new() -> crate::org::apache::commons::lang3::text::translate::code_point_translator::CodePointTranslator {
-		let mut self_ = CodePointTranslator {
-			base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::new(),
-		};
 	// empty
-		self_
+		CodePointTranslator {
+			base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::new(),
+		}
 	}
 }

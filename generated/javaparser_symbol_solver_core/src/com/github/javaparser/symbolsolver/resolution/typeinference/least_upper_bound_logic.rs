@@ -26,10 +26,9 @@ impl LeastUpperBoundLogic {
 	}
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::LeastUpperBoundLogic {
-		let mut self_ = LeastUpperBoundLogic {
+		LeastUpperBoundLogic {
 			..
-		};
-		self_
+		}
 	}
 
 	/// See JLS 4.10.4. Least Upper Bound.

@@ -595,7 +595,6 @@ impl WordUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::word_utils::WordUtils {
-		let mut self_ = WordUtils;
-		self_
+		WordUtils
 	}
 }

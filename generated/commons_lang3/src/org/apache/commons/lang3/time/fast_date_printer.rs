@@ -1156,8 +1156,7 @@ struct TwoDigitMonthField;
 
 impl TwoDigitMonthField {
 	fn new() -> crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitMonthField {
-		let mut self_ = TwoDigitMonthField;
-		self_
+		TwoDigitMonthField
 	}
 
 	/// {@inheritDoc}
@@ -1226,8 +1225,7 @@ struct TwoDigitYearField;
 
 impl TwoDigitYearField {
 	fn new() -> crate::org::apache::commons::lang3::time::fast_date_printer::TwoDigitYearField {
-		let mut self_ = TwoDigitYearField;
-		self_
+		TwoDigitYearField
 	}
 
 	/// {@inheritDoc}
@@ -1257,8 +1255,7 @@ struct UnpaddedMonthField;
 
 impl UnpaddedMonthField {
 	fn new() -> crate::org::apache::commons::lang3::time::fast_date_printer::UnpaddedMonthField {
-		let mut self_ = UnpaddedMonthField;
-		self_
+		UnpaddedMonthField
 	}
 
 	/// {@inheritDoc}

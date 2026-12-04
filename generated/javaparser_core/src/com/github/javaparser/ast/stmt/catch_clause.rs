@@ -621,18 +621,15 @@ impl crate::com::github::javaparser::ast::stmt::catch_clause::CatchClause for Ca
 
 impl CatchClause {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::catch_clause::CatchClause {
-		let mut self_ = CatchClause::new(null, Parameter::new(), BlockStmt::new());
-		self_
+		CatchClause::new(null, Parameter::new(), BlockStmt::new())
 	}
 
 	pub fn new(except_modifier: &crate::com::github::javaparser::ast::node_list::NodeList, except_annotations: &crate::com::github::javaparser::ast::node_list::NodeList, except_type: &crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType, except_name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::stmt::catch_clause::CatchClause {
-		let mut self_ = CatchClause::new(null, Parameter::new(null, except_modifier, except_annotations, except_type, false, NodeList::new(), except_name), body);
-		self_
+		CatchClause::new(null, Parameter::new(null, except_modifier, except_annotations, except_type, false, NodeList::new(), except_name), body)
 	}
 
 	pub fn new(parameter: &crate::com::github::javaparser::ast::body::parameter::Parameter, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::stmt::catch_clause::CatchClause {
-		let mut self_ = CatchClause::new(null, parameter, body);
-		self_
+		CatchClause::new(null, parameter, body)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, parameter: &crate::com::github::javaparser::ast::body::parameter::Parameter, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::stmt::catch_clause::CatchClause {

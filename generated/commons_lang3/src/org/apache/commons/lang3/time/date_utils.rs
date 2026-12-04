@@ -1437,9 +1437,8 @@ impl DateUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::time::date_utils::DateUtils {
-		let mut self_ = DateUtils;
 	// empty
-		self_
+		DateUtils
 	}
 }
 

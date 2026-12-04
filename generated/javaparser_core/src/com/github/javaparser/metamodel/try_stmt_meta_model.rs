@@ -18,13 +18,12 @@ pub struct TryStmtMetaModel {
 
 impl TryStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::try_stmt_meta_model::TryStmtMetaModel {
-		let mut self_ = TryStmtMetaModel {
+		TryStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<TryStmt>(), "TryStmt", "com.github.javaparser.ast.stmt", false, false),
 			catch_clauses_property_meta_model: null,
 			finally_block_property_meta_model: null,
 			resources_property_meta_model: null,
 			try_block_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

@@ -15,13 +15,11 @@ pub struct PrettyPrinter {
 
 impl PrettyPrinter {
 	pub fn new() -> crate::com::github::javaparser::printer::pretty_printer::PrettyPrinter {
-		let mut self_ = PrettyPrinter::new(PrettyPrinterConfiguration::new());
-		self_
+		PrettyPrinter::new(PrettyPrinterConfiguration::new())
 	}
 
 	pub fn new(configuration: &crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration) -> crate::com::github::javaparser::printer::pretty_printer::PrettyPrinter {
-		let mut self_ = PrettyPrinter::new(configuration, PrettyPrintVisitor::new);
-		self_
+		PrettyPrinter::new(configuration, PrettyPrintVisitor::new)
 	}
 
 	pub fn new(configuration: &crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration, visitor_factory: &java::util::function::Function) -> crate::com::github::javaparser::printer::pretty_printer::PrettyPrinter {

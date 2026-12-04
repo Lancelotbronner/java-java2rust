@@ -632,13 +632,11 @@ impl crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComm
 
 impl JavadocComment {
 	pub fn new() -> crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment {
-		let mut self_ = JavadocComment::new(null, "empty");
-		self_
+		JavadocComment::new(null, "empty")
 	}
 
 	pub fn new(content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment {
-		let mut self_ = JavadocComment::new(null, content);
-		self_
+		JavadocComment::new(null, content)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment {

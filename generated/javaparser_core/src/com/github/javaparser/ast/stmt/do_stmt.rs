@@ -751,13 +751,11 @@ impl crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt for DoStmt {
 
 impl DoStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt {
-		let mut self_ = DoStmt::new(null, ReturnStmt::new(), BooleanLiteralExpr::new());
-		self_
+		DoStmt::new(null, ReturnStmt::new(), BooleanLiteralExpr::new())
 	}
 
 	pub fn new(body: &crate::com::github::javaparser::ast::stmt::statement::Statement, condition: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt {
-		let mut self_ = DoStmt::new(null, body, condition);
-		self_
+		DoStmt::new(null, body, condition)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, body: &crate::com::github::javaparser::ast::stmt::statement::Statement, condition: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::do_stmt::DoStmt {

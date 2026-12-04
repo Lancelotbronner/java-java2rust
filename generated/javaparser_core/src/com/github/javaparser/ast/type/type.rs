@@ -731,13 +731,11 @@ impl crate::com::github::javaparser::ast::r#type::r#type::Type for Type {
 
 impl Type {
 	fn new(range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
-		let mut self_ = Type::new(range, NodeList::new());
-		self_
+		Type::new(range, NodeList::new())
 	}
 
 	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
-		let mut self_ = Type::new(null, annotations);
-		self_
+		Type::new(null, annotations)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::r#type::Type {

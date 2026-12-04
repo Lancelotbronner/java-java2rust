@@ -15,10 +15,9 @@ pub struct NameExprMetaModel {
 
 impl NameExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::name_expr_meta_model::NameExprMetaModel {
-		let mut self_ = NameExprMetaModel {
+		NameExprMetaModel {
 			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<NameExpr>(), "NameExpr", "com.github.javaparser.ast.expr", false, false),
 			name_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

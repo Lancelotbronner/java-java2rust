@@ -309,9 +309,8 @@ impl StringEscapeUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::string_escape_utils::StringEscapeUtils {
-		let mut self_ = StringEscapeUtils;
 	// empty
-		self_
+		StringEscapeUtils
 	}
 }
 

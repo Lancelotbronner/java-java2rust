@@ -138,8 +138,7 @@ impl UnicodeEscaper {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::translate::unicode_escaper::UnicodeEscaper {
-		let mut self_ = UnicodeEscaper::new(0, Integer::MAX_VALUE, true);
-		self_
+		UnicodeEscaper::new(0, Integer::MAX_VALUE, true)
 	}
 
 	fn new(below: i32, above: i32, between: bool) -> crate::org::apache::commons::lang3::text::translate::unicode_escaper::UnicodeEscaper {

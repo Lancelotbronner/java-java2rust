@@ -1102,43 +1102,35 @@ impl crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr
 
 impl MethodCallExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		let mut self_ = MethodCallExpr::new(null, null, null, SimpleName::new(), NodeList::new());
-		self_
+		MethodCallExpr::new(null, null, null, SimpleName::new(), NodeList::new())
 	}
 
 	pub fn new(name: &java::lang::String, arguments: &[crate::com::github::javaparser::ast::expr::expression::Expression]) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		let mut self_ = MethodCallExpr::new(null, null, null, SimpleName::new(name), NodeList::new(arguments));
-		self_
+		MethodCallExpr::new(null, null, null, SimpleName::new(name), NodeList::new(arguments))
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, name: &java::lang::String) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		let mut self_ = MethodCallExpr::new(null, scope, null, SimpleName::new(name), NodeList::new());
-		self_
+		MethodCallExpr::new(null, scope, null, SimpleName::new(name), NodeList::new())
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		let mut self_ = MethodCallExpr::new(null, scope, null, name, NodeList::new());
-		self_
+		MethodCallExpr::new(null, scope, null, name, NodeList::new())
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, name: &java::lang::String, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		let mut self_ = MethodCallExpr::new(null, scope, null, SimpleName::new(name), arguments);
-		self_
+		MethodCallExpr::new(null, scope, null, SimpleName::new(name), arguments)
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		let mut self_ = MethodCallExpr::new(null, scope, type_arguments, SimpleName::new(name), arguments);
-		self_
+		MethodCallExpr::new(null, scope, type_arguments, SimpleName::new(name), arguments)
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		let mut self_ = MethodCallExpr::new(null, scope, null, name, arguments);
-		self_
+		MethodCallExpr::new(null, scope, null, name, arguments)
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
-		let mut self_ = MethodCallExpr::new(null, scope, type_arguments, name, arguments);
-		self_
+		MethodCallExpr::new(null, scope, type_arguments, name, arguments)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, arguments: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {

@@ -21,11 +21,10 @@ impl MutableFloat {
 	const serialVersionUID: i64 = 5787169186;
 
 	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
-		let mut self_ = MutableFloat {
+		MutableFloat {
 			base: java::lang::Number::new(),
 			value: 0,
-		};
-		self_
+		}
 	}
 
 	pub fn new(value: f32) -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {

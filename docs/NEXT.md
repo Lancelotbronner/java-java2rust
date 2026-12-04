@@ -33,7 +33,7 @@ Open findings and follow-up edges across the pipeline, Rust lowering, and diagno
 - Field initializers now stay on struct fields as nightly `default_field_values`; constructors omit those entries and use `..` while still assigning Java defaults to uninitialized fields.
 - 82 fielded structs print no `fn new` at all, so subclasses calling `base: <T>::new()` hit `rustc` `E0599` (`no associated function or constant named 'new'`).
 - `ConstructorInfo.modeled` keeps enum, interface, and anonymous-class constructors in the old body-only form.
-- Every modeled constructor emits `let mut self_ = …`, causing `unused_mut` warnings in ~832 of 1,495 constructor bodies; constructor mutability could be derived via `RustCalls` minus calls on `self_`.
+- Modeled constructors that reference their instance emit `let mut self_ = …`, even when they only read it; the remaining bindings can cause `unused_mut` warnings, and mutability could be derived via `RustCalls` minus calls on `self_`.
 
 ### `use` lines & import resolution edges
 - **Static-member imports (`E0117`):** ~305 `import static T.m;` lines print `use <module>::T::m;`, whereas D-CONST places non-constant `static`s at module level (`<module>::m`) rather than inside `impl T`. Changing `use` vs. nesting statics inside a sub-module must stay aligned with `tests/Coverage.md` static-member rows.

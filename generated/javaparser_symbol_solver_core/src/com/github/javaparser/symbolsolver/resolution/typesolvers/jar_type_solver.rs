@@ -66,13 +66,11 @@ impl JarTypeSolver {
 	}
 
 	pub fn new(path_to_jar_or_class_file_hierarchy: &java::nio::file::Path) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
-		let mut self_ = JarTypeSolver::new(&path_to_jar_or_class_file_hierarchy.toFile());
-		self_
+		JarTypeSolver::new(&path_to_jar_or_class_file_hierarchy.toFile())
 	}
 
 	pub fn new(path_to_jar_or_class_file_hierarchy: &java::io::File) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
-		let mut self_ = JarTypeSolver::new(&path_to_jar_or_class_file_hierarchy.getAbsolutePath());
-		self_
+		JarTypeSolver::new(&path_to_jar_or_class_file_hierarchy.getAbsolutePath())
 	}
 
 	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {

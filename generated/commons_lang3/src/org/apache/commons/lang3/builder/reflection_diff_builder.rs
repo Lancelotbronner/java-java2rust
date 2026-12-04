@@ -81,8 +81,7 @@ impl<T> ReflectionDiffBuilder {
 	}
 
 	pub fn new(left: T, right: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::reflection_diff_builder::ReflectionDiffBuilder {
-		let mut self_ = ReflectionDiffBuilder::new(&DiffBuilder<T>::builder().set_left(left).set_right(right).set_style(style).build(), null);
-		self_
+		ReflectionDiffBuilder::new(&DiffBuilder<T>::builder().set_left(left).set_right(right).set_style(style).build(), null)
 	}
 
 	fn accept(&self, field: &java::lang::reflect::Field) -> bool {
@@ -185,12 +184,11 @@ pub struct Builder<T> {
 
 impl<T> Builder {
 	pub fn new() -> crate::org::apache::commons::lang3::builder::reflection_diff_builder::Builder {
-		let mut self_ = Builder {
+	// empty
+		Builder {
 			diff_builder: null,
 			..
-		};
-	// empty
-		self_
+		}
 	}
 
 	/// Builds a new configured {@link ReflectionDiffBuilder}.

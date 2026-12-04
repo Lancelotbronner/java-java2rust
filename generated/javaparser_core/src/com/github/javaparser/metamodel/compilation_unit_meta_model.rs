@@ -18,13 +18,12 @@ pub struct CompilationUnitMetaModel {
 
 impl CompilationUnitMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::compilation_unit_meta_model::CompilationUnitMetaModel {
-		let mut self_ = CompilationUnitMetaModel {
+		CompilationUnitMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<CompilationUnit>(), "CompilationUnit", "com.github.javaparser.ast", false, false),
 			imports_property_meta_model: null,
 			module_property_meta_model: null,
 			package_declaration_property_meta_model: null,
 			types_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

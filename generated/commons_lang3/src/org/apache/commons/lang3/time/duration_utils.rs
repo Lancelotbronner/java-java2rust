@@ -188,9 +188,8 @@ impl DurationUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::time::duration_utils::DurationUtils {
-		let mut self_ = DurationUtils;
 	// empty
-		self_
+		DurationUtils
 	}
 }
 

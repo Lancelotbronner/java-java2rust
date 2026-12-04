@@ -367,10 +367,9 @@ public class InheritanceTest {
 				}""");
 	}
 
-	// A constructor-delegation statement calls the constructed class's `new`: `this(…)`
-	// names the item's own struct, `super(…)` the declared superclass the subclass also
-	// composes as `base: A`. `super()` of a class with no `extends` clause builds
-	// `java.lang.Object`, which the model never represents, so it prints nothing.
+	// Constructor delegation calls the constructed class's `new`: `this(…)` names the item's
+	// own struct, `super(…)` the declared superclass the subclass composes as `base: A`.
+	// `super()` without an extends clause builds `java.lang.Object`, which the model omits.
 	@Test
 	public void canConvertConstructorDelegationToRust() {
 		String java = """
@@ -384,8 +383,7 @@ public class InheritanceTest {
 			
 			impl A {
 				fn new() -> crate::A {
-					let mut self_ = A::new(5);
-					self_
+					A::new(5)
 				}
 			
 				fn new(x: i32) -> crate::A {
@@ -404,10 +402,9 @@ public class InheritanceTest {
 			
 			impl B {
 				fn new() -> crate::B {
-					let mut self_ = B {
+					B {
 						base: A::new(3),
-					};
-					self_
+					}
 				}
 			}
 			""";

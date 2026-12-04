@@ -213,14 +213,13 @@ pub struct Builder<T> {
 
 impl<T> Builder {
 	fn new() -> crate::org::apache::commons::lang3::appendable_joiner::Builder {
-		let mut self_ = Builder {
+	// empty
+		Builder {
 			prefix: null,
 			suffix: null,
 			delimiter: null,
 			appender: null,
-		};
-	// empty
-		self_
+		}
 	}
 
 	/// Gets a new instance of {@link AppendableJoiner}.

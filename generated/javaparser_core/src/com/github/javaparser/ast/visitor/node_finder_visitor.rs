@@ -3840,13 +3840,11 @@ impl crate::com::github::javaparser::ast::visitor::node_finder_visitor::NodeFind
 
 impl NodeFinderVisitor {
 	pub fn new(r#fn: &java::util::function::BiFunction) -> crate::com::github::javaparser::ast::visitor::node_finder_visitor::NodeFinderVisitor {
-		let mut self_ = NodeFinderVisitor {
+		crate::com::github::javaparser::ast::visitor::node_finder_visitor::fn = r#fn;
+		NodeFinderVisitor {
 			base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter::new(),
 			selected_node: null,
-		};
-
-		crate::com::github::javaparser::ast::visitor::node_finder_visitor::fn = r#fn;
-		self_
+		}
 	}
 }
 

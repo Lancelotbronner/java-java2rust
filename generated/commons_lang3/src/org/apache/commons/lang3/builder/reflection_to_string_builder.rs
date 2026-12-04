@@ -1067,7 +1067,7 @@ impl ReflectionToStringBuilder {
 	}
 
 	pub fn new(object: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
-		let mut self_ = ReflectionToStringBuilder {
+		ReflectionToStringBuilder {
 			base: ToStringBuilder::new(object),
 			append_statics: false,
 			append_transients: false,
@@ -1075,12 +1075,11 @@ impl ReflectionToStringBuilder {
 			exclude_field_names: null,
 			include_field_names: null,
 			up_to_class: null,
-		};
-		self_
+		}
 	}
 
 	pub fn new(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
-		let mut self_ = ReflectionToStringBuilder {
+		ReflectionToStringBuilder {
 			base: ToStringBuilder::new(object, style),
 			append_statics: false,
 			append_transients: false,
@@ -1088,12 +1087,11 @@ impl ReflectionToStringBuilder {
 			exclude_field_names: null,
 			include_field_names: null,
 			up_to_class: null,
-		};
-		self_
+		}
 	}
 
 	pub fn new(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
-		let mut self_ = ReflectionToStringBuilder {
+		ReflectionToStringBuilder {
 			base: ToStringBuilder::new(object, style, buffer),
 			append_statics: false,
 			append_transients: false,
@@ -1101,8 +1099,7 @@ impl ReflectionToStringBuilder {
 			exclude_field_names: null,
 			include_field_names: null,
 			up_to_class: null,
-		};
-		self_
+		}
 	}
 
 	pub fn new<T>(object: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer, reflect_up_to_class: &java::lang::Class, output_transients: bool, output_statics: bool) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {

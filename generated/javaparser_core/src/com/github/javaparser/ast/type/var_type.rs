@@ -721,8 +721,7 @@ impl crate::com::github::javaparser::ast::r#type::var_type::VarType for VarType 
 
 impl VarType {
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::var_type::VarType {
-		let mut self_ = VarType::new(null);
-		self_
+		VarType::new(null)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::r#type::var_type::VarType {

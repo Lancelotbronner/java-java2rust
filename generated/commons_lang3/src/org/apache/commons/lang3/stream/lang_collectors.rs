@@ -117,9 +117,8 @@ impl LangCollectors {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::stream::lang_collectors::LangCollectors {
-		let mut self_ = LangCollectors;
 	// No instance
-		self_
+		LangCollectors
 	}
 }
 

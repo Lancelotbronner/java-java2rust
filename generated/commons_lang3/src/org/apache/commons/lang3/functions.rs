@@ -360,9 +360,8 @@ impl Functions {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::functions::Functions {
-		let mut self_ = Functions;
 	// empty
-		self_
+		Functions
 	}
 }
 

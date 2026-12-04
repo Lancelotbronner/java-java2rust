@@ -174,9 +174,8 @@ impl DateFormatUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::time::date_format_utils::DateFormatUtils {
-		let mut self_ = DateFormatUtils;
 	// empty
-		self_
+		DateFormatUtils
 	}
 }
 

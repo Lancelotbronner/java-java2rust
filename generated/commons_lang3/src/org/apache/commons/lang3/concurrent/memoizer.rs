@@ -29,8 +29,7 @@ pub struct Memoizer<I, O> {
 
 impl<I, O> Memoizer {
 	pub fn new(computable: &crate::org::apache::commons::lang3::concurrent::computable::Computable) -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
-		let mut self_ = Memoizer::new(computable, false);
-		self_
+		Memoizer::new(computable, false)
 	}
 
 	pub fn new(computable: &crate::org::apache::commons::lang3::concurrent::computable::Computable, recalculate: bool) /* thrown(java.lang.InterruptedException) */ -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
@@ -46,8 +45,7 @@ impl<I, O> Memoizer {
 	}
 
 	pub fn new(function: &java::util::function::Function) -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
-		let mut self_ = Memoizer::new(function, false);
-		self_
+		Memoizer::new(function, false)
 	}
 
 	pub fn new(function: &java::util::function::Function, recalculate: bool) -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {

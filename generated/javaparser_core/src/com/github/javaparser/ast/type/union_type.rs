@@ -706,8 +706,7 @@ impl crate::com::github::javaparser::ast::r#type::union_type::UnionType for Unio
 
 impl UnionType {
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::union_type::UnionType {
-		let mut self_ = UnionType::new(null, NodeList::new());
-		self_
+		UnionType::new(null, NodeList::new())
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, elements: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::union_type::UnionType {
@@ -722,8 +721,7 @@ impl UnionType {
 	}
 
 	pub fn new(elements: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::union_type::UnionType {
-		let mut self_ = UnionType::new(null, elements);
-		self_
+		UnionType::new(null, elements)
 	}
 }
 

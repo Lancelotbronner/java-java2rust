@@ -892,23 +892,19 @@ impl crate::com::github::javaparser::ast::body::compact_constructor_declaration:
 
 impl CompactConstructorDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
-		let mut self_ = CompactConstructorDeclaration::new(null, NodeList::new(), NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new(), BlockStmt::new());
-		self_
+		CompactConstructorDeclaration::new(null, NodeList::new(), NodeList::new(), NodeList::new(), SimpleName::new(), NodeList::new(), BlockStmt::new())
 	}
 
 	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
-		let mut self_ = CompactConstructorDeclaration::new(null, NodeList::new(Modifier::new()), NodeList::new(), NodeList::new(), SimpleName::new(name), NodeList::new(), BlockStmt::new());
-		self_
+		CompactConstructorDeclaration::new(null, NodeList::new(Modifier::new()), NodeList::new(), NodeList::new(), SimpleName::new(name), NodeList::new(), BlockStmt::new())
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &java::lang::String) -> crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
-		let mut self_ = CompactConstructorDeclaration::new(null, modifiers, NodeList::new(), NodeList::new(), SimpleName::new(name), NodeList::new(), BlockStmt::new());
-		self_
+		CompactConstructorDeclaration::new(null, modifiers, NodeList::new(), NodeList::new(), SimpleName::new(name), NodeList::new(), BlockStmt::new())
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {
-		let mut self_ = CompactConstructorDeclaration::new(null, modifiers, annotations, type_parameters, name, thrown_exceptions, body);
-		self_
+		CompactConstructorDeclaration::new(null, modifiers, annotations, type_parameters, name, thrown_exceptions, body)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::body::compact_constructor_declaration::CompactConstructorDeclaration {

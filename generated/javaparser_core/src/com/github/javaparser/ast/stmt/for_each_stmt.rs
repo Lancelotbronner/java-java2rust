@@ -813,13 +813,11 @@ impl crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt for F
 
 impl ForEachStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt {
-		let mut self_ = ForEachStmt::new(null, VariableDeclarationExpr::new(), NameExpr::new(), ReturnStmt::new());
-		self_
+		ForEachStmt::new(null, VariableDeclarationExpr::new(), NameExpr::new(), ReturnStmt::new())
 	}
 
 	pub fn new(variable: &crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, iterable: &crate::com::github::javaparser::ast::expr::expression::Expression, body: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt {
-		let mut self_ = ForEachStmt::new(null, variable, iterable, body);
-		self_
+		ForEachStmt::new(null, variable, iterable, body)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, variable: &crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, iterable: &crate::com::github::javaparser::ast::expr::expression::Expression, body: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt {
@@ -838,8 +836,7 @@ impl ForEachStmt {
 	}
 
 	pub fn new(variable: &crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, iterable: &java::lang::String, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt {
-		let mut self_ = ForEachStmt::new(null, variable, NameExpr::new(iterable), body);
-		self_
+		ForEachStmt::new(null, variable, NameExpr::new(iterable), body)
 	}
 }
 

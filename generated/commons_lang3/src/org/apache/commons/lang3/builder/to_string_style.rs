@@ -107,13 +107,12 @@ impl ToStringStyle {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle {
-		let mut self_ = ToStringStyle {
+		ToStringStyle {
 			use_short_class_name: false,
 			field_separator_at_start: false,
 			field_separator_at_end: false,
 			..
-		};
-		self_
+		}
 	}
 
 	/// Appends to the {@code toString} a {@code boolean} value.
@@ -1336,10 +1335,9 @@ impl DefaultToStringStyle {
 	const serialVersionUID: i64 = 1;
 
 	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::DefaultToStringStyle {
-		let mut self_ = DefaultToStringStyle {
+		DefaultToStringStyle {
 			base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::new(),
-		};
-		self_
+		}
 	}
 
 	/// Ensure Singleton after serialization.

@@ -950,8 +950,7 @@ impl crate::com::github::javaparser::ast::body::callable_declaration::CallableDe
 
 impl<T> CallableDeclaration {
 	fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {
-		let mut self_ = CallableDeclaration::new(null, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, receiver_parameter);
-		self_
+		CallableDeclaration::new(null, modifiers, annotations, type_parameters, name, parameters, thrown_exceptions, receiver_parameter)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, type_parameters: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, parameters: &crate::com::github::javaparser::ast::node_list::NodeList, thrown_exceptions: &crate::com::github::javaparser::ast::node_list::NodeList, receiver_parameter: &crate::com::github::javaparser::ast::body::receiver_parameter::ReceiverParameter) -> crate::com::github::javaparser::ast::body::callable_declaration::CallableDeclaration {

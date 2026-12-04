@@ -648,23 +648,19 @@ impl crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLev
 
 impl ArrayCreationLevel {
 	pub fn new() -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
-		let mut self_ = ArrayCreationLevel::new(null, null, NodeList::new());
-		self_
+		ArrayCreationLevel::new(null, null, NodeList::new())
 	}
 
 	pub fn new(dimension: i32) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
-		let mut self_ = ArrayCreationLevel::new(null, IntegerLiteralExpr::new("" + dimension), NodeList::new());
-		self_
+		ArrayCreationLevel::new(null, IntegerLiteralExpr::new("" + dimension), NodeList::new())
 	}
 
 	pub fn new(dimension: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
-		let mut self_ = ArrayCreationLevel::new(null, dimension, NodeList::new());
-		self_
+		ArrayCreationLevel::new(null, dimension, NodeList::new())
 	}
 
 	pub fn new(dimension: &crate::com::github::javaparser::ast::expr::expression::Expression, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {
-		let mut self_ = ArrayCreationLevel::new(null, dimension, annotations);
-		self_
+		ArrayCreationLevel::new(null, dimension, annotations)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, dimension: &crate::com::github::javaparser::ast::expr::expression::Expression, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel {

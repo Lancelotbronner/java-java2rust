@@ -25,9 +25,8 @@ impl Consumers {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::function::consumers::Consumers {
-		let mut self_ = Consumers;
 	// No instances.
-		self_
+		Consumers
 	}
 }
 

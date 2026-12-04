@@ -361,10 +361,9 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::wh
 
 impl WhileStatementContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::stmt::while_stmt::WhileStmt, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::while_statement_context::WhileStatementContext {
-		let mut self_ = WhileStatementContext {
+		WhileStatementContext {
 			base: StatementContext::new(wrapped_node, type_solver),
-		};
-		self_
+		}
 	}
 }
 

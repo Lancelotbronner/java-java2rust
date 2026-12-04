@@ -20,9 +20,8 @@ impl Predicates {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::function::predicates::Predicates {
-		let mut self_ = Predicates;
 	// empty
-		self_
+		Predicates
 	}
 }
 

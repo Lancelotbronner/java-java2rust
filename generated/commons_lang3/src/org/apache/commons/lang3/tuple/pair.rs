@@ -62,9 +62,8 @@ impl<L, R> Pair {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::tuple::pair::Pair {
-		let mut self_ = Pair;
 	// empty
-		self_
+		Pair
 	}
 
 	/// Accepts this key and value as arguments to the given consumer.

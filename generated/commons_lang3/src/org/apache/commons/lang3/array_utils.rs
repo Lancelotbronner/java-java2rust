@@ -8252,9 +8252,8 @@ impl ArrayUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::array_utils::ArrayUtils {
-		let mut self_ = ArrayUtils;
 	// empty
-		self_
+		ArrayUtils
 	}
 }
 

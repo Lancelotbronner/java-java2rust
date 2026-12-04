@@ -900,13 +900,11 @@ impl crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiter
 
 impl DoubleLiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
-		let mut self_ = DoubleLiteralExpr::new(null, "0");
-		self_
+		DoubleLiteralExpr::new(null, "0")
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
-		let mut self_ = DoubleLiteralExpr::new(null, value);
-		self_
+		DoubleLiteralExpr::new(null, value)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
@@ -919,8 +917,7 @@ impl DoubleLiteralExpr {
 	}
 
 	pub fn new(value: f64) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
-		let mut self_ = DoubleLiteralExpr::new(null, &String::valueOf(value));
-		self_
+		DoubleLiteralExpr::new(null, &String::valueOf(value))
 	}
 }
 

@@ -36,13 +36,11 @@ impl CsmList {
 	}
 
 	pub fn new(property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, separator: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_list::CsmList {
-		let mut self_ = CsmList::new(property, CsmNone::new(), separator, CsmNone::new(), CsmNone::new());
-		self_
+		CsmList::new(property, CsmNone::new(), separator, CsmNone::new(), CsmNone::new())
 	}
 
 	pub fn new(property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_list::CsmList {
-		let mut self_ = CsmList::new(property, CsmNone::new(), CsmNone::new(), CsmNone::new(), CsmNone::new());
-		self_
+		CsmList::new(property, CsmNone::new(), CsmNone::new(), CsmNone::new(), CsmNone::new())
 	}
 
 	pub fn new(property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, separator_pre: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, separator_post: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, preceeding: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, following: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_list::CsmList {

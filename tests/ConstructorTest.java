@@ -1,10 +1,10 @@
 import org.junit.jupiter.api.Test;
 
-/// Constructors build a value, not a `self`: the body opens with a `let mut self_ = <literal>`
-/// binding (see ConstructorInfo), and the value is yielded as the body's trailing expression.
+/// Constructors build a value, not a `self`: bodies that use the instance bind it as `self_`
+/// (see ConstructorInfo), while others yield the struct literal as the body's final expression.
 /// Java field initializers become Rust struct-field defaults and are omitted from this literal.
-/// A delegation call is not a statement any more either: `this(…)` becomes the binding, `super(…)`
-/// the `base:` entry of the literal (see InheritanceTest / SuperThisTest for those).
+/// A delegation call is not a statement any more either: `this(…)` becomes the constructed value,
+/// and `super(…)` the `base:` entry of the literal (see InheritanceTest / SuperThisTest).
 public class ConstructorTest {
 
 	// The field Java assigns in the constructor body prints as `self_.` — the local, not a
@@ -13,7 +13,7 @@ public class ConstructorTest {
 	public void canBindTheInstanceAsALocal() {
 		String java = """
 			class A { int x; A(int x) { this.x = x; } }
-			""";
+		""";
 		String expected = """
 			struct A {
 				x: i32,
@@ -103,8 +103,33 @@ public class ConstructorTest {
 			
 			impl A {
 				fn new() -> crate::A {
-					let mut self_ = A;
-					self_
+					A
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canYieldTheStructLiteralWithoutBindingAnUnusedInstance() {
+		String java = """
+			class Builder {
+				String replacements = null;
+				String synopsis = null;
+				Builder() { }
+			}
+			""";
+		String expected = """
+			struct Builder {
+				replacements: java::lang::String = null,
+				synopsis: java::lang::String = null,
+			}
+
+			impl Builder {
+				fn new() -> crate::Builder {
+					Builder {
+						..
+					}
 				}
 			}
 			""";
@@ -150,12 +175,10 @@ public class ConstructorTest {
 			
 			impl A {
 				fn new() -> crate::A {
-					let mut self_ = A;
-			
 					let r: Runnable = || {
 						return;
 					};
-					self_
+					A
 				}
 			}
 			""";

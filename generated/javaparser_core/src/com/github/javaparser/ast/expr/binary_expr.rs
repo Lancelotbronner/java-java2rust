@@ -937,13 +937,11 @@ impl crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr for Bina
 
 impl BinaryExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
-		let mut self_ = BinaryExpr::new(null, BooleanLiteralExpr::new(), BooleanLiteralExpr::new(), crate::com::github::javaparser::ast::expr::binary_expr::Operator::Equals);
-		self_
+		BinaryExpr::new(null, BooleanLiteralExpr::new(), BooleanLiteralExpr::new(), crate::com::github::javaparser::ast::expr::binary_expr::Operator::Equals)
 	}
 
 	pub fn new(left: &crate::com::github::javaparser::ast::expr::expression::Expression, right: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &crate::com::github::javaparser::ast::expr::binary_expr::Operator) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
-		let mut self_ = BinaryExpr::new(null, left, right, operator);
-		self_
+		BinaryExpr::new(null, left, right, operator)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, left: &crate::com::github::javaparser::ast::expr::expression::Expression, right: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &crate::com::github::javaparser::ast::expr::binary_expr::Operator) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {

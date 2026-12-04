@@ -28,8 +28,7 @@ impl InheritanceUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::reflect::inheritance_utils::InheritanceUtils {
-		let mut self_ = InheritanceUtils;
 	// empty
-		self_
+		InheritanceUtils
 	}
 }

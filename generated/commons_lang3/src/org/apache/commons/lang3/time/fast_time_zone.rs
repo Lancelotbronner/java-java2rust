@@ -56,8 +56,7 @@ impl FastTimeZone {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::time::fast_time_zone::FastTimeZone {
-		let mut self_ = FastTimeZone;
-		self_
+		FastTimeZone
 	}
 }
 

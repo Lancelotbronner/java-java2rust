@@ -16,9 +16,8 @@ pub struct Navigator;
 
 impl Navigator {
 	fn new() -> crate::com::github::javaparser::resolution::navigator::Navigator {
-		let mut self_ = Navigator;
 	// prevent instantiation
-		self_
+		Navigator
 	}
 
 	pub fn demand_class(cu: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, qualified_name: &java::lang::String) -> crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration {

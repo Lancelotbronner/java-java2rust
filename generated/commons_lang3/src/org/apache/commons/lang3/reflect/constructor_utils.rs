@@ -277,8 +277,7 @@ impl ConstructorUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::reflect::constructor_utils::ConstructorUtils {
-		let mut self_ = ConstructorUtils;
 	// empty
-		self_
+		ConstructorUtils
 	}
 }

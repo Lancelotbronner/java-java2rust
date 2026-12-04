@@ -59,10 +59,9 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bo
 
 impl FalseBound {
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::false_bound::FalseBound {
-		let mut self_ = FalseBound {
+		FalseBound {
 			base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound::new(),
-		};
-		self_
+		}
 	}
 
 	pub fn get_instance() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::false_bound::FalseBound {

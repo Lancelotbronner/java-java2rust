@@ -159,20 +159,18 @@ impl<T> AtomicInitializer {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::atomic_initializer::AtomicInitializer {
-		let mut self_ = AtomicInitializer {
+	// empty
+		AtomicInitializer {
 			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer::new(),
 			..
-		};
-	// empty
-		self_
+		}
 	}
 
 	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::concurrent::atomic_initializer::AtomicInitializer {
-		let mut self_ = AtomicInitializer {
+		AtomicInitializer {
 			base: AbstractConcurrentInitializer::new(initializer, closer),
 			..
-		};
-		self_
+		}
 	}
 }
 
@@ -192,11 +190,10 @@ pub struct Builder<I, T> {
 
 impl<I, T> Builder {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::atomic_initializer::Builder {
-		let mut self_ = Builder {
-			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder::new(),
-		};
 	// empty
-		self_
+		Builder {
+			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder::new(),
+		}
 	}
 
 	pub fn get(&self) -> I {

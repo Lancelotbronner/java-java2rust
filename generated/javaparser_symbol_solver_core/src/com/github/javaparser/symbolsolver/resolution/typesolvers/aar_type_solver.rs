@@ -16,13 +16,11 @@ pub struct AarTypeSolver {
 
 impl AarTypeSolver {
 	pub fn new(aar_file: &java::lang::String) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::aar_type_solver::AarTypeSolver {
-		let mut self_ = AarTypeSolver::new(File::new(aar_file));
-		self_
+		AarTypeSolver::new(File::new(aar_file))
 	}
 
 	pub fn new(aar_file: &java::nio::file::Path) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::aar_type_solver::AarTypeSolver {
-		let mut self_ = AarTypeSolver::new(&aar_file.toFile());
-		self_
+		AarTypeSolver::new(&aar_file.toFile())
 	}
 
 	pub fn new(aar_file: &java::io::File) /* thrown(java.io.IOException | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::aar_type_solver::AarTypeSolver {

@@ -10,8 +10,7 @@ pub struct CodeGenerationUtils;
 
 impl CodeGenerationUtils {
 	fn new() -> crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils {
-		let mut self_ = CodeGenerationUtils;
-		self_
+		CodeGenerationUtils
 	}
 
 	pub fn getter_name(r#type: &java::lang::Class, name: &java::lang::String) -> java::lang::String {

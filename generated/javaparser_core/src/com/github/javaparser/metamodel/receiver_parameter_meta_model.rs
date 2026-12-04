@@ -17,12 +17,11 @@ pub struct ReceiverParameterMetaModel {
 
 impl ReceiverParameterMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::receiver_parameter_meta_model::ReceiverParameterMetaModel {
-		let mut self_ = ReceiverParameterMetaModel {
+		ReceiverParameterMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ReceiverParameter>(), "ReceiverParameter", "com.github.javaparser.ast.body", false, false),
 			annotations_property_meta_model: null,
 			name_property_meta_model: null,
 			type_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

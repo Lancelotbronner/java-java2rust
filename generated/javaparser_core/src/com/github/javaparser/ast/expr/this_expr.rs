@@ -918,13 +918,11 @@ impl crate::com::github::javaparser::ast::expr::this_expr::ThisExpr for ThisExpr
 
 impl ThisExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::this_expr::ThisExpr {
-		let mut self_ = ThisExpr::new(null, null);
-		self_
+		ThisExpr::new(null, null)
 	}
 
 	pub fn new(type_name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::this_expr::ThisExpr {
-		let mut self_ = ThisExpr::new(null, type_name);
-		self_
+		ThisExpr::new(null, type_name)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, type_name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::this_expr::ThisExpr {

@@ -14,9 +14,8 @@ pub struct AnnotationDeclarationMetaModel {
 
 impl AnnotationDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::annotation_declaration_meta_model::AnnotationDeclarationMetaModel {
-		let mut self_ = AnnotationDeclarationMetaModel {
+		AnnotationDeclarationMetaModel {
 			base: TypeDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<AnnotationDeclaration>(), "AnnotationDeclaration", "com.github.javaparser.ast.body", false, false),
-		};
-		self_
+		}
 	}
 }

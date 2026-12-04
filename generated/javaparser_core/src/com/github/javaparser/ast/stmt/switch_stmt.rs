@@ -789,13 +789,11 @@ impl crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt for Swit
 
 impl SwitchStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
-		let mut self_ = SwitchStmt::new(null, NameExpr::new(), NodeList::new());
-		self_
+		SwitchStmt::new(null, NameExpr::new(), NodeList::new())
 	}
 
 	pub fn new(selector: &crate::com::github::javaparser::ast::expr::expression::Expression, entries: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {
-		let mut self_ = SwitchStmt::new(null, selector, entries);
-		self_
+		SwitchStmt::new(null, selector, entries)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, selector: &crate::com::github::javaparser::ast::expr::expression::Expression, entries: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt {

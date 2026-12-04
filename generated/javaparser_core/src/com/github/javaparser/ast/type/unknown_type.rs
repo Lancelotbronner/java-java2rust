@@ -685,8 +685,7 @@ impl crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType for 
 
 impl UnknownType {
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType {
-		let mut self_ = UnknownType::new(null);
-		self_
+		UnknownType::new(null)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::r#type::unknown_type::UnknownType {

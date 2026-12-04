@@ -741,13 +741,11 @@ impl crate::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt for Retu
 
 impl ReturnStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
-		let mut self_ = ReturnStmt::new(null, null);
-		self_
+		ReturnStmt::new(null, null)
 	}
 
 	pub fn new(expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
-		let mut self_ = ReturnStmt::new(null, expression);
-		self_
+		ReturnStmt::new(null, expression)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
@@ -762,8 +760,7 @@ impl ReturnStmt {
 	}
 
 	pub fn new(expression: &java::lang::String) -> crate::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt {
-		let mut self_ = ReturnStmt::new(null, NameExpr::new(expression));
-		self_
+		ReturnStmt::new(null, NameExpr::new(expression))
 	}
 }
 

@@ -616,8 +616,7 @@ impl Failable {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::function::failable::Failable {
-		let mut self_ = Failable;
 	// empty
-		self_
+		Failable
 	}
 }

@@ -924,13 +924,11 @@ impl crate::com::github::javaparser::ast::expr::cast_expr::CastExpr for CastExpr
 
 impl CastExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
-		let mut self_ = CastExpr::new(null, ClassOrInterfaceType::new(), NameExpr::new());
-		self_
+		CastExpr::new(null, ClassOrInterfaceType::new(), NameExpr::new())
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
-		let mut self_ = CastExpr::new(null, r#type, expression);
-		self_
+		CastExpr::new(null, r#type, expression)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {

@@ -18,13 +18,12 @@ pub struct LambdaExprMetaModel {
 
 impl LambdaExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::lambda_expr_meta_model::LambdaExprMetaModel {
-		let mut self_ = LambdaExprMetaModel {
+		LambdaExprMetaModel {
 			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<LambdaExpr>(), "LambdaExpr", "com.github.javaparser.ast.expr", false, false),
 			body_property_meta_model: null,
 			is_enclosing_parameters_property_meta_model: null,
 			parameters_property_meta_model: null,
 			expression_body_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

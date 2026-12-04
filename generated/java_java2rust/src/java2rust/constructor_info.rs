@@ -24,10 +24,9 @@ pub trait ConstructorInfo: crate::java2rust::function_info::FunctionInfo {
 	/// /// {@link FieldInfo.defaultValue}, with the {@link BaseFieldInfo} entry taken from a
 	/// /// `super(…)` call instead of the implicit no-argument one Java supplies.
 	fn binding(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::lang::String;
-	/// /// The body with the value spliced in:
-	/// /// `{	let mut self_ = <binding>;	<statements>	self_	}` - the block keeps whatever
-	/// /// printed before its `{` (a comment), the statements mutate the local, and the trailing
-	/// /// `self_` is the function's value (a constructor prints `-> <class>`).
+	/// /// The body with the value spliced in. A body that refers to {@link RECEIVER} binds it
+	/// /// before its statements and yields it at the end; otherwise the value itself is the
+	/// /// body's final expression, after any statements that do not use the instance.
 	fn assemble(&self, block: &java::lang::String, binding: &java::lang::String) -> java::lang::String;
 	/// /// The delegation call that starts this constructor's body, if any - Java allows only
 	/// /// one of the two forms, and only as the first statement.
@@ -140,10 +139,9 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 		}
 		return self.literal(transpiler, call);
 	}
-	/// /// The body with the value spliced in:
-	/// /// `{	let mut self_ = <binding>;	<statements>	self_	}` - the block keeps whatever
-	/// /// printed before its `{` (a comment), the statements mutate the local, and the trailing
-	/// /// `self_` is the function's value (a constructor prints `-> <class>`).
+	/// /// The body with the value spliced in. A body that refers to {@link RECEIVER} binds it
+	/// /// before its statements and yields it at the end; otherwise the value itself is the
+	/// /// body's final expression, after any statements that do not use the instance.
 	fn assemble(&self, block: &java::lang::String, binding: &java::lang::String) -> java::lang::String {
 		/* final */ let open: i32 = block.indexOf("{");
 		/* final */ let close: i32 = block.lastIndexOf("}");
@@ -152,8 +150,12 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 			return block;
 		}
 		// The statements keep their own indentation; only the whitespace the block left
-		// before its `}` goes, so `self_` lands on the line after the last statement.
+		// before its `}` goes, so the yielded value lands on the line after the last statement.
 		/* final */ let inner: String = block.substring(open + 1, close).replaceAll("[ \\t\\r\\n]+$", "");
+		if !inner.contains(crate::java2rust::constructor_info::ConstructorInfo::RECEIVER) {
+			/* final */ let body: String = if inner.isEmpty() || inner.startsWith("\n") || inner.startsWith("\r") { inner } else { "\n" + inner };
+			return block.substring(0, open + 1) + (if body.isEmpty() { "\n\t" } else { body + "\n\t" }) + binding + "\n}";
+		}
 		return block.substring(0, open + 1) + "\n\tlet mut " + crate::java2rust::constructor_info::ConstructorInfo::RECEIVER + " = " + binding + ";" + (if inner.isEmpty() { "" } else { "\n" + inner }) + "\n\t" + crate::java2rust::constructor_info::ConstructorInfo::RECEIVER + "\n}";
 	}
 	/// /// The delegation call that starts this constructor's body, if any - Java allows only

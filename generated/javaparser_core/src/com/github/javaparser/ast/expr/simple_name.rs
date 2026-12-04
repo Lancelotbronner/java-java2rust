@@ -585,13 +585,11 @@ impl crate::com::github::javaparser::ast::expr::simple_name::SimpleName for Simp
 
 impl SimpleName {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName {
-		let mut self_ = SimpleName::new(null, "empty");
-		self_
+		SimpleName::new(null, "empty")
 	}
 
 	pub fn new(identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName {
-		let mut self_ = SimpleName::new(null, identifier);
-		self_
+		SimpleName::new(null, identifier)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::simple_name::SimpleName {

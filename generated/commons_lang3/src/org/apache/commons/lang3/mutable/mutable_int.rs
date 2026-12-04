@@ -19,11 +19,10 @@ impl MutableInt {
 	const serialVersionUID: i64 = 512176391864;
 
 	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt {
-		let mut self_ = MutableInt {
+		MutableInt {
 			base: java::lang::Number::new(),
 			value: 0,
-		};
-		self_
+		}
 	}
 
 	pub fn new(value: i32) -> crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt {

@@ -101,9 +101,8 @@ impl ArchUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::arch_utils::ArchUtils {
-		let mut self_ = ArchUtils;
 	// empty
-		self_
+		ArchUtils
 	}
 }
 

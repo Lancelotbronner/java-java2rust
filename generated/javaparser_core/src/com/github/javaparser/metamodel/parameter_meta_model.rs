@@ -20,7 +20,7 @@ pub struct ParameterMetaModel {
 
 impl ParameterMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::parameter_meta_model::ParameterMetaModel {
-		let mut self_ = ParameterMetaModel {
+		ParameterMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<Parameter>(), "Parameter", "com.github.javaparser.ast.body", false, false),
 			annotations_property_meta_model: null,
 			is_var_args_property_meta_model: null,
@@ -28,7 +28,6 @@ impl ParameterMetaModel {
 			name_property_meta_model: null,
 			type_property_meta_model: null,
 			var_args_annotations_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

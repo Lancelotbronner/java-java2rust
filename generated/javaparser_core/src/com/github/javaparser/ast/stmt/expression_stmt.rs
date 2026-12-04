@@ -724,13 +724,11 @@ impl crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt 
 
 impl ExpressionStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
-		let mut self_ = ExpressionStmt::new(null, BooleanLiteralExpr::new());
-		self_
+		ExpressionStmt::new(null, BooleanLiteralExpr::new())
 	}
 
 	pub fn new(expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {
-		let mut self_ = ExpressionStmt::new(null, expression);
-		self_
+		ExpressionStmt::new(null, expression)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt {

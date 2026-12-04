@@ -176,8 +176,7 @@ impl IEEE754rUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::math::i_e_e_e754r_utils::IEEE754rUtils {
-		let mut self_ = IEEE754rUtils;
 	// empty
-		self_
+		IEEE754rUtils
 	}
 }

@@ -21,11 +21,10 @@ impl MutableDouble {
 	const serialVersionUID: i64 = 1587163916;
 
 	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_double::MutableDouble {
-		let mut self_ = MutableDouble {
+		MutableDouble {
 			base: java::lang::Number::new(),
 			value: 0,
-		};
-		self_
+		}
 	}
 
 	pub fn new(value: f64) -> crate::org::apache::commons::lang3::mutable::mutable_double::MutableDouble {

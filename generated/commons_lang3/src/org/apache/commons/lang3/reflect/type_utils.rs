@@ -1253,9 +1253,8 @@ impl TypeUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::reflect::type_utils::TypeUtils {
-		let mut self_ = TypeUtils;
 	// empty
-		self_
+		TypeUtils
 	}
 }
 
@@ -1380,11 +1379,10 @@ pub struct WildcardTypeBuilder {
 
 impl WildcardTypeBuilder {
 	fn new() -> crate::org::apache::commons::lang3::reflect::type_utils::WildcardTypeBuilder {
-		let mut self_ = WildcardTypeBuilder {
+		WildcardTypeBuilder {
 			upper_bounds: null,
 			lower_bounds: null,
-		};
-		self_
+		}
 	}
 
 	/// {@inheritDoc}

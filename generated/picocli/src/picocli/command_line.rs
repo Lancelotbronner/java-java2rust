@@ -140,13 +140,11 @@ impl CommandLine {
 	pub const VERSION: java::lang::String = "4.7.7";
 
 	pub fn new(command: &java::lang::Object) -> crate::picocli::command_line::CommandLine {
-		let mut self_ = CommandLine::new(command, DefaultFactory::new());
-		self_
+		CommandLine::new(command, DefaultFactory::new())
 	}
 
 	pub fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::CommandLine {
-		let mut self_ = CommandLine::new(command, factory, true);
-		self_
+		CommandLine::new(command, factory, true)
 	}
 
 	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::CommandLine {
@@ -3257,8 +3255,7 @@ impl ExitCode {
 	pub const USAGE: i32 = 2;
 
 	fn new() -> crate::picocli::command_line::ExitCode {
-		let mut self_ = ExitCode;
-		self_
+		ExitCode
 	}
 }
 
@@ -5078,10 +5075,9 @@ pub struct Builder {
 
 impl Builder {
 	pub fn new() -> crate::picocli::command_line::Builder {
-		let mut self_ = Builder {
+		Builder {
 			..
-		};
-		self_
+		}
 	}
 
 	pub fn new(old: &crate::picocli::command_line::RegexTransformer) -> crate::picocli::command_line::Builder {
@@ -5750,8 +5746,7 @@ pub struct Model;
 
 impl Model {
 	fn new() -> crate::picocli::command_line::Model {
-		let mut self_ = Model;
-		self_
+		Model
 	}
 
 	fn initializable(current: &java::lang::Object, candidate: &java::lang::Object, default_value: &java::lang::Object) -> bool {
@@ -5827,8 +5822,7 @@ struct CaseAwareLinkedMap<K, V> {
 
 impl<K, V> CaseAwareLinkedMap {
 	pub fn new() -> crate::picocli::command_line::CaseAwareLinkedMap {
-		let mut self_ = CaseAwareLinkedMap::new(ENGLISH);
-		self_
+		CaseAwareLinkedMap::new(ENGLISH)
 	}
 
 	pub fn new(locale: &java::util::Locale) -> crate::picocli::command_line::CaseAwareLinkedMap {
@@ -7976,8 +7970,7 @@ impl UsageMessageSpec {
 	const DEFAULT_SINGLE_VALUE: java::lang::String = "";
 
 	pub fn new() -> crate::picocli::command_line::UsageMessageSpec {
-		let mut self_ = UsageMessageSpec::new(null);
-		self_
+		UsageMessageSpec::new(null)
 	}
 
 	fn new(interpolator: &crate::picocli::command_line::Interpolator) -> crate::picocli::command_line::UsageMessageSpec {
@@ -10467,7 +10460,7 @@ struct Builder<T> {
 
 impl<T> Builder {
 	fn new() -> crate::picocli::command_line::Builder {
-		let mut self_ = Builder {
+		Builder {
 			user_object: null,
 			arity: null,
 			description: null,
@@ -10497,8 +10490,7 @@ impl<T> Builder {
 			to_string: null,
 			annotated_element: null,
 			..
-		};
-		self_
+		}
 	}
 
 	fn new(original: &crate::picocli::command_line::ArgSpec) -> crate::picocli::command_line::Builder {
@@ -11737,12 +11729,11 @@ pub struct Builder {
 
 impl Builder {
 	fn new() -> crate::picocli::command_line::Builder {
-		let mut self_ = Builder {
+		Builder {
 			base: Builder::new(),
 			capacity: null,
 			index: null,
-		};
-		self_
+		}
 	}
 
 	fn new(original: &crate::picocli::command_line::PositionalParamSpec) -> crate::picocli::command_line::Builder {
@@ -12481,7 +12472,7 @@ pub struct Builder {
 
 impl Builder {
 	fn new() -> crate::picocli::command_line::Builder {
-		let mut self_ = Builder {
+		Builder {
 			getter: null,
 			setter: null,
 			scope: null,
@@ -12490,8 +12481,7 @@ impl Builder {
 			heading_key: null,
 			topological_sort_done: null,
 			..
-		};
-		self_
+		}
 	}
 
 	fn new(source: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Builder {
@@ -13725,13 +13715,11 @@ pub struct Messages {
 
 impl Messages {
 	pub fn new(spec: &crate::picocli::command_line::CommandSpec, base_name: &java::lang::String) -> crate::picocli::command_line::Messages {
-		let mut self_ = Messages::new(spec, base_name, &crate::picocli::command_line::Messages::create_bundle(base_name));
-		self_
+		Messages::new(spec, base_name, &crate::picocli::command_line::Messages::create_bundle(base_name))
 	}
 
 	pub fn new(spec: &crate::picocli::command_line::CommandSpec, rb: &java::util::ResourceBundle) -> crate::picocli::command_line::Messages {
-		let mut self_ = Messages::new(spec, &crate::picocli::command_line::Messages::extract_name(rb), rb);
-		self_
+		Messages::new(spec, &crate::picocli::command_line::Messages::extract_name(rb), rb)
 	}
 
 	pub fn new(spec: &crate::picocli::command_line::CommandSpec, base_name: &java::lang::String, rb: &java::util::ResourceBundle) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Messages {
@@ -14403,8 +14391,7 @@ struct FieldBinding {
 
 impl FieldBinding {
 	fn new(scope: &java::lang::Object, field: &java::lang::reflect::Field) -> crate::picocli::command_line::FieldBinding {
-		let mut self_ = FieldBinding::new(&ObjectScope::as_scope(scope), field);
-		self_
+		FieldBinding::new(&ObjectScope::as_scope(scope), field)
 	}
 
 	fn new(scope: &crate::picocli::command_line::IScope, field: &java::lang::reflect::Field) -> crate::picocli::command_line::FieldBinding {
@@ -18358,8 +18345,7 @@ impl BuiltIn {
 	}
 
 	fn new() -> crate::picocli::command_line::BuiltIn {
-		let mut self_ = BuiltIn;
-		self_
+		BuiltIn
 	}
 }
 
@@ -19111,18 +19097,15 @@ impl Help {
 	}
 
 	pub fn new(command: &java::lang::Object) -> crate::picocli::command_line::Help {
-		let mut self_ = Help::new(command, crate::picocli::command_line::Ansi::Auto);
-		self_
+		Help::new(command, crate::picocli::command_line::Ansi::Auto)
 	}
 
 	pub fn new(command: &java::lang::Object, ansi: &crate::picocli::command_line::Ansi) -> crate::picocli::command_line::Help {
-		let mut self_ = Help::new(command, &crate::picocli::command_line::Help::default_color_scheme(ansi));
-		self_
+		Help::new(command, &crate::picocli::command_line::Help::default_color_scheme(ansi))
 	}
 
 	pub fn new(command: &java::lang::Object, color_scheme: &crate::picocli::command_line::ColorScheme) -> crate::picocli::command_line::Help {
-		let mut self_ = Help::new(&CommandSpec::for_annotated_object(command, DefaultFactory::new()), color_scheme);
-		self_
+		Help::new(&CommandSpec::for_annotated_object(command, DefaultFactory::new()), color_scheme)
 	}
 
 	pub fn new(command_spec: &crate::picocli::command_line::CommandSpec, color_scheme: &crate::picocli::command_line::ColorScheme) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Help {
@@ -20660,13 +20643,11 @@ pub struct Layout {
 
 impl Layout {
 	pub fn new(color_scheme: &crate::picocli::command_line::ColorScheme, table_width: i32) -> crate::picocli::command_line::Layout {
-		let mut self_ = Layout::new(color_scheme, &TextTable::for_default_columns(color_scheme, crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH + 4, table_width));
-		self_
+		Layout::new(color_scheme, &TextTable::for_default_columns(color_scheme, crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH + 4, table_width))
 	}
 
 	pub fn new(color_scheme: &crate::picocli::command_line::ColorScheme, text_table: &crate::picocli::command_line::TextTable) -> crate::picocli::command_line::Layout {
-		let mut self_ = Layout::new(color_scheme, text_table, DefaultOptionRenderer::new(false, " "), DefaultParameterRenderer::new(false, " "));
-		self_
+		Layout::new(color_scheme, text_table, DefaultOptionRenderer::new(false, " "), DefaultParameterRenderer::new(false, " "))
 	}
 
 	pub fn new(color_scheme: &crate::picocli::command_line::ColorScheme, text_table: &crate::picocli::command_line::TextTable, option_renderer: &crate::picocli::command_line::IOptionRenderer, parameter_renderer: &crate::picocli::command_line::IParameterRenderer) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Layout {
@@ -20994,8 +20975,7 @@ impl TextTable {
 	}
 
 	fn new(ansi: &crate::picocli::command_line::Ansi, columns: &[crate::picocli::command_line::Column]) -> crate::picocli::command_line::TextTable {
-		let mut self_ = TextTable::new(&Help::default_color_scheme(ansi), columns);
-		self_
+		TextTable::new(&Help::default_color_scheme(ansi), columns)
 	}
 
 	fn new(color_scheme: &crate::picocli::command_line::ColorScheme, columns: &[crate::picocli::command_line::Column]) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TextTable {
@@ -21628,11 +21608,10 @@ pub struct Builder {
 
 impl Builder {
 	pub fn new() -> crate::picocli::command_line::Builder {
-		let mut self_ = Builder {
+		Builder {
 			markup_map: null,
 			..
-		};
-		self_
+		}
 	}
 
 	pub fn new(ansi: &crate::picocli::command_line::Ansi) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Builder {
@@ -22121,8 +22100,7 @@ pub struct Text {
 
 impl Text {
 	pub fn new(max_length: i32) -> crate::picocli::command_line::Text {
-		let mut self_ = Text::new(max_length, &Help::default_color_scheme(Ansi));
-		self_
+		Text::new(max_length, &Help::default_color_scheme(Ansi))
 	}
 
 	pub fn new(max_length: i32, color_scheme: &crate::picocli::command_line::ColorScheme) -> crate::picocli::command_line::Text {
@@ -22158,8 +22136,7 @@ impl Text {
 	}
 
 	pub fn new(input: &java::lang::String) -> crate::picocli::command_line::Text {
-		let mut self_ = Text::new(input, &Help::default_color_scheme(Ansi));
-		self_
+		Text::new(input, &Help::default_color_scheme(Ansi))
 	}
 
 	pub fn new(input: &java::lang::String, color_scheme: &crate::picocli::command_line::ColorScheme) -> crate::picocli::command_line::Text {
@@ -22468,8 +22445,7 @@ impl Assert {
 	}
 
 	fn new() -> crate::picocli::command_line::Assert {
-		let mut self_ = Assert;
-		self_
+		Assert
 	}
 }
 
@@ -22493,11 +22469,10 @@ pub struct Tracer {
 
 impl Tracer {
 	fn new() -> crate::picocli::command_line::Tracer {
-		let mut self_ = Tracer {
+		Tracer {
 			modified: false,
 			..
-		};
-		self_
+		}
 	}
 
 	/// Returns the trace level that needs to be matched or exceeded for internal tracing statements to be printed.
@@ -22628,17 +22603,15 @@ impl PicocliException {
 	const serialVersionUID: i64 = -2574128880125050818;
 
 	pub fn new(msg: &java::lang::String) -> crate::picocli::command_line::PicocliException {
-		let mut self_ = PicocliException {
+		PicocliException {
 			base: RuntimeException::new(msg),
-		};
-		self_
+		}
 	}
 
 	pub fn new(msg: &java::lang::String, t: &java::lang::Throwable) -> crate::picocli::command_line::PicocliException {
-		let mut self_ = PicocliException {
+		PicocliException {
 			base: RuntimeException::new(msg, t),
-		};
-		self_
+		}
 	}
 }
 
@@ -22654,17 +22627,15 @@ impl InitializationException {
 	const serialVersionUID: i64 = 8423014001666638895;
 
 	pub fn new(msg: &java::lang::String) -> crate::picocli::command_line::InitializationException {
-		let mut self_ = InitializationException {
+		InitializationException {
 			base: PicocliException::new(msg),
-		};
-		self_
+		}
 	}
 
 	pub fn new(msg: &java::lang::String, ex: &java::lang::Exception) -> crate::picocli::command_line::InitializationException {
-		let mut self_ = InitializationException {
+		InitializationException {
 			base: PicocliException::new(msg, ex),
-		};
-		self_
+		}
 	}
 }
 
@@ -22720,10 +22691,9 @@ impl TypeConversionException {
 	const serialVersionUID: i64 = 4251973913816346114;
 
 	pub fn new(msg: &java::lang::String) -> crate::picocli::command_line::TypeConversionException {
-		let mut self_ = TypeConversionException {
+		TypeConversionException {
 			base: PicocliException::new(msg),
-		};
-		self_
+		}
 	}
 }
 
@@ -22833,8 +22803,7 @@ impl MissingParameterException {
 	const serialVersionUID: i64 = 5075678535706338753;
 
 	pub fn new(command_line: &crate::picocli::command_line::CommandLine, missing: &crate::picocli::command_line::ArgSpec, msg: &java::lang::String) -> crate::picocli::command_line::MissingParameterException {
-		let mut self_ = MissingParameterException::new(command_line, &Collections::singletonList(missing), msg);
-		self_
+		MissingParameterException::new(command_line, &Collections::singletonList(missing), msg)
 	}
 
 	pub fn new(command_line: &crate::picocli::command_line::CommandLine, missing: &java::util::Collection, msg: &java::lang::String) -> crate::picocli::command_line::MissingParameterException {
@@ -22870,10 +22839,9 @@ impl MutuallyExclusiveArgsException {
 	const serialVersionUID: i64 = -5557715106221420986;
 
 	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String) -> crate::picocli::command_line::MutuallyExclusiveArgsException {
-		let mut self_ = MutuallyExclusiveArgsException {
+		MutuallyExclusiveArgsException {
 			base: ParameterException::new(command_line, msg),
-		};
-		self_
+		}
 	}
 }
 
@@ -22889,10 +22857,9 @@ impl DuplicateNameException {
 	const serialVersionUID: i64 = -4126747467955626054;
 
 	pub fn new(msg: &java::lang::String) -> crate::picocli::command_line::DuplicateNameException {
-		let mut self_ = DuplicateNameException {
+		DuplicateNameException {
 			base: InitializationException::new(msg),
-		};
-		self_
+		}
 	}
 }
 
@@ -22907,10 +22874,9 @@ impl DuplicateOptionAnnotationsException {
 	const serialVersionUID: i64 = -3355128012575075641;
 
 	pub fn new(msg: &java::lang::String) -> crate::picocli::command_line::DuplicateOptionAnnotationsException {
-		let mut self_ = DuplicateOptionAnnotationsException {
+		DuplicateOptionAnnotationsException {
 			base: DuplicateNameException::new(msg),
-		};
-		self_
+		}
 	}
 
 	fn create(name: &java::lang::String, arg_spec1: &crate::picocli::command_line::ArgSpec, arg_spec2: &crate::picocli::command_line::ArgSpec) -> crate::picocli::command_line::DuplicateOptionAnnotationsException {
@@ -22929,10 +22895,9 @@ impl ParameterIndexGapException {
 	const serialVersionUID: i64 = -1520981133257618319;
 
 	pub fn new(msg: &java::lang::String) -> crate::picocli::command_line::ParameterIndexGapException {
-		let mut self_ = ParameterIndexGapException {
+		ParameterIndexGapException {
 			base: InitializationException::new(msg),
-		};
-		self_
+		}
 	}
 }
 
@@ -22949,21 +22914,18 @@ impl UnmatchedArgumentException {
 	const serialVersionUID: i64 = -8700426380701452440;
 
 	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String) -> crate::picocli::command_line::UnmatchedArgumentException {
-		let mut self_ = UnmatchedArgumentException {
+		UnmatchedArgumentException {
 			base: ParameterException::new(command_line, msg),
 			..
-		};
-		self_
+		}
 	}
 
 	pub fn new(command_line: &crate::picocli::command_line::CommandLine, args: &java::util::Stack) -> crate::picocli::command_line::UnmatchedArgumentException {
-		let mut self_ = UnmatchedArgumentException::new(command_line, ArrayList::new(&crate::picocli::command_line::CommandLine::reverse(args)));
-		self_
+		UnmatchedArgumentException::new(command_line, ArrayList::new(&crate::picocli::command_line::CommandLine::reverse(args)))
 	}
 
 	pub fn new(command_line: &crate::picocli::command_line::CommandLine, args: &java::util::List) -> crate::picocli::command_line::UnmatchedArgumentException {
-		let mut self_ = UnmatchedArgumentException::new(command_line, args, "");
-		self_
+		UnmatchedArgumentException::new(command_line, args, "")
 	}
 
 	pub fn new(command_line: &crate::picocli::command_line::CommandLine, args: &java::util::List, extra_msg: &java::lang::String) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::UnmatchedArgumentException {
@@ -23112,10 +23074,9 @@ impl MaxValuesExceededException {
 	const serialVersionUID: i64 = 6536145439570100641;
 
 	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String) -> crate::picocli::command_line::MaxValuesExceededException {
-		let mut self_ = MaxValuesExceededException {
+		MaxValuesExceededException {
 			base: ParameterException::new(command_line, msg),
-		};
-		self_
+		}
 	}
 }
 
@@ -23159,10 +23120,9 @@ impl MissingTypeConverterException {
 	const serialVersionUID: i64 = -6050931703233083760;
 
 	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String) -> crate::picocli::command_line::MissingTypeConverterException {
-		let mut self_ = MissingTypeConverterException {
+		MissingTypeConverterException {
 			base: ParameterException::new(command_line, msg),
-		};
-		self_
+		}
 	}
 }
 
@@ -23226,11 +23186,10 @@ pub struct PropertiesDefaultProvider {
 
 impl PropertiesDefaultProvider {
 	pub fn new() -> crate::picocli::command_line::PropertiesDefaultProvider {
-		let mut self_ = PropertiesDefaultProvider {
+		PropertiesDefaultProvider {
 			properties: null,
 			location: null,
-		};
-		self_
+		}
 	}
 
 	pub fn new(properties: &java::util::Properties) -> crate::picocli::command_line::PropertiesDefaultProvider {

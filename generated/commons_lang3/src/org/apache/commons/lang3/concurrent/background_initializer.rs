@@ -384,8 +384,7 @@ impl<T> BackgroundInitializer {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
-		let mut self_ = BackgroundInitializer::new(null);
-		self_
+		BackgroundInitializer::new(null)
 	}
 
 	fn new(exec: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
@@ -428,12 +427,11 @@ pub struct Builder<I, T> {
 
 impl<I, T> Builder {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::background_initializer::Builder {
-		let mut self_ = Builder {
+	// empty
+		Builder {
 			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder::new(),
 			external_executor: null,
-		};
-	// empty
-		self_
+		}
 	}
 
 	pub fn get(&self) -> I {

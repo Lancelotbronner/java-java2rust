@@ -16,12 +16,11 @@ pub struct RustTyParams {
 
 impl RustTyParams {
 	pub fn new() -> crate::java2rust::rust_ty_params::RustTyParams {
-		let mut self_ = RustTyParams {
+		RustTyParams {
 			impl_cache: null,
 			bounds_cache: null,
 			..
-		};
-		self_
+		}
 	}
 
 	pub fn analyze(&mut self, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {

@@ -563,9 +563,8 @@ impl DurationFormatUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils {
-		let mut self_ = DurationFormatUtils;
 	// empty
-		self_
+		DurationFormatUtils
 	}
 }
 

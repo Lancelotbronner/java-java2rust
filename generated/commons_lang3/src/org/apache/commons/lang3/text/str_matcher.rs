@@ -115,8 +115,7 @@ impl StrMatcher {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::text::str_matcher::StrMatcher {
-		let mut self_ = StrMatcher;
-		self_
+		StrMatcher
 	}
 
 	/// Tests whether the number of matching characters, zero for no match.
@@ -253,10 +252,9 @@ struct NoMatcher {
 
 impl NoMatcher {
 	fn new() -> crate::org::apache::commons::lang3::text::str_matcher::NoMatcher {
-		let mut self_ = NoMatcher {
+		NoMatcher {
 			base: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher::new(),
-		};
-		self_
+		}
 	}
 
 	/// Always returns {@code false}.
@@ -323,10 +321,9 @@ struct TrimMatcher {
 
 impl TrimMatcher {
 	fn new() -> crate::org::apache::commons::lang3::text::str_matcher::TrimMatcher {
-		let mut self_ = TrimMatcher {
+		TrimMatcher {
 			base: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher::new(),
-		};
-		self_
+		}
 	}
 
 	/// Tests whether or not the given character matches.

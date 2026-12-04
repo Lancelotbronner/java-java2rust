@@ -669,8 +669,7 @@ impl crate::com::github::javaparser::ast::r#type::void_type::VoidType for VoidTy
 
 impl VoidType {
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::void_type::VoidType {
-		let mut self_ = VoidType::new(null);
-		self_
+		VoidType::new(null)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::r#type::void_type::VoidType {

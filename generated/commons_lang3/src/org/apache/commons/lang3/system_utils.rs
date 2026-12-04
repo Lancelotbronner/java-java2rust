@@ -344,8 +344,7 @@ impl SystemUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::system_utils::SystemUtils {
-		let mut self_ = SystemUtils;
-		self_
+		SystemUtils
 	}
 }
 

@@ -44,9 +44,8 @@ impl ClassLoaderUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::class_loader_utils::ClassLoaderUtils {
-		let mut self_ = ClassLoaderUtils;
 	// empty
-		self_
+		ClassLoaderUtils
 	}
 }
 

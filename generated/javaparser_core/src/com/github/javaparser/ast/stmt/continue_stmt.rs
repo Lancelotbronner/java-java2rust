@@ -742,18 +742,15 @@ impl crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt for 
 
 impl ContinueStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt {
-		let mut self_ = ContinueStmt::new(null, null);
-		self_
+		ContinueStmt::new(null, null)
 	}
 
 	pub fn new(label: &java::lang::String) -> crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt {
-		let mut self_ = ContinueStmt::new(null, SimpleName::new(label));
-		self_
+		ContinueStmt::new(null, SimpleName::new(label))
 	}
 
 	pub fn new(label: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt {
-		let mut self_ = ContinueStmt::new(null, label);
-		self_
+		ContinueStmt::new(null, label)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, label: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt {

@@ -735,13 +735,11 @@ impl crate::com::github::javaparser::ast::stmt::yield_stmt::YieldStmt for YieldS
 
 impl YieldStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::yield_stmt::YieldStmt {
-		let mut self_ = YieldStmt::new(null, NameExpr::new());
-		self_
+		YieldStmt::new(null, NameExpr::new())
 	}
 
 	pub fn new(expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::yield_stmt::YieldStmt {
-		let mut self_ = YieldStmt::new(null, expression);
-		self_
+		YieldStmt::new(null, expression)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::yield_stmt::YieldStmt {

@@ -314,13 +314,11 @@ impl SimpleCharStream {
 	}
 
 	pub fn new(dstream: &crate::com::github::javaparser::provider::Provider, startline: i32, startcolumn: i32) -> crate::com::github::javaparser::simple_char_stream::SimpleCharStream {
-		let mut self_ = SimpleCharStream::new(dstream, startline, startcolumn, crate::com::github::javaparser::abstract_char_stream::AbstractCharStream::DEFAULT_BUF_SIZE);
-		self_
+		SimpleCharStream::new(dstream, startline, startcolumn, crate::com::github::javaparser::abstract_char_stream::AbstractCharStream::DEFAULT_BUF_SIZE)
 	}
 
 	pub fn new(dstream: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::simple_char_stream::SimpleCharStream {
-		let mut self_ = SimpleCharStream::new(dstream, 1, 1, crate::com::github::javaparser::abstract_char_stream::AbstractCharStream::DEFAULT_BUF_SIZE);
-		self_
+		SimpleCharStream::new(dstream, 1, 1, crate::com::github::javaparser::abstract_char_stream::AbstractCharStream::DEFAULT_BUF_SIZE)
 	}
 }
 

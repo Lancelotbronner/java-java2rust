@@ -951,13 +951,11 @@ impl crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlo
 
 impl TextBlockLiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr {
-		let mut self_ = TextBlockLiteralExpr::new(null, "empty");
-		self_
+		TextBlockLiteralExpr::new(null, "empty")
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr {
-		let mut self_ = TextBlockLiteralExpr::new(null, value);
-		self_
+		TextBlockLiteralExpr::new(null, value)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr {

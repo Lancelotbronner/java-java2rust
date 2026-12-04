@@ -728,13 +728,11 @@ impl crate::com::github::javaparser::ast::stmt::local_class_declaration_stmt::Lo
 
 impl LocalClassDeclarationStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt {
-		let mut self_ = LocalClassDeclarationStmt::new(null, ClassOrInterfaceDeclaration::new());
-		self_
+		LocalClassDeclarationStmt::new(null, ClassOrInterfaceDeclaration::new())
 	}
 
 	pub fn new(class_declaration: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration) -> crate::com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt {
-		let mut self_ = LocalClassDeclarationStmt::new(null, class_declaration);
-		self_
+		LocalClassDeclarationStmt::new(null, class_declaration)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, class_declaration: &crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration) -> crate::com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt {

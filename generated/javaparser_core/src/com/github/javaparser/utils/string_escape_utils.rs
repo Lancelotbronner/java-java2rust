@@ -11,8 +11,7 @@ pub struct StringEscapeUtils;
 
 impl StringEscapeUtils {
 	fn new() -> crate::com::github::javaparser::utils::string_escape_utils::StringEscapeUtils {
-		let mut self_ = StringEscapeUtils;
-		self_
+		StringEscapeUtils
 	}
 
 	/// <p>Escapes the characters in a {@code String} using Java String rules.</p>

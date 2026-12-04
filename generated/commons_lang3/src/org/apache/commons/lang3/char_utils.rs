@@ -379,9 +379,8 @@ impl CharUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::char_utils::CharUtils {
-		let mut self_ = CharUtils;
 	// empty
-		self_
+		CharUtils
 	}
 }
 

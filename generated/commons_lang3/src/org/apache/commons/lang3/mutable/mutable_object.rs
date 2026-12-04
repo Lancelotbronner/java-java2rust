@@ -17,10 +17,9 @@ impl<T> MutableObject {
 	const serialVersionUID: i64 = 86241875189;
 
 	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_object::MutableObject {
-		let mut self_ = MutableObject {
+		MutableObject {
 			value: null,
-		};
-		self_
+		}
 	}
 
 	pub fn new(value: T) -> crate::org::apache::commons::lang3::mutable::mutable_object::MutableObject {

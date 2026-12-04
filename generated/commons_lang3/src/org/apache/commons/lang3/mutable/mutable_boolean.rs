@@ -20,10 +20,9 @@ impl MutableBoolean {
 	const serialVersionUID: i64 = -4830728138360036487;
 
 	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {
-		let mut self_ = MutableBoolean {
+		MutableBoolean {
 			value: false,
-		};
-		self_
+		}
 	}
 
 	pub fn new(value: bool) -> crate::org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {

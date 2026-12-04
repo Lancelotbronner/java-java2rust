@@ -1270,9 +1270,8 @@ impl ClassUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::class_utils::ClassUtils {
-		let mut self_ = ClassUtils;
 	// empty
-		self_
+		ClassUtils
 	}
 }
 

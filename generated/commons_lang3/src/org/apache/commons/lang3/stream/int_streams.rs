@@ -31,8 +31,7 @@ impl IntStreams {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::stream::int_streams::IntStreams {
-		let mut self_ = IntStreams;
 	// empty
-		self_
+		IntStreams
 	}
 }

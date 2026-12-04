@@ -17,9 +17,10 @@ import java.util.stream.Collectors;
 public class ConstructorInfo extends FunctionInfo {
 	/// The instance a constructor body builds, named `self_`. Rust has no `self` before
 	/// the value exists - `let mut self = …` is not even a binding (`error: `mut` must be
-    /// followed by a named binding`) - so the constructor creates a local from a struct
-	/// literal, mutates that, and finishes with it as the function's value. {@link RustVisitor}
-	/// prints this name wherever a member body would print `self`.
+	/// followed by a named binding`) - so a body that uses the instance creates a local from
+	/// a struct literal and mutates that. {@link RustVisitor} prints this name wherever a
+	/// member body would print `self`; when the body does not use it, the literal is yielded
+	/// directly instead.
 	public static final String RECEIVER = "self_";
 	public final ConstructorDeclaration java;
 	public final ResolvedConstructorDeclaration resolved;
@@ -118,10 +119,9 @@ public class ConstructorInfo extends FunctionInfo {
 		return literal(transpiler, call);
 	}
 
-	/// The body with the value spliced in:
-	/// `{	let mut self_ = <binding>;	<statements>	self_	}` - the block keeps whatever
-	/// printed before its `{` (a comment), the statements mutate the local, and the trailing
-	/// `self_` is the function's value (a constructor prints `-> <class>`).
+	/// The body with the value spliced in. A body that refers to {@link RECEIVER} binds it
+	/// before its statements and yields it at the end; otherwise the value itself is the
+	/// body's final expression, after any statements that do not use the instance.
 	private String assemble(final String block, final String binding) {
 		final int open = block.indexOf("{");
 		final int close = block.lastIndexOf("}");
@@ -129,8 +129,12 @@ public class ConstructorInfo extends FunctionInfo {
 			// No block to splice into: an unhandled construct printed in place of the body.
 			return block;
 		// The statements keep their own indentation; only the whitespace the block left
-		// before its `}` goes, so `self_` lands on the line after the last statement.
+		// before its `}` goes, so the yielded value lands on the line after the last statement.
 		final String inner = block.substring(open + 1, close).replaceAll("[ \\t\\r\\n]+$", "");
+		if (!inner.contains(RECEIVER)) {
+			final String body = inner.isEmpty() || inner.startsWith("\n") || inner.startsWith("\r") ? inner : "\n" + inner;
+			return block.substring(0, open + 1) + (body.isEmpty() ? "\n\t" : body + "\n\t") + binding + "\n}";
+		}
 		return block.substring(
 			0,
 			open + 1) + "\n\tlet mut " + RECEIVER + " = " + binding + ";" + (inner.isEmpty() ? "" : "\n" + inner) + "\n\t" + RECEIVER + "\n}";

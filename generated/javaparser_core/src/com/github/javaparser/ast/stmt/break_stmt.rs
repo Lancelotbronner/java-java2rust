@@ -754,18 +754,15 @@ impl crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt for BreakS
 
 impl BreakStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt {
-		let mut self_ = BreakStmt::new(null, null);
-		self_
+		BreakStmt::new(null, null)
 	}
 
 	pub fn new(label: &java::lang::String) -> crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt {
-		let mut self_ = BreakStmt::new(null, SimpleName::new(label));
-		self_
+		BreakStmt::new(null, SimpleName::new(label))
 	}
 
 	pub fn new(label: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt {
-		let mut self_ = BreakStmt::new(null, label);
-		self_
+		BreakStmt::new(null, label)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, label: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt {

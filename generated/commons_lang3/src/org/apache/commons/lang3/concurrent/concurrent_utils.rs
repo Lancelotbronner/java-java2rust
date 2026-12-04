@@ -248,8 +248,7 @@ impl ConcurrentUtils {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::concurrent::concurrent_utils::ConcurrentUtils {
-		let mut self_ = ConcurrentUtils;
-		self_
+		ConcurrentUtils
 	}
 }
 

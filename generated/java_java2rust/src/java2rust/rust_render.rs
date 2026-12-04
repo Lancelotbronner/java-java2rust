@@ -15,8 +15,7 @@ pub struct RustRender;
 
 impl RustRender {
 	fn new() -> crate::java2rust::rust_render::RustRender {
-		let mut self_ = RustRender;
-		self_
+		RustRender
 	}
 
 	pub fn render(item: &crate::java2rust::rust_item::RustItem) -> java::lang::String {

@@ -148,9 +148,8 @@ impl LockingVisitors {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LockingVisitors {
-		let mut self_ = LockingVisitors;
 	// empty
-		self_
+		LockingVisitors
 	}
 }
 
@@ -368,15 +367,14 @@ pub struct LVBuilder<O, L, B> {
 
 impl<O, L, B> LVBuilder {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder {
-		let mut self_ = LVBuilder {
+	// empty
+		LVBuilder {
 			base: crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier::new(),
 			lock: null,
 			object: null,
 			read_lock_supplier: null,
 			write_lock_supplier: null,
-		};
-	// empty
-		self_
+		}
 	}
 
 	pub fn get(&self) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LockVisitor {
@@ -445,17 +443,15 @@ impl<O> ReadWriteLockVisitor {
 	}
 
 	fn new(builder: &crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
-		let mut self_ = ReadWriteLockVisitor {
+		ReadWriteLockVisitor {
 			base: LockVisitor::new(builder),
-		};
-		self_
+		}
 	}
 
 	fn new(object: O, read_write_lock: &java::util::concurrent::locks::ReadWriteLock) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
-		let mut self_ = ReadWriteLockVisitor {
+		ReadWriteLockVisitor {
 			base: LockVisitor::new(object, read_write_lock, readWriteLock::readLock, readWriteLock::writeLock),
-		};
-		self_
+		}
 	}
 }
 
@@ -468,11 +464,10 @@ pub struct Builder<O> {
 
 impl<O> Builder {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
-		let mut self_ = Builder {
-			base: crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder::new(),
-		};
 	// empty
-		self_
+		Builder {
+			base: crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder::new(),
+		}
 	}
 
 	pub fn get(&self) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::ReadWriteLockVisitor {
@@ -508,17 +503,15 @@ impl<O> ReentrantLockVisitor {
 	}
 
 	fn new(builder: &crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
-		let mut self_ = ReentrantLockVisitor {
+		ReentrantLockVisitor {
 			base: LockVisitor::new(builder),
-		};
-		self_
+		}
 	}
 
 	fn new(object: O, reentrant_lock: &java::util::concurrent::locks::ReentrantLock) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
-		let mut self_ = ReentrantLockVisitor {
+		ReentrantLockVisitor {
 			base: LockVisitor::new(object, reentrant_lock, || reentrant_lock, || reentrant_lock),
-		};
-		self_
+		}
 	}
 }
 
@@ -531,11 +524,10 @@ pub struct Builder<O> {
 
 impl<O> Builder {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
-		let mut self_ = Builder {
-			base: crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder::new(),
-		};
 	// empty
-		self_
+		Builder {
+			base: crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder::new(),
+		}
 	}
 
 	pub fn get(&self) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::ReentrantLockVisitor {
@@ -570,17 +562,15 @@ impl<O> StampedLockVisitor {
 	}
 
 	fn new(builder: &crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::StampedLockVisitor {
-		let mut self_ = StampedLockVisitor {
+		StampedLockVisitor {
 			base: LockVisitor::new(builder),
-		};
-		self_
+		}
 	}
 
 	fn new(object: O, stamped_lock: &java::util::concurrent::locks::StampedLock) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::StampedLockVisitor {
-		let mut self_ = StampedLockVisitor {
+		StampedLockVisitor {
 			base: LockVisitor::new(object, stamped_lock, stampedLock::asReadLock, stampedLock::asWriteLock),
-		};
-		self_
+		}
 	}
 }
 
@@ -593,11 +583,10 @@ pub struct Builder<O> {
 
 impl<O> Builder {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::Builder {
-		let mut self_ = Builder {
-			base: crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder::new(),
-		};
 	// empty
-		self_
+		Builder {
+			base: crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::LVBuilder::new(),
+		}
 	}
 
 	pub fn get(&self) -> crate::org::apache::commons::lang3::concurrent::locks::locking_visitors::StampedLockVisitor {

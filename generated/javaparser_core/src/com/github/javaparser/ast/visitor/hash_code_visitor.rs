@@ -15,9 +15,8 @@ pub struct HashCodeVisitor;
 
 impl HashCodeVisitor {
 	fn new() -> crate::com::github::javaparser::ast::visitor::hash_code_visitor::HashCodeVisitor {
-		let mut self_ = HashCodeVisitor;
 	// hide constructor
-		self_
+		HashCodeVisitor
 	}
 
 	pub fn hash_code(node: &crate::com::github::javaparser::ast::node::Node) -> i32 {

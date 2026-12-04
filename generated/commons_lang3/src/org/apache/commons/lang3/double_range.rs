@@ -254,10 +254,9 @@ impl DoubleRange {
 	}
 
 	fn new(number1: &java::lang::Double, number2: &java::lang::Double) -> crate::org::apache::commons::lang3::double_range::DoubleRange {
-		let mut self_ = DoubleRange {
+		DoubleRange {
 			base: NumberRange::new(number1, number2, null),
-		};
-		self_
+		}
 	}
 }
 

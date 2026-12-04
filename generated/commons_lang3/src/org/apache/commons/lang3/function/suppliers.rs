@@ -25,9 +25,8 @@ impl Suppliers {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::function::suppliers::Suppliers {
-		let mut self_ = Suppliers;
 	// empty
-		self_
+		Suppliers
 	}
 }
 

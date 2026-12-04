@@ -117,13 +117,12 @@ impl<L, M, R> MutableTriple {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple {
-		let mut self_ = MutableTriple {
+		MutableTriple {
 			base: crate::org::apache::commons::lang3::tuple::triple::Triple::new(),
 			left: null,
 			middle: null,
 			right: null,
-		};
-		self_
+		}
 	}
 
 	pub fn new(left: L, middle: M, right: R) -> crate::org::apache::commons::lang3::tuple::mutable_triple::MutableTriple {

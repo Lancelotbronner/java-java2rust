@@ -16,11 +16,10 @@ pub struct TypeParameterMetaModel {
 
 impl TypeParameterMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::type_parameter_meta_model::TypeParameterMetaModel {
-		let mut self_ = TypeParameterMetaModel {
+		TypeParameterMetaModel {
 			base: ReferenceTypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<TypeParameter>(), "TypeParameter", "com.github.javaparser.ast.type", false, false),
 			name_property_meta_model: null,
 			type_bound_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

@@ -591,9 +591,8 @@ impl RegExUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::reg_ex_utils::RegExUtils {
-		let mut self_ = RegExUtils;
 	// empty
-		self_
+		RegExUtils
 	}
 }
 

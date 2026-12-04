@@ -8,10 +8,9 @@ impl UncheckedReflectiveOperationException {
 	const serialVersionUID: i64 = 1;
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::unchecked_reflective_operation_exception::UncheckedReflectiveOperationException {
-		let mut self_ = UncheckedReflectiveOperationException {
+		UncheckedReflectiveOperationException {
 			base: UncheckedException::new(cause),
-		};
-		self_
+		}
 	}
 }
 

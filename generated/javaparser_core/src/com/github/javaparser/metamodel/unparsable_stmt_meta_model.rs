@@ -14,9 +14,8 @@ pub struct UnparsableStmtMetaModel {
 
 impl UnparsableStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::unparsable_stmt_meta_model::UnparsableStmtMetaModel {
-		let mut self_ = UnparsableStmtMetaModel {
+		UnparsableStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<UnparsableStmt>(), "UnparsableStmt", "com.github.javaparser.ast.stmt", false, false),
-		};
-		self_
+		}
 	}
 }

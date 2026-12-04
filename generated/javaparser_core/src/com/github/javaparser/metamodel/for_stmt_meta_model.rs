@@ -18,13 +18,12 @@ pub struct ForStmtMetaModel {
 
 impl ForStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::for_stmt_meta_model::ForStmtMetaModel {
-		let mut self_ = ForStmtMetaModel {
+		ForStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ForStmt>(), "ForStmt", "com.github.javaparser.ast.stmt", false, false),
 			body_property_meta_model: null,
 			compare_property_meta_model: null,
 			initialization_property_meta_model: null,
 			update_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

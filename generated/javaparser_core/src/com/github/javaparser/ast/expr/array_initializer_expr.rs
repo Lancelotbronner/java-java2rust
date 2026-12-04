@@ -909,13 +909,11 @@ impl crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayIni
 
 impl ArrayInitializerExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
-		let mut self_ = ArrayInitializerExpr::new(null, NodeList::new());
-		self_
+		ArrayInitializerExpr::new(null, NodeList::new())
 	}
 
 	pub fn new(values: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
-		let mut self_ = ArrayInitializerExpr::new(null, values);
-		self_
+		ArrayInitializerExpr::new(null, values)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, values: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {

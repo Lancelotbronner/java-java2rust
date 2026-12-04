@@ -306,9 +306,8 @@ impl LocaleUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::locale_utils::LocaleUtils {
-		let mut self_ = LocaleUtils;
 	// empty
-		self_
+		LocaleUtils
 	}
 }
 

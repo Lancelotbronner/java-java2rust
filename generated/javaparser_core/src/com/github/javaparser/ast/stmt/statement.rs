@@ -782,8 +782,7 @@ impl crate::com::github::javaparser::ast::stmt::statement::Statement for Stateme
 
 impl Statement {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::statement::Statement {
-		let mut self_ = Statement::new(null);
-		self_
+		Statement::new(null)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::stmt::statement::Statement {

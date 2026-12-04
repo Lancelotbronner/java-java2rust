@@ -19,11 +19,10 @@ impl MutableShort {
 	const serialVersionUID: i64 = -2135791679;
 
 	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_short::MutableShort {
-		let mut self_ = MutableShort {
+		MutableShort {
 			base: java::lang::Number::new(),
 			value: 0,
-		};
-		self_
+		}
 	}
 
 	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_short::MutableShort {

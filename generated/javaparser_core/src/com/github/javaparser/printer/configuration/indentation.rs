@@ -22,8 +22,7 @@ impl Indentation {
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::printer::configuration::indentation::IndentType) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
-		let mut self_ = Indentation::new(r#type, crate::com::github::javaparser::printer::configuration::indentation::Indentation::DEFAULT_SIZE);
-		self_
+		Indentation::new(r#type, crate::com::github::javaparser::printer::configuration::indentation::Indentation::DEFAULT_SIZE)
 	}
 
 	/*

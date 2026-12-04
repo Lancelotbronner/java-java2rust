@@ -188,33 +188,27 @@ impl StrSubstitutor {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		let mut self_ = StrSubstitutor::new(null, crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_PREFIX, crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_SUFFIX, crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor::DEFAULT_ESCAPE);
-		self_
+		StrSubstitutor::new(null, crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_PREFIX, crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_SUFFIX, crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor::DEFAULT_ESCAPE)
 	}
 
 	pub fn new<V>(value_map: &java::util::Map) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		let mut self_ = StrSubstitutor::new(&StrLookup::map_lookup(value_map), crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_PREFIX, crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_SUFFIX, crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor::DEFAULT_ESCAPE);
-		self_
+		StrSubstitutor::new(&StrLookup::map_lookup(value_map), crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_PREFIX, crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_SUFFIX, crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor::DEFAULT_ESCAPE)
 	}
 
 	pub fn new<V>(value_map: &java::util::Map, prefix: &java::lang::String, suffix: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		let mut self_ = StrSubstitutor::new(&StrLookup::map_lookup(value_map), prefix, suffix, crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor::DEFAULT_ESCAPE);
-		self_
+		StrSubstitutor::new(&StrLookup::map_lookup(value_map), prefix, suffix, crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor::DEFAULT_ESCAPE)
 	}
 
 	pub fn new<V>(value_map: &java::util::Map, prefix: &java::lang::String, suffix: &java::lang::String, escape: u16) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		let mut self_ = StrSubstitutor::new(&StrLookup::map_lookup(value_map), prefix, suffix, escape);
-		self_
+		StrSubstitutor::new(&StrLookup::map_lookup(value_map), prefix, suffix, escape)
 	}
 
 	pub fn new<V>(value_map: &java::util::Map, prefix: &java::lang::String, suffix: &java::lang::String, escape: u16, value_delimiter: &java::lang::String) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		let mut self_ = StrSubstitutor::new(&StrLookup::map_lookup(value_map), prefix, suffix, escape, value_delimiter);
-		self_
+		StrSubstitutor::new(&StrLookup::map_lookup(value_map), prefix, suffix, escape, value_delimiter)
 	}
 
 	pub fn new(variable_resolver: &crate::org::apache::commons::lang3::text::str_lookup::StrLookup) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		let mut self_ = StrSubstitutor::new(variable_resolver, crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_PREFIX, crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_SUFFIX, crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor::DEFAULT_ESCAPE);
-		self_
+		StrSubstitutor::new(variable_resolver, crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_PREFIX, crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_SUFFIX, crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor::DEFAULT_ESCAPE)
 	}
 
 	pub fn new(variable_resolver: &crate::org::apache::commons::lang3::text::str_lookup::StrLookup, prefix: &java::lang::String, suffix: &java::lang::String, escape: u16) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
@@ -256,8 +250,7 @@ impl StrSubstitutor {
 	}
 
 	pub fn new(variable_resolver: &crate::org::apache::commons::lang3::text::str_lookup::StrLookup, prefix_matcher: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, suffix_matcher: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, escape: u16) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {
-		let mut self_ = StrSubstitutor::new(variable_resolver, prefix_matcher, suffix_matcher, escape, crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_VALUE_DELIMITER);
-		self_
+		StrSubstitutor::new(variable_resolver, prefix_matcher, suffix_matcher, escape, crate::org::apache::commons::lang3::text::str_substitutor::DEFAULT_VALUE_DELIMITER)
 	}
 
 	pub fn new(variable_resolver: &crate::org::apache::commons::lang3::text::str_lookup::StrLookup, prefix_matcher: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, suffix_matcher: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher, escape: u16, value_delimiter_matcher: &crate::org::apache::commons::lang3::text::str_matcher::StrMatcher) -> crate::org::apache::commons::lang3::text::str_substitutor::StrSubstitutor {

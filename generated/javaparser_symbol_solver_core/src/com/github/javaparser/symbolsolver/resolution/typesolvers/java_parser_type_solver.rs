@@ -42,33 +42,27 @@ impl JavaParserTypeSolver {
 	const CACHE_SIZE_UNSET: i32 = -1;
 
 	pub fn new(src_dir: &java::io::File) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		let mut self_ = JavaParserTypeSolver::new(&src_dir.toPath());
-		self_
+		JavaParserTypeSolver::new(&src_dir.toPath())
 	}
 
 	pub fn new(src_dir: &java::lang::String) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		let mut self_ = JavaParserTypeSolver::new(File::new(src_dir));
-		self_
+		JavaParserTypeSolver::new(File::new(src_dir))
 	}
 
 	pub fn new(src_dir: &java::nio::file::Path) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		let mut self_ = JavaParserTypeSolver::new(src_dir, &ParserConfiguration::new().set_language_level(javaparser_core::com::github::javaparser::parser_configuration::BLEEDING_EDGE));
-		self_
+		JavaParserTypeSolver::new(src_dir, &ParserConfiguration::new().set_language_level(javaparser_core::com::github::javaparser::parser_configuration::BLEEDING_EDGE))
 	}
 
 	pub fn new(src_dir: &java::io::File, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		let mut self_ = JavaParserTypeSolver::new(&src_dir.toPath(), parser_configuration);
-		self_
+		JavaParserTypeSolver::new(&src_dir.toPath(), parser_configuration)
 	}
 
 	pub fn new(src_dir: &java::lang::String, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		let mut self_ = JavaParserTypeSolver::new(File::new(src_dir), parser_configuration);
-		self_
+		JavaParserTypeSolver::new(File::new(src_dir), parser_configuration)
 	}
 
 	pub fn new(src_dir: &java::nio::file::Path, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
-		let mut self_ = JavaParserTypeSolver::new(src_dir, parser_configuration, crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver::CACHE_SIZE_UNSET);
-		self_
+		JavaParserTypeSolver::new(src_dir, parser_configuration, crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver::CACHE_SIZE_UNSET)
 	}
 
 	fn build_cache<TKey, TValue>(&self, cache_size_limit: i64) -> javaparser_core::com::github::javaparser::resolution::cache::cache::Cache {

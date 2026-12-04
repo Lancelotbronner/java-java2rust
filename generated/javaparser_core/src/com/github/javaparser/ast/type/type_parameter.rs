@@ -739,23 +739,19 @@ impl crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter 
 
 impl TypeParameter {
 	pub fn new() -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
-		let mut self_ = TypeParameter::new(null, SimpleName::new(), NodeList::new(), NodeList::new());
-		self_
+		TypeParameter::new(null, SimpleName::new(), NodeList::new(), NodeList::new())
 	}
 
 	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
-		let mut self_ = TypeParameter::new(null, SimpleName::new(name), NodeList::new(), NodeList::new());
-		self_
+		TypeParameter::new(null, SimpleName::new(name), NodeList::new(), NodeList::new())
 	}
 
 	pub fn new(name: &java::lang::String, type_bound: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
-		let mut self_ = TypeParameter::new(null, SimpleName::new(name), type_bound, NodeList::new());
-		self_
+		TypeParameter::new(null, SimpleName::new(name), type_bound, NodeList::new())
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_bound: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {
-		let mut self_ = TypeParameter::new(null, name, type_bound, annotations);
-		self_
+		TypeParameter::new(null, name, type_bound, annotations)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, type_bound: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter {

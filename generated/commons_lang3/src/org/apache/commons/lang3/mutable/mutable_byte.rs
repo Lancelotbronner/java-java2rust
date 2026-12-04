@@ -19,11 +19,10 @@ impl MutableByte {
 	const serialVersionUID: i64 = -1585823265;
 
 	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_byte::MutableByte {
-		let mut self_ = MutableByte {
+		MutableByte {
 			base: java::lang::Number::new(),
 			value: 0,
-		};
-		self_
+		}
 	}
 
 	pub fn new(value: i8) -> crate::org::apache::commons::lang3::mutable::mutable_byte::MutableByte {

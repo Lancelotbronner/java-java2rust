@@ -1015,9 +1015,8 @@ impl ObjectUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::object_utils::ObjectUtils {
-		let mut self_ = ObjectUtils;
 	// empty
-		self_
+		ObjectUtils
 	}
 }
 
@@ -1037,8 +1036,7 @@ impl Null {
 	const serialVersionUID: i64 = 7092611880189329093;
 
 	fn new() -> crate::org::apache::commons::lang3::object_utils::Null {
-		let mut self_ = Null;
-		self_
+		Null
 	}
 
 	/// Ensures singleton after serialization.

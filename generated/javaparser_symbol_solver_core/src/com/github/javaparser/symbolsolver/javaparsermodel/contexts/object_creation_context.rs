@@ -317,10 +317,9 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ob
 
 impl ObjectCreationContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::object_creation_context::ObjectCreationContext {
-		let mut self_ = ObjectCreationContext {
+		ObjectCreationContext {
 			base: ExpressionContext::new(wrapped_node, type_solver),
-		};
-		self_
+		}
 	}
 }
 

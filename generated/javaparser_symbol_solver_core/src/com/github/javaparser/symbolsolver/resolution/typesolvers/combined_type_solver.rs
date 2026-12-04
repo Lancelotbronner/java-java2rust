@@ -19,23 +19,19 @@ pub struct CombinedTypeSolver {
 
 impl CombinedTypeSolver {
 	pub fn new(elements: &[javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver]) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		let mut self_ = CombinedTypeSolver::new(&Arrays::asList(elements));
-		self_
+		CombinedTypeSolver::new(&Arrays::asList(elements))
 	}
 
 	pub fn new(exception_handler: &java::util::function::Predicate, elements: &[javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver]) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		let mut self_ = CombinedTypeSolver::new(exception_handler, &Arrays::asList(elements));
-		self_
+		CombinedTypeSolver::new(exception_handler, &Arrays::asList(elements))
 	}
 
 	pub fn new(elements: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		let mut self_ = CombinedTypeSolver::new(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::IGNORE_NONE, elements);
-		self_
+		CombinedTypeSolver::new(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::IGNORE_NONE, elements)
 	}
 
 	pub fn new(exception_handler: &java::util::function::Predicate, elements: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
-		let mut self_ = CombinedTypeSolver::new(exception_handler, elements, &InMemoryCache::create());
-		self_
+		CombinedTypeSolver::new(exception_handler, elements, &InMemoryCache::create())
 	}
 
 	pub fn new(exception_handler: &java::util::function::Predicate, elements: &java::lang::Iterable, type_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {

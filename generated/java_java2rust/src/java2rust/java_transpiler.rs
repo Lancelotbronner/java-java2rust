@@ -34,8 +34,7 @@ pub struct JavaTranspiler {
 
 impl JavaTranspiler {
 	pub fn new() -> crate::java2rust::java_transpiler::JavaTranspiler {
-		let mut self_ = JavaTranspiler::new(javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel::Java25);
-		self_
+		JavaTranspiler::new(javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel::Java25)
 	}
 
 	pub fn new(language_level: &javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel) -> crate::java2rust::java_transpiler::JavaTranspiler {

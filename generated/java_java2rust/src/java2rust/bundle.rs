@@ -10,10 +10,9 @@ pub struct Bundle {
 
 impl Bundle {
 	pub fn new() -> crate::java2rust::bundle::Bundle {
-		let mut self_ = Bundle {
+		Bundle {
 			..
-		};
-		self_
+		}
 	}
 
 	pub fn add(&self, path: &java::nio::file::Path, contents: &java::lang::String) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ {

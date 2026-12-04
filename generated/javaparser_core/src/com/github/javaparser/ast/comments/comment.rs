@@ -684,8 +684,7 @@ impl crate::com::github::javaparser::ast::comments::comment::Comment for Comment
 
 impl Comment {
 	pub fn new(content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::comment::Comment {
-		let mut self_ = Comment::new(null, content);
-		self_
+		Comment::new(null, content)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, content: &java::lang::String) -> crate::com::github::javaparser::ast::comments::comment::Comment {

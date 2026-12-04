@@ -872,8 +872,7 @@ impl crate::com::github::javaparser::ast::expr::null_literal_expr::NullLiteralEx
 
 impl NullLiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::null_literal_expr::NullLiteralExpr {
-		let mut self_ = NullLiteralExpr::new(null);
-		self_
+		NullLiteralExpr::new(null)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::expr::null_literal_expr::NullLiteralExpr {

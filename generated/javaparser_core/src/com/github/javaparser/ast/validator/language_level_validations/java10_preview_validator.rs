@@ -6,16 +6,15 @@ pub struct Java10PreviewValidator {
 
 impl Java10PreviewValidator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java10_preview_validator::Java10PreviewValidator {
-		let mut self_ = Java10PreviewValidator {
-			base: Java10Validator::new(),
-		};
 	// Incubator
 	// No incubator language features added within Java 10
 	// Preview
 	// No preview language features added within Java 10
 	// 2nd Preview
 	// No 2nd preview language features added within Java 10
-		self_
+		Java10PreviewValidator {
+			base: Java10Validator::new(),
+		}
 	}
 }
 

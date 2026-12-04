@@ -42,8 +42,7 @@ impl TimeZones {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::time::time_zones::TimeZones {
-		let mut self_ = TimeZones;
-		self_
+		TimeZones
 	}
 }
 

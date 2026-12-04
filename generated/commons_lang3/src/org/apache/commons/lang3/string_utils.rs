@@ -7762,9 +7762,8 @@ impl StringUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::string_utils::StringUtils {
-		let mut self_ = StringUtils;
 	// empty
-		self_
+		StringUtils
 	}
 }
 

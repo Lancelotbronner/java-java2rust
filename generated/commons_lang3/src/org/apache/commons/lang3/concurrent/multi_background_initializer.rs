@@ -330,19 +330,17 @@ impl crate::org::apache::commons::lang3::concurrent::multi_background_initialize
 
 impl MultiBackgroundInitializer {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer {
-		let mut self_ = MultiBackgroundInitializer {
+		MultiBackgroundInitializer {
 			base: crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer::new(),
 			..
-		};
-		self_
+		}
 	}
 
 	pub fn new(exec: &java::util::concurrent::ExecutorService) -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer {
-		let mut self_ = MultiBackgroundInitializer {
+		MultiBackgroundInitializer {
 			base: BackgroundInitializer::new(exec),
 			..
-		};
-		self_
+		}
 	}
 }
 

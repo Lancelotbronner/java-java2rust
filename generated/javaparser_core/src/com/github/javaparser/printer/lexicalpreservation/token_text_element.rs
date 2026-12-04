@@ -79,13 +79,11 @@ impl TokenTextElement {
 	}
 
 	fn new(token_kind: i32, text: &java::lang::String) -> crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement {
-		let mut self_ = TokenTextElement::new(JavaToken::new(token_kind, text));
-		self_
+		TokenTextElement::new(JavaToken::new(token_kind, text))
 	}
 
 	fn new(token_kind: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement {
-		let mut self_ = TokenTextElement::new(JavaToken::new(token_kind));
-		self_
+		TokenTextElement::new(JavaToken::new(token_kind))
 	}
 }
 

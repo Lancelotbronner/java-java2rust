@@ -686,18 +686,15 @@ impl crate::com::github::javaparser::ast::modules::module_declaration::ModuleDec
 
 impl ModuleDeclaration {
 	pub fn new() -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
-		let mut self_ = ModuleDeclaration::new(null, NodeList::new(), Name::new(), false, NodeList::new());
-		self_
+		ModuleDeclaration::new(null, NodeList::new(), Name::new(), false, NodeList::new())
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, is_open: bool) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
-		let mut self_ = ModuleDeclaration::new(null, NodeList::new(), name, is_open, NodeList::new());
-		self_
+		ModuleDeclaration::new(null, NodeList::new(), name, is_open, NodeList::new())
 	}
 
 	pub fn new(annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name, is_open: bool, directives: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {
-		let mut self_ = ModuleDeclaration::new(null, annotations, name, is_open, directives);
-		self_
+		ModuleDeclaration::new(null, annotations, name, is_open, directives)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name, is_open: bool, directives: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration {

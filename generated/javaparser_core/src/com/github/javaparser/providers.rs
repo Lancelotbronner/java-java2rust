@@ -10,8 +10,7 @@ pub struct Providers;
 
 impl Providers {
 	fn new() -> crate::com::github::javaparser::providers::Providers {
-		let mut self_ = Providers;
-		self_
+		Providers
 	}
 
 	pub fn provider(reader: &java::io::Reader) -> crate::com::github::javaparser::provider::Provider {

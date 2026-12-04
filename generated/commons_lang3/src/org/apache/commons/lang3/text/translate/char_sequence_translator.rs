@@ -25,9 +25,8 @@ impl CharSequenceTranslator {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
-		let mut self_ = CharSequenceTranslator;
 	// empty
-		self_
+		CharSequenceTranslator
 	}
 
 	/// Helper for non-Writer usage.

@@ -13,10 +13,9 @@ pub struct DefaultPrinterConfiguration {
 
 impl DefaultPrinterConfiguration {
 	pub fn new() -> crate::com::github::javaparser::printer::configuration::default_printer_configuration::DefaultPrinterConfiguration {
-		let mut self_ = DefaultPrinterConfiguration {
+		DefaultPrinterConfiguration {
 			..
-		};
-		self_
+		}
 	}
 
 	// contains all available options

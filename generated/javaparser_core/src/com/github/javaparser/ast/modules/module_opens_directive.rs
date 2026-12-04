@@ -684,13 +684,11 @@ impl crate::com::github::javaparser::ast::modules::module_opens_directive::Modul
 
 impl ModuleOpensDirective {
 	pub fn new() -> crate::com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective {
-		let mut self_ = ModuleOpensDirective::new(null, Name::new(), NodeList::new());
-		self_
+		ModuleOpensDirective::new(null, Name::new(), NodeList::new())
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, module_names: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective {
-		let mut self_ = ModuleOpensDirective::new(null, name, module_names);
-		self_
+		ModuleOpensDirective::new(null, name, module_names)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name, module_names: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_opens_directive::ModuleOpensDirective {

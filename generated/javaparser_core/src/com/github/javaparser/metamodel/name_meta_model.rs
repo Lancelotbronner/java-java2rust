@@ -16,11 +16,10 @@ pub struct NameMetaModel {
 
 impl NameMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::name_meta_model::NameMetaModel {
-		let mut self_ = NameMetaModel {
+		NameMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<Name>(), "Name", "com.github.javaparser.ast.expr", false, false),
 			identifier_property_meta_model: null,
 			qualifier_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

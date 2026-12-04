@@ -14,9 +14,8 @@ pub struct MarkerAnnotationExprMetaModel {
 
 impl MarkerAnnotationExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::marker_annotation_expr_meta_model::MarkerAnnotationExprMetaModel {
-		let mut self_ = MarkerAnnotationExprMetaModel {
+		MarkerAnnotationExprMetaModel {
 			base: AnnotationExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<MarkerAnnotationExpr>(), "MarkerAnnotationExpr", "com.github.javaparser.ast.expr", false, false),
-		};
-		self_
+		}
 	}
 }

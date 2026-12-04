@@ -895,11 +895,10 @@ impl crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr for Pa
 
 impl PatternExpr {
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr {
-		let mut self_ = PatternExpr {
+		PatternExpr {
 			base: crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr::new(),
 			r#type: null,
-		};
-		self_
+		}
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr {

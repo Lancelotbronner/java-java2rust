@@ -303,10 +303,9 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ar
 
 impl ArrayAccessExprContext {
 	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::array_access_expr_context::ArrayAccessExprContext {
-		let mut self_ = ArrayAccessExprContext {
+		ArrayAccessExprContext {
 			base: ExpressionContext::new(wrapped_node, type_solver),
-		};
-		self_
+		}
 	}
 }
 

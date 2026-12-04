@@ -6,9 +6,8 @@ pub struct NullType;
 
 impl NullType {
 	fn new() -> crate::com::github::javaparser::resolution::model::typesystem::null_type::NullType {
-		let mut self_ = NullType;
 	// prevent instantiation
-		self_
+		NullType
 	}
 
 	pub fn is_array(&self) -> bool {

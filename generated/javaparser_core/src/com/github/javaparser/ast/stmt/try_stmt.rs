@@ -892,18 +892,15 @@ impl crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt for TryStmt {
 
 impl TryStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt {
-		let mut self_ = TryStmt::new(null, NodeList::new(), BlockStmt::new(), NodeList::new(), null);
-		self_
+		TryStmt::new(null, NodeList::new(), BlockStmt::new(), NodeList::new(), null)
 	}
 
 	pub fn new(try_block: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, catch_clauses: &crate::com::github::javaparser::ast::node_list::NodeList, finally_block: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt {
-		let mut self_ = TryStmt::new(null, NodeList::new(), try_block, catch_clauses, finally_block);
-		self_
+		TryStmt::new(null, NodeList::new(), try_block, catch_clauses, finally_block)
 	}
 
 	pub fn new(resources: &crate::com::github::javaparser::ast::node_list::NodeList, try_block: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, catch_clauses: &crate::com::github::javaparser::ast::node_list::NodeList, finally_block: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt {
-		let mut self_ = TryStmt::new(null, resources, try_block, catch_clauses, finally_block);
-		self_
+		TryStmt::new(null, resources, try_block, catch_clauses, finally_block)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, resources: &crate::com::github::javaparser::ast::node_list::NodeList, try_block: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, catch_clauses: &crate::com::github::javaparser::ast::node_list::NodeList, finally_block: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt {

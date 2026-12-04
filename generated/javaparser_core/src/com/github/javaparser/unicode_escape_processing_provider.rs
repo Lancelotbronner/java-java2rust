@@ -25,8 +25,7 @@ impl UnicodeEscapeProcessingProvider {
 	const EOF: i32 = -1;
 
 	pub fn new(input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider {
-		let mut self_ = UnicodeEscapeProcessingProvider::new(2048, input);
-		self_
+		UnicodeEscapeProcessingProvider::new(2048, input)
 	}
 
 	pub fn new(buffer_size: i32, input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider {
@@ -260,10 +259,9 @@ pub struct PositionMapping {
 
 impl PositionMapping {
 	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping {
-		let mut self_ = PositionMapping {
+		PositionMapping {
 			..
-		};
-		self_
+		}
 	}
 
 	/// Whether this is the identity transformation.
@@ -410,11 +408,10 @@ pub struct LineCounter {
 
 impl LineCounter {
 	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter {
-		let mut self_ = LineCounter {
+		LineCounter {
 			_cr_seen: false,
 			..
-		};
-		self_
+		}
 	}
 
 	/// The line of the currently processed input character.

@@ -17,8 +17,7 @@ impl FutureTasks {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::concurrent::future_tasks::FutureTasks {
-		let mut self_ = FutureTasks;
 	// No instances needed.
-		self_
+		FutureTasks
 	}
 }

@@ -91,8 +91,7 @@ impl ClassPathUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::class_path_utils::ClassPathUtils {
-		let mut self_ = ClassPathUtils;
 	// empty
-		self_
+		ClassPathUtils
 	}
 }

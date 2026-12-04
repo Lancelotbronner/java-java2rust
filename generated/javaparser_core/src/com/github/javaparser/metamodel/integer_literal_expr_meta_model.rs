@@ -14,9 +14,8 @@ pub struct IntegerLiteralExprMetaModel {
 
 impl IntegerLiteralExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::integer_literal_expr_meta_model::IntegerLiteralExprMetaModel {
-		let mut self_ = IntegerLiteralExprMetaModel {
+		IntegerLiteralExprMetaModel {
 			base: LiteralStringValueExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<IntegerLiteralExpr>(), "IntegerLiteralExpr", "com.github.javaparser.ast.expr", false, false),
-		};
-		self_
+		}
 	}
 }

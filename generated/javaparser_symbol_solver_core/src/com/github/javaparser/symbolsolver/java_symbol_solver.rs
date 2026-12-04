@@ -340,8 +340,7 @@ struct ArrayLengthValueDeclaration;
 
 impl ArrayLengthValueDeclaration {
 	fn new() -> crate::com::github::javaparser::symbolsolver::java_symbol_solver::ArrayLengthValueDeclaration {
-		let mut self_ = ArrayLengthValueDeclaration;
-		self_
+		ArrayLengthValueDeclaration
 	}
 
 	pub fn get_name(&self) -> java::lang::String {

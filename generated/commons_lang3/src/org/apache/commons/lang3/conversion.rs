@@ -1185,9 +1185,8 @@ impl Conversion {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::conversion::Conversion {
-		let mut self_ = Conversion;
 	// empty
-		self_
+		Conversion
 	}
 }
 

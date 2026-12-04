@@ -684,13 +684,11 @@ impl crate::com::github::javaparser::ast::modules::module_provides_directive::Mo
 
 impl ModuleProvidesDirective {
 	pub fn new() -> crate::com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective {
-		let mut self_ = ModuleProvidesDirective::new(null, Name::new(), NodeList::new());
-		self_
+		ModuleProvidesDirective::new(null, Name::new(), NodeList::new())
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, with: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective {
-		let mut self_ = ModuleProvidesDirective::new(null, name, with);
-		self_
+		ModuleProvidesDirective::new(null, name, with)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name, with: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::modules::module_provides_directive::ModuleProvidesDirective {

@@ -12,9 +12,8 @@ pub struct FunctionalInterfaceLogic;
 
 impl FunctionalInterfaceLogic {
 	fn new() -> crate::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic {
-		let mut self_ = FunctionalInterfaceLogic;
 	// prevent instantiation
-		self_
+		FunctionalInterfaceLogic
 	}
 
 	/// Get the functional method defined by the type, if any.

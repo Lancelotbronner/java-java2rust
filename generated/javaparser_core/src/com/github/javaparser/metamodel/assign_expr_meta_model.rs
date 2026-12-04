@@ -17,12 +17,11 @@ pub struct AssignExprMetaModel {
 
 impl AssignExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::assign_expr_meta_model::AssignExprMetaModel {
-		let mut self_ = AssignExprMetaModel {
+		AssignExprMetaModel {
 			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<AssignExpr>(), "AssignExpr", "com.github.javaparser.ast.expr", false, false),
 			operator_property_meta_model: null,
 			target_property_meta_model: null,
 			value_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

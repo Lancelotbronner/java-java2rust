@@ -74,8 +74,7 @@ impl StopWatch {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::time::stop_watch::StopWatch {
-		let mut self_ = StopWatch::new(null);
-		self_
+		StopWatch::new(null)
 	}
 
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::time::stop_watch::StopWatch {
@@ -548,10 +547,9 @@ pub struct Split {
 
 impl Split {
 	pub fn new(label: &java::lang::String, duration: &java::time::Duration) -> crate::org::apache::commons::lang3::time::stop_watch::Split {
-		let mut self_ = Split {
+		Split {
 			base: ImmutablePair::new(label, duration),
-		};
-		self_
+		}
 	}
 
 	/// Gets the label of this split.

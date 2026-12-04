@@ -15,16 +15,14 @@ pub struct ExpressionMetaModel {
 
 impl ExpressionMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel {
-		let mut self_ = ExpressionMetaModel {
+		ExpressionMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<Expression>(), "Expression", "com.github.javaparser.ast.expr", true, false),
-		};
-		self_
+		}
 	}
 
 	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel {
-		let mut self_ = ExpressionMetaModel {
+		ExpressionMetaModel {
 			base: NodeMetaModel::new(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard),
-		};
-		self_
+		}
 	}
 }

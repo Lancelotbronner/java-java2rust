@@ -701,13 +701,11 @@ impl crate::com::github::javaparser::ast::r#type::array_type::ArrayType for Arra
 
 impl ArrayType {
 	pub fn new(component_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, origin: &crate::com::github::javaparser::ast::r#type::array_type::Origin, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayType {
-		let mut self_ = ArrayType::new(null, component_type, origin, annotations);
-		self_
+		ArrayType::new(null, component_type, origin, annotations)
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, annotations: &[crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr]) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayType {
-		let mut self_ = ArrayType::new(r#type, crate::com::github::javaparser::ast::r#type::array_type::Origin::Type, &crate::com::github::javaparser::ast::node_list::NodeList::node_list(annotations));
-		self_
+		ArrayType::new(r#type, crate::com::github::javaparser::ast::r#type::array_type::Origin::Type, &crate::com::github::javaparser::ast::node_list::NodeList::node_list(annotations))
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, component_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, origin: &crate::com::github::javaparser::ast::r#type::array_type::Origin, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayType {

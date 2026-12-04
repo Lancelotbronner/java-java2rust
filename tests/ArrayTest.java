@@ -219,10 +219,9 @@ public class ArrayTest {
 			
 			impl A {
 				fn new() -> crate::A {
-					let mut self_ = A {
+					A {
 						..
-					};
-					self_
+					}
 				}
 			}
 			""";

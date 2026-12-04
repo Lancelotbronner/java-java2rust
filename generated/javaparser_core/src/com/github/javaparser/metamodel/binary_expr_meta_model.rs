@@ -17,12 +17,11 @@ pub struct BinaryExprMetaModel {
 
 impl BinaryExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::binary_expr_meta_model::BinaryExprMetaModel {
-		let mut self_ = BinaryExprMetaModel {
+		BinaryExprMetaModel {
 			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<BinaryExpr>(), "BinaryExpr", "com.github.javaparser.ast.expr", false, false),
 			left_property_meta_model: null,
 			operator_property_meta_model: null,
 			right_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

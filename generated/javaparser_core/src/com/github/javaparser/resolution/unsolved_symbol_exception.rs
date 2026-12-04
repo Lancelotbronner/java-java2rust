@@ -9,18 +9,15 @@ pub struct UnsolvedSymbolException {
 
 impl UnsolvedSymbolException {
 	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
-		let mut self_ = UnsolvedSymbolException::new(name, null, null);
-		self_
+		UnsolvedSymbolException::new(name, null, null)
 	}
 
 	pub fn new(name: &java::lang::String, context: &java::lang::String) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
-		let mut self_ = UnsolvedSymbolException::new(name, context, null);
-		self_
+		UnsolvedSymbolException::new(name, context, null)
 	}
 
 	pub fn new(name: &java::lang::String, cause: &java::lang::Throwable) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {
-		let mut self_ = UnsolvedSymbolException::new(name, null, cause);
-		self_
+		UnsolvedSymbolException::new(name, null, cause)
 	}
 
 	pub fn new(name: &java::lang::String, context: &java::lang::String, cause: &java::lang::Throwable) -> crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException {

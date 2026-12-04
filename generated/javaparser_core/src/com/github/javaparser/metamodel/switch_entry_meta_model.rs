@@ -20,7 +20,7 @@ pub struct SwitchEntryMetaModel {
 
 impl SwitchEntryMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::switch_entry_meta_model::SwitchEntryMetaModel {
-		let mut self_ = SwitchEntryMetaModel {
+		SwitchEntryMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<SwitchEntry>(), "SwitchEntry", "com.github.javaparser.ast.stmt", false, false),
 			guard_property_meta_model: null,
 			is_default_property_meta_model: null,
@@ -28,7 +28,6 @@ impl SwitchEntryMetaModel {
 			statements_property_meta_model: null,
 			type_property_meta_model: null,
 			switch_statement_entry_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

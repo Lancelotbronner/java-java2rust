@@ -266,9 +266,8 @@ impl AnnotationUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils {
-		let mut self_ = AnnotationUtils;
 	// empty
-		self_
+		AnnotationUtils
 	}
 }
 

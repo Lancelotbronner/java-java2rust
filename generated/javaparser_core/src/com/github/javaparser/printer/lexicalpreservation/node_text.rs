@@ -25,8 +25,7 @@ impl NodeText {
 	}
 
 	fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
-		let mut self_ = NodeText::new(LinkedList::new());
-		self_
+		NodeText::new(LinkedList::new())
 	}
 
 	//

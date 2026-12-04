@@ -18,13 +18,12 @@ pub struct MethodReferenceExprMetaModel {
 
 impl MethodReferenceExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::method_reference_expr_meta_model::MethodReferenceExprMetaModel {
-		let mut self_ = MethodReferenceExprMetaModel {
+		MethodReferenceExprMetaModel {
 			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<MethodReferenceExpr>(), "MethodReferenceExpr", "com.github.javaparser.ast.expr", false, false),
 			identifier_property_meta_model: null,
 			scope_property_meta_model: null,
 			type_arguments_property_meta_model: null,
 			using_diamond_operator_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

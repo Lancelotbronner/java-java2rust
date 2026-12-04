@@ -751,13 +751,11 @@ impl crate::com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedS
 
 impl SynchronizedStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt {
-		let mut self_ = SynchronizedStmt::new(null, NameExpr::new(), BlockStmt::new());
-		self_
+		SynchronizedStmt::new(null, NameExpr::new(), BlockStmt::new())
 	}
 
 	pub fn new(expression: &crate::com::github::javaparser::ast::expr::expression::Expression, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt {
-		let mut self_ = SynchronizedStmt::new(null, expression, body);
-		self_
+		SynchronizedStmt::new(null, expression, body)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, expression: &crate::com::github::javaparser::ast::expr::expression::Expression, body: &crate::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> crate::com::github::javaparser::ast::stmt::synchronized_stmt::SynchronizedStmt {

@@ -940,13 +940,11 @@ impl crate::com::github::javaparser::ast::expr::normal_annotation_expr::NormalAn
 
 impl NormalAnnotationExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::normal_annotation_expr::NormalAnnotationExpr {
-		let mut self_ = NormalAnnotationExpr::new(null, Name::new(), NodeList::new());
-		self_
+		NormalAnnotationExpr::new(null, Name::new(), NodeList::new())
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, pairs: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::normal_annotation_expr::NormalAnnotationExpr {
-		let mut self_ = NormalAnnotationExpr::new(null, name, pairs);
-		self_
+		NormalAnnotationExpr::new(null, name, pairs)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name, pairs: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::normal_annotation_expr::NormalAnnotationExpr {

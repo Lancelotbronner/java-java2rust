@@ -920,13 +920,11 @@ impl crate::com::github::javaparser::ast::expr::unary_expr::UnaryExpr for UnaryE
 
 impl UnaryExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::unary_expr::UnaryExpr {
-		let mut self_ = UnaryExpr::new(null, IntegerLiteralExpr::new(), crate::com::github::javaparser::ast::expr::unary_expr::Operator::PostfixIncrement);
-		self_
+		UnaryExpr::new(null, IntegerLiteralExpr::new(), crate::com::github::javaparser::ast::expr::unary_expr::Operator::PostfixIncrement)
 	}
 
 	pub fn new(expression: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &crate::com::github::javaparser::ast::expr::unary_expr::Operator) -> crate::com::github::javaparser::ast::expr::unary_expr::UnaryExpr {
-		let mut self_ = UnaryExpr::new(null, expression, operator);
-		self_
+		UnaryExpr::new(null, expression, operator)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, expression: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &crate::com::github::javaparser::ast::expr::unary_expr::Operator) -> crate::com::github::javaparser::ast::expr::unary_expr::UnaryExpr {

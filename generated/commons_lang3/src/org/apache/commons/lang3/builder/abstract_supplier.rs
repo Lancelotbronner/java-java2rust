@@ -9,9 +9,8 @@ pub struct AbstractSupplier<T, B, E: java::lang::Throwable>;
 
 impl<T, B, E: java::lang::Throwable> AbstractSupplier {
 	pub fn new() -> crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier {
-		let mut self_ = AbstractSupplier;
 	// empty
-		self_
+		AbstractSupplier
 	}
 
 	/// Returns this instance typed as the subclass type {@code B}.

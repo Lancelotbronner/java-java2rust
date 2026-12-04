@@ -66,13 +66,11 @@ impl<T> DiffBuilder {
 	}
 
 	pub fn new(left: T, right: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		let mut self_ = DiffBuilder::new(left, right, style, true);
-		self_
+		DiffBuilder::new(left, right, style, true)
 	}
 
 	pub fn new(left: T, right: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, test_objects_equals: bool) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
-		let mut self_ = DiffBuilder::new(left, right, style, test_objects_equals, crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder::TO_STRING_FORMAT);
-		self_
+		DiffBuilder::new(left, right, style, test_objects_equals, crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder::TO_STRING_FORMAT)
 	}
 
 	fn new(left: T, right: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, test_objects_equals: bool, to_string_format: &java::lang::String) -> crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder {
@@ -379,14 +377,13 @@ pub struct Builder<T> {
 
 impl<T> Builder {
 	pub fn new() -> crate::org::apache::commons::lang3::builder::diff_builder::Builder {
-		let mut self_ = Builder {
+	// empty
+		Builder {
 			left: null,
 			right: null,
 			style: null,
 			..
-		};
-	// empty
-		self_
+		}
 	}
 
 	/// Builds a new configured {@link DiffBuilder}.

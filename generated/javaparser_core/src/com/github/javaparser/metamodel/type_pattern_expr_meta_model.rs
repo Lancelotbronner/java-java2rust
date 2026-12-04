@@ -16,11 +16,10 @@ pub struct TypePatternExprMetaModel {
 
 impl TypePatternExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::type_pattern_expr_meta_model::TypePatternExprMetaModel {
-		let mut self_ = TypePatternExprMetaModel {
+		TypePatternExprMetaModel {
 			base: PatternExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<TypePatternExpr>(), "TypePatternExpr", "com.github.javaparser.ast.expr", false, false),
 			modifiers_property_meta_model: null,
 			name_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

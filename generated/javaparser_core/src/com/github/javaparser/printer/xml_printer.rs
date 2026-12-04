@@ -252,10 +252,9 @@ struct RuntimeXMLStreamException {
 
 impl RuntimeXMLStreamException {
 	pub fn new(cause: &javax::xml::stream::XMLStreamException) -> crate::com::github::javaparser::printer::xml_printer::RuntimeXMLStreamException {
-		let mut self_ = RuntimeXMLStreamException {
+		RuntimeXMLStreamException {
 			base: RuntimeException::new(cause),
-		};
-		self_
+		}
 	}
 
 	pub fn get_x_m_l_stream_cause(&self) -> javax::xml::stream::XMLStreamException {

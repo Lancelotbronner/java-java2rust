@@ -21,7 +21,7 @@ pub struct CallableDeclarationMetaModel {
 
 impl CallableDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::callable_declaration_meta_model::CallableDeclarationMetaModel {
-		let mut self_ = CallableDeclarationMetaModel {
+		CallableDeclarationMetaModel {
 			base: BodyDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<CallableDeclaration>(), "CallableDeclaration", "com.github.javaparser.ast.body", true, true),
 			modifiers_property_meta_model: null,
 			name_property_meta_model: null,
@@ -29,12 +29,11 @@ impl CallableDeclarationMetaModel {
 			receiver_parameter_property_meta_model: null,
 			thrown_exceptions_property_meta_model: null,
 			type_parameters_property_meta_model: null,
-		};
-		self_
+		}
 	}
 
 	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::callable_declaration_meta_model::CallableDeclarationMetaModel {
-		let mut self_ = CallableDeclarationMetaModel {
+		CallableDeclarationMetaModel {
 			base: BodyDeclarationMetaModel::new(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard),
 			modifiers_property_meta_model: null,
 			name_property_meta_model: null,
@@ -42,7 +41,6 @@ impl CallableDeclarationMetaModel {
 			receiver_parameter_property_meta_model: null,
 			thrown_exceptions_property_meta_model: null,
 			type_parameters_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

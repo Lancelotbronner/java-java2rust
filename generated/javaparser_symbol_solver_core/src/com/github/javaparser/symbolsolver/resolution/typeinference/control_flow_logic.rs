@@ -21,8 +21,7 @@ impl ControlFlowLogic {
 	}
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::control_flow_logic::ControlFlowLogic {
-		let mut self_ = ControlFlowLogic;
-		self_
+		ControlFlowLogic
 	}
 
 	/// A break statement with no label attempts to transfer control to the innermost enclosing switch, while, do, or

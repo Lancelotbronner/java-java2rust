@@ -21,8 +21,7 @@ impl ParseProblemException {
 	}
 
 	pub fn new(throwable: &java::lang::Throwable) -> crate::com::github::javaparser::parse_problem_exception::ParseProblemException {
-		let mut self_ = ParseProblemException::new(&java::util::Collections::singletonList(Problem::new(&throwable.getMessage(), null, throwable)));
-		self_
+		ParseProblemException::new(&java::util::Collections::singletonList(Problem::new(&throwable.getMessage(), null, throwable)))
 	}
 
 	fn create_message(problems: &java::util::List) -> java::lang::String {

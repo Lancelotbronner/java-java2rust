@@ -916,13 +916,11 @@ impl crate::com::github::javaparser::ast::expr::string_literal_expr::StringLiter
 
 impl StringLiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::string_literal_expr::StringLiteralExpr {
-		let mut self_ = StringLiteralExpr::new(null, "empty");
-		self_
+		StringLiteralExpr::new(null, "empty")
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::string_literal_expr::StringLiteralExpr {
-		let mut self_ = StringLiteralExpr::new(null, &Utils::escape_end_of_lines(value));
-		self_
+		StringLiteralExpr::new(null, &Utils::escape_end_of_lines(value))
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::string_literal_expr::StringLiteralExpr {

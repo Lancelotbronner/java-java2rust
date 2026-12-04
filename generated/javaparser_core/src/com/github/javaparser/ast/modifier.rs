@@ -634,13 +634,11 @@ impl Modifier {
 	}
 
 	pub fn new() -> crate::com::github::javaparser::ast::modifier::Modifier {
-		let mut self_ = Modifier::new(crate::com::github::javaparser::ast::modifier::Keyword::Public);
-		self_
+		Modifier::new(crate::com::github::javaparser::ast::modifier::Keyword::Public)
 	}
 
 	pub fn new(keyword: &crate::com::github::javaparser::ast::modifier::Keyword) -> crate::com::github::javaparser::ast::modifier::Modifier {
-		let mut self_ = Modifier::new(null, keyword);
-		self_
+		Modifier::new(null, keyword)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, keyword: &crate::com::github::javaparser::ast::modifier::Keyword) -> crate::com::github::javaparser::ast::modifier::Modifier {

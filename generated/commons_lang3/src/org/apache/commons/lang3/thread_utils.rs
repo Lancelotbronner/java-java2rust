@@ -315,9 +315,8 @@ impl ThreadUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::thread_utils::ThreadUtils {
-		let mut self_ = ThreadUtils;
 	// empty
-		self_
+		ThreadUtils
 	}
 }
 
@@ -329,8 +328,7 @@ struct AlwaysTruePredicate;
 
 impl AlwaysTruePredicate {
 	fn new() -> crate::org::apache::commons::lang3::thread_utils::AlwaysTruePredicate {
-		let mut self_ = AlwaysTruePredicate;
-		self_
+		AlwaysTruePredicate
 	}
 
 	pub fn test(&self, thread: &java::lang::Thread) -> bool {

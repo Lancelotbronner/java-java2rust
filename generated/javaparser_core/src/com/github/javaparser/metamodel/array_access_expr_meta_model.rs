@@ -16,11 +16,10 @@ pub struct ArrayAccessExprMetaModel {
 
 impl ArrayAccessExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::array_access_expr_meta_model::ArrayAccessExprMetaModel {
-		let mut self_ = ArrayAccessExprMetaModel {
+		ArrayAccessExprMetaModel {
 			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ArrayAccessExpr>(), "ArrayAccessExpr", "com.github.javaparser.ast.expr", false, false),
 			index_property_meta_model: null,
 			name_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

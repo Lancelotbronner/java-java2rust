@@ -105,8 +105,7 @@ impl NumericEntityEscaper {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::translate::numeric_entity_escaper::NumericEntityEscaper {
-		let mut self_ = NumericEntityEscaper::new(0, Integer::MAX_VALUE, true);
-		self_
+		NumericEntityEscaper::new(0, Integer::MAX_VALUE, true)
 	}
 
 	fn new(below: i32, above: i32, between: bool) -> crate::org::apache::commons::lang3::text::translate::numeric_entity_escaper::NumericEntityEscaper {

@@ -917,13 +917,11 @@ impl crate::com::github::javaparser::ast::expr::single_member_annotation_expr::S
 
 impl SingleMemberAnnotationExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::single_member_annotation_expr::SingleMemberAnnotationExpr {
-		let mut self_ = SingleMemberAnnotationExpr::new(null, Name::new(), StringLiteralExpr::new());
-		self_
+		SingleMemberAnnotationExpr::new(null, Name::new(), StringLiteralExpr::new())
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::name::Name, member_value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::single_member_annotation_expr::SingleMemberAnnotationExpr {
-		let mut self_ = SingleMemberAnnotationExpr::new(null, name, member_value);
-		self_
+		SingleMemberAnnotationExpr::new(null, name, member_value)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::name::Name, member_value: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::single_member_annotation_expr::SingleMemberAnnotationExpr {

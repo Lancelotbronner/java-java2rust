@@ -878,9 +878,8 @@ impl ExceptionUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUtils {
-		let mut self_ = ExceptionUtils;
 	// empty
-		self_
+		ExceptionUtils
 	}
 }
 

@@ -10,9 +10,8 @@ impl ObjectToStringComparator {
 	const serialVersionUID: i64 = 1;
 
 	pub fn new() -> crate::org::apache::commons::lang3::compare::object_to_string_comparator::ObjectToStringComparator {
-		let mut self_ = ObjectToStringComparator;
 	// empty
-		self_
+		ObjectToStringComparator
 	}
 
 	pub fn compare(&self, o1: &java::lang::Object, o2: &java::lang::Object) -> i32 {

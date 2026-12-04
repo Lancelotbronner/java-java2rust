@@ -19,14 +19,13 @@ pub struct CompactConstructorDeclarationMetaModel {
 
 impl CompactConstructorDeclarationMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::compact_constructor_declaration_meta_model::CompactConstructorDeclarationMetaModel {
-		let mut self_ = CompactConstructorDeclarationMetaModel {
+		CompactConstructorDeclarationMetaModel {
 			base: BodyDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<CompactConstructorDeclaration>(), "CompactConstructorDeclaration", "com.github.javaparser.ast.body", false, false),
 			body_property_meta_model: null,
 			modifiers_property_meta_model: null,
 			name_property_meta_model: null,
 			thrown_exceptions_property_meta_model: null,
 			type_parameters_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

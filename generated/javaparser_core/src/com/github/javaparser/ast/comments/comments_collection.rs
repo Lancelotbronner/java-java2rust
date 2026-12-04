@@ -12,10 +12,9 @@ pub struct CommentsCollection {
 
 impl CommentsCollection {
 	pub fn new() -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
-		let mut self_ = CommentsCollection {
+		CommentsCollection {
 			..
-		};
-		self_
+		}
 	}
 
 	pub fn new(comments_to_copy: &java::util::Collection) -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {

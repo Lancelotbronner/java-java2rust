@@ -6,8 +6,7 @@ pub struct LexicalPreservingVisitor {
 
 impl LexicalPreservingVisitor {
 	pub fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor {
-		let mut self_ = LexicalPreservingVisitor::new(StringWriter::new());
-		self_
+		LexicalPreservingVisitor::new(StringWriter::new())
 	}
 
 	pub fn new(writer: &java::io::StringWriter) -> crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor {

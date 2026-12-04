@@ -904,18 +904,15 @@ impl crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralEx
 
 impl CharLiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
-		let mut self_ = CharLiteralExpr::new(null, "?");
-		self_
+		CharLiteralExpr::new(null, "?")
 	}
 
 	pub fn new(value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
-		let mut self_ = CharLiteralExpr::new(null, value);
-		self_
+		CharLiteralExpr::new(null, value)
 	}
 
 	pub fn new(value: u16) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
-		let mut self_ = CharLiteralExpr::new(null, &StringEscapeUtils::escape_java(&String::valueOf(value)));
-		self_
+		CharLiteralExpr::new(null, &StringEscapeUtils::escape_java(&String::valueOf(value)))
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: &java::lang::String) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {

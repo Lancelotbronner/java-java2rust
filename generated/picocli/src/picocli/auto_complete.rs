@@ -46,8 +46,7 @@ impl AutoComplete {
 	const SCRIPT_FOOTER: java::lang::String = "" + "\n" + "# Define a completion specification (a compspec) for the\n" + "# `%1$s`, `%1$s.sh`, and `%1$s.bash` commands.\n" + "# Uses the bash `complete` builtin (see [6]) to specify that shell function\n" + "# `_complete_%1$s` is responsible for generating possible completions for the\n" + "# current word on the command line.\n" + "# The `-o default` option means that if the function generated no matches, the\n" + "# default Bash completions and the Readline default filename completions are performed.\n" + "complete -F _complete_%1$s -o default %1$s %1$s.sh %1$s.bash\n";
 
 	fn new() -> crate::picocli::auto_complete::AutoComplete {
-		let mut self_ = AutoComplete;
-		self_
+		AutoComplete
 	}
 
 	/// Generates a bash completion script for the specified command class.

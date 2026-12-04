@@ -767,18 +767,15 @@ impl crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt for Asse
 
 impl AssertStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt {
-		let mut self_ = AssertStmt::new(null, BooleanLiteralExpr::new(), null);
-		self_
+		AssertStmt::new(null, BooleanLiteralExpr::new(), null)
 	}
 
 	pub fn new(check: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt {
-		let mut self_ = AssertStmt::new(null, check, null);
-		self_
+		AssertStmt::new(null, check, null)
 	}
 
 	pub fn new(check: &crate::com::github::javaparser::ast::expr::expression::Expression, message: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt {
-		let mut self_ = AssertStmt::new(null, check, message);
-		self_
+		AssertStmt::new(null, check, message)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, check: &crate::com::github::javaparser::ast::expr::expression::Expression, message: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt {

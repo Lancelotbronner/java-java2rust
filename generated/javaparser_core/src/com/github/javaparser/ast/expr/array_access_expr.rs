@@ -921,13 +921,11 @@ impl crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessEx
 
 impl ArrayAccessExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
-		let mut self_ = ArrayAccessExpr::new(null, NameExpr::new(), IntegerLiteralExpr::new());
-		self_
+		ArrayAccessExpr::new(null, NameExpr::new(), IntegerLiteralExpr::new())
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::expression::Expression, index: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
-		let mut self_ = ArrayAccessExpr::new(null, name, index);
-		self_
+		ArrayAccessExpr::new(null, name, index)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, name: &crate::com::github::javaparser::ast::expr::expression::Expression, index: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {

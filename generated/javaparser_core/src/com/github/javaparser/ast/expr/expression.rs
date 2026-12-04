@@ -1080,8 +1080,7 @@ impl crate::com::github::javaparser::ast::expr::expression::Expression for Expre
 
 impl Expression {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::expression::Expression {
-		let mut self_ = Expression::new(null);
-		self_
+		Expression::new(null)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::expr::expression::Expression {

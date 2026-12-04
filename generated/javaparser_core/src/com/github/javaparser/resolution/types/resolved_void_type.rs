@@ -4,8 +4,7 @@ pub struct ResolvedVoidType;
 
 impl ResolvedVoidType {
 	fn new() -> crate::com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType {
-		let mut self_ = ResolvedVoidType;
-		self_
+		ResolvedVoidType
 	}
 
 	pub fn describe(&self) -> java::lang::String {

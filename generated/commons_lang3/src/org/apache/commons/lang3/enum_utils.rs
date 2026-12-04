@@ -369,8 +369,7 @@ impl EnumUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::enum_utils::EnumUtils {
-		let mut self_ = EnumUtils;
 	// empty
-		self_
+		EnumUtils
 	}
 }

@@ -704,13 +704,11 @@ impl crate::com::github::javaparser::ast::modules::module_requires_directive::Mo
 
 impl ModuleRequiresDirective {
 	pub fn new() -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
-		let mut self_ = ModuleRequiresDirective::new(null, NodeList::new(), Name::new());
-		self_
+		ModuleRequiresDirective::new(null, NodeList::new(), Name::new())
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {
-		let mut self_ = ModuleRequiresDirective::new(null, modifiers, name);
-		self_
+		ModuleRequiresDirective::new(null, modifiers, name)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective {

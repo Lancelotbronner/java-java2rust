@@ -86,9 +86,8 @@ impl EntityArrays {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::translate::entity_arrays::EntityArrays {
-		let mut self_ = EntityArrays;
 	// empty
-		self_
+		EntityArrays
 	}
 }
 

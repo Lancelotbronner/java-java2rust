@@ -59,7 +59,7 @@ impl Token {
 	const serialVersionUID: i64 = 1;
 
 	pub fn new() -> crate::com::github::javaparser::token::Token {
-		let mut self_ = Token {
+		Token {
 			base: TokenBase::new(),
 			kind: 0,
 			begin_line: 0,
@@ -69,13 +69,11 @@ impl Token {
 			image: null,
 			next: null,
 			special_token: null,
-		};
-		self_
+		}
 	}
 
 	pub fn new(n_kind: i32) -> crate::com::github::javaparser::token::Token {
-		let mut self_ = Token::new(n_kind, null);
-		self_
+		Token::new(n_kind, null)
 	}
 
 	pub fn new(n_kind: i32, s_image: &java::lang::String) -> crate::com::github::javaparser::token::Token {

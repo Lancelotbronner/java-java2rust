@@ -837,10 +837,9 @@ impl RecursiveToStringStyle {
 	const serialVersionUID: i64 = 1;
 
 	pub fn new() -> crate::org::apache::commons::lang3::builder::recursive_to_string_style::RecursiveToStringStyle {
-		let mut self_ = RecursiveToStringStyle {
+		RecursiveToStringStyle {
 			base: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle::new(),
-		};
-		self_
+		}
 	}
 }
 

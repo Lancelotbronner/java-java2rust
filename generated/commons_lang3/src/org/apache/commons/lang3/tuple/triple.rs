@@ -54,9 +54,8 @@ impl<L, M, R> Triple {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::tuple::triple::Triple {
-		let mut self_ = Triple;
 	// empty
-		self_
+		Triple
 	}
 
 	/// Compares the triple based on the left element, followed by the middle element,

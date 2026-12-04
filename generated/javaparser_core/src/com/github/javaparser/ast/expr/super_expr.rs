@@ -914,13 +914,11 @@ impl crate::com::github::javaparser::ast::expr::super_expr::SuperExpr for SuperE
 
 impl SuperExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::super_expr::SuperExpr {
-		let mut self_ = SuperExpr::new(null, null);
-		self_
+		SuperExpr::new(null, null)
 	}
 
 	pub fn new(type_name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::super_expr::SuperExpr {
-		let mut self_ = SuperExpr::new(null, type_name);
-		self_
+		SuperExpr::new(null, type_name)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, type_name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::expr::super_expr::SuperExpr {

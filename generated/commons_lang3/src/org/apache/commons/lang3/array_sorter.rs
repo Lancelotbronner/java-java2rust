@@ -111,8 +111,7 @@ impl ArraySorter {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::array_sorter::ArraySorter {
-		let mut self_ = ArraySorter;
 	// empty
-		self_
+		ArraySorter
 	}
 }

@@ -690,28 +690,23 @@ impl crate::com::github::javaparser::ast::body::variable_declarator::VariableDec
 
 impl VariableDeclarator {
 	pub fn new() -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		let mut self_ = VariableDeclarator::new(null, ClassOrInterfaceType::new(), SimpleName::new(), null);
-		self_
+		VariableDeclarator::new(null, ClassOrInterfaceType::new(), SimpleName::new(), null)
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, variable_name: &java::lang::String) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		let mut self_ = VariableDeclarator::new(null, r#type, SimpleName::new(variable_name), null);
-		self_
+		VariableDeclarator::new(null, r#type, SimpleName::new(variable_name), null)
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		let mut self_ = VariableDeclarator::new(null, r#type, name, null);
-		self_
+		VariableDeclarator::new(null, r#type, name, null)
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, variable_name: &java::lang::String, initializer: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		let mut self_ = VariableDeclarator::new(null, r#type, SimpleName::new(variable_name), initializer);
-		self_
+		VariableDeclarator::new(null, r#type, SimpleName::new(variable_name), initializer)
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, initializer: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {
-		let mut self_ = VariableDeclarator::new(null, r#type, name, initializer);
-		self_
+		VariableDeclarator::new(null, r#type, name, initializer)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName, initializer: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator {

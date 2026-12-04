@@ -97,9 +97,8 @@ impl ComparableUtils {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::compare::comparable_utils::ComparableUtils {
-		let mut self_ = ComparableUtils;
 	// empty
-		self_
+		ComparableUtils
 	}
 }
 

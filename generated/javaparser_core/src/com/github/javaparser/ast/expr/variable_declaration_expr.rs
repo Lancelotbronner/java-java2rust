@@ -1005,43 +1005,35 @@ impl crate::com::github::javaparser::ast::expr::variable_declaration_expr::Varia
 
 impl VariableDeclarationExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		let mut self_ = VariableDeclarationExpr::new(null, NodeList::new(), NodeList::new(), NodeList::new());
-		self_
+		VariableDeclarationExpr::new(null, NodeList::new(), NodeList::new(), NodeList::new())
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, variable_name: &java::lang::String) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		let mut self_ = VariableDeclarationExpr::new(null, NodeList::new(), NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(VariableDeclarator::new(r#type, variable_name)));
-		self_
+		VariableDeclarationExpr::new(null, NodeList::new(), NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(VariableDeclarator::new(r#type, variable_name)))
 	}
 
 	pub fn new(var: &crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		let mut self_ = VariableDeclarationExpr::new(null, NodeList::new(), NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(var));
-		self_
+		VariableDeclarationExpr::new(null, NodeList::new(), NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(var))
 	}
 
 	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, variable_name: &java::lang::String, modifiers: &[crate::com::github::javaparser::ast::modifier::Modifier]) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		let mut self_ = VariableDeclarationExpr::new(null, &Arrays::stream(modifiers).collect(&Collectors::toCollection(|| NodeList::new())), NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(VariableDeclarator::new(r#type, variable_name)));
-		self_
+		VariableDeclarationExpr::new(null, &Arrays::stream(modifiers).collect(&Collectors::toCollection(|| NodeList::new())), NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(VariableDeclarator::new(r#type, variable_name)))
 	}
 
 	pub fn new(var: &crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, modifiers: &[crate::com::github::javaparser::ast::modifier::Modifier]) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		let mut self_ = VariableDeclarationExpr::new(null, &Arrays::stream(modifiers).collect(&Collectors::toCollection(|| NodeList::new())), NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(var));
-		self_
+		VariableDeclarationExpr::new(null, &Arrays::stream(modifiers).collect(&Collectors::toCollection(|| NodeList::new())), NodeList::new(), &crate::com::github::javaparser::ast::node_list::NodeList::node_list(var))
 	}
 
 	pub fn new(variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		let mut self_ = VariableDeclarationExpr::new(null, NodeList::new(), NodeList::new(), variables);
-		self_
+		VariableDeclarationExpr::new(null, NodeList::new(), NodeList::new(), variables)
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		let mut self_ = VariableDeclarationExpr::new(null, modifiers, NodeList::new(), variables);
-		self_
+		VariableDeclarationExpr::new(null, modifiers, NodeList::new(), variables)
 	}
 
 	pub fn new(modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
-		let mut self_ = VariableDeclarationExpr::new(null, modifiers, annotations, variables);
-		self_
+		VariableDeclarationExpr::new(null, modifiers, annotations, variables)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, modifiers: &crate::com::github::javaparser::ast::node_list::NodeList, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, variables: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {

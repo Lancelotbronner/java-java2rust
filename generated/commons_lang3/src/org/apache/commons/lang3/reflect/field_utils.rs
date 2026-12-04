@@ -819,8 +819,7 @@ impl FieldUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils {
-		let mut self_ = FieldUtils;
 	// empty
-		self_
+		FieldUtils
 	}
 }

@@ -19,11 +19,10 @@ impl MutableLong {
 	const serialVersionUID: i64 = 62986528375;
 
 	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {
-		let mut self_ = MutableLong {
+		MutableLong {
 			base: java::lang::Number::new(),
 			value: 0,
-		};
-		self_
+		}
 	}
 
 	pub fn new(value: i64) -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {

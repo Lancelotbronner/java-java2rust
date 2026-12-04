@@ -202,15 +202,14 @@ pub struct Builder {
 
 impl Builder {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::Builder {
-		let mut self_ = Builder {
+	// empty
+		Builder {
 			factory: null,
 			exception_handler: null,
 			naming_pattern: null,
 			priority: null,
 			daemon: null,
-		};
-	// empty
-		self_
+		}
 	}
 
 	/// Creates a new {@link BasicThreadFactory} with all configuration

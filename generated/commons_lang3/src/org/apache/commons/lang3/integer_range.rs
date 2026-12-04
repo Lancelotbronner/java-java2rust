@@ -266,10 +266,9 @@ impl IntegerRange {
 	}
 
 	fn new(number1: &java::lang::Integer, number2: &java::lang::Integer) -> crate::org::apache::commons::lang3::integer_range::IntegerRange {
-		let mut self_ = IntegerRange {
+		IntegerRange {
 			base: NumberRange::new(number1, number2, null),
-		};
-		self_
+		}
 	}
 }
 

@@ -15,8 +15,7 @@ pub struct AbstractConcurrentInitializer<T, E: java::lang::Exception> {
 
 impl<T, E: java::lang::Exception> AbstractConcurrentInitializer {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
-		let mut self_ = AbstractConcurrentInitializer::new(&FailableSupplier::nul(), &FailableConsumer::nop());
-		self_
+		AbstractConcurrentInitializer::new(&FailableSupplier::nul(), &FailableConsumer::nop())
 	}
 
 	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
@@ -116,12 +115,11 @@ pub struct AbstractBuilder<I, T, B, E: java::lang::Exception> {
 
 impl<I, T, B, E: java::lang::Exception> AbstractBuilder {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder {
-		let mut self_ = AbstractBuilder {
+	// empty
+		AbstractBuilder {
 			base: crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier::new(),
 			..
-		};
-	// empty
-		self_
+		}
 	}
 
 	/// Gets the closer consumer called by {@link #close()}.

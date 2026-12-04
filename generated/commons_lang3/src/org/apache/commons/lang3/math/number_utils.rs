@@ -1603,9 +1603,8 @@ impl NumberUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::math::number_utils::NumberUtils {
-		let mut self_ = NumberUtils;
 	// empty
-		self_
+		NumberUtils
 	}
 }
 

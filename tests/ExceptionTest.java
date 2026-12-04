@@ -571,8 +571,7 @@ public class ExceptionTest {
 			
 			impl A {
 				pub fn new() /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ -> crate::A {
-					let mut self_ = A;
-					self_
+					A
 				}
 			}
 			""";

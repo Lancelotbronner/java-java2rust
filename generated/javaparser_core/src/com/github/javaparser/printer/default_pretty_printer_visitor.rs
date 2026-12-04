@@ -33,8 +33,7 @@ pub struct DefaultPrettyPrinterVisitor {
 
 impl DefaultPrettyPrinterVisitor {
 	pub fn new(configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::default_pretty_printer_visitor::DefaultPrettyPrinterVisitor {
-		let mut self_ = DefaultPrettyPrinterVisitor::new(configuration, SourcePrinter::new(configuration));
-		self_
+		DefaultPrettyPrinterVisitor::new(configuration, SourcePrinter::new(configuration))
 	}
 
 	pub fn new(configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) -> crate::com::github::javaparser::printer::default_pretty_printer_visitor::DefaultPrettyPrinterVisitor {

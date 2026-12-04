@@ -57,8 +57,7 @@ impl<V> StrLookup {
 	}
 
 	fn new() -> crate::org::apache::commons::lang3::text::str_lookup::StrLookup {
-		let mut self_ = StrLookup;
-		self_
+		StrLookup
 	}
 
 	/// Looks up a String key to a String value.

@@ -698,8 +698,7 @@ impl crate::com::github::javaparser::ast::stmt::unparsable_stmt::UnparsableStmt 
 
 impl UnparsableStmt {
 	pub fn new() -> crate::com::github::javaparser::ast::stmt::unparsable_stmt::UnparsableStmt {
-		let mut self_ = UnparsableStmt::new(null);
-		self_
+		UnparsableStmt::new(null)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::stmt::unparsable_stmt::UnparsableStmt {

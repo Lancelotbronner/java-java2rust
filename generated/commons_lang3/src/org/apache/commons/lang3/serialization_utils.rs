@@ -160,9 +160,8 @@ impl SerializationUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::serialization_utils::SerializationUtils {
-		let mut self_ = SerializationUtils;
 	// empty
-		self_
+		SerializationUtils
 	}
 }
 

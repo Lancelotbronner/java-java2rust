@@ -14,9 +14,8 @@ pub struct BlockCommentMetaModel {
 
 impl BlockCommentMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::block_comment_meta_model::BlockCommentMetaModel {
-		let mut self_ = BlockCommentMetaModel {
+		BlockCommentMetaModel {
 			base: CommentMetaModel::new(super_base_node_meta_model, java::lang::class_of::<BlockComment>(), "BlockComment", "com.github.javaparser.ast.comments", false, false),
-		};
-		self_
+		}
 	}
 }

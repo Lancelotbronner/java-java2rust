@@ -16,11 +16,10 @@ pub struct SynchronizedStmtMetaModel {
 
 impl SynchronizedStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::synchronized_stmt_meta_model::SynchronizedStmtMetaModel {
-		let mut self_ = SynchronizedStmtMetaModel {
+		SynchronizedStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<SynchronizedStmt>(), "SynchronizedStmt", "com.github.javaparser.ast.stmt", false, false),
 			body_property_meta_model: null,
 			expression_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

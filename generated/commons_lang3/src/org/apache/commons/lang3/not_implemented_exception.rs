@@ -35,8 +35,7 @@ impl NotImplementedException {
 	}
 
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		let mut self_ = NotImplementedException::new(message, null as String);
-		self_
+		NotImplementedException::new(message, null as String)
 	}
 
 	pub fn new(message: &java::lang::String, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
@@ -50,8 +49,7 @@ impl NotImplementedException {
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		let mut self_ = NotImplementedException::new(message, cause, null);
-		self_
+		NotImplementedException::new(message, cause, null)
 	}
 
 	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
@@ -65,8 +63,7 @@ impl NotImplementedException {
 	}
 
 	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
-		let mut self_ = NotImplementedException::new(cause, null);
-		self_
+		NotImplementedException::new(cause, null)
 	}
 
 	pub fn new(cause: &java::lang::Throwable, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {

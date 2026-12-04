@@ -32,13 +32,11 @@ pub struct StreamProvider {
 
 impl StreamProvider {
 	pub fn new(stream: &java::io::InputStream, charset_name: &java::lang::String) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::stream_provider::StreamProvider {
-		let mut self_ = StreamProvider::new(BufferedReader::new(InputStreamReader::new(stream, charset_name)));
-		self_
+		StreamProvider::new(BufferedReader::new(InputStreamReader::new(stream, charset_name)))
 	}
 
 	pub fn new(stream: &java::io::InputStream, charset: &java::nio::charset::Charset) -> crate::com::github::javaparser::stream_provider::StreamProvider {
-		let mut self_ = StreamProvider::new(BufferedReader::new(InputStreamReader::new(stream, charset)));
-		self_
+		StreamProvider::new(BufferedReader::new(InputStreamReader::new(stream, charset)))
 	}
 
 	pub fn new(reader: &java::io::Reader) -> crate::com::github::javaparser::stream_provider::StreamProvider {

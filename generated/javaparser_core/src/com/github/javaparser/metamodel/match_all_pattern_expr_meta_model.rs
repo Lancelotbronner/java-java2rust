@@ -15,10 +15,9 @@ pub struct MatchAllPatternExprMetaModel {
 
 impl MatchAllPatternExprMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::match_all_pattern_expr_meta_model::MatchAllPatternExprMetaModel {
-		let mut self_ = MatchAllPatternExprMetaModel {
+		MatchAllPatternExprMetaModel {
 			base: ComponentPatternExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<MatchAllPatternExpr>(), "MatchAllPatternExpr", "com.github.javaparser.ast.expr", false, false),
 			modifiers_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

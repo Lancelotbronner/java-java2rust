@@ -169,12 +169,11 @@ impl<L, R> MutablePair {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair {
-		let mut self_ = MutablePair {
+		MutablePair {
 			base: crate::org::apache::commons::lang3::tuple::pair::Pair::new(),
 			left: null,
 			right: null,
-		};
-		self_
+		}
 	}
 
 	pub fn new(left: L, right: R) -> crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair {

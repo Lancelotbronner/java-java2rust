@@ -939,13 +939,11 @@ impl crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr for Assi
 
 impl AssignExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		let mut self_ = AssignExpr::new(null, NameExpr::new(), StringLiteralExpr::new(), crate::com::github::javaparser::ast::expr::assign_expr::Operator::Assign);
-		self_
+		AssignExpr::new(null, NameExpr::new(), StringLiteralExpr::new(), crate::com::github::javaparser::ast::expr::assign_expr::Operator::Assign)
 	}
 
 	pub fn new(target: &crate::com::github::javaparser::ast::expr::expression::Expression, value: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &crate::com::github::javaparser::ast::expr::assign_expr::Operator) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
-		let mut self_ = AssignExpr::new(null, target, value, operator);
-		self_
+		AssignExpr::new(null, target, value, operator)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, target: &crate::com::github::javaparser::ast::expr::expression::Expression, value: &crate::com::github::javaparser::ast::expr::expression::Expression, operator: &crate::com::github::javaparser::ast::expr::assign_expr::Operator) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {

@@ -21,7 +21,7 @@ pub struct IfStmtMetaModel {
 
 impl IfStmtMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::if_stmt_meta_model::IfStmtMetaModel {
-		let mut self_ = IfStmtMetaModel {
+		IfStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<IfStmt>(), "IfStmt", "com.github.javaparser.ast.stmt", false, false),
 			condition_property_meta_model: null,
 			else_stmt_property_meta_model: null,
@@ -30,7 +30,6 @@ impl IfStmtMetaModel {
 			else_block_property_meta_model: null,
 			else_branch_property_meta_model: null,
 			then_block_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

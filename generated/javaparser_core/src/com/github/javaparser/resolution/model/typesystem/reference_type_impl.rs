@@ -498,17 +498,15 @@ impl ReferenceTypeImpl {
 	}
 
 	pub fn new(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> crate::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl {
-		let mut self_ = ReferenceTypeImpl {
+		ReferenceTypeImpl {
 			base: ResolvedReferenceType::new(type_declaration),
-		};
-		self_
+		}
 	}
 
 	pub fn new(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_arguments: &java::util::List) -> crate::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl {
-		let mut self_ = ReferenceTypeImpl {
+		ReferenceTypeImpl {
 			base: ResolvedReferenceType::new(type_declaration, type_arguments),
-		};
-		self_
+		}
 	}
 }
 

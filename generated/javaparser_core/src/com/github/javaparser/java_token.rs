@@ -18,13 +18,11 @@ pub struct JavaToken {
 
 impl JavaToken {
 	fn new() -> crate::com::github::javaparser::java_token::JavaToken {
-		let mut self_ = JavaToken::new(null, 0, "INVALID", null, null);
-		self_
+		JavaToken::new(null, 0, "INVALID", null, null)
 	}
 
 	pub fn new(kind: i32, text: &java::lang::String) -> crate::com::github::javaparser::java_token::JavaToken {
-		let mut self_ = JavaToken::new(null, kind, text, null, null);
-		self_
+		JavaToken::new(null, kind, text, null, null)
 	}
 
 	fn new(token: &crate::com::github::javaparser::token::Token, tokens: &java::util::List) -> crate::com::github::javaparser::java_token::JavaToken {

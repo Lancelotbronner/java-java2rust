@@ -11,10 +11,8 @@ pub struct Optionals;
 
 impl Optionals {
 	fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::utils::optionals::Optionals {
-		let mut self_ = Optionals;
-
 		return Err(AssertionError::new("Optionals is a utility class and should not be instantiated"));
-		self_
+		Optionals
 	}
 
 	/// Returns the first present Optional from the given suppliers.

@@ -327,13 +327,11 @@ impl EventCountCircuitBreaker {
 	}
 
 	pub fn new(threshold: i32, check_interval: i64, check_unit: &java::util::concurrent::TimeUnit) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker {
-		let mut self_ = EventCountCircuitBreaker::new(threshold, check_interval, check_unit, threshold);
-		self_
+		EventCountCircuitBreaker::new(threshold, check_interval, check_unit, threshold)
 	}
 
 	pub fn new(opening_threshold: i32, check_interval: i64, check_unit: &java::util::concurrent::TimeUnit, closing_threshold: i32) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker {
-		let mut self_ = EventCountCircuitBreaker::new(opening_threshold, check_interval, check_unit, closing_threshold, check_interval, check_unit);
-		self_
+		EventCountCircuitBreaker::new(opening_threshold, check_interval, check_unit, closing_threshold, check_interval, check_unit)
 	}
 
 	pub fn new(opening_threshold: i32, opening_interval: i64, opening_unit: &java::util::concurrent::TimeUnit, closing_threshold: i32, closing_interval: i64, closing_unit: &java::util::concurrent::TimeUnit) -> crate::org::apache::commons::lang3::concurrent::event_count_circuit_breaker::EventCountCircuitBreaker {

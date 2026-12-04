@@ -147,8 +147,7 @@ impl FastDateParser {
 	}
 
 	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser {
-		let mut self_ = FastDateParser::new(pattern, time_zone, locale, null);
-		self_
+		FastDateParser::new(pattern, time_zone, locale, null)
 	}
 
 	fn new(pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale, century_start: &java::util::Date) -> crate::org::apache::commons::lang3::time::fast_date_parser::FastDateParser {

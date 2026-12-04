@@ -8,8 +8,7 @@ pub struct JavaParserMetaModel;
 
 impl JavaParserMetaModel {
 	fn new() -> crate::com::github::javaparser::metamodel::java_parser_meta_model::JavaParserMetaModel {
-		let mut self_ = JavaParserMetaModel;
-		self_
+		JavaParserMetaModel
 	}
 
 	fn initialize_constructor_parameters() {

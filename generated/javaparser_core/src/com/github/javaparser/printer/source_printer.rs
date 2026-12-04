@@ -20,18 +20,15 @@ pub struct SourcePrinter {
 
 impl SourcePrinter {
 	fn new() -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
-		let mut self_ = SourcePrinter::new(DefaultPrinterConfiguration::new());
-		self_
+		SourcePrinter::new(DefaultPrinterConfiguration::new())
 	}
 
 	fn new(configuration: &crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
-		let mut self_ = SourcePrinter::new(&configuration.get_indentation(), &configuration.get_end_of_line_character());
-		self_
+		SourcePrinter::new(&configuration.get_indentation(), &configuration.get_end_of_line_character())
 	}
 
 	fn new(configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
-		let mut self_ = SourcePrinter::new(&configuration.get(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::Indentation)).get().as_value(), &configuration.get(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter)).get().as_string());
-		self_
+		SourcePrinter::new(&configuration.get(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::Indentation)).get().as_value(), &configuration.get(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter)).get().as_string())
 	}
 
 	fn new(indentation: &crate::com::github::javaparser::printer::configuration::indentation::Indentation, eol: &java::lang::String) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {

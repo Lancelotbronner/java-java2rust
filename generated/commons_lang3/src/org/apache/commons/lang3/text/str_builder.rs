@@ -73,8 +73,7 @@ impl StrBuilder {
 	const serialVersionUID: i64 = 7628716375283629643;
 
 	pub fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {
-		let mut self_ = StrBuilder::new(crate::org::apache::commons::lang3::text::str_builder::StrBuilder::CAPACITY);
-		self_
+		StrBuilder::new(crate::org::apache::commons::lang3::text::str_builder::StrBuilder::CAPACITY)
 	}
 
 	pub fn new(mut initial_capacity: i32) -> crate::org::apache::commons::lang3::text::str_builder::StrBuilder {
@@ -2448,12 +2447,11 @@ struct StrBuilderReader {
 
 impl StrBuilderReader {
 	fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilderReader {
-		let mut self_ = StrBuilderReader {
+		StrBuilderReader {
 			base: java::io::Reader::new(),
 			pos: 0,
 			mark: 0,
-		};
-		self_
+		}
 	}
 
 	/// {@inheritDoc}
@@ -2533,10 +2531,9 @@ struct StrBuilderTokenizer {
 
 impl StrBuilderTokenizer {
 	fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilderTokenizer {
-		let mut self_ = StrBuilderTokenizer {
+		StrBuilderTokenizer {
 			base: crate::org::apache::commons::lang3::text::str_tokenizer::StrTokenizer::new(),
-		};
-		self_
+		}
 	}
 
 	/// {@inheritDoc}
@@ -2570,10 +2567,9 @@ struct StrBuilderWriter {
 
 impl StrBuilderWriter {
 	fn new() -> crate::org::apache::commons::lang3::text::str_builder::StrBuilderWriter {
-		let mut self_ = StrBuilderWriter {
+		StrBuilderWriter {
 			base: java::io::Writer::new(),
-		};
-		self_
+		}
 	}
 
 	/// {@inheritDoc}

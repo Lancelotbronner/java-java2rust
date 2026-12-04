@@ -1029,13 +1029,12 @@ pub struct Builder {
 
 impl Builder {
 	fn new() -> crate::org::apache::commons::lang3::strings::Builder {
-		let mut self_ = Builder {
+	// empty
+		Builder {
 			base: crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier::new(),
 			ignore_case: false,
 			null_is_less: false,
-		};
-	// empty
-		self_
+		}
 	}
 
 	/// Gets a new {@link Strings} instance.
@@ -1069,10 +1068,9 @@ struct CiStrings {
 
 impl CiStrings {
 	fn new(null_is_less: bool) -> crate::org::apache::commons::lang3::strings::CiStrings {
-		let mut self_ = CiStrings {
+		CiStrings {
 			base: Strings::new(true, null_is_less),
-		};
-		self_
+		}
 	}
 
 	pub fn compare(&self, s1: &java::lang::String, s2: &java::lang::String) -> i32 {
@@ -1181,10 +1179,9 @@ struct CsStrings {
 
 impl CsStrings {
 	fn new(null_is_less: bool) -> crate::org::apache::commons::lang3::strings::CsStrings {
-		let mut self_ = CsStrings {
+		CsStrings {
 			base: Strings::new(false, null_is_less),
-		};
-		self_
+		}
 	}
 
 	pub fn compare(&self, s1: &java::lang::String, s2: &java::lang::String) -> i32 {

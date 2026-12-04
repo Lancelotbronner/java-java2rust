@@ -408,8 +408,7 @@ impl StaticJavaParser {
 	}
 
 	fn new() -> crate::com::github::javaparser::static_java_parser::StaticJavaParser {
-		let mut self_ = StaticJavaParser;
-		self_
+		StaticJavaParser
 	}
 }
 

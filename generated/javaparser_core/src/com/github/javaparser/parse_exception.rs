@@ -38,8 +38,7 @@ impl ParseException {
 	const EOL: java::lang::String = "\n";
 
 	pub fn new(current_token_val: &crate::com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String]) -> crate::com::github::javaparser::parse_exception::ParseException {
-		let mut self_ = ParseException::new(current_token_val, expected_token_sequences_val, token_image_val, null);
-		self_
+		ParseException::new(current_token_val, expected_token_sequences_val, token_image_val, null)
 	}
 
 	pub fn new(current_token_val: &crate::com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String], lexical_state_name: &java::lang::String) -> crate::com::github::javaparser::parse_exception::ParseException {
@@ -57,23 +56,21 @@ impl ParseException {
 	}
 
 	pub fn new() -> crate::com::github::javaparser::parse_exception::ParseException {
-		let mut self_ = ParseException {
+		ParseException {
 			base: Exception::new(),
 			current_token: null,
 			expected_token_sequences: null,
 			token_image: null,
-		};
-		self_
+		}
 	}
 
 	pub fn new(message: &java::lang::String) -> crate::com::github::javaparser::parse_exception::ParseException {
-		let mut self_ = ParseException {
+		ParseException {
 			base: Exception::new(message),
 			current_token: null,
 			expected_token_sequences: null,
 			token_image: null,
-		};
-		self_
+		}
 	}
 
 	/// The following constructors are for use by you for whatever

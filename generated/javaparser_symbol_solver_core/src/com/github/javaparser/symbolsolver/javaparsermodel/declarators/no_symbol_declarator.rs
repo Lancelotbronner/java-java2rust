@@ -19,10 +19,9 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators:
 
 impl<N> NoSymbolDeclarator {
 	pub fn new(wrapped_node: N, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::no_symbol_declarator::NoSymbolDeclarator {
-		let mut self_ = NoSymbolDeclarator {
+		NoSymbolDeclarator {
 			base: AbstractSymbolDeclarator::new(wrapped_node, type_solver),
-		};
-		self_
+		}
 	}
 }
 

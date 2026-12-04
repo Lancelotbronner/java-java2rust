@@ -135,9 +135,8 @@ impl Streams {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::streams::Streams {
-		let mut self_ = Streams;
 	// empty
-		self_
+		Streams
 	}
 }
 

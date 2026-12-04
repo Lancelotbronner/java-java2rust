@@ -20,8 +20,7 @@ pub struct IndexTrackingIterator<T> {
 
 impl<T> IndexTrackingIterator {
 	pub fn new(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::index_tracking_iterator::IndexTrackingIterator {
-		let mut self_ = IndexTrackingIterator::new(elements, 0);
-		self_
+		IndexTrackingIterator::new(elements, 0)
 	}
 
 	pub fn new(elements: &java::util::List, from_index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::index_tracking_iterator::IndexTrackingIterator {

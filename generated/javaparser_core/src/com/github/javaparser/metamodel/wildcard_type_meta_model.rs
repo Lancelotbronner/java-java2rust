@@ -16,11 +16,10 @@ pub struct WildcardTypeMetaModel {
 
 impl WildcardTypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::wildcard_type_meta_model::WildcardTypeMetaModel {
-		let mut self_ = WildcardTypeMetaModel {
+		WildcardTypeMetaModel {
 			base: TypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<WildcardType>(), "WildcardType", "com.github.javaparser.ast.type", false, false),
 			extended_type_property_meta_model: null,
 			super_type_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

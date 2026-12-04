@@ -18,13 +18,12 @@ pub struct ClassOrInterfaceTypeMetaModel {
 
 impl ClassOrInterfaceTypeMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::class_or_interface_type_meta_model::ClassOrInterfaceTypeMetaModel {
-		let mut self_ = ClassOrInterfaceTypeMetaModel {
+		ClassOrInterfaceTypeMetaModel {
 			base: ReferenceTypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ClassOrInterfaceType>(), "ClassOrInterfaceType", "com.github.javaparser.ast.type", false, false),
 			name_property_meta_model: null,
 			scope_property_meta_model: null,
 			type_arguments_property_meta_model: null,
 			using_diamond_operator_property_meta_model: null,
-		};
-		self_
+		}
 	}
 }

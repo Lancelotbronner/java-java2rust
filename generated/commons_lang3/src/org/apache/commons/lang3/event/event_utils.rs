@@ -46,9 +46,8 @@ impl EventUtils {
 	}
 
 	pub fn new() -> crate::org::apache::commons::lang3::event::event_utils::EventUtils {
-		let mut self_ = EventUtils;
 	// empty
-		self_
+		EventUtils
 	}
 }
 

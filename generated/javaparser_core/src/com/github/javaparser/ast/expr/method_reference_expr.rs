@@ -999,13 +999,11 @@ impl crate::com::github::javaparser::ast::expr::method_reference_expr::MethodRef
 
 impl MethodReferenceExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr {
-		let mut self_ = MethodReferenceExpr::new(null, ClassExpr::new(), null, "empty");
-		self_
+		MethodReferenceExpr::new(null, ClassExpr::new(), null, "empty")
 	}
 
 	pub fn new(scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr {
-		let mut self_ = MethodReferenceExpr::new(null, scope, type_arguments, identifier);
-		self_
+		MethodReferenceExpr::new(null, scope, type_arguments, identifier)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, scope: &crate::com::github::javaparser::ast::expr::expression::Expression, type_arguments: &crate::com::github::javaparser::ast::node_list::NodeList, identifier: &java::lang::String) -> crate::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr {

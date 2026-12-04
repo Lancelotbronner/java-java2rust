@@ -921,13 +921,11 @@ impl crate::com::github::javaparser::ast::expr::name_expr::NameExpr for NameExpr
 
 impl NameExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::name_expr::NameExpr {
-		let mut self_ = NameExpr::new(null, SimpleName::new());
-		self_
+		NameExpr::new(null, SimpleName::new())
 	}
 
 	pub fn new(name: &java::lang::String) -> crate::com::github::javaparser::ast::expr::name_expr::NameExpr {
-		let mut self_ = NameExpr::new(null, SimpleName::new(name));
-		self_
+		NameExpr::new(null, SimpleName::new(name))
 	}
 
 	pub fn new(name: &crate::com::github::javaparser::ast::expr::simple_name::SimpleName) -> crate::com::github::javaparser::ast::expr::name_expr::NameExpr {

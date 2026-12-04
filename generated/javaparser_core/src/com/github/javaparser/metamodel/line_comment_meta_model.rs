@@ -14,9 +14,8 @@ pub struct LineCommentMetaModel {
 
 impl LineCommentMetaModel {
 	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::line_comment_meta_model::LineCommentMetaModel {
-		let mut self_ = LineCommentMetaModel {
+		LineCommentMetaModel {
 			base: CommentMetaModel::new(super_base_node_meta_model, java::lang::class_of::<LineComment>(), "LineComment", "com.github.javaparser.ast.comments", false, false),
-		};
-		self_
+		}
 	}
 }

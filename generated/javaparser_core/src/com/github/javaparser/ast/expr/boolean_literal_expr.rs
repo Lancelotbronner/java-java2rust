@@ -892,13 +892,11 @@ impl crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLit
 
 impl BooleanLiteralExpr {
 	pub fn new() -> crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
-		let mut self_ = BooleanLiteralExpr::new(null, false);
-		self_
+		BooleanLiteralExpr::new(null, false)
 	}
 
 	pub fn new(value: bool) -> crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
-		let mut self_ = BooleanLiteralExpr::new(null, value);
-		self_
+		BooleanLiteralExpr::new(null, value)
 	}
 
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, value: bool) -> crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
