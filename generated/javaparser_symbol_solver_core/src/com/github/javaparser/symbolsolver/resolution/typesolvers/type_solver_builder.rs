@@ -31,7 +31,7 @@ use java::util::List;
 /// </pre>
 /// @author 4everTheOne
 pub struct TypeSolverBuilder {
-	type_solvers: java::util::List,
+	type_solvers: java::util::List = ArrayList::new(),
 }
 
 impl TypeSolverBuilder {

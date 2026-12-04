@@ -17,7 +17,7 @@ use java::util;
 use java::util::stream::Collectors;
 
 pub struct LeastUpperBoundLogic {
-	lub_cache: java::util::Set,
+	lub_cache: java::util::Set = HashSet::new(),
 }
 
 impl LeastUpperBoundLogic {
@@ -27,7 +27,7 @@ impl LeastUpperBoundLogic {
 
 	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::LeastUpperBoundLogic {
 		let mut self_ = LeastUpperBoundLogic {
-			lub_cache: null,
+			..
 		};
 		self_
 	}

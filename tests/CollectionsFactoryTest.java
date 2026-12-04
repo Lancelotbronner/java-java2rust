@@ -2,15 +2,10 @@ import org.junit.jupiter.api.Test;
 
 public class CollectionsFactoryTest {
 
-	// D-JDK: the collection types print as paths into the `java` crate
-	// (`java::util::List` etc.) with their type arguments dropped — a generics
-	// gap; no `Vec`/`HashMap` aliasing happens.
-	// D3: struct field initializers are dropped (Rust struct fields have no default
-	// values); D2: the old `= java.util.List::of(...)` initializers also used an
-	// unstripped dotted call scope.
+	// D-JDK: collection types print as paths into the assumed `java` crate and their
+	// type arguments are dropped; Java factory-call initializers are retained as field defaults.
 	@Test
 	public void canConvertCollectionsFactoriesToRust() {
-		// D3: drop the (invalid Rust) field initializers; the types keep their JDK paths
 		Java2Rust.assertConversion(
 			"""
 				public class A {
@@ -20,9 +15,9 @@ public class CollectionsFactoryTest {
 				}
 				""", """
 				pub struct A {
-					l: java::util::List,
-					m: java::util::Map,
-					s: java::util::Set,
+					l: java::util::List = List::of("a"),
+					m: java::util::Map = Map::of("a", 1),
+					s: java::util::Set = Set::of("a"),
 				}""");
 	}
 

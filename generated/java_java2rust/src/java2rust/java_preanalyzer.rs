@@ -47,11 +47,11 @@ pub trait JavaPreanalyzer: crate::com::github::javaparser::ast::visitor::void_vi
 pub struct JavaPreanalyzer {
 	base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter,
 	transpiler: crate::java2rust::java_transpiler::JavaTranspiler,
-	modules: java::util::Stack,
-	items: java::util::Stack,
-	fields: java::util::Stack,
-	functions: java::util::Stack,
-	orphan_cursors: java::util::Map,
+	modules: java::util::Stack = Stack::new(),
+	items: java::util::Stack = Stack::new(),
+	fields: java::util::Stack = Stack::new(),
+	functions: java::util::Stack = Stack::new(),
+	orphan_cursors: java::util::Map = HashMap::new(),
 	source: java::lang::String,
 	is_mutable_scope: bool,
 	anon_count: i32,
@@ -1766,14 +1766,10 @@ impl JavaPreanalyzer {
 		let mut self_ = JavaPreanalyzer {
 			base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter::new(),
 			transpiler: null,
-			modules: null,
-			items: null,
-			fields: null,
-			functions: null,
-			orphan_cursors: null,
 			source: null,
 			is_mutable_scope: false,
 			anon_count: 0,
+			..
 		};
 
 		self_.transpiler = transpiler;

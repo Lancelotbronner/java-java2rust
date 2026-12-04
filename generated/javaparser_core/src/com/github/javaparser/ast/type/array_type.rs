@@ -812,7 +812,7 @@ pub enum Origin {
 /// (unlike ArrayType.)
 pub struct ArrayBracketPair {
 	token_range: crate::com::github::javaparser::token_range::TokenRange,
-	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
+	annotations: crate::com::github::javaparser::ast::node_list::NodeList = NodeList::new(),
 	origin: crate::com::github::javaparser::ast::r#type::array_type::Origin,
 }
 
@@ -820,8 +820,8 @@ impl ArrayBracketPair {
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, origin: &crate::com::github::javaparser::ast::r#type::array_type::Origin, annotations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::r#type::array_type::ArrayBracketPair {
 		let mut self_ = ArrayBracketPair {
 			token_range: null,
-			annotations: null,
 			origin: null,
+			..
 		};
 
 		self_.set_token_range(token_range);

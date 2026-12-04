@@ -21,8 +21,8 @@ use java::util::regex::Pattern;
 /// /// hundreds of lines. The collected lines are what {@link JavaTranspiler}
 /// /// writes into {@link LOG_FILE} beside the generated sources.
 pub struct Diagnostics {
-	seen: java::util::Set,
-	roots: java::util::List,
+	seen: java::util::Set = LinkedHashSet::new(),
+	roots: java::util::List = ArrayList::new(),
 }
 
 impl Diagnostics {

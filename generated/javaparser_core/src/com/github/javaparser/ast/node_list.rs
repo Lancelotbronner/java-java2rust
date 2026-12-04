@@ -20,17 +20,16 @@ use java::util::stream::Stream;
 /// This way, a NodeList does not create an extra level inside the AST.
 /// @param <N> the type of nodes contained.
 pub struct NodeList<N> {
-	inner_list: java::util::List,
+	inner_list: java::util::List = ArrayList::new(0),
 	parent_node: crate::com::github::javaparser::ast::node::Node,
-	observers: java::util::List,
+	observers: java::util::List = ArrayList::new(),
 }
 
 impl<N> NodeList {
 	pub fn new() -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut self_ = NodeList {
-			inner_list: null,
 			parent_node: null,
-			observers: null,
+			..
 		};
 
 		self_.parent_node = null;
@@ -39,9 +38,8 @@ impl<N> NodeList {
 
 	pub fn new(n: &java::util::Collection) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut self_ = NodeList {
-			inner_list: null,
 			parent_node: null,
-			observers: null,
+			..
 		};
 
 		self_.add_all(n);
@@ -50,9 +48,8 @@ impl<N> NodeList {
 
 	pub fn new(n: &[N]) -> crate::com::github::javaparser::ast::node_list::NodeList {
 		let mut self_ = NodeList {
-			inner_list: null,
 			parent_node: null,
-			observers: null,
+			..
 		};
 
 		self_.add_all(&Arrays::asList(n));
@@ -472,14 +469,14 @@ impl<N> crate::com::github::javaparser::ast::observer::observable::Observable fo
 
 struct NodeListIterator {
 	iterator: java::util::ListIterator,
-	current: N,
+	current: N = null,
 }
 
 impl NodeListIterator {
 	pub fn new(list: &java::util::List) -> crate::com::github::javaparser::ast::node_list::NodeListIterator {
 		let mut self_ = NodeListIterator {
 			iterator: null,
-			current: null,
+			..
 		};
 
 		self_.iterator = list.listIterator();
@@ -489,7 +486,7 @@ impl NodeListIterator {
 	pub fn new(list: &java::util::List, index: i32) -> crate::com::github::javaparser::ast::node_list::NodeListIterator {
 		let mut self_ = NodeListIterator {
 			iterator: null,
-			current: null,
+			..
 		};
 
 		self_.iterator = list.listIterator(index);

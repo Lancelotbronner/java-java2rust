@@ -16,10 +16,10 @@ feature map below is the current reference.
 | `IfElseTest.java` | 6 | conditionals (if, else, else-if, ternary, comparison, ternary side effects) |
 | `LambdaTest.java` | 6 | lambdas, functional interfaces, method references, return side effects |
 | `ModifierTest.java` | 6 | `abstract` / `final` / access / `synchronized` / `native` / `strictfp` |
-| `ClassTest.java` | 14 | classes, fields, method parameters, final fields, local variables, self/static, static fields and a static member's own path, `&mut self` propagation and a static call not propagating it, static and instance initializer blocks commented out, an unresolvable type in a signature |
+| `ClassTest.java` | 15 | classes, field defaults (including a non-constant initializer), method parameters, final fields, local variables, self/static, static fields and a static member's own path, `&mut self` propagation and a static call not propagating it, static and instance initializer blocks commented out, an unresolvable type in a signature |
 | `NameTest.java` | 9 | snake_case naming (calls, vars, method decls, fields) + an unresolved call's scope separator and receiver |
 | `SwitchTest.java` | 7 | switch statement + expression (incl. `default`/no-default) + blocks, switch on `String`, `yield` |
-| `ArrayTest.java` | 10 | arrays (access, init, multidim, declaration, a `new` creation in expression position, in a field/static, as a local declaration, values at slice sites, an array field in the constructor literal, a named variable at a slice site) |
+| `ArrayTest.java` | 10 | arrays (access, init, multidim, declaration, a `new` creation in expression position, in a field/static, as a local declaration, values at slice sites, an array field default and constructor update, a named variable at a slice site) |
 | `CommentTest.java` | 4 | comments (javadoc, package javadoc, markdown javadoc, line) |
 | `LiteralTest.java` | 6 | numeric / boolean literals (int, double, boolean, char/byte/short/long), class literals (`X.class`, primitives, arrays) |
 | `GenericsTest.java` | 5 | generics bounds / wildcards, class type params, nested generics, JDK type arguments in source syntax, a bound the solver cannot resolve |
@@ -38,7 +38,7 @@ feature map below is the current reference.
 | `StringTest.java` | 4 | string literal, concat, `String` methods (Java 11), text blocks |
 | `SuperThisTest.java` | 5 | `super.` / `this.` access through the composed base (call, field, dropped type name), `&mut self` through a super call, constructor delegation |
 | `VarTest.java` | 1 | `var` inference |
-| `ConstructorTest.java` | 6 | constructors (`self_` local struct literal, defaulting fields, unit struct, bare `return;`, lambdas, initializers without constructor) |
+| `ConstructorTest.java` | 7 | constructors (`self_` local struct literal, omitting defaulted fields from the literal, Java-defaulting other fields, unit struct, bare `return;`, lambdas, initializers without constructor) |
 | `JdkTypeTest.java` | 2 | JDK types printed as `java` crate paths while primitives keep Rust mapping |
 | `TestParserTest.java` | 2 | snippet extraction and source positions for the `tests` subcommand |
 
@@ -66,7 +66,7 @@ feature map below is the current reference.
 | Array initializer `{...}` | 1.0 | `ArrayTest`: canConvertArrayInitializationToRust | Pass |
 | Multidimensional arrays | 1.0 | `ArrayTest`: canConvertMultidimensionalArrayToRust | Pass |
 | Array creation (`new T[]{…}`, `new T[n][m]`, in a field/static/local) | 1.0 | `ArrayTest`: canConvertArrayCreationInExpressionPosition, canConvertArrayCreationInFieldAndStatic, canConvertArrayCreationLocalDeclaration | Pass (only a local also prints its `: <ty> = ` head; elsewhere the value is the whole print) |
-| Array value at a slice site (argument, `return`, static, field assignment, literal entry) | 1.0 | `ArrayTest`: canConvertArrayValuesAtSliceSites, canConvertArrayFieldIntoTheConstructorLiteral, cannotConvertAnArrayVariableAtASliceSite | Pass (the value takes one `&` per level; a **named** variable at a `&[T]` parameter still needs `&a`, pinned as the gap) |
+| Array value at a slice site (argument, `return`, static, field default, field assignment, literal entry) | 1.0 | `ArrayTest`: canConvertArrayValuesAtSliceSites, canConvertArrayFieldDefaultAndConstructorUpdate, cannotConvertAnArrayVariableAtASliceSite | Pass (the value takes one `&` per level; constructors omit defaulted fields with `..`; a **named** variable at a `&[T]` parameter still needs `&a`, pinned as the gap) |
 | Enum (simple, cases only) | 5 | `EnumTest`: canConvertSimpleEnumToRust | Pass |
 | Enum with constructor / values | 5 | `EnumTest`: canConvertEnumWithValuesToRust | Pass (constructor fields are exposed through match accessors) |
 | Nested enum inside class | 5 | `EnumTest`: enumDeclarationCreatesNewBlock | Pass |
@@ -83,8 +83,8 @@ feature map below is the current reference.
 | Integer / double / boolean literals | 1.0 | `LiteralTest`: canConvertIntegerLiteralsToRust, canConvertDoubleLiteralsToRust, canConvertBooleanLiteralsToRust | Pass |
 | `char` / `byte` / `short` / `long` literals | 1.0 | `LiteralTest`: canConvertPrimitiveLiteralsToRust | Pass |
 | Class literal `X.class` (reference, primitive, array) | 2.0 | `LiteralTest`: canConvertClassLiterals, canConvertPrimitiveAndArrayClassLiterals | Pass (`java::lang::class_of::<T>()` into the assumed `java` crate; the type argument stays D1-bare, a primitive keeps its alias, an array keeps the `[T; _]` fragment) |
-| Class with fields (with/without initializer) | 1.0 | `ClassTest`: canConvertFieldDeclaration | Pass |
-| Field with `final` | 1.0 | `ClassTest`: canConvertClassWithFinalVariables | Pass |
+| Class with fields (with/without initializer) | 1.0 | `ClassTest`: canConvertFieldDeclaration, canConvertNonConstantFieldInitializer | Pass (field initializers print as Rust `default_field_values`) |
+| Field with `final` | 1.0 | `ClassTest`: canConvertClassWithFinalVariables | Pass (initializer retained as a field default) |
 | Generic type params (`<B, C extends D>`) | 5 | `GenericsTest`: canConvertGenerics | Pass (class bounds are dropped) |
 | Generics bounds on methods / wildcards | 5 | `GenericsTest`: canConvertGenericsBoundsAndWildcardsToRust | Pass (the Number bound prints as the `java::lang::Number` path) |
 | Nested generic instantiations | 5 | `GenericsTest`: canConvertNestedGenericsToRust | Pass (the JDK generic still prints without its type arguments - the generics gap) |
@@ -135,7 +135,7 @@ feature map below is the current reference.
 | `super.` / `this.` qualified member access (→ `self.base.<member>`) | 1.0 | `SuperThisTest`: canConvertSuperThisAccessToRust, canPrintSuperFieldsAndCallsOnTheSameBase, canDropTheTypeNameOfAQualifiedSuperCall | Pass (`super.<member>` uses the composed base; `<Type>.super.<member>` drops its type name) |
 | `&mut self` propagated through a call on `super` (D-MUT) | 1.0 | `SuperThisTest`: canMakeAMutatingSuperCallTakeMutSelf | Pass (a super receiver counts as the instance, so the caller and the re-printed superclass method both take `&mut self`) |
 | Constructor-delegation statements (`this(…)` / `super(…)`) | 1.4 | `SuperThisTest`: canPrintConstructorDelegationAsANewCall, `InheritanceTest`: canConvertConstructorDelegationToRust | Pass (both; `this` calls the item struct's `new`, `super` the declared superclass's — a `super()` of a class with no `extends` clause prints nothing) |
-| Constructor bodies (the value built as a `self_` local from a struct literal) | 1.0 | `ConstructorTest`: canBindTheInstanceAsALocal, canDefaultEveryFieldInTheLiteral, canYieldAUnitStruct, canReturnTheValueFromABareReturn, canKeepABareReturnInsideALambda, canDropAnInitializerWithNoConstructor | Pass (the literal carries one entry per field — the initializer when it prints, Java's zero otherwise, since a Rust struct field cannot hold a default (`error[E0658]`); a `super(args)` fills the composed `base:` entry, a `this(args)` call becomes the whole binding, a bare `return;` yields `self_`, and with no constructor the initializer lands nowhere) |
+| Constructor bodies (the value built as a `self_` local from a struct literal) | 1.0 | `ConstructorTest`: canBindTheInstanceAsALocal, canDefaultEveryFieldInTheLiteral, canUseFieldDefaultsInTheStructAndConstructor, canYieldAUnitStruct, canReturnTheValueFromABareReturn, canKeepABareReturnInsideALambda, canKeepAnInitializerWithNoConstructor | Pass (fields with Java initializers are omitted and covered by `..`; other fields get Java's zero value, a `super(args)` fills the composed `base:` entry, a `this(args)` call becomes the whole binding, and a bare `return;` yields `self_`) |
 | `abstract` / `final` / `synchronized` / `native` / `strictfp` | 1.0 | `ModifierTest`: all 6 | Pass |
 | `assert` | 1.4 | `AssertTest`: canConvertAssertToRust, canConvertAssertWithMessageToRust | Pass |
 | Pattern matching `switch` (guarded) | 21 | `PatternSwitchTest`: canConvertPatternSwitchToRust, canConvertGuardedPatternsToRust | Pass (both) |

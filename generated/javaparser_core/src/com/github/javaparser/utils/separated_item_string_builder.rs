@@ -4,7 +4,7 @@
 pub struct SeparatedItemStringBuilder {
 	separator: java::lang::String,
 	postfix: java::lang::String,
-	has_items: bool,
+	has_items: bool = false,
 	builder: java::lang::StringBuilder,
 }
 
@@ -13,8 +13,8 @@ impl SeparatedItemStringBuilder {
 		let mut self_ = SeparatedItemStringBuilder {
 			separator: null,
 			postfix: null,
-			has_items: false,
 			builder: null,
+			..
 		};
 
 		self_.builder = StringBuilder::new(prefix);

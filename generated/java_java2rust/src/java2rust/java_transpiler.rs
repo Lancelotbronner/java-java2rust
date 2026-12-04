@@ -21,15 +21,15 @@ use java::nio::file::Paths;
 use java::util;
 
 pub struct JavaTranspiler {
-	diagnostics: crate::java2rust::diagnostics::Diagnostics,
-	parser_configuration: javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration,
-	registry: crate::java2rust::name_registry::NameRegistry,
-	type_mapper: crate::java2rust::type_mapper::TypeMapper,
-	crates: java::util::List,
+	diagnostics: crate::java2rust::diagnostics::Diagnostics = Diagnostics::new(),
+	parser_configuration: javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration = ParserConfiguration::new(),
+	registry: crate::java2rust::name_registry::NameRegistry = NameRegistry::new(diagnostics),
+	type_mapper: crate::java2rust::type_mapper::TypeMapper = TypeMapper::new(registry, diagnostics),
+	crates: java::util::List = ArrayList::new(),
 	solver: javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::java_symbol_solver::JavaSymbolSolver,
 	external_type_solver: crate::java2rust::transpiler_type_solver::TranspilerTypeSolver,
-	solvers: javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver,
-	directories: java::util::Set,
+	solvers: javaparser_symbol_solver_core::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver = CombinedTypeSolver::new(),
+	directories: java::util::Set = HashSet::new(),
 }
 
 impl JavaTranspiler {
@@ -40,15 +40,9 @@ impl JavaTranspiler {
 
 	pub fn new(language_level: &javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel) -> crate::java2rust::java_transpiler::JavaTranspiler {
 		let mut self_ = JavaTranspiler {
-			diagnostics: null,
-			parser_configuration: null,
-			registry: null,
-			type_mapper: null,
-			crates: null,
 			solver: null,
 			external_type_solver: null,
-			solvers: null,
-			directories: null,
+			..
 		};
 
 		self_.parser_configuration.set_language_level(language_level);

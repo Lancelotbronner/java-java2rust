@@ -11,7 +11,7 @@ use java::util::stream::Collectors;
 /// A set that overrides the equals and hashcode calculation of the added nodes
 /// by using another equals and hashcode visitor for those methods.
 pub struct VisitorSet<N> {
-	inner_set: java::util::Set,
+	inner_set: java::util::Set = HashSet::new(),
 	hashcode_visitor: crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
 	equals_visitor: crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
 }
@@ -19,9 +19,9 @@ pub struct VisitorSet<N> {
 impl<N> VisitorSet {
 	pub fn new(hashcode_visitor: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, equals_visitor: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor) -> crate::com::github::javaparser::utils::visitor_set::VisitorSet {
 		let mut self_ = VisitorSet {
-			inner_set: null,
 			hashcode_visitor: null,
 			equals_visitor: null,
+			..
 		};
 
 		self_.hashcodeVisitor = hashcode_visitor;

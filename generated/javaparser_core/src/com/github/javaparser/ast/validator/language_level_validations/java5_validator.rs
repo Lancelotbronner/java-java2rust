@@ -15,20 +15,39 @@ use java::util::Optional;
 /// This validator validates according to Java 5 syntax rules.
 pub struct Java5Validator {
 	base: crate::com::github::javaparser::ast::validator::language_level_validations::java1_4_validator::Java1_4Validator,
-	generics_without_diamond_operator: crate::com::github::javaparser::ast::validator::validator::Validator,
-	no_primitive_generic_arguments: crate::com::github::javaparser::ast::validator::validator::Validator,
-	for_each_stmt: crate::com::github::javaparser::ast::validator::validator::Validator,
-	enum_not_allowed: crate::com::github::javaparser::ast::validator::validator::Validator,
+	generics_without_diamond_operator: crate::com::github::javaparser::ast::validator::validator::Validator = TreeVisitorValidator::new(|node, reporter| {
+	if java::lang::instance_of::<NodeWithTypeArguments>(node) {
+		let type_arguments: Optional = (node as NodeWithTypeArguments<? extends Node>).get_type_arguments();
+		if type_arguments.isPresent() && type_arguments.get().is_empty() {
+			reporter.report(node, UpgradeJavaMessage::new("The diamond operator is not supported.", crate::com::github::javaparser::parser_configuration::LanguageLevel::Java7));
+		}
+	}
+}),
+	no_primitive_generic_arguments: crate::com::github::javaparser::ast::validator::validator::Validator = TreeVisitorValidator::new(|node, reporter| {
+	if java::lang::instance_of::<NodeWithTypeArguments>(node) {
+		let type_arguments: Optional = (node as NodeWithTypeArguments<? extends Node>).get_type_arguments();
+		type_arguments.ifPresent(|types| types.forEach(|ty| {
+			if java::lang::instance_of::<PrimitiveType>(ty) {
+				reporter.report(node, "Type arguments may not be primitive.");
+			}
+		}));
+	}
+}),
+	for_each_stmt: crate::com::github::javaparser::ast::validator::validator::Validator = SingleNodeTypeValidator::new(java::lang::class_of::<ForEachStmt>(), |node, reporter| {
+	let declaration: VariableDeclarationExpr = node.get_variable();
+	// assert that the variable declaration expression has exactly one variable declarator
+	if declaration.get_variables().size() != 1 {
+		reporter.report(node, "A foreach statement's variable declaration must have exactly one variable " + "declarator. Given: " + declaration.get_variables().size() + ".");
+	}
+}),
+	enum_not_allowed: crate::com::github::javaparser::ast::validator::validator::Validator = ReservedKeywordValidator::new("enum"),
 }
 
 impl Java5Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java5_validator::Java5Validator {
 		let mut self_ = Java5Validator {
 			base: Java1_4Validator::new(),
-			generics_without_diamond_operator: null,
-			no_primitive_generic_arguments: null,
-			for_each_stmt: null,
-			enum_not_allowed: null,
+			..
 		};
 
 		self_.replace(self_.base.base.base.base.base.no_generics, self_.generics_without_diamond_operator);

@@ -8,18 +8,20 @@ use crate::com::github::javaparser::ast::validator::language_level_validations::
 /// @see <a href="https://openjdk.java.net/projects/jdk9/">https://openjdk.java.net/projects/jdk9/</a>
 pub struct Java9Validator {
 	base: crate::com::github::javaparser::ast::validator::language_level_validations::java8_validator::Java8Validator,
-	underscore_keyword_validator: crate::com::github::javaparser::ast::validator::validator::Validator,
-	modifiers: crate::com::github::javaparser::ast::validator::validator::Validator,
-	try_with_resources: crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator,
+	underscore_keyword_validator: crate::com::github::javaparser::ast::validator::validator::Validator = UnderscoreKeywordValidator::new(),
+	modifiers: crate::com::github::javaparser::ast::validator::validator::Validator = ModifierValidator::new(true, true, true),
+	try_with_resources: crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator = SingleNodeTypeValidator::new(java::lang::class_of::<TryStmt>(), |n, reporter| {
+	if n.get_catch_clauses().is_empty() && n.get_resources().is_empty() && !n.get_finally_block().is_present() {
+		reporter.report(n, "Try has no finally, no catch, and no resources.");
+	}
+}),
 }
 
 impl Java9Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java9_validator::Java9Validator {
 		let mut self_ = Java9Validator {
 			base: Java8Validator::new(),
-			underscore_keyword_validator: null,
-			modifiers: null,
-			try_with_resources: null,
+			..
 		};
 
 		// Released Language Features

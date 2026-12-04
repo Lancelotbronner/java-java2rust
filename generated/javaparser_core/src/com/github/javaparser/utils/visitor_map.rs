@@ -11,7 +11,7 @@ use java::util::stream::Collectors;
 /// A map that overrides the equals and hashcode calculation of the added nodes
 /// by using another equals and hashcode visitor for those methods.
 pub struct VisitorMap<N, V> {
-	inner_map: java::util::Map,
+	inner_map: java::util::Map = HashMap::new(),
 	hashcode_visitor: crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
 	equals_visitor: crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
 }
@@ -19,9 +19,9 @@ pub struct VisitorMap<N, V> {
 impl<N, V> VisitorMap {
 	pub fn new(hashcode_visitor: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, equals_visitor: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor) -> crate::com::github::javaparser::utils::visitor_map::VisitorMap {
 		let mut self_ = VisitorMap {
-			inner_map: null,
 			hashcode_visitor: null,
 			equals_visitor: null,
+			..
 		};
 
 		self_.hashcodeVisitor = hashcode_visitor;

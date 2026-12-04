@@ -198,15 +198,15 @@ pub trait RustVisitor: crate::com::github::javaparser::ast::visitor::void_visito
 pub struct RustVisitor {
 	base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter,
 	transpiler: crate::java2rust::java_transpiler::JavaTranspiler,
-	printer: crate::java2rust::rust_printer::RustPrinter,
-	try_block: java::util::Stack,
+	printer: crate::java2rust::rust_printer::RustPrinter = RustPrinter::new("\t"),
+	try_block: java::util::Stack = Stack::new(),
 	item: crate::java2rust::rust_item::RustItem,
 	method: crate::java2rust::function_info::FunctionInfo,
-	slice_site: bool,
-	is_var_decl_stmt: bool,
-	is_mutating: bool,
-	last_switch_entry: bool,
-	array_declaration: bool,
+	slice_site: bool = false,
+	is_var_decl_stmt: bool = true,
+	is_mutating: bool = false,
+	last_switch_entry: bool = false,
+	array_declaration: bool = false,
 }
 
 impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for RustVisitor {
@@ -1640,15 +1640,9 @@ impl RustVisitor {
 		let mut self_ = RustVisitor {
 			base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter::new(),
 			transpiler: null,
-			printer: null,
-			try_block: null,
 			item: null,
 			method: null,
-			slice_site: false,
-			is_var_decl_stmt: true,
-			is_mutating: false,
-			last_switch_entry: false,
-			array_declaration: false,
+			..
 		};
 
 		self_.transpiler = transpiler;

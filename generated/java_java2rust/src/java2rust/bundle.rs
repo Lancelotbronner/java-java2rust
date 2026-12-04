@@ -5,13 +5,13 @@ use java::util::HashMap;
 use java::util::Map;
 
 pub struct Bundle {
-	files: java::util::Map,
+	files: java::util::Map = HashMap::new(),
 }
 
 impl Bundle {
 	pub fn new() -> crate::java2rust::bundle::Bundle {
 		let mut self_ = Bundle {
-			files: null,
+			..
 		};
 		self_
 	}

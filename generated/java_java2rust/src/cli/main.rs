@@ -13,7 +13,7 @@ use java::nio::file::Paths;
 use java::util::Arrays;
 
 pub struct Main {
-	language_level: javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel,
+	language_level: javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel = javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel::Java25,
 }
 
 impl Main {

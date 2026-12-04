@@ -10,18 +10,16 @@ use crate::com::github::javaparser::ast::validator::language_level_validations::
 /// @see <a href="https://openjdk.java.net/projects/jdk/14/">https://openjdk.java.net/projects/jdk/14/</a>
 pub struct Java14Validator {
 	base: crate::com::github::javaparser::ast::validator::language_level_validations::java13_validator::Java13Validator,
-	record_as_type_identifier_not_allowed: crate::com::github::javaparser::ast::validator::validator::Validator,
-	record_declaration_validator: crate::com::github::javaparser::ast::validator::validator::Validator,
-	switch_expr_validator: crate::com::github::javaparser::ast::validator::validator::Validator,
+	record_as_type_identifier_not_allowed: crate::com::github::javaparser::ast::validator::validator::Validator = RecordAsTypeIdentifierNotAllowed::new(),
+	record_declaration_validator: crate::com::github::javaparser::ast::validator::validator::Validator = SingleNodeTypeValidator::new(java::lang::class_of::<RecordDeclaration>(), RecordDeclarationValidator::new()),
+	switch_expr_validator: crate::com::github::javaparser::ast::validator::validator::Validator = SingleNodeTypeValidator::new(java::lang::class_of::<SwitchExpr>(), SwitchExprValidator::new()),
 }
 
 impl Java14Validator {
 	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java14_validator::Java14Validator {
 		let mut self_ = Java14Validator {
 			base: Java13Validator::new(),
-			record_as_type_identifier_not_allowed: null,
-			record_declaration_validator: null,
-			switch_expr_validator: null,
+			..
 		};
 
 		// Released Language Features

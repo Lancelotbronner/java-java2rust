@@ -32,7 +32,7 @@ pub trait ArrayCreationLevel: crate::com::github::javaparser::ast::node::Node {
 pub struct ArrayCreationLevel {
 	base: crate::com::github::javaparser::ast::node::Node,
 	dimension: crate::com::github::javaparser::ast::expr::expression::Expression,
-	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
+	annotations: crate::com::github::javaparser::ast::node_list::NodeList = NodeList::new(),
 }
 
 impl crate::com::github::javaparser::ast::node::Node for ArrayCreationLevel {
@@ -671,7 +671,7 @@ impl ArrayCreationLevel {
 		let mut self_ = ArrayCreationLevel {
 			base: Node::new(token_range),
 			dimension: null,
-			annotations: null,
+			..
 		};
 
 		self_.set_dimension(dimension);

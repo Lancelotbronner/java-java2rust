@@ -45,8 +45,9 @@ This repo's `javaparser-core-3.28.2` jar is a **custom build**; it has **no**
 ## Behavior invariants
 
 - **WS4** thrown-exception comment only on void fns/constructors.
-- **D3** call initializers (`MethodCallExpr`/`ObjectCreationExpr`) dropped
-  from struct field initializers.
+- **D3 (resolved)** instance field initializers, including calls and object
+  creation expressions, print as Rust nightly `default_field_values`; constructors
+  omit those fields and use functional update syntax.
 - **D7** superclass field flattening (farthest ancestor first, dedup).
 - **D8** tail-position switch → bare `match`; pattern arms keep
   `return match;`, yield keeps `return match …;`.

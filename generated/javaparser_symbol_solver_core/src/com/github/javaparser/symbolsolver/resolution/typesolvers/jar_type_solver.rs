@@ -21,9 +21,9 @@ use java::util::stream::Stream;
 /// Will let the symbol solver look inside a jar file while solving types.
 /// @author Federico Tomassetti
 pub struct JarTypeSolver {
-	class_pool: /* Java */ ClassPool,
-	known_classes: java::util::Map,
-	module_to_exported_packages: java::util::Optional,
+	class_pool: /* Java */ ClassPool = ClassPool::new(),
+	known_classes: java::util::Map = HashMap::new(),
+	module_to_exported_packages: java::util::Optional = Optional::empty(),
 	parent: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 }
 
@@ -77,10 +77,8 @@ impl JarTypeSolver {
 
 	pub fn new(path_to_jar_or_class_file_hierarchy: &java::lang::String) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		let mut self_ = JarTypeSolver {
-			class_pool: null,
-			known_classes: null,
-			module_to_exported_packages: null,
 			parent: null,
+			..
 		};
 
 		self_.add_path_to_jar(path_to_jar_or_class_file_hierarchy)?;
@@ -89,10 +87,8 @@ impl JarTypeSolver {
 
 	pub fn new(jar_input_stream: &java::io::InputStream) /* thrown(java.io.FileNotFoundException | java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver {
 		let mut self_ = JarTypeSolver {
-			class_pool: null,
-			known_classes: null,
-			module_to_exported_packages: null,
 			parent: null,
+			..
 		};
 
 		self_.add_path_to_jar(&self_.dump_to_temp_file(jar_input_stream).getAbsolutePath())?;

@@ -12,9 +12,9 @@ use java::util::Optional;
 /// Meta-data about all classes in the AST. These are all Nodes, except NodeList.
 pub struct BaseNodeMetaModel {
 	super_node_meta_model: java::util::Optional,
-	declared_property_meta_models: java::util::List,
-	derived_property_meta_models: java::util::List,
-	constructor_parameters: java::util::List,
+	declared_property_meta_models: java::util::List = ArrayList::new(),
+	derived_property_meta_models: java::util::List = ArrayList::new(),
+	constructor_parameters: java::util::List = ArrayList::new(),
 	r#type: java::lang::Class,
 	name: java::lang::String,
 	package_name: java::lang::String,
@@ -26,14 +26,12 @@ impl BaseNodeMetaModel {
 	pub fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel {
 		let mut self_ = BaseNodeMetaModel {
 			super_node_meta_model: null,
-			declared_property_meta_models: null,
-			derived_property_meta_models: null,
-			constructor_parameters: null,
 			r#type: null,
 			name: null,
 			package_name: null,
 			is_abstract: false,
 			has_wildcard: false,
+			..
 		};
 
 		self_.superNodeMetaModel = super_node_meta_model;

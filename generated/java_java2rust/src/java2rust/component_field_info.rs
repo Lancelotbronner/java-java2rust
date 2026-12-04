@@ -17,11 +17,15 @@ pub struct ComponentFieldInfo {
 
 impl crate::java2rust::field_info::FieldInfo for ComponentFieldInfo {
 	fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) { self.base.rust_type = transpiler.typeMapper.describe(&self.component.get_type()) }
+	/// /// Whether this field carries a Java initializer that becomes a Rust field default.
+	fn has_default(&self) -> bool { self.base.java.get_initializer().isPresent() }
 	fn default_value(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::lang::String { crate::java2rust::field_info::FieldInfo::java_default(&transpiler.typeMapper.describe(&self.component.get_type())) }
-	/// /// A struct field is only `name: type`: a Rust field cannot carry a default value
-	/// /// (`error[E0658]: default values on fields are experimental`). Its value lives in the
-	/// /// constructor's struct literal instead - see {@link defaultValue}; a class with no
-	/// /// constructor prints no literal, so its initializer lands nowhere.
+	/// /// A Rust struct field with its Java initializer, when present.
+	fn struct_field(&self) -> java::lang::String {
+		let r#type: String = if self.base.rust_type != null { self.base.rust_type } else { self.base.java.get_type().to_string()? };
+		return "%s: %s%s".formatted(self.base.name, r#type, if self.base.rust_initializer == null { "" } else { " = " + self.base.rust_initializer });
+	}
+	/// /// A bare field declaration, used in places that do not support struct field defaults.
 	fn to_string(&self) -> java::lang::String {
 		let r#type: String = if self.base.rust_type != null { self.base.rust_type } else { self.base.java.get_type().to_string()? };
 		return "%s: %s".formatted(self.base.name, r#type);

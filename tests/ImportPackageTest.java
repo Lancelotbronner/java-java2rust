@@ -11,9 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ImportPackageTest {
 
-	// The expectation drops the field initializers: Rust struct fields have no default
-	// (error[E0658]) and these classes declare no constructor to carry them. The JDK types
-	// print as `java::...` crate paths with
+	// Field initializers remain on the struct fields. The JDK types print as `java::...` crate paths with
 	// their type parameters dropped (a generics gap); `List::of` /
 	// `StringWriter::new()` keep the JDK crate model's factory/constructor shapes.
 	@Test
@@ -34,8 +32,8 @@ public class ImportPackageTest {
 				use java::io::StringWriter;
 				
 				pub struct A {
-					l: java::util::List,
-					w: java::io::StringWriter,
+					l: java::util::List = List::of("a"),
+					w: java::io::StringWriter = StringWriter::new(),
 				}""");
 	}
 

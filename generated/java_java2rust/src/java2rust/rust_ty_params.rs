@@ -9,7 +9,7 @@ use java::util::List;
 use java::util::StringJoiner;
 
 pub struct RustTyParams {
-	params: java::util::ArrayList,
+	params: java::util::ArrayList = ArrayList::new(),
 	impl_cache: java::lang::String,
 	bounds_cache: java::lang::String,
 }
@@ -17,9 +17,9 @@ pub struct RustTyParams {
 impl RustTyParams {
 	pub fn new() -> crate::java2rust::rust_ty_params::RustTyParams {
 		let mut self_ = RustTyParams {
-			params: null,
 			impl_cache: null,
 			bounds_cache: null,
+			..
 		};
 		self_
 	}

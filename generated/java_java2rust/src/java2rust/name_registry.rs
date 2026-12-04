@@ -12,9 +12,9 @@ use java::util::Map;
 /// /// Unregistered ids print as {@code /* Java */}.
 pub struct NameRegistry {
 	diagnostics: crate::java2rust::diagnostics::Diagnostics,
-	names: java::util::Map,
-	items: java::util::Map,
-	methods: java::util::Map,
+	names: java::util::Map = HashMap::new(),
+	items: java::util::Map = HashMap::new(),
+	methods: java::util::Map = HashMap::new(),
 	printing: java::lang::String,
 }
 
@@ -22,10 +22,8 @@ impl NameRegistry {
 	pub fn new(diagnostics: &crate::java2rust::diagnostics::Diagnostics) -> crate::java2rust::name_registry::NameRegistry {
 		let mut self_ = NameRegistry {
 			diagnostics: null,
-			names: null,
-			items: null,
-			methods: null,
 			printing: null,
+			..
 		};
 
 		self_.diagnostics = diagnostics;

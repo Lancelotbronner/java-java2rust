@@ -15,6 +15,8 @@ pub struct BaseFieldInfo {
 
 impl crate::java2rust::field_info::FieldInfo for BaseFieldInfo {
 	fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) { self.base.rust_type = if self.superclass != null { self.superclass.impl_path() } else { self.assumed } }
+	/// /// Whether this field carries a Java initializer that becomes a Rust field default.
+	fn has_default(&self) -> bool { self.base.java.get_initializer().isPresent() }
 	fn default_value(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::lang::String {
 		// The half Java builds with the implicit no-argument `super()` - the superclass
 		// constructor this transpiler prints for it. Recomputed rather than read from
@@ -24,10 +26,12 @@ impl crate::java2rust::field_info::FieldInfo for BaseFieldInfo {
 		/* final */ let r#type: String = if self.superclass != null { self.superclass.impl_path() } else { self.assumed };
 		return r#type + "::new()";
 	}
-	/// /// A struct field is only `name: type`: a Rust field cannot carry a default value
-	/// /// (`error[E0658]: default values on fields are experimental`). Its value lives in the
-	/// /// constructor's struct literal instead - see {@link defaultValue}; a class with no
-	/// /// constructor prints no literal, so its initializer lands nowhere.
+	/// /// A Rust struct field with its Java initializer, when present.
+	fn struct_field(&self) -> java::lang::String {
+		let r#type: String = if self.base.rust_type != null { self.base.rust_type } else { self.base.java.get_type().to_string()? };
+		return "%s: %s%s".formatted(self.base.name, r#type, if self.base.rust_initializer == null { "" } else { " = " + self.base.rust_initializer });
+	}
+	/// /// A bare field declaration, used in places that do not support struct field defaults.
 	fn to_string(&self) -> java::lang::String {
 		let r#type: String = if self.base.rust_type != null { self.base.rust_type } else { self.base.java.get_type().to_string()? };
 		return "%s: %s".formatted(self.base.name, r#type);

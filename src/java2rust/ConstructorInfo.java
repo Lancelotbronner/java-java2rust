@@ -146,20 +146,25 @@ public class ConstructorInfo extends FunctionInfo {
 		return first instanceof ExplicitConstructorInvocationStmt inv ? inv : null;
 	}
 
-	/// The struct literal of this item. A field the constructor never mentions still needs
-	/// an entry, hence {@link FieldInfo.defaultValue}; `call` replaces the `base` entry with
-	/// the superclass constructor Java would have called with these arguments. A unit struct
-	/// (no fields) is its own value.
+	/// The struct literal of this item. Fields with Java initializers use the struct's field
+	/// defaults; the remaining fields get Java's default value. `call` replaces the `base`
+	/// entry with the superclass constructor Java would have called with these arguments.
+	/// A unit struct (no fields) is its own value.
 	private String literal(JavaTranspiler transpiler, final @Nullable String call) {
 		if (item.fields.isEmpty())
 			return item.name;
 		final StringBuilder sb = new StringBuilder();
 		sb.append(item.name).append(" {\n");
+		final boolean hasDefaults = item.fields.stream().anyMatch(FieldInfo::hasDefault);
 		for (FieldInfo field : item.fields) {
+			if (field.hasDefault())
+				continue;
 			final String value = call != null && field instanceof BaseFieldInfo ? call : field.defaultValue(
 				transpiler);
 			sb.append("\t\t").append(field.name).append(": ").append(value).append(",\n");
 		}
+		if (hasDefaults)
+			sb.append("\t\t..\n");
 		sb.append("\t}");
 		return sb.toString();
 	}

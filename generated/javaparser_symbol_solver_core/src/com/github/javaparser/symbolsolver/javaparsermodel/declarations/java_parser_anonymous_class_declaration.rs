@@ -55,7 +55,7 @@ pub struct JavaParserAnonymousClassDeclaration {
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 	wrapped_node: javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr,
 	super_type_declaration: javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration,
-	name: java::lang::String,
+	name: java::lang::String = "Anonymous-" + UUID::randomUUID(),
 }
 
 impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration for JavaParserAnonymousClassDeclaration {
@@ -200,7 +200,7 @@ impl JavaParserAnonymousClassDeclaration {
 			type_solver: null,
 			wrapped_node: null,
 			super_type_declaration: null,
-			name: "Anonymous-" + UUID::randomUUID(),
+			..
 		};
 
 		self_.typeSolver = type_solver;

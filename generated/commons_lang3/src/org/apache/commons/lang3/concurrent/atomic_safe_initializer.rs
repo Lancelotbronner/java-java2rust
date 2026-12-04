@@ -43,8 +43,8 @@ pub trait AtomicSafeInitializer: crate::org::apache::commons::lang3::concurrent:
 
 pub struct AtomicSafeInitializer<T> {
 	base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer,
-	factory: java::util::concurrent::atomic::AtomicReference,
-	reference: java::util::concurrent::atomic::AtomicReference,
+	factory: java::util::concurrent::atomic::AtomicReference = AtomicReference::new(),
+	reference: java::util::concurrent::atomic::AtomicReference = AtomicReference::new(&self.get_no_init()),
 }
 
 impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for AtomicSafeInitializer {
@@ -168,8 +168,7 @@ impl<T> AtomicSafeInitializer {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::atomic_safe_initializer::AtomicSafeInitializer {
 		let mut self_ = AtomicSafeInitializer {
 			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer::new(),
-			factory: null,
-			reference: null,
+			..
 		};
 	// empty
 		self_
@@ -178,8 +177,7 @@ impl<T> AtomicSafeInitializer {
 	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::concurrent::atomic_safe_initializer::AtomicSafeInitializer {
 		let mut self_ = AtomicSafeInitializer {
 			base: AbstractConcurrentInitializer::new(initializer, closer),
-			factory: null,
-			reference: null,
+			..
 		};
 		self_
 	}

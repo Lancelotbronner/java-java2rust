@@ -8,7 +8,7 @@ use java::util::HashMap;
 
 pub struct TranspilerTypeSolver {
 	transpiler: crate::java2rust::java_transpiler::JavaTranspiler,
-	types: java::util::HashMap,
+	types: java::util::HashMap = HashMap::new(),
 	parent: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 }
 
@@ -16,8 +16,8 @@ impl TranspilerTypeSolver {
 	pub fn new(transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> crate::java2rust::transpiler_type_solver::TranspilerTypeSolver {
 		let mut self_ = TranspilerTypeSolver {
 			transpiler: null,
-			types: null,
 			parent: null,
+			..
 		};
 
 		self_.transpiler = transpiler;

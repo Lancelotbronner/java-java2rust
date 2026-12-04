@@ -5,10 +5,10 @@ use java::util::Objects;
 use java::util::Set;
 
 pub struct RustCalls {
-	callers: java::util::Set,
-	callees: java::util::Set,
-	self_calls: java::util::Set,
-	unresolved_calls: java::util::Set,
+	callers: java::util::Set = LinkedHashSet::new(),
+	callees: java::util::Set = LinkedHashSet::new(),
+	self_calls: java::util::Set = LinkedHashSet::new(),
+	unresolved_calls: java::util::Set = LinkedHashSet::new(),
 }
 
 impl RustCalls {

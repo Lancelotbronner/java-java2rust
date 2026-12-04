@@ -7,14 +7,14 @@ use crate::com::github::javaparser::ast::validator::language_level_validations::
 /// @see <a href="https://openjdk.java.net/projects/jdk/10/">https://openjdk.java.net/projects/jdk/10/</a>
 pub struct Java10Validator {
 	base: crate::com::github::javaparser::ast::validator::language_level_validations::java9_validator::Java9Validator,
-	var_only_on_local_variable_definition_and_for_and_try: crate::com::github::javaparser::ast::validator::validator::Validator,
+	var_only_on_local_variable_definition_and_for_and_try: crate::com::github::javaparser::ast::validator::validator::Validator = SingleNodeTypeValidator::new(java::lang::class_of::<VarType>(), VarValidator::new(false)),
 }
 
 impl Java10Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java10_validator::Java10Validator {
 		let mut self_ = Java10Validator {
 			base: Java9Validator::new(),
-			var_only_on_local_variable_definition_and_for_and_try: null,
+			..
 		};
 
 		// Released Language Features

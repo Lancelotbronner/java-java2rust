@@ -16,7 +16,7 @@ use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 
 /// Base class for {@link GeneratedJavaParser}
 struct GeneratedJavaParserBase {
-	problems: java::util::List,
+	problems: java::util::List = ArrayList::new(),
 	store_tokens: bool,
 }
 

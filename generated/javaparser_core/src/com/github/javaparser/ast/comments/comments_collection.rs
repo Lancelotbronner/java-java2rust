@@ -7,20 +7,20 @@ use java::util::stream::Collectors;
 
 /// The comments contained in a certain parsed piece of source code.
 pub struct CommentsCollection {
-	comments: java::util::TreeSet,
+	comments: java::util::TreeSet = TreeSet::new(crate::com::github::javaparser::ast::node::NODE_BY_BEGIN_POSITION),
 }
 
 impl CommentsCollection {
 	pub fn new() -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
 		let mut self_ = CommentsCollection {
-			comments: null,
+			..
 		};
 		self_
 	}
 
 	pub fn new(comments_to_copy: &java::util::Collection) -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
 		let mut self_ = CommentsCollection {
-			comments: null,
+			..
 		};
 
 		self_.comments.addAll(comments_to_copy);

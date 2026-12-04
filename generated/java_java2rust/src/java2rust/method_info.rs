@@ -42,8 +42,8 @@ pub struct MethodInfo {
 	base: crate::java2rust::function_info::FunctionInfo,
 	java: javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration,
 	resolved: javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration,
-	orphans: java::util::List,
-	attributes: java::util::List,
+	orphans: java::util::List = ArrayList::new(),
+	attributes: java::util::List = ArrayList::new(),
 	is_gen: bool,
 	inline: java::lang::String,
 }
@@ -201,10 +201,9 @@ impl MethodInfo {
 	RustParams::new(if java.is_static() { null } else { crate::java2rust::rust_self::REF }, &java.get_parameters())),
 			java: null,
 			resolved: null,
-			orphans: null,
-			attributes: null,
 			is_gen: false,
 			inline: null,
+			..
 		};
 
 		self_.java = java;

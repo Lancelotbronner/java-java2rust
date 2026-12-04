@@ -64,10 +64,8 @@ public class GenericsTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// TODO: the generator emits a bare `HashMap` (missing generic arguments), the
-	// dotted FQN with a `<>` diamond (a parse error), and a field initializer
-	// (E0658, not stable Rust). The expectation maps the Java argument types and
-	// drops the initializer.
+	// The generator emits a bare `HashMap` (missing generic arguments) and the
+	// initializer call remains as a Rust field default.
 	@Test
 	public void canConvertNestedGenericsToRust() {
 		Java2Rust.assertConversion(
@@ -77,7 +75,7 @@ public class GenericsTest {
 				}
 				""", """
 				pub struct A {
-					m: java::util::Map,
+					m: java::util::Map = HashMap::new(),
 				}""");
 	}
 

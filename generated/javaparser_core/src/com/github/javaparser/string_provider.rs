@@ -23,7 +23,7 @@ use java::io::IOException;
 
 pub struct StringProvider {
 	m_s_str: java::lang::String,
-	m_n_pos: i32,
+	m_n_pos: i32 = 0,
 	m_n_len: i32,
 }
 
@@ -31,8 +31,8 @@ impl StringProvider {
 	pub fn new(s_str: &java::lang::String) -> crate::com::github::javaparser::string_provider::StringProvider {
 		let mut self_ = StringProvider {
 			m_s_str: null,
-			m_n_pos: 0,
 			m_n_len: 0,
+			..
 		};
 
 		self_.m_s_str = s_str;

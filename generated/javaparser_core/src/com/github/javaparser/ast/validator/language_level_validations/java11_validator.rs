@@ -7,14 +7,14 @@ use crate::com::github::javaparser::ast::validator::language_level_validations::
 /// @see <a href="https://openjdk.java.net/projects/jdk/11/">https://openjdk.java.net/projects/jdk/11/</a>
 pub struct Java11Validator {
 	base: crate::com::github::javaparser::ast::validator::language_level_validations::java10_validator::Java10Validator,
-	var_also_in_lambda_parameters: crate::com::github::javaparser::ast::validator::validator::Validator,
+	var_also_in_lambda_parameters: crate::com::github::javaparser::ast::validator::validator::Validator = SingleNodeTypeValidator::new(java::lang::class_of::<VarType>(), VarValidator::new(true)),
 }
 
 impl Java11Validator {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java11_validator::Java11Validator {
 		let mut self_ = Java11Validator {
 			base: Java10Validator::new(),
-			var_also_in_lambda_parameters: null,
+			..
 		};
 
 		{

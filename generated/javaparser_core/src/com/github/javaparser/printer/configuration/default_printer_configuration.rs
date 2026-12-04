@@ -8,13 +8,13 @@ use java::util::Set;
 
 /// Configuration options for the {@link Printer}.
 pub struct DefaultPrinterConfiguration {
-	default_options: java::util::Set,
+	default_options: java::util::Set = HashSet::new(&Arrays::asList(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintComments, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintComments.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintJavadoc, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintJavadoc.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::SpaceAroundOperators, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::SpaceAroundOperators.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::IndentCaseInSwitch, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::IndentCaseInSwitch.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::MaxEnumConstantsToAlignHorizontally, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::MaxEnumConstantsToAlignHorizontally.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::Indentation, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::Indentation.defaultValue))),
 }
 
 impl DefaultPrinterConfiguration {
 	pub fn new() -> crate::com::github::javaparser::printer::configuration::default_printer_configuration::DefaultPrinterConfiguration {
 		let mut self_ = DefaultPrinterConfiguration {
-			default_options: null,
+			..
 		};
 		self_
 	}

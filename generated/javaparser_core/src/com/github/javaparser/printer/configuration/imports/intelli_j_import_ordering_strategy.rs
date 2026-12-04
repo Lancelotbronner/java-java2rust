@@ -7,7 +7,7 @@ use java::util::Comparator;
 use java::util::List;
 
 pub struct IntelliJImportOrderingStrategy {
-	sort_imports_alphabetically: bool,
+	sort_imports_alphabetically: bool = false,
 }
 
 impl IntelliJImportOrderingStrategy {

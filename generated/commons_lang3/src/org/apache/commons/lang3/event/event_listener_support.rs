@@ -38,7 +38,7 @@ use crate::org::apache::commons::lang3::function::failable_consumer::FailableCon
 /// @param <L> the type of event listener that is supported by this proxy.
 /// @since 3.0
 pub struct EventListenerSupport<L> {
-	listeners: java::util::List,
+	listeners: java::util::List = CopyOnWriteArrayList::new(),
 	proxy: L,
 	prototype_array: &[L],
 }
@@ -63,9 +63,9 @@ impl<L> EventListenerSupport {
 
 	fn new() -> crate::org::apache::commons::lang3::event::event_listener_support::EventListenerSupport {
 		let mut self_ = EventListenerSupport {
-			listeners: null,
 			proxy: null,
 			prototype_array: null,
+			..
 		};
 		self_
 	}

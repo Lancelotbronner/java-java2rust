@@ -1,10 +1,10 @@
 import org.junit.jupiter.api.Test;
 
 /// Constructors build a value, not a `self`: the body opens with a `let mut self_ = <literal>`
-/// binding (see ConstructorInfo), the struct itself never carries an initializer (`error[E0658]:
-/// default values on fields are experimental`), and the value is yielded as the body's trailing
-/// expression. A delegation call is not a statement any more either: `this(…)` becomes the binding,
-/// `super(…)` the `base:` entry of the literal (see InheritanceTest / SuperThisTest for those).
+/// binding (see ConstructorInfo), and the value is yielded as the body's trailing expression.
+/// Java field initializers become Rust struct-field defaults and are omitted from this literal.
+/// A delegation call is not a statement any more either: `this(…)` becomes the binding, `super(…)`
+/// the `base:` entry of the literal (see InheritanceTest / SuperThisTest for those).
 public class ConstructorTest {
 
 	// The field Java assigns in the constructor body prints as `self_.` — the local, not a
@@ -33,8 +33,8 @@ public class ConstructorTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// A field initializer moves into the literal; a field with none gets Java's zero value
-	// (`0` / `false` / the model's `null`), so every declared field has an entry.
+	// A field initializer stays on the struct; fields without one get Java's zero value
+	// (`0` / `false` / the model's `null`) in the constructor literal.
 	@Test
 	public void canDefaultEveryFieldInTheLiteral() {
 		String java = """
@@ -42,21 +42,48 @@ public class ConstructorTest {
 			""";
 		String expected = """
 			struct A {
-				i: i32,
+				i: i32 = 1,
 				j: i32,
 				b: bool,
 				s: java::lang::String,
 			}
-			
+
 			impl A {
 				fn new() -> crate::A {
 					let mut self_ = A {
-						i: 1,
 						j: 0,
 						b: false,
 						s: null,
+						..
 					};
 			
+					self_.j = 2;
+					self_
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
+	}
+
+	@Test
+	public void canUseFieldDefaultsInTheStructAndConstructor() {
+		String java = """
+			class A { int i = 1; boolean enabled = true; int j; A() { j = 2; } }
+			""";
+		String expected = """
+			struct A {
+				i: i32 = 1,
+				enabled: bool = true,
+				j: i32,
+			}
+
+			impl A {
+				fn new() -> crate::A {
+					let mut self_ = A {
+						j: 0,
+						..
+					};
+
 					self_.j = 2;
 					self_
 				}
@@ -135,16 +162,15 @@ public class ConstructorTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// With no constructor at all the initializer has nothing to move into: the struct declares
-	// the field and the value goes nowhere (the follow-on NEXT finding, pinned as-is).
+	// With no constructor at all the initializer remains on the struct field.
 	@Test
-	public void canDropAnInitializerWithNoConstructor() {
+	public void canKeepAnInitializerWithNoConstructor() {
 		String java = """
 			class A { int e = 7; }
 			""";
 		String expected = """
 			struct A {
-				e: i32,
+				e: i32 = 7,
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);

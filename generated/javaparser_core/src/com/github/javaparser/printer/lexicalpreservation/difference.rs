@@ -25,10 +25,10 @@ pub struct Difference {
 	node: crate::com::github::javaparser::ast::node::Node,
 	diff_elements: java::util::List,
 	original_elements: java::util::List,
-	original_index: i32,
-	diff_index: i32,
+	original_index: i32 = 0,
+	diff_index: i32 = 0,
 	indentation: java::util::List,
-	added_indentation: bool,
+	added_indentation: bool = false,
 }
 
 impl Difference {
@@ -38,10 +38,8 @@ impl Difference {
 			node: null,
 			diff_elements: null,
 			original_elements: null,
-			original_index: 0,
-			diff_index: 0,
 			indentation: null,
-			added_indentation: false,
+			..
 		};
 
 		if node_text == null {

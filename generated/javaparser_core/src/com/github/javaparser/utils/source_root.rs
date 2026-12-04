@@ -34,18 +34,16 @@ use java::util::stream::Collectors;
 /// </ul>
 pub struct SourceRoot {
 	root: java::nio::file::Path,
-	cache: java::util::Map,
-	parser_configuration: crate::com::github::javaparser::parser_configuration::ParserConfiguration,
-	printer: java::util::function::Function,
+	cache: java::util::Map = ConcurrentHashMap::new(),
+	parser_configuration: crate::com::github::javaparser::parser_configuration::ParserConfiguration = ParserConfiguration::new(),
+	printer: java::util::function::Function = DefaultPrettyPrinter::new()::print,
 }
 
 impl SourceRoot {
 	pub fn new(root: &java::nio::file::Path) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::utils::source_root::SourceRoot {
 		let mut self_ = SourceRoot {
 			root: null,
-			cache: null,
-			parser_configuration: null,
-			printer: DefaultPrettyPrinter::new()::print,
+			..
 		};
 
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(root)?;

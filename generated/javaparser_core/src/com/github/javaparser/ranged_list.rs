@@ -3,15 +3,15 @@ use crate::com::github::javaparser::ast::node_list::NodeList;
 
 /// Helper class for {@link GeneratedJavaParser}
 struct RangedList<T> {
-	range: crate::com::github::javaparser::token_range::TokenRange,
+	range: crate::com::github::javaparser::token_range::TokenRange = TokenRange::new(crate::com::github::javaparser::java_token::INVALID, crate::com::github::javaparser::java_token::INVALID),
 	list: crate::com::github::javaparser::ast::node_list::NodeList,
 }
 
 impl<T> RangedList {
 	fn new(list: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ranged_list::RangedList {
 		let mut self_ = RangedList {
-			range: null,
 			list: null,
+			..
 		};
 
 		self_.list = list;

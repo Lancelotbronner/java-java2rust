@@ -179,15 +179,15 @@ impl<T> crate::org::apache::commons::lang3::builder::builder::Builder for Reflec
 /// @param <T> type of the left and right object.
 /// @since 3.15.0
 pub struct Builder<T> {
-	exclude_field_names: &[java::lang::String],
+	exclude_field_names: &[java::lang::String] = crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY,
 	diff_builder: crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder,
 }
 
 impl<T> Builder {
 	pub fn new() -> crate::org::apache::commons::lang3::builder::reflection_diff_builder::Builder {
 		let mut self_ = Builder {
-			exclude_field_names: crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY,
 			diff_builder: null,
+			..
 		};
 	// empty
 		self_

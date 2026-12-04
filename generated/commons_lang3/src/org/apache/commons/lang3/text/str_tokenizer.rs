@@ -74,12 +74,12 @@ pub struct StrTokenizer {
 	chars: &[u16],
 	tokens: &[java::lang::String],
 	token_pos: i32,
-	delim_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
-	quote_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
-	ignored_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
-	trimmer_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher,
+	delim_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher = StrMatcher::split_matcher(),
+	quote_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher = StrMatcher::none_matcher(),
+	ignored_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher = StrMatcher::none_matcher(),
+	trimmer_matcher: crate::org::apache::commons::lang3::text::str_matcher::StrMatcher = StrMatcher::none_matcher(),
 	empty_as_null: bool,
-	ignore_empty_tokens: bool,
+	ignore_empty_tokens: bool = true,
 }
 
 impl StrTokenizer {
@@ -171,12 +171,8 @@ impl StrTokenizer {
 			chars: null,
 			tokens: null,
 			token_pos: 0,
-			delim_matcher: null,
-			quote_matcher: null,
-			ignored_matcher: null,
-			trimmer_matcher: null,
 			empty_as_null: false,
-			ignore_empty_tokens: true,
+			..
 		};
 
 		self_.chars = null;
@@ -188,12 +184,8 @@ impl StrTokenizer {
 			chars: null,
 			tokens: null,
 			token_pos: 0,
-			delim_matcher: null,
-			quote_matcher: null,
-			ignored_matcher: null,
-			trimmer_matcher: null,
 			empty_as_null: false,
-			ignore_empty_tokens: true,
+			..
 		};
 
 		self_.chars = ArrayUtils::clone(input);
@@ -240,12 +232,8 @@ impl StrTokenizer {
 			chars: null,
 			tokens: null,
 			token_pos: 0,
-			delim_matcher: null,
-			quote_matcher: null,
-			ignored_matcher: null,
-			trimmer_matcher: null,
 			empty_as_null: false,
-			ignore_empty_tokens: true,
+			..
 		};
 
 		if input != null {

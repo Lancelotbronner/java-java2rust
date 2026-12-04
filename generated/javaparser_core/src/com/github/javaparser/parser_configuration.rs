@@ -21,35 +21,24 @@ use java::util::function::Supplier;
 /// Note that this can be changed even when reusing the same JavaParser instance.
 /// It will pick up the changes.
 pub struct ParserConfiguration {
-	detect_original_line_separator: bool,
-	store_tokens: bool,
-	attribute_comments: bool,
-	do_not_assign_comments_preceding_empty_lines: bool,
-	ignore_annotations_when_attributing_comments: bool,
-	lexical_preservation_enabled: bool,
-	preprocess_unicode_escapes: bool,
-	symbol_resolver: crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver,
-	tab_size: i32,
-	language_level: crate::com::github::javaparser::parser_configuration::LanguageLevel,
-	character_encoding: java::nio::charset::Charset,
-	processors: java::util::List,
+	detect_original_line_separator: bool = true,
+	store_tokens: bool = true,
+	attribute_comments: bool = true,
+	do_not_assign_comments_preceding_empty_lines: bool = true,
+	ignore_annotations_when_attributing_comments: bool = false,
+	lexical_preservation_enabled: bool = false,
+	preprocess_unicode_escapes: bool = false,
+	symbol_resolver: crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver = null,
+	tab_size: i32 = 1,
+	language_level: crate::com::github::javaparser::parser_configuration::LanguageLevel = crate::com::github::javaparser::parser_configuration::POPULAR,
+	character_encoding: java::nio::charset::Charset = crate::com::github::javaparser::providers::UTF8,
+	processors: java::util::List = ArrayList::new(),
 }
 
 impl ParserConfiguration {
 	pub fn new() -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
 		let mut self_ = ParserConfiguration {
-			detect_original_line_separator: true,
-			store_tokens: true,
-			attribute_comments: true,
-			do_not_assign_comments_preceding_empty_lines: true,
-			ignore_annotations_when_attributing_comments: false,
-			lexical_preservation_enabled: false,
-			preprocess_unicode_escapes: false,
-			symbol_resolver: null,
-			tab_size: 1,
-			language_level: crate::com::github::javaparser::parser_configuration::POPULAR,
-			character_encoding: crate::com::github::javaparser::providers::UTF8,
-			processors: null,
+			..
 		};
 
 		self_.processors.add(|| ParserConfiguration.UnicodeEscapeProcessor::new());

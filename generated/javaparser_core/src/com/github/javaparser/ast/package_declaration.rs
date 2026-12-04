@@ -34,7 +34,7 @@ pub trait PackageDeclaration: crate::com::github::javaparser::ast::node::Node {
 
 pub struct PackageDeclaration {
 	base: crate::com::github::javaparser::ast::node::Node,
-	annotations: crate::com::github::javaparser::ast::node_list::NodeList,
+	annotations: crate::com::github::javaparser::ast::node_list::NodeList = NodeList::new(),
 	name: crate::com::github::javaparser::ast::expr::name::Name,
 }
 
@@ -657,8 +657,8 @@ impl PackageDeclaration {
 	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, annotations: &crate::com::github::javaparser::ast::node_list::NodeList, name: &crate::com::github::javaparser::ast::expr::name::Name) -> crate::com::github::javaparser::ast::package_declaration::PackageDeclaration {
 		let mut self_ = PackageDeclaration {
 			base: Node::new(token_range),
-			annotations: null,
 			name: null,
+			..
 		};
 
 		self_.set_annotations(annotations);

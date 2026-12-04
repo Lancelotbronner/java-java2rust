@@ -17,10 +17,10 @@ pub struct RustItem {
 	java: javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration,
 	anon: javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr,
 	resolved: javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration,
-	info: crate::java2rust::type_info::TypeInfo,
-	methods: java::util::List,
-	fields: java::util::List,
-	statics: java::util::List,
+	info: crate::java2rust::type_info::TypeInfo = TypeInfo::new(),
+	methods: java::util::List = ArrayList::new(),
+	fields: java::util::List = ArrayList::new(),
+	statics: java::util::List = ArrayList::new(),
 }
 
 impl RustItem {
@@ -32,10 +32,7 @@ impl RustItem {
 			java: null,
 			anon: null,
 			resolved: null,
-			info: null,
-			methods: null,
-			fields: null,
-			statics: null,
+			..
 		};
 
 		self_.name = name;

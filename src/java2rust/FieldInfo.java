@@ -1,8 +1,6 @@
 package java2rust;
 
 import com.github.javaparser.ast.body.VariableDeclarator;
-import com.github.javaparser.ast.expr.Expression;
-import com.github.javaparser.quality.NotNull;
 
 /// An instance (non-static) struct/enum field, stored on its
 /// {@link VariableDeclarator} node.
@@ -23,39 +21,25 @@ public class FieldInfo {
 		//TODO: use item's module to shorten the type via the imports
 		//TODO: that means the transpiler needs something that can convert a type to an ID path?
 		rustType = transpiler.typeMapper.describe(java.getType());
+		java.getInitializer().ifPresent(initializer -> rustInitializer = transpiler.describe(
+			initializer,
+			rustType.startsWith("&[")));
 	}
 
-	/// The value a constructor's struct literal gives this field: its initializer when that
-	/// prints, otherwise Java's own default for the type - `false` for a boolean, `0` for a
-	/// number or a char (a Rust `u16`), the model's `null` for a reference. See {@link
-	/// ConstructorInfo}, which renders a literal before the fields are analyzed - hence the
-	/// local fallback for the type.
+	/// Whether this field carries a Java initializer that becomes a Rust field default.
+	boolean hasDefault() {
+		return java.getInitializer().isPresent();
+	}
+
+	/// The value a constructor's struct literal gives a field without a Java initializer:
+	/// Java's own default for the type - `false` for a boolean, `0` for a number or a char
+	/// (a Rust `u16`), the model's `null` for a reference.
 	String defaultValue(JavaTranspiler transpiler) {
-		final Expression initializer = java.getInitializer().orElse(null);
-		if (initializer != null && !isCallInitializer(initializer)) {
-			if (rustInitializer == null) {
-				// An array field is declared `&[T]`, so its value in the constructor's struct
-				// literal prints as a reference (cf. RustVisitor's `sliceSite`). The type is read
-				// locally: a constructor renders its literal before the fields are analyzed.
-				final String type = rustType != null ? rustType : transpiler.typeMapper.describe(
-					java.getType());
-				rustInitializer = transpiler.describe(initializer, type.startsWith("&["));
-			}
-			return rustInitializer;
-		}
 		String type = rustType != null ? rustType : transpiler.typeMapper.describe(java.getType());
 		return javaDefault(type);
 	}
 
-	/// D3: a call initializer (a factory call like `java.util.List.of("a")` or an object
-	/// creation) has no printable Rust form, so {@link defaultValue} falls back to Java's
-	/// own default; a lambda/method-reference/literal initializer prints there (a
-	/// `Supplier` field fed `|| "x"` in the constructor's literal).
-	private static boolean isCallInitializer(@NotNull Expression e) {
-		return e.isMethodCallExpr() || e.isObjectCreationExpr();
-	}
-
-	/// Java's zero value for a field whose initializer cannot print.
+	/// Java's zero value for a field without a Java initializer.
 	static String javaDefault(String rustType) {
 		return switch (rustType) {
 			case "bool" -> "false";
@@ -64,10 +48,13 @@ public class FieldInfo {
 		};
 	}
 
-	/// A struct field is only `name: type`: a Rust field cannot carry a default value
-	/// (`error[E0658]: default values on fields are experimental`). Its value lives in the
-	/// constructor's struct literal instead - see {@link defaultValue}; a class with no
-	/// constructor prints no literal, so its initializer lands nowhere.
+	/// A Rust struct field with its Java initializer, when present.
+	String structField() {
+		String type = rustType != null ? rustType : java.getType().toString();
+		return "%s: %s%s".formatted(name, type, rustInitializer == null ? "" : " = " + rustInitializer);
+	}
+
+	/// A bare field declaration, used in places that do not support struct field defaults.
 	@Override
 	public String toString() {
 		String type = rustType != null ? rustType : java.getType().toString();

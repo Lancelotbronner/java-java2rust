@@ -373,8 +373,8 @@ pub struct Builder<T> {
 	left: T,
 	right: T,
 	style: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
-	test_objects_equals: bool,
-	to_string_format: java::lang::String,
+	test_objects_equals: bool = true,
+	to_string_format: java::lang::String = crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder::TO_STRING_FORMAT,
 }
 
 impl<T> Builder {
@@ -383,8 +383,7 @@ impl<T> Builder {
 			left: null,
 			right: null,
 			style: null,
-			test_objects_equals: true,
-			to_string_format: crate::org::apache::commons::lang3::builder::diff_builder::DiffBuilder::TO_STRING_FORMAT,
+			..
 		};
 	// empty
 		self_

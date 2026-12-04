@@ -39,8 +39,8 @@ struct CascadingIterator<E> {
 	next_provider: crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterators_factory::Provider,
 	current: java::util::Iterator,
 	next: java::util::Iterator,
-	last_returned_from_current: bool,
-	last_returned_from_next: bool,
+	last_returned_from_current: bool = false,
+	last_returned_from_next: bool = false,
 }
 
 impl<E> CascadingIterator {
@@ -49,8 +49,7 @@ impl<E> CascadingIterator {
 			next_provider: null,
 			current: null,
 			next: null,
-			last_returned_from_current: false,
-			last_returned_from_next: false,
+			..
 		};
 
 		self_.nextProvider = next_provider;

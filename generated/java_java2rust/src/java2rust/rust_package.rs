@@ -55,6 +55,7 @@ pub trait RustPackage: crate::java2rust::rust_item::RustItem {
 	fn enumeration(&self, java: &javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, semicolon: bool) -> crate::java2rust::rust_item::RustItem;
 	/// /// Declares and returns a new use.
 	fn r#use(&self, java: &javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration) -> crate::java2rust::rust_import::RustImport;
+	fn uses_default_field_values(&self) -> bool;
 	fn generate(&self, bundle: &crate::java2rust::bundle::Bundle, parent: &java::nio::file::Path) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */;
 }
 
@@ -64,9 +65,9 @@ pub struct RustPackage {
 	path: crate::java2rust::rust_path::RustPath,
 	absolute: crate::java2rust::rust_path::RustPath,
 	r#crate: crate::java2rust::rust_jar::RustJar,
-	imports: java::util::List,
-	subpackages: java::util::List,
-	items: java::util::List,
+	imports: java::util::List = ArrayList::new(),
+	subpackages: java::util::List = ArrayList::new(),
+	items: java::util::List = ArrayList::new(),
 	package_comment: java::lang::String,
 }
 
@@ -351,6 +352,20 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 		}else {return self.base.name;
 		}
 	}
+	fn uses_default_field_values(&self) -> bool {
+		if self.base.fields.stream().anyMatch(FieldInfo::hasDefault) {
+			return true;
+		}
+		for item in self.items {
+			if item.fields.stream().anyMatch(FieldInfo::hasDefault) {
+				return true;
+			}
+			if java::lang::instance_of::<RustPackage>(item) && pkg.uses_default_field_values() {
+				return true;
+			}
+		}
+		return self.subpackages.stream().anyMatch(RustPackage::usesDefaultFieldValues);
+	}
 	fn generate(&self, bundle: &crate::java2rust::bundle::Bundle, parent: &java::nio::file::Path) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ {
 		let mut dir: Path;
 		let mut file: Path;
@@ -364,7 +379,11 @@ impl crate::java2rust::rust_package::RustPackage for RustPackage {
 			dir = parent.resolve(self.base.name);
 			file = dir.resolve("mod.rs");
 		}
-		bundle.add(file, &self.to_string()?)?;
+		let mut source: String = self.to_string()?;
+		if self.base.module == null && self.uses_default_field_values() {
+			source = "#![feature(default_field_values)]\n\n" + source;
+		}
+		bundle.add(file, source)?;
 		for r#mod in self.subpackages {
 			r#mod.generate(bundle, dir)?;
 		}
@@ -379,10 +398,8 @@ impl RustPackage {
 			path: null,
 			absolute: null,
 			r#crate: null,
-			imports: null,
-			subpackages: null,
-			items: null,
 			package_comment: null,
+			..
 		};
 
 		self_.crate = r#crate;

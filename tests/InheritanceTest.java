@@ -24,7 +24,7 @@ public class InheritanceTest {
 			
 			struct B {
 				base: A,
-				c: i32,
+				c: i32 = 5,
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -38,12 +38,12 @@ public class InheritanceTest {
 			""";
 		String expected = """
 			struct A {
-				x: i32,
+				x: i32 = 10,
 			}
 			
 			struct B {
 				base: A,
-				y: i32,
+				y: i32 = 20,
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);
@@ -445,7 +445,7 @@ public class InheritanceTest {
 			}
 			
 			struct A {
-				x: i32,
+				x: i32 = 1,
 			}
 			
 			impl A for A {

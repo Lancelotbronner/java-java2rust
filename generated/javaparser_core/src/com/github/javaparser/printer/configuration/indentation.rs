@@ -2,7 +2,7 @@
 pub struct Indentation {
 	r#type: crate::com::github::javaparser::printer::configuration::indentation::IndentType,
 	size: i32,
-	formatted_indentation: java::lang::String,
+	formatted_indentation: java::lang::String = "",
 }
 
 impl Indentation {
@@ -12,7 +12,7 @@ impl Indentation {
 		let mut self_ = Indentation {
 			r#type: null,
 			size: 0,
-			formatted_indentation: "",
+			..
 		};
 
 		self_.type = r#type;

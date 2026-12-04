@@ -12,8 +12,8 @@ pub struct JavaToken {
 	range: crate::com::github::javaparser::range::Range,
 	kind: i32,
 	text: java::lang::String,
-	previous_token: crate::com::github::javaparser::java_token::JavaToken,
-	next_token: crate::com::github::javaparser::java_token::JavaToken,
+	previous_token: crate::com::github::javaparser::java_token::JavaToken = null,
+	next_token: crate::com::github::javaparser::java_token::JavaToken = null,
 }
 
 impl JavaToken {
@@ -32,8 +32,7 @@ impl JavaToken {
 			range: null,
 			kind: 0,
 			text: null,
-			previous_token: null,
-			next_token: null,
+			..
 		};
 
 		// You could be puzzled by the following lines
@@ -94,8 +93,7 @@ impl JavaToken {
 			range: null,
 			kind: 0,
 			text: null,
-			previous_token: null,
-			next_token: null,
+			..
 		};
 
 		let mut content: String = GeneratedJavaParserConstants.tokenImage[kind];
@@ -117,8 +115,7 @@ impl JavaToken {
 			range: null,
 			kind: 0,
 			text: null,
-			previous_token: null,
-			next_token: null,
+			..
 		};
 
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(text)?;

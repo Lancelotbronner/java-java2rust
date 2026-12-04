@@ -532,7 +532,7 @@ public class ExceptionTest {
 			""";
 		String expected = """
 			pub struct A {
-				other: crate::A,
+				other: crate::A = null,
 			}
 			
 			impl A {

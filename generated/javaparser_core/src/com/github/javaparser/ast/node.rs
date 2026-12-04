@@ -98,12 +98,12 @@ pub struct Node {
 	range: crate::com::github::javaparser::range::Range,
 	token_range: crate::com::github::javaparser::token_range::TokenRange,
 	parent_node: crate::com::github::javaparser::ast::node::Node,
-	child_nodes: java::util::ArrayList,
-	orphan_comments: java::util::ArrayList,
-	data: java::util::IdentityHashMap,
+	child_nodes: java::util::ArrayList = ArrayList::new(0),
+	orphan_comments: java::util::ArrayList = ArrayList::new(0),
+	data: java::util::IdentityHashMap = null,
 	comment: crate::com::github::javaparser::ast::comments::comment::Comment,
-	observers: java::util::ArrayList,
-	parsed: crate::com::github::javaparser::ast::node::Parsedness,
+	observers: java::util::ArrayList = ArrayList::new(0),
+	parsed: crate::com::github::javaparser::ast::node::Parsedness = Parsedness::Parsed,
 }
 
 impl Node {
@@ -118,12 +118,8 @@ impl Node {
 			range: null,
 			token_range: null,
 			parent_node: null,
-			child_nodes: null,
-			orphan_comments: null,
-			data: null,
 			comment: null,
-			observers: null,
-			parsed: Parsedness::Parsed,
+			..
 		};
 
 		self_.set_token_range(token_range);
@@ -890,13 +886,13 @@ pub enum TreeTraversal {
 /// Performs a breadth-first node traversal starting with a given node.
 /// @see <a href="https://en.wikipedia.org/wiki/Breadth-first_search">Breadth-first traversal</a>
 pub struct BreadthFirstIterator {
-	queue: java::util::Queue,
+	queue: java::util::Queue = LinkedList::new(),
 }
 
 impl BreadthFirstIterator {
 	pub fn new(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::BreadthFirstIterator {
 		let mut self_ = BreadthFirstIterator {
-			queue: null,
+			..
 		};
 
 		self_.queue.add(node);
@@ -973,13 +969,13 @@ impl java::util::Iterator for ParentsVisitor {}
 /// Performs a pre-order (or depth-first) node traversal starting with a given node.
 /// @see <a href="https://en.wikipedia.org/wiki/Pre-order">Pre-order traversal</a>
 pub struct PreOrderIterator {
-	stack: java::util::Stack,
+	stack: java::util::Stack = Stack::new(),
 }
 
 impl PreOrderIterator {
 	pub fn new(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::PreOrderIterator {
 		let mut self_ = PreOrderIterator {
-			stack: null,
+			..
 		};
 
 		self_.stack.add(node);
@@ -1009,13 +1005,13 @@ impl java::util::Iterator for PreOrderIterator {}
 /// Performs a post-order (or leaves-first) node traversal starting with a given node.
 /// @see <a href="https://en.wikipedia.org/wiki/Post-order">Post-order traversal</a>
 pub struct PostOrderIterator {
-	stack: java::util::Stack,
+	stack: java::util::Stack = Stack::new(),
 }
 
 impl PostOrderIterator {
 	pub fn new(root: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::PostOrderIterator {
 		let mut self_ = PostOrderIterator {
-			stack: null,
+			..
 		};
 
 		self_.stack.push(Level::new(&Collections::singletonList(root)));
@@ -1065,16 +1061,15 @@ impl java::util::Iterator for PostOrderIterator {}
 /// has been expanded, i.e., if its children have been processed.
 struct Level {
 	nodes: java::util::List,
-	index: i32,
-	expanded: bool,
+	index: i32 = 0,
+	expanded: bool = false,
 }
 
 impl Level {
 	pub fn new(nodes: &java::util::List) -> crate::com::github::javaparser::ast::node::Level {
 		let mut self_ = Level {
 			nodes: null,
-			index: 0,
-			expanded: false,
+			..
 		};
 
 		self_.nodes = nodes;

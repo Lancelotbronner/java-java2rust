@@ -45,13 +45,13 @@ use crate::org::apache::commons::lang3::tuple::immutable_pair::ImmutablePair;
 /// @since 2.0
 pub struct StopWatch {
 	message: java::lang::String,
-	running_state: crate::org::apache::commons::lang3::time::stop_watch::State,
-	split_state: crate::org::apache::commons::lang3::time::stop_watch::SplitState,
+	running_state: crate::org::apache::commons::lang3::time::stop_watch::State = crate::org::apache::commons::lang3::time::stop_watch::State::Unstarted,
+	split_state: crate::org::apache::commons::lang3::time::stop_watch::SplitState = crate::org::apache::commons::lang3::time::stop_watch::SplitState::Unsplit,
 	start_time_nanos: i64,
 	start_instant: java::time::Instant,
 	stop_instant: java::time::Instant,
 	stop_time_nanos: i64,
-	splits: java::util::List,
+	splits: java::util::List = ArrayList::new(),
 }
 
 impl StopWatch {
@@ -81,13 +81,11 @@ impl StopWatch {
 	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::time::stop_watch::StopWatch {
 		let mut self_ = StopWatch {
 			message: null,
-			running_state: crate::org::apache::commons::lang3::time::stop_watch::State::Unstarted,
-			split_state: crate::org::apache::commons::lang3::time::stop_watch::SplitState::Unsplit,
 			start_time_nanos: 0,
 			start_instant: null,
 			stop_instant: null,
 			stop_time_nanos: 0,
-			splits: null,
+			..
 		};
 
 		self_.message = message;

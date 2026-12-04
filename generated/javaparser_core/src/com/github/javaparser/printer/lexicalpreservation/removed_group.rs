@@ -19,11 +19,11 @@ use java::util::stream::IntStream;
 struct RemovedGroup {
 	first_element_index: java::lang::Integer,
 	removed_list: java::util::List,
-	is_processed: bool,
-	has_only_whitespace_java_token_in_front_function: java::util::function::Function,
-	has_only_whitespace_java_token_behind_function: java::util::function::Function,
-	has_only_whitespace_in_front_function: java::util::function::Function,
-	has_only_whitespace_behind_function: java::util::function::Function,
+	is_processed: bool = false,
+	has_only_whitespace_java_token_in_front_function: java::util::function::Function = |begin| self.has_only_white_space_for_token_function(begin, |token| token.get_previous_token()),
+	has_only_whitespace_java_token_behind_function: java::util::function::Function = |end| self.has_only_white_space_for_token_function(end, |token| token.get_next_token()),
+	has_only_whitespace_in_front_function: java::util::function::Function = |token_range| has_only_whitespace_java_token_in_front_function.apply(&token_range.get_begin()),
+	has_only_whitespace_behind_function: java::util::function::Function = |token_range| has_only_whitespace_java_token_behind_function.apply(&token_range.get_end()),
 }
 
 impl RemovedGroup {
@@ -31,11 +31,7 @@ impl RemovedGroup {
 		let mut self_ = RemovedGroup {
 			first_element_index: null,
 			removed_list: null,
-			is_processed: false,
-			has_only_whitespace_java_token_in_front_function: |begin| self.has_only_white_space_for_token_function(begin, |token| token.get_previous_token()),
-			has_only_whitespace_java_token_behind_function: |end| self.has_only_white_space_for_token_function(end, |token| token.get_next_token()),
-			has_only_whitespace_in_front_function: |token_range| has_only_whitespace_java_token_in_front_function.apply(&token_range.get_begin()),
-			has_only_whitespace_behind_function: |token_range| has_only_whitespace_java_token_behind_function.apply(&token_range.get_end()),
+			..
 		};
 
 		if first_element_index == null {

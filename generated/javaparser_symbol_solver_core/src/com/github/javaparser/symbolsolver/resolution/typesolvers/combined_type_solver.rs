@@ -13,7 +13,7 @@ use java::util::function::Predicate;
 pub struct CombinedTypeSolver {
 	type_cache: javaparser_core::com::github::javaparser::resolution::cache::cache::Cache,
 	parent: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	elements: java::util::List,
+	elements: java::util::List = ArrayList::new(),
 	exception_handler: java::util::function::Predicate,
 }
 
@@ -42,8 +42,8 @@ impl CombinedTypeSolver {
 		let mut self_ = CombinedTypeSolver {
 			type_cache: null,
 			parent: null,
-			elements: null,
 			exception_handler: null,
+			..
 		};
 
 		Objects::requireNonNull(type_cache, "The typeCache can't be null.");

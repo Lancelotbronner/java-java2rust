@@ -9,7 +9,7 @@ use java::util::Objects;
 /// @author Federico Tomassetti
 pub struct MemoryTypeSolver {
 	parent: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	declaration_map: java::util::Map,
+	declaration_map: java::util::Map = HashMap::new(),
 }
 
 impl MemoryTypeSolver {

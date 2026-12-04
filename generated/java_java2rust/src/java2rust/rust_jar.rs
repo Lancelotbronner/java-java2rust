@@ -12,7 +12,7 @@ pub struct RustJar {
 	id: java::lang::String,
 	name: java::lang::String,
 	path: java::nio::file::Path,
-	units: java::util::List,
+	units: java::util::List = ArrayList::new(),
 	lib: crate::java2rust::rust_package::RustPackage,
 	main: crate::java2rust::rust_package::RustPackage,
 	diagnostics: crate::java2rust::diagnostics::Diagnostics,
@@ -25,11 +25,11 @@ impl RustJar {
 			id: null,
 			name: null,
 			path: null,
-			units: null,
 			lib: null,
 			main: null,
 			diagnostics: null,
 			parser_configuration: null,
+			..
 		};
 
 		self_.id = id;

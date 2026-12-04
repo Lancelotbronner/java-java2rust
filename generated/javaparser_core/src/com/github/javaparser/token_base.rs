@@ -2,6 +2,6 @@ use crate::com::github::javaparser::generated_java_parser_constants::GeneratedJa
 
 /// Base class for the generated {@link Token}
 struct TokenBase {
-	real_kind: i32,
-	java_token: crate::com::github::javaparser::java_token::JavaToken,
+	real_kind: i32 = GT,
+	java_token: crate::com::github::javaparser::java_token::JavaToken = null,
 }

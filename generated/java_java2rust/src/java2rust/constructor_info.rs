@@ -32,10 +32,10 @@ pub trait ConstructorInfo: crate::java2rust::function_info::FunctionInfo {
 	/// /// The delegation call that starts this constructor's body, if any - Java allows only
 	/// /// one of the two forms, and only as the first statement.
 	fn delegated(&self) -> javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
-	/// /// The struct literal of this item. A field the constructor never mentions still needs
-	/// /// an entry, hence {@link FieldInfo.defaultValue}; `call` replaces the `base` entry with
-	/// /// the superclass constructor Java would have called with these arguments. A unit struct
-	/// /// (no fields) is its own value.
+	/// /// The struct literal of this item. Fields with Java initializers use the struct's field
+	/// /// defaults; the remaining fields get Java's default value. `call` replaces the `base`
+	/// /// entry with the superclass constructor Java would have called with these arguments.
+	/// /// A unit struct (no fields) is its own value.
 	fn literal(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, call: &java::lang::String) -> java::lang::String;
 	/// /// Whether this class composes its superclass at all - only then does a `super(…)`
 	/// /// call have a field to land in.
@@ -166,19 +166,26 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 		/* final */ let first: Statement = block.get_statements().get(0);
 		return if java::lang::instance_of::<ExplicitConstructorInvocationStmt>(first) { inv } else { null };
 	}
-	/// /// The struct literal of this item. A field the constructor never mentions still needs
-	/// /// an entry, hence {@link FieldInfo.defaultValue}; `call` replaces the `base` entry with
-	/// /// the superclass constructor Java would have called with these arguments. A unit struct
-	/// /// (no fields) is its own value.
+	/// /// The struct literal of this item. Fields with Java initializers use the struct's field
+	/// /// defaults; the remaining fields get Java's default value. `call` replaces the `base`
+	/// /// entry with the superclass constructor Java would have called with these arguments.
+	/// /// A unit struct (no fields) is its own value.
 	fn literal(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, call: &java::lang::String) -> java::lang::String {
 		if self.base.item.fields.isEmpty() {
 			return self.base.item.name;
 		}
 		/* final */ let sb: StringBuilder = StringBuilder::new();
 		sb.append(self.base.item.name).append(" {\n");
+		/* final */ let has_defaults: bool = self.base.item.fields.stream().anyMatch(FieldInfo::hasDefault);
 		for field in self.base.item.fields {
+			if field.has_default() {
+				continue;
+			}
 			/* final */ let value: String = if call != null && java::lang::instance_of::<BaseFieldInfo>(field) { call } else { field.default_value(transpiler) };
 			sb.append("\t\t").append(field.name).append(": ").append(value).append(",\n");
+		}
+		if has_defaults {
+			sb.append("\t\t..\n");
 		}
 		sb.append("\t}");
 		return sb.toString();

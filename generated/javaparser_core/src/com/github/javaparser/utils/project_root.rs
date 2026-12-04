@@ -13,7 +13,7 @@ use java::util::concurrent::ConcurrentHashMap;
 /// <p>To create a ProjectRoot use a CollectionStrategy, or instantiate ProjectRoot yourself.
 pub struct ProjectRoot {
 	root: java::nio::file::Path,
-	cache: java::util::Map,
+	cache: java::util::Map = ConcurrentHashMap::new(),
 	parser_configuration: crate::com::github::javaparser::parser_configuration::ParserConfiguration,
 }
 
@@ -26,8 +26,8 @@ impl ProjectRoot {
 	pub fn new(root: &java::nio::file::Path, parser_configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::utils::project_root::ProjectRoot {
 		let mut self_ = ProjectRoot {
 			root: null,
-			cache: null,
 			parser_configuration: null,
+			..
 		};
 
 		self_.root = root;

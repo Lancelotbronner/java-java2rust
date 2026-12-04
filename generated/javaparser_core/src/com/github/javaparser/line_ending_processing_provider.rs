@@ -8,9 +8,9 @@ use java::util::Optional;
 pub struct LineEndingProcessingProvider {
 	_input: crate::com::github::javaparser::provider::Provider,
 	_data: &[u16],
-	_len: i32,
-	_pos: i32,
-	eol_counts: java::util::Map,
+	_len: i32 = 0,
+	_pos: i32 = 0,
+	eol_counts: java::util::Map = HashMap::new(),
 }
 
 impl LineEndingProcessingProvider {
@@ -27,9 +27,7 @@ impl LineEndingProcessingProvider {
 		let mut self_ = LineEndingProcessingProvider {
 			_input: null,
 			_data: null,
-			_len: 0,
-			_pos: 0,
-			eol_counts: null,
+			..
 		};
 
 		self_._input = input;

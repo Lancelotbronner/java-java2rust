@@ -15,9 +15,9 @@ use java::util::Objects;
 
 pub struct SourceZipTypeSolver {
 	sources: javaparser_core::com::github::javaparser::utils::source_zip::SourceZip,
-	paths: java::util::List,
-	types: java::util::HashMap,
-	common_prefix: java::lang::String,
+	paths: java::util::List = ArrayList::new(),
+	types: java::util::HashMap = HashMap::new(),
+	common_prefix: java::lang::String = "",
 	parent: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
 }
 
@@ -32,10 +32,8 @@ impl SourceZipTypeSolver {
 	pub fn new(sources: &javaparser_core::com::github::javaparser::utils::source_zip::SourceZip, cache_size_limit: i32) /* thrown(java.lang.RuntimeException) */ -> crate::javaparser::source_zip_type_solver::SourceZipTypeSolver {
 		let mut self_ = SourceZipTypeSolver {
 			sources: null,
-			paths: null,
-			types: null,
-			common_prefix: "",
 			parent: null,
+			..
 		};
 
 		self_.sources = sources;

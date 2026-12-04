@@ -18,7 +18,7 @@ use crate::org::apache::commons::lang3::tuple::pair::Pair;
 /// @see ContextedRuntimeException
 /// @since 3.0
 pub struct DefaultExceptionContext {
-	context_values: java::util::List,
+	context_values: java::util::List = ArrayList::new(),
 }
 
 impl DefaultExceptionContext {
@@ -26,7 +26,7 @@ impl DefaultExceptionContext {
 
 	pub fn new() -> crate::org::apache::commons::lang3::exception::default_exception_context::DefaultExceptionContext {
 		let mut self_ = DefaultExceptionContext {
-			context_values: null,
+			..
 		};
 	// empty
 		self_

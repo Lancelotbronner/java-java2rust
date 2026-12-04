@@ -20,7 +20,7 @@
  */
 
 pub struct AbstractCharStream {
-	m_n_tab_size: i32,
+	m_n_tab_size: i32 = 1,
 	buffer: &[u16],
 	bufsize: i32,
 	bufpos: i32,
@@ -34,7 +34,7 @@ pub struct AbstractCharStream {
 	m_n_column_no: i32,
 	m_b_prev_char_is_c_r: bool,
 	m_b_prev_char_is_l_f: bool,
-	m_b_track_line_column: bool,
+	m_b_track_line_column: bool = true,
 }
 
 impl AbstractCharStream {
@@ -78,7 +78,6 @@ impl AbstractCharStream {
 
 	pub fn new(n_start_line: i32, n_start_column: i32, n_buffer_size: i32) -> crate::com::github::javaparser::abstract_char_stream::AbstractCharStream {
 		let mut self_ = AbstractCharStream {
-			m_n_tab_size: 1,
 			buffer: null,
 			bufsize: 0,
 			bufpos: 0,
@@ -92,7 +91,7 @@ impl AbstractCharStream {
 			m_n_column_no: 0,
 			m_b_prev_char_is_c_r: false,
 			m_b_prev_char_is_l_f: false,
-			m_b_track_line_column: true,
+			..
 		};
 
 		self_.re_init(n_start_line, n_start_column, n_buffer_size);

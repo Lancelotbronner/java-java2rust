@@ -22,7 +22,7 @@ use crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUti
 /// @param <O> the type of the output of the calculation
 /// @since 3.6
 pub struct Memoizer<I, O> {
-	cache: java::util::concurrent::ConcurrentMap,
+	cache: java::util::concurrent::ConcurrentMap = ConcurrentHashMap::new(),
 	mapping_function: java::util::function::Function,
 	recalculate: bool,
 }
@@ -35,9 +35,9 @@ impl<I, O> Memoizer {
 
 	pub fn new(computable: &crate::org::apache::commons::lang3::concurrent::computable::Computable, recalculate: bool) /* thrown(java.lang.InterruptedException) */ -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
 		let mut self_ = Memoizer {
-			cache: null,
 			mapping_function: null,
 			recalculate: false,
+			..
 		};
 
 		self_.recalculate = recalculate;
@@ -52,9 +52,9 @@ impl<I, O> Memoizer {
 
 	pub fn new(function: &java::util::function::Function, recalculate: bool) -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
 		let mut self_ = Memoizer {
-			cache: null,
 			mapping_function: null,
 			recalculate: false,
+			..
 		};
 
 		self_.recalculate = recalculate;

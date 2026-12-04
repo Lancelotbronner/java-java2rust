@@ -12,10 +12,10 @@ pub struct FunctionInfo {
 	id: java::lang::String,
 	name: java::lang::String,
 	visibility: crate::java2rust::rust_visibility::RustVisibility,
-	typarams: crate::java2rust::rust_ty_params::RustTyParams,
+	typarams: crate::java2rust::rust_ty_params::RustTyParams = RustTyParams::new(),
 	params: crate::java2rust::rust_params::RustParams,
-	thrown: java::util::Set,
-	calls: crate::java2rust::rust_calls::RustCalls,
+	thrown: java::util::Set = LinkedHashSet::new(),
+	calls: crate::java2rust::rust_calls::RustCalls = RustCalls::new(),
 	return_type: java::lang::String,
 	body: java::lang::String,
 }
@@ -27,12 +27,10 @@ impl FunctionInfo {
 			id: null,
 			name: null,
 			visibility: null,
-			typarams: null,
 			params: null,
-			thrown: null,
-			calls: null,
 			return_type: null,
 			body: null,
+			..
 		};
 
 		self_.item = item;

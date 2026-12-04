@@ -10,12 +10,12 @@ use java::util::LinkedList;
 pub struct SourcePrinter {
 	end_of_line_character: java::lang::String,
 	indentation: crate::com::github::javaparser::printer::configuration::indentation::Indentation,
-	indents: java::util::Deque,
-	reindented_indents: java::util::Deque,
-	last_printed_indent: java::lang::String,
-	buf: java::lang::StringBuilder,
-	cursor: crate::com::github::javaparser::position::Position,
-	indented: bool,
+	indents: java::util::Deque = LinkedList::new(),
+	reindented_indents: java::util::Deque = LinkedList::new(),
+	last_printed_indent: java::lang::String = "",
+	buf: java::lang::StringBuilder = StringBuilder::new(),
+	cursor: crate::com::github::javaparser::position::Position = Position::new(crate::com::github::javaparser::position::Position::FIRST_LINE, crate::com::github::javaparser::position::Position::FIRST_COLUMN - 1),
+	indented: bool = false,
 }
 
 impl SourcePrinter {
@@ -38,12 +38,7 @@ impl SourcePrinter {
 		let mut self_ = SourcePrinter {
 			end_of_line_character: null,
 			indentation: null,
-			indents: null,
-			reindented_indents: null,
-			last_printed_indent: "",
-			buf: null,
-			cursor: null,
-			indented: false,
+			..
 		};
 
 		self_.indentation = indentation;

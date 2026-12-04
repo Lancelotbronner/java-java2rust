@@ -806,7 +806,7 @@ impl StrategyParser {
 struct TimeZoneStrategy {
 	base: PatternStrategy,
 	locale: java::util::Locale,
-	tz_names: java::util::Map,
+	tz_names: java::util::Map = TreeMap::new(String::CASE_INSENSITIVE_ORDER),
 }
 
 impl TimeZoneStrategy {
@@ -833,7 +833,7 @@ impl TimeZoneStrategy {
 		let mut self_ = TimeZoneStrategy {
 			base: PatternStrategy::new(),
 			locale: null,
-			tz_names: null,
+			..
 		};
 
 		self_.locale = LocaleUtils::to_locale(locale);

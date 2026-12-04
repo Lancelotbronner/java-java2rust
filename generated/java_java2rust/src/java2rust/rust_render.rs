@@ -123,7 +123,7 @@ impl RustRender {
 		}else {
 			sb.append(" {\n");
 			for field in item.fields {
-				sb.append('\t').append(field).append(",\n");
+				sb.append('\t').append(&field.struct_field()?).append(",\n");
 			}
 			sb.append('}');
 		}

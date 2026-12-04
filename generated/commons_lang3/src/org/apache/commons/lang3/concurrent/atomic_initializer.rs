@@ -54,7 +54,7 @@ pub trait AtomicInitializer: crate::org::apache::commons::lang3::concurrent::abs
 
 pub struct AtomicInitializer<T> {
 	base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer,
-	reference: java::util::concurrent::atomic::AtomicReference,
+	reference: java::util::concurrent::atomic::AtomicReference = AtomicReference::new(&self.get_no_init()),
 }
 
 impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for AtomicInitializer {
@@ -161,7 +161,7 @@ impl<T> AtomicInitializer {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::atomic_initializer::AtomicInitializer {
 		let mut self_ = AtomicInitializer {
 			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer::new(),
-			reference: null,
+			..
 		};
 	// empty
 		self_
@@ -170,7 +170,7 @@ impl<T> AtomicInitializer {
 	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::concurrent::atomic_initializer::AtomicInitializer {
 		let mut self_ = AtomicInitializer {
 			base: AbstractConcurrentInitializer::new(initializer, closer),
-			reference: null,
+			..
 		};
 		self_
 	}

@@ -17,7 +17,7 @@ use java::util::stream::Collectors;
 
 /// @author Federico Tomassetti
 pub struct BoundSet {
-	bounds: java::util::List,
+	bounds: java::util::List = LinkedList::new(),
 }
 
 impl BoundSet {

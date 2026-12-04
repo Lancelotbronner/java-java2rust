@@ -137,7 +137,7 @@ public final class RustRender {
 		else {
 			sb.append(" {\n");
 			for (FieldInfo field : item.fields)
-				sb.append('\t').append(field).append(",\n");
+				sb.append('\t').append(field.structField()).append(",\n");
 			sb.append('}');
 		}
 

@@ -8,13 +8,13 @@ use java::util::List;
 
 /// A post processor that will call a collection of post processors.
 pub struct PostProcessors {
-	post_processors: java::util::List,
+	post_processors: java::util::List = ArrayList::new(),
 }
 
 impl PostProcessors {
 	pub fn new(post_processors: &[crate::com::github::javaparser::processor::Processor]) -> crate::com::github::javaparser::ast::validator::postprocessors::post_processors::PostProcessors {
 		let mut self_ = PostProcessors {
-			post_processors: null,
+			..
 		};
 
 		self_.postProcessors.addAll(&Arrays::asList(post_processors));

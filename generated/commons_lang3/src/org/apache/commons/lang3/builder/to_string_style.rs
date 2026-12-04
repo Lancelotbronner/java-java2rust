@@ -38,26 +38,26 @@ use crate::org::apache::commons::lang3::strings::Strings;
 /// </pre>
 /// @since 1.0
 pub struct ToStringStyle {
-	use_field_names: bool,
-	use_class_name: bool,
+	use_field_names: bool = true,
+	use_class_name: bool = true,
 	use_short_class_name: bool,
-	use_identity_hash_code: bool,
-	content_start: java::lang::String,
-	content_end: java::lang::String,
-	field_name_value_separator: java::lang::String,
+	use_identity_hash_code: bool = true,
+	content_start: java::lang::String = "[",
+	content_end: java::lang::String = "]",
+	field_name_value_separator: java::lang::String = "=",
 	field_separator_at_start: bool,
 	field_separator_at_end: bool,
-	field_separator: java::lang::String,
-	array_start: java::lang::String,
-	array_separator: java::lang::String,
-	array_content_detail: bool,
-	array_end: java::lang::String,
-	default_full_detail: bool,
-	null_text: java::lang::String,
-	size_start_text: java::lang::String,
-	size_end_text: java::lang::String,
-	summary_object_start_text: java::lang::String,
-	summary_object_end_text: java::lang::String,
+	field_separator: java::lang::String = ",",
+	array_start: java::lang::String = "{",
+	array_separator: java::lang::String = ",",
+	array_content_detail: bool = true,
+	array_end: java::lang::String = "}",
+	default_full_detail: bool = true,
+	null_text: java::lang::String = "<null>",
+	size_start_text: java::lang::String = "<size=",
+	size_end_text: java::lang::String = ">",
+	summary_object_start_text: java::lang::String = "<",
+	summary_object_end_text: java::lang::String = ">",
 }
 
 impl ToStringStyle {
@@ -108,26 +108,10 @@ impl ToStringStyle {
 
 	fn new() -> crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle {
 		let mut self_ = ToStringStyle {
-			use_field_names: true,
-			use_class_name: true,
 			use_short_class_name: false,
-			use_identity_hash_code: true,
-			content_start: "[",
-			content_end: "]",
-			field_name_value_separator: "=",
 			field_separator_at_start: false,
 			field_separator_at_end: false,
-			field_separator: ",",
-			array_start: "{",
-			array_separator: ",",
-			array_content_detail: true,
-			array_end: "}",
-			default_full_detail: true,
-			null_text: "<null>",
-			size_start_text: "<size=",
-			size_end_text: ">",
-			summary_object_start_text: "<",
-			summary_object_end_text: ">",
+			..
 		};
 		self_
 	}

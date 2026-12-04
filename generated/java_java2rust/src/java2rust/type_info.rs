@@ -16,16 +16,16 @@ use java::util::function::Supplier;
 /// /// from) the item's Java AST node. Computed once by {@link #analyze} and
 /// /// rendered later by {@link RustRender}.
 pub struct TypeInfo {
-	typarams: crate::java2rust::rust_ty_params::RustTyParams,
-	own_trait_methods: java::util::List,
-	trait_impls: java::util::List,
-	supertraits: java::util::List,
-	type_params: java::util::List,
-	impls: java::util::List,
-	impl_problems: java::util::List,
-	constants: java::util::List,
-	constant_args: java::util::List,
-	arg_values: java::util::List,
+	typarams: crate::java2rust::rust_ty_params::RustTyParams = RustTyParams::new(),
+	own_trait_methods: java::util::List = ArrayList::new(),
+	trait_impls: java::util::List = ArrayList::new(),
+	supertraits: java::util::List = ArrayList::new(),
+	type_params: java::util::List = ArrayList::new(),
+	impls: java::util::List = ArrayList::new(),
+	impl_problems: java::util::List = ArrayList::new(),
+	constants: java::util::List = ArrayList::new(),
+	constant_args: java::util::List = ArrayList::new(),
+	arg_values: java::util::List = ArrayList::new(),
 	own_trait: java::lang::String,
 	semicolon: bool,
 }

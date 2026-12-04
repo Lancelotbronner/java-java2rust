@@ -17,14 +17,14 @@ use java::util;
 /// /// a snippet in its test file.
 pub struct TestParser {
 	parser: javaparser_core::com::github::javaparser::java_parser::JavaParser,
-	tests: java::util::List,
+	tests: java::util::List = ArrayList::new(),
 }
 
 impl TestParser {
 	pub fn new(language_level: &javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel) -> crate::cli::test_parser::TestParser {
 		let mut self_ = TestParser {
 			parser: null,
-			tests: null,
+			..
 		};
 
 		let config = ParserConfiguration::new().set_language_level(language_level);

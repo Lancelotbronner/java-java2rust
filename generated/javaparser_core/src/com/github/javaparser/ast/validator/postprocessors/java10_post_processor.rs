@@ -12,7 +12,7 @@ use java::util::List;
 /// Processes the generic AST into a Java 10 AST and validates it.
 pub struct Java10PostProcessor {
 	base: crate::com::github::javaparser::ast::validator::postprocessors::post_processors::PostProcessors,
-	var_node_creator: crate::com::github::javaparser::processor::Processor,
+	var_node_creator: crate::com::github::javaparser::processor::Processor = Anon::new(),
 }
 
 impl Java10PostProcessor {
@@ -23,7 +23,7 @@ impl Java10PostProcessor {
 	pub fn new() -> crate::com::github::javaparser::ast::validator::postprocessors::java10_post_processor::Java10PostProcessor {
 		let mut self_ = Java10PostProcessor {
 			base: crate::com::github::javaparser::ast::validator::postprocessors::post_processors::PostProcessors::new(),
-			var_node_creator: null,
+			..
 		};
 
 		self_.add(self_.var_node_creator);

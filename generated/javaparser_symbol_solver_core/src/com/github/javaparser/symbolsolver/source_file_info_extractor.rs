@@ -35,26 +35,20 @@ use java::util::List;
 /// @author Federico Tomassetti
 pub struct SourceFileInfoExtractor {
 	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	successes: i32,
-	failures: i32,
-	unsupported: i32,
-	print_file_name: bool,
-	out: java::io::PrintStream,
-	err: java::io::PrintStream,
-	verbose: bool,
+	successes: i32 = 0,
+	failures: i32 = 0,
+	unsupported: i32 = 0,
+	print_file_name: bool = true,
+	out: java::io::PrintStream = System::out,
+	err: java::io::PrintStream = System::err,
+	verbose: bool = false,
 }
 
 impl SourceFileInfoExtractor {
 	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::source_file_info_extractor::SourceFileInfoExtractor {
 		let mut self_ = SourceFileInfoExtractor {
 			type_solver: null,
-			successes: 0,
-			failures: 0,
-			unsupported: 0,
-			print_file_name: true,
-			out: System::out,
-			err: System::err,
-			verbose: false,
+			..
 		};
 
 		self_.typeSolver = type_solver;

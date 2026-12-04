@@ -31,7 +31,7 @@ pub trait AnonymousClassDeclarationContext: crate::com::github::javaparser::symb
 
 pub struct AnonymousClassDeclarationContext {
 	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::abstract_java_parser_context::AbstractJavaParserContext,
-	my_declaration: crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_anonymous_class_declaration::JavaParserAnonymousClassDeclaration,
+	my_declaration: crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_anonymous_class_declaration::JavaParserAnonymousClassDeclaration = JavaParserAnonymousClassDeclaration::new(wrapped_node, type_solver),
 }
 
 impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::abstract_java_parser_context::AbstractJavaParserContext for AnonymousClassDeclarationContext {
@@ -374,7 +374,7 @@ impl AnonymousClassDeclarationContext {
 	pub fn new(node: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::anonymous_class_declaration_context::AnonymousClassDeclarationContext {
 		let mut self_ = AnonymousClassDeclarationContext {
 			base: AbstractJavaParserContext::new(node, type_solver),
-			my_declaration: null,
+			..
 		};
 
 		Preconditions.check_argument(&node.get_anonymous_class_body().isPresent(), "An anonymous class must have a body");

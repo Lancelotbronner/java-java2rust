@@ -5,13 +5,13 @@ use java::util::List;
 
 /// A validator that will call a collection of validators.
 pub struct Validators {
-	validators: java::util::List,
+	validators: java::util::List = ArrayList::new(),
 }
 
 impl Validators {
 	pub fn new(validators: &[crate::com::github::javaparser::ast::validator::validator::Validator]) -> crate::com::github::javaparser::ast::validator::validators::Validators {
 		let mut self_ = Validators {
-			validators: null,
+			..
 		};
 
 		self_.validators.addAll(&Arrays::asList(validators));

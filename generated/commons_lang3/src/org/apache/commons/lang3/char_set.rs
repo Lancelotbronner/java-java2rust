@@ -11,7 +11,7 @@ use java::util::stream::Stream;
 /// <p>#ThreadSafe#</p>
 /// @since 1.0
 pub struct CharSet {
-	set: java::util::Set,
+	set: java::util::Set = Collections::synchronizedSet(HashSet::new()),
 }
 
 impl CharSet {
@@ -91,7 +91,7 @@ impl CharSet {
 
 	fn new(set: &[java::lang::String]) -> crate::org::apache::commons::lang3::char_set::CharSet {
 		let mut self_ = CharSet {
-			set: null,
+			..
 		};
 
 		Stream::of(set).forEach(self_::add);

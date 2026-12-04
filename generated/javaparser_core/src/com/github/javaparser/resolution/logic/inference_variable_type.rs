@@ -14,9 +14,9 @@ use java::util::stream::Collectors;
 pub struct InferenceVariableType {
 	id: i32,
 	corresponding_tp: crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration,
-	equivalent_types: java::util::Set,
+	equivalent_types: java::util::Set = HashSet::new(),
 	type_solver: crate::com::github::javaparser::resolution::type_solver::TypeSolver,
-	super_types: java::util::Set,
+	super_types: java::util::Set = HashSet::new(),
 }
 
 impl InferenceVariableType {
@@ -51,9 +51,8 @@ impl InferenceVariableType {
 		let mut self_ = InferenceVariableType {
 			id: 0,
 			corresponding_tp: null,
-			equivalent_types: null,
 			type_solver: null,
-			super_types: null,
+			..
 		};
 
 		self_.id = id;

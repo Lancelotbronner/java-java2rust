@@ -6,12 +6,12 @@ use java::util::List;
 /// {@link Provider} un-escaping unicode escape sequences in the input sequence.
 pub struct UnicodeEscapeProcessingProvider {
 	_data: &[u16],
-	_len: i32,
-	_pos: i32,
+	_len: i32 = 0,
+	_pos: i32 = 0,
 	_backslash_seen: bool,
-	_input_line: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter,
-	_output_line: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter,
-	_mapping_builder: crate::com::github::javaparser::unicode_escape_processing_provider::PositionMappingBuilder,
+	_input_line: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter = LineCounter::new(),
+	_output_line: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter = LineCounter::new(),
+	_mapping_builder: crate::com::github::javaparser::unicode_escape_processing_provider::PositionMappingBuilder = PositionMappingBuilder::new(_outputLine, _inputLine),
 	_input: crate::com::github::javaparser::provider::Provider,
 }
 
@@ -32,13 +32,9 @@ impl UnicodeEscapeProcessingProvider {
 	pub fn new(buffer_size: i32, input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::unicode_escape_processing_provider::UnicodeEscapeProcessingProvider {
 		let mut self_ = UnicodeEscapeProcessingProvider {
 			_data: null,
-			_len: 0,
-			_pos: 0,
 			_backslash_seen: false,
-			_input_line: null,
-			_output_line: null,
-			_mapping_builder: null,
 			_input: null,
+			..
 		};
 
 		self_._input = input;
@@ -259,13 +255,13 @@ impl java::lang::AutoCloseable for UnicodeEscapeProcessingProvider {}
 
 /// An algorithm mapping {@link Position} form two corresponding files.
 pub struct PositionMapping {
-	_deltas: java::util::List,
+	_deltas: java::util::List = ArrayList::new(),
 }
 
 impl PositionMapping {
 	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping {
 		let mut self_ = PositionMapping {
-			_deltas: null,
+			..
 		};
 		self_
 	}
@@ -368,9 +364,9 @@ impl java::lang::Comparable for DeltaInfo {}
 struct PositionMappingBuilder {
 	_left: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter,
 	_right: crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter,
-	_mapping: crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping,
-	_line_delta: i32,
-	_column_delta: i32,
+	_mapping: crate::com::github::javaparser::unicode_escape_processing_provider::PositionMapping = PositionMapping::new(),
+	_line_delta: i32 = 0,
+	_column_delta: i32 = 0,
 }
 
 impl PositionMappingBuilder {
@@ -378,9 +374,7 @@ impl PositionMappingBuilder {
 		let mut self_ = PositionMappingBuilder {
 			_left: null,
 			_right: null,
-			_mapping: null,
-			_line_delta: 0,
-			_column_delta: 0,
+			..
 		};
 
 		self_._left = left;
@@ -410,16 +404,15 @@ impl PositionMappingBuilder {
 /// @see #process(int)
 pub struct LineCounter {
 	_cr_seen: bool,
-	_line: i32,
-	_column: i32,
+	_line: i32 = 1,
+	_column: i32 = 1,
 }
 
 impl LineCounter {
 	pub fn new() -> crate::com::github::javaparser::unicode_escape_processing_provider::LineCounter {
 		let mut self_ = LineCounter {
 			_cr_seen: false,
-			_line: 1,
-			_column: 1,
+			..
 		};
 		self_
 	}

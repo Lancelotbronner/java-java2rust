@@ -14,18 +14,35 @@ public class ClassTest {
 			""";
 		Java2Rust.assertConversion(java, expected);
 
-		// A field initializer has no Rust struct-field default (error[E0658]); the constructor
-		// carries it in the `self_` literal (see ConstructorTest), so a class without one
-		// drops the value and prints the field bare.
+		// A field initializer becomes a struct-field default, even when there is no constructor.
 		String java2 = """
 			class A { int i = 1; }
 			""";
 		String expected2 = """
 			struct A {
-				i: i32,
+				i: i32 = 1,
 			}
 			""";
 		Java2Rust.assertConversion(java2, expected2);
+	}
+
+	@Test
+	public void canConvertNonConstantFieldInitializer() {
+		String java = """
+			class A { int i = next(); static int next() { return 1; } }
+			""";
+		String expected = """
+			struct A {
+				i: i32 = crate::A::next(),
+			}
+
+			impl A {
+				fn next() -> i32 {
+					return 1;
+				}
+			}
+			""";
+		Java2Rust.assertConversion(java, expected);
 	}
 
 	@Test
@@ -43,8 +60,7 @@ public class ClassTest {
 		Java2Rust.assertConversion(java, expected);
 	}
 
-	// As above: `final int a = 10;` prints its field bare, the initializer belonging to a
-	// constructor this class does not declare.
+	// Final field initializers are retained as struct-field defaults.
 	@Test
 	public void canConvertClassWithFinalVariables() {
 		String java = """
@@ -52,7 +68,7 @@ public class ClassTest {
 			""";
 		String expected = """
 			struct A {
-				a: i32,
+				a: i32 = 10,
 			}
 			""";
 		Java2Rust.assertConversion(java, expected);

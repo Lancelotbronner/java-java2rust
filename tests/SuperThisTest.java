@@ -23,7 +23,7 @@ public class SuperThisTest {
 				}
 				
 				pub struct B {
-					x: i32,
+					x: i32 = 1,
 				}
 				
 				impl crate::B for B {
@@ -36,7 +36,7 @@ public class SuperThisTest {
 				
 				pub struct A {
 					base: crate::B,
-					y: i32,
+					y: i32 = 2,
 				}
 				
 				impl crate::B for A {

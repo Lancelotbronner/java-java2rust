@@ -11,7 +11,7 @@ use crate::org::apache::commons::lang3::locale_utils::LocaleUtils;
 
 // TODO: Before making public move from getDateTimeInstance(Integer, ...) to int; or some other approach.
 struct AbstractFormatCache<F: java::text::Format> {
-	instance_cache: java::util::concurrent::ConcurrentMap,
+	instance_cache: java::util::concurrent::ConcurrentMap = ConcurrentHashMap::new(7),
 }
 
 impl<F: java::text::Format> AbstractFormatCache {

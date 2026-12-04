@@ -573,7 +573,7 @@ impl DurationFormatUtils {
 struct Token {
 	value: java::lang::CharSequence,
 	count: i32,
-	optional_index: i32,
+	optional_index: i32 = -1,
 }
 
 impl Token {
@@ -589,7 +589,7 @@ impl Token {
 		let mut self_ = Token {
 			value: null,
 			count: 0,
-			optional_index: -1,
+			..
 		};
 
 		self_.value = Objects::requireNonNull(value, "value");

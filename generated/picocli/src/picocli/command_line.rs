@@ -123,11 +123,17 @@ pub struct CommandLine {
 	execution_result: java::lang::Object,
 	out: java::io::PrintWriter,
 	err: java::io::PrintWriter,
-	color_scheme: crate::picocli::command_line::ColorScheme,
+	color_scheme: crate::picocli::command_line::ColorScheme = Help::default_color_scheme(crate::picocli::command_line::Ansi::Auto),
 	exit_code_exception_mapper: crate::picocli::command_line::IExitCodeExceptionMapper,
-	execution_strategy: crate::picocli::command_line::IExecutionStrategy,
-	parameter_exception_handler: crate::picocli::command_line::IParameterExceptionHandler,
-	execution_exception_handler: crate::picocli::command_line::IExecutionExceptionHandler,
+	execution_strategy: crate::picocli::command_line::IExecutionStrategy = RunLast::new(),
+	parameter_exception_handler: crate::picocli::command_line::IParameterExceptionHandler = |ex, args| {
+	let cmd: CommandLine = ex.get_command_line();
+	DefaultExceptionHandler::internal_handle_parse_exception(ex, &cmd.get_err(), &cmd.get_color_scheme());
+	return crate::picocli::command_line::CommandLine::mapped_exit_code(ex, &cmd.get_exit_code_exception_mapper(), &cmd.get_command_spec().exit_code_on_invalid_input());
+},
+	execution_exception_handler: crate::picocli::command_line::IExecutionExceptionHandler = |ex, command_line, parse_result| {
+	return Err(ex);
+},
 }
 
 impl CommandLine {
@@ -151,11 +157,8 @@ impl CommandLine {
 			execution_result: null,
 			out: null,
 			err: null,
-			color_scheme: null,
 			exit_code_exception_mapper: null,
-			execution_strategy: null,
-			parameter_exception_handler: null,
-			execution_exception_handler: null,
+			..
 		};
 
 		self_.factory = Assert::not_null(factory, "factory")?;
@@ -3519,10 +3522,10 @@ pub trait IExecutionExceptionHandler {
 /// @deprecated see {@link #execute(String...)}
 /// @since 3.0
 pub struct AbstractHandler<R, T> {
-	color_scheme: crate::picocli::command_line::ColorScheme,
+	color_scheme: crate::picocli::command_line::ColorScheme = Help::default_color_scheme(crate::picocli::command_line::Ansi::Auto),
 	exit_code: java::lang::Integer,
-	out: java::io::PrintStream,
-	err: java::io::PrintStream,
+	out: java::io::PrintStream = System::out,
+	err: java::io::PrintStream = System::err,
 }
 
 impl<R, T> AbstractHandler {
@@ -5069,23 +5072,21 @@ impl crate::picocli::command_line::INegatableOptionTransformer for RegexTransfor
 /// Builder for creating {@code RegexTransformer} objects.
 /// @since 4.0
 pub struct Builder {
-	replacements: java::util::Map,
-	synopsis: java::util::Map,
+	replacements: java::util::Map = LinkedHashMap::new(),
+	synopsis: java::util::Map = LinkedHashMap::new(),
 }
 
 impl Builder {
 	pub fn new() -> crate::picocli::command_line::Builder {
 		let mut self_ = Builder {
-			replacements: null,
-			synopsis: null,
+			..
 		};
 		self_
 	}
 
 	pub fn new(old: &crate::picocli::command_line::RegexTransformer) -> crate::picocli::command_line::Builder {
 		let mut self_ = Builder {
-			replacements: null,
-			synopsis: null,
+			..
 		};
 
 		self_.replacements.putAll(old.replacements);
@@ -5817,10 +5818,10 @@ pub trait ISetter {
 /// @param <V> type of the value
 struct CaseAwareLinkedMap<K, V> {
 	base: java::util::AbstractMap,
-	target_map: java::util::LinkedHashMap,
-	key_map: java::util::HashMap,
-	key_set: java::util::Set,
-	case_insensitive: bool,
+	target_map: java::util::LinkedHashMap = LinkedHashMap::new(),
+	key_map: java::util::HashMap = HashMap::new(),
+	key_set: java::util::Set = CaseAwareKeySet::new(),
+	case_insensitive: bool = false,
 	locale: java::util::Locale,
 }
 
@@ -5833,11 +5834,8 @@ impl<K, V> CaseAwareLinkedMap {
 	pub fn new(locale: &java::util::Locale) -> crate::picocli::command_line::CaseAwareLinkedMap {
 		let mut self_ = CaseAwareLinkedMap {
 			base: java::util::AbstractMap::new(),
-			target_map: null,
-			key_map: null,
-			key_set: null,
-			case_insensitive: false,
 			locale: null,
+			..
 		};
 
 		self_.locale = locale;
@@ -5847,11 +5845,8 @@ impl<K, V> CaseAwareLinkedMap {
 	pub fn new(map: &crate::picocli::command_line::CaseAwareLinkedMap) -> crate::picocli::command_line::CaseAwareLinkedMap {
 		let mut self_ = CaseAwareLinkedMap {
 			base: java::util::AbstractMap::new(),
-			target_map: null,
-			key_map: null,
-			key_set: null,
-			case_insensitive: false,
 			locale: null,
+			..
 		};
 
 		self_.targetMap.putAll(map.targetMap);
@@ -6024,23 +6019,23 @@ impl java::util::Set for CaseAwareKeySet {}
 /// </p>
 /// @since 3.0
 pub struct CommandSpec {
-	commands: crate::picocli::command_line::CaseAwareLinkedMap,
-	options_by_name_map: crate::picocli::command_line::CaseAwareLinkedMap,
-	negated_options_by_name_map: crate::picocli::command_line::CaseAwareLinkedMap,
-	posix_options_by_key_map: crate::picocli::command_line::CaseAwareLinkedMap,
-	mixins: java::util::Map,
-	mixin_annotated_elements: java::util::Map,
-	required_args: java::util::List,
-	args: java::util::List,
-	options: java::util::List,
-	positional_parameters: java::util::List,
-	unmatched_args: java::util::List,
-	spec_elements: java::util::List,
-	parent_command_elements: java::util::List,
-	groups: java::util::List,
-	parser: crate::picocli::command_line::ParserSpec,
-	interpolator: crate::picocli::command_line::Interpolator,
-	usage_message: crate::picocli::command_line::UsageMessageSpec,
+	commands: crate::picocli::command_line::CaseAwareLinkedMap = CaseAwareLinkedMap<String, CommandLine>::new(),
+	options_by_name_map: crate::picocli::command_line::CaseAwareLinkedMap = CaseAwareLinkedMap<String, OptionSpec>::new(),
+	negated_options_by_name_map: crate::picocli::command_line::CaseAwareLinkedMap = CaseAwareLinkedMap<String, OptionSpec>::new(),
+	posix_options_by_key_map: crate::picocli::command_line::CaseAwareLinkedMap = CaseAwareLinkedMap<Character, OptionSpec>::new(),
+	mixins: java::util::Map = LinkedHashMap::new(),
+	mixin_annotated_elements: java::util::Map = LinkedHashMap::new(),
+	required_args: java::util::List = ArrayList::new(),
+	args: java::util::List = ArrayList::new(),
+	options: java::util::List = ArrayList::new(),
+	positional_parameters: java::util::List = ArrayList::new(),
+	unmatched_args: java::util::List = ArrayList::new(),
+	spec_elements: java::util::List = ArrayList::new(),
+	parent_command_elements: java::util::List = ArrayList::new(),
+	groups: java::util::List = ArrayList::new(),
+	parser: crate::picocli::command_line::ParserSpec = ParserSpec::new(),
+	interpolator: crate::picocli::command_line::Interpolator = Interpolator::new(self),
+	usage_message: crate::picocli::command_line::UsageMessageSpec = UsageMessageSpec::new(interpolator),
 	method_params: &[crate::picocli::command_line::TypedMember],
 	user_object: crate::picocli::command_line::CommandUserObject,
 	command_line: crate::picocli::command_line::CommandLine,
@@ -6048,23 +6043,23 @@ pub struct CommandSpec {
 	is_add_method_subcommands: java::lang::Boolean,
 	interpolate_variables: java::lang::Boolean,
 	name: java::lang::String,
-	aliases: java::util::Set,
+	aliases: java::util::Set = LinkedHashSet::new(),
 	is_help_command: java::lang::Boolean,
 	version_provider: crate::picocli::command_line::IVersionProvider,
 	default_value_provider: crate::picocli::command_line::IDefaultValueProvider,
-	negatable_option_transformer: crate::picocli::command_line::INegatableOptionTransformer,
+	negatable_option_transformer: crate::picocli::command_line::INegatableOptionTransformer = RegexTransformer::create_default(),
 	subcommands_repeatable: java::lang::Boolean,
 	version: &[java::lang::String],
 	to_string: java::lang::String,
-	inherited: bool,
-	scope_type: crate::picocli::command_line::ScopeType,
+	inherited: bool = false,
+	scope_type: crate::picocli::command_line::ScopeType = null,
 	exit_code_on_success: java::lang::Integer,
 	exit_code_on_usage_help: java::lang::Integer,
 	exit_code_on_version_help: java::lang::Integer,
 	exit_code_on_invalid_input: java::lang::Integer,
 	exit_code_on_execution_exception: java::lang::Integer,
-	model_transformer: crate::picocli::command_line::IModelTransformer,
-	preprocessor: crate::picocli::command_line::IParameterPreprocessor,
+	model_transformer: crate::picocli::command_line::IModelTransformer = null,
+	preprocessor: crate::picocli::command_line::IParameterPreprocessor = NoOpParameterPreprocessor::new(),
 }
 
 impl CommandSpec {
@@ -6080,23 +6075,6 @@ impl CommandSpec {
 
 	fn new(user_object: &crate::picocli::command_line::CommandUserObject) -> crate::picocli::command_line::CommandSpec {
 		let mut self_ = CommandSpec {
-			commands: null,
-			options_by_name_map: null,
-			negated_options_by_name_map: null,
-			posix_options_by_key_map: null,
-			mixins: null,
-			mixin_annotated_elements: null,
-			required_args: null,
-			args: null,
-			options: null,
-			positional_parameters: null,
-			unmatched_args: null,
-			spec_elements: null,
-			parent_command_elements: null,
-			groups: null,
-			parser: null,
-			interpolator: null,
-			usage_message: null,
 			method_params: null,
 			user_object: null,
 			command_line: null,
@@ -6104,23 +6082,18 @@ impl CommandSpec {
 			is_add_method_subcommands: null,
 			interpolate_variables: null,
 			name: null,
-			aliases: null,
 			is_help_command: null,
 			version_provider: null,
 			default_value_provider: null,
-			negatable_option_transformer: null,
 			subcommands_repeatable: null,
 			version: null,
 			to_string: null,
-			inherited: false,
-			scope_type: null,
 			exit_code_on_success: null,
 			exit_code_on_usage_help: null,
 			exit_code_on_version_help: null,
 			exit_code_on_invalid_input: null,
 			exit_code_on_execution_exception: null,
-			model_transformer: null,
-			preprocessor: null,
+			..
 		};
 
 		self_.userObject = user_object;
@@ -7907,8 +7880,8 @@ impl CommandSpec {
 /// @since 3.0
 pub struct UsageMessageSpec {
 	help_factory: crate::picocli::command_line::IHelpFactory,
-	section_keys: java::util::List,
-	help_section_renderer_map: java::util::Map,
+	section_keys: java::util::List = Collections::unmodifiableList(&Arrays::asList(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_HEADER_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_HEADER, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_SYNOPSIS_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_SYNOPSIS, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_DESCRIPTION_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_DESCRIPTION, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_PARAMETER_LIST_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_AT_FILE_PARAMETER, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_PARAMETER_LIST, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_OPTION_LIST_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_OPTION_LIST, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_END_OF_OPTIONS, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_COMMAND_LIST_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_COMMAND_LIST, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_EXIT_CODE_LIST_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_EXIT_CODE_LIST, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_FOOTER_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_FOOTER)),
+	help_section_renderer_map: java::util::Map = self.create_help_section_renderer_map(),
 	description: &[java::lang::String],
 	custom_synopsis: &[java::lang::String],
 	header: &[java::lang::String],
@@ -8010,8 +7983,6 @@ impl UsageMessageSpec {
 	fn new(interpolator: &crate::picocli::command_line::Interpolator) -> crate::picocli::command_line::UsageMessageSpec {
 		let mut self_ = UsageMessageSpec {
 			help_factory: null,
-			section_keys: null,
-			help_section_renderer_map: null,
 			description: null,
 			custom_synopsis: null,
 			header: null,
@@ -8044,6 +8015,7 @@ impl UsageMessageSpec {
 			interpolator: null,
 			messages: null,
 			adjust_line_breaks_for_wide_c_j_k_characters: null,
+			..
 		};
 
 		self_.interpolator = interpolator;
@@ -9089,29 +9061,29 @@ static DEFAULT_MULTI_LINE: &[java::lang::String] = ;
 /// Models parser configuration specification.
 /// @since 3.0
 pub struct ParserSpec {
-	abbreviated_options_allowed: bool,
-	abbreviated_subcommands_allowed: bool,
-	allow_options_as_option_parameters: bool,
-	allow_subcommands_as_option_parameters: bool,
-	arity_satisfied_by_attached_option_param: bool,
-	at_file_comment_char: java::lang::Character,
-	case_insensitive_enum_values_allowed: bool,
-	collect_errors: bool,
-	end_of_options_delimiter: java::lang::String,
-	expand_at_files: bool,
-	limit_split: bool,
-	overwritten_options_allowed: bool,
-	posix_clustered_short_options_allowed: bool,
+	abbreviated_options_allowed: bool = false,
+	abbreviated_subcommands_allowed: bool = false,
+	allow_options_as_option_parameters: bool = false,
+	allow_subcommands_as_option_parameters: bool = false,
+	arity_satisfied_by_attached_option_param: bool = false,
+	at_file_comment_char: java::lang::Character = '#',
+	case_insensitive_enum_values_allowed: bool = false,
+	collect_errors: bool = false,
+	end_of_options_delimiter: java::lang::String = crate::picocli::command_line::ParserSpec::DEFAULT_END_OF_OPTIONS_DELIMITER,
+	expand_at_files: bool = true,
+	limit_split: bool = false,
+	overwritten_options_allowed: bool = false,
+	posix_clustered_short_options_allowed: bool = true,
 	separator: java::lang::String,
-	split_quoted_strings: bool,
-	stop_at_positional: bool,
-	stop_at_unmatched: bool,
-	toggle_boolean_flags: bool,
-	trim_quotes: bool,
-	unmatched_arguments_allowed: bool,
-	unmatched_options_allowed_as_option_parameters: bool,
-	unmatched_options_are_positional_params: bool,
-	use_simplified_at_files: bool,
+	split_quoted_strings: bool = false,
+	stop_at_positional: bool = false,
+	stop_at_unmatched: bool = false,
+	toggle_boolean_flags: bool = false,
+	trim_quotes: bool = self.should_trim_quotes(),
+	unmatched_arguments_allowed: bool = false,
+	unmatched_options_allowed_as_option_parameters: bool = true,
+	unmatched_options_are_positional_params: bool = false,
+	use_simplified_at_files: bool = false,
 }
 
 impl ParserSpec {
@@ -9504,11 +9476,11 @@ pub struct ArgSpec {
 	scope: crate::picocli::command_line::IScope,
 	scope_type: crate::picocli::command_line::ScopeType,
 	arity: crate::picocli::command_line::Range,
-	string_values: java::util::List,
-	original_string_values: java::util::List,
+	string_values: java::util::List = ArrayList::new(),
+	original_string_values: java::util::List = ArrayList::new(),
 	to_string: java::lang::String,
-	typed_values: java::util::List,
-	typed_value_at_position: java::util::Map,
+	typed_values: java::util::List = ArrayList::new(),
+	typed_value_at_position: java::util::Map = TreeMap::new(),
 }
 
 impl ArgSpec {
@@ -9566,11 +9538,8 @@ impl ArgSpec {
 			scope: null,
 			scope_type: null,
 			arity: null,
-			string_values: null,
-			original_string_values: null,
 			to_string: null,
-			typed_values: null,
-			typed_value_at_position: null,
+			..
 		};
 
 		self_.user_object = builder.userObject;
@@ -10479,21 +10448,21 @@ struct Builder<T> {
 	converters: &[crate::picocli::command_line::ITypeConverter],
 	default_value: java::lang::String,
 	initial_value: java::lang::Object,
-	has_initial_value: bool,
-	initial_value_state: crate::picocli::command_line::InitialValueState,
+	has_initial_value: bool = true,
+	initial_value_state: crate::picocli::command_line::InitialValueState = crate::picocli::command_line::InitialValueState::Unavailable,
 	show_default_value: crate::picocli::command_line::Visibility,
 	completion_candidates: java::lang::Iterable,
 	parameter_consumer: crate::picocli::command_line::IParameterConsumer,
 	preprocessor: crate::picocli::command_line::IParameterPreprocessor,
 	to_string: java::lang::String,
-	getter: crate::picocli::command_line::IGetter,
-	setter: crate::picocli::command_line::ISetter,
-	scope: crate::picocli::command_line::IScope,
-	scope_type: crate::picocli::command_line::ScopeType,
+	getter: crate::picocli::command_line::IGetter = ObjectBinding::new(),
+	setter: crate::picocli::command_line::ISetter = getter as ISetter,
+	scope: crate::picocli::command_line::IScope = ObjectScope::new(null),
+	scope_type: crate::picocli::command_line::ScopeType = crate::picocli::command_line::ScopeType::Local,
 	annotated_element: crate::picocli::command_line::IAnnotatedElement,
-	map_fallback_value: java::lang::String,
-	original_default_value: java::lang::String,
-	original_map_fallback_value: java::lang::String,
+	map_fallback_value: java::lang::String = crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+	original_default_value: java::lang::String = crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+	original_map_fallback_value: java::lang::String = crate::picocli::command_line::ArgSpec::UNSPECIFIED,
 }
 
 impl<T> Builder {
@@ -10521,21 +10490,13 @@ impl<T> Builder {
 			converters: null,
 			default_value: null,
 			initial_value: null,
-			has_initial_value: true,
-			initial_value_state: crate::picocli::command_line::InitialValueState::Unavailable,
 			show_default_value: null,
 			completion_candidates: null,
 			parameter_consumer: null,
 			preprocessor: null,
 			to_string: null,
-			getter: null,
-			setter: getter as ISetter,
-			scope: null,
-			scope_type: crate::picocli::command_line::ScopeType::Local,
 			annotated_element: null,
-			map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-			original_default_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-			original_map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+			..
 		};
 		self_
 	}
@@ -10564,21 +10525,13 @@ impl<T> Builder {
 			converters: null,
 			default_value: null,
 			initial_value: null,
-			has_initial_value: true,
-			initial_value_state: crate::picocli::command_line::InitialValueState::Unavailable,
 			show_default_value: null,
 			completion_candidates: null,
 			parameter_consumer: null,
 			preprocessor: null,
 			to_string: null,
-			getter: null,
-			setter: getter as ISetter,
-			scope: null,
-			scope_type: crate::picocli::command_line::ScopeType::Local,
 			annotated_element: null,
-			map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-			original_default_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-			original_map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+			..
 		};
 
 		self_.user_object = original.userObject;
@@ -10643,21 +10596,13 @@ impl<T> Builder {
 			converters: null,
 			default_value: null,
 			initial_value: null,
-			has_initial_value: true,
-			initial_value_state: crate::picocli::command_line::InitialValueState::Unavailable,
 			show_default_value: null,
 			completion_candidates: null,
 			parameter_consumer: null,
 			preprocessor: null,
 			to_string: null,
-			getter: null,
-			setter: getter as ISetter,
-			scope: null,
-			scope_type: crate::picocli::command_line::ScopeType::Local,
 			annotated_element: null,
-			map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-			original_default_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-			original_map_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+			..
 		};
 
 		self_.annotatedElement = annotated_element;
@@ -11472,9 +11417,9 @@ pub struct Builder {
 	usage_help: bool,
 	version_help: bool,
 	negatable: bool,
-	fallback_value: java::lang::String,
-	original_fallback_value: java::lang::String,
-	order: i32,
+	fallback_value: java::lang::String = crate::picocli::command_line::OptionSpec::DEFAULT_FALLBACK_VALUE,
+	original_fallback_value: java::lang::String = crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+	order: i32 = crate::picocli::command_line::OptionSpec::DEFAULT_ORDER,
 }
 
 impl Builder {
@@ -11486,9 +11431,7 @@ impl Builder {
 			usage_help: false,
 			version_help: false,
 			negatable: false,
-			fallback_value: crate::picocli::command_line::OptionSpec::DEFAULT_FALLBACK_VALUE,
-			original_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-			order: crate::picocli::command_line::OptionSpec::DEFAULT_ORDER,
+			..
 		};
 
 		self_.names = names;
@@ -11503,9 +11446,7 @@ impl Builder {
 			usage_help: false,
 			version_help: false,
 			negatable: false,
-			fallback_value: crate::picocli::command_line::OptionSpec::DEFAULT_FALLBACK_VALUE,
-			original_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-			order: crate::picocli::command_line::OptionSpec::DEFAULT_ORDER,
+			..
 		};
 
 		self_.names = original.names;
@@ -11527,9 +11468,7 @@ impl Builder {
 			usage_help: false,
 			version_help: false,
 			negatable: false,
-			fallback_value: crate::picocli::command_line::OptionSpec::DEFAULT_FALLBACK_VALUE,
-			original_fallback_value: crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-			order: crate::picocli::command_line::OptionSpec::DEFAULT_ORDER,
+			..
 		};
 
 		let option: Option = member.get_annotation(java::lang::class_of::<Option>());
@@ -11896,7 +11835,7 @@ pub struct ArgGroupSpec {
 	messages: crate::picocli::command_line::Messages,
 	interpolator: crate::picocli::command_line::Interpolator,
 	parent_group: crate::picocli::command_line::ArgGroupSpec,
-	id: java::lang::String,
+	id: java::lang::String = "1",
 	spec_elements: java::util::List,
 }
 
@@ -11924,8 +11863,8 @@ impl ArgGroupSpec {
 			messages: null,
 			interpolator: null,
 			parent_group: null,
-			id: "1",
 			spec_elements: null,
+			..
 		};
 
 		self_.heading = if crate::picocli::command_line::ArgGroupSpec::NO_HEADING.equals(builder.heading) { null } else { builder.heading };
@@ -12529,15 +12468,15 @@ pub struct Builder {
 	type_info: crate::picocli::command_line::ITypeInfo,
 	heading: java::lang::String,
 	heading_key: java::lang::String,
-	exclusive: bool,
-	multiplicity: crate::picocli::command_line::Range,
-	validate: bool,
-	order: i32,
-	args: java::util::List,
-	subgroups: java::util::List,
-	spec_elements: java::util::List,
+	exclusive: bool = true,
+	multiplicity: crate::picocli::command_line::Range = Range::value_of("0..1"),
+	validate: bool = true,
+	order: i32 = crate::picocli::command_line::ArgGroupSpec::DEFAULT_ORDER,
+	args: java::util::List = ArrayList::new(),
+	subgroups: java::util::List = ArrayList::new(),
+	spec_elements: java::util::List = ArrayList::new(),
 	topological_sort_done: java::lang::Boolean,
-	composites_referencing_me: java::util::List,
+	composites_referencing_me: java::util::List = ArrayList::new(),
 }
 
 impl Builder {
@@ -12549,15 +12488,8 @@ impl Builder {
 			type_info: null,
 			heading: null,
 			heading_key: null,
-			exclusive: true,
-			multiplicity: null,
-			validate: true,
-			order: crate::picocli::command_line::ArgGroupSpec::DEFAULT_ORDER,
-			args: null,
-			subgroups: null,
-			spec_elements: null,
 			topological_sort_done: null,
-			composites_referencing_me: null,
+			..
 		};
 		self_
 	}
@@ -12570,15 +12502,8 @@ impl Builder {
 			type_info: null,
 			heading: null,
 			heading_key: null,
-			exclusive: true,
-			multiplicity: null,
-			validate: true,
-			order: crate::picocli::command_line::ArgGroupSpec::DEFAULT_ORDER,
-			args: null,
-			subgroups: null,
-			spec_elements: null,
 			topological_sort_done: null,
-			composites_referencing_me: null,
+			..
 		};
 
 		self_.type_info = source.get_type_info();
@@ -14660,7 +14585,7 @@ impl crate::picocli::command_line::ISetter for MethodBinding {}
 impl crate::picocli::command_line::IScoped for MethodBinding {}
 
 struct PicocliInvocationHandler {
-	map: java::util::Map,
+	map: java::util::Map = HashMap::new(),
 }
 
 impl PicocliInvocationHandler {
@@ -14926,14 +14851,14 @@ impl crate::picocli::command_line::ISetter for CommandUserObject {}
 
 struct Interpolator {
 	command_spec: crate::picocli::command_line::CommandSpec,
-	lookups: java::util::Map,
+	lookups: java::util::Map = LinkedHashMap::new(),
 }
 
 impl Interpolator {
 	pub fn new(command_spec: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::Interpolator {
 		let mut self_ = Interpolator {
 			command_spec: null,
-			lookups: null,
+			..
 		};
 
 		self_.commandSpec = command_spec;
@@ -15422,46 +15347,34 @@ impl ParseResult {
 /// Builds immutable {@code ParseResult} instances.
 pub struct Builder {
 	command_spec: crate::picocli::command_line::CommandSpec,
-	matched_args_list: java::util::List,
-	matched_options_list: java::util::List,
-	matched_positionals_list: java::util::List,
-	options: java::util::Set,
-	positionals: java::util::Set,
-	unmatched: java::util::List,
-	first_unmatched_position: i32,
-	original_arg_list: java::util::List,
-	expanded_arg_list: java::util::List,
-	positional_params: java::util::List,
-	subcommands: java::util::List,
+	matched_args_list: java::util::List = ArrayList::new(),
+	matched_options_list: java::util::List = ArrayList::new(),
+	matched_positionals_list: java::util::List = ArrayList::new(),
+	options: java::util::Set = LinkedHashSet::new(),
+	positionals: java::util::Set = LinkedHashSet::new(),
+	unmatched: java::util::List = ArrayList::new(),
+	first_unmatched_position: i32 = Integer::MAX_VALUE,
+	original_arg_list: java::util::List = ArrayList::new(),
+	expanded_arg_list: java::util::List = ArrayList::new(),
+	positional_params: java::util::List = ArrayList::new(),
+	subcommands: java::util::List = ArrayList::new(),
 	usage_help_requested: bool,
 	version_help_requested: bool,
 	is_initializing_default_values: bool,
-	errors: java::util::List,
+	errors: java::util::List = ArrayList::new(1),
 	now_processing: java::util::List,
-	group_match_container: crate::picocli::command_line::GroupMatchContainer,
+	group_match_container: crate::picocli::command_line::GroupMatchContainer = GroupMatchContainer::new(null, null),
 }
 
 impl Builder {
 	fn new(spec: &crate::picocli::command_line::CommandSpec) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Builder {
 		let mut self_ = Builder {
 			command_spec: null,
-			matched_args_list: null,
-			matched_options_list: null,
-			matched_positionals_list: null,
-			options: null,
-			positionals: null,
-			unmatched: null,
-			first_unmatched_position: Integer::MAX_VALUE,
-			original_arg_list: null,
-			expanded_arg_list: null,
-			positional_params: null,
-			subcommands: null,
 			usage_help_requested: false,
 			version_help_requested: false,
 			is_initializing_default_values: false,
-			errors: null,
 			now_processing: null,
-			group_match_container: null,
+			..
 		};
 
 		self_.command_spec = Assert::not_null(spec, "commandSpec")?;
@@ -15715,8 +15628,8 @@ enum Type {
 pub struct GroupMatchContainer {
 	group: crate::picocli::command_line::ArgGroupSpec,
 	parent_container: crate::picocli::command_line::GroupMatchContainer,
-	unmatched_subgroups: java::util::List,
-	matches: java::util::List,
+	unmatched_subgroups: java::util::List = ArrayList::new(),
+	matches: java::util::List = ArrayList::new(),
 	validation_result: crate::picocli::command_line::GroupValidationResult,
 }
 
@@ -15725,9 +15638,8 @@ impl GroupMatchContainer {
 		let mut self_ = GroupMatchContainer {
 			group: null,
 			parent_container: null,
-			unmatched_subgroups: null,
-			matches: null,
 			validation_result: null,
+			..
 		};
 
 		self_.group = group;
@@ -16095,10 +16007,10 @@ pub struct GroupMatch {
 	position: i32,
 	start_position: i32,
 	container: crate::picocli::command_line::GroupMatchContainer,
-	matched_subgroups: java::util::Map,
-	matched_values: java::util::Map,
-	original_string_values: java::util::Map,
-	matched_values_at_position: java::util::Map,
+	matched_subgroups: java::util::Map = LinkedHashMap::new(2),
+	matched_values: java::util::Map = IdentityHashMap::new(),
+	original_string_values: java::util::Map = LinkedHashMap::new(),
+	matched_values_at_position: java::util::Map = IdentityHashMap::new(),
 	validation_result: crate::picocli::command_line::GroupValidationResult,
 }
 
@@ -16108,11 +16020,8 @@ impl GroupMatch {
 			position: 0,
 			start_position: 0,
 			container: null,
-			matched_subgroups: null,
-			matched_values: null,
-			original_string_values: null,
-			matched_values_at_position: null,
 			validation_result: null,
+			..
 		};
 
 		self_.container = container;
@@ -16318,7 +16227,7 @@ enum LookBehind {
 
 /// Helper class responsible for processing command line arguments.
 struct Interpreter {
-	converter_registry: java::util::Map,
+	converter_registry: java::util::Map = HashMap::new(),
 	is_help_requested: bool,
 	position: i32,
 	interactive_count: i32,
@@ -16331,12 +16240,12 @@ impl Interpreter {
 
 	fn new() -> crate::picocli::command_line::Interpreter {
 		let mut self_ = Interpreter {
-			converter_registry: null,
 			is_help_requested: false,
 			position: 0,
 			interactive_count: 0,
 			end_of_options: false,
 			parse_result_builder: null,
+			..
 		};
 
 		self_.register_built_in_converters();
@@ -19182,12 +19091,12 @@ pub trait IHelpSectionRenderer {
 /// <p>Encapsulates rich text with styles and colors in a way that other components like {@link TextTable} are
 /// unaware of the embedded ANSI escape codes.</p>
 pub struct Help {
-	a_t__f_i_l_e__p_o_s_i_t_i_o_n_a_l__p_a_r_a_m: crate::picocli::command_line::PositionalParamSpec,
-	e_n_d__o_f__o_p_t_i_o_n_s__o_p_t_i_o_n: crate::picocli::command_line::OptionSpec,
+	a_t__f_i_l_e__p_o_s_i_t_i_o_n_a_l__p_a_r_a_m: crate::picocli::command_line::PositionalParamSpec = PositionalParamSpec::builder().param_label("${picocli.atfile.label:-@<filename>}")?.description("${picocli.atfile.description:-One or more argument files containing options.}")?.arity("0..*").description_key("picocli.atfile").build(),
+	e_n_d__o_f__o_p_t_i_o_n_s__o_p_t_i_o_n: crate::picocli::command_line::OptionSpec = self.create_end_of_options_option(crate::picocli::command_line::ParserSpec::DEFAULT_END_OF_OPTIONS_DELIMITER)?,
 	command_spec: crate::picocli::command_line::CommandSpec,
 	color_scheme: crate::picocli::command_line::ColorScheme,
-	all_commands: java::util::Map,
-	visible_commands: java::util::Map,
+	all_commands: java::util::Map = LinkedHashMap::new(),
+	visible_commands: java::util::Map = LinkedHashMap::new(),
 	aliases: java::util::List,
 	parameter_label_renderer: crate::picocli::command_line::IParamLabelRenderer,
 }
@@ -19218,14 +19127,11 @@ impl Help {
 
 	pub fn new(command_spec: &crate::picocli::command_line::CommandSpec, color_scheme: &crate::picocli::command_line::ColorScheme) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Help {
 		let mut self_ = Help {
-			a_t__f_i_l_e__p_o_s_i_t_i_o_n_a_l__p_a_r_a_m: null,
-			e_n_d__o_f__o_p_t_i_o_n_s__o_p_t_i_o_n: null,
 			command_spec: null,
 			color_scheme: null,
-			all_commands: null,
-			visible_commands: null,
 			aliases: null,
 			parameter_label_renderer: null,
+			..
 		};
 
 		self_.commandSpec = Assert::not_null(command_spec, "commandSpec")?;
@@ -20982,11 +20888,11 @@ impl<T: crate::picocli::command_line::IOrdered> java::util::Comparator for SortB
 /// longer than the column's width.</p>
 pub struct TextTable {
 	columns: &[crate::picocli::command_line::Column],
-	column_values: java::util::List,
-	indent_wrapped_lines: i32,
+	column_values: java::util::List = ArrayList::new(),
+	indent_wrapped_lines: i32 = 2,
 	color_scheme: crate::picocli::command_line::ColorScheme,
 	table_width: i32,
-	adjust_line_breaks_for_wide_c_j_k_characters: bool,
+	adjust_line_breaks_for_wide_c_j_k_characters: bool = true,
 }
 
 impl TextTable {
@@ -21095,11 +21001,9 @@ impl TextTable {
 	fn new(color_scheme: &crate::picocli::command_line::ColorScheme, columns: &[crate::picocli::command_line::Column]) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TextTable {
 		let mut self_ = TextTable {
 			columns: null,
-			column_values: null,
-			indent_wrapped_lines: 2,
 			color_scheme: null,
 			table_width: 0,
-			adjust_line_breaks_for_wide_c_j_k_characters: true,
+			..
 		};
 
 		self_.colorScheme = Assert::not_null(color_scheme, "ansi")?;
@@ -21712,41 +21616,29 @@ static EMPTY_STYLE: crate::picocli::command_line::IStyle = Anon::new();
 /// Builder class to create {@code ColorScheme} instances.
 /// @since 4.0
 pub struct Builder {
-	command_styles: java::util::List,
-	option_styles: java::util::List,
-	parameter_styles: java::util::List,
-	option_param_styles: java::util::List,
-	error_styles: java::util::List,
-	stack_trace_styles: java::util::List,
-	ansi: crate::picocli::command_line::Ansi,
+	command_styles: java::util::List = ArrayList::new(),
+	option_styles: java::util::List = ArrayList::new(),
+	parameter_styles: java::util::List = ArrayList::new(),
+	option_param_styles: java::util::List = ArrayList::new(),
+	error_styles: java::util::List = ArrayList::new(),
+	stack_trace_styles: java::util::List = ArrayList::new(),
+	ansi: crate::picocli::command_line::Ansi = crate::picocli::command_line::Ansi::Auto,
 	markup_map: java::util::Map,
 }
 
 impl Builder {
 	pub fn new() -> crate::picocli::command_line::Builder {
 		let mut self_ = Builder {
-			command_styles: null,
-			option_styles: null,
-			parameter_styles: null,
-			option_param_styles: null,
-			error_styles: null,
-			stack_trace_styles: null,
-			ansi: crate::picocli::command_line::Ansi::Auto,
 			markup_map: null,
+			..
 		};
 		self_
 	}
 
 	pub fn new(ansi: &crate::picocli::command_line::Ansi) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Builder {
 		let mut self_ = Builder {
-			command_styles: null,
-			option_styles: null,
-			parameter_styles: null,
-			option_param_styles: null,
-			error_styles: null,
-			stack_trace_styles: null,
-			ansi: crate::picocli::command_line::Ansi::Auto,
 			markup_map: null,
+			..
 		};
 
 		self_.ansi = Assert::not_null(ansi, "ansi")?;
@@ -21755,14 +21647,8 @@ impl Builder {
 
 	pub fn new(existing: &crate::picocli::command_line::ColorScheme) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Builder {
 		let mut self_ = Builder {
-			command_styles: null,
-			option_styles: null,
-			parameter_styles: null,
-			option_param_styles: null,
-			error_styles: null,
-			stack_trace_styles: null,
-			ansi: crate::picocli::command_line::Ansi::Auto,
 			markup_map: null,
+			..
 		};
 
 		Assert::not_null(existing, "colorScheme")?;
@@ -22228,8 +22114,8 @@ pub struct Text {
 	max_length: i32,
 	from: i32,
 	length: i32,
-	plain: java::lang::StringBuilder,
-	sections: java::util::List,
+	plain: java::lang::StringBuilder = StringBuilder::new(),
+	sections: java::util::List = ArrayList::new(),
 	color_scheme: crate::picocli::command_line::ColorScheme,
 }
 
@@ -22244,9 +22130,8 @@ impl Text {
 			max_length: 0,
 			from: 0,
 			length: 0,
-			plain: null,
-			sections: null,
 			color_scheme: null,
+			..
 		};
 
 		self_.maxLength = max_length;
@@ -22259,9 +22144,8 @@ impl Text {
 			max_length: 0,
 			from: 0,
 			length: 0,
-			plain: null,
-			sections: null,
 			color_scheme: null,
+			..
 		};
 
 		self_.maxLength = other.maxLength;
@@ -22283,9 +22167,8 @@ impl Text {
 			max_length: 0,
 			from: 0,
 			length: 0,
-			plain: null,
-			sections: null,
 			color_scheme: null,
+			..
 		};
 
 		self_.colorScheme = color_scheme;
@@ -22603,17 +22486,16 @@ pub enum TraceLevel {
 /// @see CommandLine#tracer()
 /// @since 4.7.7
 pub struct Tracer {
-	stream: java::io::PrintStream,
-	level: crate::picocli::command_line::TraceLevel,
+	stream: java::io::PrintStream = System::err,
+	level: crate::picocli::command_line::TraceLevel = TraceLevel::lookup(&System::getProperty("picocli.trace")),
 	modified: bool,
 }
 
 impl Tracer {
 	fn new() -> crate::picocli::command_line::Tracer {
 		let mut self_ = Tracer {
-			stream: System::err,
-			level: null,
 			modified: false,
+			..
 		};
 		self_
 	}
@@ -22851,8 +22733,8 @@ impl java::io::Serializable for TypeConversionException {}
 pub struct ParameterException {
 	base: crate::picocli::command_line::PicocliException,
 	command_line: crate::picocli::command_line::CommandLine,
-	arg_spec: crate::picocli::command_line::ArgSpec,
-	value: java::lang::String,
+	arg_spec: crate::picocli::command_line::ArgSpec = null,
+	value: java::lang::String = null,
 }
 
 impl ParameterException {
@@ -22862,8 +22744,7 @@ impl ParameterException {
 		let mut self_ = ParameterException {
 			base: PicocliException::new(msg),
 			command_line: null,
-			arg_spec: null,
-			value: null,
+			..
 		};
 
 		self_.commandLine = Assert::not_null(command_line, "commandLine")?;
@@ -22874,8 +22755,7 @@ impl ParameterException {
 		let mut self_ = ParameterException {
 			base: PicocliException::new(msg, t),
 			command_line: null,
-			arg_spec: null,
-			value: null,
+			..
 		};
 
 		self_.commandLine = Assert::not_null(command_line, "commandLine")?;
@@ -22886,8 +22766,7 @@ impl ParameterException {
 		let mut self_ = ParameterException {
 			base: PicocliException::new(msg, t),
 			command_line: null,
-			arg_spec: null,
-			value: null,
+			..
 		};
 
 		self_.commandLine = Assert::not_null(command_line, "commandLine")?;
@@ -22903,8 +22782,7 @@ impl ParameterException {
 		let mut self_ = ParameterException {
 			base: PicocliException::new(msg),
 			command_line: null,
-			arg_spec: null,
-			value: null,
+			..
 		};
 
 		self_.commandLine = Assert::not_null(command_line, "commandLine")?;
@@ -23064,7 +22942,7 @@ impl java::io::Serializable for ParameterIndexGapException {}
 /// {@link Option} or {@link Parameters}.
 pub struct UnmatchedArgumentException {
 	base: crate::picocli::command_line::ParameterException,
-	unmatched: java::util::List,
+	unmatched: java::util::List = Collections::emptyList(),
 }
 
 impl UnmatchedArgumentException {
@@ -23073,7 +22951,7 @@ impl UnmatchedArgumentException {
 	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String) -> crate::picocli::command_line::UnmatchedArgumentException {
 		let mut self_ = UnmatchedArgumentException {
 			base: ParameterException::new(command_line, msg),
-			unmatched: null,
+			..
 		};
 		self_
 	}

@@ -14,7 +14,7 @@ use java::util::Optional;
 pub struct JavadocBlockTag {
 	r#type: crate::com::github::javaparser::javadoc::javadoc_block_tag::Type,
 	content: crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription,
-	name: java::util::Optional,
+	name: java::util::Optional = Optional::empty(),
 	tag_name: java::lang::String,
 }
 
@@ -23,8 +23,8 @@ impl JavadocBlockTag {
 		let mut self_ = JavadocBlockTag {
 			r#type: null,
 			content: null,
-			name: null,
 			tag_name: null,
+			..
 		};
 
 		self_.type = r#type;

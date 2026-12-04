@@ -17,7 +17,7 @@ use java::nio::file::attribute::BasicFileAttributes;
 /// returns the SourceRoots configured with the TypeSolver in a ProjectRoot object.
 pub struct SymbolSolverCollectionStrategy {
 	parser_configuration: javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration,
-	type_solver: crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver,
+	type_solver: crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver = CombinedTypeSolver::new(ReflectionTypeSolver::new(false)),
 }
 
 impl SymbolSolverCollectionStrategy {
@@ -29,7 +29,7 @@ impl SymbolSolverCollectionStrategy {
 	pub fn new(parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::utils::symbol_solver_collection_strategy::SymbolSolverCollectionStrategy {
 		let mut self_ = SymbolSolverCollectionStrategy {
 			parser_configuration: null,
-			type_solver: null,
+			..
 		};
 
 		// Allow the symbol resolver to be set via the given parser configuration

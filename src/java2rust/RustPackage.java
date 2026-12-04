@@ -307,6 +307,18 @@ public final class RustPackage extends RustItem {
 		return sb.toString();
 	}
 
+	private boolean usesDefaultFieldValues() {
+		if (fields.stream().anyMatch(FieldInfo::hasDefault))
+			return true;
+		for (RustItem item : items) {
+			if (item.fields.stream().anyMatch(FieldInfo::hasDefault))
+				return true;
+			if (item instanceof RustPackage pkg && pkg.usesDefaultFieldValues())
+				return true;
+		}
+		return subpackages.stream().anyMatch(RustPackage::usesDefaultFieldValues);
+	}
+
 	void generate(Bundle bundle, Path parent) {
 		Path dir;
 		Path file;
@@ -322,7 +334,10 @@ public final class RustPackage extends RustItem {
 			file = dir.resolve("mod.rs");
 		}
 
-		bundle.add(file, toString());
+		String source = toString();
+		if (module == null && usesDefaultFieldValues())
+			source = "#![feature(default_field_values)]\n\n" + source;
+		bundle.add(file, source);
 
 		for (RustPackage mod : subpackages)
 			mod.generate(bundle, dir);

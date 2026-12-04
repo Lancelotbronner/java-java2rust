@@ -29,8 +29,8 @@ Open findings and follow-up edges across the pipeline, Rust lowering, and diagno
   2. Anonymous classes calling `super.<member>` (e.g. `control_flow_logic.rs:268`, `:272`) — `RustItem` holds an `ObjectCreationExpr`, which `composeSupers` skips because it only handles `ClassOrInterfaceDeclaration`.
 - Needs a consistent rule for `Object` / interface-default / anonymous `super.` hops (either comment out as `/* Java */` or compose a base field where appropriate).
 
-### Constructor literal gaps (missed defaults, missing `fn new`, `unused_mut`)
-- Field initializers removed from struct definitions move into `ConstructorInfo.literal`, so classes with **no declared constructor** lose their field defaults (29 corpus defaults, e.g. `Main`, `TokenBase`, `ParserSpec`, `CommandLine.out`/`err`; pinned as-is in `tests/ConstructorTest.java:139`).
+### Constructor literal gaps (missing `fn new`, `unused_mut`)
+- Field initializers now stay on struct fields as nightly `default_field_values`; constructors omit those entries and use `..` while still assigning Java defaults to uninitialized fields.
 - 82 fielded structs print no `fn new` at all, so subclasses calling `base: <T>::new()` hit `rustc` `E0599` (`no associated function or constant named 'new'`).
 - `ConstructorInfo.modeled` keeps enum, interface, and anonymous-class constructors in the old body-only form.
 - Every modeled constructor emits `let mut self_ = …`, causing `unused_mut` warnings in ~832 of 1,495 constructor bodies; constructor mutability could be derived via `RustCalls` minus calls on `self_`.

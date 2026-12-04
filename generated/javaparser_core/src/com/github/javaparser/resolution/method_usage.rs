@@ -11,8 +11,8 @@ use java::util;
 /// @author Federico Tomassetti
 pub struct MethodUsage {
 	declaration: crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration,
-	param_types: java::util::List,
-	exception_types: java::util::List,
+	param_types: java::util::List = ArrayList::new(),
+	exception_types: java::util::List = ArrayList::new(),
 	return_type: crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
 	type_parameters_map: crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap,
 }
@@ -21,10 +21,9 @@ impl MethodUsage {
 	pub fn new(declaration: &crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
 		let mut self_ = MethodUsage {
 			declaration: null,
-			param_types: null,
-			exception_types: null,
 			return_type: null,
 			type_parameters_map: null,
+			..
 		};
 
 		self_.typeParametersMap = ResolvedTypeParametersMap::empty();
@@ -48,10 +47,9 @@ impl MethodUsage {
 	fn new(declaration: &crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, param_types: &java::util::List, return_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, exception_types: &java::util::List, type_parameters_map: &crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap) -> crate::com::github::javaparser::resolution::method_usage::MethodUsage {
 		let mut self_ = MethodUsage {
 			declaration: null,
-			param_types: null,
-			exception_types: null,
 			return_type: null,
 			type_parameters_map: null,
+			..
 		};
 
 		self_.declaration = declaration;

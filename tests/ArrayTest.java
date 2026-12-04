@@ -139,7 +139,7 @@ public class ArrayTest {
 			""";
 		String expected = """
 			struct A {
-				f: &[i32],
+				f: &[i32] = &[1, 2],
 			}
 			
 			static F: &[i32] = &[3];
@@ -173,9 +173,9 @@ public class ArrayTest {
 	}
 
 	/// The remaining slice sites: a multi-dimensional value keeps one `&` per level (`&[&[1, 2],
-    /// &[3, 4]]`, because a slice's element type is the component the model declares a slice of), a
-	/// field assignment takes the reference the declared field type asks for, and a field's initializer
-	/// moves into the constructor's struct literal (cf. ConstructorTest) already at its slice shape.
+	/// &[3, 4]]`, because a slice's element type is the component the model declares a slice of), a
+	/// field assignment takes the reference the declared field type asks for, and a field initializer
+	/// stays on its struct field already at its slice shape. Constructors omit that field with `..`.
 	/// The one site this design does NOT fix: a *named* array variable passed to a `&[T]` parameter -
 	/// `&a` on a `[T; _]` local is the fix, and the transpiler does not know to add it.
 	@Test
@@ -190,7 +190,7 @@ public class ArrayTest {
 			""";
 		String expected = """
 			struct A {
-				m: &[&[i32]],
+				m: &[&[i32]] = &[&[5, 6], &[7, 8]],
 			}
 			
 			impl A {
@@ -208,19 +208,19 @@ public class ArrayTest {
 	}
 
 	@Test
-	public void canConvertArrayFieldIntoTheConstructorLiteral() {
+	public void canConvertArrayFieldDefaultAndConstructorUpdate() {
 		String java = """
 			class A { int[] f = new int[]{1, 2}; A() { } }
 			""";
 		String expected = """
 			struct A {
-				f: &[i32],
+				f: &[i32] = &[1, 2],
 			}
 			
 			impl A {
 				fn new() -> crate::A {
 					let mut self_ = A {
-						f: &[1, 2],
+						..
 					};
 					self_
 				}

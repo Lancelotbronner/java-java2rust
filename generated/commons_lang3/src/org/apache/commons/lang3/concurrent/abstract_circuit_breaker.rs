@@ -6,7 +6,7 @@ use java::util::concurrent::atomic::AtomicReference;
 /// @param <T> the type of the value monitored by this circuit breaker
 /// @since 3.5
 pub struct AbstractCircuitBreaker<T> {
-	state: java::util::concurrent::atomic::AtomicReference,
+	state: java::util::concurrent::atomic::AtomicReference = AtomicReference::new(crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::State::Closed),
 	change_support: java::beans::PropertyChangeSupport,
 }
 
@@ -22,8 +22,8 @@ impl<T> AbstractCircuitBreaker {
 
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::abstract_circuit_breaker::AbstractCircuitBreaker {
 		let mut self_ = AbstractCircuitBreaker {
-			state: null,
 			change_support: null,
+			..
 		};
 
 		self_.change_support = PropertyChangeSupport::new(self_);

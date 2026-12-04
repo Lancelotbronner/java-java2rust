@@ -83,7 +83,7 @@ pub trait MultiBackgroundInitializer: crate::org::apache::commons::lang3::concur
 
 pub struct MultiBackgroundInitializer {
 	base: crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer,
-	child_initializers: java::util::Map,
+	child_initializers: java::util::Map = HashMap::new(),
 }
 
 impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for MultiBackgroundInitializer {
@@ -332,7 +332,7 @@ impl MultiBackgroundInitializer {
 	pub fn new() -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer {
 		let mut self_ = MultiBackgroundInitializer {
 			base: crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer::new(),
-			child_initializers: null,
+			..
 		};
 		self_
 	}
@@ -340,7 +340,7 @@ impl MultiBackgroundInitializer {
 	pub fn new(exec: &java::util::concurrent::ExecutorService) -> crate::org::apache::commons::lang3::concurrent::multi_background_initializer::MultiBackgroundInitializer {
 		let mut self_ = MultiBackgroundInitializer {
 			base: BackgroundInitializer::new(exec),
-			child_initializers: null,
+			..
 		};
 		self_
 	}
