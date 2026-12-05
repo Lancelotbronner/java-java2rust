@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::r#type::wildcard_type::WildcardType;
 use java::util::Optional;
@@ -9,13 +10,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct WildcardTypeMetaModel {
-	base: crate::com::github::javaparser::metamodel::type_meta_model::TypeMetaModel,
-	extended_type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	super_type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: TypeMetaModel,
+	extended_type_property_meta_model: PropertyMetaModel,
+	super_type_property_meta_model: PropertyMetaModel,
 }
 
 impl WildcardTypeMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::wildcard_type_meta_model::WildcardTypeMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> WildcardTypeMetaModel {
 		WildcardTypeMetaModel {
 			base: TypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<WildcardType>(), "WildcardType", "com.github.javaparser.ast.type", false, false),
 			extended_type_property_meta_model: null,

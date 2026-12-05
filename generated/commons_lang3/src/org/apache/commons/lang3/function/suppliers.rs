@@ -1,3 +1,4 @@
+use crate::org::apache::commons::lang3::function::*;
 use java::util::function::Supplier;
 
 /// Helps use {@link Supplier}.
@@ -9,7 +10,7 @@ impl Suppliers {
 	/// @param <T> the type of results supplied by this supplier.
 	/// @param supplier the supplier or null.
 	/// @return Result of {@link Supplier#get()} or null.
-	pub fn get<T>(supplier: &java::util::function::Supplier) -> T {
+	pub fn get<T>(supplier: &Supplier) -> T {
 		return if supplier == null { null } else { supplier.get() };
 	}
 
@@ -20,14 +21,14 @@ impl Suppliers {
 	/// @param <T> Supplied type.
 	/// @return The NUL singleton.
 	/// @since 3.14.0
-	pub fn nul<T>() -> java::util::function::Supplier {
+	pub fn nul<T>() -> Supplier {
 		return crate::org::apache::commons::lang3::function::suppliers::NUL;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::function::suppliers::Suppliers {
+	pub fn new() -> Suppliers {
 	// empty
 		Suppliers
 	}
 }
 
-static NUL: java::util::function::Supplier = || null;
+static NUL: Supplier = || null;

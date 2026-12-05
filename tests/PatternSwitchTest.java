@@ -19,6 +19,8 @@ public class PatternSwitchTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				#[derive(Debug, Hash, Eq, PartialEq)]
 				pub struct Pair {
 					a: i32,
@@ -28,7 +30,7 @@ public class PatternSwitchTest {
 				pub struct A;
 				
 				impl A {
-					fn describe(&self, o: &java::lang::Object) -> java::lang::String {
+					fn describe(&self, o: &Object) -> String {
 						return match o {
 						/* RecordPatternExprPair(int x, int y)
 						*/  => "pair " + x + y,
@@ -39,7 +41,8 @@ public class PatternSwitchTest {
 						_ => "other",
 						};
 					}
-				}""");
+				}
+				""");
 	}
 
 	@Test
@@ -56,10 +59,12 @@ public class PatternSwitchTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
-					fn describe(&self, o: &java::lang::Object) -> java::lang::String {
+					fn describe(&self, o: &Object) -> String {
 						return match o {
 						/* TypePatternExprInteger i
 						*/  if i > 0 => "positive",
@@ -68,7 +73,8 @@ public class PatternSwitchTest {
 						_ => "other",
 						};
 					}
-				}""");
+				}
+				""");
 	}
 
 	@Test
@@ -86,10 +92,12 @@ public class PatternSwitchTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
-					fn m(&self, o: &java::lang::Object) {
+					fn m(&self, o: &Object) {
 						if java::lang::instance_of::<String>(o) {
 							System::out.println(&s.length());
 						}
@@ -97,7 +105,8 @@ public class PatternSwitchTest {
 							System::out.println("not int");
 						}
 					}
-				}""");
+				}
+				""");
 	}
 
 	@Test
@@ -115,6 +124,8 @@ public class PatternSwitchTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				#[derive(Debug, Hash, Eq, PartialEq)]
 				pub struct Pair {
 					a: i32,
@@ -124,13 +135,14 @@ public class PatternSwitchTest {
 				pub struct A;
 				
 				impl A {
-					fn sum(&self, o: &java::lang::Object) -> i32 {
+					fn sum(&self, o: &Object) -> i32 {
 						if java::lang::instance_of::<Pair>(o) {
 							return x + y;
 						}
 						return 0;
 					}
-				}""");
+				}
+				""");
 	}
 
 	@Test
@@ -143,13 +155,16 @@ public class PatternSwitchTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
-					fn m(&self, o: &java::lang::Object) -> bool {
+					fn m(&self, o: &Object) -> bool {
 						return java::lang::instance_of::<String>(o);
 					}
-				}""");
+				}
+				""");
 	}
 
 	@Test
@@ -162,12 +177,15 @@ public class PatternSwitchTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
-					fn m(&self, o: &java::lang::Object, s: &java::lang::String) -> bool {
+					fn m(&self, o: &Object, s: &String) -> bool {
 						return java::lang::instance_of::<Integer>(o) && !(java::lang::instance_of::<Comparable>(s));
 					}
-				}""");
+				}
+				""");
 	}
 }

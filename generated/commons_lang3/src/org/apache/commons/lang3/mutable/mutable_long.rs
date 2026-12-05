@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::mutable::*;
+use java::lang::*;
 use java::util::concurrent::atomic::AtomicLong;
 
 /// A mutable {@code long} wrapper.
@@ -11,23 +13,23 @@ use java::util::concurrent::atomic::AtomicLong;
 /// @see AtomicLong
 /// @since 2.1
 pub struct MutableLong {
-	base: java::lang::Number,
+	base: Number,
 	value: i64,
 }
 
 impl MutableLong {
 	const serialVersionUID: i64 = 62986528375;
 
-	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {
+	pub fn new() -> MutableLong {
 		MutableLong {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		}
 	}
 
-	pub fn new(value: i64) -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {
+	pub fn new(value: i64) -> MutableLong {
 		let mut self_ = MutableLong {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		};
 
@@ -35,9 +37,9 @@ impl MutableLong {
 		self_
 	}
 
-	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {
+	pub fn new(value: &Number) -> MutableLong {
 		let mut self_ = MutableLong {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		};
 
@@ -45,9 +47,9 @@ impl MutableLong {
 		self_
 	}
 
-	pub fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong {
+	pub fn new(value: &String) -> MutableLong {
 		let mut self_ = MutableLong {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		};
 
@@ -66,7 +68,7 @@ impl MutableLong {
 	/// @param operand  the value to add, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn add(&mut self, operand: &java::lang::Number) {
+	pub fn add(&mut self, operand: &Number) {
 		self.value += operand.longValue();
 	}
 
@@ -86,7 +88,7 @@ impl MutableLong {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance after adding the operand.
 	/// @since 3.5
-	pub fn add_and_get(&mut self, operand: &java::lang::Number) -> i64 {
+	pub fn add_and_get(&mut self, operand: &Number) -> i64 {
 		self.value += operand.longValue();
 		return self.value;
 	}
@@ -94,7 +96,7 @@ impl MutableLong {
 	/// Compares this mutable to another in ascending order.
 	/// @param other  the other mutable to compare to, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	pub fn compare_to(&self, other: &crate::org::apache::commons::lang3::mutable::mutable_long::MutableLong) -> i32 {
+	pub fn compare_to(&self, other: &MutableLong) -> i32 {
 		return Long::compare(self.value, other.value);
 	}
 
@@ -124,7 +126,7 @@ impl MutableLong {
 	/// value as this object.
 	/// @param obj  the object to compare with, null returns false.
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if java::lang::instance_of::<MutableLong>(obj) {
 			return self.value == (obj as MutableLong).long_value();
 		}
@@ -154,7 +156,7 @@ impl MutableLong {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance immediately before the operand was added.
 	/// @since 3.5
-	pub fn get_and_add(&mut self, operand: &java::lang::Number) -> i64 {
+	pub fn get_and_add(&mut self, operand: &Number) -> i64 {
 		/* final */ let last: i64 = self.value;
 		self.value += operand.longValue();
 		return last;
@@ -183,7 +185,7 @@ impl MutableLong {
 	/// Gets the value as a Long instance.
 	/// @return the value as a Long, never null.
 	/// @deprecated Use {@link #get()}.
-	pub fn get_value(&self) -> java::lang::Long {
+	pub fn get_value(&self) -> Long {
 		return Long::valueOf(self.value);
 	}
 
@@ -230,7 +232,7 @@ impl MutableLong {
 	/// Sets the value from any Number instance.
 	/// @param value  the value to set, not null.
 	/// @throws NullPointerException if the object is null.
-	pub fn set_value(&mut self, value: &java::lang::Number) {
+	pub fn set_value(&mut self, value: &Number) {
 		self.value = value.longValue();
 	}
 
@@ -245,26 +247,26 @@ impl MutableLong {
 	/// @param operand  the value to subtract, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn subtract(&mut self, operand: &java::lang::Number) {
+	pub fn subtract(&mut self, operand: &Number) {
 		self.value -= operand.longValue();
 	}
 
 	/// Gets this mutable as an instance of Long.
 	/// @return a Long instance containing the value from this mutable, never null.
-	pub fn to_long(&self) -> java::lang::Long {
+	pub fn to_long(&self) -> Long {
 		return Long::valueOf(&self.long_value());
 	}
 
 	/// Returns the String value of this mutable.
 	/// @return the mutable value as a string.
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::valueOf(self.value);
 	}
 }
 
-impl java::lang::Comparable for MutableLong {}
+impl Comparable for MutableLong {}
 
-impl crate::org::apache::commons::lang3::mutable::mutable::Mutable for MutableLong {}
+impl Mutable for MutableLong {}
 
 impl java::util::function::Supplier for MutableLong {}
 

@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::resolution::cache::*;
 use java::util::Optional;
 
 /// A contract that defines a semi-persistent mapping of keys and values.
@@ -20,7 +21,7 @@ pub trait Cache<K, V> {
 	/// or empty if there is no cached value for {@code key}.
 	/// @param key The key to look for.
 	/// @return The value stored in cache if present.
-	fn get(&self, key: K) -> java::util::Optional;
+	fn get(&self, key: K) -> Optional;
 
 	/// Discards any cached value for this key.
 	/// @param key The key to be discarded.
@@ -47,5 +48,5 @@ pub trait Cache<K, V> {
 	/// Returns a current snapshot of this cache's cumulative statistics, or a set of default values if
 	/// the cache is not recording statistics. All statistics begin at zero and never decrease over the
 	/// lifetime of the cache.
-	fn stats(&self) -> crate::com::github::javaparser::resolution::cache::cache_stats::CacheStats;
+	fn stats(&self) -> CacheStats;
 }

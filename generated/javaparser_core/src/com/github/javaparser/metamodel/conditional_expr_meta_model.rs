@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr;
 use java::util::Optional;
@@ -9,14 +10,14 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ConditionalExprMetaModel {
-	base: crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel,
-	condition_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	else_expr_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	then_expr_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: ExpressionMetaModel,
+	condition_property_meta_model: PropertyMetaModel,
+	else_expr_property_meta_model: PropertyMetaModel,
+	then_expr_property_meta_model: PropertyMetaModel,
 }
 
 impl ConditionalExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::conditional_expr_meta_model::ConditionalExprMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ConditionalExprMetaModel {
 		ConditionalExprMetaModel {
 			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ConditionalExpr>(), "ConditionalExpr", "com.github.javaparser.ast.expr", false, false),
 			condition_property_meta_model: null,

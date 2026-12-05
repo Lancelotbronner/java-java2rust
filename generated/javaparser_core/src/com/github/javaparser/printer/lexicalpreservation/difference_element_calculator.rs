@@ -1,17 +1,19 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
 use crate::com::github::javaparser::ast::r#type::r#type::Type;
-use crate::com::github::javaparser::printer::concretesyntaxmodel;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::*;
 use crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel;
 use crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CsmChild;
-use java::util;
+use java::util::*;
 
 struct DifferenceElementCalculator {
-	cache: java::util::Map,
+	cache: Map,
 }
 
 impl DifferenceElementCalculator {
-	fn matching(a: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, b: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> bool {
+	fn matching(a: &CsmElement, b: &CsmElement) -> bool {
 		if java::lang::instance_of::<CsmChild>(a) {
 			if java::lang::instance_of::<CsmChild>(b) {
 				let child_a: CsmChild = a as CsmChild;
@@ -61,11 +63,11 @@ impl DifferenceElementCalculator {
 
 	/// Remove from the difference all the elements related to indentation.
 	/// This is mainly intended for test purposes.
-	fn remove_indentation_elements(elements: &java::util::List) {
+	fn remove_indentation_elements(elements: &List) {
 		elements.removeIf(|el| java::lang::instance_of::<CsmIndent>(el.get_element()) || java::lang::instance_of::<CsmUnindent>(el.get_element()));
 	}
 
-	pub fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element_calculator::DifferenceElementCalculator {
+	pub fn new() -> DifferenceElementCalculator {
 		let mut self_ = DifferenceElementCalculator {
 			cache: null,
 		};
@@ -74,7 +76,7 @@ impl DifferenceElementCalculator {
 		self_
 	}
 
-	fn replacement(&self, a: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, b: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> bool {
+	fn replacement(&self, a: &CsmElement, b: &CsmElement) -> bool {
 		if java::lang::instance_of::<CsmIndent>(a) || java::lang::instance_of::<CsmIndent>(b) || java::lang::instance_of::<CsmUnindent>(a) || java::lang::instance_of::<CsmUnindent>(b) {
 			return false;
 		}
@@ -103,7 +105,7 @@ impl DifferenceElementCalculator {
 	}
 
 	/// Find the positions of all the given children.
-	fn find_children_positions(&self, calculated_syntax_model: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> java::util::List {
+	fn find_children_positions(&self, calculated_syntax_model: &CalculatedSyntaxModel) -> List {
 		let positions: List = ArrayList::new();
 		for i in 0..calculated_syntax_model.elements.size() {
 			let element: CsmElement = calculated_syntax_model.elements.get(i);
@@ -116,7 +118,7 @@ impl DifferenceElementCalculator {
 
 	/// Calculate the Difference between two CalculatedSyntaxModel elements, determining which elements were kept,
 	/// which were added and which were removed.
-	fn calculate(&self, original: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel, after: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> java::util::List {
+	fn calculate(&self, original: &CalculatedSyntaxModel, after: &CalculatedSyntaxModel) -> List {
 		// For performance reasons we use the positions of matching children
 		// to guide the calculation of the difference
 		//
@@ -175,7 +177,7 @@ impl DifferenceElementCalculator {
 		return elements;
 	}
 
-	fn consider_removal(&self, node_text_for_child: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, elements: &java::util::List) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn consider_removal(&self, node_text_for_child: &NodeText, elements: &List) /* thrown(java.lang.UnsupportedOperationException) */ {
 		for el in node_text_for_child.get_elements() {
 			if java::lang::instance_of::<ChildTextElement>(el) {
 				let cte: ChildTextElement = el as ChildTextElement;
@@ -189,7 +191,7 @@ impl DifferenceElementCalculator {
 		}
 	}
 
-	fn consider_removal(&self, removed_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, mut original_index: i32, elements: &java::util::List) -> i32 {
+	fn consider_removal(&self, removed_element: &CsmElement, mut original_index: i32, elements: &List) -> i32 {
 		let mut dealt_with: bool = false;
 		if java::lang::instance_of::<CsmChild>(removed_element) {
 			let removed_child: CsmChild = removed_element as CsmChild;
@@ -207,7 +209,7 @@ impl DifferenceElementCalculator {
 		return original_index;
 	}
 
-	fn calculate_impl(&self, original: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel, after: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> java::util::List {
+	fn calculate_impl(&self, original: &CalculatedSyntaxModel, after: &CalculatedSyntaxModel) -> List {
 		let key: String = original.hash_code() + "-" + after.hash_code();
 		if self.cache.containsKey(key) {
 			return self.cache.get(key);
@@ -217,7 +219,7 @@ impl DifferenceElementCalculator {
 		return result;
 	}
 
-	fn calculate_impl2(&self, original: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel, after: &crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CalculatedSyntaxModel) -> java::util::List {
+	fn calculate_impl2(&self, original: &CalculatedSyntaxModel, after: &CalculatedSyntaxModel) -> List {
 		// This list will hold the final differences between the two models.
 		let elements: List = LinkedList::new();
 		// Pointers to traverse both sequences (before and after).
@@ -247,7 +249,7 @@ impl DifferenceElementCalculator {
 					}
 					original_index += 1;
 					after_index += 1;
-				} else if crate::com::github::javaparser::printer::lexicalpreservation::difference_element_calculator::DifferenceElementCalculator::matching(next_original, next_after)? {
+				} else if DifferenceElementCalculator::matching(next_original, next_after)? {
 					// The two elements match according to a custom "matching" rule
 					elements.add(Kept::new(next_original));
 					original_index += 1;
@@ -285,19 +287,19 @@ impl DifferenceElementCalculator {
 		return elements;
 	}
 
-	fn cost(&self, elements: &java::util::List) -> i64 {
+	fn cost(&self, elements: &List) -> i64 {
 		return elements.stream().filter(|e| !(java::lang::instance_of::<Kept>(e))).count();
 	}
 }
 
 // internally keep track of a node position in a List<CsmElement>
 pub struct ChildPositionInfo {
-	node: crate::com::github::javaparser::ast::node::Node,
-	position: java::lang::Integer,
+	node: Node,
+	position: Integer,
 }
 
 impl ChildPositionInfo {
-	fn new(node: &crate::com::github::javaparser::ast::node::Node, position: &java::lang::Integer) -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element_calculator::ChildPositionInfo {
+	fn new(node: &Node, position: &Integer) -> ChildPositionInfo {
 		let mut self_ = ChildPositionInfo {
 			node: null,
 			position: null,
@@ -308,7 +310,7 @@ impl ChildPositionInfo {
 		self_
 	}
 
-	pub fn equals(&self, other: &java::lang::Object) -> bool {
+	pub fn equals(&self, other: &Object) -> bool {
 		if other == null || !(java::lang::instance_of::<ChildPositionInfo>(other)) {
 			return false;
 		}

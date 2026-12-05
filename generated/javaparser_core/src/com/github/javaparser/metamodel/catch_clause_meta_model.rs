@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::stmt::catch_clause::CatchClause;
 use java::util::Optional;
@@ -9,13 +10,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct CatchClauseMetaModel {
-	base: crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel,
-	body_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	parameter_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: NodeMetaModel,
+	body_property_meta_model: PropertyMetaModel,
+	parameter_property_meta_model: PropertyMetaModel,
 }
 
 impl CatchClauseMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::catch_clause_meta_model::CatchClauseMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> CatchClauseMetaModel {
 		CatchClauseMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<CatchClause>(), "CatchClause", "com.github.javaparser.ast.stmt", false, false),
 			body_property_meta_model: null,

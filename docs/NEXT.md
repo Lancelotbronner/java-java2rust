@@ -36,6 +36,8 @@ Open findings and follow-up edges across the pipeline, Rust lowering, and diagno
 - Modeled constructors that reference their instance emit `let mut self_ = …`, even when they only read it; the remaining bindings can cause `unused_mut` warnings, and mutability could be derived via `RustCalls` minus calls on `self_`.
 
 ### `use` lines & import resolution edges
+- **Source type shortening:** Package declarations now add `use crate::<package>::*;`, used `java.lang` types add `use java::lang::*;`, and explicit imports (including JDK imports) permit simple type names; unimported qualified types keep their registered or D-JDK path. Package wildcards now print `::*`.
+- **Package glob scope:** Generated package modules contain file modules, not their Java types, so `use crate::<package>::*;` does not itself bring sibling-file types into Rust scope. Direct per-type imports/re-exports would be needed for those bare names to resolve in `rustc`.
 - **Static-member imports (`E0117`):** ~305 `import static T.m;` lines print `use <module>::T::m;`, whereas D-CONST places non-constant `static`s at module level (`<module>::m`) rather than inside `impl T`. Changing `use` vs. nesting statics inside a sub-module must stay aligned with `tests/Coverage.md` static-member rows.
 - **Wildcard nested-class imports:** `import picocli.CommandLine.Model.*;` stays commented out (`no package picocli.command_line.model in this run`) because `belowType()` returns `-1` for on-demand nested-class imports.
 - **Enum variant casing in `use` lines:** ~71 `use` lines still spell the final variant segment in raw Java casing (`use …::Overflow::SPAN;`) beside PascalCase enum declarations (`pub enum Overflow { Span }`).

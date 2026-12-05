@@ -1,13 +1,15 @@
+use crate::org::apache::commons::lang3::function::*;
+use java::lang::*;
 use java::util::function::IntToDoubleFunction;
 
 /// A functional interface like {@link IntToDoubleFunction} that declares a {@link Throwable}.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableIntToDoubleFunction<E: java::lang::Throwable> {
+pub trait FailableIntToDoubleFunction<E: Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_int_to_double_function::FailableIntToDoubleFunction {
+	fn nop<E: Throwable>() -> FailableIntToDoubleFunction {
 		return self.NOP;
 	}
 

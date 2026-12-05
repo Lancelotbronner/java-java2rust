@@ -19,16 +19,18 @@
  * GNU Lesser General Public License for more details.
  */
 
+use crate::com::github::javaparser::*;
+use java::lang::*;
 use java::io::IOException;
 
 pub struct StringProvider {
-	m_s_str: java::lang::String,
+	m_s_str: String,
 	m_n_pos: i32 = 0,
 	m_n_len: i32,
 }
 
 impl StringProvider {
-	pub fn new(s_str: &java::lang::String) -> crate::com::github::javaparser::string_provider::StringProvider {
+	pub fn new(s_str: &String) -> StringProvider {
 		let mut self_ = StringProvider {
 			m_s_str: null,
 			m_n_len: 0,
@@ -62,8 +64,8 @@ impl StringProvider {
 	}
 }
 
-impl crate::com::github::javaparser::provider::Provider for StringProvider {}
+impl Provider for StringProvider {}
 
 impl java::io::Closeable for StringProvider {}
 
-impl java::lang::AutoCloseable for StringProvider {}
+impl AutoCloseable for StringProvider {}

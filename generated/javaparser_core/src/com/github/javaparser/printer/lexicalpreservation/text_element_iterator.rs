@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
 use java::util::List;
 use java::util::ListIterator;
 
@@ -11,12 +12,12 @@ use java::util::ListIterator;
 /// iteration by maintaining the current index internally.
 /// @since 3.28.0
 pub struct TextElementIterator {
-	delegate: java::util::ListIterator,
+	delegate: ListIterator,
 	current_index: i32,
 }
 
 impl TextElementIterator {
-	pub fn new(elements: &java::util::List, from_index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator {
+	pub fn new(elements: &List, from_index: i32) -> TextElementIterator {
 		let mut self_ = TextElementIterator {
 			delegate: null,
 			current_index: 0,
@@ -47,7 +48,7 @@ impl TextElementIterator {
 		return self.delegate.hasNext();
 	}
 
-	pub fn next(&mut self) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
+	pub fn next(&mut self) -> TextElement {
 		let result: TextElement = self.delegate.next();
 		// After next(), previousIndex() points to the element we just read
 		self.current_index = self.delegate.previousIndex();
@@ -58,7 +59,7 @@ impl TextElementIterator {
 		return self.delegate.hasPrevious();
 	}
 
-	pub fn previous(&mut self) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
+	pub fn previous(&mut self) -> TextElement {
 		let result: TextElement = self.delegate.previous();
 		// After previous(), nextIndex() points to the element we just read
 		self.current_index = self.delegate.nextIndex();
@@ -79,18 +80,18 @@ impl TextElementIterator {
 		self.current_index = -1;
 	}
 
-	pub fn set(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
+	pub fn set(&self, element: &TextElement) {
 		self.delegate.set(element);
 	// Current index doesn't change when replacing an element
 	}
 
-	pub fn add(&mut self, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
+	pub fn add(&mut self, element: &TextElement) {
 		self.delegate.add(element);
 		// After add(), the added element becomes the current element
 		self.current_index = self.delegate.previousIndex();
 	}
 }
 
-impl java::util::ListIterator for TextElementIterator {}
+impl ListIterator for TextElementIterator {}
 
 impl java::util::Iterator for TextElementIterator {}

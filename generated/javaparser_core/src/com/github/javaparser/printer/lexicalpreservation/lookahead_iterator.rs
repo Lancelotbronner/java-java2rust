@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
 use java::util::NoSuchElementException;
 
 pub trait LookaheadIterator<E> {

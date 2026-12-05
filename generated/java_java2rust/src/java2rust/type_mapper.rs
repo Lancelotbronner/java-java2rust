@@ -1,3 +1,6 @@
+use crate::java2rust::*;
+use java::lang::*;
+use javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
 use javaparser_core::com::github::javaparser::ast::r#type::r#type::Type;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
@@ -5,23 +8,32 @@ use javaparser_core::com::github::javaparser::resolution::types::resolved_refere
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 // use org::jspecify::annotations::Nullable;  // no such package in this run
-use java::util::function::Supplier;
 
 #[derive(Debug, Hash, Eq, PartialEq)]
 pub struct TypeMapper {
-	registry: crate::java2rust::name_registry::NameRegistry,
-	diagnostics: crate::java2rust::diagnostics::Diagnostics,
+	registry: NameRegistry,
+	diagnostics: Diagnostics,
 }
 
 impl TypeMapper {
-	pub fn describe(&self, r#type: &javaparser_core::com::github::javaparser::ast::r#type::r#type::Type) -> java::lang::String {
+	pub fn describe(&self, r#type: &Type) -> String {
 		if r#type.is_void_type() {
 			return "()";
 		}
+		let module: RustPackage = RustData::unit_module(r#type)?;
 		let r0 = 'try0: {
 			let ty: ResolvedType = r#type.resolve();
+			if ty != null && r#type.is_class_or_interface_type() && ty.is_reference_type() {
+				return self.type_name(&match ty.as_reference_type() {
+					Err(e) => break 'try0 Err(e),
+					Ok(s) => s,
+				}, &match r#type.as_class_or_interface_type() {
+					Err(e) => break 'try0 Err(e),
+					Ok(s) => s,
+				}, module);
+			}
 			if ty != null {
-				return self.describe(ty);
+				return self.describe(ty, module);
 			}
 			break 'try0 Ok(());
 		};
@@ -36,7 +48,11 @@ impl TypeMapper {
 		return "/* Java */ %s".formatted(r#type);
 	}
 
-	pub fn describe(&self, ty: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> java::lang::String {
+	pub fn describe(&self, ty: &ResolvedType) -> String {
+		return self.describe(ty, null);
+	}
+
+	pub fn describe(&self, ty: &ResolvedType, module: &RustPackage) -> String {
 		if ty.is_primitive() {
 			match ty.as_primitive()? {
 				ResolvedPrimitiveType::Byte => "i8",
@@ -50,15 +66,10 @@ impl TypeMapper {
 			}
 		}
 		if ty.is_array() {
-			return "&[%s]".formatted(&self.describe(&ty.as_array_type()?.get_component_type()));
+			return "&[%s]".formatted(&self.describe(&ty.as_array_type()?.get_component_type(), module));
 		}
 		if ty.is_reference_type() {
-			let r#ref: ResolvedReferenceType = ty.as_reference_type()?;
-			let id: String = r#ref.get_id();
-			if java::lang::instance_of::<String>(self.registry.name_of(id)) {
-				return name;
-			}
-			return self.describe_via_id(id, &r#ref.describe());
+			return self.type_name(&ty.as_reference_type()?, module);
 		}
 		if ty.is_type_variable() {
 			return ty.as_type_variable()?.describe();
@@ -66,20 +77,37 @@ impl TypeMapper {
 		return Err(UnsupportedOperationException::new("Unknown ResolvedType " + ty));
 	}
 
-	/// /// D1: the name to write for a resolvable reference type — its bare simple
-	/// /// name (`java.util.Optional` → `Optional`), which the file’s `import`/`use`
-	/// /// statements resolve. Types reached through resolution rather than source
-	/// /// syntax go through describeViaId, which prints the full `java` crate path for
-	/// /// JDK types. Type arguments are added by the caller.
-	pub fn type_name(&self, r#ref: &javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType) -> java::lang::String {
-		let qualified: String = r#ref.get_qualified_name();
-		return qualified.substring(qualified.lastIndexOf('.') + 1);
+	pub fn type_name(&self, r#ref: &ResolvedReferenceType) -> String {
+		return self.type_name(r#ref, null);
+	}
+
+	/// /// Uses a simple Rust name only when this source unit's package or imports make the Java type
+	/// /// visible; otherwise retains its registered or D-JDK path.
+	pub fn type_name(&self, r#ref: &ResolvedReferenceType, module: &RustPackage) -> String {
+		let declaration: ResolvedReferenceTypeDeclaration = r#ref.get_type_declaration().orElse(null);
+		let id: String = r#ref.get_id();
+		let qualified_name: String = r#ref.get_qualified_name();
+		let package_name: String = if declaration == null { TypeMapper::package_name(qualified_name) } else { declaration.get_package_name() };
+		let simple_name: String = if declaration == null { TypeMapper::simple_name(qualified_name) } else { declaration.get_name() };
+		return self.type_name(id, qualified_name, package_name, simple_name, module);
+	}
+
+	/// /// A type written without a scope is already visible under Java's package/import rules; a
+	/// /// scoped type is shortened only when this source unit's package or imports make it visible.
+	pub fn type_name(&self, r#ref: &ResolvedReferenceType, source: &ClassOrInterfaceType, module: &RustPackage) -> String {
+		let declaration: ResolvedReferenceTypeDeclaration = r#ref.get_type_declaration().orElse(null);
+		let package_name: String = if declaration == null { TypeMapper::package_name(&r#ref.get_qualified_name()) } else { declaration.get_package_name() };
+		let imported: bool = module != null && module.imports_type(&r#ref.get_id(), &r#ref.get_qualified_name(), package_name);
+		if source.get_scope().isEmpty() || imported {
+			return Java2Rust::escape_keyword(&source.get_name_as_string());
+		}
+		return self.type_name(r#ref, module);
 	}
 
 	/// /// D-T12-2: true when the target type of an anonymous class is an
 	/// /// interface with exactly one abstract (non-static) method — the
 	/// /// expression prints as a Rust closure.
-	pub fn is_sam(&self, r#type: &javaparser_core::com::github::javaparser::ast::r#type::r#type::Type) -> bool {
+	pub fn is_sam(&self, r#type: &Type) -> bool {
 		if r#type == null {
 			return false;
 		}
@@ -111,19 +139,23 @@ impl TypeMapper {
 	/// /// Returns true if a reference type should be printed with a leading `&`
 	/// /// in a method parameter. Primitives are passed by value; every reference type —
 	/// /// JDK classes included — is passed by reference.
-	pub fn needs_ref(&self, ty: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn needs_ref(&self, ty: &ResolvedType) -> bool {
 		return ty.is_reference_type();
 	}
 
-	pub fn describe(&self, ty: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> java::lang::String {
-		return self.describe_via_id(&ty.get_id(), &ty.get_name());
+	pub fn describe(&self, ty: &ResolvedReferenceTypeDeclaration) -> String {
+		return self.describe(ty, null);
 	}
 
-	fn describe_via_id(&self, id: &java::lang::String, insert: &java::lang::String) -> java::lang::String {
-		return self.describe_via_id(id, || insert);
+	pub fn describe(&self, ty: &ResolvedReferenceTypeDeclaration, module: &RustPackage) -> String {
+		let id: String = ty.get_id();
+		return self.type_name(id, &ty.get_qualified_name(), &ty.get_package_name(), &ty.get_name(), module);
 	}
 
-	fn describe_via_id(&self, id: &java::lang::String, insert: &java::util::function::Supplier) -> java::lang::String {
+	fn type_name(&self, id: &String, qualified_name: &String, package_name: &String, simple_name: &String, module: &RustPackage) -> String {
+		if module != null && module.imports_type(id, qualified_name, package_name) {
+			return Java2Rust::escape_keyword(simple_name);
+		}
 		if java::lang::instance_of::<String>(self.registry.name_of(id)) {
 			return name;
 		}
@@ -136,9 +168,19 @@ impl TypeMapper {
 		return "/* Java */ %s".formatted(&id.replace(".", "::"));
 	}
 
+	fn package_name(qualified_name: &String) -> String {
+		let last_dot: i32 = qualified_name.lastIndexOf('.');
+		return if last_dot < 0 { "" } else { qualified_name.substring(0, last_dot) };
+	}
+
+	fn simple_name(qualified_name: &String) -> String {
+		let last_dot: i32 = qualified_name.lastIndexOf('.');
+		return qualified_name.substring(last_dot + 1);
+	}
+
 	/// /// D-JDK: whether a binary name belongs to the JDK (the assumed `java` crate) rather than
 	/// /// to the sources being transpiled.
-	pub fn is_jdk(&self, id: &java::lang::String) -> bool {
+	pub fn is_jdk(&self, id: &String) -> bool {
 		return id.startsWith("java.") || id.startsWith("javax.");
 	}
 }

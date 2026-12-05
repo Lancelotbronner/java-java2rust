@@ -49,6 +49,13 @@ public final class RustImport {
 		type = transpiler.registry.item(typeId());
 	}
 
+	public boolean importsType(String id, String qualifiedName, String packageName) {
+		if (java.isStatic())
+			return false;
+		String name = java.getNameAsString();
+		return java.isAsterisk() ? name.equals(packageName) : name.equals(id) || name.equals(qualifiedName);
+	}
+
 	/// The package this import asks for, in the module spelling a run would have written it as
 	/// (cf. {@link RustPackage#id}), null when it asks for none: everything below the package is
 	/// a type — plus its member for a static import — while `import a.b.*;` names the package
@@ -95,7 +102,7 @@ public final class RustImport {
 			// The JDK crate is assumed and mirrors Java package names (D-JDK, cf.
 			// {@link TypeMapper.isJdk}); an import that asks for no package has nothing to root.
 			// Either way the line is the path the source wrote.
-			return "use %s;".formatted(path);
+			return "use %s%s;".formatted(path, java.isAsterisk() ? "::*" : "");
 		if (type != null) {
 			// The line ends where the type is printed: a run makes a module for every package
 			// directory *and* every `.java` file (cf. {@link JavaTranspiler.addSubItem}), and such a
@@ -120,15 +127,16 @@ public final class RustImport {
 			// branch above would have printed it. Comment the line out and let stderr say which
 			// package the run is missing.
 			diagnostics.error("no package %s in this run".formatted(packageId()), java);
-			return "// %s  // no such package in this run".formatted("use %s;".formatted(path));
+			return "// %s  // no such package in this run".formatted(
+				"use %s%s;".formatted(path, java.isAsterisk() ? "::*" : ""));
 		}
 		// Nothing of that name is registered, so fall back to the import’s own segments, D-PATH
 		// rooted at the package this run actually wrote — {@link RustPackage#path} inside its own
 		// crate, {@link RustPackage#absolute} from another one — so the module segments are the names
 		// on disk (`nodeTypes` -> `node_types`), not the Java spelling the import literal carries.
-		// An on-demand import of a package stops at that package.
+		// An on-demand import brings the names in the package into scope.
 		String rooted = crate == pkg.crate ? pkg.path.toString() : pkg.absolute.toString();
-		return java.isAsterisk() ? "use %s;".formatted(rooted) : "use %s::%s;".formatted(
+		return java.isAsterisk() ? "use %s::*;".formatted(rooted) : "use %s::%s;".formatted(
 			rooted,
 			tail());
 	}

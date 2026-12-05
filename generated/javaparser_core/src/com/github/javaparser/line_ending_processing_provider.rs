@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::line_separator::LineSeparator;
 use java::io::IOException;
 use java::util::HashMap;
@@ -6,11 +8,11 @@ use java::util::Optional;
 
 /// {@link Provider} un-escaping unicode escape sequences in the input sequence.
 pub struct LineEndingProcessingProvider {
-	_input: crate::com::github::javaparser::provider::Provider,
+	_input: Provider,
 	_data: &[u16],
 	_len: i32 = 0,
 	_pos: i32 = 0,
-	eol_counts: java::util::Map = HashMap::new(),
+	eol_counts: Map = HashMap::new(),
 }
 
 impl LineEndingProcessingProvider {
@@ -18,11 +20,11 @@ impl LineEndingProcessingProvider {
 
 	const DEFAULT_BUFFER_SIZE: i32 = 2048;
 
-	pub fn new(input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider {
+	pub fn new(input: &Provider) -> LineEndingProcessingProvider {
 		LineEndingProcessingProvider::new(crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider::DEFAULT_BUFFER_SIZE, input)
 	}
 
-	pub fn new(buffer_size: i32, input: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::line_ending_processing_provider::LineEndingProcessingProvider {
+	pub fn new(buffer_size: i32, input: &Provider) -> LineEndingProcessingProvider {
 		let mut self_ = LineEndingProcessingProvider {
 			_input: null,
 			_data: null,
@@ -47,7 +49,7 @@ impl LineEndingProcessingProvider {
 		return direct;
 	}
 
-	pub fn get_detected_line_ending(&self) -> crate::com::github::javaparser::utils::line_separator::LineSeparator {
+	pub fn get_detected_line_ending(&self) -> LineSeparator {
 		return LineSeparator::get_line_ending(&self.eol_counts.getOrDefault(crate::com::github::javaparser::utils::line_separator::LineSeparator::Cr, 0), &self.eol_counts.getOrDefault(crate::com::github::javaparser::utils::line_separator::LineSeparator::Lf, 0), &self.eol_counts.getOrDefault(crate::com::github::javaparser::utils::line_separator::LineSeparator::Crlf, 0));
 	}
 
@@ -107,8 +109,8 @@ impl LineEndingProcessingProvider {
 	}
 }
 
-impl crate::com::github::javaparser::provider::Provider for LineEndingProcessingProvider {}
+impl Provider for LineEndingProcessingProvider {}
 
 impl java::io::Closeable for LineEndingProcessingProvider {}
 
-impl java::lang::AutoCloseable for LineEndingProcessingProvider {}
+impl AutoCloseable for LineEndingProcessingProvider {}

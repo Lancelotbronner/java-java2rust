@@ -1,440 +1,442 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::expr::name::Name;
 use crate::com::github::javaparser::ast::expr::simple_name::SimpleName;
 use crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter;
 use crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator;
 
-pub trait UnderscoreKeywordValidator: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator {}
+pub trait UnderscoreKeywordValidator: VisitorValidator {}
 
 pub struct UnderscoreKeywordValidator {
-	base: crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator,
+	base: VisitorValidator,
 }
 
 impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for UnderscoreKeywordValidator {
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
-	fn visit(&self, n: &crate::com::github::javaparser::ast::expr::name::Name, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
-		crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
+	fn visit(&self, n: &Name, arg: &ProblemReporter) {
+		UnderscoreKeywordValidator::validate_identifier(n, &n.get_identifier(), arg);
 		self.base.visit(n, arg);
 	}
 }
 
-impl crate::com::github::javaparser::ast::validator::visitor_validator::VisitorValidator for UnderscoreKeywordValidator {
-	fn accept(&self, node: &crate::com::github::javaparser::ast::node::Node, problem_reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) { node.accept(self, problem_reporter) }
+impl VisitorValidator for UnderscoreKeywordValidator {
+	fn accept(&self, node: &Node, problem_reporter: &ProblemReporter) { node.accept(self, problem_reporter) }
 }
 
-impl crate::com::github::javaparser::ast::validator::language_level_validations::chunks::underscore_keyword_validator::UnderscoreKeywordValidator for UnderscoreKeywordValidator {
+impl UnderscoreKeywordValidator for UnderscoreKeywordValidator {
 
 }
 
 impl UnderscoreKeywordValidator {
-	fn validate_identifier(n: &crate::com::github::javaparser::ast::node::Node, id: &java::lang::String, arg: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+	fn validate_identifier(n: &Node, id: &String, arg: &ProblemReporter) {
 		if "_".equals(id) {
 			arg.report(n, "'_' is a reserved keyword.");
 		}

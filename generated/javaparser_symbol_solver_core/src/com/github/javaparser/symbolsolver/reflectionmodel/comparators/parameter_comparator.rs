@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::symbolsolver::reflectionmodel::comparators::*;
 use java::lang::reflect::Parameter;
 use java::util::Comparator;
 
@@ -5,7 +6,7 @@ use java::util::Comparator;
 pub struct ParameterComparator;
 
 impl ParameterComparator {
-	pub fn compare(&self, o1: &java::lang::reflect::Parameter, o2: &java::lang::reflect::Parameter) -> i32 {
+	pub fn compare(&self, o1: &Parameter, o2: &Parameter) -> i32 {
 		let compare_name: i32 = o1.getName().compareTo(&o2.getName());
 		if compare_name != 0 {
 			return compare_name;
@@ -18,4 +19,4 @@ impl ParameterComparator {
 	}
 }
 
-impl java::util::Comparator for ParameterComparator {}
+impl Comparator for ParameterComparator {}

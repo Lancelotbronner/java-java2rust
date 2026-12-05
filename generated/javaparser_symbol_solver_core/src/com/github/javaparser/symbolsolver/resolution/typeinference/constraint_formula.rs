@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::*;
+use java::lang::*;
 use java::util::Arrays;
 use java::util::LinkedList;
 use java::util::List;
@@ -11,28 +13,28 @@ impl ConstraintFormula {
 	/// i) A bound or bound set, which is to be incorporated with the "current" bound set. Initially, the current bound
 	/// set is empty.
 	/// ii) Further constraint formulas, which are to be reduced recursively.
-	pub fn reduce(&self, current_bound_set: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {}
+	pub fn reduce(&self, current_bound_set: &BoundSet) -> ReductionResult {}
 }
 
 pub struct ReductionResult {
-	bound_set: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet,
-	constraint_formulas: java::util::List,
+	bound_set: BoundSet,
+	constraint_formulas: List,
 }
 
 impl ReductionResult {
-	pub fn get_bound_set(&self) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet {
+	pub fn get_bound_set(&self) -> BoundSet {
 		return self.bound_set;
 	}
 
-	pub fn get_constraint_formulas(&self) -> java::util::List {
+	pub fn get_constraint_formulas(&self) -> List {
 		return self.constraint_formulas;
 	}
 
-	pub fn empty() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
+	pub fn empty() -> ReductionResult {
 		return ReductionResult::new();
 	}
 
-	pub fn with_constraint(&self, constraint_formula: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
+	pub fn with_constraint(&self, constraint_formula: &ConstraintFormula) -> ReductionResult {
 		let new_instance: ReductionResult = ReductionResult::new();
 		new_instance.boundSet = self.boundSet;
 		new_instance.constraintFormulas = LinkedList::new();
@@ -41,14 +43,14 @@ impl ReductionResult {
 		return new_instance;
 	}
 
-	pub fn with_bound(&self, bound: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
+	pub fn with_bound(&self, bound: &Bound) -> ReductionResult {
 		let new_instance: ReductionResult = ReductionResult::new();
 		new_instance.boundSet = self.boundSet.with_bound(bound);
 		new_instance.constraintFormulas = self.constraintFormulas;
 		return new_instance;
 	}
 
-	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
+	fn new() -> ReductionResult {
 		let mut self_ = ReductionResult {
 			bound_set: null,
 			constraint_formulas: null,
@@ -59,15 +61,15 @@ impl ReductionResult {
 		self_
 	}
 
-	pub fn true_result() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
-		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult::empty();
+	pub fn true_result() -> ReductionResult {
+		return ReductionResult::empty();
 	}
 
-	pub fn false_result() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
-		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult::empty().with_bound(&Bound::false_bound());
+	pub fn false_result() -> ReductionResult {
+		return ReductionResult::empty().with_bound(&Bound::false_bound());
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -87,36 +89,36 @@ impl ReductionResult {
 		return result;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "ReductionResult{" + "boundSet=" + self.bound_set + ", constraintFormulas=" + self.constraint_formulas + '}';
 	}
 
-	pub fn get_constraint(&self, index: i32) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula {
+	pub fn get_constraint(&self, index: i32) -> ConstraintFormula {
 		if self.constraint_formulas.size() <= index {
 			return Err(IllegalArgumentException::new("Constraint with index " + index + " is not available as there are " + self.constraint_formulas.size() + " constraints"));
 		}
 		return self.constraint_formulas.get(index);
 	}
 
-	pub fn one_constraint(constraint_formula: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
-		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult::empty().with_constraint(constraint_formula);
+	pub fn one_constraint(constraint_formula: &ConstraintFormula) -> ReductionResult {
+		return ReductionResult::empty().with_constraint(constraint_formula);
 	}
 
-	pub fn with_constraints(constraints: &[crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula]) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
-		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult::with_constraints(&Arrays::asList(constraints));
+	pub fn with_constraints(constraints: &[ConstraintFormula]) -> ReductionResult {
+		return ReductionResult::with_constraints(&Arrays::asList(constraints));
 	}
 
-	pub fn one_bound(bound: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
-		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult::empty().with_bound(bound);
+	pub fn one_bound(bound: &Bound) -> ReductionResult {
+		return ReductionResult::empty().with_bound(bound);
 	}
 
-	pub fn with_constraints(constraints: &java::util::List) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
+	pub fn with_constraints(constraints: &List) -> ReductionResult {
 		let reduction_result: ReductionResult = ReductionResult::new();
 		reduction_result.constraintFormulas.addAll(constraints);
 		return reduction_result;
 	}
 
-	pub fn bounds(bounds: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
+	pub fn bounds(bounds: &BoundSet) -> ReductionResult {
 		let reduction_result: ReductionResult = ReductionResult::new();
 		reduction_result.boundSet = bounds;
 		return reduction_result;

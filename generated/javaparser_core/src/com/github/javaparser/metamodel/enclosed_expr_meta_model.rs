@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr;
 use java::util::Optional;
@@ -9,12 +10,12 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct EnclosedExprMetaModel {
-	base: crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel,
-	inner_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: ExpressionMetaModel,
+	inner_property_meta_model: PropertyMetaModel,
 }
 
 impl EnclosedExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::enclosed_expr_meta_model::EnclosedExprMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> EnclosedExprMetaModel {
 		EnclosedExprMetaModel {
 			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<EnclosedExpr>(), "EnclosedExpr", "com.github.javaparser.ast.expr", false, false),
 			inner_property_meta_model: null,

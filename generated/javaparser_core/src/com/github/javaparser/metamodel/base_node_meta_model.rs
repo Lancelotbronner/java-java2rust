@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::metamodel::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::utils::Utils::decapitalize;
 use crate::com::github::javaparser::ast::all_fields_constructor::AllFieldsConstructor;
 use crate::com::github::javaparser::ast::node::Node;
@@ -11,19 +13,19 @@ use java::util::Optional;
 
 /// Meta-data about all classes in the AST. These are all Nodes, except NodeList.
 pub struct BaseNodeMetaModel {
-	super_node_meta_model: java::util::Optional,
-	declared_property_meta_models: java::util::List = ArrayList::new(),
-	derived_property_meta_models: java::util::List = ArrayList::new(),
-	constructor_parameters: java::util::List = ArrayList::new(),
-	r#type: java::lang::Class,
-	name: java::lang::String,
-	package_name: java::lang::String,
+	super_node_meta_model: Optional,
+	declared_property_meta_models: List = ArrayList::new(),
+	derived_property_meta_models: List = ArrayList::new(),
+	constructor_parameters: List = ArrayList::new(),
+	r#type: Class,
+	name: String,
+	package_name: String,
 	is_abstract: bool,
 	has_wildcard: bool,
 }
 
 impl BaseNodeMetaModel {
-	pub fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel {
+	pub fn new(super_node_meta_model: &Optional, r#type: &Class, name: &String, package_name: &String, is_abstract: bool, has_wildcard: bool) -> BaseNodeMetaModel {
 		let mut self_ = BaseNodeMetaModel {
 			super_node_meta_model: null,
 			r#type: null,
@@ -44,40 +46,40 @@ impl BaseNodeMetaModel {
 	}
 
 	/// @return is this the meta model for this node class?
-	pub fn is(&self, c: &java::lang::Class) -> bool {
+	pub fn is(&self, c: &Class) -> bool {
 		return self.r#type.equals(c);
 	}
 
 	/// @return package name + class name
-	pub fn get_qualified_class_name(&self) -> java::lang::String {
+	pub fn get_qualified_class_name(&self) -> String {
 		return self.package_name + "." + self.name;
 	}
 
 	/// @return the meta model for the node that this node extends. Note that this is to be used to find properties
 	/// defined in superclasses of a Node.
-	pub fn get_super_node_meta_model(&self) -> java::util::Optional {
+	pub fn get_super_node_meta_model(&self) -> Optional {
 		return self.super_node_meta_model;
 	}
 
 	/// @return a list of all properties declared directly in this node (not its parent nodes.) These are also available
 	/// as fields.
-	pub fn get_declared_property_meta_models(&self) -> java::util::List {
+	pub fn get_declared_property_meta_models(&self) -> List {
 		return self.declared_property_meta_models;
 	}
 
-	pub fn get_derived_property_meta_models(&self) -> java::util::List {
+	pub fn get_derived_property_meta_models(&self) -> List {
 		return self.derived_property_meta_models;
 	}
 
 	/// @return a list of all properties that describe the parameters to the all-fields (but not "range" and "comment")
 	/// constructor, in the order of appearance in the constructor parameter list.
-	pub fn get_constructor_parameters(&self) -> java::util::List {
+	pub fn get_constructor_parameters(&self) -> List {
 		return self.constructor_parameters;
 	}
 
 	/// @return a list of all properties in this node and its parents. Note that a new list is created every time this
 	/// method is called.
-	pub fn get_all_property_meta_models(&self) -> java::util::List {
+	pub fn get_all_property_meta_models(&self) -> List {
 		let all_property_meta_models: List = ArrayList::new(&self.get_declared_property_meta_models());
 		let mut walk_node: BaseNodeMetaModel = self;
 		while walk_node.get_super_node_meta_model().isPresent() {
@@ -87,7 +89,7 @@ impl BaseNodeMetaModel {
 		return all_property_meta_models;
 	}
 
-	pub fn is_instance_of_meta_model(&self, base_meta_model: &crate::com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel) -> bool {
+	pub fn is_instance_of_meta_model(&self, base_meta_model: &BaseNodeMetaModel) -> bool {
 		if self == base_meta_model {
 			return true;
 		}
@@ -98,12 +100,12 @@ impl BaseNodeMetaModel {
 	}
 
 	/// @return the class for this AST node type.
-	pub fn get_type(&self) -> java::lang::Class {
+	pub fn get_type(&self) -> Class {
 		return self.r#type;
 	}
 
 	/// @return the package containing this AST node class.
-	pub fn get_package_name(&self) -> java::lang::String {
+	pub fn get_package_name(&self) -> String {
 		return self.package_name;
 	}
 
@@ -122,7 +124,7 @@ impl BaseNodeMetaModel {
 		return !self.super_node_meta_model.isPresent();
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -140,12 +142,12 @@ impl BaseNodeMetaModel {
 		return self.r#type.hashCode();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.name;
 	}
 
 	/// @return the type name, with generics.
-	pub fn get_type_name_generified(&self) -> java::lang::String {
+	pub fn get_type_name_generified(&self) -> String {
 		if self.has_wildcard {
 			return self.get_type_name() + "<?>";
 		}
@@ -153,19 +155,19 @@ impl BaseNodeMetaModel {
 	}
 
 	/// @return the raw type name, so nothing but the name.
-	pub fn get_type_name(&self) -> java::lang::String {
+	pub fn get_type_name(&self) -> String {
 		return self.r#type.getSimpleName();
 	}
 
 	/// The name of the field in JavaParserMetaModel for this node meta model.
-	pub fn get_meta_model_field_name(&self) -> java::lang::String {
+	pub fn get_meta_model_field_name(&self) -> String {
 		return crate::com::github::javaparser::utils::utils::Utils::decapitalize(&self.getClass().getSimpleName());
 	}
 
 	/// Creates a new node of this type.
 	/// @param parameters a map of propertyName -&gt; value.
 	/// This should at least contain a pair for every required property for this node.
-	pub fn construct(&self, parameters: &java::util::Map) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn construct(&self, parameters: &Map) -> Node {
 		for constructor in self.get_type().getConstructors() {
 			if constructor.getAnnotation(java::lang::class_of::<AllFieldsConstructor>()) != null {
 				let r0 = 'try0: {

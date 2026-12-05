@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::symbolsolver::cache::*;
 use javaparser_core::com::github::javaparser::resolution::cache::cache::Cache;
 use javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats;
 use java::util::Objects;
@@ -15,7 +16,7 @@ impl<K, V> GuavaCache {
 		self.guava_cache.put(key, value);
 	}
 
-	pub fn get(&self, key: K) -> java::util::Optional {
+	pub fn get(&self, key: K) -> Optional {
 		return Optional::of_nullable(&self.guava_cache.get_if_present(key));
 	}
 
@@ -39,10 +40,10 @@ impl<K, V> GuavaCache {
 		return self.size() == 0;
 	}
 
-	pub fn stats(&self) -> javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats {
+	pub fn stats(&self) -> CacheStats {
 		let stats: com.google.common.cache.CacheStats = self.guava_cache.stats();
 		return DefaultCacheStats::new(&stats.hit_count(), &stats.miss_count(), &stats.load_success_count(), &stats.load_exception_count(), &stats.total_load_time(), &stats.eviction_count());
 	}
 }
 
-impl<K, V> crate::com::github::javaparser::resolution::cache::cache::Cache for GuavaCache<K, V> {}
+impl<K, V> Cache for GuavaCache<K, V> {}

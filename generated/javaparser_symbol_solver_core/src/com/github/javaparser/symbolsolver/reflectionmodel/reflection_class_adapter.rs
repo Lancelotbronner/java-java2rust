@@ -1,6 +1,8 @@
+use crate::com::github::javaparser::symbolsolver::reflectionmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
-use javaparser_core::com::github::javaparser::resolution::declarations;
+use javaparser_core::com::github::javaparser::resolution::declarations::*;
 use javaparser_core::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic;
 use javaparser_core::com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder;
 use javaparser_core::com::github::javaparser::resolution::model::typesystem::null_type::NullType;
@@ -11,18 +13,18 @@ use java::lang::annotation::Annotation;
 use java::lang::reflect::Field;
 use java::lang::reflect::ParameterizedType;
 use java::lang::reflect::TypeVariable;
-use java::util;
+use java::util::*;
 use java::util::stream::Collectors;
 
 /// @author Federico Tomassetti
 struct ReflectionClassAdapter {
-	clazz: java::lang::Class,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	type_declaration: javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration,
+	clazz: Class,
+	type_solver: TypeSolver,
+	type_declaration: ResolvedReferenceTypeDeclaration,
 }
 
 impl ReflectionClassAdapter {
-	pub fn new(clazz: &java::lang::Class, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, type_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_class_adapter::ReflectionClassAdapter {
+	pub fn new(clazz: &Class, type_solver: &TypeSolver, type_declaration: &ResolvedReferenceTypeDeclaration) -> ReflectionClassAdapter {
 		let mut self_ = ReflectionClassAdapter {
 			clazz: null,
 			type_solver: null,
@@ -35,12 +37,12 @@ impl ReflectionClassAdapter {
 		self_
 	}
 
-	pub fn get_super_class(&self) -> java::util::Optional {
+	pub fn get_super_class(&self) -> Optional {
 		if self.clazz.getGenericSuperclass() == null {
 			// There isn't a super class (e.g. when this refers to java.lang.Object)
 			return Optional::empty();
 		}
-		let super_type: Type = self.clazz.getGenericSuperclass();
+		let super_type: java::lang::reflect::Type = self.clazz.getGenericSuperclass();
 		if java::lang::instance_of::<ParameterizedType>(super_type) {
 			let parameterized_type: ParameterizedType = super_type as ParameterizedType;
 			let type_parameters: List = Arrays::stream(&parameterized_type.getActualTypeArguments()).map(|t| ReflectionFactory::type_usage_for(t, self.type_solver)?).collect(&Collectors::toList());
@@ -49,7 +51,7 @@ impl ReflectionClassAdapter {
 		return Optional::of(ReferenceTypeImpl::new(ReflectionClassDeclaration::new(&self.clazz.getSuperclass(), self.type_solver)));
 	}
 
-	pub fn get_interfaces(&self) -> java::util::List {
+	pub fn get_interfaces(&self) -> List {
 		let interfaces: List = ArrayList::new();
 		for super_interface in self.clazz.getGenericInterfaces() {
 			if java::lang::instance_of::<ParameterizedType>(super_interface) {
@@ -63,7 +65,7 @@ impl ReflectionClassAdapter {
 		return interfaces;
 	}
 
-	pub fn get_ancestors(&self) -> java::util::List {
+	pub fn get_ancestors(&self) -> List {
 		let ancestors: List = LinkedList::new();
 		if (self.type_declaration.is_class() || self.type_declaration.is_record()) && !java::lang::class_of::<Object>().getCanonicalName().equals(&self.clazz.getCanonicalName()) {
 			if self.get_super_class()?.isPresent() {
@@ -79,7 +81,7 @@ impl ReflectionClassAdapter {
 		return ancestors;
 	}
 
-	pub fn get_field(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
+	pub fn get_field(&self, name: &String) -> ResolvedFieldDeclaration {
 		for field in self.clazz.getDeclaredFields() {
 			if field.getName().equals(name) {
 				return ReflectionFieldDeclaration::new(field, self.type_solver);
@@ -97,7 +99,7 @@ impl ReflectionClassAdapter {
 		return Err(UnsolvedSymbolException::new(name, "Field in " + self));
 	}
 
-	pub fn has_field(&self, name: &java::lang::String) -> bool {
+	pub fn has_field(&self, name: &String) -> bool {
 		// First consider fields declared on this class
 		for field in self.clazz.getDeclaredFields() {
 			if field.getName().equals(name) {
@@ -113,7 +115,7 @@ impl ReflectionClassAdapter {
 		return false;
 	}
 
-	pub fn get_all_fields(&self) -> java::util::List {
+	pub fn get_all_fields(&self) -> List {
 		let fields: ArrayList = ArrayList::new();
 		// First consider fields declared on this class
 		for field in self.clazz.getDeclaredFields() {
@@ -128,11 +130,11 @@ impl ReflectionClassAdapter {
 		return fields;
 	}
 
-	pub fn get_declared_methods(&self) -> java::util::Set {
+	pub fn get_declared_methods(&self) -> Set {
 		return Arrays::stream(&self.clazz.getDeclaredMethods()).filter(|m| !m.isSynthetic() && !m.isBridge()).map(|m| ReflectionMethodDeclaration::new(m, self.type_solver)).collect(&Collectors::toSet());
 	}
 
-	pub fn get_type_parameters(&self) -> java::util::List {
+	pub fn get_type_parameters(&self) -> List {
 		let params: List = ArrayList::new();
 		for tv in self.clazz.getTypeParameters() {
 			params.add(ReflectionTypeParameter::new(tv, true, self.type_solver));
@@ -140,7 +142,7 @@ impl ReflectionClassAdapter {
 		return params;
 	}
 
-	pub fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, r#type: &ResolvedType) -> bool {
 		if java::lang::instance_of::<NullType>(r#type) {
 			return true;
 		}
@@ -165,7 +167,7 @@ impl ReflectionClassAdapter {
 		return false;
 	}
 
-	pub fn has_directly_annotation(&self, canonical_name: &java::lang::String) -> bool {
+	pub fn has_directly_annotation(&self, canonical_name: &String) -> bool {
 		for a in self.clazz.getDeclaredAnnotations() {
 			if a.annotationType().getCanonicalName().equals(canonical_name) {
 				return true;
@@ -178,11 +180,11 @@ impl ReflectionClassAdapter {
 		return FunctionalInterfaceLogic::get_functional_method(self.type_declaration).isPresent();
 	}
 
-	pub fn get_constructors(&self) -> java::util::List {
+	pub fn get_constructors(&self) -> List {
 		return Arrays::stream(&self.clazz.getDeclaredConstructors()).filter(|m| !m.isSynthetic()).map(|m| ReflectionConstructorDeclaration::new(m, self.type_solver)).collect(&Collectors::toList());
 	}
 
-	pub fn container_type(&self) -> java::util::Optional {
+	pub fn container_type(&self) -> Optional {
 		let declaring_class: Class = self.clazz.getDeclaringClass();
 		return if declaring_class == null { Optional::empty() } else { Optional::of(&ReflectionFactory::type_declaration_for(declaring_class, self.type_solver)?) };
 	}

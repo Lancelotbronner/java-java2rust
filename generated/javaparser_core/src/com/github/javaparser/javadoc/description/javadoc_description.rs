@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::javadoc::description::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::pair::Pair;
 use java::util::LinkedList;
 use java::util::List;
@@ -5,15 +7,15 @@ use java::util::List;
 /// A javadoc text, potentially containing inline tags.
 /// For example <code>This class is totally unrelated to {@link com.github.javaparser.Range}</code>
 pub struct JavadocDescription {
-	elements: java::util::List,
+	elements: List,
 }
 
 impl JavadocDescription {
-	pub fn parse_text(text: &java::lang::String) -> crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
+	pub fn parse_text(text: &String) -> JavadocDescription {
 		let instance: JavadocDescription = JavadocDescription::new();
 		let mut index: i32 = 0;
 		let mut next_inline_tag_pos: Pair<Integer, Integer>;
-		while (next_inline_tag_pos = crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription::index_of_next_inline_tag(text, index)) != null {
+		while (next_inline_tag_pos = JavadocDescription::index_of_next_inline_tag(text, index)) != null {
 			if next_inline_tag_pos.a != index {
 				instance.add_element(JavadocSnippet::new(&text.substring(index, next_inline_tag_pos.a)));
 			}
@@ -26,7 +28,7 @@ impl JavadocDescription {
 		return instance;
 	}
 
-	fn index_of_next_inline_tag(text: &java::lang::String, start: i32) -> crate::com::github::javaparser::utils::pair::Pair {
+	fn index_of_next_inline_tag(text: &String, start: i32) -> Pair {
 		let index: i32 = text.indexOf("{@", start);
 		if index == -1 {
 			unimplemented!();
@@ -39,7 +41,7 @@ impl JavadocDescription {
 		return Pair::new(index, close_index);
 	}
 
-	pub fn new() -> crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
+	pub fn new() -> JavadocDescription {
 		let mut self_ = JavadocDescription {
 			elements: null,
 		};
@@ -48,22 +50,22 @@ impl JavadocDescription {
 		self_
 	}
 
-	pub fn new(elements: &java::util::List) -> crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
+	pub fn new(elements: &List) -> JavadocDescription {
 		let mut self_ = JavadocDescription::new();
 
 		self_.elements.addAll(elements);
 		self_
 	}
 
-	pub fn add_element(&self, element: &crate::com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement) -> bool {
+	pub fn add_element(&self, element: &JavadocDescriptionElement) -> bool {
 		return self.elements.add(element);
 	}
 
-	pub fn get_elements(&self) -> java::util::List {
+	pub fn get_elements(&self) -> List {
 		return self.elements;
 	}
 
-	pub fn to_text(&self) -> java::lang::String {
+	pub fn to_text(&self) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		self.elements.forEach(|e| sb.append(&e.to_text()));
 		return sb.toString();
@@ -73,7 +75,7 @@ impl JavadocDescription {
 		return self.to_text().isEmpty();
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -88,7 +90,7 @@ impl JavadocDescription {
 		return self.elements.hashCode();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "JavadocDescription{" + "elements=" + self.elements + '}';
 	}
 }

@@ -1,9 +1,12 @@
+use crate::com::github::javaparser::resolution::types::*;
+use java::lang::*;
+
 pub struct ResolvedLambdaConstraintType {
-	bound: crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	bound: ResolvedType,
 }
 
 impl ResolvedLambdaConstraintType {
-	fn new(bound: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_lambda_constraint_type::ResolvedLambdaConstraintType {
+	fn new(bound: &ResolvedType) -> ResolvedLambdaConstraintType {
 		let mut self_ = ResolvedLambdaConstraintType {
 			bound: null,
 		};
@@ -12,11 +15,11 @@ impl ResolvedLambdaConstraintType {
 		self_
 	}
 
-	pub fn describe(&self) -> java::lang::String {
+	pub fn describe(&self) -> String {
 		return "? super " + self.bound.describe();
 	}
 
-	pub fn get_bound(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_bound(&self) -> ResolvedType {
 		return self.bound;
 	}
 
@@ -24,21 +27,21 @@ impl ResolvedLambdaConstraintType {
 		return true;
 	}
 
-	pub fn as_constraint_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_lambda_constraint_type::ResolvedLambdaConstraintType {
+	pub fn as_constraint_type(&self) -> ResolvedLambdaConstraintType {
 		return self;
 	}
 
-	pub fn bound(bound: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_lambda_constraint_type::ResolvedLambdaConstraintType {
+	pub fn bound(bound: &ResolvedType) -> ResolvedLambdaConstraintType {
 		return ResolvedLambdaConstraintType::new(bound);
 	}
 
-	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &ResolvedType) -> bool {
 		return self.bound.is_assignable_by(other);
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "LambdaConstraintType{" + "bound=" + self.bound + '}';
 	}
 }
 
-impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for ResolvedLambdaConstraintType {}
+impl ResolvedType for ResolvedLambdaConstraintType {}

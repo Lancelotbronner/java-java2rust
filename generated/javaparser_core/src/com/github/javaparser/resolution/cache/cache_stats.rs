@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::resolution::cache::*;
+
 pub trait CacheStats {
 	/// Returns the number of times lookup methods have returned either a cached or
 	/// uncached value. This is defined as {@code hitCount + missCount}.
@@ -84,12 +86,12 @@ pub trait CacheStats {
 	/// Returns a new {@code ICacheStats} representing the difference between this {@code ICacheStats}
 	/// and {@code other}. Negative values, which aren't supported by {@code ICacheStats} will be
 	/// rounded up to zero.
-	fn minus(&self, other: &crate::com::github::javaparser::resolution::cache::cache_stats::CacheStats) -> crate::com::github::javaparser::resolution::cache::cache_stats::CacheStats;
+	fn minus(&self, other: &CacheStats) -> CacheStats;
 
 	/// Returns a new {@code ICacheStats} representing the sum of this {@code ICacheStats} and {@code
 	/// other}.
 	/// <p><b>Note:</b> the values of the metrics are undefined in case of overflow (though it is
 	/// guaranteed not to throw an exception). If you require specific handling, we recommend
 	/// implementing your own stats collector.
-	fn plus(&self, other: &crate::com::github::javaparser::resolution::cache::cache_stats::CacheStats) -> crate::com::github::javaparser::resolution::cache::cache_stats::CacheStats;
+	fn plus(&self, other: &CacheStats) -> CacheStats;
 }

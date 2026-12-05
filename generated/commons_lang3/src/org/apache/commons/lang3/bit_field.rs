@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+
 /// Supports operations on bit-mapped fields. Instances of this class can be
 /// used to store a flag or data within an {@code int}, {@code short} or
 /// {@code byte}.
@@ -44,7 +46,7 @@ pub struct BitField {
 }
 
 impl BitField {
-	pub fn new(mask: i32) -> crate::org::apache::commons::lang3::bit_field::BitField {
+	pub fn new(mask: i32) -> BitField {
 		let mut self_ = BitField {
 			mask: 0,
 			shift_count: 0,

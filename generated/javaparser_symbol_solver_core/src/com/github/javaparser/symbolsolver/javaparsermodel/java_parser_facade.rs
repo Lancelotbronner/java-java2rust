@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demandParentNode;
 use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::solved;
 use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::unsolved;
@@ -5,14 +7,14 @@ use javaparser_core::com::github::javaparser::ast::compilation_unit::Compilation
 use javaparser_core::com::github::javaparser::ast::data_key::DataKey;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::node_list::NodeList;
-use javaparser_core::com::github::javaparser::ast::body;
-use javaparser_core::com::github::javaparser::ast::expr;
+use javaparser_core::com::github::javaparser::ast::body::*;
+use javaparser_core::com::github::javaparser::ast::expr::*;
 use javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
 use javaparser_core::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt;
 use javaparser_core::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt;
 use javaparser_core::com::github::javaparser::ast::r#type::r#type::Type;
-use javaparser_core::com::github::javaparser::resolution;
-use javaparser_core::com::github::javaparser::resolution::declarations;
+use javaparser_core::com::github::javaparser::resolution::*;
+use javaparser_core::com::github::javaparser::resolution::declarations::*;
 use javaparser_core::com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic;
 use javaparser_core::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic;
 use javaparser_core::com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder;
@@ -27,17 +29,17 @@ use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations:
 use crate::com::github::javaparser::symbolsolver::resolution::symbol_solver::SymbolSolver;
 use crate::com::github::javaparser::symbolsolver::resolution::typesolvers::reflection_type_solver::ReflectionTypeSolver;
 use javaparser_core::com::github::javaparser::utils::log::Log;
-use java::util;
+use java::util::*;
 use java::util::stream::Collectors;
 
 /// Class to be used by final users to solve symbols for JavaParser ASTs.
 /// @author Federico Tomassetti
 pub struct JavaParserFacade {
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	type_extractor: crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extractor::TypeExtractor,
-	symbol_solver: javaparser_core::com::github::javaparser::resolution::solver::Solver,
-	symbol_resolver: javaparser_core::com::github::javaparser::resolution::symbol_resolver::SymbolResolver,
-	failure_handler: crate::com::github::javaparser::symbolsolver::javaparsermodel::failure_handler::FailureHandler,
+	type_solver: TypeSolver,
+	type_extractor: TypeExtractor,
+	symbol_solver: Solver,
+	symbol_resolver: SymbolResolver,
+	failure_handler: FailureHandler,
 }
 
 impl JavaParserFacade {
@@ -49,7 +51,7 @@ impl JavaParserFacade {
 	/// <br>
 	/// @see <a href="https://github.com/javaparser/javaparser/issues/2668">https://github.com/javaparser/javaparser/issues/2668</a>
 	/// @see <a href="https://github.com/javaparser/javaparser/issues/2671">https://github.com/javaparser/javaparser/issues/2671</a>
-	pub fn get(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade {
+	pub fn get(type_solver: &TypeSolver) -> JavaParserFacade {
 		return crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::instances.computeIfAbsent(&type_solver.get_root(), JavaParserFacade::new);
 	}
 
@@ -58,7 +60,7 @@ impl JavaParserFacade {
 		crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::instances.clear();
 	}
 
-	fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade {
+	fn new(type_solver: &TypeSolver) -> JavaParserFacade {
 		let mut self_ = JavaParserFacade {
 			type_solver: null,
 			type_extractor: null,
@@ -76,47 +78,47 @@ impl JavaParserFacade {
 	}
 
 	// End of static class
-	pub fn get_type_solver(&self) -> javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver {
+	pub fn get_type_solver(&self) -> TypeSolver {
 		return self.type_solver;
 	}
 
-	pub fn get_symbol_solver(&self) -> javaparser_core::com::github::javaparser::resolution::solver::Solver {
+	pub fn get_symbol_solver(&self) -> Solver {
 		return self.symbol_solver;
 	}
 
-	pub fn solve(&self, name_expr: &javaparser_core::com::github::javaparser::ast::expr::name_expr::NameExpr) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, name_expr: &NameExpr) -> SymbolReference {
 		return self.symbol_solver.solve_symbol(&name_expr.get_name().get_id(), name_expr);
 	}
 
-	pub fn solve(&self, name_expr: &javaparser_core::com::github::javaparser::ast::expr::simple_name::SimpleName) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, name_expr: &SimpleName) -> SymbolReference {
 		return self.symbol_solver.solve_symbol(&name_expr.get_id(), name_expr);
 	}
 
-	pub fn solve(&self, expr: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, expr: &Expression) -> SymbolReference {
 		return expr.to_name_expr().map(self::solve).orElseThrow(|| IllegalArgumentException::new(&expr.getClass().getCanonicalName()));
 	}
 
-	pub fn solve(&self, method_call_expr: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, method_call_expr: &MethodCallExpr) -> SymbolReference {
 		return self.solve(method_call_expr, true);
 	}
 
-	pub fn solve(&self, method_reference_expr: &javaparser_core::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, method_reference_expr: &MethodReferenceExpr) -> SymbolReference {
 		return self.solve(method_reference_expr, true);
 	}
 
-	pub fn solve(&self, object_creation_expr: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, object_creation_expr: &ObjectCreationExpr) -> SymbolReference {
 		return self.solve(object_creation_expr, true);
 	}
 
-	pub fn solve(&self, explicit_constructor_invocation_stmt: &javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, explicit_constructor_invocation_stmt: &ExplicitConstructorInvocationStmt) -> SymbolReference {
 		return self.solve(explicit_constructor_invocation_stmt, true);
 	}
 
-	pub fn solve(&self, explicit_constructor_invocation_stmt: &javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, explicit_constructor_invocation_stmt: &ExplicitConstructorInvocationStmt, solve_lambdas: bool) -> SymbolReference {
 		// Constructor invocation must exist within a class (not interface).
 		let opt_ancestor_class_or_interface_node: Optional = explicit_constructor_invocation_stmt.find_ancestor(java::lang::class_of::<ClassOrInterfaceDeclaration>());
 		if !opt_ancestor_class_or_interface_node.isPresent() {
-			return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::unsolved();
+			return SymbolReference::unsolved();
 		}
 		let class_or_interface_node: ClassOrInterfaceDeclaration = opt_ancestor_class_or_interface_node.get();
 		let resolved_class_node: ResolvedReferenceTypeDeclaration = class_or_interface_node.resolve();
@@ -135,7 +137,7 @@ impl JavaParserFacade {
 			}
 		}
 		if type_decl == null {
-			return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::unsolved();
+			return SymbolReference::unsolved();
 		}
 		// Solve each of the arguments being passed into this constructor invocation.
 		let argument_types: List = LinkedList::new();
@@ -149,7 +151,7 @@ impl JavaParserFacade {
 		return res;
 	}
 
-	pub fn solve(&self, node: &javaparser_core::com::github::javaparser::ast::expr::this_expr::ThisExpr) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, node: &ThisExpr) -> SymbolReference {
 		// If 'this' is prefixed by a class eg. MyClass.this
 		if node.get_type_name().isPresent() {
 			// Get the class name
@@ -157,22 +159,22 @@ impl JavaParserFacade {
 			// Attempt to resolve using a typeSolver
 			let clazz: SymbolReference<ResolvedReferenceTypeDeclaration> = self.type_solver.try_to_solve_type(class_name);
 			if clazz.is_solved() {
-				return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::solved(&clazz.get_corresponding_declaration());
+				return SymbolReference::solved(&clazz.get_corresponding_declaration());
 			}
 			// Attempt to resolve locally in Compilation unit
 			let cu: Optional = node.find_ancestor(java::lang::class_of::<CompilationUnit>());
 			if cu.isPresent() {
 				let class_by_name: Optional = cu.get().get_class_by_name(class_name);
 				if class_by_name.isPresent() {
-					return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::solved(&self.get_type_declaration(&class_by_name.get()));
+					return SymbolReference::solved(&self.get_type_declaration(&class_by_name.get()));
 				}
 			}
 		}
-		return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::solved(&self.get_type_declaration(&self.find_containing_type_decl_or_object_creation_expr(node)));
+		return SymbolReference::solved(&self.get_type_declaration(&self.find_containing_type_decl_or_object_creation_expr(node)));
 	}
 
 	/// Given a constructor call find out to which constructor declaration it corresponds.
-	pub fn solve(&self, object_creation_expr: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, object_creation_expr: &ObjectCreationExpr, solve_lambdas: bool) -> SymbolReference {
 		let argument_types: List = LinkedList::new();
 		let placeholders: List = LinkedList::new();
 		self.solve_arguments(object_creation_expr, &object_creation_expr.get_arguments(), solve_lambdas, argument_types, placeholders)?;
@@ -186,7 +188,7 @@ impl JavaParserFacade {
 			}
 		}
 		if type_decl == null {
-			return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::unsolved();
+			return SymbolReference::unsolved();
 		}
 		let res: SymbolReference<ResolvedConstructorDeclaration> = ConstructorResolutionLogic::find_most_applicable(&type_decl.get_constructors(), argument_types, self.type_solver)?;
 		for placeholder in placeholders {
@@ -195,7 +197,7 @@ impl JavaParserFacade {
 		return res;
 	}
 
-	fn solve_arguments(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, args: &javaparser_core::com::github::javaparser::ast::node_list::NodeList, solve_lambdas: bool, argument_types: &java::util::List, placeholders: &java::util::List) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	fn solve_arguments(&self, node: &Node, args: &NodeList, solve_lambdas: bool, argument_types: &List, placeholders: &List) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		let mut i: i32 = 0;
 		for parameter_value in args {
 			while java::lang::instance_of::<EnclosedExpr>(parameter_value) {
@@ -243,7 +245,7 @@ impl JavaParserFacade {
 	}
 
 	/// Given a method call find out to which method declaration it corresponds.
-	pub fn solve(&self, method_call_expr: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, method_call_expr: &MethodCallExpr, solve_lambdas: bool) -> SymbolReference {
 		let argument_types: List = LinkedList::new();
 		let placeholders: List = LinkedList::new();
 		self.solve_arguments(method_call_expr, &method_call_expr.get_arguments(), solve_lambdas, argument_types, placeholders)?;
@@ -255,23 +257,23 @@ impl JavaParserFacade {
 	}
 
 	/// Given a method reference find out to which method declaration it corresponds.
-	pub fn solve(&self, method_reference_expr: &javaparser_core::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, method_reference_expr: &MethodReferenceExpr, solve_lambdas: bool) -> SymbolReference {
 		// pass empty argument list to be populated
 		let argument_types: List = LinkedList::new();
 		return JavaParserFactory::get_context(method_reference_expr, self.type_solver)?.solve_method(&method_reference_expr.get_identifier(), argument_types, false);
 	}
 
-	pub fn solve(&self, annotation_expr: &javaparser_core::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, annotation_expr: &AnnotationExpr) -> SymbolReference {
 		let context: Context = JavaParserFactory::get_context(annotation_expr, self.type_solver)?;
 		let type_declaration_symbol_reference: SymbolReference<ResolvedTypeDeclaration> = context.solve_type(&annotation_expr.get_name_as_string());
 		if type_declaration_symbol_reference.is_solved() {
 			let annotation_declaration: ResolvedAnnotationDeclaration = type_declaration_symbol_reference.get_corresponding_declaration() as ResolvedAnnotationDeclaration;
-			return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::solved(annotation_declaration);
+			return SymbolReference::solved(annotation_declaration);
 		}
-		return javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::unsolved();
+		return SymbolReference::unsolved();
 	}
 
-	pub fn solve(&self, field_access_expr: &javaparser_core::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve(&self, field_access_expr: &FieldAccessExpr) -> SymbolReference {
 		return (JavaParserFactory::get_context(field_access_expr, self.type_solver)? as FieldAccessContext).solve_field(&field_access_expr.get_name().get_id())?;
 	}
 
@@ -299,7 +301,7 @@ impl JavaParserFacade {
 	/// <p>
 	/// To accommodate this usage and avoid confusion this method return
 	/// the type itself when used on the name of type.
-	pub fn get_type(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type(&self, node: &Node) -> ResolvedType {
 		let r0 = 'try0: {
 			return match self.get_type(node, true) {
 				Err(e) => break 'try0 Err(e),
@@ -335,7 +337,7 @@ impl JavaParserFacade {
 	     * of the arguments to the expression are looked up beforehand so that the type
 	     * resolution is as relevant as possible.
 	     */
-	pub fn get_type(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type(&self, node: &Node, solve_lambdas: bool) -> ResolvedType {
 		if solve_lambdas {
 			if !node.contains_data(crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::TYPE_WITH_LAMBDAS_RESOLVED) {
 				if java::lang::instance_of::<MethodCallExpr>(node) {
@@ -369,7 +371,7 @@ impl JavaParserFacade {
 		});
 	}
 
-	pub fn to_method_usage(&self, method_reference_expr: &javaparser_core::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr, param_types: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn to_method_usage(&self, method_reference_expr: &MethodReferenceExpr, param_types: &List) -> MethodUsage {
 		// JLS §15.13.1: "A method reference expression consists of a ReferenceType or Primary,
 		// followed by :: and a method name."
 		// We need to evaluate the scope to determine what we're referencing.
@@ -498,7 +500,7 @@ impl JavaParserFacade {
 		return Err(UnsupportedOperationException::new("Unable to resolve method reference " + method_reference_expr + " with param types " + param_types + ". Candidates found: " + candidate_methods.size() + " method(s) named '" + method_name + "' in type " + type_of_scope));
 	}
 
-	fn get_binary_type_concrete(&self, left: &javaparser_core::com::github::javaparser::ast::node::Node, right: &javaparser_core::com::github::javaparser::ast::node::Node, solve_lambdas: bool, operator: &javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn get_binary_type_concrete(&self, left: &Node, right: &Node, solve_lambdas: bool, operator: &Operator) -> ResolvedType {
 		let left_type: ResolvedType = self.get_type_concrete(left, solve_lambdas)?;
 		let right_type: ResolvedType = self.get_type_concrete(right, solve_lambdas)?;
 		if operator == javaparser_core::com::github::javaparser::ast::expr::binary_expr::Operator::Plus {
@@ -530,7 +532,7 @@ impl JavaParserFacade {
 
 	/// Should return more like a TypeApplication: a TypeDeclaration and possible typeParametersValues or array
 	/// modifiers.
-	fn get_type_concrete(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, solve_lambdas: bool) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn get_type_concrete(&self, node: &Node, solve_lambdas: bool) -> ResolvedType {
 		if node == null {
 			return Err(IllegalArgumentException::new());
 		}
@@ -547,10 +549,10 @@ impl JavaParserFacade {
 	/// {@code public enum X { ... node here ... }}
 	/// @param node The Node whose ancestors will be traversed,
 	/// @return The first class/interface/enum declaration in the Node's ancestry.
-	fn find_containing_type_decl(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration {
+	fn find_containing_type_decl(&self, node: &Node) -> TypeDeclaration {
 		let mut parent: Node = node;
 		while true {
-			parent = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(parent);
+			parent = Navigator::demand_parent_node(parent);
 			if java::lang::instance_of::<TypeDeclaration>(parent) {
 				return parent as TypeDeclaration<?>;
 			}
@@ -580,11 +582,11 @@ impl JavaParserFacade {
 	/// @param node The Node whose ancestors will be traversed,
 	/// @return The first class/interface/enum declaration -- or object creation expression (anonymous inner class) -- in
 	/// the Node's ancestry.
-	fn find_containing_type_decl_or_object_creation_expr(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::ast::node::Node {
+	fn find_containing_type_decl_or_object_creation_expr(&self, node: &Node) -> Node {
 		let mut parent: Node = node;
 		let mut detach_flag: bool = false;
 		while true {
-			parent = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(parent);
+			parent = Navigator::demand_parent_node(parent);
 			if java::lang::instance_of::<BodyDeclaration>(parent) {
 				if java::lang::instance_of::<TypeDeclaration>(parent) {
 					return parent;
@@ -601,11 +603,11 @@ impl JavaParserFacade {
 
 	/// Where a node has an interface/class/enum declaration -- or an object creation expression in an inner class
 	/// references an outer class -- as its ancestor, return the declaration corresponding to the class name specified.
-	fn find_containing_type_decl_or_object_creation_expr(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, class_name: &java::lang::String) -> javaparser_core::com::github::javaparser::ast::node::Node {
+	fn find_containing_type_decl_or_object_creation_expr(&self, node: &Node, class_name: &String) -> Node {
 		let mut parent: Node = node;
 		let mut detach_flag: bool = false;
 		while true {
-			parent = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(parent);
+			parent = Navigator::demand_parent_node(parent);
 			if java::lang::instance_of::<BodyDeclaration>(parent) {
 				if java::lang::instance_of::<TypeDeclaration>(parent) && (parent as TypeDeclaration<?>).get_fully_qualified_name().orElse("").endsWith(class_name) {
 					return parent;
@@ -624,7 +626,7 @@ impl JavaParserFacade {
 	/// @param type      The type to be converted.
 	/// @param context   The current context.
 	/// @return The type resolved.
-	fn convert_to_usage(&self, r#type: &javaparser_core::com::github::javaparser::ast::r#type::r#type::Type, context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn convert_to_usage(&self, r#type: &Type, context: &Context) -> ResolvedType {
 		if context == null {
 			return Err(NullPointerException::new("Context should not be null"));
 		}
@@ -634,11 +636,11 @@ impl JavaParserFacade {
 	/// Convert a {@link Type} into the corresponding {@link ResolvedType}.
 	/// @param type The type to be converted.
 	/// @return The type resolved.
-	pub fn convert_to_usage(&self, r#type: &javaparser_core::com::github::javaparser::ast::r#type::r#type::Type) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn convert_to_usage(&self, r#type: &Type) -> ResolvedType {
 		return self.convert_to_usage(r#type, &JavaParserFactory::get_context(r#type, self.type_solver)?)?;
 	}
 
-	fn for_each_stmt_with_variable_declarator(&self, variable_declarator: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) -> java::util::Optional {
+	fn for_each_stmt_with_variable_declarator(&self, variable_declarator: &VariableDeclarator) -> Optional {
 		let mut node: Optional = variable_declarator.get_parent_node();
 		if !node.isPresent() || !(java::lang::instance_of::<VariableDeclarationExpr>(node.get())) {
 			return Optional::empty();
@@ -650,15 +652,15 @@ impl JavaParserFacade {
 		return Optional::of(node.get() as ForEachStmt);
 	}
 
-	pub fn convert(&self, r#type: &javaparser_core::com::github::javaparser::ast::r#type::r#type::Type, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn convert(&self, r#type: &Type, node: &Node) -> ResolvedType {
 		return self.convert(r#type, &JavaParserFactory::get_context(node, self.type_solver)?);
 	}
 
-	pub fn convert(&self, r#type: &javaparser_core::com::github::javaparser::ast::r#type::r#type::Type, context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn convert(&self, r#type: &Type, context: &Context) -> ResolvedType {
 		return self.convert_to_usage(r#type, context)?;
 	}
 
-	pub fn solve_method_as_usage(&self, call: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn solve_method_as_usage(&self, call: &MethodCallExpr) -> MethodUsage {
 		let params: List = ArrayList::new();
 		if call.get_arguments() != null {
 			for param in call.get_arguments() {
@@ -688,7 +690,7 @@ impl JavaParserFacade {
 		return method_usage.get();
 	}
 
-	pub fn get_type_declaration(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	pub fn get_type_declaration(&self, node: &Node) -> ResolvedReferenceTypeDeclaration {
 		if java::lang::instance_of::<TypeDeclaration>(node) {
 			return self.get_type_declaration(node as TypeDeclaration);
 		}
@@ -698,12 +700,12 @@ impl JavaParserFacade {
 		return Err(IllegalArgumentException::new());
 	}
 
-	pub fn get_type_declaration(&self, class_or_interface_declaration: &javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	pub fn get_type_declaration(&self, class_or_interface_declaration: &ClassOrInterfaceDeclaration) -> ResolvedReferenceTypeDeclaration {
 		return self.symbol_resolver.to_type_declaration(class_or_interface_declaration);
 	}
 
 	/// "this" inserted in the given point, which type would have?
-	pub fn get_type_of_this_in(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type_of_this_in(&self, node: &Node) -> ResolvedType {
 		// TODO consider static methods
 		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(node) {
 			return ReferenceTypeImpl::new(&self.get_type_declaration(node as ClassOrInterfaceDeclaration));
@@ -719,10 +721,10 @@ impl JavaParserFacade {
 			let anonymous_declaration: JavaParserAnonymousClassDeclaration = JavaParserAnonymousClassDeclaration::new(node as ObjectCreationExpr, self.type_solver);
 			return ReferenceTypeImpl::new(anonymous_declaration);
 		}
-		return self.get_type_of_this_in(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node));
+		return self.get_type_of_this_in(&Navigator::demand_parent_node(node));
 	}
 
-	pub fn get_type_declaration(&self, type_declaration: &javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	pub fn get_type_declaration(&self, type_declaration: &TypeDeclaration) -> ResolvedReferenceTypeDeclaration {
 		return self.symbol_resolver.to_type_declaration(type_declaration);
 	}
 
@@ -730,16 +732,16 @@ impl JavaParserFacade {
 	/// @param clazz The class to be converted.
 	/// @return The class resolved.
 	/// @deprecated instead consider SymbolSolver.classToResolvedType(Class<?> clazz)
-	pub fn class_to_resolved_type(&self, clazz: &java::lang::Class) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn class_to_resolved_type(&self, clazz: &Class) -> ResolvedType {
 		let symbol_solver: Solver = SymbolSolver::new(ReflectionTypeSolver::new());
 		return symbol_solver.class_to_resolved_type(clazz);
 	}
 }
 
-static TYPE_WITH_LAMBDAS_RESOLVED: javaparser_core::com::github::javaparser::ast::data_key::DataKey = Anon::new();
+static TYPE_WITH_LAMBDAS_RESOLVED: DataKey = Anon::new();
 
-static TYPE_WITHOUT_LAMBDAS_RESOLVED: javaparser_core::com::github::javaparser::ast::data_key::DataKey = Anon::new();
+static TYPE_WITHOUT_LAMBDAS_RESOLVED: DataKey = Anon::new();
 
-static instances: java::util::Map = WeakHashMap::new();
+static instances: Map = WeakHashMap::new();
 
-static JAVA_LANG_STRING: java::lang::String = java::lang::class_of::<String>().getCanonicalName();
+static JAVA_LANG_STRING: String = java::lang::class_of::<String>().getCanonicalName();

@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::util::Objects;
 use java::util::Random;
 
@@ -13,7 +15,7 @@ use java::util::Random;
 /// #NotThreadSafe#
 /// </p>
 struct CachedRandomBits {
-	random: java::util::Random,
+	random: Random,
 	cache: &[i8],
 	bit_index: i32,
 }
@@ -27,7 +29,7 @@ impl CachedRandomBits {
 
 	const BITS_PER_BYTE: i32 = 8;
 
-	fn new(cache_size: i32, random: &java::util::Random) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::cached_random_bits::CachedRandomBits {
+	fn new(cache_size: i32, random: &Random) /* thrown(java.lang.IllegalArgumentException) */ -> CachedRandomBits {
 		let mut self_ = CachedRandomBits {
 			random: null,
 			cache: null,

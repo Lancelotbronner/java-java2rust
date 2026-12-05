@@ -4,3 +4,5 @@
 ///! that may raise an Exception.
 ///! @since 3.11
 
+use crate::org::apache::commons::lang3::stream::*;
+

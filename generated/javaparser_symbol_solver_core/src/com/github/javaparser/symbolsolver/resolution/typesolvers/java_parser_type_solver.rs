@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typesolvers::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::parse_start::ParseStart::COMPILATION_UNIT;
 use javaparser_core::com::github::javaparser::parser_configuration::LanguageLevel::BLEEDING_EDGE;
 use javaparser_core::com::github::javaparser::providers::Providers::provider;
@@ -21,7 +23,7 @@ use java::nio::file::DirectoryStream;
 use java::nio::file::Files;
 use java::nio::file::Path;
 use java::nio::file::Paths;
-use java::util;
+use java::util::*;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
 
@@ -29,43 +31,43 @@ use java::util::stream::Stream;
 /// The directory must correspond to the root package of the files within.
 /// @author Federico Tomassetti
 pub struct JavaParserTypeSolver {
-	src_dir: java::nio::file::Path,
-	java_parser: javaparser_core::com::github::javaparser::java_parser::JavaParser,
-	parent: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	parsed_files: javaparser_core::com::github::javaparser::resolution::cache::cache::Cache,
-	parsed_directories: javaparser_core::com::github::javaparser::resolution::cache::cache::Cache,
-	found_types: javaparser_core::com::github::javaparser::resolution::cache::cache::Cache,
-	modules_to_exported_packages: java::util::HashMap,
+	src_dir: Path,
+	java_parser: JavaParser,
+	parent: TypeSolver,
+	parsed_files: Cache,
+	parsed_directories: Cache,
+	found_types: Cache,
+	modules_to_exported_packages: HashMap,
 }
 
 impl JavaParserTypeSolver {
 	const CACHE_SIZE_UNSET: i32 = -1;
 
-	pub fn new(src_dir: &java::io::File) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
+	pub fn new(src_dir: &File) -> JavaParserTypeSolver {
 		JavaParserTypeSolver::new(&src_dir.toPath())
 	}
 
-	pub fn new(src_dir: &java::lang::String) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
+	pub fn new(src_dir: &String) -> JavaParserTypeSolver {
 		JavaParserTypeSolver::new(File::new(src_dir))
 	}
 
-	pub fn new(src_dir: &java::nio::file::Path) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
+	pub fn new(src_dir: &Path) -> JavaParserTypeSolver {
 		JavaParserTypeSolver::new(src_dir, &ParserConfiguration::new().set_language_level(javaparser_core::com::github::javaparser::parser_configuration::BLEEDING_EDGE))
 	}
 
-	pub fn new(src_dir: &java::io::File, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
+	pub fn new(src_dir: &File, parser_configuration: &ParserConfiguration) -> JavaParserTypeSolver {
 		JavaParserTypeSolver::new(&src_dir.toPath(), parser_configuration)
 	}
 
-	pub fn new(src_dir: &java::lang::String, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
+	pub fn new(src_dir: &String, parser_configuration: &ParserConfiguration) -> JavaParserTypeSolver {
 		JavaParserTypeSolver::new(File::new(src_dir), parser_configuration)
 	}
 
-	pub fn new(src_dir: &java::nio::file::Path, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
+	pub fn new(src_dir: &Path, parser_configuration: &ParserConfiguration) -> JavaParserTypeSolver {
 		JavaParserTypeSolver::new(src_dir, parser_configuration, crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver::CACHE_SIZE_UNSET)
 	}
 
-	fn build_cache<TKey, TValue>(&self, cache_size_limit: i64) -> javaparser_core::com::github::javaparser::resolution::cache::cache::Cache {
+	fn build_cache<TKey, TValue>(&self, cache_size_limit: i64) -> Cache {
 		let cache_builder: CacheBuilder<Object, Object> = CacheBuilder.new_builder().soft_values();
 		if cache_size_limit != crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver::CACHE_SIZE_UNSET {
 			cache_builder.maximum_size(cache_size_limit);
@@ -73,7 +75,7 @@ impl JavaParserTypeSolver {
 		return GuavaCache::new(&cache_builder.build());
 	}
 
-	pub fn new(src_dir: &java::nio::file::Path, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration, cache_size_limit: i64) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
+	pub fn new(src_dir: &Path, parser_configuration: &ParserConfiguration, cache_size_limit: i64) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException) */ -> JavaParserTypeSolver {
 		let mut self_ = JavaParserTypeSolver {
 			src_dir: null,
 			java_parser: null,
@@ -97,7 +99,7 @@ impl JavaParserTypeSolver {
 		self_
 	}
 
-	fn populate_module_info_cache(&self, src_dir: &java::nio::file::Path) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException) */ {
+	fn populate_module_info_cache(&self, src_dir: &Path) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException) */ {
 		let r0 = 'try0: {
 			{ let files: Stream = Files::walk(src_dir); let modules: List = files.filter(|path| path.endsWith("module-info.java")).map(self::parse).filter(|cu| cu.isPresent() && cu.get().get_module().isPresent()).map(|cu| cu.get().get_module().get()).collect(&Collectors::toList());
 			for module in modules {
@@ -123,7 +125,7 @@ impl JavaParserTypeSolver {
 		}
 	}
 
-	pub fn new(src_dir: &java::nio::file::Path, java_parser: &javaparser_core::com::github::javaparser::java_parser::JavaParser, parsed_files_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache, parsed_directories_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache, found_types_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::java_parser_type_solver::JavaParserTypeSolver {
+	pub fn new(src_dir: &Path, java_parser: &JavaParser, parsed_files_cache: &Cache, parsed_directories_cache: &Cache, found_types_cache: &Cache) /* thrown(java.lang.IllegalStateException | java.lang.RuntimeException) */ -> JavaParserTypeSolver {
 		let mut self_ = JavaParserTypeSolver {
 			src_dir: null,
 			java_parser: null,
@@ -152,15 +154,15 @@ impl JavaParserTypeSolver {
 		self_
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "JavaParserTypeSolver{" + "srcDir=" + self.src_dir + ", parent=" + self.parent + '}';
 	}
 
-	pub fn get_parent(&self) -> javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver {
+	pub fn get_parent(&self) -> TypeSolver {
 		return self.parent;
 	}
 
-	pub fn set_parent(&mut self, parent: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalStateException) */ {
+	pub fn set_parent(&mut self, parent: &TypeSolver) /* thrown(java.lang.IllegalStateException) */ {
 		Objects::requireNonNull(parent);
 		if self.parent != null {
 			return Err(IllegalStateException::new("This TypeSolver already has a parent."));
@@ -171,7 +173,7 @@ impl JavaParserTypeSolver {
 		self.parent = parent;
 	}
 
-	fn parse(&mut self, src_file: &java::nio::file::Path) -> java::util::Optional {
+	fn parse(&mut self, src_file: &Path) -> Optional {
 		let r0 = 'try0: {
 			let cached_parsed_file: Optional = self.parsed_files.get(&src_file.toAbsolutePath());
 			// If the value is already cached
@@ -208,15 +210,15 @@ impl JavaParserTypeSolver {
 
 	/// Note that this parse only files directly contained in this directory.
 	/// It does not traverse recursively all children directory.
-	fn parse_directory(&mut self, src_directory: &java::nio::file::Path) -> java::util::List {
+	fn parse_directory(&mut self, src_directory: &Path) -> List {
 		return self.parse_directory(src_directory, false)?;
 	}
 
-	fn parse_directory_recursively(&mut self, src_directory: &java::nio::file::Path) -> java::util::List {
+	fn parse_directory_recursively(&mut self, src_directory: &Path) -> List {
 		return self.parse_directory(src_directory, true)?;
 	}
 
-	fn parse_directory(&mut self, src_directory: &java::nio::file::Path, recursively: bool) -> java::util::List {
+	fn parse_directory(&mut self, src_directory: &Path, recursively: bool) -> List {
 		let r0 = 'try0: {
 			let cached_value: Optional = self.parsed_directories.get(&src_directory.toAbsolutePath());
 			if cached_value.isPresent() {
@@ -261,7 +263,7 @@ impl JavaParserTypeSolver {
 		}
 	}
 
-	pub fn try_to_solve_type(&mut self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type(&mut self, name: &String) -> SymbolReference {
 		let cached_value: Optional = self.found_types.get(name);
 		if cached_value.isPresent() {
 			return cached_value.get();
@@ -272,7 +274,7 @@ impl JavaParserTypeSolver {
 		return result;
 	}
 
-	fn try_to_solve_type_uncached(&mut self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn try_to_solve_type_uncached(&mut self, name: &String) -> SymbolReference {
 		let name_elements: [String; _] = name.split("\\.");
 		for i in ((0 + 1)..(nameElements.length + 1)).rev() {
 			let file_path: StringBuilder = StringBuilder::new(&self.src_dir.toAbsolutePath().toString());
@@ -316,7 +318,7 @@ impl JavaParserTypeSolver {
 		return SymbolReference::unsolved();
 	}
 
-	pub fn try_to_solve_type_in_module(&mut self, qualified_module_name: &java::lang::String, simple_type_name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type_in_module(&mut self, qualified_module_name: &String, simple_type_name: &String) -> SymbolReference {
 		if self.modules_to_exported_packages.containsKey(qualified_module_name) {
 			for package_candidate in self.modules_to_exported_packages.get(qualified_module_name) {
 				let maybe_type: SymbolReference<ResolvedReferenceTypeDeclaration> = self.try_to_solve_type(package_candidate + "." + simple_type_name);
@@ -329,4 +331,4 @@ impl JavaParserTypeSolver {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::type_solver::TypeSolver for JavaParserTypeSolver {}
+impl TypeSolver for JavaParserTypeSolver {}

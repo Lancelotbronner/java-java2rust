@@ -1,7 +1,8 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::*;
 use crate::com::github::javaparser::ast::node_list::NodeList;
 use crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 use crate::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration;
-use crate::com::github::javaparser::ast::expr;
+use crate::com::github::javaparser::ast::expr::*;
 use crate::com::github::javaparser::ast::validator::simple_validator::SimpleValidator;
 use crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator;
 use crate::com::github::javaparser::ast::validator::tree_visitor_validator::TreeVisitorValidator;
@@ -11,11 +12,11 @@ use crate::com::github::javaparser::metamodel::property_meta_model::PropertyMeta
 
 /// Contains validations that are valid for every Java version.
 pub struct CommonValidators {
-	base: crate::com::github::javaparser::ast::validator::validators::Validators,
+	base: Validators,
 }
 
 impl CommonValidators {
-	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::chunks::common_validators::CommonValidators {
+	pub fn new() -> CommonValidators {
 		CommonValidators {
 			base: Validators::new(SimpleValidator::new(java::lang::class_of::<ClassOrInterfaceDeclaration>(), |n| !n.is_interface() && n.get_extended_types().size() > 1, |n, reporter| reporter.report(&n.get_extended_types(1), "A class cannot extend more than one other class.")), SimpleValidator::new(java::lang::class_of::<ClassOrInterfaceDeclaration>(), |n| n.is_interface() && !n.get_implemented_types().is_empty(), |n, reporter| reporter.report(&n.get_implemented_types(0), "An interface cannot implement other interfaces.")), SingleNodeTypeValidator::new(java::lang::class_of::<ClassOrInterfaceDeclaration>(), |n, reporter| {
 		if n.is_interface() {

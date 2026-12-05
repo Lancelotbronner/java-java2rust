@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::stream::*;
+use java::lang::*;
 use java::util::Arrays;
 use java::util::Collections;
 use java::util::Objects;
@@ -31,7 +33,7 @@ impl LangCollectors {
 	/// @see Arrays#stream(Object[])
 	/// @see Collectors
 	/// @since 3.16.0
-	pub fn collect<T, R, A>(collector: &java::util::stream::Collector, array: &[T]) -> R {
+	pub fn collect<T, R, A>(collector: &Collector, array: &[T]) -> R {
 		return Streams::of(array).collect(collector);
 	}
 
@@ -48,7 +50,7 @@ impl LangCollectors {
 	/// returns "123"
 	/// </pre>
 	/// @return A {@code Collector} which concatenates Object elements, separated by the specified delimiter, in encounter order.
-	pub fn joining() -> java::util::stream::Collector {
+	pub fn joining() -> Collector {
 		return SimpleCollector::new(StringBuilder::new, StringBuilder::append, StringBuilder::append, StringBuilder::toString, crate::org::apache::commons::lang3::stream::lang_collectors::CH_NOID);
 	}
 
@@ -66,8 +68,8 @@ impl LangCollectors {
 	/// </pre>
 	/// @param delimiter the delimiter to be used between each element.
 	/// @return A {@code Collector} which concatenates Object elements, separated by the specified delimiter, in encounter order.
-	pub fn joining(delimiter: &java::lang::CharSequence) -> java::util::stream::Collector {
-		return crate::org::apache::commons::lang3::stream::lang_collectors::LangCollectors::joining(delimiter, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
+	pub fn joining(delimiter: &CharSequence) -> Collector {
+		return LangCollectors::joining(delimiter, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Returns a {@code Collector} that concatenates the input elements, separated by the specified delimiter, with the
@@ -89,8 +91,8 @@ impl LangCollectors {
 	/// @param suffix the sequence of characters to be used at the end of the joined result
 	/// @return A {@code Collector} which concatenates CharSequence elements, separated by the specified delimiter, in
 	/// encounter order
-	pub fn joining(delimiter: &java::lang::CharSequence, prefix: &java::lang::CharSequence, suffix: &java::lang::CharSequence) -> java::util::stream::Collector {
-		return crate::org::apache::commons::lang3::stream::lang_collectors::LangCollectors::joining(delimiter, prefix, suffix, Objects::toString);
+	pub fn joining(delimiter: &CharSequence, prefix: &CharSequence, suffix: &CharSequence) -> Collector {
+		return LangCollectors::joining(delimiter, prefix, suffix, Objects::toString);
 	}
 
 	/// Returns a {@code Collector} that concatenates the input elements, separated by the specified delimiter, with the specified prefix and suffix, in
@@ -112,31 +114,31 @@ impl LangCollectors {
 	/// @param suffix    the sequence of characters to be used at the end of the joined result
 	/// @param toString  A function that takes an Object and returns a non-null String.
 	/// @return A {@code Collector} which concatenates CharSequence elements, separated by the specified delimiter, in encounter order
-	pub fn joining(delimiter: &java::lang::CharSequence, prefix: &java::lang::CharSequence, suffix: &java::lang::CharSequence, to_string: &java::util::function::Function) -> java::util::stream::Collector {
+	pub fn joining(delimiter: &CharSequence, prefix: &CharSequence, suffix: &CharSequence, to_string: &Function) -> Collector {
 		return SimpleCollector::new(|| StringJoiner::new(delimiter, prefix, suffix), |a, t| a.add(&to_string.apply(t)), StringJoiner::merge, StringJoiner::toString, crate::org::apache::commons::lang3::stream::lang_collectors::CH_NOID);
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::stream::lang_collectors::LangCollectors {
+	fn new() -> LangCollectors {
 	// No instance
 		LangCollectors
 	}
 }
 
-static CH_NOID: java::util::Set = Collections::emptySet();
+static CH_NOID: Set = Collections::emptySet();
 
 /// Simple implementation class for {@code Collector}.
 /// @param <T> the type of elements to be collected
 /// @param <R> the type of the result
 struct SimpleCollector<T, A, R> {
-	accumulator: java::util::function::BiConsumer,
-	characteristics: java::util::Set,
-	combiner: java::util::function::BinaryOperator,
-	finisher: java::util::function::Function,
-	supplier: java::util::function::Supplier,
+	accumulator: BiConsumer,
+	characteristics: Set,
+	combiner: BinaryOperator,
+	finisher: Function,
+	supplier: Supplier,
 }
 
 impl<T, A, R> SimpleCollector {
-	fn new(supplier: &java::util::function::Supplier, accumulator: &java::util::function::BiConsumer, combiner: &java::util::function::BinaryOperator, finisher: &java::util::function::Function, characteristics: &java::util::Set) -> crate::org::apache::commons::lang3::stream::lang_collectors::SimpleCollector {
+	fn new(supplier: &Supplier, accumulator: &BiConsumer, combiner: &BinaryOperator, finisher: &Function, characteristics: &Set) -> SimpleCollector {
 		let mut self_ = SimpleCollector {
 			accumulator: null,
 			characteristics: null,
@@ -153,25 +155,25 @@ impl<T, A, R> SimpleCollector {
 		self_
 	}
 
-	pub fn accumulator(&self) -> java::util::function::BiConsumer {
+	pub fn accumulator(&self) -> BiConsumer {
 		return self.accumulator;
 	}
 
-	pub fn characteristics(&self) -> java::util::Set {
+	pub fn characteristics(&self) -> Set {
 		return self.characteristics;
 	}
 
-	pub fn combiner(&self) -> java::util::function::BinaryOperator {
+	pub fn combiner(&self) -> BinaryOperator {
 		return self.combiner;
 	}
 
-	pub fn finisher(&self) -> java::util::function::Function {
+	pub fn finisher(&self) -> Function {
 		return self.finisher;
 	}
 
-	pub fn supplier(&self) -> java::util::function::Supplier {
+	pub fn supplier(&self) -> Supplier {
 		return self.supplier;
 	}
 }
 
-impl<T, A, R> java::util::stream::Collector for SimpleCollector<T, A, R> {}
+impl<T, A, R> Collector for SimpleCollector<T, A, R> {}

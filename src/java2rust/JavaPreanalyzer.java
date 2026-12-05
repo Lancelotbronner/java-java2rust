@@ -380,6 +380,7 @@ public class JavaPreanalyzer extends VoidVisitorAdapter<Object> {
 		// (not the PackageDeclaration), so consult both comment slots.
 		Node root = n.findRootNode();
 		Comment unit = root instanceof CompilationUnit cu ? cu.getComment().orElse(null) : null;
+		modules.peek().setJavaPackage(n.getNameAsString());
 		modules.peek().setPackageComment(n.getComment().orElse(null), unit);
 		super.visit(n, arg);
 	}

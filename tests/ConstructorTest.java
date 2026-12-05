@@ -15,21 +15,21 @@ public class ConstructorTest {
 			class A { int x; A(int x) { this.x = x; } }
 		""";
 		String expected = """
-			struct A {
-				x: i32,
+		struct A {
+			x: i32,
+		}
+
+		impl A {
+			fn new(x: i32) -> crate::A {
+				let mut self_ = A {
+					x: 0,
+				};
+
+				self_.x = x;
+				self_
 			}
-			
-			impl A {
-				fn new(x: i32) -> crate::A {
-					let mut self_ = A {
-						x: 0,
-					};
-			
-					self_.x = x;
-					self_
-				}
-			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -41,27 +41,29 @@ public class ConstructorTest {
 			class A { int i = 1; int j; boolean b; String s; A() { j = 2; } }
 			""";
 		String expected = """
-			struct A {
-				i: i32 = 1,
-				j: i32,
-				b: bool,
-				s: java::lang::String,
-			}
+		use java::lang::*;
 
-			impl A {
-				fn new() -> crate::A {
-					let mut self_ = A {
-						j: 0,
-						b: false,
-						s: null,
-						..
-					};
-			
-					self_.j = 2;
-					self_
-				}
+		struct A {
+			i: i32 = 1,
+			j: i32,
+			b: bool,
+			s: String,
+		}
+
+		impl A {
+			fn new() -> crate::A {
+				let mut self_ = A {
+					j: 0,
+					b: false,
+					s: null,
+					..
+				};
+
+				self_.j = 2;
+				self_
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -71,24 +73,24 @@ public class ConstructorTest {
 			class A { int i = 1; boolean enabled = true; int j; A() { j = 2; } }
 			""";
 		String expected = """
-			struct A {
-				i: i32 = 1,
-				enabled: bool = true,
-				j: i32,
-			}
+		struct A {
+			i: i32 = 1,
+			enabled: bool = true,
+			j: i32,
+		}
 
-			impl A {
-				fn new() -> crate::A {
-					let mut self_ = A {
-						j: 0,
-						..
-					};
+		impl A {
+			fn new() -> crate::A {
+				let mut self_ = A {
+					j: 0,
+					..
+				};
 
-					self_.j = 2;
-					self_
-				}
+				self_.j = 2;
+				self_
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -99,14 +101,14 @@ public class ConstructorTest {
 			class A { A() { } }
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn new() -> crate::A {
-					A
-				}
+		struct A;
+
+		impl A {
+			fn new() -> crate::A {
+				A
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -120,19 +122,21 @@ public class ConstructorTest {
 			}
 			""";
 		String expected = """
-			struct Builder {
-				replacements: java::lang::String = null,
-				synopsis: java::lang::String = null,
-			}
+		use java::lang::*;
 
-			impl Builder {
-				fn new() -> crate::Builder {
-					Builder {
-						..
-					}
+		struct Builder {
+			replacements: String = null,
+			synopsis: String = null,
+		}
+
+		impl Builder {
+			fn new() -> crate::Builder {
+				Builder {
+					..
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -143,24 +147,24 @@ public class ConstructorTest {
 			class A { int x; A(int x) { if (x == 0) { return; } this.x = x; } }
 			""";
 		String expected = """
-			struct A {
-				x: i32,
-			}
-			
-			impl A {
-				fn new(x: i32) -> crate::A {
-					let mut self_ = A {
-						x: 0,
-					};
-			
-					if x == 0 {
-						return self_;
-					}
-					self_.x = x;
-					self_
+		struct A {
+			x: i32,
+		}
+
+		impl A {
+			fn new(x: i32) -> crate::A {
+				let mut self_ = A {
+					x: 0,
+				};
+
+				if x == 0 {
+					return self_;
 				}
+				self_.x = x;
+				self_
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -171,17 +175,19 @@ public class ConstructorTest {
 			class A { A() { Runnable r = () -> { return; }; } }
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn new() -> crate::A {
-					let r: Runnable = || {
-						return;
-					};
-					A
-				}
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn new() -> crate::A {
+				let r: Runnable = || {
+					return;
+				};
+				A
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -192,10 +198,10 @@ public class ConstructorTest {
 			class A { int e = 7; }
 			""";
 		String expected = """
-			struct A {
-				e: i32 = 7,
-			}
-			""";
+		struct A {
+			e: i32 = 7,
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

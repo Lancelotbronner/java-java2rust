@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
 use java::util::Optional;
@@ -9,15 +10,15 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct VariableDeclarationExprMetaModel {
-	base: crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel,
-	annotations_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	modifiers_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	variables_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	maximum_common_type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: ExpressionMetaModel,
+	annotations_property_meta_model: PropertyMetaModel,
+	modifiers_property_meta_model: PropertyMetaModel,
+	variables_property_meta_model: PropertyMetaModel,
+	maximum_common_type_property_meta_model: PropertyMetaModel,
 }
 
 impl VariableDeclarationExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::variable_declaration_expr_meta_model::VariableDeclarationExprMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> VariableDeclarationExprMetaModel {
 		VariableDeclarationExprMetaModel {
 			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<VariableDeclarationExpr>(), "VariableDeclarationExpr", "com.github.javaparser.ast.expr", false, false),
 			annotations_property_meta_model: null,

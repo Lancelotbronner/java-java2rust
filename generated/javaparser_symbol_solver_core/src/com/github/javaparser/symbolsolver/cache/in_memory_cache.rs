@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::symbolsolver::cache::*;
 use javaparser_core::com::github::javaparser::resolution::cache::cache::Cache;
 use javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats;
 use java::util::Collections;
@@ -11,7 +12,7 @@ use java::util::WeakHashMap;
 /// @param <K> The type of the key.
 /// @param <V> The type of the value.
 pub struct InMemoryCache<K, V> {
-	mapped_values: java::util::Map,
+	mapped_values: Map,
 }
 
 impl<K, V> InMemoryCache {
@@ -19,11 +20,11 @@ impl<K, V> InMemoryCache {
 	/// @param <expectedK> The expected type for the key.
 	/// @param <expectedV> The expected type for the value.
 	/// @return A newly created instance of {@link InMemoryCache}.
-	pub fn create<expectedK, expectedV>() -> crate::com::github::javaparser::symbolsolver::cache::in_memory_cache::InMemoryCache {
+	pub fn create<expectedK, expectedV>() -> InMemoryCache {
 		return InMemoryCache::new();
 	}
 
-	fn new() -> crate::com::github::javaparser::symbolsolver::cache::in_memory_cache::InMemoryCache {
+	fn new() -> InMemoryCache {
 		let mut self_ = InMemoryCache {
 			mapped_values: null,
 		};
@@ -36,7 +37,7 @@ impl<K, V> InMemoryCache {
 		self.mapped_values.put(key, value);
 	}
 
-	pub fn get(&self, key: K) -> java::util::Optional {
+	pub fn get(&self, key: K) -> Optional {
 		return Optional::ofNullable(&self.mapped_values.get(key));
 	}
 
@@ -60,9 +61,9 @@ impl<K, V> InMemoryCache {
 		return self.mapped_values.isEmpty();
 	}
 
-	pub fn stats(&self) -> javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats {
+	pub fn stats(&self) -> CacheStats {
 		return DefaultCacheStats::new();
 	}
 }
 
-impl<K, V> crate::com::github::javaparser::resolution::cache::cache::Cache for InMemoryCache<K, V> {}
+impl<K, V> Cache for InMemoryCache<K, V> {}

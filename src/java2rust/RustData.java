@@ -33,6 +33,8 @@ public final class RustData {
 	/// {@link CompilationUnit} so a diagnostic about any node inside the unit can
 	/// name the file that node was printed from.
 	public static final DataKey<Path> UNIT_PATH = new DataKey<>() {};
+	/// The Rust module created for the Java compilation unit.
+	public static final DataKey<RustPackage> UNIT_MODULE = new DataKey<>() {};
 
 	/// The item a node sits in: the nearest node up its parent chain that an item was
 	/// made from — a class, interface, enum, annotation or anonymous-class declaration.
@@ -71,5 +73,15 @@ public final class RustData {
 		return node.findCompilationUnit()
 			.flatMap((CompilationUnit unit) -> unit.findData(UNIT_PATH))
 			.orElse(null);
+	}
+
+	/// The Rust module created for the Java compilation unit containing this node.
+	public static @Nullable RustPackage unitModule(Node node) {
+		return node.findCompilationUnit()
+			.flatMap((CompilationUnit unit) -> unit.findData(UNIT_MODULE))
+			.orElseGet(() -> {
+				RustItem item = enclosingItem(node);
+				return item == null ? null : item.module;
+			});
 	}
 }

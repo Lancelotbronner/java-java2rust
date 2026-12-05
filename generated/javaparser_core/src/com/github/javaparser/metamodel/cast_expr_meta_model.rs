@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::expr::cast_expr::CastExpr;
 use java::util::Optional;
@@ -9,13 +10,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct CastExprMetaModel {
-	base: crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel,
-	expression_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: ExpressionMetaModel,
+	expression_property_meta_model: PropertyMetaModel,
+	type_property_meta_model: PropertyMetaModel,
 }
 
 impl CastExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::cast_expr_meta_model::CastExprMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> CastExprMetaModel {
 		CastExprMetaModel {
 			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<CastExpr>(), "CastExpr", "com.github.javaparser.ast.expr", false, false),
 			expression_property_meta_model: null,

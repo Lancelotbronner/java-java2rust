@@ -1,3 +1,6 @@
+use crate::org::apache::commons::lang3::concurrent::*;
+use java::lang::*;
+
 /// An exception class used for reporting runtime error conditions related to
 /// accessing data of background tasks.
 /// <p>
@@ -10,25 +13,25 @@
 /// </p>
 /// @since 3.0
 pub struct ConcurrentRuntimeException {
-	base: java::lang::RuntimeException,
+	base: RuntimeException,
 }
 
 impl ConcurrentRuntimeException {
 	const serialVersionUID: i64 = -6582182735562919670;
 
-	fn new() -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
+	fn new() -> ConcurrentRuntimeException {
 		ConcurrentRuntimeException {
-			base: java::lang::RuntimeException::new(),
+			base: RuntimeException::new(),
 		}
 	}
 
-	pub fn new(msg: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
+	pub fn new(msg: &String, cause: &Throwable) -> ConcurrentRuntimeException {
 		ConcurrentRuntimeException {
 			base: RuntimeException::new(msg, &ConcurrentUtils::checked_exception(cause)),
 		}
 	}
 
-	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_runtime_exception::ConcurrentRuntimeException {
+	pub fn new(cause: &Throwable) -> ConcurrentRuntimeException {
 		ConcurrentRuntimeException {
 			base: RuntimeException::new(&ConcurrentUtils::checked_exception(cause)),
 		}

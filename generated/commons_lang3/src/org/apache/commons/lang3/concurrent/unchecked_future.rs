@@ -1,3 +1,4 @@
+use crate::org::apache::commons::lang3::concurrent::*;
 use java::util::Collection;
 use java::util::concurrent::ExecutionException;
 use java::util::concurrent::Future;
@@ -17,7 +18,7 @@ pub trait UncheckedFuture: Future<V> {
 	/// @param <T> The result type returned by the Futures' {@link #get()} and {@link #get(long, TimeUnit)} methods.
 	/// @param futures The Futures to uncheck.
 	/// @return a new stream.
-	fn map<T>(futures: &java::util::Collection) -> java::util::stream::Stream {
+	fn map<T>(futures: &Collection) -> Stream {
 		return futures.stream().map(UncheckedFuture::on);
 	}
 
@@ -25,15 +26,15 @@ pub trait UncheckedFuture: Future<V> {
 	/// @param <T> The result type returned by the Futures' {@link #get()} and {@link #get(long, TimeUnit)} methods.
 	/// @param futures The Futures to uncheck.
 	/// @return a new collection.
-	fn on<T>(futures: &java::util::Collection) -> java::util::Collection {
-		return crate::org::apache::commons::lang3::concurrent::unchecked_future::UncheckedFuture::map(futures).collect(&Collectors::toList());
+	fn on<T>(futures: &Collection) -> Collection {
+		return UncheckedFuture::map(futures).collect(&Collectors::toList());
 	}
 
 	/// Creates a new instance on the given Future.
 	/// @param <T> The result type returned by this Future's {@link #get()} and {@link #get(long, TimeUnit)} methods.
 	/// @param future The Future to uncheck.
 	/// @return a new instance.
-	fn on<T>(future: &java::util::concurrent::Future) -> crate::org::apache::commons::lang3::concurrent::unchecked_future::UncheckedFuture {
+	fn on<T>(future: &Future) -> UncheckedFuture {
 		return UncheckedFutureImpl::new(future);
 	}
 
@@ -56,5 +57,5 @@ pub trait UncheckedFuture: Future<V> {
 	/// <li>{@link ExecutionException} \u2192 {@link UncheckedExecutionException}</li>
 	/// <li>{@link TimeoutException} \u2192 {@link UncheckedTimeoutException}</li>
 	/// </ul>
-	fn get(&self, timeout: i64, unit: &java::util::concurrent::TimeUnit) -> V;
+	fn get(&self, timeout: i64, unit: &TimeUnit) -> V;
 }

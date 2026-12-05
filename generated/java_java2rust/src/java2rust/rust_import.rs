@@ -1,19 +1,21 @@
+use crate::java2rust::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util::StringJoiner;
 
 pub struct RustImport {
-	java: javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration,
-	module: crate::java2rust::rust_package::RustPackage,
-	path: java::lang::String,
-	pkg: crate::java2rust::rust_package::RustPackage,
-	r#type: crate::java2rust::rust_item::RustItem,
+	java: ImportDeclaration,
+	module: RustPackage,
+	path: String,
+	pkg: RustPackage,
+	r#type: RustItem,
 	jdk: bool,
-	diagnostics: crate::java2rust::diagnostics::Diagnostics,
+	diagnostics: Diagnostics,
 }
 
 impl RustImport {
-	pub fn new(java: &javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration, r#mod: &crate::java2rust::rust_package::RustPackage) -> crate::java2rust::rust_import::RustImport {
+	pub fn new(java: &ImportDeclaration, r#mod: &RustPackage) -> RustImport {
 		let mut self_ = RustImport {
 			java: null,
 			module: null,
@@ -35,7 +37,7 @@ impl RustImport {
 		self_
 	}
 
-	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze(&mut self, transpiler: &JavaTranspiler) {
 		self.diagnostics = transpiler.diagnostics;
 		// {@link JavaTranspiler.locate} matches a package id exactly, so this import's own package
 		// was printed only when the crates hold one with that name — an ancestor of it is not
@@ -51,11 +53,19 @@ impl RustImport {
 		self.r#type = transpiler.registry.item(&self.type_id());
 	}
 
+	pub fn imports_type(&self, id: &String, qualified_name: &String, package_name: &String) -> bool {
+		if self.java.is_static() {
+			return false;
+		}
+		let name: String = self.java.get_name_as_string();
+		return if self.java.is_asterisk() { name.equals(package_name) } else { name.equals(id) || name.equals(qualified_name) };
+	}
+
 	/// /// The package this import asks for, in the module spelling a run would have written it as
 	/// /// (cf. {@link RustPackage#id}), null when it asks for none: everything below the package is
 	/// /// a type — plus its member for a static import — while `import a.b.*;` names the package
 	/// /// itself and `import static a.b.T.*;` stops at the type.
-	fn package_id(&self) -> java::lang::String {
+	fn package_id(&self) -> String {
 		let segments: [String; _] = self.java.get_name_as_string().split("\\.");
 		if segments.length <= self.below() {
 			unimplemented!();
@@ -69,7 +79,7 @@ impl RustImport {
 
 	/// /// The Java id of the type this import names — the name with its member dropped for a static import
 	/// /// — used as the {@link NameRegistry} key, null when the import names no type.
-	fn type_id(&self) -> java::lang::String {
+	fn type_id(&self) -> String {
 		/* final */ let drop: i32 = self.below_type();
 		if drop < 0 {
 			unimplemented!();
@@ -96,10 +106,10 @@ impl RustImport {
 		return if self.java.is_asterisk() && !self.java.is_static() { -1 } else { self.below() - 1 };
 	}
 
-	pub fn to_string(&self, r#crate: &crate::java2rust::rust_jar::RustJar) -> java::lang::String {
+	pub fn to_string(&self, r#crate: &RustJar) -> String {
 		if self.jdk || self.package_id() == null {
 			// Either way the line is the path the source wrote.
-			return "use %s;".formatted(self.path);
+			return "use %s%s;".formatted(self.path, if self.java.is_asterisk() { "::*" } else { "" });
 		}
 		if self.r#type != null {
 			// The line ends where the type is printed: a run makes a module for every package
@@ -123,21 +133,21 @@ impl RustImport {
 			// branch above would have printed it. Comment the line out and let stderr say which
 			// package the run is missing.
 			self.diagnostics.error(&"no package %s in this run".formatted(&self.package_id()), self.java);
-			return "// %s  // no such package in this run".formatted(&"use %s;".formatted(self.path));
+			return "// %s  // no such package in this run".formatted(&"use %s%s;".formatted(self.path, if self.java.is_asterisk() { "::*" } else { "" }));
 		}
 		// Nothing of that name is registered, so fall back to the import’s own segments, D-PATH
 		// rooted at the package this run actually wrote — {@link RustPackage#path} inside its own
 		// crate, {@link RustPackage#absolute} from another one — so the module segments are the names
 		// on disk (`nodeTypes` -> `node_types`), not the Java spelling the import literal carries.
-		// An on-demand import of a package stops at that package.
+		// An on-demand import brings the names in the package into scope.
 		let rooted: String = if r#crate == self.pkg.crate { self.pkg.path.to_string() } else { self.pkg.absolute.to_string() };
-		return if self.java.is_asterisk() { "use %s;".formatted(rooted) } else { "use %s::%s;".formatted(rooted, &self.tail()) };
+		return if self.java.is_asterisk() { "use %s::*;".formatted(rooted) } else { "use %s::%s;".formatted(rooted, &self.tail()) };
 	}
 
 	/// /// The last {@code count} segments of the import name, each escaped when it collides with a Rust
 	/// /// keyword: the segments below its package ({@link below}) or, one fewer, below its type
 	/// /// ({@link belowType}).
-	fn tail(&self, count: i32) -> java::lang::String {
+	fn tail(&self, count: i32) -> String {
 		let segments: [String; _] = self.java.get_name_as_string().split("\\.");
 		let tail: StringJoiner = StringJoiner::new("::");
 		for at in segments.length - count..segments.length {
@@ -148,11 +158,11 @@ impl RustImport {
 
 	/// /// The segments the import adds below its package: the type — and its member for a static
 	/// /// import — each escaped when it collides with a Rust keyword.
-	fn tail(&self) -> java::lang::String {
+	fn tail(&self) -> String {
 		return self.tail(&self.below());
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "use %s;".formatted(self.path);
 	}
 }

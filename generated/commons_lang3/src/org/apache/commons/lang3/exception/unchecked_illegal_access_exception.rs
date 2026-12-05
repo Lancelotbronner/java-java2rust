@@ -1,13 +1,16 @@
+use crate::org::apache::commons::lang3::exception::*;
+use java::lang::*;
+
 /// Unchecked {@link IllegalAccessException}.
 /// @since 3.13.0
 pub struct UncheckedIllegalAccessException {
-	base: crate::org::apache::commons::lang3::exception::unchecked_reflective_operation_exception::UncheckedReflectiveOperationException,
+	base: UncheckedReflectiveOperationException,
 }
 
 impl UncheckedIllegalAccessException {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::unchecked_illegal_access_exception::UncheckedIllegalAccessException {
+	pub fn new(cause: &Throwable) -> UncheckedIllegalAccessException {
 		UncheckedIllegalAccessException {
 			base: UncheckedReflectiveOperationException::new(cause),
 		}

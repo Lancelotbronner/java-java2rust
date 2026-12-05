@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::security::NoSuchAlgorithmException;
 use java::security::SecureRandom;
 use java::security::Security;
@@ -47,7 +49,7 @@ use crate::org::apache::commons::lang3::exception::unchecked_exception::Unchecke
 /// @see RandomStringUtils
 /// @since 3.3
 pub struct RandomUtils {
-	random: java::util::function::Supplier,
+	random: Supplier,
 }
 
 impl RandomUtils {
@@ -61,7 +63,7 @@ impl RandomUtils {
 	/// @see ThreadLocalRandom#current()
 	/// @see #secure()
 	/// @since 3.17.0
-	pub fn insecure() -> crate::org::apache::commons::lang3::random_utils::RandomUtils {
+	pub fn insecure() -> RandomUtils {
 		return crate::org::apache::commons::lang3::random_utils::INSECURE;
 	}
 
@@ -70,7 +72,7 @@ impl RandomUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
 	pub fn next_boolean() -> bool {
-		return crate::org::apache::commons::lang3::random_utils::RandomUtils::secure().random_boolean();
+		return RandomUtils::secure().random_boolean();
 	}
 
 	/// Generates an array of random bytes.
@@ -79,7 +81,7 @@ impl RandomUtils {
 	/// @throws IllegalArgumentException if {@code count} is negative.
 	/// @deprecated Use {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
 	pub fn next_bytes(count: i32) -> &[i8] {
-		return crate::org::apache::commons::lang3::random_utils::RandomUtils::secure().random_bytes(count);
+		return RandomUtils::secure().random_bytes(count);
 	}
 
 	/// Generates a random double between 0 (inclusive) and Double.MAX_VALUE (exclusive).
@@ -88,7 +90,7 @@ impl RandomUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
 	pub fn next_double() -> f64 {
-		return crate::org::apache::commons::lang3::random_utils::RandomUtils::secure().random_double();
+		return RandomUtils::secure().random_double();
 	}
 
 	/// Generates a random double within the specified range.
@@ -98,7 +100,7 @@ impl RandomUtils {
 	/// @return the random double.
 	/// @deprecated Use {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
 	pub fn next_double(start_inclusive: f64, end_exclusive: f64) -> f64 {
-		return crate::org::apache::commons::lang3::random_utils::RandomUtils::secure().random_double(start_inclusive, end_exclusive);
+		return RandomUtils::secure().random_double(start_inclusive, end_exclusive);
 	}
 
 	/// Generates a random float between 0 (inclusive) and Float.MAX_VALUE (exclusive).
@@ -107,7 +109,7 @@ impl RandomUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
 	pub fn next_float() -> f32 {
-		return crate::org::apache::commons::lang3::random_utils::RandomUtils::secure().random_float();
+		return RandomUtils::secure().random_float();
 	}
 
 	/// Generates a random float within the specified range.
@@ -117,7 +119,7 @@ impl RandomUtils {
 	/// @return the random float
 	/// @deprecated Use {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
 	pub fn next_float(start_inclusive: f32, end_exclusive: f32) -> f32 {
-		return crate::org::apache::commons::lang3::random_utils::RandomUtils::secure().random_float(start_inclusive, end_exclusive);
+		return RandomUtils::secure().random_float(start_inclusive, end_exclusive);
 	}
 
 	/// Generates a random int between 0 (inclusive) and Integer.MAX_VALUE (exclusive).
@@ -126,7 +128,7 @@ impl RandomUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
 	pub fn next_int() -> i32 {
-		return crate::org::apache::commons::lang3::random_utils::RandomUtils::secure().random_int();
+		return RandomUtils::secure().random_int();
 	}
 
 	/// Generates a random integer within the specified range.
@@ -136,7 +138,7 @@ impl RandomUtils {
 	/// @return the random integer.
 	/// @deprecated Use {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
 	pub fn next_int(start_inclusive: i32, end_exclusive: i32) -> i32 {
-		return crate::org::apache::commons::lang3::random_utils::RandomUtils::secure().random_int(start_inclusive, end_exclusive);
+		return RandomUtils::secure().random_int(start_inclusive, end_exclusive);
 	}
 
 	/// Generates a random long between 0 (inclusive) and Long.MAX_VALUE (exclusive).
@@ -145,7 +147,7 @@ impl RandomUtils {
 	/// @since 3.5
 	/// @deprecated Use {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
 	pub fn next_long() -> i64 {
-		return crate::org::apache::commons::lang3::random_utils::RandomUtils::secure().random_long();
+		return RandomUtils::secure().random_long();
 	}
 
 	/// Generates a random long within the specified range.
@@ -155,7 +157,7 @@ impl RandomUtils {
 	/// @return the random long.
 	/// @deprecated Use {@link #secure()}, {@link #secureStrong()}, or {@link #insecure()}.
 	pub fn next_long(start_inclusive: i64, end_exclusive: i64) -> i64 {
-		return crate::org::apache::commons::lang3::random_utils::RandomUtils::secure().random_long(start_inclusive, end_exclusive);
+		return RandomUtils::secure().random_long(start_inclusive, end_exclusive);
 	}
 
 	/// Gets the singleton instance based on {@link SecureRandom#SecureRandom()} which uses an algorithms/providers
@@ -166,11 +168,11 @@ impl RandomUtils {
 	/// @return the singleton instance based on {@link SecureRandom#SecureRandom()}.
 	/// @see SecureRandom#SecureRandom()
 	/// @since 3.16.0
-	pub fn secure() -> crate::org::apache::commons::lang3::random_utils::RandomUtils {
+	pub fn secure() -> RandomUtils {
 		return crate::org::apache::commons::lang3::random_utils::SECURE;
 	}
 
-	fn secure_random() -> java::security::SecureRandom {
+	fn secure_random() -> SecureRandom {
 		return crate::org::apache::commons::lang3::random_utils::SECURE_RANDOM_STRONG.get();
 	}
 
@@ -182,15 +184,15 @@ impl RandomUtils {
 	/// @return the singleton instance based on {@link SecureRandom#getInstanceStrong()}.
 	/// @see SecureRandom#getInstanceStrong()
 	/// @since 3.17.0
-	pub fn secure_strong() -> crate::org::apache::commons::lang3::random_utils::RandomUtils {
+	pub fn secure_strong() -> RandomUtils {
 		return crate::org::apache::commons::lang3::random_utils::SECURE_STRONG;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::random_utils::RandomUtils {
+	pub fn new() -> RandomUtils {
 		RandomUtils::new(crate::org::apache::commons::lang3::random_utils::SECURE_STRONG_SUPPLIER)
 	}
 
-	fn new(random: &java::util::function::Supplier) -> crate::org::apache::commons::lang3::random_utils::RandomUtils {
+	fn new(random: &Supplier) -> RandomUtils {
 		let mut self_ = RandomUtils {
 			random: null,
 		};
@@ -199,7 +201,7 @@ impl RandomUtils {
 		self_
 	}
 
-	fn random(&self) -> java::util::Random {
+	fn random(&self) -> Random {
 		return self.random.get();
 	}
 
@@ -330,20 +332,20 @@ impl RandomUtils {
 		return start_inclusive + self.random_long(end_exclusive - start_inclusive);
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "RandomUtils [random=" + self.random() + "]";
 	}
 }
 
-static INSECURE: crate::org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(ThreadLocalRandom::current);
+static INSECURE: RandomUtils = RandomUtils::new(ThreadLocalRandom::current);
 
-static SECURE: crate::org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(SecureRandom::new);
+static SECURE: RandomUtils = RandomUtils::new(SecureRandom::new);
 
-static SECURE_STRONG_SUPPLIER: java::util::function::Supplier = || crate::org::apache::commons::lang3::random_utils::SECURE_RANDOM_STRONG.get();
+static SECURE_STRONG_SUPPLIER: Supplier = || crate::org::apache::commons::lang3::random_utils::SECURE_RANDOM_STRONG.get();
 
-static SECURE_STRONG: crate::org::apache::commons::lang3::random_utils::RandomUtils = RandomUtils::new(crate::org::apache::commons::lang3::random_utils::SECURE_STRONG_SUPPLIER);
+static SECURE_STRONG: RandomUtils = RandomUtils::new(crate::org::apache::commons::lang3::random_utils::SECURE_STRONG_SUPPLIER);
 
-static SECURE_RANDOM_STRONG: java::lang::ThreadLocal = ThreadLocal::withInitial(|| {
+static SECURE_RANDOM_STRONG: ThreadLocal = ThreadLocal::withInitial(|| {
 	let r0 = 'try0: {
 		return SecureRandom::getInstanceStrong();
 		break 'try0 Ok(());

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::utils::*;
+use java::lang::*;
 use java::util::HashMap;
 use java::util::Map;
 
@@ -31,11 +33,11 @@ impl ClassUtils {
 	/// @param type The class to query or null.
 	/// @return true if the given {@code type} is a primitive or primitive wrapper ({@link Boolean}, {@link Byte}, {@link
 	/// Character}, {@link Short}, {@link Integer}, {@link Long}, {@link Double}, {@link Float}).
-	pub fn is_primitive_or_wrapper(r#type: &java::lang::Class) -> bool {
+	pub fn is_primitive_or_wrapper(r#type: &Class) -> bool {
 		if r#type == null {
 			return false;
 		}
-		return r#type.isPrimitive() || crate::com::github::javaparser::utils::class_utils::ClassUtils::is_primitive_wrapper(r#type);
+		return r#type.isPrimitive() || ClassUtils::is_primitive_wrapper(r#type);
 	}
 
 	/// Returns whether the given {@code type} is a primitive wrapper ({@link Boolean}, {@link Byte}, {@link Character},
@@ -45,11 +47,11 @@ impl ClassUtils {
 	/// @return true if the given {@code type} is a primitive wrapper ({@link Boolean}, {@link Byte}, {@link Character},
 	/// {@link Short}, {@link Integer}, {@link Long}, {@link Double}, {@link Float}).
 	/// @since 3.1
-	pub fn is_primitive_wrapper(r#type: &java::lang::Class) -> bool {
+	pub fn is_primitive_wrapper(r#type: &Class) -> bool {
 		return crate::com::github::javaparser::utils::class_utils::wrapperPrimitiveMap.containsKey(r#type);
 	}
 }
 
-static primitiveWrapperMap: java::util::Map = HashMap::new();
+static primitiveWrapperMap: Map = HashMap::new();
 
-static wrapperPrimitiveMap: java::util::Map = HashMap::new();
+static wrapperPrimitiveMap: Map = HashMap::new();

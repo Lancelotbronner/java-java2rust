@@ -19,18 +19,20 @@
  * GNU Lesser General Public License for more details.
  */
 
+use crate::com::github::javaparser::*;
+
 /// An implementation of interface CharStream, where the stream is assumed to
 /// contain only ASCII characters (without unicode processing).
-pub trait SimpleCharStream: crate::com::github::javaparser::abstract_char_stream::AbstractCharStream {}
+pub trait SimpleCharStream: AbstractCharStream {}
 
 pub struct SimpleCharStream {
-	base: crate::com::github::javaparser::abstract_char_stream::AbstractCharStream,
-	input_stream: crate::com::github::javaparser::provider::Provider,
+	base: AbstractCharStream,
+	input_stream: Provider,
 }
 
-impl crate::com::github::javaparser::abstract_char_stream::AbstractCharStream for SimpleCharStream {
+impl AbstractCharStream for SimpleCharStream {
 	/// Reinitialise.
-	fn re_init(&mut self, dstream: &crate::com::github::javaparser::provider::Provider, startline: i32, startcolumn: i32, buffersize: i32) {
+	fn re_init(&mut self, dstream: &Provider, startline: i32, startcolumn: i32, buffersize: i32) {
 		self.input_stream = dstream;
 		self.base.re_init(startline, startcolumn, buffersize);
 	}
@@ -49,9 +51,9 @@ impl crate::com::github::javaparser::abstract_char_stream::AbstractCharStream fo
 		if b_wrap_around {
 			// Move from offset "tokenBegin" to offset 0
 			// arraycopy(src, srcPos, dest, destPos, length)
-			// copy the "tail end" to the "start" (index 0) of the new buffer array 
+			// copy the "tail end" to the "start" (index 0) of the new buffer array
 			System::arraycopy(self.base.buffer, self.base.token_begin, newbuffer, 0, n_preserved_chars);
-			// copy the remaining "wrap around" content of the buffer from the start of the original buffer (starting at srcPos index 0) 
+			// copy the remaining "wrap around" content of the buffer from the start of the original buffer (starting at srcPos index 0)
 			System::arraycopy(self.base.buffer, 0, newbuffer, n_preserved_chars, self.base.bufpos);
 			// swap the new buffer in place of the old buffer
 			self.base.buffer = newbuffer;
@@ -88,7 +90,7 @@ impl crate::com::github::javaparser::abstract_char_stream::AbstractCharStream fo
 				self.base.bufpos = 0;
 				self.base.max_next_char_ind = 0;
 			} else if self.base.token_begin > n_half_buffer_size {
-				// The token started in the second half - fill the front part 
+				// The token started in the second half - fill the front part
 				self.base.bufpos = 0;
 				self.base.max_next_char_ind = 0;
 				// Available bytes are > 50%
@@ -99,7 +101,7 @@ impl crate::com::github::javaparser::abstract_char_stream::AbstractCharStream fo
 				self.expand_buff(false);
 			}
 		} else {
-			// A token was read across array boundaries 
+			// A token was read across array boundaries
 			if self.base.available > self.base.token_begin {
 				self.base.available = self.base.bufsize;
 			} else if (self.base.token_begin - self.base.available) < n_half_buffer_size {
@@ -125,13 +127,13 @@ impl crate::com::github::javaparser::abstract_char_stream::AbstractCharStream fo
 					return Err(e);
 				};
 				// Caught down below and re-thrown
-				break 'try0 Err(IOException::new("PGCC end of stream"));
+				break 'try0 Err(java::io::IOException::new("PGCC end of stream"));
 			}
 			self.base.max_next_char_ind += n_chars_read;
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex) if java::lang::instance_of::<IOException>(ex) => {
+			Err(ex) if java::lang::instance_of::<java::io::IOException>(ex) => {
 				self.base.bufpos -= 1;
 				// ?What is the reason of this? Backup of 0 does nothing
 				self.backup(0)?;
@@ -224,7 +226,7 @@ impl crate::com::github::javaparser::abstract_char_stream::AbstractCharStream fo
 			self.base.bufpos += self.base.bufsize;
 		}
 	}
-	fn get_image(&self) -> java::lang::String {
+	fn get_image(&self) -> String {
 		if self.base.bufpos >= self.base.token_begin {
 			// from tokenBegin to bufpos
 			return String::new(self.base.buffer, self.base.token_begin, self.base.bufpos - self.base.token_begin + 1);
@@ -298,12 +300,12 @@ impl crate::com::github::javaparser::abstract_char_stream::AbstractCharStream fo
 	fn set_track_line_column(&mut self, b_track_line_column: bool) { self.base.m_b_track_line_column = b_track_line_column }
 }
 
-impl crate::com::github::javaparser::simple_char_stream::SimpleCharStream for SimpleCharStream {
+impl SimpleCharStream for SimpleCharStream {
 
 }
 
 impl SimpleCharStream {
-	pub fn new(dstream: &crate::com::github::javaparser::provider::Provider, startline: i32, startcolumn: i32, buffersize: i32) -> crate::com::github::javaparser::simple_char_stream::SimpleCharStream {
+	pub fn new(dstream: &Provider, startline: i32, startcolumn: i32, buffersize: i32) -> SimpleCharStream {
 		let mut self_ = SimpleCharStream {
 			base: AbstractCharStream::new(startline, startcolumn, buffersize),
 			input_stream: null,
@@ -313,13 +315,13 @@ impl SimpleCharStream {
 		self_
 	}
 
-	pub fn new(dstream: &crate::com::github::javaparser::provider::Provider, startline: i32, startcolumn: i32) -> crate::com::github::javaparser::simple_char_stream::SimpleCharStream {
+	pub fn new(dstream: &Provider, startline: i32, startcolumn: i32) -> SimpleCharStream {
 		SimpleCharStream::new(dstream, startline, startcolumn, crate::com::github::javaparser::abstract_char_stream::AbstractCharStream::DEFAULT_BUF_SIZE)
 	}
 
-	pub fn new(dstream: &crate::com::github::javaparser::provider::Provider) -> crate::com::github::javaparser::simple_char_stream::SimpleCharStream {
+	pub fn new(dstream: &Provider) -> SimpleCharStream {
 		SimpleCharStream::new(dstream, 1, 1, crate::com::github::javaparser::abstract_char_stream::AbstractCharStream::DEFAULT_BUF_SIZE)
 	}
 }
 
-impl crate::com::github::javaparser::char_stream::CharStream for SimpleCharStream {}
+impl CharStream for SimpleCharStream {}

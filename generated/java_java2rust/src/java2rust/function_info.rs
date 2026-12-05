@@ -1,3 +1,5 @@
+use crate::java2rust::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 // use org::jspecify::annotations::Nullable;  // no such package in this run
@@ -8,20 +10,20 @@ use java::util::Set;
 /// /// initializer block). Stored on the declaration node itself (see
 /// /// {@link RustData}) so every renderer shares a single analyzed instance.
 pub struct FunctionInfo {
-	item: crate::java2rust::rust_item::RustItem,
-	id: java::lang::String,
-	name: java::lang::String,
-	visibility: crate::java2rust::rust_visibility::RustVisibility,
-	typarams: crate::java2rust::rust_ty_params::RustTyParams = RustTyParams::new(),
-	params: crate::java2rust::rust_params::RustParams,
-	thrown: java::util::Set = LinkedHashSet::new(),
-	calls: crate::java2rust::rust_calls::RustCalls = RustCalls::new(),
-	return_type: java::lang::String,
-	body: java::lang::String,
+	item: RustItem,
+	id: String,
+	name: String,
+	visibility: RustVisibility,
+	typarams: RustTyParams = RustTyParams::new(),
+	params: RustParams,
+	thrown: Set = LinkedHashSet::new(),
+	calls: RustCalls = RustCalls::new(),
+	return_type: String,
+	body: String,
 }
 
 impl FunctionInfo {
-	fn new(item: &crate::java2rust::rust_item::RustItem, id: &java::lang::String, name: &java::lang::String, visibility: &crate::java2rust::rust_visibility::RustVisibility, params: &crate::java2rust::rust_params::RustParams) -> crate::java2rust::function_info::FunctionInfo {
+	fn new(item: &RustItem, id: &String, name: &String, visibility: &RustVisibility, params: &RustParams) -> FunctionInfo {
 		let mut self_ = FunctionInfo {
 			item: null,
 			id: null,
@@ -41,7 +43,7 @@ impl FunctionInfo {
 		self_
 	}
 
-	pub fn analyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze(&self, transpiler: &JavaTranspiler) {
 		self.prepare(transpiler);
 		self.calls.analyze(transpiler);
 		// Assign all thrown errors
@@ -53,17 +55,17 @@ impl FunctionInfo {
 	}
 
 	/// /// Analyzes the type and value parameters (no-op when absent).
-	fn prepare(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
+	fn prepare(&self, transpiler: &JavaTranspiler) {}
 
-	pub fn thrown(&self) -> java::util::Set {
+	pub fn thrown(&self) -> Set {
 		return self.thrown;
 	}
 
 	/// /// Adds the exceptions declared on the declaration.
-	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
+	fn thrown(&self, transpiler: &JavaTranspiler) {}
 
 	/// /// Renders the body and return type.
-	fn render(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {}
+	fn render(&self, transpiler: &JavaTranspiler) {}
 
 	/// /// Whether this member is static, which decides how an unqualified call inside
 	/// /// it finds its receiver (a static member through its declaring type, an instance one
@@ -73,15 +75,15 @@ impl FunctionInfo {
 		return false;
 	}
 
-	pub fn item(&self) -> crate::java2rust::rust_item::RustItem {
+	pub fn item(&self) -> RustItem {
 		return self.item;
 	}
 
-	pub fn params(&self) -> crate::java2rust::rust_params::RustParams {
+	pub fn params(&self) -> RustParams {
 		return self.params;
 	}
 
-	pub fn calls(&self) -> crate::java2rust::rust_calls::RustCalls {
+	pub fn calls(&self) -> RustCalls {
 		return self.calls;
 	}
 }

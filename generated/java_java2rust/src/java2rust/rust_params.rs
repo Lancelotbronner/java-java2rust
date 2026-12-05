@@ -1,3 +1,5 @@
+use crate::java2rust::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::body::parameter::Parameter;
 // use org::jspecify::annotations::Nullable;  // no such package in this run
 use java::util::Collections;
@@ -6,13 +8,13 @@ use java::util::Objects;
 use java::util::StringJoiner;
 
 pub struct RustParams {
-	params: java::util::List,
-	r#self: crate::java2rust::rust_self::RustSelf,
-	cache: java::lang::String,
+	params: List,
+	r#self: RustSelf,
+	cache: String,
 }
 
 impl RustParams {
-	pub fn new(r#self: &crate::java2rust::rust_self::RustSelf, java: &java::util::List) -> crate::java2rust::rust_params::RustParams {
+	pub fn new(r#self: &RustSelf, java: &List) -> RustParams {
 		let mut self_ = RustParams {
 			params: null,
 			r#self: null,
@@ -24,14 +26,14 @@ impl RustParams {
 		self_
 	}
 
-	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze(&mut self, transpiler: &JavaTranspiler) {
 		for param in self.params {
 			param.analyze(transpiler);
 		}
 		self.cache = self.to_rust();
 	}
 
-	fn to_rust(&self) -> java::lang::String {
+	fn to_rust(&self) -> String {
 		let params: StringJoiner = StringJoiner::new(", ", "(", ")");
 		if self.r#self != null {
 			params.add(&self.r#self.template());
@@ -64,15 +66,15 @@ impl RustParams {
 		return self.params.size();
 	}
 
-	pub fn java(&self, name: &java::lang::String) -> crate::java2rust::rust_param::RustParam {
+	pub fn java(&self, name: &String) -> RustParam {
 		return self.params.stream().filter(|p| Objects::equals(&p.java.get_name_as_string(), name)).findFirst().orElse(null);
 	}
 
-	pub fn java(&self, parameter: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter) -> crate::java2rust::rust_param::RustParam {
+	pub fn java(&self, parameter: &Parameter) -> RustParam {
 		return self.params.stream().filter(|p| p.java == parameter).findFirst().orElse(null);
 	}
 
-	pub fn to_string(&mut self) -> java::lang::String {
+	pub fn to_string(&mut self) -> String {
 		if self.cache == null {
 			self.cache = self.to_rust();
 		}
@@ -80,4 +82,4 @@ impl RustParams {
 	}
 }
 
-pub static EMPTY: crate::java2rust::rust_params::RustParams = RustParams::new(null, &Collections::emptyList());
+pub static EMPTY: RustParams = RustParams::new(null, &Collections::emptyList());

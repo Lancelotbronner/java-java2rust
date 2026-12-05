@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::resolution::model::*;
+use java::lang::*;
 use crate::com::github::javaparser::quality::nullable::Nullable;
 use crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
 use crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration;
@@ -6,27 +8,27 @@ use java::util::Optional;
 /// A reference to a symbol. It can solved or not solved. If solved the corresponding
 /// declaration will be provided.
 /// @author Federico Tomassetti
-pub struct SymbolReference<S: crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration> {
+pub struct SymbolReference<S: ResolvedDeclaration> {
 	corresponding_declaration: S,
 }
 
-impl<S: crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration> SymbolReference {
+impl<S: ResolvedDeclaration> SymbolReference {
 	/// Create a solve reference to the given symbol.
-	pub fn solved<S: crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration, S2: S>(symbol_declaration: S2) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solved<S: ResolvedDeclaration, S2: S>(symbol_declaration: S2) -> SymbolReference {
 		return SymbolReference::new(symbol_declaration);
 	}
 
 	/// Create a reference for an unsolved symbol.
 	/// @return The created unsolved symbol reference.
 	/// @param <S> The symbol reference type.
-	pub fn unsolved<S: crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration>() -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn unsolved<S: ResolvedDeclaration>() -> SymbolReference {
 		return SymbolReference::new(null);
 	}
 
 	/// Create an unsolved reference specifying the type of the value expected.
 	/// @deprecated Consider using {@link #unsolved()} instead.
-	pub fn unsolved<S: crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration, S2: S>(clazz: &java::lang::Class) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		return crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::unsolved();
+	pub fn unsolved<S: ResolvedDeclaration, S2: S>(clazz: &Class) -> SymbolReference {
+		return SymbolReference::unsolved();
 	}
 
 	/// Adapt a {@link SymbolReference} into another {@link SymbolReference}.
@@ -35,18 +37,18 @@ impl<S: crate::com::github::javaparser::resolution::declarations::resolved_decla
 	/// @return The adapted symbol reference.
 	/// @param <I> The Symbol Reference before adapting.
 	/// @param <O> The Symbol Reference after adapting.
-	pub fn adapt<I: crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration, O: crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration>(r#ref: &crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference, clazz: &java::lang::Class) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn adapt<I: ResolvedDeclaration, O: ResolvedDeclaration>(r#ref: &SymbolReference, clazz: &Class) -> SymbolReference {
 		let declaration: Optional = r#ref.get_declaration();
 		if declaration.isPresent() {
 			let symbol: I = declaration.get();
 			if clazz.isInstance(symbol) {
-				return crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::solved(&clazz.cast(symbol));
+				return SymbolReference::solved(&clazz.cast(symbol));
 			}
 		}
-		return crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference::unsolved();
+		return SymbolReference::unsolved();
 	}
 
-	fn new(corresponding_declaration: S) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn new(corresponding_declaration: S) -> SymbolReference {
 		let mut self_ = SymbolReference {
 			corresponding_declaration: null,
 		};
@@ -57,7 +59,7 @@ impl<S: crate::com::github::javaparser::resolution::declarations::resolved_decla
 
 	/// Get the declaration associated with the Symbol.
 	/// @return an {@link Optional} with a present value if the symbol is solved, otherwise an empty {@link Optional}.
-	pub fn get_declaration(&self) -> java::util::Optional {
+	pub fn get_declaration(&self) -> Optional {
 		return Optional::ofNullable(self.corresponding_declaration);
 	}
 
@@ -71,7 +73,7 @@ impl<S: crate::com::github::javaparser::resolution::declarations::resolved_decla
 		return self.get_declaration().isPresent();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "SymbolReference{" + self.corresponding_declaration + "}";
 	}
 }

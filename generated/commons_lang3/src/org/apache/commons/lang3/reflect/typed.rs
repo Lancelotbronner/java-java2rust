@@ -1,3 +1,4 @@
+use crate::org::apache::commons::lang3::reflect::*;
 use java::lang::reflect::Type;
 
 /// Generalization of "has a type."
@@ -7,5 +8,5 @@ use java::lang::reflect::Type;
 pub trait Typed<T> {
 	/// Gets the {@link Type} represented by this entity.
 	/// @return Type
-	fn get_type(&self) -> java::lang::reflect::Type;
+	fn get_type(&self) -> Type;
 }

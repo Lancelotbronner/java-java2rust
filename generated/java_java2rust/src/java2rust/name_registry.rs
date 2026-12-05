@@ -1,3 +1,5 @@
+use crate::java2rust::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
 // use org::jspecify::annotations::NonNull;  // no such package in this run
@@ -11,15 +13,15 @@ use java::util::Map;
 /// /// {@link FunctionInfo} (so a single info is shared per Java method).
 /// /// Unregistered ids print as {@code /* Java */}.
 pub struct NameRegistry {
-	diagnostics: crate::java2rust::diagnostics::Diagnostics,
-	names: java::util::Map = HashMap::new(),
-	items: java::util::Map = HashMap::new(),
-	methods: java::util::Map = HashMap::new(),
-	printing: java::lang::String,
+	diagnostics: Diagnostics,
+	names: Map = HashMap::new(),
+	items: Map = HashMap::new(),
+	methods: Map = HashMap::new(),
+	printing: String,
 }
 
 impl NameRegistry {
-	pub fn new(diagnostics: &crate::java2rust::diagnostics::Diagnostics) -> crate::java2rust::name_registry::NameRegistry {
+	pub fn new(diagnostics: &Diagnostics) -> NameRegistry {
 		let mut self_ = NameRegistry {
 			diagnostics: null,
 			printing: null,
@@ -30,21 +32,21 @@ impl NameRegistry {
 		self_
 	}
 
-	pub fn register(&self, item: &crate::java2rust::rust_item::RustItem) {
+	pub fn register(&self, item: &RustItem) {
 		self.names.put(&item.id(), &item.path());
 		self.items.put(&item.id(), item);
 	}
 
 	/// /// The registered IR item for a resolved type id, if any.
-	pub fn item(&self, id: &java::lang::String) -> crate::java2rust::rust_item::RustItem {
+	pub fn item(&self, id: &String) -> RustItem {
 		return self.items.get(id);
 	}
 
-	pub fn register_name(&self, id: &java::lang::String, name: &java::lang::String) {
+	pub fn register_name(&self, id: &String, name: &String) {
 		self.names.put(id, name);
 	}
 
-	pub fn name_of(&self, id: &java::lang::String) -> java::lang::String {
+	pub fn name_of(&self, id: &String) -> String {
 		let name: String = self.names.get(id);
 		return if name == null { null } else { self.qualified(id, name) };
 	}
@@ -56,7 +58,7 @@ impl NameRegistry {
 	/// /// and its registered name is the declaring type’s path plus the member (see
 	/// /// {@link JavaPreanalyzer#visit(VariableDeclarator, Object)}), so the owner supplies the path
 	/// /// whose root gets swapped.
-	fn qualified(&self, id: &java::lang::String, name: &java::lang::String) -> java::lang::String {
+	fn qualified(&self, id: &String, name: &String) -> String {
 		let mut item: RustItem = self.items.get(id);
 		let mut path: String = if item == null { null } else { item.path() };
 		// name carries that type’s path, so the root can be re-rooted from the owner.
@@ -76,16 +78,16 @@ impl NameRegistry {
 		return item.absolute_path() + name.substring(&path.length());
 	}
 
-	pub fn name_of(&self, id: &java::lang::String, default_value: &java::lang::String) -> java::lang::String {
+	pub fn name_of(&self, id: &String, default_value: &String) -> String {
 		let name: String = self.names.get(id);
 		return if name == null { default_value } else { self.qualified(id, name) };
 	}
 
-	pub fn register(&self, method: &crate::java2rust::function_info::FunctionInfo) {
+	pub fn register(&self, method: &FunctionInfo) {
 		self.methods.put(method.id, method);
 	}
 
-	pub fn method(&self, qualified_signature: &java::lang::String) -> crate::java2rust::function_info::FunctionInfo {
+	pub fn method(&self, qualified_signature: &String) -> FunctionInfo {
 		let m: FunctionInfo = self.methods.get(qualified_signature);
 		if m == null {
 			self.diagnostics.error(&"Unknown method (not registered) '%s'".formatted(qualified_signature));
@@ -93,25 +95,25 @@ impl NameRegistry {
 		return m;
 	}
 
-	pub fn method(&self, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> crate::java2rust::function_info::FunctionInfo {
+	pub fn method(&self, resolved: &ResolvedMethodDeclaration) -> FunctionInfo {
 		return self.methods.get(&resolved.get_qualified_signature());
 	}
 
 	/// /// Every registered method info, for passes that walk the whole call graph
 	/// /// (see {@link JavaTranspiler.propagateSelfMut}).
-	pub fn all_methods(&self) -> java::util::Collection {
+	pub fn all_methods(&self) -> Collection {
 		return self.methods.values();
 	}
 
 	/// /// Every registered IR item, for passes that walk the whole type graph
 	/// /// (see {@link JavaTranspiler.composeSupers}).
-	pub fn all_items(&self) -> java::util::Collection {
+	pub fn all_items(&self) -> Collection {
 		return self.items.values();
 	}
 
 	/// /// The info for a method declaration, created (and stored on the node)
 	/// /// when the declaration was not visited by the preanalyze pass.
-	pub fn method(&self, decl: &javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration) -> crate::java2rust::function_info::FunctionInfo {
+	pub fn method(&self, decl: &MethodDeclaration) -> FunctionInfo {
 		let mut method: MethodInfo = RustData::method(decl)?;
 		if method == null {
 			method = MethodInfo::new(null, decl, &decl.resolve());

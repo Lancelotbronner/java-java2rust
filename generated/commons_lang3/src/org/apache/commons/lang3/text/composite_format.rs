@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::text::*;
+use java::lang::*;
 use java::text::FieldPosition;
 use java::text::Format;
 use java::text::ParseException;
@@ -10,17 +12,17 @@ use java::text::ParsePosition;
 /// <a href="https://commons.apache.org/proper/commons-text/javadocs/api-release/org/apache/commons/text/CompositeFormat.html">
 /// CompositeFormat</a>.
 pub struct CompositeFormat {
-	base: java::text::Format,
-	parser: java::text::Format,
-	formatter: java::text::Format,
+	base: Format,
+	parser: Format,
+	formatter: Format,
 }
 
 impl CompositeFormat {
 	const serialVersionUID: i64 = -4329119827877627683;
 
-	pub fn new(parser: &java::text::Format, formatter: &java::text::Format) -> crate::org::apache::commons::lang3::text::composite_format::CompositeFormat {
+	pub fn new(parser: &Format, formatter: &Format) -> CompositeFormat {
 		let mut self_ = CompositeFormat {
-			base: java::text::Format::new(),
+			base: Format::new(),
 			parser: null,
 			formatter: null,
 		};
@@ -36,19 +38,19 @@ impl CompositeFormat {
 	/// @param pos the FieldPosition to use (or ignore).
 	/// @return {@code toAppendTo}
 	/// @see Format#format(Object, StringBuffer, FieldPosition)
-	pub fn format(&self, obj: &java::lang::Object, to_append_to: &java::lang::StringBuffer, pos: &java::text::FieldPosition) -> java::lang::StringBuffer {
+	pub fn format(&self, obj: &Object, to_append_to: &StringBuffer, pos: &FieldPosition) -> StringBuffer {
 		return self.formatter.format(obj, to_append_to, pos);
 	}
 
 	/// Provides access to the parser Format implementation.
 	/// @return formatter Format implementation
-	pub fn get_formatter(&self) -> java::text::Format {
+	pub fn get_formatter(&self) -> Format {
 		return self.formatter;
 	}
 
 	/// Provides access to the parser Format implementation.
 	/// @return parser Format implementation
-	pub fn get_parser(&self) -> java::text::Format {
+	pub fn get_parser(&self) -> Format {
 		return self.parser;
 	}
 
@@ -59,7 +61,7 @@ impl CompositeFormat {
 	/// (error index)
 	/// @return the parsed Object
 	/// @see Format#parseObject(String, ParsePosition)
-	pub fn parse_object(&self, source: &java::lang::String, pos: &java::text::ParsePosition) -> java::lang::Object {
+	pub fn parse_object(&self, source: &String, pos: &ParsePosition) -> Object {
 		return self.parser.parseObject(source, pos);
 	}
 
@@ -67,11 +69,11 @@ impl CompositeFormat {
 	/// @param input String to reformat
 	/// @return A reformatted String
 	/// @throws ParseException thrown by parseObject(String) call
-	pub fn reformat(&self, input: &java::lang::String) -> java::lang::String {
+	pub fn reformat(&self, input: &String) -> String {
 		return self.format(&self.parseObject(input));
 	}
 }
 
 impl java::io::Serializable for CompositeFormat {}
 
-impl java::lang::Cloneable for CompositeFormat {}
+impl Cloneable for CompositeFormat {}

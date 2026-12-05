@@ -1,6 +1,8 @@
+use crate::com::github::javaparser::symbolsolver::javassistmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
-use javaparser_core::com::github::javaparser::resolution::declarations;
+use javaparser_core::com::github::javaparser::resolution::declarations::*;
 use javaparser_core::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic;
 use javaparser_core::com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder;
 use javaparser_core::com::github::javaparser::resolution::model::typesystem::null_type::NullType;
@@ -9,7 +11,7 @@ use javaparser_core::com::github::javaparser::resolution::types::resolved_refere
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::lang::reflect::Method;
 use java::lang::reflect::Proxy;
-use java::util;
+use java::util::*;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
 // use javassist::CtClass;  // no such package in this run
@@ -22,12 +24,12 @@ use java::util::stream::Stream;
 /// @author Federico Tomassetti
 pub struct JavassistTypeDeclarationAdapter {
 	ct_class: /* Java */ CtClass,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	type_declaration: javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration,
+	type_solver: TypeSolver,
+	type_declaration: ResolvedReferenceTypeDeclaration,
 }
 
 impl JavassistTypeDeclarationAdapter {
-	const JDK_ANNOTATION_CLASS_NAME: java::lang::String = "java.lang.annotation.Annotation";
+	const JDK_ANNOTATION_CLASS_NAME: String = "java.lang.annotation.Annotation";
 
 	// init {  // Rust has no static initializer
 	// 	// Try to resolve the JDK annotation type method
@@ -44,7 +46,7 @@ impl JavassistTypeDeclarationAdapter {
 	// 	}
 	// }
 
-	pub fn get_super_class(&self) -> java::util::Optional {
+	pub fn get_super_class(&self) -> Optional {
 		let r0 = 'try0: {
 			if "java.lang.Object".equals(&self.ct_class.get_class_file().get_name()) {
 				// If this is java.lang.Object, ignore the presence of any superclass (preventing any infinite loops).
@@ -72,11 +74,11 @@ impl JavassistTypeDeclarationAdapter {
 		}
 	}
 
-	pub fn get_interfaces(&self) -> java::util::List {
+	pub fn get_interfaces(&self) -> List {
 		return self.get_interfaces(false)?;
 	}
 
-	fn get_interfaces(&self, accept_incomplete_list: bool) -> java::util::List {
+	fn get_interfaces(&self, accept_incomplete_list: bool) -> List {
 		let interfaces: List = ArrayList::new();
 		let r0 = 'try0: {
 			if self.ct_class.get_generic_signature() == null {
@@ -129,7 +131,7 @@ impl JavassistTypeDeclarationAdapter {
 		return interfaces;
 	}
 
-	pub fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List {
+	pub fn get_ancestors(&self, accept_incomplete_list: bool) -> List {
 		let ancestors: List = ArrayList::new();
 		let r0 = 'try0: {
 			match self.get_super_class() {
@@ -151,15 +153,15 @@ impl JavassistTypeDeclarationAdapter {
 		return ancestors;
 	}
 
-	pub fn get_declared_methods(&self) -> java::util::Set {
+	pub fn get_declared_methods(&self) -> Set {
 		return Arrays::stream(&self.ct_class.get_declared_methods()).filter(|m| ((m.get_method_info().get_access_flags() & AccessFlag.BRIDGE) == 0) && ((m.get_method_info().get_access_flags() & AccessFlag.SYNTHETIC) == 0)).map(|m| JavassistMethodDeclaration::new(m, self.type_solver)).collect(&Collectors::toSet());
 	}
 
-	pub fn get_constructors(&self) -> java::util::List {
+	pub fn get_constructors(&self) -> List {
 		return Arrays::stream(&self.ct_class.get_constructors()).filter(|m| (m.get_method_info().get_access_flags() & AccessFlag.SYNTHETIC) == 0).map(|m| JavassistConstructorDeclaration::new(m, self.type_solver)).collect(&Collectors::toList());
 	}
 
-	pub fn get_declared_fields(&self) -> java::util::List {
+	pub fn get_declared_fields(&self) -> List {
 		let fields: List = ArrayList::new();
 		// First consider fields declared on this class
 		for field in self.ct_class.get_declared_fields() {
@@ -177,7 +179,7 @@ impl JavassistTypeDeclarationAdapter {
 	/*
 	     * Returns a set of the declared annotation on this type
 	     */
-	pub fn get_declared_annotations(&self) -> java::util::Set {
+	pub fn get_declared_annotations(&self) -> Set {
 		let r0 = 'try0: {
 			let annotations: [Object; _] = self.ct_class.get_annotations();
 			return Stream::of(annotations).map(|annotation| self.get_annotation_type(annotation)).filter(|annotation_type| annotation_type != null).map(|annotation_type| match self.type_solver.solve_type(annotation_type) {
@@ -206,7 +208,7 @@ impl JavassistTypeDeclarationAdapter {
 		return Collections::EMPTY_SET;
 	}
 
-	fn get_annotation_type(&self, annotation: &java::lang::Object) -> java::lang::String {
+	fn get_annotation_type(&self, annotation: &Object) -> String {
 		let mut type_name: String = null;
 		let r0 = 'try0: {
 			let annotation_class: Class = Proxy::getInvocationHandler(annotation).invoke(annotation, crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_type_declaration_adapter::JDK_ANNOTATION_TYPE_METHOD, null) as Class;
@@ -221,7 +223,7 @@ impl JavassistTypeDeclarationAdapter {
 		return type_name;
 	}
 
-	pub fn get_type_parameters(&self) -> java::util::List {
+	pub fn get_type_parameters(&self) -> List {
 		if null == self.ct_class.get_generic_signature() {
 			return Collections::emptyList();
 		}
@@ -241,7 +243,7 @@ impl JavassistTypeDeclarationAdapter {
 		}
 	}
 
-	pub fn container_type(&self) -> java::util::Optional {
+	pub fn container_type(&self) -> Optional {
 		let r0 = 'try0: {
 			return if self.ct_class.get_declaring_class() == null { Optional::empty() } else { Optional::of(&JavassistFactory::to_type_declaration(&self.ct_class.get_declaring_class(), self.type_solver)) };
 			break 'try0 Ok(());
@@ -257,7 +259,7 @@ impl JavassistTypeDeclarationAdapter {
 		}
 	}
 
-	pub fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, r#type: &ResolvedType) -> bool {
 		if java::lang::instance_of::<NullType>(r#type) {
 			return true;
 		}
@@ -282,7 +284,7 @@ impl JavassistTypeDeclarationAdapter {
 		return false;
 	}
 
-	pub fn is_assignable_by(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool {
+	pub fn is_assignable_by(&self, other: &ResolvedReferenceTypeDeclaration) -> bool {
 		return self.is_assignable_by(ReferenceTypeImpl::new(other));
 	}
 
@@ -295,7 +297,7 @@ impl JavassistTypeDeclarationAdapter {
 	/// {@code class Foo { class Bar {} }
 	/// In the example above we expect the nested types for {@code Foo} to be {@code Bar}.
 	/// @return The nested classes.
-	pub fn internal_types(&self) -> java::util::Set {
+	pub fn internal_types(&self) -> Set {
 		let r0 = 'try0: {
 			return Stream::of(&self.ct_class.get_nested_classes()).map(|clazz| JavassistFactory::to_type_declaration(clazz, self.type_solver)).collect(&Collectors::toSet());
 			break 'try0 Ok(());
@@ -313,4 +315,4 @@ impl JavassistTypeDeclarationAdapter {
 	}
 }
 
-static JDK_ANNOTATION_TYPE_METHOD: java::lang::reflect::Method = null;
+static JDK_ANNOTATION_TYPE_METHOD: Method = null;

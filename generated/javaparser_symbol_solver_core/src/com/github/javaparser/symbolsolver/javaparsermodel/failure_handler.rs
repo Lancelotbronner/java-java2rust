@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
 use java::util::HashMap;
 use java::util::Map;
@@ -14,11 +16,11 @@ impl FailureHandler {
 	// 	crate::com::github::javaparser::symbolsolver::javaparsermodel::failure_handler::FAILURE_CONVERTER.put(java::lang::class_of::<UnsolvedSymbolException>(), |th: &Throwable| th as RuntimeException);
 	// }
 
-	pub fn handle(&self, th: &java::lang::Throwable) -> java::lang::RuntimeException {
+	pub fn handle(&self, th: &Throwable) -> RuntimeException {
 		return self.handle(th, null);
 	}
 
-	pub fn handle(&self, th: &java::lang::Throwable, message: &java::lang::String) -> java::lang::RuntimeException {
+	pub fn handle(&self, th: &Throwable, message: &String) -> RuntimeException {
 		// searching for exact mapping
 		let converter: Function = crate::com::github::javaparser::symbolsolver::javaparsermodel::failure_handler::FAILURE_CONVERTER.get(&self.find_root_cause(th).getClass());
 		if converter != null {
@@ -31,7 +33,7 @@ impl FailureHandler {
 		return self.get_runtime_exception_from(&self.find_root_cause(th), message);
 	}
 
-	fn find_root_cause<E: java::lang::Throwable>(&self, failure: &mut java::lang::Throwable) -> E {
+	fn find_root_cause<E: Throwable>(&self, failure: &mut Throwable) -> E {
 		while failure != null {
 			if self.is_root_cause(failure) {
 				return failure as E;
@@ -41,11 +43,11 @@ impl FailureHandler {
 		unimplemented!();
 	}
 
-	fn is_root_cause(&self, th: &java::lang::Throwable) -> bool {
+	fn is_root_cause(&self, th: &Throwable) -> bool {
 		return th.getCause() == null;
 	}
 
-	fn get_runtime_exception_from(&self, th: &java::lang::Throwable, message: &java::lang::String) -> java::lang::RuntimeException {
+	fn get_runtime_exception_from(&self, th: &Throwable, message: &String) -> RuntimeException {
 		if message == null || message.isEmpty() {
 			return RuntimeException::new(&self.find_root_cause(th));
 		}
@@ -53,4 +55,4 @@ impl FailureHandler {
 	}
 }
 
-static FAILURE_CONVERTER: java::util::Map = HashMap::new();
+static FAILURE_CONVERTER: Map = HashMap::new();

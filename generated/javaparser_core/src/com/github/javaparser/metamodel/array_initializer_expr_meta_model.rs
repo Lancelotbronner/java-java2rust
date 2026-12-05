@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr;
 use java::util::Optional;
@@ -9,12 +10,12 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ArrayInitializerExprMetaModel {
-	base: crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel,
-	values_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: ExpressionMetaModel,
+	values_property_meta_model: PropertyMetaModel,
 }
 
 impl ArrayInitializerExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::array_initializer_expr_meta_model::ArrayInitializerExprMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ArrayInitializerExprMetaModel {
 		ArrayInitializerExprMetaModel {
 			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ArrayInitializerExpr>(), "ArrayInitializerExpr", "com.github.javaparser.ast.expr", false, false),
 			values_property_meta_model: null,

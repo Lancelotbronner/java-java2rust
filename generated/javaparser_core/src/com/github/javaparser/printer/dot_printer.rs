@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use java::util::stream::Collectors::toList;
 use crate::com::github::javaparser::ast::node::Node;
@@ -14,7 +16,7 @@ pub struct DotPrinter {
 }
 
 impl DotPrinter {
-	pub fn new(output_node_type: bool) -> crate::com::github::javaparser::printer::dot_printer::DotPrinter {
+	pub fn new(output_node_type: bool) -> DotPrinter {
 		let mut self_ = DotPrinter {
 			node_count: 0,
 			output_node_type: false,
@@ -24,7 +26,7 @@ impl DotPrinter {
 		self_
 	}
 
-	pub fn output(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::String {
+	pub fn output(&mut self, node: &Node) -> String {
 		self.node_count = 0;
 		let output: StringBuilder = StringBuilder::new();
 		output.append("digraph {");
@@ -33,7 +35,7 @@ impl DotPrinter {
 		return output.toString();
 	}
 
-	pub fn output(&mut self, node: &crate::com::github::javaparser::ast::node::Node, parent_node_name: &java::lang::String, name: &java::lang::String, builder: &java::lang::StringBuilder) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
+	pub fn output(&mut self, node: &Node, parent_node_name: &String, name: &String, builder: &StringBuilder) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(node)?;
 		let meta_model: NodeMetaModel = node.get_meta_model();
 		let all_property_meta_models: List = meta_model.get_all_property_meta_models();
@@ -42,15 +44,15 @@ impl DotPrinter {
 		let sub_lists: List = all_property_meta_models.stream().filter(PropertyMetaModel::isNodeList).collect(&java::util::stream::Collectors::toList());
 		let nd_name: String = self.next_node_name();
 		if self.output_node_type {
-			builder.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System + nd_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(name) + " (" + meta_model.get_type_name() + ")\"];");
-		}else {builder.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System + nd_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(name) + "\"];");
+			builder.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System + nd_name + " [label=\"" + DotPrinter::escape(name) + " (" + meta_model.get_type_name() + ")\"];");
+		}else {builder.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System + nd_name + " [label=\"" + DotPrinter::escape(name) + "\"];");
 		}
 		if parent_node_name != null {
 			builder.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System + parent_node_name + " -> " + nd_name + ";");
 		}
 		for a in attributes {
 			let attr_name: String = self.next_node_name();
-			builder.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System + attr_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(&a.get_name()) + "='" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(&a.get_value(node)?.toString()) + "'\"];");
+			builder.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System + attr_name + " [label=\"" + DotPrinter::escape(&a.get_name()) + "='" + DotPrinter::escape(&a.get_value(node)?.toString()) + "'\"];");
 			builder.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System + nd_name + " -> " + attr_name + ";");
 		}
 		for sn in sub_nodes {
@@ -63,7 +65,7 @@ impl DotPrinter {
 			let nl: NodeList<? extends Node> = sl.get_value(node)? as NodeList<? extends Node>;
 			if nl != null && nl.is_non_empty() {
 				let nd_lst_name: String = self.next_node_name();
-				builder.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System + nd_lst_name + " [label=\"" + crate::com::github::javaparser::printer::dot_printer::DotPrinter::escape(&sl.get_name()) + "\"];");
+				builder.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System + nd_lst_name + " [label=\"" + DotPrinter::escape(&sl.get_name()) + "\"];");
 				builder.append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System + nd_name + " -> " + nd_lst_name + ";");
 				let sl_name: String = sl.get_name().substring(0, sl.get_name().length() - 1);
 				for nd in nl {
@@ -73,11 +75,11 @@ impl DotPrinter {
 		}
 	}
 
-	fn next_node_name(&mut self) -> java::lang::String {
+	fn next_node_name(&mut self) -> String {
 		return "n" + ({ let node_count_ = self.node_count; self.node_count += 1; node_count_ });
 	}
 
-	fn escape(value: &java::lang::String) -> java::lang::String {
+	fn escape(value: &String) -> String {
 		return value.replace("\"", "\\\"");
 	}
 }

@@ -8,12 +8,12 @@ public class RecordTest {
 			public record Point(int x, int y) {}
 			""";
 		String expected = """
-			#[derive(Debug, Hash, Eq, PartialEq)]
-			pub struct Point {
-				x: i32,
-				y: i32,
-			}
-			""";
+		#[derive(Debug, Hash, Eq, PartialEq)]
+		pub struct Point {
+			x: i32,
+			y: i32,
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -30,24 +30,26 @@ public class RecordTest {
 			record Box(int[] data, String[] tail) {}
 			""";
 		String expected = """
-			#[derive(Debug, Hash, Eq, PartialEq)]
-			struct Point {
-				x: i32,
-				label: java::lang::String,
+		use java::lang::*;
+
+		#[derive(Debug, Hash, Eq, PartialEq)]
+		struct Point {
+			x: i32,
+			label: String,
+		}
+
+		impl Point {
+			fn describe(&self) -> String {
+				return self.label + ":" + self.x;
 			}
-			
-			impl Point {
-				fn describe(&self) -> java::lang::String {
-					return self.label + ":" + self.x;
-				}
-			}
-			
-			#[derive(Debug, Hash, Eq, PartialEq)]
-			struct Box {
-				data: &[i32],
-				tail: &[java::lang::String],
-			}
-			""";
+		}
+
+		#[derive(Debug, Hash, Eq, PartialEq)]
+		struct Box {
+			data: &[i32],
+			tail: &[String],
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -65,10 +67,12 @@ public class RecordTest {
 					public String toString() { return "P"; }
 				}
 				""", """
+				use java::lang::*;
+
 				#[derive(Debug, Hash, Eq, PartialEq)]
 				pub struct P {
 					a: i32,
-					b: java::lang::String,
+					b: String,
 				}
 				
 				impl P {
@@ -76,7 +80,7 @@ public class RecordTest {
 						return self.a > 10;
 					}
 				
-					pub fn equals(&self, o: &java::lang::Object) -> bool {
+					pub fn equals(&self, o: &Object) -> bool {
 						return true;
 					}
 				
@@ -84,10 +88,11 @@ public class RecordTest {
 						return 1;
 					}
 				
-					pub fn to_string(&self) -> java::lang::String {
+					pub fn to_string(&self) -> String {
 						return "P";
 					}
-				}""");
+				}
+				""");
 	}
 
 	// Records implement interfaces exactly like classes (javac compiles it; javaparser keeps
@@ -136,27 +141,27 @@ public class RecordTest {
 			}
 			""";
 		String expected = """
-			trait Small {}
-			
-			pub trait Big {
-				fn big(&self) -> bool;
+		trait Small {}
+
+		pub trait Big {
+			fn big(&self) -> bool;
+		}
+
+		#[derive(Debug, Hash, Eq, PartialEq)]
+		pub struct Q {
+			a: i32,
+		}
+
+		impl Q {
+			pub fn big(&self) -> bool {
+				return self.a > 10;
 			}
-			
-			#[derive(Debug, Hash, Eq, PartialEq)]
-			pub struct Q {
-				a: i32,
-			}
-			
-			impl Q {
-				pub fn big(&self) -> bool {
-					return self.a > 10;
-				}
-			}
-			
-			impl Small for Q {}
-			
-			impl crate::Big for Q {}
-			""";
+		}
+
+		impl crate::Small for Q {}
+
+		impl crate::Big for Q {}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -176,22 +181,24 @@ public class RecordTest {
 			}
 			""";
 		String expected = """
-			#[derive(Debug, Hash, Eq, PartialEq)]
-			struct Snippet {
-				text: java::lang::String,
-				line: i32,
+		use java::lang::*;
+
+		#[derive(Debug, Hash, Eq, PartialEq)]
+		struct Snippet {
+			text: String,
+			line: i32,
+		}
+
+		struct Other {
+			snippet: Snippet,
+		}
+
+		impl Other {
+			fn m(&mut self, s: &Snippet) {
+				self.snippet = s;
 			}
-			
-			struct Other {
-				snippet: crate::Snippet,
-			}
-			
-			impl Other {
-				fn m(&mut self, s: &crate::Snippet) {
-					self.snippet = s;
-				}
-			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -208,15 +215,18 @@ public class RecordTest {
 					Where where;
 				}
 				""", """
+				use java::lang::*;
+
 				struct TestParser {
-					r#where: crate::Where,
+					r#where: Where,
 				}
 				
 				#[derive(Debug, Hash, Eq, PartialEq)]
 				pub struct Where {
-					file: java::lang::String,
+					file: String,
 					line: i32,
-				}""");
+				}
+				""");
 	}
 
 	@Test
@@ -229,25 +239,27 @@ public class RecordTest {
 			}
 			""";
 		String expected = """
-			#[derive(Debug, Hash, Eq, PartialEq)]
-			pub struct P {
-				a: i32,
+		use java::lang::*;
+
+		#[derive(Debug, Hash, Eq, PartialEq)]
+		pub struct P {
+			a: i32,
+		}
+
+		impl P {
+			pub fn equals(&self, o: &Object) -> bool {
+				return true;
 			}
-			
-			impl P {
-				pub fn equals(&self, o: &java::lang::Object) -> bool {
-					return true;
-				}
-			
-				pub fn hash_code(&self) -> i32 {
-					return self.a;
-				}
-			
-				pub fn to_string(&self) -> java::lang::String {
-					return String::valueOf(self.a);
-				}
+
+			pub fn hash_code(&self) -> i32 {
+				return self.a;
 			}
-			""";
+
+			pub fn to_string(&self) -> String {
+				return String::valueOf(self.a);
+			}
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -263,21 +275,21 @@ public class RecordTest {
 			}
 			""";
 		String expected = """
-			#[derive(Debug, Hash, Eq, PartialEq)]
-			pub struct P {
-				a: i32,
+		#[derive(Debug, Hash, Eq, PartialEq)]
+		pub struct P {
+			a: i32,
+		}
+
+		impl P {
+			pub const LIMIT: i32 = 7;
+
+			pub fn seven(&self) -> i32 {
+				return 7;
 			}
-			
-			impl P {
-				pub const LIMIT: i32 = 7;
-			
-				pub fn seven(&self) -> i32 {
-					return 7;
-				}
-			}
-			
-			static s: i32 = 2;
-			""";
+		}
+
+		static s: i32 = 2;
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

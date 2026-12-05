@@ -1,3 +1,5 @@
+use crate::java2rust::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::java_parser::JavaParser;
 use javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration;
 use javaparser_core::com::github::javaparser::utils::source_zip::SourceZip;
@@ -9,18 +11,18 @@ use java::util::ArrayList;
 use java::util::List;
 
 pub struct RustJar {
-	id: java::lang::String,
-	name: java::lang::String,
-	path: java::nio::file::Path,
-	units: java::util::List = ArrayList::new(),
-	lib: crate::java2rust::rust_package::RustPackage,
-	main: crate::java2rust::rust_package::RustPackage,
-	diagnostics: crate::java2rust::diagnostics::Diagnostics,
-	parser_configuration: javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration,
+	id: String,
+	name: String,
+	path: Path,
+	units: List = ArrayList::new(),
+	lib: RustPackage,
+	main: RustPackage,
+	diagnostics: Diagnostics,
+	parser_configuration: ParserConfiguration,
 }
 
 impl RustJar {
-	pub fn new(id: &java::lang::String, name: &java::lang::String, path: &java::nio::file::Path, diagnostics: &crate::java2rust::diagnostics::Diagnostics, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::java2rust::rust_jar::RustJar {
+	pub fn new(id: &String, name: &String, path: &Path, diagnostics: &Diagnostics, parser_configuration: &ParserConfiguration) -> RustJar {
 		let mut self_ = RustJar {
 			id: null,
 			name: null,
@@ -43,7 +45,7 @@ impl RustJar {
 	}
 
 	/// /// Parses a source jar, creating units for each source file within.
-	pub fn sources(id: &java::lang::String, name: &java::lang::String, jar: &javaparser_core::com::github::javaparser::utils::source_zip::SourceZip, diagnostics: &crate::java2rust::diagnostics::Diagnostics, parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::java2rust::rust_jar::RustJar {
+	pub fn sources(id: &String, name: &String, jar: &SourceZip, diagnostics: &Diagnostics, parser_configuration: &ParserConfiguration) -> RustJar {
 		let r#crate: RustJar = RustJar::new(id, name, &jar.get_zip_path(), diagnostics, parser_configuration);
 		jar.set_parser_configuration(parser_configuration)?;
 		jar.parse(|relative_zip_entry_path, result| {
@@ -53,39 +55,39 @@ impl RustJar {
 			}
 			let unit: RustUnit = RustUnit::new(r#crate, &jar.get_zip_path().resolve(relative_zip_entry_path), pkg, result);
 			r#crate.units.add(unit);
-		} as Callback)?;
+		} as javaparser_core::com::github::javaparser::utils::source_zip::Callback)?;
 		return r#crate;
 	}
 
 	/// /// Adds a new unit to this jar.
-	pub fn add(&self, path: &java::nio::file::Path, pkg: &crate::java2rust::rust_package::RustPackage) /* thrown(java.io.IOException) */ {
+	pub fn add(&self, path: &Path, pkg: &RustPackage) /* thrown(java.io.IOException) */ {
 		self.units.add(RustUnit::new(self, pkg, path));
 	}
 
-	pub fn add_source_code(&self, path: &java::nio::file::Path, pkg: &crate::java2rust::rust_package::RustPackage, code: &java::lang::String) /* thrown(java.lang.AssertionError) */ {
+	pub fn add_source_code(&self, path: &Path, pkg: &RustPackage, code: &String) /* thrown(java.lang.AssertionError) */ {
 		let parser: JavaParser = JavaParser::new(self.parser_configuration);
 		let unit: RustUnit = RustUnit::new(self, path, pkg, &parser.parse(code)?);
 		unit.source = code;
 		self.units.add(unit);
 	}
 
-	pub fn preanalyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+	pub fn preanalyze(&self, transpiler: &JavaTranspiler) {
 		for unit in self.units {
 			unit.preanalyze(transpiler);
 		}
 	}
 
-	pub fn analyze_members(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze_members(&self, transpiler: &JavaTranspiler) {
 		self.lib.analyze_members(transpiler);
 		self.main.analyze_members(transpiler);
 	}
 
-	pub fn analyze_types(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze_types(&mut self, transpiler: &JavaTranspiler) {
 		self.lib.analyze_types(transpiler);
 		self.main.analyze_types(transpiler);
 	}
 
-	pub fn generate(&self, bundle: &crate::java2rust::bundle::Bundle, root: &java::nio::file::Path) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ {
+	pub fn generate(&self, bundle: &Bundle, root: &Path) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ {
 		let src: Path = root.resolve("src");
 		if !self.lib.is_empty() {
 			self.lib.generate(bundle, src)?;
@@ -96,14 +98,14 @@ impl RustJar {
 		bundle.add(&root.resolve("Cargo.toml"), &self.cargo())?;
 	}
 
-	pub fn cargo(&self) -> java::lang::String {
+	pub fn cargo(&self) -> String {
 		//TODO: version, metadata, dependencies, etc.
 		return r#"
 		[package]
 		name = "%s"
 		version = "0.1.0"
 		edition = "2024"
-		
+
 		[dependencies]
 		"#.formatted(self.name);
 	}

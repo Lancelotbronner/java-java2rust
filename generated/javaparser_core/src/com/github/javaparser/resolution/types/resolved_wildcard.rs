@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::resolution::types::*;
+use java::lang::*;
 use crate::com::github::javaparser::resolution::context::Context;
 use crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
 use java::util::List;
@@ -10,12 +12,12 @@ use java::util::Map;
 /// It is not possible to have both a lower and an upper bound at the same time.
 /// @author Federico Tomassetti
 pub struct ResolvedWildcard {
-	r#type: crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType,
-	bounded_type: crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	r#type: BoundType,
+	bounded_type: ResolvedType,
 }
 
 impl ResolvedWildcard {
-	fn new(r#type: &crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType, bounded_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
+	fn new(r#type: &BoundType, bounded_type: &ResolvedType) /* thrown(java.lang.IllegalArgumentException) */ -> ResolvedWildcard {
 		let mut self_ = ResolvedWildcard {
 			r#type: null,
 			bounded_type: null,
@@ -32,15 +34,15 @@ impl ResolvedWildcard {
 		self_
 	}
 
-	pub fn super_bound(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
+	pub fn super_bound(r#type: &ResolvedType) -> ResolvedWildcard {
 		return ResolvedWildcard::new(crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Super, r#type);
 	}
 
-	pub fn extends_bound(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
+	pub fn extends_bound(r#type: &ResolvedType) -> ResolvedWildcard {
 		return ResolvedWildcard::new(crate::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Extends, r#type);
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "WildcardUsage{" + "type=" + self.r#type + ", boundedType=" + self.bounded_type + '}';
 	}
 
@@ -48,11 +50,11 @@ impl ResolvedWildcard {
 		return true;
 	}
 
-	pub fn as_wildcard(&self) -> crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard {
+	pub fn as_wildcard(&self) -> ResolvedWildcard {
 		return self;
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -75,7 +77,7 @@ impl ResolvedWildcard {
 		return result;
 	}
 
-	pub fn describe(&self) -> java::lang::String {
+	pub fn describe(&self) -> String {
 		if self.r#type == null {
 			return "?";
 		}
@@ -100,14 +102,14 @@ impl ResolvedWildcard {
 		return self.is_super() || self.is_extends();
 	}
 
-	pub fn get_bounded_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_bounded_type(&self) -> ResolvedType {
 		if self.bounded_type == null {
 			return Err(IllegalStateException::new());
 		}
 		return self.bounded_type;
 	}
 
-	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &ResolvedType) -> bool {
 		if self.bounded_type == null {
 			// other.asReferenceType().getQualifiedName().equals(Object.class.getCanonicalName());
 			return false;
@@ -121,7 +123,7 @@ impl ResolvedWildcard {
 		return Err(RuntimeException::new());
 	}
 
-	pub fn replace_type_variables(&self, tp_to_replace: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_type_variables(&self, tp_to_replace: &ResolvedTypeParameterDeclaration, replaced: &ResolvedType, inferred_types: &Map) -> ResolvedType {
 		if replaced == null {
 			return Err(IllegalArgumentException::new());
 		}
@@ -138,7 +140,7 @@ impl ResolvedWildcard {
 		return self;
 	}
 
-	pub fn mention(&self, type_parameters: &java::util::List) -> bool {
+	pub fn mention(&self, type_parameters: &List) -> bool {
 		return self.bounded_type != null && self.bounded_type.mention(type_parameters)?;
 	}
 
@@ -153,7 +155,7 @@ impl ResolvedWildcard {
 	/*
 	     * Returns the bounded resolved type.
 	     */
-	pub fn solve_generic_types(&self, context: &crate::com::github::javaparser::resolution::context::Context) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn solve_generic_types(&self, context: &Context) -> ResolvedType {
 		if self.is_extends() || self.is_super() {
 			let bound_resolved: ResolvedType = self.get_bounded_type()?.solve_generic_types(context);
 			if self.is_extends() {
@@ -170,14 +172,14 @@ impl ResolvedWildcard {
 	// The erasure of a type variable (§4.4) is the erasure of its leftmost bound.
 	// This method returns null if no bound is declared. This is probably a limitation.
 	//
-	pub fn erasure(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn erasure(&self) -> ResolvedType {
 		return self.bounded_type;
 	}
 }
 
-impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for ResolvedWildcard {}
+impl ResolvedType for ResolvedWildcard {}
 
-pub static UNBOUNDED: crate::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard = ResolvedWildcard::new(null, null);
+pub static UNBOUNDED: ResolvedWildcard = ResolvedWildcard::new(null, null);
 
 pub enum BoundType {
 	Super,

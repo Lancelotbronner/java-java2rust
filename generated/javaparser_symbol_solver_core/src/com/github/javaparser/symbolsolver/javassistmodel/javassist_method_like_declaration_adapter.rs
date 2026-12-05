@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javassistmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration;
@@ -5,7 +7,7 @@ use javaparser_core::com::github::javaparser::resolution::declarations::resolved
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
 use javaparser_core::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
-use java::util;
+use java::util::*;
 use java::util::stream::Collectors;
 // use javassist::CtBehavior;  // no such package in this run
 // use javassist::bytecode::BadBytecode;  // no such package in this run
@@ -14,8 +16,8 @@ use java::util::stream::Collectors;
 
 pub struct JavassistMethodLikeDeclarationAdapter {
 	ct_behavior: /* Java */ CtBehavior,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	declaration: javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration,
+	type_solver: TypeSolver,
+	declaration: ResolvedMethodLikeDeclaration,
 	method_signature: /* Java */ SignatureAttribute.MethodSignature,
 }
 
@@ -24,7 +26,7 @@ impl JavassistMethodLikeDeclarationAdapter {
 		return self.method_signature.get_parameter_types().length;
 	}
 
-	pub fn get_param(&self, i: i32) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration {
+	pub fn get_param(&self, i: i32) -> ResolvedParameterDeclaration {
 		let mut variadic: bool = false;
 		if (self.ct_behavior.get_modifiers() & javassist.Modifier.VARARGS) > 0 {
 			variadic = i == (self.method_signature.get_parameter_types().length - 1);
@@ -34,7 +36,7 @@ impl JavassistMethodLikeDeclarationAdapter {
 		return JavassistParameterDeclaration::new(r#type, self.type_solver, variadic, &param_name.orElse(null));
 	}
 
-	pub fn get_type_parameters(&self) -> java::util::List {
+	pub fn get_type_parameters(&self) -> List {
 		if self.ct_behavior.get_generic_signature() == null {
 			return ArrayList::new();
 		}
@@ -50,7 +52,7 @@ impl JavassistMethodLikeDeclarationAdapter {
 		return if exceptions == null { 0 } else { exceptions.length };
 	}
 
-	pub fn get_specified_exception(&self, index: i32) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_specified_exception(&self, index: i32) -> ResolvedType {
 		if index < 0 {
 			return Err(IllegalArgumentException::new(&String::format("index < 0: %d", index)));
 		}
@@ -66,7 +68,7 @@ impl JavassistMethodLikeDeclarationAdapter {
 		return ReferenceTypeImpl::new(type_declaration, &Collections::emptyList());
 	}
 
-	pub fn get_return_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_return_type(&self) -> ResolvedType {
 		return JavassistUtils::signature_type_to_type(&self.method_signature.get_return_type(), self.type_solver, self.declaration);
 	}
 }

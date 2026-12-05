@@ -19,6 +19,9 @@
  * GNU Lesser General Public License for more details.
  */
 
+use crate::com::github::javaparser::*;
+use java::lang::*;
+
 pub trait Token {
 	/// An optional attribute value of the Token.
 	/// Tokens which are not used as syntactic sugar will often contain
@@ -26,9 +29,9 @@ pub trait Token {
 	/// interpreter. This attribute value is often different from the image.
 	/// Any subclass of Token that actually wants to return a non-null value can
 	/// override this method as appropriate.
-	fn get_value(&self) -> java::lang::Object;
+	fn get_value(&self) -> Object;
 	/// Returns the image.
-	fn to_string(&self) -> java::lang::String;
+	fn to_string(&self) -> String;
 }
 
 pub struct Token {
@@ -38,27 +41,27 @@ pub struct Token {
 	begin_column: i32,
 	end_line: i32,
 	end_column: i32,
-	image: java::lang::String,
-	next: crate::com::github::javaparser::token::Token,
-	special_token: crate::com::github::javaparser::token::Token,
+	image: String,
+	next: Token,
+	special_token: Token,
 }
 
-impl crate::com::github::javaparser::token::Token for Token {
+impl Token for Token {
 	/// An optional attribute value of the Token.
 	/// Tokens which are not used as syntactic sugar will often contain
 	/// meaningful values that will be used later on by the compiler or
 	/// interpreter. This attribute value is often different from the image.
 	/// Any subclass of Token that actually wants to return a non-null value can
 	/// override this method as appropriate.
-	fn get_value(&self) -> java::lang::Object { null }
+	fn get_value(&self) -> Object { null }
 	/// Returns the image.
-	fn to_string(&self) -> java::lang::String { self.image }
+	fn to_string(&self) -> String { self.image }
 }
 
 impl Token {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new() -> crate::com::github::javaparser::token::Token {
+	pub fn new() -> Token {
 		Token {
 			base: TokenBase::new(),
 			kind: 0,
@@ -72,11 +75,11 @@ impl Token {
 		}
 	}
 
-	pub fn new(n_kind: i32) -> crate::com::github::javaparser::token::Token {
+	pub fn new(n_kind: i32) -> Token {
 		Token::new(n_kind, null)
 	}
 
-	pub fn new(n_kind: i32, s_image: &java::lang::String) -> crate::com::github::javaparser::token::Token {
+	pub fn new(n_kind: i32, s_image: &String) -> Token {
 		let mut self_ = Token {
 			base: TokenBase::new(),
 			kind: 0,
@@ -102,14 +105,14 @@ impl Token {
 	/// case MyParserConstants.ID : return new IDToken(ofKind, image);
 	/// to the following switch statement. Then you can cast matchedToken
 	/// variable to the appropriate type and use sit in your lexical actions.
-	pub fn new_token(of_kind: i32, image: &java::lang::String) -> crate::com::github::javaparser::token::Token {
+	pub fn new_token(of_kind: i32, image: &String) -> Token {
 		match of_kind {
 			_ => Token::new(of_kind, image),
 		}
 	}
 
-	pub fn new_token(of_kind: i32) -> crate::com::github::javaparser::token::Token {
-		return crate::com::github::javaparser::token::Token::new_token(of_kind, null);
+	pub fn new_token(of_kind: i32) -> Token {
+		return Token::new_token(of_kind, null);
 	}
 }
 

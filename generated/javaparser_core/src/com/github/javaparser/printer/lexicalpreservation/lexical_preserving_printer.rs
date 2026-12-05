@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
+use java::lang::*;
 use crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants::*;
 use crate::com::github::javaparser::token_types::TokenTypes::eolTokenKind;
 use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
@@ -11,7 +13,7 @@ use crate::com::github::javaparser::ast::modifier::Modifier;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::node_list::NodeList;
 use crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
-use crate::com::github::javaparser::ast::comments;
+use crate::com::github::javaparser::ast::comments::*;
 use crate::com::github::javaparser::ast::node_types::node_with_variables::NodeWithVariables;
 use crate::com::github::javaparser::ast::observer::ast_observer::AstObserver;
 use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
@@ -20,14 +22,14 @@ use crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType;
 use crate::com::github::javaparser::ast::visitor::tree_visitor::TreeVisitor;
 use crate::com::github::javaparser::printer::concrete_syntax_model::ConcreteSyntaxModel;
 use crate::com::github::javaparser::printer::printer::Printer;
-use crate::com::github::javaparser::printer::concretesyntaxmodel;
+use crate::com::github::javaparser::printer::concretesyntaxmodel::*;
 use crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::CsmChild;
 use crate::com::github::javaparser::utils::line_separator::LineSeparator;
 use crate::com::github::javaparser::utils::pair::Pair;
 use java::lang::reflect::InvocationTargetException;
 use java::lang::reflect::Method;
 use java::lang::reflect::ParameterizedType;
-use java::util;
+use java::util::*;
 
 /// The LexicalPreservingPrinter is responsible for maintaining the original formatting
 /// and layout of Java source code when the Abstract Syntax Tree (AST) is modified.
@@ -61,10 +63,10 @@ impl LexicalPreservingPrinter {
 	pub fn setup<N>(node: N) -> N {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(node)?;
 		if crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::observer == null {
-			crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::observer = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::create_observer();
+			crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::observer = LexicalPreservingPrinter::create_observer();
 		}
 		node.get_token_range().ifPresent(|r| {
-			crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::store_initial_text(node);
+			LexicalPreservingPrinter::store_initial_text(node);
 			// Setup observer
 			if !node.is_registered(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::observer) {
 				node.register_for_subtree(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::observer)?;
@@ -76,14 +78,14 @@ impl LexicalPreservingPrinter {
 	/*
 	     * Returns true if the lexical preserving printer is initialized on the node
 	     */
-	pub fn is_available_on(node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	pub fn is_available_on(node: &Node) -> bool {
 		return node.contains_data(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::NODE_TEXT_DATA);
 	}
 
 	//
 	// Constructor and setup
 	//
-	fn create_observer() -> crate::com::github::javaparser::ast::observer::ast_observer::AstObserver {
+	fn create_observer() -> AstObserver {
 		return Observer::new();
 	}
 
@@ -96,7 +98,7 @@ impl LexicalPreservingPrinter {
 	/// This initial storage is crucial for later determining what has changed
 	/// and what should be preserved during printing.
 	/// @param cu The root node to process
-	fn store_initial_text(root: &crate::com::github::javaparser::ast::node::Node) {
+	fn store_initial_text(root: &Node) {
 		let tokens_by_node: Map = IdentityHashMap::new();
 		// We go over tokens and find to which nodes they belong. Note that we do not traverse the tokens as they were
 		// on a list but as they were organized in a tree. At each time we select only the branch corresponding to the
@@ -120,7 +122,7 @@ impl LexicalPreservingPrinter {
 	/// This method ensures that every node in the AST has its original
 	/// textual representation captured for lexical preservation.
 	/// @param node The parent node whose children should be processed
-	fn store_initial_text_for_one_node(node: &crate::com::github::javaparser::ast::node::Node, node_tokens: &mut java::util::List) /* thrown(java.lang.RuntimeException) */ {
+	fn store_initial_text_for_one_node(node: &Node, node_tokens: &mut List) /* thrown(java.lang.RuntimeException) */ {
 		if node_tokens == null {
 			node_tokens = Collections::emptyList();
 		}
@@ -136,28 +138,28 @@ impl LexicalPreservingPrinter {
 		for token in node_tokens {
 			elements.add(Pair::new(&token.get_range().get(), TokenTextElement::new(token)));
 		}
-		elements.sort(&java::util::Comparator::comparing(|e| e.a.begin));
+		elements.sort(&Comparator::comparing(|e| e.a.begin));
 		node.set_data(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::NODE_TEXT_DATA, NodeText::new(&elements.stream().map(|p| p.b).collect(&java::util::stream::Collectors::toList())));
 	}
 
 	//
 	// Iterators
 	//
-	fn tokens_preceeding(node: &crate::com::github::javaparser::ast::node::Node) -> java::util::Iterator {
+	fn tokens_preceeding(node: &Node) -> Iterator {
 		if !node.get_parent_node().isPresent() {
 			return EmptyIterator::new();
 		}
 		// There is the awfully painful case of the fake types involved in variable declarators and
 		// fields or variable declaration that are, of course, an exception...
-		let parent_node_text: NodeText = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(&node.get_parent_node().get());
+		let parent_node_text: NodeText = LexicalPreservingPrinter::get_or_create_node_text(&node.get_parent_node().get());
 		let index: i32 = parent_node_text.try_to_find_child(node);
 		if index == crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText::NOT_FOUND {
 			if java::lang::instance_of::<VariableDeclarator>(node.get_parent_node().get()) {
-				return crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::tokens_preceeding(&node.get_parent_node().get());
+				return LexicalPreservingPrinter::tokens_preceeding(&node.get_parent_node().get());
 			}
 			return EmptyIterator<TokenTextElement>::new();
 		}
-		return CascadingIterator::new(&TextElementIteratorsFactory::partial_reverse_iterator(parent_node_text, index - 1), || crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::tokens_preceeding(&node.get_parent_node().get()));
+		return CascadingIterator::new(&TextElementIteratorsFactory::partial_reverse_iterator(parent_node_text, index - 1), || LexicalPreservingPrinter::tokens_preceeding(&node.get_parent_node().get()));
 	}
 
 	//
@@ -172,7 +174,7 @@ impl LexicalPreservingPrinter {
 	/// - Maintains consistency with the original code style
 	/// @param node The node to print (typically a CompilationUnit)
 	/// @return A string representation of the node with preserved formatting
-	pub fn print(node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::String {
+	pub fn print(node: &Node) -> String {
 		let printer: Printer = DefaultLexicalPreservingPrinter::new();
 		return printer.print(node);
 	}
@@ -180,9 +182,9 @@ impl LexicalPreservingPrinter {
 	//
 	// Methods to handle transformations
 	//
-	fn pretty_printing_text_node(node: &crate::com::github::javaparser::ast::node::Node, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn pretty_printing_text_node(node: &Node, node_text: &NodeText) /* thrown(java.lang.UnsupportedOperationException) */ {
 		if java::lang::instance_of::<PrimitiveType>(node) {
-			crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::interpret(node, &ConcreteSyntaxModel::for_class(&node.getClass())?, node_text)?;
+			LexicalPreservingPrinter::interpret(node, &ConcreteSyntaxModel::for_class(&node.getClass())?, node_text)?;
 			return;
 		}
 		if java::lang::instance_of::<TraditionalJavadocComment>(node) {
@@ -205,13 +207,13 @@ impl LexicalPreservingPrinter {
 			node_text.add_token(&LexicalDifferenceCalculator::to_token(modifier)?, &modifier.get_keyword().as_string());
 			return;
 		}
-		crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::interpret(node, &ConcreteSyntaxModel::for_class(&node.getClass())?, node_text)?;
+		LexicalPreservingPrinter::interpret(node, &ConcreteSyntaxModel::for_class(&node.getClass())?, node_text)?;
 	}
 
 	/// TODO: Process CsmIndent and CsmUnindent before reaching this point
-	fn interpret(node: &crate::com::github::javaparser::ast::node::Node, csm: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
+	fn interpret(node: &Node, csm: &CsmElement, node_text: &NodeText) -> NodeText {
 		let calculated_syntax_model: CalculatedSyntaxModel = LexicalDifferenceCalculator::new().calculated_syntax_model_for_node(csm, node)?;
-		let initial_indentation: List = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_indentation(node);
+		let initial_indentation: List = LexicalPreservingPrinter::find_indentation(node);
 		let indentation_context: IndentationContext = IndentationContext::new(initial_indentation);
 		let mut pending_indentation: bool = false;
 		// Add a comment and line separator if necessary
@@ -246,7 +248,7 @@ impl LexicalPreservingPrinter {
 				}
 			} else if java::lang::instance_of::<CsmMix>(element) {
 				let csm_mix: CsmMix = element as CsmMix;
-				csm_mix.get_elements().forEach(|e| crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::interpret(node, e, node_text)?);
+				csm_mix.get_elements().forEach(|e| LexicalPreservingPrinter::interpret(node, e, node_text)?);
 			} else {
 				// following lines
 				if !(java::lang::instance_of::<CsmIndent>(element)) && !(java::lang::instance_of::<CsmUnindent>(element)) {
@@ -269,19 +271,19 @@ impl LexicalPreservingPrinter {
 	}
 
 	// Visible for testing
-	fn get_or_create_node_text(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText {
+	fn get_or_create_node_text(node: &Node) -> NodeText {
 		if !node.contains_data(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::NODE_TEXT_DATA) {
 			let node_text: NodeText = NodeText::new();
 			node.set_data(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::NODE_TEXT_DATA, node_text);
-			crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::pretty_printing_text_node(node, node_text)?;
+			LexicalPreservingPrinter::pretty_printing_text_node(node, node_text)?;
 		}
 		return node.get_data(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::NODE_TEXT_DATA)?;
 	}
 
 	// Visible for testing
-	fn find_indentation(node: &crate::com::github::javaparser::ast::node::Node) -> java::util::List {
+	fn find_indentation(node: &Node) -> List {
 		let following_newlines: List = LinkedList::new();
-		let it: Iterator = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::tokens_preceeding(node);
+		let it: Iterator = LexicalPreservingPrinter::tokens_preceeding(node);
 		while it.hasNext() {
 			let tte: TokenTextElement = it.next();
 			if tte.get_token_kind() == SINGLE_LINE_COMMENT || tte.is_newline() {
@@ -301,7 +303,7 @@ impl LexicalPreservingPrinter {
 	//
 	// Helper methods
 	//
-	fn is_returning_optional_node_list(m: &java::lang::reflect::Method) -> bool {
+	fn is_returning_optional_node_list(m: &Method) -> bool {
 		if !m.getReturnType().getCanonicalName().equals(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::JAVA_UTIL_OPTIONAL) {
 			return false;
 		}
@@ -309,11 +311,11 @@ impl LexicalPreservingPrinter {
 			return false;
 		}
 		let parameterized_type: ParameterizedType = m.getGenericReturnType() as ParameterizedType;
-		let optional_argument: Type = parameterized_type.getActualTypeArguments()[0];
+		let optional_argument: java::lang::reflect::Type = parameterized_type.getActualTypeArguments()[0];
 		return (optional_argument.getTypeName().startsWith(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::JAVAPARSER_AST_NODELIST));
 	}
 
-	fn find_node_list_name(node_list: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty {
+	fn find_node_list_name(node_list: &NodeList) -> ObservableProperty {
 		let parent: Node = node_list.get_parent_node_for_children();
 		for m in parent.getClass().getMethods() {
 			if m.getParameterCount() == 0 && m.getReturnType().getCanonicalName().equals(crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::JAVAPARSER_AST_NODELIST) {
@@ -339,7 +341,7 @@ impl LexicalPreservingPrinter {
 					Err(_) => (),
 					Ok(_) => (),
 				}
-			} else if m.getParameterCount() == 0 && crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::is_returning_optional_node_list(m) {
+			} else if m.getParameterCount() == 0 && LexicalPreservingPrinter::is_returning_optional_node_list(m) {
 				let r0 = 'try0: {
 					let raw: Optional = m.invoke(parent) as Optional;
 					if raw.isPresent() && raw.get() == node_list {
@@ -367,22 +369,22 @@ impl LexicalPreservingPrinter {
 	}
 }
 
-static JAVA_UTIL_OPTIONAL: java::lang::String = java::lang::class_of::<Optional>().getCanonicalName();
+static JAVA_UTIL_OPTIONAL: String = java::lang::class_of::<Optional>().getCanonicalName();
 
-static JAVAPARSER_AST_NODELIST: java::lang::String = java::lang::class_of::<NodeList>().getCanonicalName();
+static JAVAPARSER_AST_NODELIST: String = java::lang::class_of::<NodeList>().getCanonicalName();
 
-static observer: crate::com::github::javaparser::ast::observer::ast_observer::AstObserver;
+static observer: AstObserver;
 
-pub static NODE_TEXT_DATA: crate::com::github::javaparser::ast::data_key::DataKey = Anon::new();
+pub static NODE_TEXT_DATA: DataKey = Anon::new();
 
-static LEXICAL_DIFFERENCE_CALCULATOR: crate::com::github::javaparser::printer::lexicalpreservation::lexical_difference_calculator::LexicalDifferenceCalculator = LexicalDifferenceCalculator::new();
+static LEXICAL_DIFFERENCE_CALCULATOR: LexicalDifferenceCalculator = LexicalDifferenceCalculator::new();
 
 struct Observer {
-	base: crate::com::github::javaparser::ast::observer::propagating_ast_observer::PropagatingAstObserver,
+	base: PropagatingAstObserver,
 }
 
 impl Observer {
-	pub fn concrete_property_change(&self, observed_node: &crate::com::github::javaparser::ast::node::Node, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, old_value: &java::lang::Object, new_value: &java::lang::Object) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.NullPointerException | java.lang.UnsupportedOperationException) */ {
+	pub fn concrete_property_change(&self, observed_node: &Node, property: &ObservableProperty, old_value: &Object, new_value: &Object) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.NullPointerException | java.lang.UnsupportedOperationException) */ {
 		if old_value == new_value {
 			// Not really a change, ignore
 			return;
@@ -398,7 +400,7 @@ impl Observer {
 			let token_owner: Node = TokenOwnerDetector::find_token_owner(old_node)?;
 			// Check if we need to regenerate the token owner instead of just the parent
 			if TokenOwnerDetector::needs_regeneration(observed_node, token_owner, old_node) {
-				let token_owner_text: NodeText = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(token_owner)?;
+				let token_owner_text: NodeText = LexicalPreservingPrinter::get_or_create_node_text(token_owner)?;
 				if token_owner_text != null {
 					// Regenerate the token owner's NodeText instead of the observed node
 					crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LEXICAL_DIFFERENCE_CALCULATOR.calculate_property_change(token_owner_text, token_owner, property, old_value, new_value)?;
@@ -409,7 +411,7 @@ impl Observer {
 		}
 		if property == crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment {
 			let parent_node: Optional = observed_node.get_parent_node();
-			let mut node_text: NodeText = parent_node.map(|parent| crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(&parent_node.get())?).orElseGet(|| crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(observed_node)?);
+			let mut node_text: NodeText = parent_node.map(|parent| LexicalPreservingPrinter::get_or_create_node_text(&parent_node.get())?).orElseGet(|| LexicalPreservingPrinter::get_or_create_node_text(observed_node)?);
 			if old_value == null {
 				// this case corresponds to the addition of a comment
 				// Find the position of the comment node and put in front of it the [...]
@@ -433,7 +435,7 @@ impl Observer {
 	                     *   }
 	                     * }
 	                     * }
-	                     */ 
+	                     */
 				// Extract the existing indentation of the line where we'll insert the comment
 				let preceding_elements: List = node_text.get_elements().subList(0, index);
 				let existing_indent: List = IndentationCalculator::compute_from_preceding_elements(preceding_elements);
@@ -456,7 +458,7 @@ impl Observer {
 				// this case corresponds to a deletion of a comment
 				if java::lang::instance_of::<Comment>(old_value) {
 					if (old_value as Comment).is_orphan() {
-						node_text = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(observed_node)?;
+						node_text = LexicalPreservingPrinter::get_or_create_node_text(observed_node)?;
 					}
 					let index_and_count: Pair<Integer, Integer> = self.get_index_and_count_of_comment_tokens(old_value as Comment, node_text);
 					let index: i32 = index_and_count.a;
@@ -489,14 +491,14 @@ impl Observer {
 				}
 			}
 		}
-		let mut node_text: NodeText = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(observed_node)?;
+		let mut node_text: NodeText = LexicalPreservingPrinter::get_or_create_node_text(observed_node)?;
 		if node_text == null {
 			return Err(NullPointerException::new(&observed_node.getClass().getSimpleName()));
 		}
 		crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LEXICAL_DIFFERENCE_CALCULATOR.calculate_property_change(node_text, observed_node, property, old_value, new_value)?;
 	}
 
-	fn is_complete_line(&self, elements: &java::util::List, index: i32) -> bool {
+	fn is_complete_line(&self, elements: &List, index: i32) -> bool {
 		if index <= 0 || index >= elements.size() {
 			return false;
 		}
@@ -529,7 +531,7 @@ impl Observer {
 		return is_complete_line;
 	}
 
-	fn remove_all_extra_characters(&self, elements: &java::util::List, index: i32) {
+	fn remove_all_extra_characters(&self, elements: &List, index: i32) {
 		if index < 0 || index >= elements.size() {
 			return;
 		}
@@ -540,7 +542,7 @@ impl Observer {
 	/*
 	         * Removes all spaces,tabs characters before this position
 	         */
-	fn remove_all_extra_characters_before_position(&self, iterator: &java::util::ListIterator) {
+	fn remove_all_extra_characters_before_position(&self, iterator: &ListIterator) {
 		while iterator.hasPrevious() {
 			let text_element: TextElement = iterator.previous();
 			if text_element.is_space_or_tab() {
@@ -554,7 +556,7 @@ impl Observer {
 	/*
 	         * Removes all spaces,tabs or new line characters starting from this position
 	         */
-	fn remove_all_extra_characters_starting_from(&self, iterator: &java::util::ListIterator) {
+	fn remove_all_extra_characters_starting_from(&self, iterator: &ListIterator) {
 		while iterator.hasNext() {
 			let text_element: TextElement = iterator.next();
 			if text_element.is_space_or_tab() {
@@ -573,7 +575,7 @@ impl Observer {
 	/// header, footer, and content of the comment. This is not the case for MarkdownComments, however, since a
 	/// MarkdownComment is made up of a sequence of whitespace and line comment tokens. This sequence is therefore
 	/// manually reconstructed from the comment content.
-	fn convert_markdown_comment_content_to_tokens(&self, comment: &crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment) -> java::util::List {
+	fn convert_markdown_comment_content_to_tokens(&self, comment: &MarkdownComment) -> List {
 		let tokens: ArrayList = ArrayList::new();
 		let content: String = comment.get_content();
 		for i in 0..content.length() {
@@ -602,7 +604,7 @@ impl Observer {
 		return tokens;
 	}
 
-	fn make_comment_tokens(&self, new_comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> java::util::List {
+	fn make_comment_tokens(&self, new_comment: &Comment) -> List {
 		let tokens: List = ArrayList::new();
 		if new_comment.is_javadoc_comment() {
 			let t: TokenTextElement = TokenTextElement::new(JAVADOC_COMMENT, new_comment.get_header() + new_comment.get_content() + new_comment.get_footer());
@@ -621,7 +623,7 @@ impl Observer {
 		return tokens;
 	}
 
-	fn get_index_and_count_of_comment_tokens(&self, old_value: &crate::com::github::javaparser::ast::comments::comment::Comment, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> crate::com::github::javaparser::utils::pair::Pair {
+	fn get_index_and_count_of_comment_tokens(&self, old_value: &Comment, node_text: &NodeText) -> Pair {
 		let matching_tokens: List = self.find_token_text_element_for_comment(old_value, node_text);
 		if !matching_tokens.isEmpty() {
 			let matching_element: TextElement = matching_tokens.get(0);
@@ -636,7 +638,7 @@ impl Observer {
 	/*
 	         * Comment
 	         */
-	fn find_child_text_element_for_comment(&self, old_value: &crate::com::github::javaparser::ast::comments::comment::Comment, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
+	fn find_child_text_element_for_comment(&self, old_value: &Comment, node_text: &NodeText) -> List {
 		let mut matching_child_elements: List;
 		matching_child_elements = self.select_matching_child_elements(old_value, node_text);
 		if matching_child_elements.size() > 1 {
@@ -649,7 +651,7 @@ impl Observer {
 		return matching_child_elements;
 	}
 
-	fn select_matching_child_elements(&self, old_value: &crate::com::github::javaparser::ast::comments::comment::Comment, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
+	fn select_matching_child_elements(&self, old_value: &Comment, node_text: &NodeText) -> List {
 		let result: List = ArrayList::new();
 		let child_text_elements: List = node_text.get_elements().stream().filter(|e| e.is_child()).map(|c| c as ChildTextElement).collect(&java::util::stream::Collectors::toList());
 		let iterator: ListIterator = child_text_elements.listIterator();
@@ -668,11 +670,11 @@ impl Observer {
 		return result;
 	}
 
-	fn is_same_comment(&self, child_value: &crate::com::github::javaparser::ast::comments::comment::Comment, old_value: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
+	fn is_same_comment(&self, child_value: &Comment, old_value: &Comment) -> bool {
 		return child_value.get_content().equals(&old_value.get_content());
 	}
 
-	fn find_token_text_element_for_comment(&self, old_value: &crate::com::github::javaparser::ast::comments::comment::Comment, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText) -> java::util::List {
+	fn find_token_text_element_for_comment(&self, old_value: &Comment, node_text: &NodeText) -> List {
 		let mut matching_tokens: List;
 		if java::lang::instance_of::<TraditionalJavadocComment>(old_value) {
 			matching_tokens = node_text.get_elements().stream().filter(|e| e.is_token(JAVADOC_COMMENT)).map(|e| e as TokenTextElement).filter(|t| t.get_text().equals(&old_value.as_string())).collect(&java::util::stream::Collectors::toList());
@@ -730,7 +732,7 @@ impl Observer {
 	/// the new comment and the node will have the same indent.
 	/// @param nodeText The text of the node
 	/// @param index    The position at which the analysis should start
-	fn fix_indent_of_added_node(&self, node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, index: i32) {
+	fn fix_indent_of_added_node(&self, node_text: &NodeText, index: i32) {
 		if index <= 0 {
 			return;
 		}
@@ -764,13 +766,13 @@ impl Observer {
 		}
 	}
 
-	pub fn concrete_list_change(&self, changed_list: &crate::com::github::javaparser::ast::node_list::NodeList, r#type: &crate::com::github::javaparser::ast::observer::ast_observer::ListChangeType, index: i32, node_added_or_removed: &crate::com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
-		let node_text: NodeText = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(&changed_list.get_parent_node_for_children())?;
+	pub fn concrete_list_change(&self, changed_list: &NodeList, r#type: &ListChangeType, index: i32, node_added_or_removed: &Node) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
+		let node_text: NodeText = LexicalPreservingPrinter::get_or_create_node_text(&changed_list.get_parent_node_for_children())?;
 		/* final */ let mut difference_elements: List;
 		if r#type == crate::com::github::javaparser::ast::observer::ast_observer::ListChangeType::Removal {
-			difference_elements = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_removal_difference(&crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index)?;
+			difference_elements = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_removal_difference(&LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index)?;
 		} else if r#type == crate::com::github::javaparser::ast::observer::ast_observer::ListChangeType::Addition {
-			difference_elements = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_addition_difference(&crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index, node_added_or_removed)?;
+			difference_elements = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_addition_difference(&LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index, node_added_or_removed)?;
 		} else {
 			return Err(UnsupportedOperationException::new("Unknown change type: " + r#type));
 		}
@@ -778,22 +780,22 @@ impl Observer {
 		difference.apply()?;
 	}
 
-	pub fn concrete_list_replacement(&self, changed_list: &crate::com::github::javaparser::ast::node_list::NodeList, index: i32, old_value: &crate::com::github::javaparser::ast::node::Node, new_value: &crate::com::github::javaparser::ast::node::Node) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
-		let node_text: NodeText = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::get_or_create_node_text(&changed_list.get_parent_node_for_children())?;
-		let difference_elements: List = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_replacement_difference(&crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index, new_value)?;
+	pub fn concrete_list_replacement(&self, changed_list: &NodeList, index: i32, old_value: &Node, new_value: &Node) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException | java.lang.RuntimeException | java.lang.UnsupportedOperationException) */ {
+		let node_text: NodeText = LexicalPreservingPrinter::get_or_create_node_text(&changed_list.get_parent_node_for_children())?;
+		let difference_elements: List = crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LEXICAL_DIFFERENCE_CALCULATOR.calculate_list_replacement_difference(&LexicalPreservingPrinter::find_node_list_name(changed_list)?, changed_list, index, new_value)?;
 		let difference: Difference = Difference::new(difference_elements, node_text, &changed_list.get_parent_node_for_children());
 		difference.apply()?;
 	}
 }
 
-impl crate::com::github::javaparser::ast::observer::ast_observer::AstObserver for Observer {}
+impl AstObserver for Observer {}
 
 struct Anon;
 
 impl Anon {
-	pub fn process(&self, node: &crate::com::github::javaparser::ast::node::Node) /* thrown(java.lang.RuntimeException) */ {
+	pub fn process(&self, node: &Node) /* thrown(java.lang.RuntimeException) */ {
 		if !node.is_phantom() {
-			crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_printer::LexicalPreservingPrinter::store_initial_text_for_one_node(node, &tokens_by_node.get(node))?;
+			LexicalPreservingPrinter::store_initial_text_for_one_node(node, &tokens_by_node.get(node))?;
 		}
 	}
 }

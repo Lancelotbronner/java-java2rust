@@ -1,12 +1,14 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
+
 /// Validator for Java 23 language features.
 /// Java 23 does not introduce new syntax changes that affect parsing,
 /// so this validator simply extends Java 22.
 pub struct Java23Validator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java22_validator::Java22Validator,
+	base: Java22Validator,
 }
 
 impl Java23Validator {
-	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java23_validator::Java23Validator {
+	pub fn new() -> Java23Validator {
 		Java23Validator {
 			base: Java22Validator::new(),
 		}

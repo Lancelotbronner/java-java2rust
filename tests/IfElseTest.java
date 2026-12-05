@@ -14,16 +14,16 @@ public class IfElseTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn check(&self, x: i32) {
-					if x > 0 {
-						System::out.println("positive");
-					}
+		struct A;
+
+		impl A {
+			fn check(&self, x: i32) {
+				if x > 0 {
+					System::out.println("positive");
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -41,18 +41,18 @@ public class IfElseTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn check(&self, x: i32) {
-					if x > 0 {
-						System::out.println("positive");
-					} else {
-						System::out.println("negative");
-					}
+		struct A;
+
+		impl A {
+			fn check(&self, x: i32) {
+				if x > 0 {
+					System::out.println("positive");
+				} else {
+					System::out.println("negative");
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -72,20 +72,20 @@ public class IfElseTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn check(&self, x: i32) {
-					if x > 10 {
-						System::out.println("large");
-					} else if x > 0 {
-						System::out.println("medium");
-					} else {
-						System::out.println("small");
-					}
+		struct A;
+
+		impl A {
+			fn check(&self, x: i32) {
+				if x > 10 {
+					System::out.println("large");
+				} else if x > 0 {
+					System::out.println("medium");
+				} else {
+					System::out.println("small");
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -99,14 +99,14 @@ public class IfElseTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn abs(&self, x: i32) -> i32 {
-					return if x > 0 { x } else { -x };
-				}
+		struct A;
+
+		impl A {
+			fn abs(&self, x: i32) -> i32 {
+				return if x > 0 { x } else { -x };
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -122,16 +122,16 @@ public class IfElseTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn check(&self, x: i32) {
-					if x == 5 {
-						System::out.println("five");
-					}
+		struct A;
+
+		impl A {
+			fn check(&self, x: i32) {
+				if x == 5 {
+					System::out.println("five");
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 

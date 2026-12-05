@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::*;
+use java::lang::*;
 use crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
@@ -11,17 +13,17 @@ use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bou
 use crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::type_same_as_type::TypeSameAsType;
 use crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::type_subtype_of_type::TypeSubtypeOfType;
 use javaparser_core::com::github::javaparser::utils::pair::Pair;
-use java::util;
+use java::util::*;
 use java::util::function::Predicate;
 use java::util::stream::Collectors;
 
 /// @author Federico Tomassetti
 pub struct BoundSet {
-	bounds: java::util::List = LinkedList::new(),
+	bounds: List = LinkedList::new(),
 }
 
 impl BoundSet {
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -36,7 +38,7 @@ impl BoundSet {
 		return self.bounds.hashCode();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "BoundSet{" + "bounds=" + self.bounds + '}';
 	}
 
@@ -46,11 +48,11 @@ impl BoundSet {
 		return self.bounds.isEmpty();
 	}
 
-	pub fn empty() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet {
+	pub fn empty() -> BoundSet {
 		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::EMPTY;
 	}
 
-	pub fn with_bound(&self, bound: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet {
+	pub fn with_bound(&self, bound: &Bound) -> BoundSet {
 		if self.bounds.contains(bound) {
 			return self;
 		}
@@ -60,7 +62,7 @@ impl BoundSet {
 		return bound_set;
 	}
 
-	fn find_pair_same_as(&self, condition: &java::util::function::Predicate) -> java::util::Optional {
+	fn find_pair_same_as(&self, condition: &Predicate) -> Optional {
 		for i in 0..self.bounds.size() {
 			let bi: Bound = self.bounds.get(i);
 			if java::lang::instance_of::<SameAsBound>(bi) {
@@ -84,7 +86,7 @@ impl BoundSet {
 		return self.bounds.isEmpty();
 	}
 
-	fn for_each_pair_same_as<T>(&self, processor: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::Processor, initial_value: T) -> T {
+	fn for_each_pair_same_as<T>(&self, processor: &Processor, initial_value: T) -> T {
 		let mut current_value: T = initial_value;
 		for i in 0..self.bounds.size() {
 			let bi: Bound = self.bounds.get(i);
@@ -102,7 +104,7 @@ impl BoundSet {
 		return current_value;
 	}
 
-	fn for_each_pair_same_and_subtype<T>(&self, processor: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::Processor, initial_value: T) -> T {
+	fn for_each_pair_same_and_subtype<T>(&self, processor: &Processor, initial_value: T) -> T {
 		let mut current_value: T = initial_value;
 		for i in 0..self.bounds.size() {
 			let bi: Bound = self.bounds.get(i);
@@ -120,7 +122,7 @@ impl BoundSet {
 		return current_value;
 	}
 
-	fn for_each_pair_subtype_and_subtype<T>(&self, processor: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::Processor, initial_value: T) -> T {
+	fn for_each_pair_subtype_and_subtype<T>(&self, processor: &Processor, initial_value: T) -> T {
 		let mut current_value: T = initial_value;
 		for i in 0..self.bounds.size() {
 			let bi: Bound = self.bounds.get(i);
@@ -138,11 +140,11 @@ impl BoundSet {
 		return current_value;
 	}
 
-	fn are_same_type_inference(&self, a: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, b: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	fn are_same_type_inference(&self, a: &ResolvedType, b: &ResolvedType) -> bool {
 		return a.is_inference_variable() && b.is_inference_variable() && a.equals(b);
 	}
 
-	fn find_pairs_of_common_ancestors(&self, r1: &javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType, r2: &javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType) -> java::util::List {
+	fn find_pairs_of_common_ancestors(&self, r1: &ResolvedReferenceType, r2: &ResolvedReferenceType) -> List {
 		let set1: List = LinkedList::new();
 		set1.add(r1);
 		set1.addAll(&r1.get_all_ancestors());
@@ -167,7 +169,7 @@ impl BoundSet {
 	/// Maintains a set of inference variable bounds, ensuring that these are consistent as new bounds are added.
 	/// Because the bounds on one variable can sometimes impact the possible choices for another variable, this process
 	/// propagates bounds between such interdependent variables.
-	pub fn incorporate(&self, other_bounds: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet {
+	pub fn incorporate(&self, other_bounds: &BoundSet, type_solver: &TypeSolver) -> BoundSet {
 		let mut new_bound_set: BoundSet = self;
 		for b in other_bounds.bounds {
 			new_bound_set = new_bound_set.with_bound(b);
@@ -175,7 +177,7 @@ impl BoundSet {
 		return new_bound_set.derive_implied_bounds(type_solver)?;
 	}
 
-	pub fn derive_implied_bounds(&self, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet {
+	pub fn derive_implied_bounds(&self, type_solver: &TypeSolver) -> BoundSet {
 		// As bound sets are constructed and grown during inference, it is possible that new bounds can be inferred
 		// based on the assertions of the original bounds. The process of incorporation identifies these new bounds
 		// and adds them to the bound set.
@@ -252,7 +254,7 @@ impl BoundSet {
 		}, new_constraints_set);
 		// - α = U and S = T imply ‹S[α:=U] = T[α:=U]›
 		new_constraints_set = self.for_each_pair_same_as(|a, b, current_constraint_set| {
-			if a.get_s().is_inference_variable() && crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(&a.get_t())? {
+			if a.get_s().is_inference_variable() && TypeHelper::is_proper_type(&a.get_t())? {
 				let alpha: InferenceVariable = a.get_s() as InferenceVariable;
 				let U: ResolvedType = a.get_t();
 				let S: ResolvedType = b.get_s();
@@ -260,7 +262,7 @@ impl BoundSet {
 				let sub: Substitution = Substitution::empty().with_pair(&alpha.get_type_parameter_declaration()?, U);
 				current_constraint_set = current_constraint_set.with_constraint(TypeSameAsType::new(&sub.apply(S), &sub.apply(T)));
 			}
-			if a.get_t().is_inference_variable() && crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(&a.get_s())? {
+			if a.get_t().is_inference_variable() && TypeHelper::is_proper_type(&a.get_s())? {
 				let alpha: InferenceVariable = a.get_t() as InferenceVariable;
 				let U: ResolvedType = a.get_s();
 				let S: ResolvedType = b.get_s();
@@ -268,7 +270,7 @@ impl BoundSet {
 				let sub: Substitution = Substitution::empty().with_pair(&alpha.get_type_parameter_declaration()?, U);
 				current_constraint_set = current_constraint_set.with_constraint(TypeSameAsType::new(&sub.apply(S), &sub.apply(T)));
 			}
-			if b.get_s().is_inference_variable() && crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(&b.get_t())? {
+			if b.get_s().is_inference_variable() && TypeHelper::is_proper_type(&b.get_t())? {
 				let alpha: InferenceVariable = b.get_s() as InferenceVariable;
 				let U: ResolvedType = b.get_t();
 				let S: ResolvedType = a.get_s();
@@ -276,7 +278,7 @@ impl BoundSet {
 				let sub: Substitution = Substitution::empty().with_pair(&alpha.get_type_parameter_declaration()?, U);
 				current_constraint_set = current_constraint_set.with_constraint(TypeSameAsType::new(&sub.apply(S), &sub.apply(T)));
 			}
-			if b.get_t().is_inference_variable() && crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(&b.get_s())? {
+			if b.get_t().is_inference_variable() && TypeHelper::is_proper_type(&b.get_s())? {
 				let alpha: InferenceVariable = b.get_t() as InferenceVariable;
 				let U: ResolvedType = b.get_s();
 				let S: ResolvedType = a.get_s();
@@ -288,7 +290,7 @@ impl BoundSet {
 		}, new_constraints_set);
 		// - α = U and S <: T imply ‹S[α:=U] <: T[α:=U]›
 		new_constraints_set = self.for_each_pair_same_and_subtype(|a, b, current_constraint_set| {
-			if a.get_s().is_inference_variable() && crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(&a.get_t())? {
+			if a.get_s().is_inference_variable() && TypeHelper::is_proper_type(&a.get_t())? {
 				let alpha: InferenceVariable = a.get_s() as InferenceVariable;
 				let U: ResolvedType = a.get_t();
 				let S: ResolvedType = b.get_s();
@@ -296,7 +298,7 @@ impl BoundSet {
 				let sub: Substitution = Substitution::empty().with_pair(&alpha.get_type_parameter_declaration()?, U);
 				current_constraint_set = current_constraint_set.with_constraint(TypeSubtypeOfType::new(type_solver, &sub.apply(S), &sub.apply(T)));
 			}
-			if a.get_t().is_inference_variable() && crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(&a.get_s())? {
+			if a.get_t().is_inference_variable() && TypeHelper::is_proper_type(&a.get_s())? {
 				let alpha: InferenceVariable = a.get_t() as InferenceVariable;
 				let U: ResolvedType = a.get_s();
 				let S: ResolvedType = b.get_s();
@@ -386,7 +388,7 @@ impl BoundSet {
 		return self.bounds.stream().anyMatch(|it| java::lang::instance_of::<FalseBound>(it));
 	}
 
-	fn all_inference_variables(&self) -> java::util::Set {
+	fn all_inference_variables(&self) -> Set {
 		let variables: Set = HashSet::new();
 		for b in self.bounds {
 			variables.addAll(&b.used_inference_variables());
@@ -394,7 +396,7 @@ impl BoundSet {
 		return variables;
 	}
 
-	fn has_instantiation_for(&self, v: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> bool {
+	fn has_instantiation_for(&self, v: &InferenceVariable) -> bool {
 		for b in self.bounds {
 			if b.is_an_instantiation_for(v) {
 				return true;
@@ -403,7 +405,7 @@ impl BoundSet {
 		return false;
 	}
 
-	fn get_instantiation_for(&self, v: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation::Instantiation {
+	fn get_instantiation_for(&self, v: &InferenceVariable) -> Instantiation {
 		for b in self.bounds {
 			if b.is_an_instantiation_for(v) {
 				return b.is_an_instantiation().get();
@@ -412,7 +414,7 @@ impl BoundSet {
 		return Err(IllegalArgumentException::new());
 	}
 
-	fn there_is_some_j_such_thatβequal_alpha_j(&self, alphas: &java::util::Set, beta: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> bool {
+	fn there_is_some_j_such_thatβequal_alpha_j(&self, alphas: &Set, beta: &InferenceVariable) -> bool {
 		for alpha_j in alphas {
 			for b in self.bounds {
 				if java::lang::instance_of::<SameAsBound>(b) {
@@ -429,7 +431,7 @@ impl BoundSet {
 		return false;
 	}
 
-	fn build_all_subsets_of_size<T>(&self, all_elements: &java::util::Set, desired_size: i32) -> java::util::List {
+	fn build_all_subsets_of_size<T>(&self, all_elements: &Set, desired_size: i32) -> List {
 		if desired_size == all_elements.size() {
 			return Arrays::asList(all_elements);
 		} else {
@@ -442,14 +444,14 @@ impl BoundSet {
 		}
 	}
 
-	fn all_but_one<T>(&self, elements: &java::util::Set, element: T) -> java::util::Set {
+	fn all_but_one<T>(&self, elements: &Set, element: T) -> Set {
 		let set: Set = HashSet::new(elements);
 		set.remove(element);
 		return set;
 	}
 
 	/// there exists no non-empty proper subset of { α1, ..., αn } with this property.
-	fn smallest_set_with_property(&self, uninstantiated_variables: &java::util::Set, dependencies: &java::util::List) -> java::util::Optional {
+	fn smallest_set_with_property(&self, uninstantiated_variables: &Set, dependencies: &List) -> Optional {
 		{
 			let mut i: i32 = 1;
 			while i <= uninstantiated_variables.size() {
@@ -467,7 +469,7 @@ impl BoundSet {
 	/// if αi depends on the resolution of a variable β, then either β has an instantiation
 	/// or there is some j such that β = αj
 	/// @return
-	fn has_property(&self, alphas: &java::util::Set, dependencies: &java::util::List) -> bool {
+	fn has_property(&self, alphas: &Set, dependencies: &List) -> bool {
 		for alpha_i in alphas {
 			for beta in dependencies.stream().filter(|d| d.depending.equals(alpha_i)).filter(|d| !d.is_reflexive()).map(|d| d.dependedOn).collect(&Collectors::toList()) {
 				if !self.has_instantiation_for(beta) && !self.there_is_some_j_such_thatβequal_alpha_j(alphas, beta) {
@@ -480,7 +482,7 @@ impl BoundSet {
 
 	/// Examines the bounds on an inference variable and determines an instantiation that is compatible with those
 	/// bounds. It also decides the order in which interdependent inference variables are to be resolved.
-	pub fn perform_resolution(&self, variables_to_resolve: &java::util::List, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> java::util::Optional {
+	pub fn perform_resolution(&self, variables_to_resolve: &List, type_solver: &TypeSolver) -> Optional {
 		if self.contains_false() {
 			return Optional::empty();
 		}
@@ -550,7 +552,7 @@ impl BoundSet {
 					let proper_lower_bounds: Set = self.bounds.stream().filter(|b| b.is_proper_lower_bound_for(alpha_i).isPresent()).map(|b| b.is_proper_lower_bound_for(alpha_i).get().get_proper_type()).collect(&Collectors::toSet());
 					let mut Ti: ResolvedType = null;
 					if proper_lower_bounds.size() > 0 {
-						Ti = crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::least_upper_bound(proper_lower_bounds);
+						Ti = TypeHelper::least_upper_bound(proper_lower_bounds);
 					}
 					//   - Otherwise, if the bound set contains throws αi, and the proper upper bounds of αi are, at
 					// most,
@@ -564,7 +566,7 @@ impl BoundSet {
 						if proper_upper_bounds.size() == 0 {
 							return Err(IllegalStateException::new());
 						}
-						Ti = crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::glb(proper_upper_bounds)?;
+						Ti = TypeHelper::glb(proper_upper_bounds)?;
 					}
 					new_bounds = new_bounds.with_bound(SameAsBound::new(alpha_i, Ti));
 				}
@@ -583,7 +585,7 @@ impl BoundSet {
 		return Optional::empty();
 	}
 
-	fn all_possible_sets_with_property(&self, all_elements: &java::util::Set, dependencies: &java::util::List) -> java::util::Set {
+	fn all_possible_sets_with_property(&self, all_elements: &Set, dependencies: &List) -> Set {
 		let result: Set = HashSet::new();
 		{
 			let mut i: i32 = 1;
@@ -599,7 +601,7 @@ impl BoundSet {
 		return result;
 	}
 
-	fn there_are_proper_subsets(&self, a_set: &java::util::Set, all_possible_sets: &java::util::Set) -> bool {
+	fn there_are_proper_subsets(&self, a_set: &Set, all_possible_sets: &Set) -> bool {
 		for another_set in all_possible_sets {
 			if !another_set.equals(a_set) {
 				if self.is_the_first_a_proper_subset_of_the_second(another_set, a_set) {
@@ -610,11 +612,11 @@ impl BoundSet {
 		return false;
 	}
 
-	fn is_the_first_a_proper_subset_of_the_second(&self, subset: &java::util::Set, original_set: &java::util::Set) -> bool {
+	fn is_the_first_a_proper_subset_of_the_second(&self, subset: &Set, original_set: &Set) -> bool {
 		return original_set.containsAll(subset) && original_set.size() > subset.size();
 	}
 
-	fn all_sets_with_property(&self, all_elements: &java::util::Set, dependencies: &java::util::List) -> java::util::Set {
+	fn all_sets_with_property(&self, all_elements: &Set, dependencies: &List) -> Set {
 		let all_possible_sets: Set = self.all_possible_sets_with_property(all_elements, dependencies);
 		let selected: Set = HashSet::new();
 		for a_set in all_possible_sets {
@@ -625,11 +627,11 @@ impl BoundSet {
 		return selected;
 	}
 
-	fn proper_upper_bounds_are_at_most_exception_throwable_and_object(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> bool {
+	fn proper_upper_bounds_are_at_most_exception_throwable_and_object(&self, inference_variable: &InferenceVariable) -> bool {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	fn appear_in_left_part_of_capture(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> bool {
+	fn appear_in_left_part_of_capture(&self, inference_variable: &InferenceVariable) -> bool {
 		for b in self.bounds {
 			if java::lang::instance_of::<CapturesBound>(b) {
 				let captures_bound: CapturesBound = b as CapturesBound;
@@ -641,26 +643,26 @@ impl BoundSet {
 		return false;
 	}
 
-	pub fn get_proper_upper_bounds_for(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> java::util::List {
+	pub fn get_proper_upper_bounds_for(&self, inference_variable: &InferenceVariable) -> List {
 		return self.bounds.stream().filter(|b| b.is_proper_upper_bound_for(inference_variable).isPresent()).collect(&Collectors::toList());
 	}
 }
 
-static JAVA_LANG_RUNTIME_EXCEPTION: java::lang::String = java::lang::class_of::<RuntimeException>().getCanonicalName();
+static JAVA_LANG_RUNTIME_EXCEPTION: String = java::lang::class_of::<RuntimeException>().getCanonicalName();
 
-static EMPTY: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet = BoundSet::new();
+static EMPTY: BoundSet = BoundSet::new();
 
-trait Processor<B1: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound, B2: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound, R> {
+trait Processor<B1: Bound, B2: Bound, R> {
 	fn process(&self, a: B1, b: B2, initial_value: R) -> R;
 }
 
 struct VariableDependency {
-	depending: crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable,
-	depended_on: crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable,
+	depending: InferenceVariable,
+	depended_on: InferenceVariable,
 }
 
 impl VariableDependency {
-	pub fn new(depending: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable, depended_on: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::VariableDependency {
+	pub fn new(depending: &InferenceVariable, depended_on: &InferenceVariable) -> VariableDependency {
 		let mut self_ = VariableDependency {
 			depending: null,
 			depended_on: null,
@@ -671,11 +673,11 @@ impl VariableDependency {
 		self_
 	}
 
-	pub fn get_depending(&self) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable {
+	pub fn get_depending(&self) -> InferenceVariable {
 		return self.depending;
 	}
 
-	pub fn get_depended_on(&self) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable {
+	pub fn get_depended_on(&self) -> InferenceVariable {
 		return self.depended_on;
 	}
 

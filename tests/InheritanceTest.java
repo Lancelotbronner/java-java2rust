@@ -18,15 +18,15 @@ public class InheritanceTest {
 			class B extends A { int c = 5; }
 			""";
 		String expected = """
-			struct A {
-				b: i32,
-			}
-			
-			struct B {
-				base: A,
-				c: i32 = 5,
-			}
-			""";
+		struct A {
+			b: i32,
+		}
+
+		struct B {
+			base: crate::A,
+			c: i32 = 5,
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -37,15 +37,15 @@ public class InheritanceTest {
 			class B extends A { int y = 20; }
 			""";
 		String expected = """
-			struct A {
-				x: i32 = 10,
-			}
-			
-			struct B {
-				base: A,
-				y: i32 = 20,
-			}
-			""";
+		struct A {
+			x: i32 = 10,
+		}
+
+		struct B {
+			base: crate::A,
+			y: i32 = 20,
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -56,20 +56,20 @@ public class InheritanceTest {
 			class B extends A { static void n(); }
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m() {}
-			}
-			
-			struct B {
-				base: A,
-			}
-			
-			impl B {
-				fn n() {}
-			}
-			""";
+		struct A;
+
+		impl A {
+			fn m() {}
+		}
+
+		struct B {
+			base: crate::A,
+		}
+
+		impl B {
+			fn n() {}
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -85,32 +85,32 @@ public class InheritanceTest {
 			class A { int f(int x) { return x; } }
 			""";
 		String expected = """
-			trait B: A {
-				fn g(&self);
-			}
-			
-			struct B {
-				base: A,
-			}
-			
-			impl A for B {
-				fn f(&self, x: i32) -> i32 { x }
-			}
-			
-			impl B for B {
-				fn g(&self) {}
-			}
-			
-			trait A {
-				fn f(&self, x: i32) -> i32;
-			}
-			
-			struct A;
-			
-			impl A for A {
-				fn f(&self, x: i32) -> i32 { x }
-			}
-			""";
+		trait B: crate::A {
+			fn g(&self);
+		}
+
+		struct B {
+			base: crate::A,
+		}
+
+		impl crate::A for B {
+			fn f(&self, x: i32) -> i32 { x }
+		}
+
+		impl crate::B for B {
+			fn g(&self) {}
+		}
+
+		trait A {
+			fn f(&self, x: i32) -> i32;
+		}
+
+		struct A;
+
+		impl crate::A for A {
+			fn f(&self, x: i32) -> i32 { x }
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -124,32 +124,32 @@ public class InheritanceTest {
 			class B extends A { void g(); }
 			""";
 		String expected = """
-			trait A {
-				fn f(&self);
-			}
-			
-			struct A;
-			
-			impl A for A {
-				fn f(&self) {}
-			}
-			
-			trait B: A {
-				fn g(&self);
-			}
-			
-			struct B {
-				base: A,
-			}
-			
-			impl A for B {
-				fn f(&self) {}
-			}
-			
-			impl B for B {
-				fn g(&self) {}
-			}
-			""";
+		trait A {
+			fn f(&self);
+		}
+
+		struct A;
+
+		impl crate::A for A {
+			fn f(&self) {}
+		}
+
+		trait B: crate::A {
+			fn g(&self);
+		}
+
+		struct B {
+			base: crate::A,
+		}
+
+		impl crate::A for B {
+			fn f(&self) {}
+		}
+
+		impl crate::B for B {
+			fn g(&self) {}
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -177,65 +177,65 @@ public class InheritanceTest {
 			}
 			""";
 		String expected = """
-			trait A {
-				fn get_x(&self) -> i32;
-				fn set_x(&mut self, x: i32);
-			}
-			
-			struct A {
-				x: i32,
-			}
-			
-			impl A for A {
-				fn get_x(&self) -> i32 { self.x }
-				fn set_x(&mut self, x: i32) { self.x = x }
-			}
-			
-			trait B: A {
-				fn get_y(&self) -> i32;
-				fn set_y(&mut self, y: i32);
-			}
-			
-			struct B {
-				base: A,
-				y: i32,
-			}
-			
-			impl A for B {
-				fn get_x(&self) -> i32 { 0 }
-				fn set_x(&mut self, x: i32) { self.base.x = x }
-			}
-			
-			impl B for B {
-				fn get_y(&self) -> i32 { self.y }
-				fn set_y(&mut self, y: i32) { self.y = y }
-			}
-			
-			trait C: B {
-				fn get_z(&self) -> i32;
-				fn set_z(&mut self, z: i32);
-			}
-			
-			struct C {
-				base: B,
-				z: i32,
-			}
-			
-			impl A for C {
-				fn get_x(&self) -> i32 { 0 }
-				fn set_x(&mut self, x: i32) { self.base.base.x = x }
-			}
-			
-			impl B for C {
-				fn get_y(&self) -> i32 { self.base.y }
-				fn set_y(&mut self, y: i32) { self.base.y = y }
-			}
-			
-			impl C for C {
-				fn get_z(&self) -> i32 { self.z }
-				fn set_z(&mut self, z: i32) { self.z = z }
-			}
-			""";
+		trait A {
+			fn get_x(&self) -> i32;
+			fn set_x(&mut self, x: i32);
+		}
+
+		struct A {
+			x: i32,
+		}
+
+		impl crate::A for A {
+			fn get_x(&self) -> i32 { self.x }
+			fn set_x(&mut self, x: i32) { self.x = x }
+		}
+
+		trait B: crate::A {
+			fn get_y(&self) -> i32;
+			fn set_y(&mut self, y: i32);
+		}
+
+		struct B {
+			base: crate::A,
+			y: i32,
+		}
+
+		impl crate::A for B {
+			fn get_x(&self) -> i32 { 0 }
+			fn set_x(&mut self, x: i32) { self.base.x = x }
+		}
+
+		impl crate::B for B {
+			fn get_y(&self) -> i32 { self.y }
+			fn set_y(&mut self, y: i32) { self.y = y }
+		}
+
+		trait C: crate::B {
+			fn get_z(&self) -> i32;
+			fn set_z(&mut self, z: i32);
+		}
+
+		struct C {
+			base: crate::B,
+			z: i32,
+		}
+
+		impl crate::A for C {
+			fn get_x(&self) -> i32 { 0 }
+			fn set_x(&mut self, x: i32) { self.base.base.x = x }
+		}
+
+		impl crate::B for C {
+			fn get_y(&self) -> i32 { self.base.y }
+			fn set_y(&mut self, y: i32) { self.base.y = y }
+		}
+
+		impl crate::C for C {
+			fn get_z(&self) -> i32 { self.z }
+			fn set_z(&mut self, z: i32) { self.z = z }
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -255,25 +255,25 @@ public class InheritanceTest {
 			}
 			""";
 		String expected = """
-			struct A {
-				x: i32,
-			}
-			
-			trait B {
-				fn sum(&self) -> i32;
-				fn write(&mut self, v: i32);
-			}
-			
-			struct B {
-				base: A,
-				y: i32,
-			}
-			
-			impl B for B {
-				fn sum(&self) -> i32 { self.base.x + self.y }
-				fn write(&mut self, v: i32) { self.base.x = v }
-			}
-			""";
+		struct A {
+			x: i32,
+		}
+
+		trait B {
+			fn sum(&self) -> i32;
+			fn write(&mut self, v: i32);
+		}
+
+		struct B {
+			base: crate::A,
+			y: i32,
+		}
+
+		impl crate::B for B {
+			fn sum(&self) -> i32 { self.base.x + self.y }
+			fn write(&mut self, v: i32) { self.base.x = v }
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -286,12 +286,12 @@ public class InheritanceTest {
 			class A implements B { }
 			""";
 		String expected = """
-			trait B {}
-			
-			struct A;
-			
-			impl B for A {}
-			""";
+		trait B {}
+
+		struct A;
+
+		impl crate::B for A {}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -305,16 +305,16 @@ public class InheritanceTest {
 			class A implements B, C { }
 			""";
 		String expected = """
-			trait B {}
-			
-			trait C {}
-			
-			struct A;
-			
-			impl B for A {}
-			
-			impl C for A {}
-			""";
+		trait B {}
+
+		trait C {}
+
+		struct A;
+
+		impl crate::B for A {}
+
+		impl crate::C for A {}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -377,37 +377,37 @@ public class InheritanceTest {
 			class B extends A { B() { super(3); } }
 			""";
 		String expected = """
-			struct A {
-				x: i32,
+		struct A {
+			x: i32,
+		}
+
+		impl A {
+			fn new() -> crate::A {
+				A::new(5)
 			}
-			
-			impl A {
-				fn new() -> crate::A {
-					A::new(5)
+
+			fn new(x: i32) -> crate::A {
+				let mut self_ = A {
+					x: 0,
+				};
+
+				self_.x = x;
+				self_
+			}
+		}
+
+		struct B {
+			base: crate::A,
+		}
+
+		impl B {
+			fn new() -> crate::B {
+				B {
+					base: A::new(3),
 				}
-			
-				fn new(x: i32) -> crate::A {
-					let mut self_ = A {
-						x: 0,
-					};
-			
-					self_.x = x;
-					self_
-				}
 			}
-			
-			struct B {
-				base: A,
-			}
-			
-			impl B {
-				fn new() -> crate::B {
-					B {
-						base: A::new(3),
-					}
-				}
-			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -421,34 +421,34 @@ public class InheritanceTest {
 			class A { int x = 1; int m() { return 1; } }
 			""";
 		String expected = """
-			trait B: A {
-				fn m2(&self) -> i32;
-			}
-			
-			struct B {
-				base: A,
-			}
-			
-			impl A for B {
-				fn m(&self) -> i32 { 1 }
-			}
-			
-			impl B for B {
-				fn m2(&self) -> i32 { self.m() + self.base.x }
-			}
-			
-			trait A {
-				fn m(&self) -> i32;
-			}
-			
-			struct A {
-				x: i32 = 1,
-			}
-			
-			impl A for A {
-				fn m(&self) -> i32 { 1 }
-			}
-			""";
+		trait B: crate::A {
+			fn m2(&self) -> i32;
+		}
+
+		struct B {
+			base: crate::A,
+		}
+
+		impl crate::A for B {
+			fn m(&self) -> i32 { 1 }
+		}
+
+		impl crate::B for B {
+			fn m2(&self) -> i32 { self.m() + self.base.x }
+		}
+
+		trait A {
+			fn m(&self) -> i32;
+		}
+
+		struct A {
+			x: i32 = 1,
+		}
+
+		impl crate::A for A {
+			fn m(&self) -> i32 { 1 }
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -459,32 +459,32 @@ public class InheritanceTest {
 			class A extends B { void n() { super.m(); } }
 			""";
 		String expected = """
-			trait B {
-				fn m(&self) -> i32;
-			}
-			
-			struct B;
-			
-			impl B for B {
-				fn m(&self) -> i32 { 1 }
-			}
-			
-			trait A: B {
-				fn n(&self);
-			}
-			
-			struct A {
-				base: B,
-			}
-			
-			impl B for A {
-				fn m(&self) -> i32 { 1 }
-			}
-			
-			impl A for A {
-				fn n(&self) { self.base.m() }
-			}
-			""";
+		trait B {
+			fn m(&self) -> i32;
+		}
+
+		struct B;
+
+		impl crate::B for B {
+			fn m(&self) -> i32 { 1 }
+		}
+
+		trait A: crate::B {
+			fn n(&self);
+		}
+
+		struct A {
+			base: crate::B,
+		}
+
+		impl crate::B for A {
+			fn m(&self) -> i32 { 1 }
+		}
+
+		impl crate::A for A {
+			fn n(&self) { self.base.m() }
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -497,18 +497,20 @@ public class InheritanceTest {
 			class E extends RuntimeException { void n() { super.printStackTrace(); } }
 			""";
 		String expected = """
-			struct E {
-				base: java::lang::RuntimeException,
+		use java::lang::*;
+
+		struct E {
+			base: RuntimeException,
+		}
+
+		impl E {
+			fn n(&self) {
+				self.base.printStackTrace();
 			}
-			
-			impl E {
-				fn n(&self) {
-					self.base.printStackTrace();
-				}
-			}
-			
-			impl java::io::Serializable for E {}
-			""";
+		}
+
+		impl java::io::Serializable for E {}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -541,31 +543,31 @@ public class InheritanceTest {
 			}
 			""";
 		String expected = """
-			struct P;
-			
-			impl P {
-				fn bump() {
-					crate::count += 1;
-				}
+		struct P;
+
+		impl P {
+			fn bump() {
+				crate::count += 1;
 			}
-			
-			static count: i32;
-			
-			trait Q {
-				fn n(&self);
+		}
+
+		static count: i32;
+
+		trait Q {
+			fn n(&self);
+		}
+
+		struct Q {
+			base: crate::P,
+		}
+
+		impl crate::Q for Q {
+			fn n(&self) {
+				crate::P::bump();
+				crate::count = 2;
 			}
-			
-			struct Q {
-				base: P,
-			}
-			
-			impl Q for Q {
-				fn n(&self) {
-					crate::P::bump();
-					crate::count = 2;
-				}
-			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 

@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr;
 use java::util::Optional;
@@ -9,14 +10,14 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ArrayCreationExprMetaModel {
-	base: crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel,
-	element_type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	initializer_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	levels_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: ExpressionMetaModel,
+	element_type_property_meta_model: PropertyMetaModel,
+	initializer_property_meta_model: PropertyMetaModel,
+	levels_property_meta_model: PropertyMetaModel,
 }
 
 impl ArrayCreationExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::array_creation_expr_meta_model::ArrayCreationExprMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ArrayCreationExprMetaModel {
 		ArrayCreationExprMetaModel {
 			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ArrayCreationExpr>(), "ArrayCreationExpr", "com.github.javaparser.ast.expr", false, false),
 			element_type_property_meta_model: null,

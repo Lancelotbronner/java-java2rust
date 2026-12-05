@@ -1,5 +1,6 @@
+use crate::com::github::javaparser::resolution::promotion::*;
 use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
 pub trait ConditionalExprHandler {
-	fn resolve_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+	fn resolve_type(&self) -> ResolvedType;
 }

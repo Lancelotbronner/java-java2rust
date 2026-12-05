@@ -2,11 +2,10 @@ import org.junit.jupiter.api.Test;
 
 public class GenericsTest {
 
-	// The generator prints a JDK type as its crate path and drops the type
-	// arguments (`l: java::util::List`, `-> java::util::Map`) — the generics
-	// gap tracked with D-JDK — and it also drops them where the type prints from
-	// source syntax (`let o: Optional = ...`), because the assumed `java` crate
-	// declares no Rust generic parameters. Java
+	// JDK types only shorten when visible through `java.lang` or an explicit import, and
+	// their type arguments are dropped (`l: java::util::List`, `-> java::util::Map`) — the
+	// generics gap tracked with D-JDK. The same applies to types printed from source syntax
+	// (`let o: Optional = ...`), because the assumed `java` crate declares no Rust generics. Java
 	// `return null` has no Rust equivalent; the expectation uses
 	// `unimplemented!()` (a design decision).
 	@Test
@@ -24,10 +23,12 @@ public class GenericsTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
-					fn id<T: java::lang::Number>(&self, t: T) -> T {
+					fn id<T: Number>(&self, t: T) -> T {
 						return t;
 					}
 				
@@ -41,9 +42,10 @@ public class GenericsTest {
 				
 					fn calls(&self) {
 						self.id(1);
-						let o: Optional = Optional::of(1);
+						let o: java::util::Optional = Optional::of(1);
 					}
-				}""");
+				}
+				""");
 	}
 
 	// TODO: a Java class bound (`C extends D`) has no Rust equivalent (Rust bounds
@@ -55,12 +57,12 @@ public class GenericsTest {
 			class A<B, C extends D, E> { C i; }
 			""";
 		String expected = """
-			struct D;
-			
-			struct A<B, C, E> {
-				i: C,
-			}
-			""";
+		struct D;
+
+		struct A<B, C, E> {
+			i: C,
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -75,8 +77,9 @@ public class GenericsTest {
 				}
 				""", """
 				pub struct A {
-					m: java::util::Map = HashMap::new(),
-				}""");
+					m: java::util::Map = java::util::HashMap::new(),
+				}
+				""");
 	}
 
 	// D-JDK: a JDK type printed from source syntax (a local's annotation, a
@@ -97,6 +100,8 @@ public class GenericsTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				struct Box<T> {
 					value: T,
 				}
@@ -105,11 +110,12 @@ public class GenericsTest {
 				
 				impl A {
 					fn m(&self) {
-						let q: List = ArrayList::new();
-						let n: Map = HashMap::new();
+						let q: java::util::List = java::util::ArrayList::new();
+						let n: java::util::Map = java::util::HashMap::new();
 						let b: Box<String> = Box::new();
 					}
-				}""");
+				}
+				""");
 	}
 
 	// An unresolvable bound has nowhere to put a comment, so the type parameter prints
@@ -121,10 +127,10 @@ public class GenericsTest {
 			interface B<T extends Foo> { }
 			""";
 		String expected = """
-			struct A<T>;
-			
-			trait B<T> {}
-			""";
+		struct A<T>;
+
+		trait B<T> {}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 

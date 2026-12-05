@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::builder::*;
+use java::lang::*;
 use java::lang::reflect::AccessibleObject;
 use java::lang::reflect::Field;
 use java::lang::reflect::Modifier;
@@ -73,7 +75,7 @@ use crate::org::apache::commons::lang3::stream::streams::Streams;
 /// further traversed. To get "deep" formatting, use an instance of {@link RecursiveToStringStyle}.
 /// </p>
 /// @since 2.0
-pub trait ReflectionToStringBuilder: crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+pub trait ReflectionToStringBuilder: ToStringBuilder {
 	/// Returns whether or not to append the given {@link Field}.
 	/// <ul>
 	/// <li>Transient fields are appended only if {@link #isAppendTransients()} returns {@code true}.
@@ -83,7 +85,7 @@ pub trait ReflectionToStringBuilder: crate::org::apache::commons::lang3::builder
 	/// @param field
 	/// The Field to test.
 	/// @return Whether or not to append the given {@link Field}.
-	fn accept(&self, field: &java::lang::reflect::Field) -> bool;
+	fn accept(&self, field: &Field) -> bool;
 	/// Appends the fields and values defined by the given object of the given Class.
 	/// <p>
 	/// If a cycle is detected as an object is &quot;toString()'ed&quot;, such an object is rendered as if
@@ -91,17 +93,17 @@ pub trait ReflectionToStringBuilder: crate::org::apache::commons::lang3::builder
 	/// </p>
 	/// @param clazz
 	/// The class of object parameter
-	fn append_fields_in(&self, clazz: &java::lang::Class) /* thrown(java.lang.IllegalStateException) */;
+	fn append_fields_in(&self, clazz: &Class) /* thrown(java.lang.IllegalStateException) */;
 	/// Gets the excludeFieldNames.
 	/// @return the excludeFieldNames.
-	fn get_exclude_field_names(&self) -> &[java::lang::String];
+	fn get_exclude_field_names(&self) -> &[String];
 	/// Gets the includeFieldNames
 	/// @return the includeFieldNames.
 	/// @since 3.13.0
-	fn get_include_field_names(&self) -> &[java::lang::String];
+	fn get_include_field_names(&self) -> &[String];
 	/// Gets the last super class to stop appending fields for.
 	/// @return The last super class to stop appending fields for.
-	fn get_up_to_class(&self) -> java::lang::Class;
+	fn get_up_to_class(&self) -> Class;
 	/// Calls {@code java.lang.reflect.Field.get(Object)}.
 	/// @param field
 	/// The Field to query.
@@ -111,7 +113,7 @@ pub trait ReflectionToStringBuilder: crate::org::apache::commons::lang3::builder
 	/// @throws IllegalAccessException
 	/// see {@link java.lang.reflect.Field#get(Object)}
 	/// @see java.lang.reflect.Field#get(Object)
-	fn get_value(&self, field: &java::lang::reflect::Field) -> java::lang::Object;
+	fn get_value(&self, field: &Field) -> Object;
 	/// Gets whether or not to append static fields.
 	/// @return Whether or not to append static fields.
 	/// @since 2.1
@@ -127,7 +129,7 @@ pub trait ReflectionToStringBuilder: crate::org::apache::commons::lang3::builder
 	/// @param array
 	/// the array to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn reflection_append_array(&self, array: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder;
+	fn reflection_append_array(&self, array: &Object) -> ReflectionToStringBuilder;
 	/// Sets whether or not to append static fields.
 	/// @param appendStatics
 	/// Whether or not to append static fields.
@@ -141,7 +143,7 @@ pub trait ReflectionToStringBuilder: crate::org::apache::commons::lang3::builder
 	/// @param excludeFieldNamesParam
 	/// The excludeFieldNames to excluding from toString or {@code null}.
 	/// @return {@code this}
-	fn set_exclude_field_names(&mut self, exclude_field_names_param: &[java::lang::String]) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder;
+	fn set_exclude_field_names(&mut self, exclude_field_names_param: &[String]) -> ReflectionToStringBuilder;
 	/// Sets whether or not to append fields whose values are null.
 	/// @param excludeNullValues
 	/// Whether or not to append fields whose values are null.
@@ -152,31 +154,31 @@ pub trait ReflectionToStringBuilder: crate::org::apache::commons::lang3::builder
 	/// The includeFieldNames that must be on toString or {@code null}.
 	/// @return {@code this}
 	/// @since 3.13.0
-	fn set_include_field_names(&mut self, include_field_names_param: &[java::lang::String]) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder;
+	fn set_include_field_names(&mut self, include_field_names_param: &[String]) -> ReflectionToStringBuilder;
 	/// Sets the last super class to stop appending fields for.
 	/// @param clazz
 	/// The last super class to stop appending fields for.
-	fn set_up_to_class(&mut self, clazz: &java::lang::Class) /* thrown(java.lang.IllegalArgumentException) */;
+	fn set_up_to_class(&mut self, clazz: &Class) /* thrown(java.lang.IllegalArgumentException) */;
 	/// Validates that include and exclude names do not intersect.
 	fn validate(&self) /* thrown(java.lang.IllegalStateException) */;
 }
 
 pub struct ReflectionToStringBuilder {
-	base: crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder,
+	base: ToStringBuilder,
 	append_statics: bool,
 	append_transients: bool,
 	exclude_null_values: bool,
-	exclude_field_names: &[java::lang::String],
-	include_field_names: &[java::lang::String],
-	up_to_class: java::lang::Class,
+	exclude_field_names: &[String],
+	include_field_names: &[String],
+	up_to_class: Class,
 }
 
-impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder for ReflectionToStringBuilder {
+impl ToStringBuilder for ReflectionToStringBuilder {
 	/// Append to the {@code toString} a {@code boolean}
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -184,7 +186,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -192,7 +194,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -200,7 +202,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -208,7 +210,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -216,7 +218,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -224,7 +226,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -232,7 +234,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -240,7 +242,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -248,7 +250,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -256,7 +258,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -264,7 +266,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -272,7 +274,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -280,7 +282,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -288,7 +290,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -296,7 +298,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -304,7 +306,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -312,7 +314,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -320,7 +322,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -328,7 +330,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -336,7 +338,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -344,7 +346,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -352,7 +354,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -360,7 +362,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -368,7 +370,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -376,7 +378,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -384,7 +386,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -392,7 +394,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -400,7 +402,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -408,7 +410,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -416,7 +418,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -424,7 +426,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -432,7 +434,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -440,7 +442,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -448,7 +450,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -456,7 +458,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -464,7 +466,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -472,7 +474,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -480,7 +482,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -488,7 +490,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -496,7 +498,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -504,7 +506,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -512,7 +514,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -520,7 +522,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -528,7 +530,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -536,7 +538,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// value.
 	/// @param value  the value to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn append(&self, value: bool) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append(&self, value: bool) -> ToStringBuilder {
 		self.base.style.append(self.base.buffer, null, value);
 		return self;
 	}
@@ -547,7 +549,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// @return {@code this} instance.
 	/// @throws NullPointerException if {@code srcObject} is {@code null}
 	/// @since 2.0
-	fn append_as_object_to_string(&self, src_object: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append_as_object_to_string(&self, src_object: &Object) -> ToStringBuilder {
 		ObjectUtils::identity_to_string(&self.get_string_buffer(), src_object);
 		return self;
 	}
@@ -558,7 +560,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// @param superToString  the result of {@code super.toString()}
 	/// @return {@code this} instance.
 	/// @since 2.0
-	fn append_super(&self, super_to_string: &java::lang::String) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append_super(&self, super_to_string: &String) -> ToStringBuilder {
 		if super_to_string != null {
 			self.base.style.append_super(self.base.buffer, super_to_string);
 		}
@@ -583,7 +585,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// @param toString  the result of {@code toString()} on another object
 	/// @return {@code this} instance.
 	/// @since 2.0
-	fn append_to_string(&self, to_string: &java::lang::String) -> crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBuilder {
+	fn append_to_string(&self, to_string: &String) -> ToStringBuilder {
 		if to_string != null {
 			self.base.style.append_to_string(self.base.buffer, to_string);
 		}
@@ -594,21 +596,21 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	/// @return the String {@code toString}
 	/// @see #toString()
 	/// @since 3.0
-	fn build(&self) -> java::lang::String { self.to_string() }
+	fn build(&self) -> String { self.to_string() }
 	/// Gets the {@link Object} being output.
 	/// @return The object being output.
 	/// @since 2.0
-	fn get_object(&self) -> java::lang::Object { self.base.object }
+	fn get_object(&self) -> Object { self.base.object }
 	/// Gets the {@link StringBuffer} being populated.
 	/// @return the {@link StringBuffer} being populated
-	fn get_string_buffer(&self) -> java::lang::StringBuffer { self.base.buffer }
+	fn get_string_buffer(&self) -> StringBuffer { self.base.buffer }
 	/// Gets the {@link ToStringStyle} being used.
 	/// @return the {@link ToStringStyle} being used
 	/// @since 2.0
-	fn get_style(&self) -> crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle { self.base.style }
+	fn get_style(&self) -> ToStringStyle { self.base.style }
 	/// Gets the String built by this builder.
 	/// @return the built string
-	fn to_string(&self) -> java::lang::String {
+	fn to_string(&self) -> String {
 		if self.get_object() == null {
 			return self.get_style().get_null_text();
 		}
@@ -623,7 +625,7 @@ impl crate::org::apache::commons::lang3::builder::to_string_builder::ToStringBui
 	}
 }
 
-impl crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder for ReflectionToStringBuilder {
+impl ReflectionToStringBuilder for ReflectionToStringBuilder {
 	/// Returns whether or not to append the given {@link Field}.
 	/// <ul>
 	/// <li>Transient fields are appended only if {@link #isAppendTransients()} returns {@code true}.
@@ -633,7 +635,7 @@ impl crate::org::apache::commons::lang3::builder::reflection_to_string_builder::
 	/// @param field
 	/// The Field to test.
 	/// @return Whether or not to append the given {@link Field}.
-	fn accept(&self, field: &java::lang::reflect::Field) -> bool {
+	fn accept(&self, field: &Field) -> bool {
 		if field.getName().indexOf(crate::org::apache::commons::lang3::class_utils::ClassUtils::INNER_CLASS_SEPARATOR_CHAR) != -1 {
 			// Reject field from inner class.
 			return false;
@@ -663,7 +665,7 @@ impl crate::org::apache::commons::lang3::builder::reflection_to_string_builder::
 	/// </p>
 	/// @param clazz
 	/// The class of object parameter
-	fn append_fields_in(&self, clazz: &java::lang::Class) /* thrown(java.lang.IllegalStateException) */ {
+	fn append_fields_in(&self, clazz: &Class) /* thrown(java.lang.IllegalStateException) */ {
 		if clazz.isArray() {
 			self.reflection_append_array(&self.get_object());
 			return;
@@ -696,14 +698,14 @@ impl crate::org::apache::commons::lang3::builder::reflection_to_string_builder::
 	}
 	/// Gets the excludeFieldNames.
 	/// @return the excludeFieldNames.
-	fn get_exclude_field_names(&self) -> &[java::lang::String] { self.excludeFieldNames.clone() }
+	fn get_exclude_field_names(&self) -> &[String] { self.excludeFieldNames.clone() }
 	/// Gets the includeFieldNames
 	/// @return the includeFieldNames.
 	/// @since 3.13.0
-	fn get_include_field_names(&self) -> &[java::lang::String] { self.includeFieldNames.clone() }
+	fn get_include_field_names(&self) -> &[String] { self.includeFieldNames.clone() }
 	/// Gets the last super class to stop appending fields for.
 	/// @return The last super class to stop appending fields for.
-	fn get_up_to_class(&self) -> java::lang::Class { self.upToClass }
+	fn get_up_to_class(&self) -> Class { self.upToClass }
 	/// Calls {@code java.lang.reflect.Field.get(Object)}.
 	/// @param field
 	/// The Field to query.
@@ -713,7 +715,7 @@ impl crate::org::apache::commons::lang3::builder::reflection_to_string_builder::
 	/// @throws IllegalAccessException
 	/// see {@link java.lang.reflect.Field#get(Object)}
 	/// @see java.lang.reflect.Field#get(Object)
-	fn get_value(&self, field: &java::lang::reflect::Field) -> java::lang::Object { field.get(&self.get_object()) }
+	fn get_value(&self, field: &Field) -> Object { field.get(&self.get_object()) }
 	/// Gets whether or not to append static fields.
 	/// @return Whether or not to append static fields.
 	/// @since 2.1
@@ -729,7 +731,7 @@ impl crate::org::apache::commons::lang3::builder::reflection_to_string_builder::
 	/// @param array
 	/// the array to add to the {@code toString}
 	/// @return {@code this} instance.
-	fn reflection_append_array(&self, array: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	fn reflection_append_array(&self, array: &Object) -> ReflectionToStringBuilder {
 		self.get_style().reflection_append_array_detail(&self.get_string_buffer(), null, array);
 		return self;
 	}
@@ -746,12 +748,12 @@ impl crate::org::apache::commons::lang3::builder::reflection_to_string_builder::
 	/// @param excludeFieldNamesParam
 	/// The excludeFieldNames to excluding from toString or {@code null}.
 	/// @return {@code this}
-	fn set_exclude_field_names(&mut self, exclude_field_names_param: &[java::lang::String]) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	fn set_exclude_field_names(&mut self, exclude_field_names_param: &[String]) -> ReflectionToStringBuilder {
 		if exclude_field_names_param == null {
 			self.excludeFieldNames = null;
 		} else {
 			// clone and remove nulls
-			self.excludeFieldNames = ArraySorter::sort(&crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(exclude_field_names_param));
+			self.excludeFieldNames = ArraySorter::sort(&ReflectionToStringBuilder::to_no_null_string_array(exclude_field_names_param));
 		}
 		return self;
 	}
@@ -765,19 +767,19 @@ impl crate::org::apache::commons::lang3::builder::reflection_to_string_builder::
 	/// The includeFieldNames that must be on toString or {@code null}.
 	/// @return {@code this}
 	/// @since 3.13.0
-	fn set_include_field_names(&mut self, include_field_names_param: &[java::lang::String]) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	fn set_include_field_names(&mut self, include_field_names_param: &[String]) -> ReflectionToStringBuilder {
 		if include_field_names_param == null {
 			self.includeFieldNames = null;
 		} else {
 			// clone and remove nulls
-			self.includeFieldNames = ArraySorter::sort(&crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(include_field_names_param));
+			self.includeFieldNames = ArraySorter::sort(&ReflectionToStringBuilder::to_no_null_string_array(include_field_names_param));
 		}
 		return self;
 	}
 	/// Sets the last super class to stop appending fields for.
 	/// @param clazz
 	/// The last super class to stop appending fields for.
-	fn set_up_to_class(&mut self, clazz: &java::lang::Class) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn set_up_to_class(&mut self, clazz: &Class) /* thrown(java.lang.IllegalArgumentException) */ {
 		if clazz != null {
 			/* final */ let object: Object = self.get_object();
 			if object != null && !clazz.isInstance(object) {
@@ -802,11 +804,11 @@ impl ReflectionToStringBuilder {
 	/// @param collection
 	/// The collection to convert
 	/// @return A new array of Strings.
-	fn to_no_null_string_array(collection: &java::util::Collection) -> &[java::lang::String] {
+	fn to_no_null_string_array(collection: &Collection) -> &[String] {
 		if collection == null {
 			return crate::org::apache::commons::lang3::array_utils::EMPTY_STRING_ARRAY;
 		}
-		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(&collection.toArray());
+		return ReflectionToStringBuilder::to_no_null_string_array(&collection.toArray());
 	}
 
 	/// Returns a new array of Strings without null elements. Internal method used to normalize exclude lists
@@ -815,7 +817,7 @@ impl ReflectionToStringBuilder {
 	/// @param array
 	/// The array to check
 	/// @return The given array or a new array without null.
-	fn to_no_null_string_array(array: &[java::lang::Object]) -> &[java::lang::String] {
+	fn to_no_null_string_array(array: &[Object]) -> &[String] {
 		return Streams::non_null(array).map(Objects::toString).toArray([String; _]::new);
 	}
 
@@ -836,8 +838,8 @@ impl ReflectionToStringBuilder {
 	/// if the Object is {@code null}
 	/// @see ToStringExclude
 	/// @see ToStringSummary
-	pub fn to_string(object: &java::lang::Object) -> java::lang::String {
-		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string(object, null, false, false, null);
+	pub fn to_string(object: &Object) -> String {
+		return ReflectionToStringBuilder::to_string(object, null, false, false, null);
 	}
 
 	/// Builds a {@code toString} value through reflection.
@@ -862,8 +864,8 @@ impl ReflectionToStringBuilder {
 	/// if the Object or {@link ToStringStyle} is {@code null}
 	/// @see ToStringExclude
 	/// @see ToStringSummary
-	pub fn to_string(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> java::lang::String {
-		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string(object, style, false, false, null);
+	pub fn to_string(object: &Object, style: &ToStringStyle) -> String {
+		return ReflectionToStringBuilder::to_string(object, style, false, false, null);
 	}
 
 	/// Builds a {@code toString} value through reflection.
@@ -893,8 +895,8 @@ impl ReflectionToStringBuilder {
 	/// if the Object is {@code null}
 	/// @see ToStringExclude
 	/// @see ToStringSummary
-	pub fn to_string(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, output_transients: bool) -> java::lang::String {
-		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string(object, style, output_transients, false, null);
+	pub fn to_string(object: &Object, style: &ToStringStyle, output_transients: bool) -> String {
+		return ReflectionToStringBuilder::to_string(object, style, output_transients, false, null);
 	}
 
 	/// Builds a {@code toString} value through reflection.
@@ -931,8 +933,8 @@ impl ReflectionToStringBuilder {
 	/// @see ToStringExclude
 	/// @see ToStringSummary
 	/// @since 2.1
-	pub fn to_string(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, output_transients: bool, output_statics: bool) -> java::lang::String {
-		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string(object, style, output_transients, output_statics, null);
+	pub fn to_string(object: &Object, style: &ToStringStyle, output_transients: bool, output_statics: bool) -> String {
+		return ReflectionToStringBuilder::to_string(object, style, output_transients, output_statics, null);
 	}
 
 	/// Builds a {@code toString} value through reflection.
@@ -976,7 +978,7 @@ impl ReflectionToStringBuilder {
 	/// @see ToStringExclude
 	/// @see ToStringSummary
 	/// @since 3.6
-	pub fn to_string<T>(object: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, output_transients: bool, output_statics: bool, exclude_null_values: bool, reflect_up_to_class: &java::lang::Class) -> java::lang::String {
+	pub fn to_string<T>(object: T, style: &ToStringStyle, output_transients: bool, output_statics: bool, exclude_null_values: bool, reflect_up_to_class: &Class) -> String {
 		return ReflectionToStringBuilder::new(object, style, null, reflect_up_to_class, output_transients, output_statics, exclude_null_values).to_string();
 	}
 
@@ -1019,7 +1021,7 @@ impl ReflectionToStringBuilder {
 	/// @see ToStringExclude
 	/// @see ToStringSummary
 	/// @since 2.1
-	pub fn to_string<T>(object: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, output_transients: bool, output_statics: bool, reflect_up_to_class: &java::lang::Class) -> java::lang::String {
+	pub fn to_string<T>(object: T, style: &ToStringStyle, output_transients: bool, output_statics: bool, reflect_up_to_class: &Class) -> String {
 		return ReflectionToStringBuilder::new(object, style, null, reflect_up_to_class, output_transients, output_statics).to_string();
 	}
 
@@ -1029,8 +1031,8 @@ impl ReflectionToStringBuilder {
 	/// @param excludeFieldNames
 	/// The field names to exclude. Null excludes nothing.
 	/// @return The toString value.
-	pub fn to_string_exclude(object: &java::lang::Object, exclude_field_names: &java::util::Collection) -> java::lang::String {
-		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string_exclude(object, &crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(exclude_field_names));
+	pub fn to_string_exclude(object: &Object, exclude_field_names: &Collection) -> String {
+		return ReflectionToStringBuilder::to_string_exclude(object, &ReflectionToStringBuilder::to_no_null_string_array(exclude_field_names));
 	}
 
 	/// Builds a String for a toString method excluding the given field names.
@@ -1039,7 +1041,7 @@ impl ReflectionToStringBuilder {
 	/// @param excludeFieldNames
 	/// The field names to exclude
 	/// @return The toString value.
-	pub fn to_string_exclude(object: &java::lang::Object, exclude_field_names: &[java::lang::String]) -> java::lang::String {
+	pub fn to_string_exclude(object: &Object, exclude_field_names: &[String]) -> String {
 		return ReflectionToStringBuilder::new(object).set_exclude_field_names(exclude_field_names).to_string();
 	}
 
@@ -1050,8 +1052,8 @@ impl ReflectionToStringBuilder {
 	/// {@code null} or empty means all fields are included. All fields are included by default. This method will override the default behavior.
 	/// @return The toString value.
 	/// @since 3.13.0
-	pub fn to_string_include(object: &java::lang::Object, include_field_names: &java::util::Collection) -> java::lang::String {
-		return crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_string_include(object, &crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder::to_no_null_string_array(include_field_names));
+	pub fn to_string_include(object: &Object, include_field_names: &Collection) -> String {
+		return ReflectionToStringBuilder::to_string_include(object, &ReflectionToStringBuilder::to_no_null_string_array(include_field_names));
 	}
 
 	/// Builds a String for a toString method including the given field names.
@@ -1062,11 +1064,11 @@ impl ReflectionToStringBuilder {
 	/// behavior.
 	/// @return The toString value.
 	/// @since 3.13.0
-	pub fn to_string_include(object: &java::lang::Object, include_field_names: &[java::lang::String]) -> java::lang::String {
+	pub fn to_string_include(object: &Object, include_field_names: &[String]) -> String {
 		return ReflectionToStringBuilder::new(object).set_include_field_names(include_field_names).to_string();
 	}
 
-	pub fn new(object: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	pub fn new(object: &Object) -> ReflectionToStringBuilder {
 		ReflectionToStringBuilder {
 			base: ToStringBuilder::new(object),
 			append_statics: false,
@@ -1078,7 +1080,7 @@ impl ReflectionToStringBuilder {
 		}
 	}
 
-	pub fn new(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	pub fn new(object: &Object, style: &ToStringStyle) -> ReflectionToStringBuilder {
 		ReflectionToStringBuilder {
 			base: ToStringBuilder::new(object, style),
 			append_statics: false,
@@ -1090,7 +1092,7 @@ impl ReflectionToStringBuilder {
 		}
 	}
 
-	pub fn new(object: &java::lang::Object, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer) -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	pub fn new(object: &Object, style: &ToStringStyle, buffer: &StringBuffer) -> ReflectionToStringBuilder {
 		ReflectionToStringBuilder {
 			base: ToStringBuilder::new(object, style, buffer),
 			append_statics: false,
@@ -1102,7 +1104,7 @@ impl ReflectionToStringBuilder {
 		}
 	}
 
-	pub fn new<T>(object: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer, reflect_up_to_class: &java::lang::Class, output_transients: bool, output_statics: bool) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	pub fn new<T>(object: T, style: &ToStringStyle, buffer: &StringBuffer, reflect_up_to_class: &Class, output_transients: bool, output_statics: bool) /* thrown(java.lang.IllegalArgumentException) */ -> ReflectionToStringBuilder {
 		let mut self_ = ReflectionToStringBuilder {
 			base: ToStringBuilder::new(object, style, buffer),
 			append_statics: false,
@@ -1119,7 +1121,7 @@ impl ReflectionToStringBuilder {
 		self_
 	}
 
-	pub fn new<T>(object: T, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, buffer: &java::lang::StringBuffer, reflect_up_to_class: &java::lang::Class, output_transients: bool, output_statics: bool, exclude_null_values: bool) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::builder::reflection_to_string_builder::ReflectionToStringBuilder {
+	pub fn new<T>(object: T, style: &ToStringStyle, buffer: &StringBuffer, reflect_up_to_class: &Class, output_transients: bool, output_statics: bool, exclude_null_values: bool) /* thrown(java.lang.IllegalArgumentException) */ -> ReflectionToStringBuilder {
 		let mut self_ = ReflectionToStringBuilder {
 			base: ToStringBuilder::new(object, style, buffer),
 			append_statics: false,
@@ -1138,4 +1140,4 @@ impl ReflectionToStringBuilder {
 	}
 }
 
-impl crate::org::apache::commons::lang3::builder::builder::Builder for ReflectionToStringBuilder {}
+impl Builder for ReflectionToStringBuilder {}

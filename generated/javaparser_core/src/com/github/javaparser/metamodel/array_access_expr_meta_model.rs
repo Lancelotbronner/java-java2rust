@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr;
 use java::util::Optional;
@@ -9,13 +10,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ArrayAccessExprMetaModel {
-	base: crate::com::github::javaparser::metamodel::expression_meta_model::ExpressionMetaModel,
-	index_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	name_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: ExpressionMetaModel,
+	index_property_meta_model: PropertyMetaModel,
+	name_property_meta_model: PropertyMetaModel,
 }
 
 impl ArrayAccessExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::array_access_expr_meta_model::ArrayAccessExprMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ArrayAccessExprMetaModel {
 		ArrayAccessExprMetaModel {
 			base: ExpressionMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ArrayAccessExpr>(), "ArrayAccessExpr", "com.github.javaparser.ast.expr", false, false),
 			index_property_meta_model: null,

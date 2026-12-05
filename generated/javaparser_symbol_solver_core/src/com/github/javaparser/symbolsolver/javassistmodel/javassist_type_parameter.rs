@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javassistmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
@@ -14,12 +16,12 @@ use java::util::Optional;
 /// @author Federico Tomassetti
 pub struct JavassistTypeParameter {
 	wrapped: /* Java */ SignatureAttribute.TypeParameter,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	container: javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable,
+	type_solver: TypeSolver,
+	container: ResolvedTypeParametrizable,
 }
 
 impl JavassistTypeParameter {
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -41,15 +43,15 @@ impl JavassistTypeParameter {
 		return Objects::hash(&self.get_qualified_name(), &self.declared_on_type(), &self.declared_on_method());
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "JavassistTypeParameter{" + self.wrapped.get_name() + '}';
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.wrapped.get_name();
 	}
 
-	pub fn get_container_qualified_name(&self) -> java::lang::String {
+	pub fn get_container_qualified_name(&self) -> String {
 		if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(self.container) {
 			return (self.container as ResolvedReferenceTypeDeclaration).get_qualified_name();
 		}
@@ -59,15 +61,15 @@ impl JavassistTypeParameter {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	pub fn get_container_id(&self) -> java::lang::String {
+	pub fn get_container_id(&self) -> String {
 		return self.get_container_qualified_name()?;
 	}
 
-	pub fn get_container(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable {
+	pub fn get_container(&self) -> ResolvedTypeParametrizable {
 		return self.container;
 	}
 
-	pub fn get_bounds(&self) -> java::util::List {
+	pub fn get_bounds(&self) -> List {
 		let bounds: List = ArrayList::new();
 		let class_bound: SignatureAttribute.ObjectType = self.wrapped.get_class_bound();
 		if class_bound != null {
@@ -79,22 +81,22 @@ impl JavassistTypeParameter {
 		return bounds;
 	}
 
-	pub fn container_type(&self) -> java::util::Optional {
+	pub fn container_type(&self) -> Optional {
 		if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(self.container) {
 			return Optional::of(self.container as ResolvedReferenceTypeDeclaration);
 		}
 		return Optional::empty();
 	}
 
-	pub fn object(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+	pub fn object(&self) -> ResolvedReferenceType {
 		return ReferenceTypeImpl::new(&self.type_solver.get_solved_java_lang_object()?);
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration for JavassistTypeParameter {}
+impl ResolvedTypeParameterDeclaration for JavassistTypeParameter {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for JavassistTypeParameter {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for JavassistTypeParameter {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavassistTypeParameter {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavassistTypeParameter {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavassistTypeParameter {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavassistTypeParameter {}

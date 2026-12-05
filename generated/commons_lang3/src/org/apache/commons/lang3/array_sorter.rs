@@ -1,3 +1,4 @@
+use crate::org::apache::commons::lang3::*;
 use java::util::Arrays;
 use java::util::Comparator;
 
@@ -103,14 +104,14 @@ impl ArraySorter {
 	/// {@link Comparable natural ordering}.
 	/// @return the given array.
 	/// @see Arrays#sort(Object[])
-	pub fn sort<T>(array: &[T], comparator: &java::util::Comparator) -> &[T] {
+	pub fn sort<T>(array: &[T], comparator: &Comparator) -> &[T] {
 		if array != null {
 			Arrays::sort(array, comparator);
 		}
 		return array;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::array_sorter::ArraySorter {
+	pub fn new() -> ArraySorter {
 	// empty
 		ArraySorter
 	}

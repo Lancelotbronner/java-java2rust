@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::symbolsolver::reflectionmodel::comparators::*;
 use java::lang::reflect::Method;
 use java::util::Comparator;
 
@@ -5,7 +6,7 @@ use java::util::Comparator;
 pub struct MethodComparator;
 
 impl MethodComparator {
-	pub fn compare(&self, o1: &java::lang::reflect::Method, o2: &java::lang::reflect::Method) -> i32 {
+	pub fn compare(&self, o1: &Method, o2: &Method) -> i32 {
 		let compare_name: i32 = o1.getName().compareTo(&o2.getName());
 		if compare_name != 0 {
 			return compare_name;
@@ -28,4 +29,4 @@ impl MethodComparator {
 	}
 }
 
-impl java::util::Comparator for MethodComparator {}
+impl Comparator for MethodComparator {}

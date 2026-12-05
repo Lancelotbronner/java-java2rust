@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::logic::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
@@ -24,7 +26,7 @@ impl AbstractTypeDeclaration {
 	     * This is a different implementation from the previous one which returned all methods which have a distinct
 	     * signature (based on method name and qualified parameter types)
 	     */
-	pub fn get_all_methods(&self) -> java::util::Set {
+	pub fn get_all_methods(&self) -> Set {
 		let methods: Set = HashSet::new();
 		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
@@ -80,7 +82,7 @@ impl AbstractTypeDeclaration {
 	/// with Java 14/15 preview, but most likely these won't load either.
 	/// In the case of an {@code NoSuchMethodException}, simply return false as the type could
 	/// not be a record for the reason explained above.
-	pub fn is_record_type(clazz: &java::lang::Class) -> bool {
+	pub fn is_record_type(clazz: &Class) -> bool {
 		let r0 = 'try0: {
 			let is_record: Method = java::lang::class_of::<Class>().getMethod("isRecord");
 			return is_record.invoke(clazz) as Boolean;
@@ -106,12 +108,12 @@ impl AbstractTypeDeclaration {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration for AbstractTypeDeclaration {}
+impl ResolvedReferenceTypeDeclaration for AbstractTypeDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for AbstractTypeDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for AbstractTypeDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for AbstractTypeDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for AbstractTypeDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for AbstractTypeDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for AbstractTypeDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for AbstractTypeDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for AbstractTypeDeclaration {}

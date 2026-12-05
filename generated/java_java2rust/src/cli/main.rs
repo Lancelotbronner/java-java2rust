@@ -1,3 +1,5 @@
+use crate::cli::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::parse_result::ParseResult;
 use javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration;
 use javaparser_core::com::github::javaparser::problem::Problem;
@@ -17,14 +19,14 @@ pub struct Main {
 }
 
 impl Main {
-	pub fn main(args: &[java::lang::String]) {
+	pub fn main(args: &[String]) {
 		let exit_code: i32 = CommandLine::new(Main::new()).execute(args);
 		System::exit(exit_code);
 	}
 
-	fn transpile(&self, output: &java::io::File, sources: &[java::io::File], maven: &[java::lang::String]) /* thrown(java.io.IOException | java.lang.Exception | java.lang.IllegalArgumentException | java.lang.IllegalStateException | picocli.CommandLine.ParameterException) */ {
+	fn transpile(&self, output: &File, sources: &[File], maven: &[String]) /* thrown(java.io.IOException | java.lang.Exception | java.lang.IllegalArgumentException | java.lang.IllegalStateException | picocli.CommandLine.ParameterException) */ {
 		if output == null {
-			return Err(ParameterException::new(CommandLine::new(self), "Missing required parameter: <output>"));
+			return Err(picocli::picocli::command_line::ParameterException::new(CommandLine::new(self), "Missing required parameter: <output>"));
 		}
 		let transpiler: JavaTranspiler = JavaTranspiler::new(self.language_level);
 		let source_files: [File; _] = if sources == null { [None; 0] } else { sources };
@@ -91,7 +93,7 @@ impl Main {
 		System::out.println("==> Done!");
 	}
 
-	fn tests(&self, inputs: &[java::io::File]) /* thrown(java.lang.AssertionError) */ {
+	fn tests(&self, inputs: &[File]) /* thrown(java.lang.AssertionError) */ {
 		let parser: TestParser = TestParser::new(self.language_level);
 		Arrays::stream(inputs).forEach(parser::process);
 		let mut passed: i32 = 0;
@@ -122,7 +124,7 @@ impl Main {
 	}
 
 	/// /// Runs `input` through rustfmt, returning the formatted output or null on failure.
-	fn rustfmt(&self, input: &java::lang::String, test: &crate::cli::test_parser::Test) -> java::lang::String {
+	fn rustfmt(&self, input: &String, test: &Test) -> String {
 		let rustfmt_path: String = Paths::get(&System::getProperty("user.home"), ".cargo", "bin", "rustfmt").toString();
 		let r0 = 'try0: {
 			let process: Process = ProcessBuilder::new(rustfmt_path, "+nightly", "--edition", "2024", "--emit", "stdout").start();
@@ -158,4 +160,4 @@ impl Main {
 	pub fn run(&self) {}
 }
 
-impl java::lang::Runnable for Main {}
+impl Runnable for Main {}

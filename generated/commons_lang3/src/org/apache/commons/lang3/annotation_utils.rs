@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::lang::annotation::Annotation;
 use java::lang::reflect::Method;
 use java::util::Arrays;
@@ -24,12 +26,12 @@ impl AnnotationUtils {
 	/// @param a1 the first array
 	/// @param a2 the second array
 	/// @return a flag whether these arrays are equal
-	fn annotation_array_member_equals(a1: &[java::lang::annotation::Annotation], a2: &[java::lang::annotation::Annotation]) -> bool {
+	fn annotation_array_member_equals(a1: &[Annotation], a2: &[Annotation]) -> bool {
 		if a1.length != a2.length {
 			return false;
 		}
 		for i in 0..a1.length {
-			if !crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::equals(a1[i], a2[i]) {
+			if !AnnotationUtils::equals(a1[i], a2[i]) {
 				return false;
 			}
 		}
@@ -41,9 +43,9 @@ impl AnnotationUtils {
 	/// @param o1 the first object
 	/// @param o2 the second object
 	/// @return a flag whether these objects are equal
-	fn array_member_equals(component_type: &java::lang::Class, o1: &java::lang::Object, o2: &java::lang::Object) -> bool {
+	fn array_member_equals(component_type: &Class, o1: &Object, o2: &Object) -> bool {
 		if component_type.isAnnotation() {
-			return crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::annotation_array_member_equals(o1 as [Annotation; _], o2 as [Annotation; _]);
+			return AnnotationUtils::annotation_array_member_equals(o1 as [Annotation; _], o2 as [Annotation; _]);
 		}
 		if component_type.equals(Byte::TYPE) {
 			return Arrays::equals(o1 as [i8; _], o2 as [i8; _]);
@@ -76,7 +78,7 @@ impl AnnotationUtils {
 	/// @param componentType the component type of the array
 	/// @param o the array
 	/// @return a hash code for the specified array
-	fn array_member_hash(component_type: &java::lang::Class, o: &java::lang::Object) -> i32 {
+	fn array_member_hash(component_type: &Class, o: &Object) -> i32 {
 		if component_type.equals(Byte::TYPE) {
 			return Arrays::hashCode(o as [i8; _]);
 		}
@@ -112,7 +114,7 @@ impl AnnotationUtils {
 	/// {@code false} unless both are {@code null}
 	/// @return {@code true} if the two annotations are {@code equal} or both
 	/// {@code null}
-	pub fn equals(a1: &java::lang::annotation::Annotation, a2: &java::lang::annotation::Annotation) -> bool {
+	pub fn equals(a1: &Annotation, a2: &Annotation) -> bool {
 		if a1 == a2 {
 			return true;
 		}
@@ -128,10 +130,10 @@ impl AnnotationUtils {
 		}
 		let r0 = 'try0: {
 			for /* final */ m in type1.getDeclaredMethods() {
-				if m.getParameterTypes().length == 0 && crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::is_valid_annotation_member_type(&m.getReturnType()) {
+				if m.getParameterTypes().length == 0 && AnnotationUtils::is_valid_annotation_member_type(&m.getReturnType()) {
 					/* final */ let v1: Object = m.invoke(a1);
 					/* final */ let v2: Object = m.invoke(a2);
-					if !crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::member_equals(&m.getReturnType(), v1, v2) {
+					if !AnnotationUtils::member_equals(&m.getReturnType(), v1, v2) {
 						return false;
 					}
 				}
@@ -159,7 +161,7 @@ impl AnnotationUtils {
 	/// annotation member access
 	/// @throws IllegalStateException if an annotation method invocation returns
 	/// {@code null}
-	pub fn hash_code(a: &java::lang::annotation::Annotation) -> i32 {
+	pub fn hash_code(a: &Annotation) -> i32 {
 		let mut result: i32 = 0;
 		/* final */ let r#type: Class = a.annotationType();
 		for /* final */ m in r#type.getDeclaredMethods() {
@@ -168,7 +170,7 @@ impl AnnotationUtils {
 				if value == null {
 					break 'try0 Err(IllegalStateException::new(&String::format("Annotation method %s returned null", m)));
 				}
-				result += crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::hash_member(&m.getName(), value);
+				result += AnnotationUtils::hash_member(&m.getName(), value);
 				break 'try0 Ok(());
 			};
 			match r0 {
@@ -187,13 +189,13 @@ impl AnnotationUtils {
 	/// @param name the name of the member
 	/// @param value the value of the member
 	/// @return a hash code for this member
-	fn hash_member(name: &java::lang::String, value: &java::lang::Object) -> i32 {
+	fn hash_member(name: &String, value: &Object) -> i32 {
 		/* final */ let part1: i32 = name.hashCode() * 127;
 		if ObjectUtils::is_array(value) {
-			return part1 ^ crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::array_member_hash(&value.getClass().getComponentType(), value);
+			return part1 ^ AnnotationUtils::array_member_hash(&value.getClass().getComponentType(), value);
 		}
 		if java::lang::instance_of::<Annotation>(value) {
-			return part1 ^ crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::hash_code(value as Annotation)?;
+			return part1 ^ AnnotationUtils::hash_code(value as Annotation)?;
 		}
 		return part1 ^ value.hashCode();
 	}
@@ -205,7 +207,7 @@ impl AnnotationUtils {
 	/// these types.</p>
 	/// @param type the type to check, {@code null}
 	/// @return {@code true} if the type is a valid type to use in an annotation
-	pub fn is_valid_annotation_member_type(r#type: &mut java::lang::Class) -> bool {
+	pub fn is_valid_annotation_member_type(r#type: &mut Class) -> bool {
 		if r#type == null {
 			return false;
 		}
@@ -222,7 +224,7 @@ impl AnnotationUtils {
 	/// @param o1 the first object
 	/// @param o2 the second object
 	/// @return a flag whether these objects are equal
-	fn member_equals(r#type: &java::lang::Class, o1: &java::lang::Object, o2: &java::lang::Object) -> bool {
+	fn member_equals(r#type: &Class, o1: &Object, o2: &Object) -> bool {
 		if o1 == o2 {
 			return true;
 		}
@@ -230,10 +232,10 @@ impl AnnotationUtils {
 			return false;
 		}
 		if r#type.isArray() {
-			return crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::array_member_equals(&r#type.getComponentType(), o1, o2);
+			return AnnotationUtils::array_member_equals(&r#type.getComponentType(), o1, o2);
 		}
 		if r#type.isAnnotation() {
-			return crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils::equals(o1 as Annotation, o2 as Annotation);
+			return AnnotationUtils::equals(o1 as Annotation, o2 as Annotation);
 		}
 		return o1.equals(o2);
 	}
@@ -243,7 +245,7 @@ impl AnnotationUtils {
 	/// @param a the annotation of which a string representation is desired
 	/// @return the standard string representation of an annotation, not
 	/// {@code null}
-	pub fn to_string(a: &java::lang::annotation::Annotation) -> java::lang::String {
+	pub fn to_string(a: &Annotation) -> String {
 		/* final */ let builder: ToStringBuilder = ToStringBuilder::new(a, crate::org::apache::commons::lang3::annotation_utils::TO_STRING_STYLE);
 		for /* final */ m in a.annotationType().getDeclaredMethods() {
 			if m.getParameterTypes().length > 0 {
@@ -265,10 +267,10 @@ impl AnnotationUtils {
 		return builder.build();
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::annotation_utils::AnnotationUtils {
+	pub fn new() -> AnnotationUtils {
 	// empty
 		AnnotationUtils
 	}
 }
 
-static TO_STRING_STYLE: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle = Anon::new();
+static TO_STRING_STYLE: ToStringStyle = Anon::new();

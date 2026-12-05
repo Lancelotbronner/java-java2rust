@@ -16,18 +16,18 @@ public class BlockTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn block(&self) {
-					{
-						let x: i32 = 1;
-						let y: i32 = 2;
-					}
-					System::out.println("done");
+		struct A;
+
+		impl A {
+			fn block(&self) {
+				{
+					let x: i32 = 1;
+					let y: i32 = 2;
 				}
+				System::out.println("done");
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -42,19 +42,19 @@ public class BlockTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m(&self) {
-					{
-						let x: i32 = 5;
-					}
-					{
-						let y: i32 = 6;
-					}
+		struct A;
+
+		impl A {
+			fn m(&self) {
+				{
+					let x: i32 = 5;
+				}
+				{
+					let y: i32 = 6;
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

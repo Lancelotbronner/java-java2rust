@@ -1,11 +1,13 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
+
 /// This validator validates according to Java 10 syntax rules -- including incubator/preview/second preview features.
 /// @see <a href="https://openjdk.java.net/projects/jdk/10/">https://openjdk.java.net/projects/jdk/10/</a>
 pub struct Java10PreviewValidator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java10_validator::Java10Validator,
+	base: Java10Validator,
 }
 
 impl Java10PreviewValidator {
-	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java10_preview_validator::Java10PreviewValidator {
+	pub fn new() -> Java10PreviewValidator {
 	// Incubator
 	// No incubator language features added within Java 10
 	// Preview

@@ -11,33 +11,42 @@ public class BaseFieldInfo extends FieldInfo {
 	/// The superclass whose struct this field holds; null when this run prints no item
 	/// for it and an assumed crate owns that type (D-JDK).
 	public final @Nullable RustItem superclass;
+	private final RustPackage module;
 	private final String assumed;
 
-	BaseFieldInfo(RustItem superclass) {
+	BaseFieldInfo(RustItem superclass, RustPackage module) {
 		// No Java declarator backs this field: the node is a stand-in that only
 		// supplies the `base` name.
 		super(new VariableDeclarator(new ClassOrInterfaceType(superclass.name), "base"));
 		this.superclass = superclass;
+		this.module = module;
 		this.assumed = null;
 	}
 
 	/// D-JDK: the JDK is not transpiled, a `java` crate mirroring it is assumed, so
-	/// `extends RuntimeException` composes that crate’s own type — `base: java::lang::RuntimeException`
-	/// — and an inherited member reached through `self.base` lives on it exactly as a JDK
-	/// parameter type does (cf. {@link TypeMapper}).
-	BaseFieldInfo(String qualifiedName) {
+	/// `extends RuntimeException` composes that crate’s own type. The implicit `java.lang`
+	/// import can shorten its printed name; an inherited member reached through `self.base`
+	/// still lives on that JDK type (cf. {@link TypeMapper}).
+	BaseFieldInfo(String qualifiedName, RustPackage module) {
 		super(new VariableDeclarator(
 			new ClassOrInterfaceType(qualifiedName.substring(qualifiedName.lastIndexOf('.') + 1)),
 			"base"));
 		this.superclass = null;
-		this.assumed = qualifiedName.replace(".", "::");
+		this.module = module;
+		int lastDot = qualifiedName.lastIndexOf('.');
+		String packageName = lastDot < 0 ? "" : qualifiedName.substring(0, lastDot);
+		String simpleName = qualifiedName.substring(lastDot + 1);
+		this.assumed = module.importsType(qualifiedName, qualifiedName, packageName) ? Java2Rust.escapeKeyword(
+			simpleName) : qualifiedName.replace(".", "::");
 	}
 
 	@Override
 	public void analyze(JavaTranspiler transpiler) {
-		// The same path a supertrait or `impl … for …` position would print: crate
-		// path for a `pub` superclass, bare name for a package-private one.
-		rustType = superclass != null ? superclass.implPath() : assumed;
+		// Resolve the superclass through the same unit visibility rules as a supertrait;
+		// when no import applies, TypeMapper keeps its registered D-PATH.
+		rustType = superclass != null && superclass.resolved != null ? transpiler.typeMapper.describe(
+			superclass.resolved,
+			module) : superclass != null ? superclass.implPath() : assumed;
 	}
 
 	@Override
@@ -47,7 +56,9 @@ public class BaseFieldInfo extends FieldInfo {
 		// rustType: {@link RustItem.analyzeMembers} renders a constructor before it
 		// analyzes the fields. A real `super(<args>)` replaces this entry instead, see
 		// {@link ConstructorInfo}.
-		final String type = superclass != null ? superclass.implPath() : assumed;
+		final String type = superclass != null && superclass.resolved != null ? transpiler.typeMapper.describe(
+			superclass.resolved,
+			module) : superclass != null ? superclass.implPath() : assumed;
 		return type + "::new()";
 	}
 }

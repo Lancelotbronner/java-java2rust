@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::configuration::*;
+use java::lang::*;
 use crate::com::github::javaparser::printer::printer::Printer;
 use crate::com::github::javaparser::printer::configuration::indentation::IndentType;
 use crate::com::github::javaparser::utils::line_separator::LineSeparator;
@@ -8,11 +10,11 @@ use java::util::Set;
 
 /// Configuration options for the {@link Printer}.
 pub struct DefaultPrinterConfiguration {
-	default_options: java::util::Set = HashSet::new(&Arrays::asList(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintComments, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintComments.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintJavadoc, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintJavadoc.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::SpaceAroundOperators, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::SpaceAroundOperators.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::IndentCaseInSwitch, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::IndentCaseInSwitch.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::MaxEnumConstantsToAlignHorizontally, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::MaxEnumConstantsToAlignHorizontally.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::Indentation, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::Indentation.defaultValue))),
+	default_options: Set = HashSet::new(&Arrays::asList(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintComments, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintComments.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintJavadoc, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintJavadoc.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::SpaceAroundOperators, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::SpaceAroundOperators.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::IndentCaseInSwitch, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::IndentCaseInSwitch.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::MaxEnumConstantsToAlignHorizontally, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::MaxEnumConstantsToAlignHorizontally.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter.defaultValue), DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::Indentation, crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::Indentation.defaultValue))),
 }
 
 impl DefaultPrinterConfiguration {
-	pub fn new() -> crate::com::github::javaparser::printer::configuration::default_printer_configuration::DefaultPrinterConfiguration {
+	pub fn new() -> DefaultPrinterConfiguration {
 		DefaultPrinterConfiguration {
 			..
 		}
@@ -22,7 +24,7 @@ impl DefaultPrinterConfiguration {
 	/*
 	     * add the specified option if it does not exist or replace the existing option
 	     */
-	pub fn add_option(&self, option: &crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
+	pub fn add_option(&self, option: &ConfigurationOption) -> PrinterConfiguration {
 		self.remove_option(option);
 		self.default_options.add(option);
 		return self;
@@ -31,7 +33,7 @@ impl DefaultPrinterConfiguration {
 	/*
 	     * remove the specified option
 	     */
-	pub fn remove_option(&self, option: &crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
+	pub fn remove_option(&self, option: &ConfigurationOption) -> PrinterConfiguration {
 		self.default_options.remove(option);
 		return self;
 	}
@@ -39,24 +41,24 @@ impl DefaultPrinterConfiguration {
 	/*
 	     * True if an option is activated
 	     */
-	pub fn is_activated(&self, option: &crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> bool {
+	pub fn is_activated(&self, option: &ConfigurationOption) -> bool {
 		return self.default_options.contains(option);
 	}
 
 	/*
 	     * returns the specified option
 	     */
-	pub fn get(&self, option: &crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> java::util::Optional {
+	pub fn get(&self, option: &ConfigurationOption) -> Optional {
 		return self.default_options.stream().filter(|o| o.equals(option)).findFirst();
 	}
 
 	/// returns all options configured
-	pub fn get(&self) -> java::util::Set {
+	pub fn get(&self) -> Set {
 		return self.default_options;
 	}
 }
 
-impl crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration for DefaultPrinterConfiguration {}
+impl PrinterConfiguration for DefaultPrinterConfiguration {}
 
 pub enum ConfigOption {
 	OrderImports,
@@ -74,7 +76,7 @@ pub enum ConfigOption {
 }
 
 impl ConfigOption {
-	pub fn default_value(self) -> java::lang::Object {
+	pub fn default_value(self) -> Object {
 		match self {
 			ConfigOption::OrderImports => java::lang::class_of::<Boolean>(),
 			ConfigOption::SortImportsStrategy => java::lang::class_of::<ImportOrderingStrategy>(),
@@ -91,7 +93,7 @@ impl ConfigOption {
 		}
 	}
 
-	pub fn r#type(self) -> java::lang::Class {
+	pub fn r#type(self) -> Class {
 		match self {
 			ConfigOption::OrderImports => (),
 			ConfigOption::SortImportsStrategy => (),

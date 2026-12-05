@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::io::ByteArrayInputStream;
 use java::io::ByteArrayOutputStream;
 use java::io::IOException;
@@ -33,11 +35,11 @@ impl SerializationUtils {
 	/// @param object  the {@link Serializable} object to clone.
 	/// @return the cloned object.
 	/// @throws SerializationException (runtime) if the serialization fails.
-	pub fn clone<T: java::io::Serializable>(object: T) -> T {
+	pub fn clone<T: Serializable>(object: T) -> T {
 		if object == null {
 			unimplemented!();
 		}
-		/* final */ let bais: ByteArrayInputStream = ByteArrayInputStream::new(&crate::org::apache::commons::lang3::serialization_utils::SerializationUtils::serialize(object));
+		/* final */ let bais: ByteArrayInputStream = ByteArrayInputStream::new(&SerializationUtils::serialize(object));
 		/* final */ let cls: Class = ObjectUtils::get_class(object);
 		let r0 = 'try0: {
 			{ let r#in: ClassLoaderAwareObjectInputStream = ClassLoaderAwareObjectInputStream::new(bais, &cls.getClassLoader()); // same type as the original serialized object
@@ -70,7 +72,7 @@ impl SerializationUtils {
 	/// @throws SerializationException (runtime) if the serialization fails.
 	pub fn deserialize<T>(object_data: &[i8]) -> T {
 		Objects::requireNonNull(object_data, "objectData");
-		return crate::org::apache::commons::lang3::serialization_utils::SerializationUtils::deserialize(ByteArrayInputStream::new(object_data))?;
+		return SerializationUtils::deserialize(ByteArrayInputStream::new(object_data))?;
 	}
 
 	/// Deserializes an {@link Object} from the specified stream.
@@ -93,7 +95,7 @@ impl SerializationUtils {
 	/// @return the deserialized object.
 	/// @throws NullPointerException if {@code inputStream} is {@code null}.
 	/// @throws SerializationException (runtime) if the serialization fails.
-	pub fn deserialize<T>(input_stream: &java::io::InputStream) -> T {
+	pub fn deserialize<T>(input_stream: &InputStream) -> T {
 		Objects::requireNonNull(input_stream, "inputStream");
 		let r0 = 'try0: {
 			{ let r#in: ObjectInputStream = ObjectInputStream::new(input_stream); /* final */ let obj: T = r#in.readObject() as T;
@@ -119,8 +121,8 @@ impl SerializationUtils {
 	/// the object to roundtrip.
 	/// @return the serialized and deserialized object.
 	/// @since 3.3
-	pub fn roundtrip<T: java::io::Serializable>(obj: T) -> T {
-		return crate::org::apache::commons::lang3::serialization_utils::SerializationUtils::deserialize(&crate::org::apache::commons::lang3::serialization_utils::SerializationUtils::serialize(obj))? as T;
+	pub fn roundtrip<T: Serializable>(obj: T) -> T {
+		return SerializationUtils::deserialize(&SerializationUtils::serialize(obj))? as T;
 	}
 
 	/// Serializes an {@link Object} to a byte array for
@@ -128,9 +130,9 @@ impl SerializationUtils {
 	/// @param obj  the object to serialize to bytes.
 	/// @return a byte[] with the converted Serializable.
 	/// @throws SerializationException (runtime) if the serialization fails.
-	pub fn serialize(obj: &java::io::Serializable) -> &[i8] {
+	pub fn serialize(obj: &Serializable) -> &[i8] {
 		/* final */ let baos: ByteArrayOutputStream = ByteArrayOutputStream::new(512);
-		crate::org::apache::commons::lang3::serialization_utils::SerializationUtils::serialize(obj, baos)?;
+		SerializationUtils::serialize(obj, baos)?;
 		return baos.toByteArray();
 	}
 
@@ -144,7 +146,7 @@ impl SerializationUtils {
 	/// @param outputStream  the stream to write to, must not be null.
 	/// @throws NullPointerException if {@code outputStream} is {@code null}.
 	/// @throws SerializationException (runtime) if the serialization fails.
-	pub fn serialize(obj: &java::io::Serializable, output_stream: &java::io::OutputStream) /* thrown(org.apache.commons.lang3.SerializationException) */ {
+	pub fn serialize(obj: &Serializable, output_stream: &OutputStream) /* thrown(org.apache.commons.lang3.SerializationException) */ {
 		Objects::requireNonNull(output_stream, "outputStream");
 		let r0 = 'try0: {
 			{ let out: ObjectOutputStream = ObjectOutputStream::new(output_stream); out.writeObject(obj); }
@@ -159,7 +161,7 @@ impl SerializationUtils {
 		}
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::serialization_utils::SerializationUtils {
+	pub fn new() -> SerializationUtils {
 	// empty
 		SerializationUtils
 	}
@@ -176,12 +178,12 @@ impl SerializationUtils {
 /// <p>For more in-depth information about the problem for which this
 /// class here is a workaround, see the JIRA issue LANG-626.</p>
 struct ClassLoaderAwareObjectInputStream {
-	base: java::io::ObjectInputStream,
-	class_loader: java::lang::ClassLoader,
+	base: ObjectInputStream,
+	class_loader: ClassLoader,
 }
 
 impl ClassLoaderAwareObjectInputStream {
-	fn new(r#in: &java::io::InputStream, class_loader: &java::lang::ClassLoader) /* thrown(java.io.IOException) */ -> crate::org::apache::commons::lang3::serialization_utils::ClassLoaderAwareObjectInputStream {
+	fn new(r#in: &InputStream, class_loader: &ClassLoader) /* thrown(java.io.IOException) */ -> ClassLoaderAwareObjectInputStream {
 		let mut self_ = ClassLoaderAwareObjectInputStream {
 			base: ObjectInputStream::new(r#in),
 			class_loader: null,
@@ -197,7 +199,7 @@ impl ClassLoaderAwareObjectInputStream {
 	/// @return A {@link Class} object corresponding to {@code desc}.
 	/// @throws IOException Any of the usual Input/Output exceptions.
 	/// @throws ClassNotFoundException If class of a serialized object cannot be found.
-	fn resolve_class(&self, desc: &java::io::ObjectStreamClass) -> java::lang::Class {
+	fn resolve_class(&self, desc: &ObjectStreamClass) -> Class {
 		/* final */ let name: String = desc.getName();
 		let r0 = 'try0: {
 			return Class::forName(name, false, self.class_loader);
@@ -233,7 +235,7 @@ impl ClassLoaderAwareObjectInputStream {
 
 impl java::io::Closeable for ClassLoaderAwareObjectInputStream {}
 
-impl java::lang::AutoCloseable for ClassLoaderAwareObjectInputStream {}
+impl AutoCloseable for ClassLoaderAwareObjectInputStream {}
 
 impl java::io::ObjectInput for ClassLoaderAwareObjectInputStream {}
 

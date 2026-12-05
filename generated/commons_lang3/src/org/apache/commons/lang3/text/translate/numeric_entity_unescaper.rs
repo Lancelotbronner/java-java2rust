@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::text::translate::*;
+use java::lang::*;
 use java::io::IOException;
 use java::io::Writer;
 use java::util::Arrays;
@@ -11,21 +13,21 @@ use crate::org::apache::commons::lang3::char_utils::CharUtils;
 /// @deprecated As of <a href="https://commons.apache.org/proper/commons-lang/changes-report.html#a3.6">3.6</a>, use Apache Commons Text
 /// <a href="https://commons.apache.org/proper/commons-text/javadocs/api-release/org/apache/commons/text/translate/NumericEntityUnescaper.html">
 /// NumericEntityUnescaper</a>.
-pub trait NumericEntityUnescaper: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
+pub trait NumericEntityUnescaper: CharSequenceTranslator {
 	/// Tests whether the passed in option is currently set.
 	/// @param option to check state of.
 	/// @return whether the option is set.
-	fn is_set(&self, option: &crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::OPTION) -> bool;
+	fn is_set(&self, option: &OPTION) -> bool;
 }
 
 pub struct NumericEntityUnescaper {
-	base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator,
-	options: java::util::EnumSet,
+	base: CharSequenceTranslator,
+	options: EnumSet,
 }
 
-impl crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for NumericEntityUnescaper {
+impl CharSequenceTranslator for NumericEntityUnescaper {
 	/// {@inheritDoc}
-	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
+	fn translate(&self, input: &CharSequence, index: i32, out: &Writer) -> i32 {
 		/* final */ let seq_end: i32 = input.length();
 		// Uses -2 to ensure there is something after the &#
 		if input.charAt(index) == '&' && index < seq_end - 2 && input.charAt(index + 1) == '#' {
@@ -84,7 +86,7 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 		return 0;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
+	fn translate(&self, input: &CharSequence, index: i32, out: &Writer) -> i32 {
 		/* final */ let seq_end: i32 = input.length();
 		// Uses -2 to ensure there is something after the &#
 		if input.charAt(index) == '&' && index < seq_end - 2 && input.charAt(index + 1) == '#' {
@@ -143,7 +145,7 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 		return 0;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
+	fn translate(&self, input: &CharSequence, index: i32, out: &Writer) -> i32 {
 		/* final */ let seq_end: i32 = input.length();
 		// Uses -2 to ensure there is something after the &#
 		if input.charAt(index) == '&' && index < seq_end - 2 && input.charAt(index + 1) == '#' {
@@ -205,24 +207,24 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 	/// translators. Useful in customizing the standard functionality.
 	/// @param translators CharSequenceTranslator array of translators to merge with this one.
 	/// @return CharSequenceTranslator merging this translator with the others.
-	fn with(&self, translators: &[crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
+	fn with(&self, translators: &[CharSequenceTranslator]) -> CharSequenceTranslator {
 		/* final */ let new_array: [Option<CharSequenceTranslator>; translators.length + 1] = [None; translators.length + 1];
 		new_array[0] = self;
 		return AggregateTranslator::new(&ArrayUtils::arraycopy(translators, 0, new_array, 1, translators.length));
 	}
 }
 
-impl crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::NumericEntityUnescaper for NumericEntityUnescaper {
+impl NumericEntityUnescaper for NumericEntityUnescaper {
 	/// Tests whether the passed in option is currently set.
 	/// @param option to check state of.
 	/// @return whether the option is set.
-	fn is_set(&self, option: &crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::OPTION) -> bool { self.options != null && self.options.contains(option) }
+	fn is_set(&self, option: &OPTION) -> bool { self.options != null && self.options.contains(option) }
 }
 
 impl NumericEntityUnescaper {
-	pub fn new(options: &[crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::OPTION]) -> crate::org::apache::commons::lang3::text::translate::numeric_entity_unescaper::NumericEntityUnescaper {
+	pub fn new(options: &[OPTION]) -> NumericEntityUnescaper {
 		let mut self_ = NumericEntityUnescaper {
-			base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::new(),
+			base: CharSequenceTranslator::new(),
 			options: null,
 		};
 

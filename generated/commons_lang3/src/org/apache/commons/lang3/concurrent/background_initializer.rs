@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::concurrent::*;
+use java::lang::*;
 use java::util::concurrent::Callable;
 use java::util::concurrent::CancellationException;
 use java::util::concurrent::ExecutionException;
@@ -60,14 +62,14 @@ use crate::org::apache::commons::lang3::function::failable_supplier::FailableSup
 /// </p>
 /// @param <T> the type of the object managed by this initializer class
 /// @since 3.0
-pub trait BackgroundInitializer: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
+pub trait BackgroundInitializer: AbstractConcurrentInitializer {
 	/// The external executor service for executing tasks.
 	/// A reference to the executor service that is actually used.
 	/// Stores the handle to the background task.
 	/// Creates the {@link ExecutorService} to be used. This method is called if
 	/// no {@link ExecutorService} was provided at construction time.
 	/// @return the {@link ExecutorService} to be used.
-	fn create_executor(&self) -> java::util::concurrent::ExecutorService;
+	fn create_executor(&self) -> ExecutorService;
 	/// Creates a task for the background initialization. The {@link Callable}
 	/// object returned by this method is passed to the {@link ExecutorService}.
 	/// This implementation returns a task that invokes the {@link #initialize()}
@@ -76,7 +78,7 @@ pub trait BackgroundInitializer: crate::org::apache::commons::lang3::concurrent:
 	/// @param execDestroy the {@link ExecutorService} to be destroyed by the
 	/// task.
 	/// @return a task for the background initialization.
-	fn create_task(&self, exec_destroy: &java::util::concurrent::ExecutorService) -> java::util::concurrent::Callable;
+	fn create_task(&self, exec_destroy: &ExecutorService) -> Callable;
 	/// Gets the result of the background initialization. This method blocks
 	/// until initialization is complete. If the background processing caused a
 	/// runtime exception, it is directly thrown by this method. Checked
@@ -95,16 +97,16 @@ pub trait BackgroundInitializer: crate::org::apache::commons::lang3::concurrent:
 	/// was set, this is also the active executor. Otherwise this method returns
 	/// the temporary executor that was created by this object.
 	/// @return the {@link ExecutorService} for executing the background task.
-	fn get_active_executor(&self) -> java::util::concurrent::ExecutorService;
+	fn get_active_executor(&self) -> ExecutorService;
 	/// Gets the external {@link ExecutorService} to be used by this class.
 	/// @return the {@link ExecutorService}.
-	fn get_external_executor(&self) -> java::util::concurrent::ExecutorService;
+	fn get_external_executor(&self) -> ExecutorService;
 	/// Gets the {@link Future} object that was created when {@link #start()}
 	/// was called. Therefore this method can only be called after {@code
 	/// start()}.
 	/// @return the {@link Future} object wrapped by this initializer.
 	/// @throws IllegalStateException if {@link #start()} has not been called.
-	fn get_future(&self) -> java::util::concurrent::Future;
+	fn get_future(&self) -> Future;
 	/// Gets the number of background tasks to be created for this
 	/// initializer. This information is evaluated when a temporary {@code
 	/// ExecutorService} is created. This base implementation returns 1. Derived
@@ -130,7 +132,7 @@ pub trait BackgroundInitializer: crate::org::apache::commons::lang3::concurrent:
 	/// @param externalExecutor the {@link ExecutorService} to be used.
 	/// @throws IllegalStateException if this initializer has already been
 	/// started.
-	fn set_external_executor(&mut self, external_executor: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */;
+	fn set_external_executor(&mut self, external_executor: &ExecutorService) /* thrown(java.lang.IllegalStateException) */;
 	/// Starts the background initialization. With this method the initializer
 	/// becomes active and invokes the {@link #initialize()} method in a
 	/// background task. A {@link BackgroundInitializer} can be started exactly
@@ -142,13 +144,13 @@ pub trait BackgroundInitializer: crate::org::apache::commons::lang3::concurrent:
 }
 
 pub struct BackgroundInitializer<T> {
-	base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer,
-	external_executor: java::util::concurrent::ExecutorService,
-	executor: java::util::concurrent::ExecutorService,
-	future: java::util::concurrent::Future,
+	base: AbstractConcurrentInitializer,
+	external_executor: ExecutorService,
+	executor: ExecutorService,
+	future: Future,
 }
 
-impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for BackgroundInitializer {
+impl AbstractConcurrentInitializer for BackgroundInitializer {
 	/// Calls the closer with the manager object.
 	/// @throws ConcurrentException Thrown by the closer.
 	/// @since 3.14.0
@@ -174,7 +176,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 		}
 	}
 	/// {@inheritDoc}
-	fn get_typed_exception(&self, e: &java::lang::Exception) -> java::lang::Exception { Exception::new(e) }
+	fn get_typed_exception(&self, e: &Exception) -> Exception { Exception::new(e) }
 	/// Creates and initializes the object managed by this {@code
 	/// ConcurrentInitializer}. This method is called by {@link #get()} when the object is accessed for the first time. An implementation can focus on the
 	/// creation of the object. No synchronization is needed, as this is already handled by {@code get()}.
@@ -242,14 +244,14 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 	}
 }
 
-impl crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer for BackgroundInitializer {
+impl BackgroundInitializer for BackgroundInitializer {
 	/// The external executor service for executing tasks.
 	/// A reference to the executor service that is actually used.
 	/// Stores the handle to the background task.
 	/// Creates the {@link ExecutorService} to be used. This method is called if
 	/// no {@link ExecutorService} was provided at construction time.
 	/// @return the {@link ExecutorService} to be used.
-	fn create_executor(&self) -> java::util::concurrent::ExecutorService { Executors::newFixedThreadPool(&self.get_task_count()) }
+	fn create_executor(&self) -> ExecutorService { Executors::newFixedThreadPool(&self.get_task_count()) }
 	/// Creates a task for the background initialization. The {@link Callable}
 	/// object returned by this method is passed to the {@link ExecutorService}.
 	/// This implementation returns a task that invokes the {@link #initialize()}
@@ -258,7 +260,7 @@ impl crate::org::apache::commons::lang3::concurrent::background_initializer::Bac
 	/// @param execDestroy the {@link ExecutorService} to be destroyed by the
 	/// task.
 	/// @return a task for the background initialization.
-	fn create_task(&self, exec_destroy: &java::util::concurrent::ExecutorService) -> java::util::concurrent::Callable { InitializationTask::new(exec_destroy) }
+	fn create_task(&self, exec_destroy: &ExecutorService) -> Callable { InitializationTask::new(exec_destroy) }
 	/// Gets the result of the background initialization. This method blocks
 	/// until initialization is complete. If the background processing caused a
 	/// runtime exception, it is directly thrown by this method. Checked
@@ -303,16 +305,16 @@ impl crate::org::apache::commons::lang3::concurrent::background_initializer::Bac
 	/// was set, this is also the active executor. Otherwise this method returns
 	/// the temporary executor that was created by this object.
 	/// @return the {@link ExecutorService} for executing the background task.
-	fn get_active_executor(&self) -> java::util::concurrent::ExecutorService { self.executor }
+	fn get_active_executor(&self) -> ExecutorService { self.executor }
 	/// Gets the external {@link ExecutorService} to be used by this class.
 	/// @return the {@link ExecutorService}.
-	fn get_external_executor(&self) -> java::util::concurrent::ExecutorService { self.external_executor }
+	fn get_external_executor(&self) -> ExecutorService { self.external_executor }
 	/// Gets the {@link Future} object that was created when {@link #start()}
 	/// was called. Therefore this method can only be called after {@code
 	/// start()}.
 	/// @return the {@link Future} object wrapped by this initializer.
 	/// @throws IllegalStateException if {@link #start()} has not been called.
-	fn get_future(&self) -> java::util::concurrent::Future {
+	fn get_future(&self) -> Future {
 		if self.future == null {
 			return Err(IllegalStateException::new("start() must be called first!"));
 		}
@@ -343,7 +345,7 @@ impl crate::org::apache::commons::lang3::concurrent::background_initializer::Bac
 	/// @param externalExecutor the {@link ExecutorService} to be used.
 	/// @throws IllegalStateException if this initializer has already been
 	/// started.
-	fn set_external_executor(&mut self, external_executor: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ {
+	fn set_external_executor(&mut self, external_executor: &ExecutorService) /* thrown(java.lang.IllegalStateException) */ {
 		if self.is_started() {
 			return Err(IllegalStateException::new("Cannot set ExecutorService after start()!"));
 		}
@@ -379,17 +381,17 @@ impl<T> BackgroundInitializer {
 	/// @param <T> the type of object to build.
 	/// @return a new builder.
 	/// @since 3.14.0
-	pub fn builder<T>() -> crate::org::apache::commons::lang3::concurrent::background_initializer::Builder {
+	pub fn builder<T>() -> Builder {
 		return Builder::new();
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
+	fn new() -> BackgroundInitializer {
 		BackgroundInitializer::new(null)
 	}
 
-	fn new(exec: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
+	fn new(exec: &ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> BackgroundInitializer {
 		let mut self_ = BackgroundInitializer {
-			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer::new(),
+			base: AbstractConcurrentInitializer::new(),
 			external_executor: null,
 			executor: null,
 			future: null,
@@ -399,7 +401,7 @@ impl<T> BackgroundInitializer {
 		self_
 	}
 
-	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer, exec: &java::util::concurrent::ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> crate::org::apache::commons::lang3::concurrent::background_initializer::BackgroundInitializer {
+	fn new(initializer: &FailableSupplier, closer: &FailableConsumer, exec: &ExecutorService) /* thrown(java.lang.IllegalStateException) */ -> BackgroundInitializer {
 		let mut self_ = BackgroundInitializer {
 			base: AbstractConcurrentInitializer::new(initializer, closer),
 			external_executor: null,
@@ -412,24 +414,24 @@ impl<T> BackgroundInitializer {
 	}
 }
 
-impl<T> crate::org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for BackgroundInitializer<T> {}
+impl<T> ConcurrentInitializer for BackgroundInitializer<T> {}
 
-impl<T> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for BackgroundInitializer<T> {}
+impl<T> FailableSupplier for BackgroundInitializer<T> {}
 
 /// Builds a new instance.
 /// @param <T> The type of results supplied by this builder.
 /// @param <I> The type of the initializer managed by this builder.
 /// @since 3.14.0
 pub struct Builder<I, T> {
-	base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder,
-	external_executor: java::util::concurrent::ExecutorService,
+	base: AbstractBuilder,
+	external_executor: ExecutorService,
 }
 
 impl<I, T> Builder {
-	pub fn new() -> crate::org::apache::commons::lang3::concurrent::background_initializer::Builder {
+	pub fn new() -> Builder {
 	// empty
 		Builder {
-			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder::new(),
+			base: AbstractBuilder::new(),
 			external_executor: null,
 		}
 	}
@@ -442,20 +444,20 @@ impl<I, T> Builder {
 	/// @see org.apache.commons.lang3.concurrent.BackgroundInitializer#setExternalExecutor(ExecutorService)
 	/// @param externalExecutor the {@link ExecutorService} to be used.
 	/// @return {@code this} instance.
-	pub fn set_external_executor(&mut self, external_executor: &java::util::concurrent::ExecutorService) -> crate::org::apache::commons::lang3::concurrent::background_initializer::Builder {
+	pub fn set_external_executor(&mut self, external_executor: &ExecutorService) -> Builder {
 		self.externalExecutor = external_executor;
 		return self.as_this();
 	}
 }
 
-impl<I, T> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for Builder<I, T> {}
+impl<I, T> FailableSupplier for Builder<I, T> {}
 
 struct InitializationTask {
-	exec_finally: java::util::concurrent::ExecutorService,
+	exec_finally: ExecutorService,
 }
 
 impl InitializationTask {
-	fn new(exec: &java::util::concurrent::ExecutorService) -> crate::org::apache::commons::lang3::concurrent::background_initializer::InitializationTask {
+	fn new(exec: &ExecutorService) -> InitializationTask {
 		let mut self_ = InitializationTask {
 			exec_finally: null,
 		};
@@ -491,4 +493,4 @@ impl InitializationTask {
 	}
 }
 
-impl java::util::concurrent::Callable for InitializationTask {}
+impl Callable for InitializationTask {}

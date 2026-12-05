@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javassistmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_enum_constant_declaration::ResolvedEnumConstantDeclaration;
 use javaparser_core::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
@@ -8,31 +10,31 @@ use javaparser_core::com::github::javaparser::resolution::types::resolved_type::
 /// @author Federico Tomassetti
 pub struct JavassistEnumConstantDeclaration {
 	ct_field: /* Java */ CtField,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	r#type: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	type_solver: TypeSolver,
+	r#type: ResolvedType,
 }
 
 impl JavassistEnumConstantDeclaration {
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.ct_field.get_name();
 	}
 
-	pub fn get_type(&mut self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type(&mut self) -> ResolvedType {
 		if self.r#type == null {
 			self.r#type = ReferenceTypeImpl::new(JavassistEnumDeclaration::new(&self.ct_field.get_declaring_class(), self.type_solver));
 		}
 		return self.r#type;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.getClass().getSimpleName() + "{" + "ctField=" + self.ct_field.get_name() + ", typeSolver=" + self.type_solver + '}';
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_enum_constant_declaration::ResolvedEnumConstantDeclaration for JavassistEnumConstantDeclaration {}
+impl ResolvedEnumConstantDeclaration for JavassistEnumConstantDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for JavassistEnumConstantDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for JavassistEnumConstantDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavassistEnumConstantDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavassistEnumConstantDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavassistEnumConstantDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavassistEnumConstantDeclaration {}

@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::text::translate::*;
+use java::lang::*;
 use java::io::IOException;
 use java::io::Writer;
 use crate::org::apache::commons::lang3::char_utils::CharUtils;
@@ -10,7 +12,7 @@ use crate::org::apache::commons::lang3::char_utils::CharUtils;
 /// @deprecated As of <a href="https://commons.apache.org/proper/commons-lang/changes-report.html#a3.6">3.6</a>, use Apache Commons Text
 /// <a href="https://commons.apache.org/proper/commons-text/javadocs/api-release/org/apache/commons/text/translate/OctalUnescaper.html">
 /// OctalUnescaper</a>.
-pub trait OctalUnescaper: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
+pub trait OctalUnescaper: CharSequenceTranslator {
 	/// Checks if the given char is the character representation of one of the digit from 0 to 3.
 	/// @param ch the char to check.
 	/// @return true if the given char is the character representation of one of the digits from 0 to 3.
@@ -18,12 +20,12 @@ pub trait OctalUnescaper: crate::org::apache::commons::lang3::text::translate::c
 }
 
 pub struct OctalUnescaper {
-	base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator,
+	base: CharSequenceTranslator,
 }
 
-impl crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator for OctalUnescaper {
+impl CharSequenceTranslator for OctalUnescaper {
 	/// {@inheritDoc}
-	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
+	fn translate(&self, input: &CharSequence, index: i32, out: &Writer) -> i32 {
 		// how many characters left, ignoring the first \
 		/* final */ let remaining: i32 = input.length() - index - 1;
 		/* final */ let builder: StringBuilder = StringBuilder::new();
@@ -45,7 +47,7 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 		return 0;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
+	fn translate(&self, input: &CharSequence, index: i32, out: &Writer) -> i32 {
 		// how many characters left, ignoring the first \
 		/* final */ let remaining: i32 = input.length() - index - 1;
 		/* final */ let builder: StringBuilder = StringBuilder::new();
@@ -67,7 +69,7 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 		return 0;
 	}
 	/// {@inheritDoc}
-	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
+	fn translate(&self, input: &CharSequence, index: i32, out: &Writer) -> i32 {
 		// how many characters left, ignoring the first \
 		/* final */ let remaining: i32 = input.length() - index - 1;
 		/* final */ let builder: StringBuilder = StringBuilder::new();
@@ -92,14 +94,14 @@ impl crate::org::apache::commons::lang3::text::translate::char_sequence_translat
 	/// translators. Useful in customizing the standard functionality.
 	/// @param translators CharSequenceTranslator array of translators to merge with this one.
 	/// @return CharSequenceTranslator merging this translator with the others.
-	fn with(&self, translators: &[crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
+	fn with(&self, translators: &[CharSequenceTranslator]) -> CharSequenceTranslator {
 		/* final */ let new_array: [Option<CharSequenceTranslator>; translators.length + 1] = [None; translators.length + 1];
 		new_array[0] = self;
 		return AggregateTranslator::new(&ArrayUtils::arraycopy(translators, 0, new_array, 1, translators.length));
 	}
 }
 
-impl crate::org::apache::commons::lang3::text::translate::octal_unescaper::OctalUnescaper for OctalUnescaper {
+impl OctalUnescaper for OctalUnescaper {
 	/// Checks if the given char is the character representation of one of the digit from 0 to 3.
 	/// @param ch the char to check.
 	/// @return true if the given char is the character representation of one of the digits from 0 to 3.
@@ -107,10 +109,10 @@ impl crate::org::apache::commons::lang3::text::translate::octal_unescaper::Octal
 }
 
 impl OctalUnescaper {
-	pub fn new() -> crate::org::apache::commons::lang3::text::translate::octal_unescaper::OctalUnescaper {
+	pub fn new() -> OctalUnescaper {
 	// empty
 		OctalUnescaper {
-			base: crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator::new(),
+			base: CharSequenceTranslator::new(),
 		}
 	}
 }

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::resolution::declarations::*;
+use java::lang::*;
 use crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
 use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::List;
@@ -11,14 +13,14 @@ use java::util::Optional;
 /// <p>
 /// In this case <b>E</b> would be a type parameter.
 /// @author Federico Tomassetti
-pub trait ResolvedTypeParameterDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration {
+pub trait ResolvedTypeParameterDeclaration: ResolvedTypeDeclaration {
 	/// Instantiate a TypeParameter defined on a Type with the given data.
-	fn on_type(name: &java::lang::String, class_q_name: &java::lang::String, bounds: &java::util::List) -> crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
+	fn on_type(name: &String, class_q_name: &String, bounds: &List) -> ResolvedTypeParameterDeclaration {
 		return Anon::new();
 	}
 
 	/// Name of the type parameter.
-	fn get_name(&self) -> java::lang::String;
+	fn get_name(&self) -> String;
 
 	/// Is the type parameter been defined on a type?
 	fn declared_on_type(&self) -> bool {
@@ -37,36 +39,36 @@ pub trait ResolvedTypeParameterDeclaration: crate::com::github::javaparser::reso
 
 	/// The package name of the type bound(s).
 	/// This is unsupported because there is no package for a Type Parameter, only for its container.
-	fn get_package_name(&self) -> java::lang::String {
+	fn get_package_name(&self) -> String {
 		return Err(UnsupportedOperationException::new());
 	}
 
 	/// The class(es) wrapping the type bound(s).
 	/// This is unsupported because there is no class for a Type Parameter, only for its container.
-	fn get_class_name(&self) -> java::lang::String {
+	fn get_class_name(&self) -> String {
 		return Err(UnsupportedOperationException::new());
 	}
 
 	/// The qualified name of the Type Parameter.
 	/// It is composed by the qualified name of the container followed by a dot and the name of the Type Parameter.
 	/// The qualified name of a method is its qualified signature.
-	fn get_qualified_name(&self) -> java::lang::String {
+	fn get_qualified_name(&self) -> String {
 		return String::format("%s.%s", &self.get_container_id(), &self.get_name());
 	}
 
 	/// The qualified name of the container.
-	fn get_container_qualified_name(&self) -> java::lang::String;
+	fn get_container_qualified_name(&self) -> String;
 
 	/// The ID of the container. See TypeContainer.getId
-	fn get_container_id(&self) -> java::lang::String;
+	fn get_container_id(&self) -> String;
 
 	/// The TypeParametrizable of the container. Can be either a ReferenceTypeDeclaration or a MethodLikeDeclaration
-	fn get_container(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable;
+	fn get_container(&self) -> ResolvedTypeParametrizable;
 
 	/// The bounds specified for the type parameter.
 	/// For example:
 	/// "extends A" or "super B"
-	fn get_bounds(&self) -> java::util::List;
+	fn get_bounds(&self) -> List;
 
 	/// Has the type parameter a bound?
 	fn has_bound(&self) -> bool {
@@ -95,7 +97,7 @@ pub trait ResolvedTypeParameterDeclaration: crate::com::github::javaparser::reso
 
 	/// Get the type used as lower bound.
 	/// @throws IllegalStateException if there is no lower bound
-	fn get_lower_bound(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn get_lower_bound(&self) -> ResolvedType {
 		for b in self.get_bounds() {
 			if b.is_super() {
 				return b.get_type();
@@ -106,7 +108,7 @@ pub trait ResolvedTypeParameterDeclaration: crate::com::github::javaparser::reso
 
 	/// Get the type used as upper bound.
 	/// @throws IllegalStateException if there is no upper bound
-	fn get_upper_bound(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn get_upper_bound(&self) -> ResolvedType {
 		for b in self.get_bounds() {
 			if b.is_extends() {
 				return b.get_type();
@@ -115,7 +117,7 @@ pub trait ResolvedTypeParameterDeclaration: crate::com::github::javaparser::reso
 		return Err(IllegalStateException::new());
 	}
 
-	fn as_type_parameter(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
+	fn as_type_parameter(&self) -> ResolvedTypeParameterDeclaration {
 		return self;
 	}
 
@@ -136,13 +138,13 @@ pub trait ResolvedTypeParameterDeclaration: crate::com::github::javaparser::reso
 	/*
 	     * Return an Object ResolvedType
 	     */
-	fn object(&self) -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
+	fn object(&self) -> ResolvedReferenceType;
 }
 
 struct Anon;
 
 impl Anon {
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return name;
 	}
 
@@ -158,31 +160,31 @@ impl Anon {
 		return false;
 	}
 
-	pub fn get_container_qualified_name(&self) -> java::lang::String {
+	pub fn get_container_qualified_name(&self) -> String {
 		return class_q_name;
 	}
 
-	pub fn get_container_id(&self) -> java::lang::String {
+	pub fn get_container_id(&self) -> String {
 		return class_q_name;
 	}
 
-	pub fn get_container(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable {
+	pub fn get_container(&self) -> ResolvedTypeParametrizable {
 		unimplemented!();
 	}
 
-	pub fn get_bounds(&self) -> java::util::List {
+	pub fn get_bounds(&self) -> List {
 		return bounds;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "TypeParameter onType " + name;
 	}
 
-	pub fn container_type(&self) -> java::util::Optional {
+	pub fn container_type(&self) -> Optional {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	pub fn object(&self) -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+	pub fn object(&self) -> ResolvedReferenceType {
 		return Err(UnsupportedOperationException::new());
 	}
 }
@@ -190,11 +192,11 @@ impl Anon {
 /// A Bound on a Type Parameter.
 struct Bound {
 	extends_bound: bool,
-	r#type: crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	r#type: ResolvedType,
 }
 
 impl Bound {
-	fn new(extends_bound: bool, r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::Bound {
+	fn new(extends_bound: bool, r#type: &ResolvedType) -> Bound {
 		let mut self_ = Bound {
 			extends_bound: false,
 			r#type: null,
@@ -209,7 +211,7 @@ impl Bound {
 	/// <p>
 	/// extends "given type"
 	/// </p>
-	pub fn extends_bound(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::Bound {
+	pub fn extends_bound(r#type: &ResolvedType) -> Bound {
 		return Bound::new(true, r#type);
 	}
 
@@ -217,12 +219,12 @@ impl Bound {
 	/// <p>
 	/// super "given type"
 	/// </p>
-	pub fn super_bound(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::Bound {
+	pub fn super_bound(r#type: &ResolvedType) -> Bound {
 		return Bound::new(false, r#type);
 	}
 
 	/// Get the type used in the Bound.
-	pub fn get_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type(&self) -> ResolvedType {
 		return self.r#type;
 	}
 
@@ -236,11 +238,11 @@ impl Bound {
 		return !self.is_extends();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "Bound{" + "extendsBound=" + self.extends_bound + ", type=" + self.r#type + '}';
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
 use crate::com::github::javaparser::ast::r#type::r#type::Type;
@@ -33,7 +35,7 @@ impl TokenOwnerDetector {
 	/// @param node the node to find the token owner for
 	/// @return the node that owns the tokens, never null
 	/// @throws IllegalArgumentException if node is null
-	fn find_token_owner(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::Node {
+	fn find_token_owner(node: &Node) -> Node {
 		if node == null {
 			return Err(IllegalArgumentException::new("node cannot be null"));
 		}
@@ -86,7 +88,7 @@ impl TokenOwnerDetector {
 	/// @param tokenOwner the actual owner of the tokens (as detected by findTokenOwner)
 	/// @param replacedNode the node being replaced in the AST
 	/// @return true if the tokenOwner's NodeText should be regenerated, false if normal LPP handling is sufficient
-	fn needs_regeneration(parent: &crate::com::github::javaparser::ast::node::Node, token_owner: &crate::com::github::javaparser::ast::node::Node, replaced_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn needs_regeneration(parent: &Node, token_owner: &Node, replaced_node: &Node) -> bool {
 		// Example: x = 5; → replacing 5 in AssignExpr
 		if token_owner.equals(parent) {
 			return false;
@@ -120,7 +122,7 @@ impl TokenOwnerDetector {
 	}
 }
 
-static STRATEGIES: java::util::List = Arrays::asList(TypeOwnerStrategy::new());
+static STRATEGIES: List = Arrays::asList(TypeOwnerStrategy::new());
 
 /// Strategy interface for detecting token owners.
 /// <p>Each strategy implementation checks if it applies to the given node,
@@ -129,5 +131,5 @@ trait DetectionStrategy {
 	/// Attempts to find the token owner for the given node.
 	/// @param node the node to analyze
 	/// @return the token owner if this strategy applies, empty otherwise
-	fn detect(&self, node: &crate::com::github::javaparser::ast::node::Node) -> java::util::Optional;
+	fn detect(&self, node: &Node) -> Optional;
 }

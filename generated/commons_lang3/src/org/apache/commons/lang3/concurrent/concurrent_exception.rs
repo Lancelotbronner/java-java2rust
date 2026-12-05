@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::concurrent::*;
+use java::lang::*;
 use java::util::concurrent::ExecutionException;
 
 /// An exception class used for reporting error conditions related to accessing data of background tasks.
@@ -8,31 +10,31 @@ use java::util::concurrent::ExecutionException;
 /// </p>
 /// @since 3.0
 pub struct ConcurrentException {
-	base: java::lang::Exception,
+	base: Exception,
 }
 
 impl ConcurrentException {
 	const serialVersionUID: i64 = 6622707671812226130;
 
-	fn new() -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
+	fn new() -> ConcurrentException {
 		ConcurrentException {
-			base: java::lang::Exception::new(),
+			base: Exception::new(),
 		}
 	}
 
-	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
+	pub fn new(message: &String) -> ConcurrentException {
 		ConcurrentException {
 			base: Exception::new(message),
 		}
 	}
 
-	pub fn new(msg: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
+	pub fn new(msg: &String, cause: &Throwable) -> ConcurrentException {
 		ConcurrentException {
 			base: Exception::new(msg, &ConcurrentUtils::checked_exception(cause)),
 		}
 	}
 
-	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException {
+	pub fn new(cause: &Throwable) -> ConcurrentException {
 		ConcurrentException {
 			base: Exception::new(&ConcurrentUtils::checked_exception(cause)),
 		}

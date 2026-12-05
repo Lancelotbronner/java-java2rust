@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::util::Objects;
 
 /// Operations on char primitives and Character objects.
@@ -53,7 +55,7 @@ impl CharUtils {
 	/// @param ch  the character to check
 	/// @return true if between 65 and 90 or 97 and 122 inclusive
 	pub fn is_ascii_alpha(ch: u16) -> bool {
-		return crate::org::apache::commons::lang3::char_utils::CharUtils::is_ascii_alpha_upper(ch) || crate::org::apache::commons::lang3::char_utils::CharUtils::is_ascii_alpha_lower(ch);
+		return CharUtils::is_ascii_alpha_upper(ch) || CharUtils::is_ascii_alpha_lower(ch);
 	}
 
 	/// Tests whether the character is ASCII 7 bit alphabetic lower case.
@@ -83,7 +85,7 @@ impl CharUtils {
 	/// @param ch  the character to check
 	/// @return true if between 48 and 57 or 65 and 90 or 97 and 122 inclusive
 	pub fn is_ascii_alphanumeric(ch: u16) -> bool {
-		return crate::org::apache::commons::lang3::char_utils::CharUtils::is_ascii_alpha(ch) || crate::org::apache::commons::lang3::char_utils::CharUtils::is_ascii_numeric(ch);
+		return CharUtils::is_ascii_alpha(ch) || CharUtils::is_ascii_numeric(ch);
 	}
 
 	/// Tests whether the character is ASCII 7 bit alphabetic upper case.
@@ -166,7 +168,7 @@ impl CharUtils {
 	/// @return true if character is a hexadecimal character.
 	/// @since 3.18.0
 	pub fn is_hex(ch: u16) -> bool {
-		return crate::org::apache::commons::lang3::char_utils::CharUtils::is_ascii_numeric(ch) || ch >= 'a' && ch <= 'f' || ch >= 'A' && ch <= 'F';
+		return CharUtils::is_ascii_numeric(ch) || ch >= 'a' && ch <= 'f' || ch >= 'A' && ch <= 'F';
 	}
 
 	/// Tests if the given char is an octal digit. Octal digits are the character representations of the digits 0 to 7.
@@ -186,7 +188,7 @@ impl CharUtils {
 	/// @param ch  the character to convert
 	/// @return the char value of the Character
 	/// @throws NullPointerException if the Character is null
-	pub fn to_char(ch: &java::lang::Character) -> u16 {
+	pub fn to_char(ch: &Character) -> u16 {
 		return Objects::requireNonNull(ch, "ch").charValue();
 	}
 
@@ -199,7 +201,7 @@ impl CharUtils {
 	/// @param ch  the character to convert
 	/// @param defaultValue  the value to use if the  Character is null
 	/// @return the char value of the Character or the default if null
-	pub fn to_char(ch: &java::lang::Character, default_value: u16) -> u16 {
+	pub fn to_char(ch: &Character, default_value: u16) -> u16 {
 		return if ch != null { ch.charValue() } else { default_value };
 	}
 
@@ -215,7 +217,7 @@ impl CharUtils {
 	/// @return the char value of the first letter of the String
 	/// @throws NullPointerException if the string is null
 	/// @throws IllegalArgumentException if the String is empty
-	pub fn to_char(str: &java::lang::String) -> u16 {
+	pub fn to_char(str: &String) -> u16 {
 		Validate::not_empty(str, "The String must not be empty")?;
 		return str.charAt(0);
 	}
@@ -231,7 +233,7 @@ impl CharUtils {
 	/// @param str  the character to convert
 	/// @param defaultValue  the value to use if the  Character is null
 	/// @return the char value of the first letter of the String or the default if null
-	pub fn to_char(str: &java::lang::String, default_value: u16) -> u16 {
+	pub fn to_char(str: &String, default_value: u16) -> u16 {
 		return if StringUtils::is_empty(str) { default_value } else { str.charAt(0) };
 	}
 
@@ -239,7 +241,7 @@ impl CharUtils {
 	/// @param c the character to convert
 	/// @return a {@code Character} representing {@code c}.
 	/// @deprecated Use {@link Character#valueOf(char)}.
-	pub fn to_character_object(c: u16) -> java::lang::Character {
+	pub fn to_character_object(c: u16) -> Character {
 		return Character::valueOf(c);
 	}
 
@@ -255,7 +257,7 @@ impl CharUtils {
 	/// </pre>
 	/// @param str  the character to convert
 	/// @return the Character value of the first letter of the String
-	pub fn to_character_object(str: &java::lang::String) -> java::lang::Character {
+	pub fn to_character_object(str: &String) -> Character {
 		return if StringUtils::is_empty(str) { null } else { Character::valueOf(&str.charAt(0)) };
 	}
 
@@ -270,7 +272,7 @@ impl CharUtils {
 	/// @return the int value of the character
 	/// @throws IllegalArgumentException if the character is not ASCII numeric
 	pub fn to_int_value(ch: u16) -> i32 {
-		if !crate::org::apache::commons::lang3::char_utils::CharUtils::is_ascii_numeric(ch) {
+		if !CharUtils::is_ascii_numeric(ch) {
 			return Err(IllegalArgumentException::new("The character " + ch + " is not in the range '0' - '9'"));
 		}
 		return ch - 48;
@@ -287,7 +289,7 @@ impl CharUtils {
 	/// @param defaultValue  the default value to use if the character is not numeric
 	/// @return the int value of the character
 	pub fn to_int_value(ch: u16, default_value: i32) -> i32 {
-		return if crate::org::apache::commons::lang3::char_utils::CharUtils::is_ascii_numeric(ch) { ch - 48 } else { default_value };
+		return if CharUtils::is_ascii_numeric(ch) { ch - 48 } else { default_value };
 	}
 
 	/// Converts the character to the Integer it represents, throwing an
@@ -302,8 +304,8 @@ impl CharUtils {
 	/// @return the int value of the character
 	/// @throws NullPointerException if the Character is null
 	/// @throws IllegalArgumentException if the Character is not ASCII numeric
-	pub fn to_int_value(ch: &java::lang::Character) -> i32 {
-		return crate::org::apache::commons::lang3::char_utils::CharUtils::to_int_value(&crate::org::apache::commons::lang3::char_utils::CharUtils::to_char(ch))?;
+	pub fn to_int_value(ch: &Character) -> i32 {
+		return CharUtils::to_int_value(&CharUtils::to_char(ch))?;
 	}
 
 	/// Converts the character to the Integer it represents, throwing an
@@ -317,8 +319,8 @@ impl CharUtils {
 	/// @param ch  the character to convert
 	/// @param defaultValue  the default value to use if the character is not numeric
 	/// @return the int value of the character
-	pub fn to_int_value(ch: &java::lang::Character, default_value: i32) -> i32 {
-		return if ch != null { crate::org::apache::commons::lang3::char_utils::CharUtils::to_int_value(&ch.charValue(), default_value) } else { default_value };
+	pub fn to_int_value(ch: &Character, default_value: i32) -> i32 {
+		return if ch != null { CharUtils::to_int_value(&ch.charValue(), default_value) } else { default_value };
 	}
 
 	/// Converts the character to a String that contains the one character.
@@ -330,7 +332,7 @@ impl CharUtils {
 	/// </pre>
 	/// @param ch  the character to convert
 	/// @return a String containing the one specified character
-	pub fn to_string(ch: u16) -> java::lang::String {
+	pub fn to_string(ch: u16) -> String {
 		if ch < crate::org::apache::commons::lang3::char_utils::CHAR_STRING_ARRAY.length {
 			return crate::org::apache::commons::lang3::char_utils::CHAR_STRING_ARRAY[ch];
 		}
@@ -348,8 +350,8 @@ impl CharUtils {
 	/// </pre>
 	/// @param ch  the character to convert
 	/// @return a String containing the one specified character
-	pub fn to_string(ch: &java::lang::Character) -> java::lang::String {
-		return if ch != null { crate::org::apache::commons::lang3::char_utils::CharUtils::to_string(&ch.charValue()) } else { null };
+	pub fn to_string(ch: &Character) -> String {
+		return if ch != null { CharUtils::to_string(&ch.charValue()) } else { null };
 	}
 
 	/// Converts the string to the Unicode format '\u0020'.
@@ -360,7 +362,7 @@ impl CharUtils {
 	/// </pre>
 	/// @param ch  the character to convert
 	/// @return the escaped Unicode string
-	pub fn unicode_escaped(ch: u16) -> java::lang::String {
+	pub fn unicode_escaped(ch: u16) -> String {
 		return "\\u" + crate::org::apache::commons::lang3::char_utils::HEX_DIGITS[ch /* signed */ >> 12 & 15] + crate::org::apache::commons::lang3::char_utils::HEX_DIGITS[ch /* signed */ >> 8 & 15] + crate::org::apache::commons::lang3::char_utils::HEX_DIGITS[ch /* signed */ >> 4 & 15] + crate::org::apache::commons::lang3::char_utils::HEX_DIGITS[ch & 15];
 	}
 
@@ -374,16 +376,16 @@ impl CharUtils {
 	/// </pre>
 	/// @param ch  the character to convert, may be null
 	/// @return the escaped Unicode string, null if null input
-	pub fn unicode_escaped(ch: &java::lang::Character) -> java::lang::String {
-		return if ch != null { crate::org::apache::commons::lang3::char_utils::CharUtils::unicode_escaped(&ch.charValue()) } else { null };
+	pub fn unicode_escaped(ch: &Character) -> String {
+		return if ch != null { CharUtils::unicode_escaped(&ch.charValue()) } else { null };
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::char_utils::CharUtils {
+	pub fn new() -> CharUtils {
 	// empty
 		CharUtils
 	}
 }
 
-static CHAR_STRING_ARRAY: &[java::lang::String] = ArrayUtils::set_all(&[None; 128], |i| String::valueOf(i as char));
+static CHAR_STRING_ARRAY: &[String] = ArrayUtils::set_all(&[None; 128], |i| String::valueOf(i as char));
 
 static HEX_DIGITS: &[u16] = &['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];

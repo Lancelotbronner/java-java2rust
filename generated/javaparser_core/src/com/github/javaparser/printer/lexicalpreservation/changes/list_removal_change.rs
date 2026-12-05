@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::changes::*;
+use java::lang::*;
 use crate::com::github::javaparser::range::Range;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::node_list::NodeList;
@@ -6,12 +8,12 @@ use java::util::Optional;
 
 /// The removal of an element from a list.
 pub struct ListRemovalChange {
-	observable_property: crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty,
+	observable_property: ObservableProperty,
 	index: i32,
 }
 
 impl ListRemovalChange {
-	pub fn new(observable_property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::changes::list_removal_change::ListRemovalChange {
+	pub fn new(observable_property: &ObservableProperty, index: i32) -> ListRemovalChange {
 		let mut self_ = ListRemovalChange {
 			observable_property: null,
 			index: 0,
@@ -22,7 +24,7 @@ impl ListRemovalChange {
 		self_
 	}
 
-	pub fn get_value(&self, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {
+	pub fn get_value(&self, property: &ObservableProperty, node: &Node) -> Object {
 		if property == self.observable_property {
 			let mut current_raw_value: Object = NoChange::new().get_value(property, node);
 			if java::lang::instance_of::<Optional>(current_raw_value) {
@@ -51,21 +53,21 @@ impl ListRemovalChange {
 		return NoChange::new().get_value(property, node);
 	}
 
-	fn is_same_node(&self, n1: &crate::com::github::javaparser::ast::node::Node, n2: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn is_same_node(&self, n1: &Node, n2: &Node) -> bool {
 		return n1.equals(n2) && self.is_same_range(n1, n2);
 	}
 
-	fn is_same_range(&self, n1: &crate::com::github::javaparser::ast::node::Node, n2: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn is_same_range(&self, n1: &Node, n2: &Node) -> bool {
 		return (!n1.has_range() && !n2.has_range()) || (n1.has_range() && n2.has_range() && self.is_same_range(&n1.get_range().get(), &n2.get_range().get()));
 	}
 
-	fn is_same_range(&self, r1: &crate::com::github::javaparser::range::Range, r2: &crate::com::github::javaparser::range::Range) -> bool {
+	fn is_same_range(&self, r1: &Range, r2: &Range) -> bool {
 		return r1.equals(r2);
 	}
 
-	pub fn get_property(&self) -> crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty {
+	pub fn get_property(&self) -> ObservableProperty {
 		return self.observable_property;
 	}
 }
 
-impl crate::com::github::javaparser::printer::lexicalpreservation::changes::change::Change for ListRemovalChange {}
+impl Change for ListRemovalChange {}

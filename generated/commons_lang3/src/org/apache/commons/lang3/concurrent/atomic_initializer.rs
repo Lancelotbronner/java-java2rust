@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::concurrent::*;
+use java::lang::*;
 use java::util::concurrent::atomic::AtomicReference;
 use crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer;
 use crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier;
@@ -42,7 +44,7 @@ use crate::org::apache::commons::lang3::function::failable_supplier::FailableSup
 /// </p>
 /// @param <T> the type of the object managed by this initializer class.
 /// @since 3.0
-pub trait AtomicInitializer: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer {
+pub trait AtomicInitializer: AbstractConcurrentInitializer {
 	/// Gets the object managed by this initializer. The object is created if it is not available yet and stored internally. This method always returns the same
 	/// object.
 	/// @return the object created by this {@link AtomicInitializer}.
@@ -53,11 +55,11 @@ pub trait AtomicInitializer: crate::org::apache::commons::lang3::concurrent::abs
 }
 
 pub struct AtomicInitializer<T> {
-	base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer,
-	reference: java::util::concurrent::atomic::AtomicReference = AtomicReference::new(&self.get_no_init()),
+	base: AbstractConcurrentInitializer,
+	reference: AtomicReference = AtomicReference::new(&self.get_no_init()),
 }
 
-impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer for AtomicInitializer {
+impl AbstractConcurrentInitializer for AtomicInitializer {
 	/// Calls the closer with the manager object.
 	/// @throws ConcurrentException Thrown by the closer.
 	/// @since 3.14.0
@@ -83,7 +85,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 		}
 	}
 	/// {@inheritDoc}
-	fn get_typed_exception(&self, e: &java::lang::Exception) -> crate::org::apache::commons::lang3::concurrent::concurrent_exception::ConcurrentException { ConcurrentException::new(e) }
+	fn get_typed_exception(&self, e: &Exception) -> ConcurrentException { ConcurrentException::new(e) }
 	/// Creates and initializes the object managed by this {@code
 	/// ConcurrentInitializer}. This method is called by {@link #get()} when the object is accessed for the first time. An implementation can focus on the
 	/// creation of the object. No synchronization is needed, as this is already handled by {@code get()}.
@@ -129,7 +131,7 @@ impl crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initial
 	fn is_initialized(&self) -> bool { self.reference.get() != crate::org::apache::commons::lang3::concurrent::atomic_initializer::NO_INIT }
 }
 
-impl crate::org::apache::commons::lang3::concurrent::atomic_initializer::AtomicInitializer for AtomicInitializer {
+impl AtomicInitializer for AtomicInitializer {
 	/// Gets the object managed by this initializer. The object is created if it is not available yet and stored internally. This method always returns the same
 	/// object.
 	/// @return the object created by this {@link AtomicInitializer}.
@@ -154,19 +156,19 @@ impl<T> AtomicInitializer {
 	/// @param <T> the type of object to build.
 	/// @return a new builder.
 	/// @since 3.14.0
-	pub fn builder<T>() -> crate::org::apache::commons::lang3::concurrent::atomic_initializer::Builder {
+	pub fn builder<T>() -> Builder {
 		return Builder::new();
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::concurrent::atomic_initializer::AtomicInitializer {
+	pub fn new() -> AtomicInitializer {
 	// empty
 		AtomicInitializer {
-			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractConcurrentInitializer::new(),
+			base: AbstractConcurrentInitializer::new(),
 			..
 		}
 	}
 
-	fn new(initializer: &crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier, closer: &crate::org::apache::commons::lang3::function::failable_consumer::FailableConsumer) -> crate::org::apache::commons::lang3::concurrent::atomic_initializer::AtomicInitializer {
+	fn new(initializer: &FailableSupplier, closer: &FailableConsumer) -> AtomicInitializer {
 		AtomicInitializer {
 			base: AbstractConcurrentInitializer::new(initializer, closer),
 			..
@@ -174,25 +176,25 @@ impl<T> AtomicInitializer {
 	}
 }
 
-impl<T> crate::org::apache::commons::lang3::concurrent::concurrent_initializer::ConcurrentInitializer for AtomicInitializer<T> {}
+impl<T> ConcurrentInitializer for AtomicInitializer<T> {}
 
-impl<T> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AtomicInitializer<T> {}
+impl<T> FailableSupplier for AtomicInitializer<T> {}
 
-static NO_INIT: java::lang::Object = Object::new();
+static NO_INIT: Object = Object::new();
 
 /// Builds a new instance.
 /// @param <T> The type of results supplied by this builder.
 /// @param <I> The type of the initializer managed by this builder.
 /// @since 3.14.0
 pub struct Builder<I, T> {
-	base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder,
+	base: AbstractBuilder,
 }
 
 impl<I, T> Builder {
-	pub fn new() -> crate::org::apache::commons::lang3::concurrent::atomic_initializer::Builder {
+	pub fn new() -> Builder {
 	// empty
 		Builder {
-			base: crate::org::apache::commons::lang3::concurrent::abstract_concurrent_initializer::AbstractBuilder::new(),
+			base: AbstractBuilder::new(),
 		}
 	}
 
@@ -201,4 +203,4 @@ impl<I, T> Builder {
 	}
 }
 
-impl<I, T> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for Builder<I, T> {}
+impl<I, T> FailableSupplier for Builder<I, T> {}

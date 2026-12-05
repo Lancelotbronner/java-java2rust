@@ -75,6 +75,8 @@ public class InnerClassTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
@@ -82,7 +84,7 @@ public class InnerClassTest {
 						let r: Runnable = || {
 							System::out.println("run");
 						};
-						let w: StringWriter = Anon::new(32);
+						let w: java::io::StringWriter = Anon::new(32);
 					}
 				}
 				
@@ -107,21 +109,24 @@ public class InnerClassTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				fn m(&self, o: &java::lang::Object) -> java::lang::Object {
-					return Anon::new(o);
-				}
+		use java::lang::*;
+
+		pub struct A;
+
+		impl A {
+			fn m(&self, o: &Object) -> Object {
+				return Anon::new(o);
 			}
-			
-			struct Anon;
-			
-			impl Anon {
-				pub fn to_string(&self) -> java::lang::String {
-					return "anon";
-				}
-			}""";
+		}
+
+		struct Anon;
+
+		impl Anon {
+			pub fn to_string(&self) -> String {
+				return "anon";
+			}
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -199,7 +204,7 @@ public class InnerClassTest {
 				pub struct Column;
 				
 				impl Column {
-					pub fn width(o: &crate::Overflow) -> i32 {
+					pub fn width(o: &Overflow) -> i32 {
 						if o == crate::Overflow::Wrap {
 							return 1;
 						}
@@ -249,7 +254,7 @@ public class InnerClassTest {
 				pub struct Box;
 				
 				impl Box {
-					pub fn n(e: &crate::E) -> i32 {
+					pub fn n(e: &E) -> i32 {
 						if e == crate::E::Second {
 							return 1;
 						}

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::ast::node_types::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::comments::comment::Comment;
 use crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment;
@@ -7,45 +9,45 @@ use crate::com::github::javaparser::javadoc::javadoc::Javadoc;
 use java::util::Optional;
 
 /// A node that can be documented with a Javadoc comment.
-pub trait NodeWithJavadoc<N: crate::com::github::javaparser::ast::node::Node> {
-	fn get_comment(&self) -> java::util::Optional;
+pub trait NodeWithJavadoc<N: Node> {
+	fn get_comment(&self) -> Optional;
 
-	fn set_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> crate::com::github::javaparser::ast::node::Node;
+	fn set_comment(&self, comment: &Comment) -> Node;
 
 	/// Gets the JavadocComment for this node. You can set the JavadocComment by calling setJavadocComment passing a
 	/// JavadocComment.
 	/// @return The JavadocComment for this node wrapped in an optional as it may be absent.
-	fn get_javadoc_comment(&self) -> java::util::Optional {
+	fn get_javadoc_comment(&self) -> Optional {
 		return self.get_comment().filter(|comment| java::lang::instance_of::<JavadocComment>(comment)).map(|comment| comment as JavadocComment);
 	}
 
 	/// Gets the Javadoc for this node. You can set the Javadoc by calling setJavadocComment passing a Javadoc.
 	/// @return The Javadoc for this node wrapped in an optional as it may be absent.
-	fn get_javadoc(&self) -> java::util::Optional {
+	fn get_javadoc(&self) -> Optional {
 		return self.get_javadoc_comment().map(JavadocComment::parse);
 	}
 
 	/// Set a JavadocComment for this node
-	fn set_javadoc_comment(&self, comment: &java::lang::String, is_markdown_comment: bool) -> N {
+	fn set_javadoc_comment(&self, comment: &String, is_markdown_comment: bool) -> N {
 		let javadoc_comment: JavadocComment = if is_markdown_comment { MarkdownComment::new(comment) } else { TraditionalJavadocComment::new(comment) };
 		return self.set_javadoc_comment(javadoc_comment);
 	}
 
 	/// Set a JavadocComment for this node
-	fn set_javadoc_comment(&self, comment: &java::lang::String) -> N {
+	fn set_javadoc_comment(&self, comment: &String) -> N {
 		return self.set_javadoc_comment(comment, false);
 	}
 
-	fn set_javadoc_comment(&self, comment: &crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment) -> N {
+	fn set_javadoc_comment(&self, comment: &JavadocComment) -> N {
 		self.set_comment(comment);
 		return self as N;
 	}
 
-	fn set_javadoc_comment(&self, indentation: &java::lang::String, javadoc: &crate::com::github::javaparser::javadoc::javadoc::Javadoc) -> N {
+	fn set_javadoc_comment(&self, indentation: &String, javadoc: &Javadoc) -> N {
 		return self.set_javadoc_comment(&javadoc.to_comment(indentation)?);
 	}
 
-	fn set_javadoc_comment(&self, javadoc: &crate::com::github::javaparser::javadoc::javadoc::Javadoc) -> N {
+	fn set_javadoc_comment(&self, javadoc: &Javadoc) -> N {
 		return self.set_javadoc_comment(&javadoc.to_comment());
 	}
 

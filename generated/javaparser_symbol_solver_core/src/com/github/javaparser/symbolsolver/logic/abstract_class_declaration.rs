@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::symbolsolver::logic::*;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration;
 use javaparser_core::com::github::javaparser::resolution::logic::method_resolution_capability::MethodResolutionCapability;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
@@ -6,33 +7,33 @@ use java::util::List;
 
 /// A common ancestor for all ClassDeclarations.
 /// @author Federico Tomassetti
-pub trait AbstractClassDeclaration: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration {
+pub trait AbstractClassDeclaration: AbstractTypeDeclaration {
 	/// ///
 	/// /// Public
 	/// ///
 	fn has_name(&self) -> bool;
-	fn get_all_super_classes(&self) -> java::util::List;
-	fn get_all_interfaces(&self) -> java::util::List;
-	fn as_class(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration;
+	fn get_all_super_classes(&self) -> List;
+	fn get_all_interfaces(&self) -> List;
+	fn as_class(&self) -> ResolvedClassDeclaration;
 	/// ///
 	/// /// Protected
 	/// ///
 	/// An implementation of the Object class.
-	fn object(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
+	fn object(&self) -> ResolvedReferenceType;
 }
 
 pub struct AbstractClassDeclaration {
-	base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration,
+	base: AbstractTypeDeclaration,
 }
 
-impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration for AbstractClassDeclaration {
+impl AbstractTypeDeclaration for AbstractClassDeclaration {
 	/*
 	     * Returns all methods which have distinct "enhanced" signature declared in this type and all members.
 	     * An "enhanced" signature include the return type which is used sometimes to identify functional interfaces.
 	     * This is a different implementation from the previous one which returned all methods which have a distinct
 	     * signature (based on method name and qualified parameter types)
 	     */
-	fn get_all_methods(&self) -> java::util::Set {
+	fn get_all_methods(&self) -> Set {
 		let methods: Set = HashSet::new();
 		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
@@ -65,12 +66,12 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	fn is_functional_interface(&self) -> bool { FunctionalInterfaceLogic::get_functional_method(self).isPresent() }
 }
 
-impl crate::com::github::javaparser::symbolsolver::logic::abstract_class_declaration::AbstractClassDeclaration for AbstractClassDeclaration {
+impl AbstractClassDeclaration for AbstractClassDeclaration {
 	/// ///
 	/// /// Public
 	/// ///
 	fn has_name(&self) -> bool { self.get_qualified_name() != null }
-	fn get_all_super_classes(&self) -> java::util::List {
+	fn get_all_super_classes(&self) -> List {
 		let superclasses: List = ArrayList::new();
 		self.get_super_class().ifPresent(|super_class| {
 			superclasses.add(super_class);
@@ -81,7 +82,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_class_declara
 		}
 		return superclasses;
 	}
-	fn get_all_interfaces(&self) -> java::util::List {
+	fn get_all_interfaces(&self) -> List {
 		let interfaces: List = ArrayList::new();
 		for interface_declaration in self.get_interfaces() {
 			interfaces.add(interface_declaration);
@@ -92,38 +93,38 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_class_declara
 		});
 		return interfaces;
 	}
-	fn as_class(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration { self }
+	fn as_class(&self) -> ResolvedClassDeclaration { self }
 	/// ///
 	/// /// Protected
 	/// ///
 	/// An implementation of the Object class.
-	fn object(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {}
+	fn object(&self) -> ResolvedReferenceType {}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration for AbstractClassDeclaration {}
+impl ResolvedClassDeclaration for AbstractClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration for AbstractClassDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration for AbstractClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for AbstractClassDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for AbstractClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for AbstractClassDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for AbstractClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for AbstractClassDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for AbstractClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for AbstractClassDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for AbstractClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for AbstractClassDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for AbstractClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for AbstractClassDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for AbstractClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::logic::method_resolution_capability::MethodResolutionCapability for AbstractClassDeclaration {}
+impl MethodResolutionCapability for AbstractClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration for AbstractClassDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration for AbstractClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for AbstractClassDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for AbstractClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for AbstractClassDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for AbstractClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for AbstractClassDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for AbstractClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for AbstractClassDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for AbstractClassDeclaration {}

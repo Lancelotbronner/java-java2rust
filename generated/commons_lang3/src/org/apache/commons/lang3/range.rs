@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::io::Serializable;
 use java::util::Comparator;
 use java::util::Objects;
@@ -9,11 +11,11 @@ use java::util::Objects;
 /// @param <T> The type of range values.
 /// @since 3.0
 pub struct Range<T> {
-	comparator: java::util::Comparator,
+	comparator: Comparator,
 	hash_code: i32,
 	maximum: T,
 	minimum: T,
-	to_string: java::lang::String,
+	to_string: String,
 }
 
 impl<T> Range {
@@ -32,8 +34,8 @@ impl<T> Range {
 	/// @throws NullPointerException when toInclusive is null.
 	/// @throws ClassCastException if the elements are not {@link Comparable}.
 	/// @deprecated Use {@link #of(Comparable, Comparable)}.
-	pub fn between<T: java::lang::Comparable>(from_inclusive: T, to_inclusive: T) -> crate::org::apache::commons::lang3::range::Range {
-		return crate::org::apache::commons::lang3::range::Range::of(from_inclusive, to_inclusive, null);
+	pub fn between<T: Comparable>(from_inclusive: T, to_inclusive: T) -> Range {
+		return Range::of(from_inclusive, to_inclusive, null);
 	}
 
 	/// Creates a range with the specified minimum and maximum values (both inclusive).
@@ -50,7 +52,7 @@ impl<T> Range {
 	/// @throws NullPointerException when toInclusive is null.
 	/// @throws ClassCastException if using natural ordering and the elements are not {@link Comparable}.
 	/// @deprecated Use {@link #of(Object, Object, Comparator)}.
-	pub fn between<T>(from_inclusive: T, to_inclusive: T, comparator: &java::util::Comparator) -> crate::org::apache::commons::lang3::range::Range {
+	pub fn between<T>(from_inclusive: T, to_inclusive: T, comparator: &Comparator) -> Range {
 		return Range::new(from_inclusive, to_inclusive, comparator);
 	}
 
@@ -63,8 +65,8 @@ impl<T> Range {
 	/// @return the range object, not null.
 	/// @throws NullPointerException if the element is null.
 	/// @throws ClassCastException if the element is not {@link Comparable}.
-	pub fn is<T: java::lang::Comparable>(element: T) -> crate::org::apache::commons::lang3::range::Range {
-		return crate::org::apache::commons::lang3::range::Range::of(element, element, null);
+	pub fn is<T: Comparable>(element: T) -> Range {
+		return Range::of(element, element, null);
 	}
 
 	/// Creates a range using the specified element as both the minimum
@@ -77,8 +79,8 @@ impl<T> Range {
 	/// @return the range object, not null.
 	/// @throws NullPointerException if the element is null.
 	/// @throws ClassCastException if using natural ordering and the elements are not {@link Comparable}.
-	pub fn is<T>(element: T, comparator: &java::util::Comparator) -> crate::org::apache::commons::lang3::range::Range {
-		return crate::org::apache::commons::lang3::range::Range::of(element, element, comparator);
+	pub fn is<T>(element: T, comparator: &Comparator) -> Range {
+		return Range::of(element, element, comparator);
 	}
 
 	/// Creates a range with the specified minimum and maximum values (both inclusive).
@@ -93,8 +95,8 @@ impl<T> Range {
 	/// @throws NullPointerException if either element is null.
 	/// @throws ClassCastException if the elements are not {@link Comparable}.
 	/// @since 3.13.0
-	pub fn of<T: java::lang::Comparable>(from_inclusive: T, to_inclusive: T) -> crate::org::apache::commons::lang3::range::Range {
-		return crate::org::apache::commons::lang3::range::Range::of(from_inclusive, to_inclusive, null);
+	pub fn of<T: Comparable>(from_inclusive: T, to_inclusive: T) -> Range {
+		return Range::of(from_inclusive, to_inclusive, null);
 	}
 
 	/// Creates a range with the specified minimum and maximum values (both inclusive).
@@ -111,11 +113,11 @@ impl<T> Range {
 	/// @throws NullPointerException when toInclusive is null.
 	/// @throws ClassCastException if using natural ordering and the elements are not {@link Comparable}.
 	/// @since 3.13.0
-	pub fn of<T>(from_inclusive: T, to_inclusive: T, comparator: &java::util::Comparator) -> crate::org::apache::commons::lang3::range::Range {
+	pub fn of<T>(from_inclusive: T, to_inclusive: T, comparator: &Comparator) -> Range {
 		return Range::new(from_inclusive, to_inclusive, comparator);
 	}
 
-	fn new(element1: T, element2: T, comp: &java::util::Comparator) -> crate::org::apache::commons::lang3::range::Range {
+	fn new(element1: T, element2: T, comp: &Comparator) -> Range {
 		let mut self_ = Range {
 			comparator: null,
 			hash_code: 0,
@@ -156,7 +158,7 @@ impl<T> Range {
 	/// @param otherRange  the range to check, null returns false.
 	/// @return true if this range contains the specified range.
 	/// @throws RuntimeException if ranges cannot be compared.
-	pub fn contains_range(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
+	pub fn contains_range(&self, other_range: &Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -187,7 +189,7 @@ impl<T> Range {
 	/// ignores any differences in the comparator.</p>
 	/// @param obj the reference object with which to compare.
 	/// @return true if this object is equal.
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -232,7 +234,7 @@ impl<T> Range {
 	/// <p>Natural ordering uses an internal comparator implementation, thus this
 	/// method never returns null. See {@link #isNaturalOrdering()}.</p>
 	/// @return the comparator being used, not null.
-	pub fn get_comparator(&self) -> java::util::Comparator {
+	pub fn get_comparator(&self) -> Comparator {
 		return self.comparator;
 	}
 
@@ -267,7 +269,7 @@ impl<T> Range {
 	/// @return range representing the intersection of {@code this} and {@code other} ({@code this} if equal).
 	/// @throws IllegalArgumentException if {@code other} does not overlap {@code this}.
 	/// @since 3.0.1
-	pub fn intersection_with(&self, other: &crate::org::apache::commons::lang3::range::Range) -> crate::org::apache::commons::lang3::range::Range {
+	pub fn intersection_with(&self, other: &Range) -> Range {
 		if !self.is_overlapped_by(other) {
 			return Err(IllegalArgumentException::new(&String::format("Cannot calculate intersection with non-overlapping range %s", other)));
 		}
@@ -276,7 +278,7 @@ impl<T> Range {
 		}
 		/* final */ let min: T = if self.get_comparator().compare(self.minimum, other.minimum) < 0 { other.minimum } else { self.minimum };
 		/* final */ let max: T = if self.get_comparator().compare(self.maximum, other.maximum) < 0 { self.maximum } else { other.maximum };
-		return crate::org::apache::commons::lang3::range::Range::of(min, max, &self.get_comparator());
+		return Range::of(min, max, &self.get_comparator());
 	}
 
 	/// Checks whether this range is after the specified element.
@@ -294,7 +296,7 @@ impl<T> Range {
 	/// @param otherRange  the range to check, null returns false.
 	/// @return true if this range is completely after the specified range.
 	/// @throws RuntimeException if ranges cannot be compared.
-	pub fn is_after_range(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
+	pub fn is_after_range(&self, other_range: &Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -316,7 +318,7 @@ impl<T> Range {
 	/// @param otherRange  the range to check, null returns false.
 	/// @return true if this range is completely before the specified range.
 	/// @throws RuntimeException if ranges cannot be compared.
-	pub fn is_before_range(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
+	pub fn is_before_range(&self, other_range: &Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -348,7 +350,7 @@ impl<T> Range {
 	/// @return true if the specified range overlaps with this
 	/// range; otherwise, {@code false}.
 	/// @throws RuntimeException if ranges cannot be compared.
-	pub fn is_overlapped_by(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
+	pub fn is_overlapped_by(&self, other_range: &Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -368,7 +370,7 @@ impl<T> Range {
 	/// Gets the range as a {@link String}.
 	/// <p>The format of the String is '[<em>min</em>..<em>max</em>]'.</p>
 	/// @return the {@link String} representation of this range.
-	pub fn to_string(&mut self) -> java::lang::String {
+	pub fn to_string(&mut self) -> String {
 		if self.to_string == null {
 			self.to_string = "[" + self.minimum + ".." + self.maximum + "]";
 		}
@@ -383,12 +385,12 @@ impl<T> Range {
 	/// The default format used by {@code toString()} is {@code [%1$s..%2$s]}.</p>
 	/// @param format  the format string, optionally containing {@code %1$s}, {@code %2$s} and  {@code %3$s}, not null.
 	/// @return the formatted string, not null.
-	pub fn to_string(&self, format: &java::lang::String) -> java::lang::String {
+	pub fn to_string(&self, format: &String) -> String {
 		return String::format(format, self.minimum, self.maximum, self.comparator);
 	}
 }
 
-impl<T> java::io::Serializable for Range<T> {}
+impl<T> Serializable for Range<T> {}
 
 enum ComparableComparator {
 	Instance
@@ -399,7 +401,7 @@ impl ComparableComparator {
 	/// @param obj1 left-hand side side of comparison.
 	/// @param obj2 right-hand side side of comparison.
 	/// @return negative, 0, positive comparison value.
-	pub fn compare(&self, obj1: &java::lang::Object, obj2: &java::lang::Object) -> i32 {
+	pub fn compare(&self, obj1: &Object, obj2: &Object) -> i32 {
 		return (obj1 as Comparable).compareTo(obj2);
 	}
 }

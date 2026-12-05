@@ -435,9 +435,9 @@ public class DiagnosticsTest {
 			"expected javaparser's text not to reach the crate: " + printed);
 	}
 
-	// A record type used in another declaration's signature resolves to its registered path.
+	// A record type used in another declaration's signature is visible through the package use.
 	@Test
-	public void aRecordTypeInASignaturePrintsItsRegisteredPath() throws Exception {
+	public void aRecordTypeInASignatureUsesThePackageImport() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("record_src");
 		String log = logOf(
 			source,
@@ -448,8 +448,8 @@ public class DiagnosticsTest {
 			"expected the record to be registered, log was: " + log);
 		String printed = Files.readString(source.resolve("out/record_src/src/a/a.rs"));
 		assertTrue(
-			printed.contains("snippet: crate::a::a::Snippet,"),
-			"expected the registered path in " + printed);
+			printed.contains("use crate::a::*;") && printed.contains("snippet: Snippet,"),
+			"expected the package import to make the record name available in " + printed);
 		assertFalse(
 			printed.contains("/* Java */"),
 			"expected no unknown-type placeholder in " + printed);
@@ -473,11 +473,11 @@ public class DiagnosticsTest {
 			"expected resolution to survive the parse problem, log was: " + log);
 		String printed = Files.readString(source.resolve("out/parse_src/src/a/a.rs"));
 		assertTrue(
-			printed.contains("snippet: crate::a::a::Snippet,"),
-			"expected the record's registered path in " + printed);
+			printed.contains("use crate::a::*;") && printed.contains("snippet: Snippet,"),
+			"expected the package import to make the record name available in " + printed);
 		assertTrue(
-			printed.contains("method: java::lang::String,"),
-			"expected the record's body field in " + printed);
+			printed.contains("use java::lang::*;") && printed.contains("method: String,"),
+			"expected the implicit JDK import to make String available in " + printed);
 	}
 
 	// D-DET: both overloads are registered on the enclosing type, so this run can name

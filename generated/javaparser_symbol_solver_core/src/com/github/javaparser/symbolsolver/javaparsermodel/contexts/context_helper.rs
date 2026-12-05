@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::context::Context;
 use javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration;
@@ -10,12 +12,12 @@ use java::util::Optional;
 pub struct ContextHelper;
 
 impl ContextHelper {
-	fn new() -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::context_helper::ContextHelper {
+	fn new() -> ContextHelper {
 	// prevent instantiation
 		ContextHelper
 	}
 
-	pub fn solve_method_as_usage(type_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, name: &java::lang::String, arguments_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameters: &java::util::List) -> java::util::Optional {
+	pub fn solve_method_as_usage(type_declaration: &ResolvedTypeDeclaration, name: &String, arguments_types: &List, invokation_context: &Context, type_parameters: &List) -> Optional {
 		if java::lang::instance_of::<MethodUsageResolutionCapability>(type_declaration) {
 			return (type_declaration as MethodUsageResolutionCapability).solve_method_as_usage(name, arguments_types, invokation_context, type_parameters);
 		}

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::*;
+use java::lang::*;
 use crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::isCompatibleInALooseInvocationContext;
 use crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::isProperType;
 use java::util::stream::Collectors::toList;
@@ -13,7 +15,7 @@ use javaparser_core::com::github::javaparser::resolution::logic::functional_inte
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable;
 use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::*;
 use javaparser_core::com::github::javaparser::utils::pair::Pair;
 use java::util::HashMap;
 use java::util::LinkedList;
@@ -22,29 +24,29 @@ use java::util::Map;
 
 /// An expression is compatible in a loose invocation context with type T
 /// @author Federico Tomassetti
-pub trait ExpressionCompatibleWithType: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula {
-	fn get_result_expressions(&self, block_stmt: &javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> java::util::List;
-	fn is_compatible_in_assignment_context(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> bool;
-	fn get_all_return_expressions(&self, block_stmt: &javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> java::util::List;
-	fn is_value_compatible_block(&self, statement: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement) -> bool;
-	fn equals(&self, o: &java::lang::Object) -> bool;
+pub trait ExpressionCompatibleWithType: ConstraintFormula {
+	fn get_result_expressions(&self, block_stmt: &BlockStmt) -> List;
+	fn is_compatible_in_assignment_context(&self, expression: &Expression, r#type: &ResolvedType, type_solver: &TypeSolver) -> bool;
+	fn get_all_return_expressions(&self, block_stmt: &BlockStmt) -> List;
+	fn is_value_compatible_block(&self, statement: &Statement) -> bool;
+	fn equals(&self, o: &Object) -> bool;
 	fn hash_code(&self) -> i32;
-	fn to_string(&self) -> java::lang::String;
-	fn replace_type_variables_with_inference_variables(&self, method_type: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::method_type::MethodType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::method_type::MethodType;
-	fn replace_type_variables_with_inference_variables(&self, original_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, correspondences: &java::util::Map) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+	fn to_string(&self) -> String;
+	fn replace_type_variables_with_inference_variables(&self, method_type: &MethodType) -> MethodType;
+	fn replace_type_variables_with_inference_variables(&self, original_type: &ResolvedType, correspondences: &Map) -> ResolvedType;
 }
 
 pub struct ExpressionCompatibleWithType {
-	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	expression: javaparser_core::com::github::javaparser::ast::expr::expression::Expression,
-	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	base: ConstraintFormula,
+	type_solver: TypeSolver,
+	expression: Expression,
+	t: ResolvedType,
 }
 
-impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula for ExpressionCompatibleWithType {
-	fn reduce(&self, current_bound_set: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
-		if crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(self.T)? {
-			if crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_compatible_in_a_loose_invocation_context(self.type_solver, self.expression, self.T) {
+impl ConstraintFormula for ExpressionCompatibleWithType {
+	fn reduce(&self, current_bound_set: &BoundSet) -> ReductionResult {
+		if TypeHelper::is_proper_type(self.T)? {
+			if TypeHelper::is_compatible_in_a_loose_invocation_context(self.type_solver, self.expression, self.T) {
 				return ReductionResult::true_result();
 			}
 			return ReductionResult::false_result();
@@ -145,13 +147,13 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 	}
 }
 
-impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::expression_compatible_with_type::ExpressionCompatibleWithType for ExpressionCompatibleWithType {
-	fn get_result_expressions(&self, block_stmt: &javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> java::util::List {
+impl ExpressionCompatibleWithType for ExpressionCompatibleWithType {
+	fn get_result_expressions(&self, block_stmt: &BlockStmt) -> List {
 		return Err(UnsupportedOperationException::new());
 	}
-	fn is_compatible_in_assignment_context(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> bool { r#type.is_assignable_by(&JavaParserFacade::get(type_solver).get_type(expression, false)?) }
-	fn get_all_return_expressions(&self, block_stmt: &javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt) -> java::util::List { block_stmt.find_all(java::lang::class_of::<ReturnStmt>())?.stream().filter(|r| r.get_expression().isPresent()).map(|r| r.get_expression().get()).collect(&java::util::stream::Collectors::toList()) }
-	fn is_value_compatible_block(&self, statement: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement) -> bool {
+	fn is_compatible_in_assignment_context(&self, expression: &Expression, r#type: &ResolvedType, type_solver: &TypeSolver) -> bool { r#type.is_assignable_by(&JavaParserFacade::get(type_solver).get_type(expression, false)?) }
+	fn get_all_return_expressions(&self, block_stmt: &BlockStmt) -> List { block_stmt.find_all(java::lang::class_of::<ReturnStmt>())?.stream().filter(|r| r.get_expression().isPresent()).map(|r| r.get_expression().get()).collect(&java::util::stream::Collectors::toList()) }
+	fn is_value_compatible_block(&self, statement: &Statement) -> bool {
 		if statement.is_block_stmt() {
 			if !ControlFlowLogic::get_instance().can_complete_normally(statement) {
 				return true;
@@ -161,7 +163,7 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 		}
 		return false;
 	}
-	fn equals(&self, o: &java::lang::Object) -> bool {
+	fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -183,8 +185,8 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 		result = 31 * result + self.T.hashCode();
 		return result;
 	}
-	fn to_string(&self) -> java::lang::String { "ExpressionCompatibleWithType{" + "typeSolver=" + self.type_solver + ", expression=" + self.expression + ", T=" + self.T + '}' }
-	fn replace_type_variables_with_inference_variables(&self, method_type: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::method_type::MethodType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::method_type::MethodType {
+	fn to_string(&self) -> String { "ExpressionCompatibleWithType{" + "typeSolver=" + self.type_solver + ", expression=" + self.expression + ", T=" + self.T + '}' }
+	fn replace_type_variables_with_inference_variables(&self, method_type: &MethodType) -> MethodType {
 		// Find all type variable
 		let correspondences: Map = HashMap::new();
 		let new_formal_argument_types: List = LinkedList::new();
@@ -194,7 +196,7 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 		let new_return_type: ResolvedType = self.replace_type_variables_with_inference_variables(&method_type.get_return_type(), correspondences)?;
 		return MethodType::new(&method_type.get_type_parameters(), new_formal_argument_types, new_return_type, &method_type.get_exception_types());
 	}
-	fn replace_type_variables_with_inference_variables(&self, method_type: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::method_type::MethodType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::method_type::MethodType {
+	fn replace_type_variables_with_inference_variables(&self, method_type: &MethodType) -> MethodType {
 		// Find all type variable
 		let correspondences: Map = HashMap::new();
 		let new_formal_argument_types: List = LinkedList::new();
@@ -207,9 +209,9 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 }
 
 impl ExpressionCompatibleWithType {
-	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, expression: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, t: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::expression_compatible_with_type::ExpressionCompatibleWithType {
+	pub fn new(type_solver: &TypeSolver, expression: &Expression, t: &ResolvedType) -> ExpressionCompatibleWithType {
 		let mut self_ = ExpressionCompatibleWithType {
-			base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula::new(),
+			base: ConstraintFormula::new(),
 			type_solver: null,
 			expression: null,
 			t: null,

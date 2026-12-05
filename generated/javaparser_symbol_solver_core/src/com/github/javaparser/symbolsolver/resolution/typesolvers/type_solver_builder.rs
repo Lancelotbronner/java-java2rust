@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typesolvers::*;
+use java::lang::*;
 // use com::google::common::base::Preconditions::checkNotNull;  // no such package in this run
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use java::io::File;
@@ -31,14 +33,14 @@ use java::util::List;
 /// </pre>
 /// @author 4everTheOne
 pub struct TypeSolverBuilder {
-	type_solvers: java::util::List = ArrayList::new(),
+	type_solvers: List = ArrayList::new(),
 }
 
 impl TypeSolverBuilder {
 	/// Append a costum type solver to the build.
 	/// @param typeSolver The type solver to be added.
 	/// @return the current builder.
-	pub fn with(&self, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
+	pub fn with(&self, type_solver: &TypeSolver) -> TypeSolverBuilder {
 		self.check_not_null(type_solver, "The typeSolver can't be null!");
 		self.type_solvers.add(type_solver);
 		return self;
@@ -57,7 +59,7 @@ impl TypeSolverBuilder {
 	/// </ul>
 	/// @return the current builder.
 	/// @see ReflectionTypeSolver
-	pub fn with_current_j_r_e(&self) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
+	pub fn with_current_j_r_e(&self) -> TypeSolverBuilder {
 		let java_runtime: TypeSolver = ReflectionTypeSolver::new();
 		return self.with(java_runtime);
 	}
@@ -76,7 +78,7 @@ impl TypeSolverBuilder {
 	/// </ul>
 	/// @return the current builder.
 	/// @see ReflectionTypeSolver
-	pub fn with_current_classloader(&self) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
+	pub fn with_current_classloader(&self) -> TypeSolverBuilder {
 		let class_loader_type_solver: TypeSolver = ReflectionTypeSolver::new(false);
 		return self.with(class_loader_type_solver);
 	}
@@ -88,7 +90,7 @@ impl TypeSolverBuilder {
 	/// @return the current builder.
 	/// @throws IOException If an I/O exception occurs while reading the Jar.
 	/// @see JarTypeSolver
-	pub fn with_j_a_r(&self, path_to_jar: &java::nio::file::Path) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
+	pub fn with_j_a_r(&self, path_to_jar: &Path) -> TypeSolverBuilder {
 		let jar_type_solver: TypeSolver = JarTypeSolver::new(path_to_jar);
 		return self.with(jar_type_solver);
 	}
@@ -99,7 +101,7 @@ impl TypeSolverBuilder {
 	/// @return the current builder.
 	/// @throws IOException If an I/O exception occurs while reading the Jar.
 	/// @see JarTypeSolver
-	pub fn with_j_a_r(&self, path_to_jar: &java::io::File) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
+	pub fn with_j_a_r(&self, path_to_jar: &File) -> TypeSolverBuilder {
 		let jar_type_solver: TypeSolver = JarTypeSolver::new(path_to_jar);
 		return self.with(jar_type_solver);
 	}
@@ -110,7 +112,7 @@ impl TypeSolverBuilder {
 	/// @return the current builder.
 	/// @throws IOException If an I/O exception occurs while reading the Jar.
 	/// @see JarTypeSolver
-	pub fn with_j_a_r(&self, path_to_jar: &java::lang::String) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
+	pub fn with_j_a_r(&self, path_to_jar: &String) -> TypeSolverBuilder {
 		let jar_type_solver: TypeSolver = JarTypeSolver::new(path_to_jar);
 		return self.with(jar_type_solver);
 	}
@@ -122,7 +124,7 @@ impl TypeSolverBuilder {
 	/// @return the current builder.
 	/// @throws IOException If an I/O exception occurs while reading the AAR.
 	/// @see AarTypeSolver
-	pub fn with_a_a_r(&self, path_to_aar: &java::nio::file::Path) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
+	pub fn with_a_a_r(&self, path_to_aar: &Path) -> TypeSolverBuilder {
 		let aar_type_solver: TypeSolver = AarTypeSolver::new(path_to_aar);
 		return self.with(aar_type_solver);
 	}
@@ -133,7 +135,7 @@ impl TypeSolverBuilder {
 	/// @return the current builder.
 	/// @throws IOException If an I/O exception occurs while reading the AAR.
 	/// @see AarTypeSolver
-	pub fn with_a_a_r(&self, path_to_aar: &java::io::File) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
+	pub fn with_a_a_r(&self, path_to_aar: &File) -> TypeSolverBuilder {
 		let aar_type_solver: TypeSolver = AarTypeSolver::new(path_to_aar);
 		return self.with(aar_type_solver);
 	}
@@ -144,7 +146,7 @@ impl TypeSolverBuilder {
 	/// @return the current builder.
 	/// @throws IOException If an I/O exception occurs while reading the AAR.
 	/// @see AarTypeSolver
-	pub fn with_a_a_r(&self, path_to_aar: &java::lang::String) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
+	pub fn with_a_a_r(&self, path_to_aar: &String) -> TypeSolverBuilder {
 		let aar_type_solver: TypeSolver = AarTypeSolver::new(path_to_aar);
 		return self.with(aar_type_solver);
 	}
@@ -155,7 +157,7 @@ impl TypeSolverBuilder {
 	/// @param pathToSourceCode The path to the source code.
 	/// @return the current builder.
 	/// @see JavaParserTypeSolver
-	pub fn with_source_code(&self, path_to_source_code: &java::nio::file::Path) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
+	pub fn with_source_code(&self, path_to_source_code: &Path) -> TypeSolverBuilder {
 		let aar_type_solver: TypeSolver = JavaParserTypeSolver::new(path_to_source_code);
 		return self.with(aar_type_solver);
 	}
@@ -165,7 +167,7 @@ impl TypeSolverBuilder {
 	/// @param pathToSourceCode The source code file.
 	/// @return the current builder.
 	/// @see JavaParserTypeSolver
-	pub fn with_source_code(&self, path_to_source_code: &java::io::File) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
+	pub fn with_source_code(&self, path_to_source_code: &File) -> TypeSolverBuilder {
 		let aar_type_solver: TypeSolver = JavaParserTypeSolver::new(path_to_source_code);
 		return self.with(aar_type_solver);
 	}
@@ -175,7 +177,7 @@ impl TypeSolverBuilder {
 	/// @param pathToSourceCode The path to the source code.
 	/// @return the current builder.
 	/// @see JavaParserTypeSolver
-	pub fn with_source_code(&self, path_to_source_code: &java::lang::String) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
+	pub fn with_source_code(&self, path_to_source_code: &String) -> TypeSolverBuilder {
 		let aar_type_solver: TypeSolver = JavaParserTypeSolver::new(path_to_source_code);
 		return self.with(aar_type_solver);
 	}
@@ -186,7 +188,7 @@ impl TypeSolverBuilder {
 	/// @param classLoader The class loader to be registered.
 	/// @return the current builder.
 	/// @see ClassLoaderTypeSolver
-	pub fn with_class_loader(&self, class_loader: &java::lang::ClassLoader) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::type_solver_builder::TypeSolverBuilder {
+	pub fn with_class_loader(&self, class_loader: &ClassLoader) -> TypeSolverBuilder {
 		let class_loader_type_solver: TypeSolver = ClassLoaderTypeSolver::new(class_loader);
 		return self.with(class_loader_type_solver);
 	}
@@ -195,7 +197,7 @@ impl TypeSolverBuilder {
 	/// Convert the current build into a valid {@link TypeSolver}.
 	/// @return The type solver with the requested configuration.
 	/// @throws IllegalStateException if no build configuration is provided.
-	pub fn build(&self) -> javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver {
+	pub fn build(&self) -> TypeSolver {
 		let type_solvers_count: i32 = self.type_solvers.size();
 		// Check if at least one solver is present
 		if type_solvers_count == 0 {

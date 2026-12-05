@@ -19,6 +19,9 @@
  * GNU Lesser General Public License for more details.
  */
 
+use crate::com::github::javaparser::*;
+use java::lang::*;
+
 /// This exception is thrown when parse errors are encountered.
 /// You can explicitly create objects of this exception type by
 /// calling the method generateParseException in the generated
@@ -26,24 +29,24 @@
 /// You can modify this class to customize your error reporting
 /// mechanisms so long as you retain the public fields.
 pub struct ParseException {
-	base: java::lang::Exception,
-	current_token: crate::com::github::javaparser::token::Token,
+	base: Exception,
+	current_token: Token,
 	expected_token_sequences: &[&[i32]],
-	token_image: &[java::lang::String],
+	token_image: &[String],
 }
 
 impl ParseException {
-	const INDENT: java::lang::String = "    ";
+	const INDENT: String = "    ";
 
-	const EOL: java::lang::String = "\n";
+	const EOL: String = "\n";
 
-	pub fn new(current_token_val: &crate::com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String]) -> crate::com::github::javaparser::parse_exception::ParseException {
+	pub fn new(current_token_val: &Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[String]) -> ParseException {
 		ParseException::new(current_token_val, expected_token_sequences_val, token_image_val, null)
 	}
 
-	pub fn new(current_token_val: &crate::com::github::javaparser::token::Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[java::lang::String], lexical_state_name: &java::lang::String) -> crate::com::github::javaparser::parse_exception::ParseException {
+	pub fn new(current_token_val: &Token, expected_token_sequences_val: &[&[i32]], token_image_val: &[String], lexical_state_name: &String) -> ParseException {
 		let mut self_ = ParseException {
-			base: Exception::new(&crate::com::github::javaparser::parse_exception::ParseException::_initialise(current_token_val, expected_token_sequences_val, token_image_val, lexical_state_name)),
+			base: Exception::new(&ParseException::_initialise(current_token_val, expected_token_sequences_val, token_image_val, lexical_state_name)),
 			current_token: null,
 			expected_token_sequences: null,
 			token_image: null,
@@ -55,7 +58,7 @@ impl ParseException {
 		self_
 	}
 
-	pub fn new() -> crate::com::github::javaparser::parse_exception::ParseException {
+	pub fn new() -> ParseException {
 		ParseException {
 			base: Exception::new(),
 			current_token: null,
@@ -64,7 +67,7 @@ impl ParseException {
 		}
 	}
 
-	pub fn new(message: &java::lang::String) -> crate::com::github::javaparser::parse_exception::ParseException {
+	pub fn new(message: &String) -> ParseException {
 		ParseException {
 			base: Exception::new(message),
 			current_token: null,
@@ -85,10 +88,10 @@ impl ParseException {
 	/// due to a parse error, and you do not catch it (it gets thrown
 	/// from the parser) the correct error message
 	/// gets displayed.
-	fn _initialise(current_token: &crate::com::github::javaparser::token::Token, expected_token_sequences: &[&[i32]], token_image: &[java::lang::String], lexical_state_name: &java::lang::String) -> java::lang::String {
+	fn _initialise(current_token: &Token, expected_token_sequences: &[&[i32]], token_image: &[String], lexical_state_name: &String) -> String {
 		let expected: StringBuilder = StringBuilder::new();
 		let mut max_size: i32 = 0;
-		let sorted_options: TreeSet = TreeSet::new();
+		let sorted_options: java::util::TreeSet = java::util::TreeSet::new();
 		for i in 0..expected_token_sequences.length {
 			if max_size < expected_token_sequences[i].length {
 				max_size = expected_token_sequences[i].length;
@@ -105,7 +108,7 @@ impl ParseException {
 		let mut tok: Token = current_token.next;
 		for i in 0..max_size {
 			let token_text: String = tok.image;
-			let escaped_token_text: String = crate::com::github::javaparser::parse_exception::ParseException::add_escapes(token_text);
+			let escaped_token_text: String = ParseException::add_escapes(token_text);
 			if i != 0 {
 				sb.append(' ');
 			}
@@ -131,7 +134,7 @@ impl ParseException {
 	/// Used to convert raw characters to their escaped version
 	/// when these raw version cannot be used as part of an ASCII
 	/// string literal.
-	fn add_escapes(str: &java::lang::String) -> java::lang::String {
+	fn add_escapes(str: &String) -> String {
 		let retval: StringBuilder = StringBuilder::new();
 		for i in 0..str.length() {
 			/* final */ let ch: char = str.charAt(i);

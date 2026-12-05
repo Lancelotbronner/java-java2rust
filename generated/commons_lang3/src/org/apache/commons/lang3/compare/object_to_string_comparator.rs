@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::compare::*;
+use java::lang::*;
 use java::io::Serializable;
 use java::util::Comparator;
 
@@ -9,12 +11,12 @@ pub struct ObjectToStringComparator;
 impl ObjectToStringComparator {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new() -> crate::org::apache::commons::lang3::compare::object_to_string_comparator::ObjectToStringComparator {
+	pub fn new() -> ObjectToStringComparator {
 	// empty
 		ObjectToStringComparator
 	}
 
-	pub fn compare(&self, o1: &java::lang::Object, o2: &java::lang::Object) -> i32 {
+	pub fn compare(&self, o1: &Object, o2: &Object) -> i32 {
 		if o1 == o2 {
 			return 0;
 		}
@@ -40,8 +42,8 @@ impl ObjectToStringComparator {
 	}
 }
 
-impl java::util::Comparator for ObjectToStringComparator {}
+impl Comparator for ObjectToStringComparator {}
 
-impl java::io::Serializable for ObjectToStringComparator {}
+impl Serializable for ObjectToStringComparator {}
 
-pub static INSTANCE: crate::org::apache::commons::lang3::compare::object_to_string_comparator::ObjectToStringComparator = ObjectToStringComparator::new();
+pub static INSTANCE: ObjectToStringComparator = ObjectToStringComparator::new();

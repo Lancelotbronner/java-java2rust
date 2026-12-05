@@ -1,7 +1,9 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::body::parameter::Parameter;
 use crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
-use crate::com::github::javaparser::ast::expr;
+use crate::com::github::javaparser::ast::expr::*;
 use crate::com::github::javaparser::ast::stmt::catch_clause::CatchClause;
 use crate::com::github::javaparser::ast::stmt::for_stmt::ForStmt;
 use crate::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry;
@@ -15,12 +17,12 @@ use java::util::stream::Collectors;
 /// This validator validates according to Java 22 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/22/">https://openjdk.java.net/projects/jdk/22/</a>
 pub trait Java22Validator {
-	fn report_no_parent(&self, node: &crate::com::github::javaparser::ast::node::Node, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) -> bool;
+	fn report_no_parent(&self, node: &Node, reporter: &ProblemReporter) -> bool;
 }
 
 pub struct Java22Validator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java21_validator::Java21Validator,
-	unnamed_var_only_where_allowed_by_jep456: crate::com::github::javaparser::ast::validator::validator::Validator = SingleNodeTypeValidator::new(java::lang::class_of::<SimpleName>(), |name, reporter| {
+	base: Java21Validator,
+	unnamed_var_only_where_allowed_by_jep456: Validator = SingleNodeTypeValidator::new(java::lang::class_of::<SimpleName>(), |name, reporter| {
 	if !name.get_identifier().equals("_") {
 		return;
 	}
@@ -60,12 +62,12 @@ pub struct Java22Validator {
 	}
 	reporter.report(name, "Unnamed variables only supported in cases described by JEP456");
 }),
-	match_all_pattern_not_top_level: crate::com::github::javaparser::ast::validator::validator::Validator = SingleNodeTypeValidator::new(java::lang::class_of::<MatchAllPatternExpr>(), |pattern_expr, reporter| {
+	match_all_pattern_not_top_level: Validator = SingleNodeTypeValidator::new(java::lang::class_of::<MatchAllPatternExpr>(), |pattern_expr, reporter| {
 	if !pattern_expr.get_parent_node().is_present() || !(java::lang::instance_of::<PatternExpr>(pattern_expr.get_parent_node().get())) {
 		reporter.report(pattern_expr, "MatchAllPatternExpr cannot be used as a top-level pattern");
 	}
 }),
-	no_named_vars_in_multi_pattern_case: crate::com::github::javaparser::ast::validator::validator::Validator = SingleNodeTypeValidator::new(java::lang::class_of::<SwitchEntry>(), |n, reporter| {
+	no_named_vars_in_multi_pattern_case: Validator = SingleNodeTypeValidator::new(java::lang::class_of::<SwitchEntry>(), |n, reporter| {
 	let pattern_labels: List = n.get_labels().stream().filter(Expression::isComponentPatternExpr).collect(&Collectors::toList());
 	if pattern_labels.size() > 1 {
 		pattern_labels.stream().filter(Java22Validator::declaresNamedPatternVar).forEach(|label| reporter.report(label, "Multiple patterns in case labels may not declare any pattern variables."));
@@ -74,27 +76,27 @@ pub struct Java22Validator {
 }
 
 impl crate::com::github::javaparser::ast::validator::validators::Validators for Java22Validator {
-	fn get_validators(&self) -> java::util::List { self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators }
-	fn remove(&self, validator: &crate::com::github::javaparser::ast::validator::validator::Validator) -> crate::com::github::javaparser::ast::validator::validators::Validators {
+	fn get_validators(&self) -> List { self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators }
+	fn remove(&self, validator: &Validator) -> Validators {
 		if !self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators.remove(validator) {
 			return Err(AssertionError::new("Trying to remove a validator that isn't there."));
 		}
 		return self;
 	}
-	fn replace(&self, old_validator: &crate::com::github::javaparser::ast::validator::validator::Validator, new_validator: &crate::com::github::javaparser::ast::validator::validator::Validator) -> crate::com::github::javaparser::ast::validator::validators::Validators {
+	fn replace(&self, old_validator: &Validator, new_validator: &Validator) -> Validators {
 		self.remove(old_validator)?;
 		self.add(new_validator);
 		return self;
 	}
-	fn add(&self, new_validator: &crate::com::github::javaparser::ast::validator::validator::Validator) -> crate::com::github::javaparser::ast::validator::validators::Validators {
+	fn add(&self, new_validator: &Validator) -> Validators {
 		self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators.add(new_validator);
 		return self;
 	}
-	fn accept(&self, node: &crate::com::github::javaparser::ast::node::Node, problem_reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) { self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators.forEach(|v| v.accept(node, problem_reporter)) }
+	fn accept(&self, node: &Node, problem_reporter: &ProblemReporter) { self.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.base.validators.forEach(|v| v.accept(node, problem_reporter)) }
 }
 
-impl crate::com::github::javaparser::ast::validator::language_level_validations::java22_validator::Java22Validator for Java22Validator {
-	fn report_no_parent(&self, node: &crate::com::github::javaparser::ast::node::Node, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) -> bool {
+impl Java22Validator for Java22Validator {
+	fn report_no_parent(&self, node: &Node, reporter: &ProblemReporter) -> bool {
 		if node.get_parent_node().isPresent() {
 			return false;
 		}
@@ -105,7 +107,7 @@ impl crate::com::github::javaparser::ast::validator::language_level_validations:
 }
 
 impl Java22Validator {
-	fn declares_named_pattern_var(expr: &crate::com::github::javaparser::ast::expr::expression::Expression) -> bool {
+	fn declares_named_pattern_var(expr: &Expression) -> bool {
 		if java::lang::instance_of::<TypePatternExpr>(expr) {
 			return !(expr as TypePatternExpr).get_name().get_identifier().equals("_");
 		}
@@ -115,7 +117,7 @@ impl Java22Validator {
 		return false;
 	}
 
-	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java22_validator::Java22Validator {
+	pub fn new() /* thrown(java.lang.AssertionError) */ -> Java22Validator {
 		let mut self_ = Java22Validator {
 			base: Java21Validator::new(),
 			..
@@ -130,7 +132,7 @@ impl Java22Validator {
 	}
 }
 
-impl crate::com::github::javaparser::ast::validator::validator::Validator for Java22Validator {}
+impl Validator for Java22Validator {}
 
 impl crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java22Validator {}
 

@@ -13,14 +13,16 @@ public class LambdaTest {
 			""";
 		// D1: resolvable types print as bare simple names (java::lang::Runnable → Runnable)
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn process(&self) {
-					let r: Runnable = || System::out.println("hello");
-				}
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn process(&self) {
+				let r: Runnable = || System::out.println("hello");
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -35,14 +37,14 @@ public class LambdaTest {
 			""";
 		// D1: resolvable types print as bare simple names; wrappers unbox (Integer → i32)
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn process(&self) {
-					let f: Function = |x| x * 2;
-				}
+		struct A;
+
+		impl A {
+			fn process(&self) {
+				let f: java::util::function::Function = |x| x * 2;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -56,14 +58,16 @@ public class LambdaTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn process(&self) {
-					let r: Runnable = || System::out.println("hello");
-				}
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn process(&self) {
+				let r: Runnable = || System::out.println("hello");
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -83,17 +87,20 @@ public class LambdaTest {
 					Converter conv = x -> "n" + x;
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A {
 					s: java::util::function::Supplier = || "x",
 					c: java::util::function::Consumer = |v| System::out.println(v),
 					p: java::util::function::Predicate = |x| x.isEmpty(),
 					b: java::util::function::BiFunction = |x, y| x + y,
-					conv: crate::Converter = |x| "n" + x,
+					conv: Converter = |x| "n" + x,
 				}
 				
 				trait Converter {
-					fn convert(&self, x: i32) -> java::lang::String;
-				}""");
+					fn convert(&self, x: i32) -> String;
+				}
+				""");
 	}
 
 	// Instance method references use `self`; static targets are receiver-free.
@@ -109,9 +116,11 @@ public class LambdaTest {
 					static void n() {}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A {
-					r1: java::lang::Runnable = self::m,
-					r2: java::lang::Runnable = A::n,
+					r1: Runnable = self::m,
+					r2: Runnable = A::n,
 					s: java::util::function::Supplier = String::new,
 				}
 				
@@ -145,12 +154,13 @@ public class LambdaTest {
 				
 				impl A {
 					fn m(&mut self) -> i32 {
-						let s: Supplier = || {
+						let s: java::util::function::Supplier = || {
 							self.x = 1;
 							return self.x;
 						};
 						return s.get();
 					}
-				}""");
+				}
+				""");
 	}
 }

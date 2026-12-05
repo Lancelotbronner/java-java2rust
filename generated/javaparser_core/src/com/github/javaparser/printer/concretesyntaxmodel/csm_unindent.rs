@@ -1,10 +1,12 @@
+use crate::com::github::javaparser::printer::concretesyntaxmodel::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::printer::source_printer::SourcePrinter;
 
 pub struct CsmUnindent;
 
 impl CsmUnindent {
-	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.IllegalStateException) */ {
+	pub fn pretty_print(&self, node: &Node, printer: &SourcePrinter) /* thrown(java.lang.IllegalStateException) */ {
 		printer.unindent()?;
 	}
 
@@ -12,9 +14,9 @@ impl CsmUnindent {
 		return 2;
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		return java::lang::instance_of::<CsmUnindent>(obj);
 	}
 }
 
-impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmUnindent {}
+impl CsmElement for CsmUnindent {}

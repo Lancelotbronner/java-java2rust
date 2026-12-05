@@ -137,14 +137,14 @@ public final class JavaTranspiler {
 				.findFirst()
 				.orElse(null);
 			if (first != null) {
-				item.fields.addFirst(new BaseFieldInfo(first));
+				item.fields.addFirst(new BaseFieldInfo(first, item.module));
 				continue;
 			}
 			Optional<ResolvedClassDeclaration> sup = TypeInfo.superclass(item.resolved.asClass());
 			if (sup.isPresent() && !sup.get()
 				.getQualifiedName()
 				.equals("java.lang.Object") && typeMapper.isJdk(sup.get().getQualifiedName()))
-				item.fields.addFirst(new BaseFieldInfo(sup.get().getQualifiedName()));
+				item.fields.addFirst(new BaseFieldInfo(sup.get().getQualifiedName(), item.module));
 		}
 	}
 

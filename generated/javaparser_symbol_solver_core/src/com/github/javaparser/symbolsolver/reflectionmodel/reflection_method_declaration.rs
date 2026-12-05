@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::reflectionmodel::*;
+use java::lang::*;
 use crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration::isRecordType;
 use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 use javaparser_core::com::github::javaparser::resolution::context::Context;
@@ -19,12 +21,12 @@ use java::util::stream::Collectors;
 
 /// @author Federico Tomassetti
 pub struct ReflectionMethodDeclaration {
-	method: java::lang::reflect::Method,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	method: Method,
+	type_solver: TypeSolver,
 }
 
 impl ReflectionMethodDeclaration {
-	pub fn new(method: &java::lang::reflect::Method, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_method_declaration::ReflectionMethodDeclaration {
+	pub fn new(method: &Method, type_solver: &TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> ReflectionMethodDeclaration {
 		let mut self_ = ReflectionMethodDeclaration {
 			method: null,
 			type_solver: null,
@@ -38,7 +40,7 @@ impl ReflectionMethodDeclaration {
 		self_
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.method.getName();
 	}
 
@@ -50,7 +52,7 @@ impl ReflectionMethodDeclaration {
 		return false;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.getClass().getSimpleName() + "{" + "method=" + self.method + '}';
 	}
 
@@ -58,7 +60,7 @@ impl ReflectionMethodDeclaration {
 		return false;
 	}
 
-	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	pub fn declaring_type(&self) -> ResolvedReferenceTypeDeclaration {
 		if self.method.getDeclaringClass().isInterface() {
 			return ReflectionInterfaceDeclaration::new(&self.method.getDeclaringClass(), self.type_solver);
 		}
@@ -71,7 +73,7 @@ impl ReflectionMethodDeclaration {
 		return ReflectionClassDeclaration::new(&self.method.getDeclaringClass(), self.type_solver);
 	}
 
-	pub fn get_return_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_return_type(&self) -> ResolvedType {
 		return ReflectionFactory::type_usage_for(&self.method.getGenericReturnType(), self.type_solver)?;
 	}
 
@@ -79,7 +81,7 @@ impl ReflectionMethodDeclaration {
 		return self.method.getParameterTypes().length;
 	}
 
-	pub fn get_param(&self, i: i32) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration {
+	pub fn get_param(&self, i: i32) -> ResolvedParameterDeclaration {
 		let mut variadic: bool = false;
 		if self.method.isVarArgs() {
 			variadic = i == (self.method.getParameterCount() - 1);
@@ -87,11 +89,11 @@ impl ReflectionMethodDeclaration {
 		return ReflectionParameterDeclaration::new(self.method.getParameterTypes()[i], self.method.getGenericParameterTypes()[i], self.type_solver, variadic, &self.method.getParameters()[i].getName());
 	}
 
-	pub fn get_type_parameters(&self) -> java::util::List {
+	pub fn get_type_parameters(&self) -> List {
 		return Arrays::stream(&self.method.getTypeParameters()).map(|ref_tp| ReflectionTypeParameter::new(ref_tp, false, self.type_solver)).collect(&Collectors::toList());
 	}
 
-	pub fn resolve_type_variables(&self, context: &javaparser_core::com::github::javaparser::resolution::context::Context, parameter_types: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn resolve_type_variables(&self, context: &Context, parameter_types: &List) -> MethodUsage {
 		return MethodDeclarationCommonLogic::new(self, self.type_solver).resolve_type_variables(context, parameter_types)?;
 	}
 
@@ -107,7 +109,7 @@ impl ReflectionMethodDeclaration {
 		return Modifier::isStatic(&self.method.getModifiers());
 	}
 
-	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
+	pub fn access_specifier(&self) -> AccessSpecifier {
 		return ReflectionFactory::modifiers_to_access_level(&self.method.getModifiers());
 	}
 
@@ -115,28 +117,28 @@ impl ReflectionMethodDeclaration {
 		return self.method.getExceptionTypes().length;
 	}
 
-	pub fn get_specified_exception(&self, index: i32) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_specified_exception(&self, index: i32) -> ResolvedType {
 		if index < 0 || index >= self.get_number_of_specified_exceptions() {
 			return Err(IllegalArgumentException::new());
 		}
 		return ReflectionFactory::type_usage_for(self.method.getExceptionTypes()[index], self.type_solver)?;
 	}
 
-	pub fn to_descriptor(&self) -> java::lang::String {
+	pub fn to_descriptor(&self) -> String {
 		return TypeUtils::get_method_descriptor(self.method);
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration for ReflectionMethodDeclaration {}
+impl ResolvedMethodDeclaration for ReflectionMethodDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration for ReflectionMethodDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration for ReflectionMethodDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionMethodDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionMethodDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionMethodDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionMethodDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for ReflectionMethodDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for ReflectionMethodDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for ReflectionMethodDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for ReflectionMethodDeclaration {}
 
-impl crate::com::github::javaparser::symbolsolver::core::resolution::type_variable_resolution_capability::TypeVariableResolutionCapability for ReflectionMethodDeclaration {}
+impl TypeVariableResolutionCapability for ReflectionMethodDeclaration {}

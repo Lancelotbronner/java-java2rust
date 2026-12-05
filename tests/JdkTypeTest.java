@@ -2,13 +2,13 @@ import org.junit.jupiter.api.Test;
 
 public class JdkTypeTest {
 
-	// The JDK is not transpiled: a `java` crate that mirrors the JDK is assumed, so a JDK
-	// type in a resolved position prints as a path into that crate (`java.lang.String` ->
-	// `java::lang::String`) rather than a Rust built-in or a `/* Java */ … /**/` marker.
+	// The JDK is not transpiled: a `java` crate that mirrors the JDK is assumed. Types visible
+	// through `java.lang` or an explicit import print by their imported name; other JDK types
+	// retain their `java::...` crate path rather than becoming built-ins or `/* Java */` markers.
 	// TODO: the generator still drops the type arguments of `List<String>` (a generics gap)
 	// and prints the unqualified receiver of `Optional.of` (see Coverage.md name mapping).
 	@Test
-	public void jdkTypesPrintAsJavaCratePaths() {
+	public void visibleJdkTypesUseImportsAndOtherTypesKeepPaths() {
 		Java2Rust.assertConversion(
 			"""
 				public class A {
@@ -20,20 +20,23 @@ public class JdkTypeTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A {
-					s: java::lang::String,
+					s: String,
 					items: java::util::List,
 				}
 				
 				impl A {
-					pub fn pick(&self, key: &java::lang::String) -> java::util::Optional {
+					pub fn pick(&self, key: &String) -> java::util::Optional {
 						return Optional::of(key);
 					}
-				}""");
+				}
+				""");
 	}
 
-	// Primitives keep their Rust mapping; boxed JDK classes follow the `java` crate instead,
-	// so `int` stays `i32` while `java.lang.Integer` becomes `java::lang::Integer`.
+	// Primitives keep their Rust mapping; boxed JDK classes follow the `java` crate, with the
+	// implicit `java.lang` import shortening `java.lang.Integer` to `Integer`.
 	@Test
 	public void primitivesKeepRustMappingWhileBoxedTypesFollowTheJdkCrate() {
 		Java2Rust.assertConversion(
@@ -45,12 +48,15 @@ public class JdkTypeTest {
 					java.lang.Boolean boxed;
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A {
 					i: i32,
-					n: java::lang::Integer,
+					n: Integer,
 					flag: bool,
-					boxed: java::lang::Boolean,
-				}""");
+					boxed: Boolean,
+				}
+				""");
 	}
 
 }

@@ -1,3 +1,6 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
+
 /// Thrown to indicate that a block of code has not been implemented.
 /// This exception supplements {@link UnsupportedOperationException}
 /// by providing a more semantically rich description of the problem.
@@ -17,16 +20,16 @@
 /// This class was originally added in Lang 2.0, but removed in 3.0.
 /// @since 3.2
 pub struct NotImplementedException {
-	base: java::lang::UnsupportedOperationException,
-	code: java::lang::String,
+	base: UnsupportedOperationException,
+	code: String,
 }
 
 impl NotImplementedException {
 	const serialVersionUID: i64 = 20131021;
 
-	pub fn new() -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new() -> NotImplementedException {
 		let mut self_ = NotImplementedException {
-			base: java::lang::UnsupportedOperationException::new(),
+			base: UnsupportedOperationException::new(),
 			code: null,
 		};
 
@@ -34,11 +37,11 @@ impl NotImplementedException {
 		self_
 	}
 
-	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new(message: &String) -> NotImplementedException {
 		NotImplementedException::new(message, null as String)
 	}
 
-	pub fn new(message: &java::lang::String, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new(message: &String, code: &String) -> NotImplementedException {
 		let mut self_ = NotImplementedException {
 			base: UnsupportedOperationException::new(message),
 			code: null,
@@ -48,11 +51,11 @@ impl NotImplementedException {
 		self_
 	}
 
-	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new(message: &String, cause: &Throwable) -> NotImplementedException {
 		NotImplementedException::new(message, cause, null)
 	}
 
-	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new(message: &String, cause: &Throwable, code: &String) -> NotImplementedException {
 		let mut self_ = NotImplementedException {
 			base: UnsupportedOperationException::new(message, cause),
 			code: null,
@@ -62,11 +65,11 @@ impl NotImplementedException {
 		self_
 	}
 
-	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new(cause: &Throwable) -> NotImplementedException {
 		NotImplementedException::new(cause, null)
 	}
 
-	pub fn new(cause: &java::lang::Throwable, code: &java::lang::String) -> crate::org::apache::commons::lang3::not_implemented_exception::NotImplementedException {
+	pub fn new(cause: &Throwable, code: &String) -> NotImplementedException {
 		let mut self_ = NotImplementedException {
 			base: UnsupportedOperationException::new(cause),
 			code: null,
@@ -80,7 +83,7 @@ impl NotImplementedException {
 	/// further information regarding the lack of implementation. It might, for example, be an issue
 	/// tracker ID or a URL.
 	/// @return a code indicating a resource for more information regarding the lack of implementation
-	pub fn get_code(&self) -> java::lang::String {
+	pub fn get_code(&self) -> String {
 		return self.code;
 	}
 }

@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
 use java::util::Optional;
@@ -9,14 +10,14 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct VariableDeclaratorMetaModel {
-	base: crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel,
-	initializer_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	name_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: NodeMetaModel,
+	initializer_property_meta_model: PropertyMetaModel,
+	name_property_meta_model: PropertyMetaModel,
+	type_property_meta_model: PropertyMetaModel,
 }
 
 impl VariableDeclaratorMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::variable_declarator_meta_model::VariableDeclaratorMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> VariableDeclaratorMetaModel {
 		VariableDeclaratorMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<VariableDeclarator>(), "VariableDeclarator", "com.github.javaparser.ast.body", false, false),
 			initializer_property_meta_model: null,

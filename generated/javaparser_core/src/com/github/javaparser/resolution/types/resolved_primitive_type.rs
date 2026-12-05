@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::resolution::types::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::type_utils::TypeUtils;
 use java::util::Arrays;
 use java::util::Collections;
@@ -17,7 +19,7 @@ pub enum ResolvedPrimitiveType {
 }
 
 impl ResolvedPrimitiveType {
-	pub fn name(self) -> java::lang::String {
+	pub fn name(self) -> String {
 		match self {
 			ResolvedPrimitiveType::Byte => "byte",
 			ResolvedPrimitiveType::Short => "short",
@@ -30,7 +32,7 @@ impl ResolvedPrimitiveType {
 		}
 	}
 
-	pub fn box_type_class(self) -> java::lang::Class {
+	pub fn box_type_class(self) -> Class {
 		match self {
 			ResolvedPrimitiveType::Byte => java::lang::class_of::<Byte>(),
 			ResolvedPrimitiveType::Short => java::lang::class_of::<Short>(),
@@ -43,7 +45,7 @@ impl ResolvedPrimitiveType {
 		}
 	}
 
-	pub fn promotion_types(self) -> java::util::List {
+	pub fn promotion_types(self) -> List {
 		match self {
 			ResolvedPrimitiveType::Byte => Collections::emptyList(),
 			ResolvedPrimitiveType::Short => Collections::singletonList(ResolvedPrimitiveType::Byte),
@@ -58,9 +60,9 @@ impl ResolvedPrimitiveType {
 
 	// /
 	// / Fields
-	pub fn by_name(name: &mut java::lang::String) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn by_name(name: &mut String) -> ResolvedType {
 		name = name.toLowerCase();
-		for ptu in crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::values() {
+		for ptu in ResolvedPrimitiveType::values() {
 			if ptu.describe().equals(name) {
 				return ptu;
 			}
@@ -71,12 +73,12 @@ impl ResolvedPrimitiveType {
 	/*
 	     * Returns true if the specified type is a boxed type of a primitive type.
 	     */
-	pub fn is_box_type(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_box_type(r#type: &ResolvedType) -> bool {
 		if !r#type.is_reference_type() {
 			return false;
 		}
 		let q_name: String = r#type.as_reference_type()?.get_qualified_name();
-		for ptu in crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::values() {
+		for ptu in ResolvedPrimitiveType::values() {
 			if ptu.get_box_type_q_name().equals(q_name) {
 				return true;
 			}
@@ -87,8 +89,8 @@ impl ResolvedPrimitiveType {
 	/*
 	     * Returns the primitive type corresponding to the specified boxed type canonical name.
 	     */
-	pub fn by_box_type_q_name(q_name: &java::lang::String) -> java::util::Optional {
-		for ptu in crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::values() {
+	pub fn by_box_type_q_name(q_name: &String) -> Optional {
+		for ptu in ResolvedPrimitiveType::values() {
 			if ptu.get_box_type_q_name().equals(q_name) {
 				return Optional::of(ptu);
 			}
@@ -99,15 +101,15 @@ impl ResolvedPrimitiveType {
 	/*
 	     * Returns an array containing all numeric types
 	     */
-	pub fn get_numeric_primitive_types() -> &[crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType] {
+	pub fn get_numeric_primitive_types() -> &[ResolvedPrimitiveType] {
 		return &[ResolvedPrimitiveType::Byte, ResolvedPrimitiveType::Short, ResolvedPrimitiveType::Int, ResolvedPrimitiveType::Long, ResolvedPrimitiveType::Float, ResolvedPrimitiveType::Double, ResolvedPrimitiveType::Char];
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "PrimitiveTypeUsage{" + "name='" + self.name + '\'' + '}';
 	}
 
-	pub fn as_primitive(&self) -> crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType {
+	pub fn as_primitive(&self) -> ResolvedPrimitiveType {
 		return self;
 	}
 
@@ -123,7 +125,7 @@ impl ResolvedPrimitiveType {
 		return false;
 	}
 
-	pub fn describe(&self) -> java::lang::String {
+	pub fn describe(&self) -> String {
 		return self.name;
 	}
 
@@ -131,7 +133,7 @@ impl ResolvedPrimitiveType {
 		return false;
 	}
 
-	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &ResolvedType) -> bool {
 		if other.is_primitive() {
 			return self == other || self.promotion_types.contains(other);
 		}
@@ -149,19 +151,19 @@ impl ResolvedPrimitiveType {
 		return other.is_constraint() && self.is_assignable_by(&other.as_constraint_type()?.get_bound())?;
 	}
 
-	pub fn get_box_type_q_name(&self) -> java::lang::String {
+	pub fn get_box_type_q_name(&self) -> String {
 		return self.box_type_class.getCanonicalName();
 	}
 
 	/*
 	     * Returns the boxed class of the primitive type.
 	     */
-	pub fn get_box_type_class(&self) -> java::lang::Class {
+	pub fn get_box_type_class(&self) -> Class {
 		return self.box_type_class;
 	}
 
 	pub fn is_numeric(&self) -> bool {
-		return Arrays::asList(&crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::get_numeric_primitive_types()).contains(self);
+		return Arrays::asList(&ResolvedPrimitiveType::get_numeric_primitive_types()).contains(self);
 	}
 
 	/// Is this a boolean type?
@@ -173,7 +175,7 @@ impl ResolvedPrimitiveType {
 	     * Binary primitive promotion (see https://docs.oracle.com/javase/specs/jls/se7/html/jls-5.html#jls-5.6.2)
 	     * If any operand is of a reference type, it is subjected to unboxing conversion (§5.1.8).
 	     */
-	pub fn bnp(&self, other: &crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType) -> crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType {
+	pub fn bnp(&self, other: &ResolvedPrimitiveType) -> ResolvedPrimitiveType {
 		if self == crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Double || other == crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Double {
 			return crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Double;
 		// Otherwise, if either operand is of type float, the other is converted to float.
@@ -192,7 +194,7 @@ impl ResolvedPrimitiveType {
 	/*
 	     * Unary primitive promotion (see https://docs.oracle.com/javase/specs/jls/se9/html/jls-5.html#jls-5.6.1)
 	     */
-	pub fn unp(r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn unp(r#type: &ResolvedType) -> ResolvedType {
 		let is_unboxable: bool = r#type.is_reference_type() && r#type.as_reference_type()?.is_unboxable();
 		// conversion (§5.1.1).
 		if is_unboxable && r#type.as_reference_type()?.to_unboxed_type().get().r#in(&[crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Byte, crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Short, crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Char, crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Int]) {
@@ -213,11 +215,11 @@ impl ResolvedPrimitiveType {
 	/*
 	     * Verify if the ResolvedPrimitiveType is in the list of ResolvedPrimitiveType
 	     */
-	pub fn r#in(&self, types: &[crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType]) -> bool {
+	pub fn r#in(&self, types: &[ResolvedPrimitiveType]) -> bool {
 		return Arrays::stream(types).anyMatch(|r#type| self == r#type);
 	}
 
-	pub fn to_descriptor(&self) -> java::lang::String {
+	pub fn to_descriptor(&self) -> String {
 		return TypeUtils::get_primitive_type_descriptor(self.box_type_class);
 	}
 }

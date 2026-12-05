@@ -1,3 +1,5 @@
+use crate::java2rust::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable;
@@ -9,13 +11,13 @@ use java::util::List;
 use java::util::StringJoiner;
 
 pub struct RustTyParams {
-	params: java::util::ArrayList = ArrayList::new(),
-	impl_cache: java::lang::String,
-	bounds_cache: java::lang::String,
+	params: ArrayList = ArrayList::new(),
+	impl_cache: String,
+	bounds_cache: String,
 }
 
 impl RustTyParams {
-	pub fn new() -> crate::java2rust::rust_ty_params::RustTyParams {
+	pub fn new() -> RustTyParams {
 		RustTyParams {
 			impl_cache: null,
 			bounds_cache: null,
@@ -23,11 +25,15 @@ impl RustTyParams {
 		}
 	}
 
-	pub fn analyze(&mut self, decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
-		self.analyze(&decl.get_type_parameters(), transpiler);
+	pub fn analyze(&mut self, decl: &ResolvedTypeParametrizable, transpiler: &JavaTranspiler) {
+		self.analyze(decl, transpiler, null);
 	}
 
-	fn analyze(&mut self, typarams: &java::util::List, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn analyze(&mut self, decl: &ResolvedTypeParametrizable, transpiler: &JavaTranspiler, module: &RustPackage) {
+		self.analyze(&decl.get_type_parameters(), transpiler, module);
+	}
+
+	fn analyze(&mut self, typarams: &List, transpiler: &JavaTranspiler, module: &RustPackage) /* thrown(java.lang.UnsupportedOperationException) */ {
 		for param in typarams {
 			let r0 = 'try0: {
 				let bounds: StringJoiner = StringJoiner::new("+");
@@ -47,7 +53,7 @@ impl RustTyParams {
 							continue;
 						}
 					}
-					bounds.add(&transpiler.typeMapper.describe(bt));
+					bounds.add(&transpiler.typeMapper.describe(bt, module));
 				}
 				self.params.add(Pair::new(&param.get_name(), &bounds.toString()));
 				break 'try0 Ok(());
@@ -67,7 +73,7 @@ impl RustTyParams {
 		self.bounds_cache = self.to_rust_bounds();
 	}
 
-	fn render(&self, include_bounds: bool) -> java::lang::String {
+	fn render(&self, include_bounds: bool) -> String {
 		let params: StringJoiner = StringJoiner::new(", ", "<", ">");
 		params.setEmptyValue("");
 		for param in self.params {
@@ -77,27 +83,27 @@ impl RustTyParams {
 	}
 
 	/// /// `struct A<B: C, D>` becomes `<B, D>`
-	fn to_rust_impl(&self) -> java::lang::String {
+	fn to_rust_impl(&self) -> String {
 		return self.render(false);
 	}
 
 	/// /// `struct A<B: C, D>` becomes `<B: C, D>`
-	fn to_rust_bounds(&self) -> java::lang::String {
+	fn to_rust_bounds(&self) -> String {
 		return self.render(true);
 	}
 
-	pub fn to_impl(&mut self) -> java::lang::String {
+	pub fn to_impl(&mut self) -> String {
 		if self.impl_cache == null {
 			self.impl_cache = self.to_rust_impl();
 		}
 		return self.impl_cache;
 	}
 
-	pub fn to_string(&mut self) -> java::lang::String {
+	pub fn to_string(&mut self) -> String {
 		return self.to_bounds();
 	}
 
-	pub fn to_bounds(&mut self) -> java::lang::String {
+	pub fn to_bounds(&mut self) -> String {
 		if self.bounds_cache == null {
 			self.bounds_cache = self.to_rust_bounds();
 		}

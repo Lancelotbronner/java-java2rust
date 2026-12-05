@@ -1,14 +1,16 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
+use java::lang::*;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_indent::CsmIndent;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_unindent::CsmUnindent;
 
 pub struct Added {
-	element: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
+	element: CsmElement,
 }
 
 impl Added {
-	fn new(element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::added::Added {
+	fn new(element: &CsmElement) -> Added {
 		let mut self_ = Added {
 			element: null,
 		};
@@ -17,11 +19,11 @@ impl Added {
 		self_
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "Added{" + self.element + '}';
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -36,7 +38,7 @@ impl Added {
 		return self.element.hashCode();
 	}
 
-	pub fn get_element(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	pub fn get_element(&self) -> CsmElement {
 		return self.element;
 	}
 
@@ -64,7 +66,7 @@ impl Added {
 		return java::lang::instance_of::<CsmToken>(self.element);
 	}
 
-	pub fn to_text_element(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
+	pub fn to_text_element(&self) -> TextElement {
 		if java::lang::instance_of::<CsmChild>(self.element) {
 			return ChildTextElement::new(&(self.element as CsmChild).get_child());
 		}
@@ -78,7 +80,7 @@ impl Added {
 	     * If the {@code DifferenceElement} wraps an EOL token then this method returns a new wrapped {@code CsmElement}
 	     * with the specified line separator. The line separator parameter must be a CsmToken with a valid line separator.
 	     */
-	pub fn replace_eol_tokens(&self, line_separator: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
+	pub fn replace_eol_tokens(&self, line_separator: &CsmElement) -> DifferenceElement {
 		return if self.is_new_line() { Added::new(line_separator) } else { self };
 	}
 
@@ -90,4 +92,4 @@ impl Added {
 	}
 }
 
-impl crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement for Added {}
+impl DifferenceElement for Added {}

@@ -1,11 +1,13 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
+
 /// This validator validates according to Java 16 syntax rules -- including incubator/preview/second preview features.
 /// @see <a href="https://openjdk.java.net/projects/jdk/16/">https://openjdk.java.net/projects/jdk/16/</a>
 pub struct Java16PreviewValidator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java16_validator::Java16Validator,
+	base: Java16Validator,
 }
 
 impl Java16PreviewValidator {
-	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java16_preview_validator::Java16PreviewValidator {
+	pub fn new() -> Java16PreviewValidator {
 	// Incubator
 	// No new incubator language features added in Java 16
 	// Preview

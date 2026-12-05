@@ -38,6 +38,8 @@ public class RustPrinter {
 	}
 
 	public void println() {
+		while (!buf.isEmpty() && (buf.charAt(buf.length() - 1) == ' ' || buf.charAt(buf.length() - 1) == '\t'))
+			buf.setLength(buf.length() - 1);
 		buf.append(System.lineSeparator());
 		indented = false;
 	}

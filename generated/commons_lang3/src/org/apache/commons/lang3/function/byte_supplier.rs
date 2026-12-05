@@ -1,3 +1,4 @@
+use crate::org::apache::commons::lang3::function::*;
 use java::util::function::IntSupplier;
 
 /// A functional interface like {@link IntSupplier}, but for a byte.

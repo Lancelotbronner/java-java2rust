@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::resolution::types::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 use crate::com::github::javaparser::resolution::method_usage::MethodUsage;
 use crate::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration;
@@ -10,7 +12,7 @@ use crate::com::github::javaparser::resolution::types::parametrization::resolved
 use crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap;
 use crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parametrized::ResolvedTypeParametrized;
 use crate::com::github::javaparser::utils::pair::Pair;
-use java::util;
+use java::util::*;
 use java::util::function::Function;
 use java::util::stream::Collectors;
 
@@ -18,16 +20,16 @@ use java::util::stream::Collectors;
 /// specified for the type parameters.
 /// @author Federico Tomassetti
 pub struct ResolvedReferenceType {
-	type_declaration: crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration,
-	type_parameters_map: crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap,
+	type_declaration: ResolvedReferenceTypeDeclaration,
+	type_parameters_map: ResolvedTypeParametersMap,
 }
 
 impl ResolvedReferenceType {
-	pub fn new(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) /* thrown(java.lang.IllegalArgumentException | java.lang.RuntimeException) */ -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
-		ResolvedReferenceType::new(type_declaration, &crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType::derive_params(type_declaration)?)
+	pub fn new(type_declaration: &ResolvedReferenceTypeDeclaration) /* thrown(java.lang.IllegalArgumentException | java.lang.RuntimeException) */ -> ResolvedReferenceType {
+		ResolvedReferenceType::new(type_declaration, &ResolvedReferenceType::derive_params(type_declaration)?)
 	}
 
-	pub fn new(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_arguments: &java::util::List) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+	pub fn new(type_declaration: &ResolvedReferenceTypeDeclaration, type_arguments: &List) /* thrown(java.lang.IllegalArgumentException) */ -> ResolvedReferenceType {
 		let mut self_ = ResolvedReferenceType {
 			type_declaration: null,
 			type_parameters_map: null,
@@ -42,7 +44,7 @@ impl ResolvedReferenceType {
 		if type_arguments.size() > 0 && type_arguments.size() != type_declaration.get_type_parameters().size() {
 			return Err(IllegalArgumentException::new(&String::format("expected either zero type arguments or has many as defined in the declaration (%d). Found %d", &type_declaration.get_type_parameters().size(), &type_arguments.size())));
 		}
-		let type_parameters_map_builder: Builder = Builder::new();
+		let type_parameters_map_builder: crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::Builder = crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::Builder::new();
 		for i in 0..type_arguments.size() {
 			type_parameters_map_builder.set_value(&type_declaration.get_type_parameters().get(i), &type_arguments.get(i));
 		}
@@ -58,7 +60,7 @@ impl ResolvedReferenceType {
 	//
 	// Public Object methods
 	//
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -91,7 +93,7 @@ impl ResolvedReferenceType {
 		return result;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "ReferenceType{" + self.get_qualified_name() + ", typeParametersMap=" + self.type_parameters_map + '}';
 	}
 
@@ -105,14 +107,14 @@ impl ResolvedReferenceType {
 	// /
 	// / Downcasting
 	// /
-	pub fn as_reference_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+	pub fn as_reference_type(&self) -> ResolvedReferenceType {
 		return self;
 	}
 
 	// /
 	// / Naming
 	// /
-	pub fn describe(&self) -> java::lang::String {
+	pub fn describe(&self) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		if self.has_name() {
 			sb.append(&self.type_declaration.get_qualified_name());
@@ -131,9 +133,9 @@ impl ResolvedReferenceType {
 	// / TypeParameters
 	// /
 	/// Execute a transformation on all the type parameters of this element.
-	pub fn transform_type_parameters(&self, transformer: &crate::com::github::javaparser::resolution::types::resolved_type_transformer::ResolvedTypeTransformer) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {}
+	pub fn transform_type_parameters(&self, transformer: &ResolvedTypeTransformer) -> ResolvedType {}
 
-	pub fn replace_type_variables(&self, tp_to_replace: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, replaced: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, inferred_types: &java::util::Map) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_type_variables(&self, tp_to_replace: &ResolvedTypeParameterDeclaration, replaced: &ResolvedType, inferred_types: &Map) -> ResolvedType {
 		if replaced == null {
 			return Err(IllegalArgumentException::new());
 		}
@@ -169,7 +171,7 @@ impl ResolvedReferenceType {
 	// / Assignability
 	// /
 	/// This method checks if ThisType t = new OtherType() would compile.
-	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {}
+	pub fn is_assignable_by(&self, other: &ResolvedType) -> bool {}
 
 	// /
 	// / Ancestors
@@ -186,23 +188,23 @@ impl ResolvedReferenceType {
 	/// <p>
 	/// a call to getAllAncestors on a reference to Bar having type parameter Boolean should include
 	/// Foo&lt;Boolean, String&gt;.
-	pub fn get_all_ancestors(&self) -> java::util::List {}
+	pub fn get_all_ancestors(&self) -> List {}
 
 	/// Return all ancestors, that means all superclasses and interfaces.
 	/// This list should always include Object (unless this is a reference to Object).
 	/// The type typeParametersValues should be expressed in terms of this type typeParametersValues.
-	pub fn get_all_ancestors(&self, traverser: &java::util::function::Function) -> java::util::List {}
+	pub fn get_all_ancestors(&self, traverser: &Function) -> List {}
 
 	/// Return direct ancestors, that means the superclasses and interfaces implemented directly.
 	/// This list should include Object if the class has no other superclass or the interface is not extending another interface.
 	/// There is an exception for Object itself.
-	pub fn get_direct_ancestors(&self) -> java::util::List {}
+	pub fn get_direct_ancestors(&self) -> List {}
 
-	pub fn get_all_interfaces_ancestors(&self) -> java::util::List {
+	pub fn get_all_interfaces_ancestors(&self) -> List {
 		return self.get_all_ancestors().stream().filter(|it| it.get_type_declaration().isPresent()).filter(|it| it.get_type_declaration().get().is_interface()).collect(&Collectors::toList());
 	}
 
-	pub fn get_all_classes_ancestors(&self) -> java::util::List {
+	pub fn get_all_classes_ancestors(&self) -> List {
 		return self.get_all_ancestors().stream().filter(|it| it.get_type_declaration().isPresent()).filter(|it| it.get_type_declaration().get().is_class()).collect(&Collectors::toList());
 	}
 
@@ -211,7 +213,7 @@ impl ResolvedReferenceType {
 	// /
 	/// Get the type associated with the type parameter with the given name.
 	/// It returns Optional.empty unless the type declaration declares a type parameter with the given name.
-	pub fn get_generic_parameter_by_name(&self, name: &java::lang::String) -> java::util::Optional {
+	pub fn get_generic_parameter_by_name(&self, name: &String) -> Optional {
 		for tp in self.type_declaration.get_type_parameters() {
 			if tp.get_name().equals(name) {
 				return Optional::of(&self.type_parameters_map().get_value(tp));
@@ -222,13 +224,13 @@ impl ResolvedReferenceType {
 
 	/// Get the values for all type parameters declared on this type.
 	/// The list can be empty for raw types.
-	pub fn type_parameters_values(&self) -> java::util::List {
+	pub fn type_parameters_values(&self) -> List {
 		return if self.typeParametersMap.is_empty() { Collections::emptyList() } else { self.type_declaration.get_type_parameters().stream().map(|tp| self.type_parameters_map.get_value(tp)).collect(&Collectors::toList()) };
 	}
 
 	/// Get the values for all type parameters declared on this type.
 	/// In case of raw types the values correspond to TypeVariables.
-	pub fn get_type_parameters_map(&self) -> java::util::List {
+	pub fn get_type_parameters_map(&self) -> List {
 		let type_parameters_map: List = ArrayList::new();
 		if !self.is_raw_type() {
 			for i in 0..self.type_declaration.get_type_parameters().size() {
@@ -238,7 +240,7 @@ impl ResolvedReferenceType {
 		return type_parameters_map;
 	}
 
-	pub fn type_parameters_map(&self) -> crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap {
+	pub fn type_parameters_map(&self) -> ResolvedTypeParametersMap {
 		return self.type_parameters_map;
 	}
 
@@ -246,13 +248,13 @@ impl ResolvedReferenceType {
 	// / Other methods introduced by ReferenceType
 	// /
 	/// Corresponding TypeDeclaration
-	pub fn get_type_declaration(&self) -> java::util::Optional {
+	pub fn get_type_declaration(&self) -> Optional {
 		return Optional::of(self.type_declaration);
 	}
 
 	/// The type of the field could be different from the one in the corresponding FieldDeclaration because
 	/// type variables would be solved.
-	pub fn get_field_type(&self, name: &java::lang::String) -> java::util::Optional {
+	pub fn get_field_type(&self, name: &String) -> Optional {
 		if !self.type_declaration.has_field(name) {
 			return Optional::empty();
 		}
@@ -267,20 +269,20 @@ impl ResolvedReferenceType {
 	}
 
 	/// Qualified name of the declaration.
-	pub fn get_qualified_name(&self) -> java::lang::String {
+	pub fn get_qualified_name(&self) -> String {
 		return self.type_declaration.get_qualified_name();
 	}
 
 	/// Id of the declaration. It corresponds to the qualified name, unless for local classes.
-	pub fn get_id(&self) -> java::lang::String {
+	pub fn get_id(&self) -> String {
 		return self.type_declaration.get_id();
 	}
 
 	/// Methods declared on this type.
-	pub fn get_declared_methods(&self) -> java::util::Set {}
+	pub fn get_declared_methods(&self) -> Set {}
 
 	/// Fields declared on this type.
-	pub fn get_declared_fields(&self) -> java::util::Set {}
+	pub fn get_declared_fields(&self) -> Set {}
 
 	/*
 	     * A class or interface whose declaration has one or more type parameters is a
@@ -299,7 +301,7 @@ impl ResolvedReferenceType {
 		return false;
 	}
 
-	pub fn type_param_value(&self, type_parameter_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> java::util::Optional {
+	pub fn type_param_value(&self, type_parameter_declaration: &ResolvedTypeParameterDeclaration) -> Optional {
 		if type_parameter_declaration.declared_on_method() {
 			return Err(IllegalArgumentException::new());
 		}
@@ -320,12 +322,12 @@ impl ResolvedReferenceType {
 	}
 
 	/// @return A copy of the current reference type, without type parameters.
-	pub fn to_raw_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {}
+	pub fn to_raw_type(&self) -> ResolvedType {}
 
 	/// Get a list of all the methods available on this type. This list includes methods declared in this type and
 	/// methods inherited. This list includes methods of all sort of visibility. However it does not include methods
 	/// that have been overwritten.
-	pub fn get_all_methods(&self) -> java::util::List {
+	pub fn get_all_methods(&self) -> List {
 		if !self.get_type_declaration().isPresent() {
 			// empty list -- consider IllegalStateException or similar
 			return ArrayList::new();
@@ -339,36 +341,36 @@ impl ResolvedReferenceType {
 
 	/// Fields which are visible to inheritors. They include all inherited fields which are visible to this
 	/// type plus all declared fields which are not private.
-	pub fn get_all_fields_visible_to_inheritors(&self) -> java::util::List {
+	pub fn get_all_fields_visible_to_inheritors(&self) -> List {
 		let res: List = LinkedList::new(&self.get_declared_fields().stream().filter(|f| f.access_specifier() != crate::com::github::javaparser::ast::access_specifier::AccessSpecifier::Private).collect(&Collectors::toList()));
 		self.get_direct_ancestors().forEach(|a| res.addAll(&a.get_all_fields_visible_to_inheritors()));
 		return res;
 	}
 
-	pub fn get_all_methods_visible_to_inheritors(&self) -> java::util::List {
+	pub fn get_all_methods_visible_to_inheritors(&self) -> List {
 		return self.get_all_methods().stream().filter(|m| m.access_specifier() != crate::com::github::javaparser::ast::access_specifier::AccessSpecifier::Private).collect(&Collectors::toList());
 	}
 
 	//
 	// Protected methods
 	//
-	fn create(&self, type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters: &java::util::List) -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {}
+	fn create(&self, type_declaration: &ResolvedReferenceTypeDeclaration, type_parameters: &List) -> ResolvedReferenceType {}
 
-	fn create(&self, type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, type_parameters_map: &crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap) -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+	fn create(&self, type_declaration: &ResolvedReferenceTypeDeclaration, type_parameters_map: &ResolvedTypeParametersMap) -> ResolvedReferenceType {
 		return self.create(type_declaration, &type_declaration.get_type_parameters().stream().map(typeParametersMap::getValue).collect(&Collectors::toList()));
 	}
 
-	fn create(&self, type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {}
+	fn create(&self, type_declaration: &ResolvedReferenceTypeDeclaration) -> ResolvedReferenceType {}
 
 	/*
 	     * Verify if the resolved type is a boxing type of a primitive
 	     */
-	fn is_corresponding_boxing_type(&self, type_name: &java::lang::String) -> bool {
+	fn is_corresponding_boxing_type(&self, type_name: &String) -> bool {
 		let resolved_primitive_type: ResolvedPrimitiveType = ResolvedPrimitiveType::by_name(type_name)? as ResolvedPrimitiveType;
 		return self.get_qualified_name().equals(&resolved_primitive_type.get_box_type_q_name());
 	}
 
-	fn compare_considering_type_parameters(&self, other: &crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType) -> bool {
+	fn compare_considering_type_parameters(&self, other: &ResolvedReferenceType) -> bool {
 		if other.equals(self)? {
 			return true;
 		}
@@ -420,7 +422,7 @@ impl ResolvedReferenceType {
 	//
 	// Private methods
 	//
-	fn compare_considering_variable_type_parameters(&self, reference_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, type_variable: &crate::com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable) -> bool {
+	fn compare_considering_variable_type_parameters(&self, reference_type: &ResolvedType, type_variable: &ResolvedTypeVariable) -> bool {
 		// verify if the ResolvedTypeVariable has only one type variable and the bound is
 		// not a reference type with a bound parameter
 		// for example EnumSet<E> noneOf(Class<E> elementType)
@@ -433,7 +435,7 @@ impl ResolvedReferenceType {
 		return false;
 	}
 
-	fn derive_params(type_declaration: &crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> java::util::List {
+	fn derive_params(type_declaration: &ResolvedReferenceTypeDeclaration) -> List {
 		if type_declaration == null {
 			return Err(IllegalArgumentException::new("TypeDeclaration is not expected to be null"));
 		}
@@ -444,7 +446,7 @@ impl ResolvedReferenceType {
 		return type_parameters.stream().map(ResolvedTypeVariable::new).collect(&Collectors::toList());
 	}
 
-	pub fn derive_type_parameters(&self, type_parameters_map: &crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap) -> crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {}
+	pub fn derive_type_parameters(&self, type_parameters_map: &ResolvedTypeParametersMap) -> ResolvedReferenceType {}
 
 	/// We don't make this _ex_plicit in the data representation because that would affect codegen
 	/// and make everything generate like {@code <T extends Object>} instead of {@code <T>}
@@ -485,14 +487,14 @@ impl ResolvedReferenceType {
 	     * Returns true if the reference type can be unboxed to the specified primitive type
 	     * For example : Integer to int
 	     */
-	pub fn is_unboxable_to(&self, primitive_type: &crate::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType) -> bool {
+	pub fn is_unboxable_to(&self, primitive_type: &ResolvedPrimitiveType) -> bool {
 		return primitive_type.get_box_type_q_name().equals(&self.as_reference_type().describe());
 	}
 
 	/*
 	     * Returns the optional corresponding primitive type
 	     */
-	pub fn to_unboxed_type(&self) -> java::util::Optional {
+	pub fn to_unboxed_type(&self) -> Optional {
 		return Arrays::stream(&ResolvedPrimitiveType::values()).filter(|pt| self.as_reference_type().get_qualified_name().equals(&pt.get_box_type_q_name())).findFirst();
 	}
 
@@ -500,34 +502,34 @@ impl ResolvedReferenceType {
 	// / Erasure
 	// /
 	// The erasure of a parameterized type (§4.5) G<T1,...,Tn> is |G|.
-	pub fn erasure(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn erasure(&self) -> ResolvedType {
 		if !self.type_declaration.is_generic() {
 			return self;
 		}
 		return self.create(self.type_declaration, &self.erasure_of_paramaters(self.type_parameters_map));
 	}
 
-	fn erasure_of_paramaters(&self, type_parameters_map: &crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap) -> java::util::List {
+	fn erasure_of_paramaters(&self, type_parameters_map: &ResolvedTypeParametersMap) -> List {
 		return ArrayList::new();
 	}
 
-	fn is_java_object(&self, rt: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	fn is_java_object(&self, rt: &ResolvedType) -> bool {
 		return rt != null && rt.is_reference_type() && rt.as_reference_type()?.is_java_lang_object();
 	}
 
-	pub fn to_descriptor(&self) -> java::lang::String {
+	pub fn to_descriptor(&self) -> String {
 		return String::format("L%s;", &self.get_qualified_name().replace(".", "/"));
 	}
 }
 
-impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for ResolvedReferenceType {}
+impl ResolvedType for ResolvedReferenceType {}
 
-impl crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parametrized::ResolvedTypeParametrized for ResolvedReferenceType {}
+impl ResolvedTypeParametrized for ResolvedReferenceType {}
 
-impl crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameter_value_provider::ResolvedTypeParameterValueProvider for ResolvedReferenceType {}
+impl ResolvedTypeParameterValueProvider for ResolvedReferenceType {}
 
-static JAVA_LANG_ENUM: java::lang::String = java::lang::class_of::<Enum>().getCanonicalName();
+static JAVA_LANG_ENUM: String = java::lang::class_of::<Enum>().getCanonicalName();
 
-static JAVA_LANG_OBJECT: java::lang::String = java::lang::class_of::<Object>().getCanonicalName();
+static JAVA_LANG_OBJECT: String = java::lang::class_of::<Object>().getCanonicalName();
 
-static JAVA_LANG_RECORD: java::lang::String = "java.lang.Record";
+static JAVA_LANG_RECORD: String = "java.lang.Record";

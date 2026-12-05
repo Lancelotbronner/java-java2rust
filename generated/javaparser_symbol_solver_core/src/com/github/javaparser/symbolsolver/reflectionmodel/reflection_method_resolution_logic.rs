@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::reflectionmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::context::Context;
 use javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
@@ -22,7 +24,7 @@ use java::util::stream::Collectors;
 struct ReflectionMethodResolutionLogic;
 
 impl ReflectionMethodResolutionLogic {
-	fn solve_method(name: &java::lang::String, parameter_types: &java::util::List, static_only: bool, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, scope_type: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, clazz: &java::lang::Class) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_method(name: &String, parameter_types: &List, static_only: bool, type_solver: &TypeSolver, scope_type: &ResolvedReferenceTypeDeclaration, clazz: &Class) -> SymbolReference {
 		let methods: List = ArrayList::new();
 		let static_only_check: Predicate = |m| !static_only || (static_only && Modifier::isStatic(&m.getModifiers()));
 		for method in clazz.getMethods() {
@@ -52,7 +54,7 @@ impl ReflectionMethodResolutionLogic {
 		return MethodResolutionLogic::find_most_applicable(methods, name, parameter_types, type_solver)?;
 	}
 
-	fn solve_method_as_usage(name: &java::lang::String, arguments_types: &mut java::util::List, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameter_values: &mut java::util::List, scope_type: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, clazz: &java::lang::Class) -> java::util::Optional {
+	fn solve_method_as_usage(name: &String, arguments_types: &mut List, type_solver: &TypeSolver, invokation_context: &Context, type_parameter_values: &mut List, scope_type: &ResolvedReferenceTypeDeclaration, clazz: &Class) -> Optional {
 		if type_parameter_values.size() != scope_type.get_type_parameters().size() {
 			// if it is zero we are going to ignore them
 			if !scope_type.get_type_parameters().isEmpty() {
@@ -67,7 +69,7 @@ impl ReflectionMethodResolutionLogic {
 		for method in clazz.getMethods() {
 			if method.getName().equals(name) && !method.isBridge() && !method.isSynthetic() {
 				let method_declaration: ResolvedMethodDeclaration = ReflectionMethodDeclaration::new(method, type_solver);
-				let method_usage: MethodUsage = crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_method_resolution_logic::ReflectionMethodResolutionLogic::replace_params(type_parameter_values, scope_type, method_declaration);
+				let method_usage: MethodUsage = ReflectionMethodResolutionLogic::replace_params(type_parameter_values, scope_type, method_declaration);
 				methods.add(method_usage);
 			}
 		}
@@ -78,7 +80,7 @@ impl ReflectionMethodResolutionLogic {
 				let r#ref: SymbolReference<ResolvedMethodDeclaration> = MethodResolutionLogic::solve_method_in_type(ancestor_type_declaration, name, arguments_types)?;
 				if r#ref.is_solved() {
 					let corresponding_declaration: ResolvedMethodDeclaration = r#ref.get_corresponding_declaration();
-					let method_usage: MethodUsage = crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_method_resolution_logic::ReflectionMethodResolutionLogic::replace_params(type_parameter_values, ancestor_type_declaration, corresponding_declaration);
+					let method_usage: MethodUsage = ReflectionMethodResolutionLogic::replace_params(type_parameter_values, ancestor_type_declaration, corresponding_declaration);
 					methods.add(method_usage);
 				}
 			}
@@ -88,7 +90,7 @@ impl ReflectionMethodResolutionLogic {
 			if optional_object_class.isPresent() {
 				let r#ref: SymbolReference<ResolvedMethodDeclaration> = MethodResolutionLogic::solve_method_in_type(&optional_object_class.get(), name, arguments_types)?;
 				if r#ref.is_solved() {
-					let usage: MethodUsage = crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_method_resolution_logic::ReflectionMethodResolutionLogic::replace_params(type_parameter_values, &optional_object_class.get(), &r#ref.get_corresponding_declaration());
+					let usage: MethodUsage = ReflectionMethodResolutionLogic::replace_params(type_parameter_values, &optional_object_class.get(), &r#ref.get_corresponding_declaration());
 					methods.add(usage);
 				}
 			}
@@ -105,7 +107,7 @@ impl ReflectionMethodResolutionLogic {
 		return MethodResolutionLogic::find_most_applicable_usage(methods, name, arguments_types, type_solver)?;
 	}
 
-	fn replace_params(type_parameter_values: &java::util::List, type_parametrizable: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, method_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	fn replace_params(type_parameter_values: &List, type_parametrizable: &ResolvedReferenceTypeDeclaration, method_declaration: &ResolvedMethodDeclaration) -> MethodUsage {
 		let mut method_usage: MethodUsage = MethodUsage::new(method_declaration);
 		let mut i: i32 = 0;
 		// Only replace if we have enough values provided

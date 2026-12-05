@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::symbolsolver::javassistmodel::*;
 use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
@@ -14,7 +15,7 @@ use java::lang::reflect::Modifier;
 pub struct JavassistFactory;
 
 impl JavassistFactory {
-	fn modifiers_to_access_level(modifiers: i32) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
+	fn modifiers_to_access_level(modifiers: i32) -> AccessSpecifier {
 		if Modifier::isPublic(modifiers) {
 			return javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Public;
 		}

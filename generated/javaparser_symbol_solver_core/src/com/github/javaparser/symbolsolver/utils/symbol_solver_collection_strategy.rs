@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::utils::*;
+use java::lang::*;
 use java::nio::file::FileVisitResult::CONTINUE;
 use java::nio::file::FileVisitResult::SKIP_SUBTREE;
 use javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration;
@@ -10,22 +12,22 @@ use javaparser_core::com::github::javaparser::utils::collection_strategy::Collec
 use javaparser_core::com::github::javaparser::utils::log::Log;
 use javaparser_core::com::github::javaparser::utils::project_root::ProjectRoot;
 use java::io::IOException;
-use java::nio::file;
+use java::nio::file::*;
 use java::nio::file::attribute::BasicFileAttributes;
 
 /// {@link CollectionStrategy} which collects all SourceRoots and initialises the TypeSolver and
 /// returns the SourceRoots configured with the TypeSolver in a ProjectRoot object.
 pub struct SymbolSolverCollectionStrategy {
-	parser_configuration: javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration,
-	type_solver: crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver = CombinedTypeSolver::new(ReflectionTypeSolver::new(false)),
+	parser_configuration: ParserConfiguration,
+	type_solver: CombinedTypeSolver = CombinedTypeSolver::new(ReflectionTypeSolver::new(false)),
 }
 
 impl SymbolSolverCollectionStrategy {
-	pub fn new() -> crate::com::github::javaparser::symbolsolver::utils::symbol_solver_collection_strategy::SymbolSolverCollectionStrategy {
+	pub fn new() -> SymbolSolverCollectionStrategy {
 		SymbolSolverCollectionStrategy::new(ParserConfiguration::new())
 	}
 
-	pub fn new(parser_configuration: &javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::symbolsolver::utils::symbol_solver_collection_strategy::SymbolSolverCollectionStrategy {
+	pub fn new(parser_configuration: &ParserConfiguration) -> SymbolSolverCollectionStrategy {
 		let mut self_ = SymbolSolverCollectionStrategy {
 			parser_configuration: null,
 			..
@@ -39,11 +41,11 @@ impl SymbolSolverCollectionStrategy {
 		self_
 	}
 
-	pub fn get_parser_configuration(&self) -> javaparser_core::com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn get_parser_configuration(&self) -> ParserConfiguration {
 		return self.parser_configuration;
 	}
 
-	pub fn collect(&self, path: &java::nio::file::Path) -> javaparser_core::com::github::javaparser::utils::project_root::ProjectRoot {
+	pub fn collect(&self, path: &Path) -> ProjectRoot {
 		let project_root: ProjectRoot = ProjectRoot::new(path, self.parser_configuration);
 		let r0 = 'try0: {
 			Files::walkFileTree(path, Anon::new());
@@ -60,12 +62,12 @@ impl SymbolSolverCollectionStrategy {
 	}
 }
 
-impl crate::com::github::javaparser::utils::collection_strategy::CollectionStrategy for SymbolSolverCollectionStrategy {}
+impl CollectionStrategy for SymbolSolverCollectionStrategy {}
 
 struct Anon;
 
 impl Anon {
-	pub fn visit_file(&self, file: &java::nio::file::Path, attrs: &java::nio::file::attribute::BasicFileAttributes) -> java::nio::file::FileVisitResult {
+	pub fn visit_file(&self, file: &Path, attrs: &BasicFileAttributes) -> FileVisitResult {
 		if java_matcher.matches(file) {
 			let parent: String = file.getParent().toString();
 			// source directory is logging-log4j1\src\main\java)
@@ -87,7 +89,7 @@ impl Anon {
 		return Continue
 	}
 
-	pub fn pre_visit_directory(&self, dir: &java::nio::file::Path, attrs: &java::nio::file::attribute::BasicFileAttributes) -> java::nio::file::FileVisitResult {
+	pub fn pre_visit_directory(&self, dir: &Path, attrs: &BasicFileAttributes) -> FileVisitResult {
 		if Files::isHidden(dir) {
 			Log::info("Skipping sub-tree %s", || dir.toString());
 			return SkipSubtree
@@ -95,7 +97,7 @@ impl Anon {
 		return Continue
 	}
 
-	pub fn post_visit_directory(&self, dir: &java::nio::file::Path, e: &java::io::IOException) -> java::nio::file::FileVisitResult {
+	pub fn post_visit_directory(&self, dir: &Path, e: &IOException) -> FileVisitResult {
 		if current_root != null && Files::isSameFile(dir, current_root) {
 			Log::info("Adding source root %s", || dir.toString());
 			project_root.add_source_root(dir);

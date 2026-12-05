@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::io::IOException;
 use java::nio::charset::Charset;
 use java::nio::file::Files;
@@ -9,7 +11,7 @@ use java::util::Arrays;
 pub struct RuntimeEnvironment;
 
 impl RuntimeEnvironment {
-	fn file_exists(path: &java::lang::String) -> bool {
+	fn file_exists(path: &String) -> bool {
 		return Files::exists(&Paths::get(path));
 	}
 
@@ -41,8 +43,8 @@ impl RuntimeEnvironment {
 	/// </ol>
 	/// @return whether we are running in a container like Docker or Podman. Never null.
 	/// @see <a href="https://github.com/systemd/systemd/blob/0747e3b60eb4496ee122066c844210ce818d76d9/src/basic/virt.c#L692">SystemD virt.c</a>
-	pub fn in_container() -> java::lang::Boolean {
-		return crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::in_container(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
+	pub fn in_container() -> Boolean {
+		return RuntimeEnvironment::in_container(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
 	/// Tests whether we are running in a container like Docker or Podman.
@@ -73,19 +75,19 @@ impl RuntimeEnvironment {
 	/// </ol>
 	/// @return Whether we are running in a container like Docker or Podman.
 	/// @see <a href="https://github.com/systemd/systemd/blob/0747e3b60eb4496ee122066c844210ce818d76d9/src/basic/virt.c#L692">SystemD virt.c</a>
-	fn in_container(dir_prefix: &java::lang::String) -> bool {
-		/* final */ let value: String = crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::read_file(dir_prefix + "/proc/1/environ", "container");
+	fn in_container(dir_prefix: &String) -> bool {
+		/* final */ let value: String = RuntimeEnvironment::read_file(dir_prefix + "/proc/1/environ", "container");
 		if value != null {
 			return !value.isEmpty();
 		}
-		return crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::file_exists(dir_prefix + "/.dockerenv") || crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment::file_exists(dir_prefix + "/run/.containerenv");
+		return RuntimeEnvironment::file_exists(dir_prefix + "/.dockerenv") || RuntimeEnvironment::file_exists(dir_prefix + "/run/.containerenv");
 	}
 
 	/// Tests whether the {@code /proc/N/environ} file at the given path string contains a specific line prefix.
 	/// @param envVarFile The path to a /proc/N/environ file.
 	/// @param key        The env var key to find.
 	/// @return value The env var value or null.
-	fn read_file(env_var_file: &java::lang::String, key: &java::lang::String) -> java::lang::String {
+	fn read_file(env_var_file: &String, key: &String) -> String {
 		let r0 = 'try0: {
 			/* final */ let bytes: [i8; _] = Files::readAllBytes(&Paths::get(env_var_file));
 			/* final */ let content: String = String::new(bytes, &Charset::defaultCharset());
@@ -110,7 +112,7 @@ impl RuntimeEnvironment {
 		}
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::runtime_environment::RuntimeEnvironment {
+	pub fn new() -> RuntimeEnvironment {
 	// empty
 		RuntimeEnvironment
 	}

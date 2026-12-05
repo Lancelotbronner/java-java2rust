@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
 use java::util::List;
 use java::util::ListIterator;
 
@@ -14,16 +15,16 @@ use java::util::ListIterator;
 /// @param <T> the type of elements in the list
 /// @since 3.28.0
 pub struct IndexTrackingIterator<T> {
-	delegate: java::util::ListIterator,
+	delegate: ListIterator,
 	current_index: i32,
 }
 
 impl<T> IndexTrackingIterator {
-	pub fn new(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::index_tracking_iterator::IndexTrackingIterator {
+	pub fn new(elements: &List) -> IndexTrackingIterator {
 		IndexTrackingIterator::new(elements, 0)
 	}
 
-	pub fn new(elements: &java::util::List, from_index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::index_tracking_iterator::IndexTrackingIterator {
+	pub fn new(elements: &List, from_index: i32) -> IndexTrackingIterator {
 		let mut self_ = IndexTrackingIterator {
 			delegate: null,
 			current_index: 0,
@@ -101,6 +102,6 @@ impl<T> IndexTrackingIterator {
 	}
 }
 
-impl<T> java::util::ListIterator for IndexTrackingIterator<T> {}
+impl<T> ListIterator for IndexTrackingIterator<T> {}
 
 impl<T> java::util::Iterator for IndexTrackingIterator<T> {}

@@ -1,7 +1,9 @@
+use crate::com::github::javaparser::symbolsolver::resolution::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
 use javaparser_core::com::github::javaparser::ast::r#type::r#type::Type;
-use javaparser_core::com::github::javaparser::resolution;
+use javaparser_core::com::github::javaparser::resolution::*;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration;
@@ -24,11 +26,11 @@ use java::util::Optional;
 
 /// @author Federico Tomassetti
 pub struct SymbolSolver {
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	type_solver: TypeSolver,
 }
 
 impl SymbolSolver {
-	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::resolution::symbol_solver::SymbolSolver {
+	pub fn new(type_solver: &TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> SymbolSolver {
 		let mut self_ = SymbolSolver {
 			type_solver: null,
 		};
@@ -40,32 +42,32 @@ impl SymbolSolver {
 		self_
 	}
 
-	pub fn solve_symbol(&self, name: &java::lang::String, context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve_symbol(&self, name: &String, context: &Context) -> SymbolReference {
 		return context.solve_symbol(name);
 	}
 
-	pub fn solve_symbol(&self, name: &java::lang::String, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve_symbol(&self, name: &String, node: &Node) -> SymbolReference {
 		return self.solve_symbol(name, &JavaParserFactory::get_context(node, self.type_solver)?);
 	}
 
-	pub fn solve_symbol_as_value(&self, name: &java::lang::String, context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> java::util::Optional {
+	pub fn solve_symbol_as_value(&self, name: &String, context: &Context) -> Optional {
 		return context.solve_symbol_as_value(name);
 	}
 
-	pub fn solve_symbol_as_value(&self, name: &java::lang::String, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::util::Optional {
+	pub fn solve_symbol_as_value(&self, name: &String, node: &Node) -> Optional {
 		let context: Context = JavaParserFactory::get_context(node, self.type_solver)?;
 		return self.solve_symbol_as_value(name, context);
 	}
 
-	pub fn solve_type(&self, name: &java::lang::String, context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve_type(&self, name: &String, context: &Context) -> SymbolReference {
 		return context.solve_type(name);
 	}
 
-	pub fn solve_type(&self, name: &java::lang::String, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve_type(&self, name: &String, node: &Node) -> SymbolReference {
 		return self.solve_type(name, &JavaParserFactory::get_context(node, self.type_solver)?);
 	}
 
-	pub fn solve_method(&self, method_name: &java::lang::String, arguments_types: &java::util::List, context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn solve_method(&self, method_name: &String, arguments_types: &List, context: &Context) -> MethodUsage {
 		let decl: SymbolReference<ResolvedMethodDeclaration> = context.solve_method(method_name, arguments_types, false);
 		if !decl.is_solved() {
 			return Err(UnsolvedSymbolException::new(&context.toString(), method_name));
@@ -73,11 +75,11 @@ impl SymbolSolver {
 		return MethodUsage::new(&decl.get_corresponding_declaration());
 	}
 
-	pub fn solve_method(&self, method_name: &java::lang::String, arguments_types: &java::util::List, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn solve_method(&self, method_name: &String, arguments_types: &List, node: &Node) -> MethodUsage {
 		return self.solve_method(method_name, arguments_types, &JavaParserFactory::get_context(node, self.type_solver)?)?;
 	}
 
-	pub fn solve_type(&self, r#type: &javaparser_core::com::github::javaparser::ast::r#type::r#type::Type) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration {
+	pub fn solve_type(&self, r#type: &Type) -> ResolvedTypeDeclaration {
 		if java::lang::instance_of::<ClassOrInterfaceType>(r#type) {
 			// FIXME should call typesolver here!
 			let name: String = (r#type as ClassOrInterfaceType).get_name_with_scope();
@@ -90,7 +92,7 @@ impl SymbolSolver {
 		return Err(UnsupportedOperationException::new(&r#type.getClass().getCanonicalName()));
 	}
 
-	pub fn solve_type_usage(&self, name: &java::lang::String, context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn solve_type_usage(&self, name: &String, context: &Context) -> ResolvedType {
 		let generic_type: Optional = context.solve_generic_type(name);
 		if generic_type.isPresent() {
 			return generic_type.get();
@@ -103,7 +105,7 @@ impl SymbolSolver {
 	/// containers.
 	/// <p>
 	/// It should contain its own private fields but not inherited private fields.
-	pub fn solve_symbol_in_type(&self, type_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve_symbol_in_type(&self, type_declaration: &ResolvedTypeDeclaration, name: &String) -> SymbolReference {
 		if java::lang::instance_of::<SymbolResolutionCapability>(type_declaration) {
 			return (type_declaration as SymbolResolutionCapability).solve_symbol(name, self.type_solver);
 		}
@@ -113,7 +115,7 @@ impl SymbolSolver {
 	/// Try to solve a symbol just in the declaration, it does not delegate to the container.
 	/// @deprecated Similarly to solveType this should eventually disappear as the symbol resolution logic should be more general
 	/// and do not be specific to JavaParser classes like in this case.
-	pub fn solve_type_in_type(&self, type_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve_type_in_type(&self, type_declaration: &ResolvedTypeDeclaration, name: &String) -> SymbolReference {
 		if java::lang::instance_of::<JavaParserClassDeclaration>(type_declaration) {
 			return (type_declaration as JavaParserClassDeclaration).solve_type(name)?;
 		}
@@ -126,7 +128,7 @@ impl SymbolSolver {
 	/// Convert a {@link Class} into the corresponding {@link ResolvedType}.
 	/// @param clazz The class to be converted.
 	/// @return The class resolved.
-	pub fn class_to_resolved_type(&self, clazz: &java::lang::Class) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn class_to_resolved_type(&self, clazz: &Class) -> ResolvedType {
 		if clazz.isPrimitive() {
 			return ResolvedPrimitiveType::by_name(&clazz.getName())?;
 		}
@@ -144,4 +146,4 @@ impl SymbolSolver {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::solver::Solver for SymbolSolver {}
+impl Solver for SymbolSolver {}

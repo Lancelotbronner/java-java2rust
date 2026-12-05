@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::utils::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f;
 use java::util::Objects;
 
@@ -10,7 +12,7 @@ pub struct Pair<A, B> {
 }
 
 impl<A, B> Pair {
-	pub fn new(a: A, b: B) -> crate::com::github::javaparser::utils::pair::Pair {
+	pub fn new(a: A, b: B) -> Pair {
 		let mut self_ = Pair {
 			a: null,
 			b: null,
@@ -21,7 +23,7 @@ impl<A, B> Pair {
 		self_
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -43,7 +45,7 @@ impl<A, B> Pair {
 		return 31 * result + (if self.b != null { self.b.hashCode() } else { 0 });
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
-		return crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("<%s, %s>", self.a, self.b);
+	pub fn to_string(&self) -> String {
+		return CodeGenerationUtils::f("<%s, %s>", self.a, self.b);
 	}
 }

@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::concurrent::*;
+use java::lang::*;
 use java::util::concurrent::CancellationException;
 use java::util::concurrent::ConcurrentHashMap;
 use java::util::concurrent::ConcurrentMap;
@@ -22,17 +24,17 @@ use crate::org::apache::commons::lang3::exception::exception_utils::ExceptionUti
 /// @param <O> the type of the output of the calculation
 /// @since 3.6
 pub struct Memoizer<I, O> {
-	cache: java::util::concurrent::ConcurrentMap = ConcurrentHashMap::new(),
-	mapping_function: java::util::function::Function,
+	cache: ConcurrentMap = ConcurrentHashMap::new(),
+	mapping_function: Function,
 	recalculate: bool,
 }
 
 impl<I, O> Memoizer {
-	pub fn new(computable: &crate::org::apache::commons::lang3::concurrent::computable::Computable) -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
+	pub fn new(computable: &Computable) -> Memoizer {
 		Memoizer::new(computable, false)
 	}
 
-	pub fn new(computable: &crate::org::apache::commons::lang3::concurrent::computable::Computable, recalculate: bool) /* thrown(java.lang.InterruptedException) */ -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
+	pub fn new(computable: &Computable, recalculate: bool) /* thrown(java.lang.InterruptedException) */ -> Memoizer {
 		let mut self_ = Memoizer {
 			mapping_function: null,
 			recalculate: false,
@@ -44,11 +46,11 @@ impl<I, O> Memoizer {
 		self_
 	}
 
-	pub fn new(function: &java::util::function::Function) -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
+	pub fn new(function: &Function) -> Memoizer {
 		Memoizer::new(function, false)
 	}
 
-	pub fn new(function: &java::util::function::Function, recalculate: bool) -> crate::org::apache::commons::lang3::concurrent::memoizer::Memoizer {
+	pub fn new(function: &Function, recalculate: bool) -> Memoizer {
 		let mut self_ = Memoizer {
 			mapping_function: null,
 			recalculate: false,
@@ -98,9 +100,9 @@ impl<I, O> Memoizer {
 	/// IllegalStateException.
 	/// @param throwable the throwable to laundered
 	/// @return a RuntimeException, Error or an IllegalStateException
-	fn launder_exception(&self, throwable: &java::lang::Throwable) -> java::lang::RuntimeException {
+	fn launder_exception(&self, throwable: &Throwable) -> RuntimeException {
 		return Err(IllegalStateException::new("Unchecked exception", &ExceptionUtils::throw_unchecked(throwable)?));
 	}
 }
 
-impl<I, O> crate::org::apache::commons::lang3::concurrent::computable::Computable for Memoizer<I, O> {}
+impl<I, O> Computable for Memoizer<I, O> {}

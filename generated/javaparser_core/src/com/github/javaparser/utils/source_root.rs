@@ -1,6 +1,8 @@
+use crate::com::github::javaparser::utils::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::*;
 use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
-use java::nio::file::FileVisitResult;
+use java::nio::file::FileVisitResult::*;
 use crate::com::github::javaparser::java_parser::JavaParser;
 use crate::com::github::javaparser::parse_problem_exception::ParseProblemException;
 use crate::com::github::javaparser::parse_result::ParseResult;
@@ -33,20 +35,20 @@ use java::util::stream::Collectors;
 /// <li>methods ending in "...Parallelized" will speed up parsing by using multiple threads.</li>
 /// </ul>
 pub struct SourceRoot {
-	root: java::nio::file::Path,
-	cache: java::util::Map = ConcurrentHashMap::new(),
-	parser_configuration: crate::com::github::javaparser::parser_configuration::ParserConfiguration = ParserConfiguration::new(),
-	printer: java::util::function::Function = DefaultPrettyPrinter::new()::print,
+	root: Path,
+	cache: Map = ConcurrentHashMap::new(),
+	parser_configuration: ParserConfiguration = ParserConfiguration::new(),
+	printer: Function = DefaultPrettyPrinter::new()::print,
 }
 
 impl SourceRoot {
-	pub fn new(root: &java::nio::file::Path) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+	pub fn new(root: &Path) /* thrown(java.lang.AssertionError | java.lang.IllegalArgumentException) */ -> SourceRoot {
 		let mut self_ = SourceRoot {
 			root: null,
 			..
 		};
 
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(root)?;
+		Utils::assert_not_null(root)?;
 		if !Files::isDirectory(root) {
 			return Err(IllegalArgumentException::new("Only directories are allowed as root path: " + root));
 		}
@@ -55,7 +57,7 @@ impl SourceRoot {
 		self_
 	}
 
-	pub fn new(root: &java::nio::file::Path, parser_configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+	pub fn new(root: &Path, parser_configuration: &ParserConfiguration) -> SourceRoot {
 		let mut self_ = SourceRoot::new(root);
 
 		self_.set_parser_configuration(parser_configuration);
@@ -67,10 +69,10 @@ impl SourceRoot {
 	/// don't need saveAll(), or you don't ask SourceRoot to parse files multiple times (where the cache is useful) you
 	/// might want to use the parse method with a callback.
 	/// @param startPackage files in this package and deeper are parsed. Pass "" to parse all files.
-	pub fn try_to_parse(&self, start_package: &java::lang::String, filename: &java::lang::String, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::parse_result::ParseResult {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(start_package)?;
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(filename)?;
-		/* final */ let relative_path: Path = crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::file_in_package_relative_path(start_package, filename);
+	pub fn try_to_parse(&self, start_package: &String, filename: &String, configuration: &ParserConfiguration) -> ParseResult {
+		Utils::assert_not_null(start_package)?;
+		Utils::assert_not_null(filename)?;
+		/* final */ let relative_path: Path = CodeGenerationUtils::file_in_package_relative_path(start_package, filename);
 		if self.cache.containsKey(relative_path) {
 			Log::trace("Retrieving cached %s", || relative_path);
 			return self.cache.get(relative_path);
@@ -87,7 +89,7 @@ impl SourceRoot {
 	/// don't need saveAll(), or you don't ask SourceRoot to parse files multiple times (where the cache is useful) you
 	/// might want to use the parse method with a callback.
 	/// @param startPackage files in this package and deeper are parsed. Pass "" to parse all files.
-	pub fn try_to_parse(&self, start_package: &java::lang::String, filename: &java::lang::String) -> crate::com::github::javaparser::parse_result::ParseResult {
+	pub fn try_to_parse(&self, start_package: &String, filename: &String) -> ParseResult {
 		return self.try_to_parse(start_package, filename, self.parser_configuration)?;
 	}
 
@@ -96,15 +98,15 @@ impl SourceRoot {
 	/// grows with every file parsed, so if you don't need saveAll(), or you don't ask SourceRoot to parse files multiple
 	/// times (where the cache is useful) you might want to use the parse method with a callback.
 	/// @param startPackage files in this package and deeper are parsed. Pass "" to parse all files.
-	pub fn try_to_parse(&self, start_package: &java::lang::String) -> java::util::List {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(start_package)?;
+	pub fn try_to_parse(&self, start_package: &String) -> List {
+		Utils::assert_not_null(start_package)?;
 		self.log_package(start_package);
-		/* final */ let path: Path = crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::package_absolute_path(self.root, start_package);
+		/* final */ let path: Path = CodeGenerationUtils::package_absolute_path(self.root, start_package);
 		Files::walkFileTree(path, Anon::new());
 		return self.get_cache();
 	}
 
-	fn is_sensible_directory_to_enter(&self, dir: &java::nio::file::Path) -> bool {
+	fn is_sensible_directory_to_enter(&self, dir: &Path) -> bool {
 		/* final */ let dir_to_enter: String = dir.getFileName().toString();
 		// Don't enter directories that cannot be packages.
 		/* final */ let directory_is_a_valid_java_identifier: bool = crate::com::github::javaparser::utils::source_root::JAVA_IDENTIFIER.matcher(dir_to_enter).matches();
@@ -120,7 +122,7 @@ impl SourceRoot {
 	/// source root. It keeps track of all parsed files so you can write them out with a single saveAll() call. Note that
 	/// the cache grows with every file parsed, so if you don't need saveAll(), or you don't ask SourceRoot to parse
 	/// files multiple times (where the cache is useful) you might want to use the parse method with a callback.
-	pub fn try_to_parse(&self) -> java::util::List {
+	pub fn try_to_parse(&self) -> List {
 		return self.try_to_parse("")?;
 	}
 
@@ -133,10 +135,10 @@ impl SourceRoot {
 	/// so if you don't need saveAll(), or you don't ask SourceRoot to parse files multiple times (where the cache is
 	/// useful) you might want to use the parse method with a callback.
 	/// @param startPackage files in this package and deeper are parsed. Pass "" to parse all files.
-	pub fn try_to_parse_parallelized(&self, start_package: &java::lang::String) -> java::util::List {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(start_package)?;
+	pub fn try_to_parse_parallelized(&self, start_package: &String) -> List {
+		Utils::assert_not_null(start_package)?;
 		self.log_package(start_package);
-		/* final */ let path: Path = crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::package_absolute_path(self.root, start_package);
+		/* final */ let path: Path = CodeGenerationUtils::package_absolute_path(self.root, start_package);
 		let parse: ParallelParse = ParallelParse::new(path, |file, attrs| {
 			if !attrs.is_directory() && file.to_string().ends_with(".java") {
 				let relative: Path = self.root.relativize(&file.get_parent());
@@ -169,7 +171,7 @@ impl SourceRoot {
 	/// all parsed files so you can write them out with a single saveAll() call. Note that the cache grows with every
 	/// file parsed, so if you don't need saveAll(), or you don't ask SourceRoot to parse files multiple times (where the
 	/// cache is useful) you might want to use the parse method with a callback.
-	pub fn try_to_parse_parallelized(&self) -> java::util::List {
+	pub fn try_to_parse_parallelized(&self) -> List {
 		return self.try_to_parse_parallelized("")?;
 	}
 
@@ -179,9 +181,9 @@ impl SourceRoot {
 	/// want to use the parse method with a callback.
 	/// @param startPackage files in this package and deeper are parsed. Pass "" to parse all files.
 	/// @throws ParseProblemException when something went wrong.
-	pub fn parse(&self, start_package: &java::lang::String, filename: &java::lang::String) -> crate::com::github::javaparser::ast::compilation_unit::CompilationUnit {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(start_package)?;
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(filename)?;
+	pub fn parse(&self, start_package: &String, filename: &String) -> CompilationUnit {
+		Utils::assert_not_null(start_package)?;
+		Utils::assert_not_null(filename)?;
 		let r0 = 'try0: {
 			/* final */ let result: ParseResult<CompilationUnit> = match self.try_to_parse(start_package, filename) {
 				Err(e) => break 'try0 Err(e),
@@ -202,7 +204,7 @@ impl SourceRoot {
 		}
 	}
 
-	fn callback(&self, absolute_path: &java::nio::file::Path, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration, callback: &crate::com::github::javaparser::utils::source_root::Callback) -> java::nio::file::FileVisitResult {
+	fn callback(&self, absolute_path: &Path, configuration: &ParserConfiguration, callback: &Callback) -> FileVisitResult {
 		let local_path: Path = self.root.relativize(absolute_path);
 		Log::trace("Parsing %s", || local_path);
 		let result: ParseResult<CompilationUnit> = JavaParser::new(configuration).parse(absolute_path)?;
@@ -220,18 +222,18 @@ impl SourceRoot {
 	/// callback. In comparison to the other parse methods, this is much more memory efficient, but saveAll() won't work.
 	/// @param startPackage The package containing the file
 	/// @param filename The name of the file
-	pub fn parse(&self, start_package: &java::lang::String, filename: &java::lang::String, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration, callback: &crate::com::github::javaparser::utils::source_root::Callback) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(start_package)?;
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(filename)?;
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(configuration)?;
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(callback)?;
-		self.callback(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::file_in_package_absolute_path(self.root, start_package, filename), configuration, callback)?;
+	pub fn parse(&self, start_package: &String, filename: &String, configuration: &ParserConfiguration, callback: &Callback) -> SourceRoot {
+		Utils::assert_not_null(start_package)?;
+		Utils::assert_not_null(filename)?;
+		Utils::assert_not_null(configuration)?;
+		Utils::assert_not_null(callback)?;
+		self.callback(&CodeGenerationUtils::file_in_package_absolute_path(self.root, start_package, filename), configuration, callback)?;
 		return self;
 	}
 
 	/// Parses the provided .java file and passes it to the callback. In comparison to the other parse methods, this
 	/// makes is much more memory efficient., but saveAll() won't work.
-	pub fn parse(&self, start_package: &java::lang::String, filename: &java::lang::String, callback: &crate::com::github::javaparser::utils::source_root::Callback) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+	pub fn parse(&self, start_package: &String, filename: &String, callback: &Callback) -> SourceRoot {
 		self.parse(start_package, filename, self.parser_configuration, callback)?;
 		return self;
 	}
@@ -239,24 +241,24 @@ impl SourceRoot {
 	/// Tries to parse all .java files in a package recursively and passes them one by one to the callback. In comparison
 	/// to the other parse methods, this is much more memory efficient, but saveAll() won't work.
 	/// @param startPackage files in this package and deeper are parsed. Pass "" to parse all files.
-	pub fn parse(&self, start_package: &java::lang::String, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration, callback: &crate::com::github::javaparser::utils::source_root::Callback) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(start_package)?;
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(configuration)?;
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(callback)?;
+	pub fn parse(&self, start_package: &String, configuration: &ParserConfiguration, callback: &Callback) -> SourceRoot {
+		Utils::assert_not_null(start_package)?;
+		Utils::assert_not_null(configuration)?;
+		Utils::assert_not_null(callback)?;
 		self.log_package(start_package);
-		/* final */ let path: Path = crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::package_absolute_path(self.root, start_package);
+		/* final */ let path: Path = CodeGenerationUtils::package_absolute_path(self.root, start_package);
 		if Files::exists(path) {
 			Files::walkFileTree(path, Anon_2::new());
 		}
 		return self;
 	}
 
-	pub fn parse(&self, start_package: &java::lang::String, callback: &crate::com::github::javaparser::utils::source_root::Callback) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+	pub fn parse(&self, start_package: &String, callback: &Callback) -> SourceRoot {
 		self.parse(start_package, self.parser_configuration, callback)?;
 		return self;
 	}
 
-	fn log_package(&self, start_package: &java::lang::String) {
+	fn log_package(&self, start_package: &String) {
 		if start_package.isEmpty() {
 			return;
 		}
@@ -270,12 +272,12 @@ impl SourceRoot {
 	/// ParserConfiguration}. In comparison to the other parse methods, this is much more memory efficient, but saveAll()
 	/// won't work.
 	/// @param startPackage files in this package and deeper are parsed. Pass "" to parse all files.
-	pub fn parse_parallelized(&self, start_package: &java::lang::String, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration, callback: &crate::com::github::javaparser::utils::source_root::Callback) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(start_package)?;
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(configuration)?;
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(callback)?;
+	pub fn parse_parallelized(&self, start_package: &String, configuration: &ParserConfiguration, callback: &Callback) -> SourceRoot {
+		Utils::assert_not_null(start_package)?;
+		Utils::assert_not_null(configuration)?;
+		Utils::assert_not_null(callback)?;
 		self.log_package(start_package);
-		/* final */ let path: Path = crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::package_absolute_path(self.root, start_package);
+		/* final */ let path: Path = CodeGenerationUtils::package_absolute_path(self.root, start_package);
 		if Files::exists(path) {
 			let parse: ParallelParse = ParallelParse::new(path, |absolute_path, attrs| {
 				if !attrs.is_directory() && absolute_path.to_string().ends_with(".java") {
@@ -313,7 +315,7 @@ impl SourceRoot {
 	/// that</b> to ensure thread safety, a new parser instance is created for every file. In comparison to the other
 	/// parse methods, this is much more memory efficient, but saveAll() won't work.
 	/// @param startPackage files in this package and deeper are parsed. Pass "" to parse all files.
-	pub fn parse_parallelized(&self, start_package: &java::lang::String, callback: &crate::com::github::javaparser::utils::source_root::Callback) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+	pub fn parse_parallelized(&self, start_package: &String, callback: &Callback) -> SourceRoot {
 		return self.parse_parallelized(start_package, self.parserConfiguration, callback)?;
 	}
 
@@ -322,18 +324,18 @@ impl SourceRoot {
 	/// directory. <b>Note that</b> the provided {@link Callback} code must be made thread-safe. <b>Note that</b> to
 	/// ensure thread safety, a new parser instance is created for every file. In comparison to the other parse methods,
 	/// this is much more memory efficient, but saveAll() won't work.
-	pub fn parse_parallelized(&self, callback: &crate::com::github::javaparser::utils::source_root::Callback) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+	pub fn parse_parallelized(&self, callback: &Callback) -> SourceRoot {
 		return self.parse_parallelized("", self.parserConfiguration, callback)?;
 	}
 
 	/// Add a newly created Java file to the cache of this source root. It will be saved when saveAll is called.
 	/// @param startPackage files in this package and deeper are parsed. Pass "" to parse all files.
-	pub fn add(&self, start_package: &java::lang::String, filename: &java::lang::String, compilation_unit: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(start_package)?;
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(filename)?;
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(compilation_unit)?;
+	pub fn add(&self, start_package: &String, filename: &String, compilation_unit: &CompilationUnit) -> SourceRoot {
+		Utils::assert_not_null(start_package)?;
+		Utils::assert_not_null(filename)?;
+		Utils::assert_not_null(compilation_unit)?;
 		Log::trace("Adding new file %s.%s", || start_package, || filename);
-		/* final */ let path: Path = crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::file_in_package_relative_path(start_package, filename);
+		/* final */ let path: Path = CodeGenerationUtils::file_in_package_relative_path(start_package, filename);
 		/* final */ let parse_result: ParseResult<CompilationUnit> = ParseResult::new(compilation_unit, ArrayList::new(), null);
 		self.cache.put(path, parse_result);
 		return self;
@@ -341,8 +343,8 @@ impl SourceRoot {
 
 	/// Add a newly created Java file to the cache of this source root. It will be saved when saveAll is called. It needs
 	/// to have its path set.
-	pub fn add(&self, compilation_unit: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(compilation_unit)?;
+	pub fn add(&self, compilation_unit: &CompilationUnit) -> SourceRoot {
+		Utils::assert_not_null(compilation_unit)?;
 		if compilation_unit.get_storage().isPresent() {
 			/* final */ let path: Path = compilation_unit.get_storage().get().get_path();
 			Log::trace("Adding new file %s", || path);
@@ -357,7 +359,7 @@ impl SourceRoot {
 	/// Save the given compilation unit to the given path.
 	/// @param cu the compilation unit
 	/// @param path the path of the java file
-	fn save(&self, cu: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, path: &java::nio::file::Path) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+	fn save(&self, cu: &CompilationUnit, path: &Path) -> SourceRoot {
 		return self.save(cu, path, &self.parser_configuration.get_character_encoding());
 	}
 
@@ -365,9 +367,9 @@ impl SourceRoot {
 	/// @param cu the compilation unit
 	/// @param path the path of the java file
 	/// @param encoding  the encoding to use while saving the file
-	fn save(&self, cu: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, path: &java::nio::file::Path, encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(cu)?;
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(path)?;
+	fn save(&self, cu: &CompilationUnit, path: &Path, encoding: &Charset) -> SourceRoot {
+		Utils::assert_not_null(cu)?;
+		Utils::assert_not_null(path)?;
 		cu.set_storage(path, encoding);
 		cu.get_storage().get().save(self.printer)?;
 		return self;
@@ -381,8 +383,8 @@ impl SourceRoot {
 	/// @param encoding the character encoding used when writing files
 	/// @return this SourceRoot instance
 	/// @throws NullPointerException if root is null
-	pub fn save_all(&self, root: &java::nio::file::Path, encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(root)?;
+	pub fn save_all(&self, root: &Path, encoding: &Charset) -> SourceRoot {
+		Utils::assert_not_null(root)?;
 		Log::info("Saving all files (%s) to %s", cache::size, || root);
 		for e in self.cache.entrySet() {
 			/* final */ let target: Path = self.resolve_path(root, &e.getKey())?;
@@ -402,7 +404,7 @@ impl SourceRoot {
 	/// @param cachedPath the original cached path (relative or absolute)
 	/// @return the resolved and normalized target path
 	/// @throws NullPointerException if either argument is null
-	fn resolve_path(&self, new_root: &java::nio::file::Path, cached_path: &java::nio::file::Path) -> java::nio::file::Path {
+	fn resolve_path(&self, new_root: &Path, cached_path: &Path) -> Path {
 		if new_root == null || cached_path == null {
 			return Err(NullPointerException::new("newRoot/cachedPath must not be null"));
 		}
@@ -411,72 +413,72 @@ impl SourceRoot {
 
 	/// Save all previously parsed files back to a new path.
 	/// @param root the root of the java packages
-	pub fn save_all(&self, root: &java::nio::file::Path) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+	pub fn save_all(&self, root: &Path) -> SourceRoot {
 		return self.save_all(root, &self.parser_configuration.get_character_encoding())?;
 	}
 
 	/// Save all previously parsed files back to where they were found.
-	pub fn save_all(&self) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+	pub fn save_all(&self) -> SourceRoot {
 		return self.save_all(self.root);
 	}
 
 	/// Save all previously parsed files back to where they were found, with the given encoding.
 	/// @param encoding the encoding to use.
-	pub fn save_all(&self, encoding: &java::nio::charset::Charset) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
+	pub fn save_all(&self, encoding: &Charset) -> SourceRoot {
 		return self.save_all(self.root, encoding)?;
 	}
 
 	/// The Java files that have been parsed by this source root object, or have been added manually.
-	pub fn get_cache(&self) -> java::util::List {
+	pub fn get_cache(&self) -> List {
 		return ArrayList::new(&self.cache.values());
 	}
 
 	/// The CompilationUnits of the Java files that have been parsed succesfully by this source root object, or have been
 	/// added manually.
-	pub fn get_compilation_units(&self) -> java::util::List {
+	pub fn get_compilation_units(&self) -> List {
 		return self.cache.values().stream().filter(ParseResult::isSuccessful).map(|p| p.get_result().get()).collect(&Collectors::toList());
 	}
 
 	/// The path that was passed in the constructor.
-	pub fn get_root(&self) -> java::nio::file::Path {
+	pub fn get_root(&self) -> Path {
 		return self.root;
 	}
 
-	pub fn get_parser_configuration(&self) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn get_parser_configuration(&self) -> ParserConfiguration {
 		return self.parser_configuration;
 	}
 
 	/// Set the parser configuration that is used for parsing when no configuration is passed to a method.
-	pub fn set_parser_configuration(&mut self, parser_configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(parser_configuration)?;
+	pub fn set_parser_configuration(&mut self, parser_configuration: &ParserConfiguration) -> SourceRoot {
+		Utils::assert_not_null(parser_configuration)?;
 		self.parserConfiguration = parser_configuration;
 		return self;
 	}
 
 	/// Set the printing function that transforms compilation units into a string to save.
-	pub fn set_printer(&mut self, printer: &java::util::function::Function) -> crate::com::github::javaparser::utils::source_root::SourceRoot {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(printer)?;
+	pub fn set_printer(&mut self, printer: &Function) -> SourceRoot {
+		Utils::assert_not_null(printer)?;
 		self.printer = printer;
 		return self;
 	}
 
 	/// Get the printing function.
-	pub fn get_printer(&self) -> java::util::function::Function {
+	pub fn get_printer(&self) -> Function {
 		return self.printer;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "SourceRoot at " + self.root;
 	}
 }
 
-static JAVA_IDENTIFIER: java::util::regex::Pattern = Pattern::compile("\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*");
+static JAVA_IDENTIFIER: Pattern = Pattern::compile("\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*");
 
 pub trait Callback {
 	/// @param localPath the path to the file that was parsed, relative to the source root path.
 	/// @param absolutePath the absolute path to the file that was parsed.
 	/// @param result the result of parsing the file.
-	fn process(&self, local_path: &java::nio::file::Path, absolute_path: &java::nio::file::Path, result: &crate::com::github::javaparser::parse_result::ParseResult) -> crate::com::github::javaparser::utils::source_root::Result;
+	fn process(&self, local_path: &Path, absolute_path: &Path, result: &ParseResult) -> Result;
 }
 
 enum Result {
@@ -488,7 +490,7 @@ enum Result {
 struct Anon;
 
 impl Anon {
-	pub fn visit_file(&self, file: &java::nio::file::Path, attrs: &java::nio::file::attribute::BasicFileAttributes) -> java::nio::file::FileVisitResult {
+	pub fn visit_file(&self, file: &Path, attrs: &BasicFileAttributes) -> FileVisitResult {
 		if !attrs.isDirectory() && file.toString().endsWith(".java") {
 			let relative: Path = root.relativize(&file.getParent());
 			self.try_to_parse(&relative.toString(), &file.getFileName().toString())?;
@@ -496,7 +498,7 @@ impl Anon {
 		return Continue
 	}
 
-	pub fn pre_visit_directory(&self, dir: &java::nio::file::Path, attrs: &java::nio::file::attribute::BasicFileAttributes) -> java::nio::file::FileVisitResult {
+	pub fn pre_visit_directory(&self, dir: &Path, attrs: &BasicFileAttributes) -> FileVisitResult {
 		return if self.is_sensible_directory_to_enter(dir)? { Continue } else { SkipSubtree };
 	}
 }
@@ -504,14 +506,14 @@ impl Anon {
 struct Anon_2;
 
 impl Anon_2 {
-	pub fn visit_file(&self, absolute_path: &java::nio::file::Path, attrs: &java::nio::file::attribute::BasicFileAttributes) -> java::nio::file::FileVisitResult {
+	pub fn visit_file(&self, absolute_path: &Path, attrs: &BasicFileAttributes) -> FileVisitResult {
 		if !attrs.isDirectory() && absolute_path.toString().endsWith(".java") {
 			return self.callback(absolute_path, configuration, callback)?;
 		}
 		return Continue
 	}
 
-	pub fn pre_visit_directory(&self, dir: &java::nio::file::Path, attrs: &java::nio::file::attribute::BasicFileAttributes) -> java::nio::file::FileVisitResult {
+	pub fn pre_visit_directory(&self, dir: &Path, attrs: &BasicFileAttributes) -> FileVisitResult {
 		return if self.is_sensible_directory_to_enter(dir)? { Continue } else { SkipSubtree };
 	}
 }
@@ -521,17 +523,17 @@ impl Anon_2 {
 /// path and file attributes. Any shared resources accessed in a {@link VisitFileCallback} should be made
 /// thread-safe.
 struct ParallelParse {
-	base: java::util::concurrent::RecursiveAction,
-	root: crate::com::github::javaparser::utils::source_root::SourceRoot,
-	callback: crate::com::github::javaparser::utils::source_root::VisitFileCallback,
+	base: RecursiveAction,
+	root: SourceRoot,
+	callback: VisitFileCallback,
 }
 
 impl ParallelParse {
 	const serialVersionUID: i64 = 1;
 
-	fn new(path: &java::nio::file::Path, callback: &crate::com::github::javaparser::utils::source_root::VisitFileCallback) -> crate::com::github::javaparser::utils::source_root::ParallelParse {
+	fn new(path: &Path, callback: &VisitFileCallback) -> ParallelParse {
 		let mut self_ = ParallelParse {
-			base: java::util::concurrent::RecursiveAction::new(),
+			base: RecursiveAction::new(),
 			root: null,
 			callback: null,
 		};
@@ -568,7 +570,7 @@ impl java::io::Serializable for ParallelParse {}
 struct Anon_3;
 
 impl Anon_3 {
-	pub fn pre_visit_directory(&self, dir: &java::nio::file::Path, attrs: &java::nio::file::attribute::BasicFileAttributes) -> java::nio::file::FileVisitResult {
+	pub fn pre_visit_directory(&self, dir: &Path, attrs: &BasicFileAttributes) -> FileVisitResult {
 		if !root.is_sensible_directory_to_enter(dir)? {
 			return SkipSubtree
 		}
@@ -581,11 +583,11 @@ impl Anon_3 {
 		return Continue
 	}
 
-	pub fn visit_file(&self, file: &java::nio::file::Path, attrs: &java::nio::file::attribute::BasicFileAttributes) -> java::nio::file::FileVisitResult {
+	pub fn visit_file(&self, file: &Path, attrs: &BasicFileAttributes) -> FileVisitResult {
 		return callback.process(file, attrs);
 	}
 }
 
 trait VisitFileCallback {
-	fn process(&self, file: &java::nio::file::Path, attrs: &java::nio::file::attribute::BasicFileAttributes) -> java::nio::file::FileVisitResult;
+	fn process(&self, file: &Path, attrs: &BasicFileAttributes) -> FileVisitResult;
 }

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::javadoc::description::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::utils::Utils::nextWord;
 use crate::com::github::javaparser::utils::utils::Utils::screamingToCamelCase;
 
@@ -5,13 +7,13 @@ use crate::com::github::javaparser::utils::utils::Utils::screamingToCamelCase;
 /// <p>
 /// For example <code>{@link String}</code>
 pub struct JavadocInlineTag {
-	tag_name: java::lang::String,
-	r#type: crate::com::github::javaparser::javadoc::description::javadoc_inline_tag::Type,
-	content: java::lang::String,
+	tag_name: String,
+	r#type: Type,
+	content: String,
 }
 
 impl JavadocInlineTag {
-	pub fn from_text(text: &mut java::lang::String) -> crate::com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement {
+	pub fn from_text(text: &mut String) -> JavadocDescriptionElement {
 		if !text.startsWith("{@") {
 			return Err(IllegalArgumentException::new(&String::format("Expected to start with '{@'. Text '%s'", text)));
 		}
@@ -25,7 +27,7 @@ impl JavadocInlineTag {
 		return JavadocInlineTag::new(tag_name, r#type, content);
 	}
 
-	pub fn new(tag_name: &java::lang::String, r#type: &crate::com::github::javaparser::javadoc::description::javadoc_inline_tag::Type, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::description::javadoc_inline_tag::JavadocInlineTag {
+	pub fn new(tag_name: &String, r#type: &Type, content: &String) -> JavadocInlineTag {
 		let mut self_ = JavadocInlineTag {
 			tag_name: null,
 			r#type: null,
@@ -38,23 +40,23 @@ impl JavadocInlineTag {
 		self_
 	}
 
-	pub fn get_type(&self) -> crate::com::github::javaparser::javadoc::description::javadoc_inline_tag::Type {
+	pub fn get_type(&self) -> Type {
 		return self.r#type;
 	}
 
-	pub fn get_content(&self) -> java::lang::String {
+	pub fn get_content(&self) -> String {
 		return self.content;
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.tag_name;
 	}
 
-	pub fn to_text(&self) -> java::lang::String {
+	pub fn to_text(&self) -> String {
 		return "{@" + self.tag_name + self.content + "}";
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -78,12 +80,12 @@ impl JavadocInlineTag {
 		return result;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "JavadocInlineTag{" + "tagName='" + self.tag_name + '\'' + ", type=" + self.r#type + ", content='" + self.content + '\'' + '}';
 	}
 }
 
-impl crate::com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement for JavadocInlineTag {}
+impl JavadocDescriptionElement for JavadocInlineTag {}
 
 /// The type of tag: it could either correspond to a known tag (code, docRoot, etc.) or represent
 /// an unknown tag.

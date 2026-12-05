@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::utils::*;
+use java::lang::*;
 use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
 use java::nio::file::Path;
 use java::util::ArrayList;
@@ -12,17 +14,17 @@ use java::util::concurrent::ConcurrentHashMap;
 /// <p>A project has a root directory, and it has zero or more directories that contain source code.
 /// <p>To create a ProjectRoot use a CollectionStrategy, or instantiate ProjectRoot yourself.
 pub struct ProjectRoot {
-	root: java::nio::file::Path,
-	cache: java::util::Map = ConcurrentHashMap::new(),
-	parser_configuration: crate::com::github::javaparser::parser_configuration::ParserConfiguration,
+	root: Path,
+	cache: Map = ConcurrentHashMap::new(),
+	parser_configuration: ParserConfiguration,
 }
 
 impl ProjectRoot {
-	pub fn new(root: &java::nio::file::Path) -> crate::com::github::javaparser::utils::project_root::ProjectRoot {
+	pub fn new(root: &Path) -> ProjectRoot {
 		ProjectRoot::new(root, ParserConfiguration::new())
 	}
 
-	pub fn new(root: &java::nio::file::Path, parser_configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::utils::project_root::ProjectRoot {
+	pub fn new(root: &Path, parser_configuration: &ParserConfiguration) -> ProjectRoot {
 		let mut self_ = ProjectRoot {
 			root: null,
 			parser_configuration: null,
@@ -34,23 +36,23 @@ impl ProjectRoot {
 		self_
 	}
 
-	pub fn get_source_root(&self, source_root: &java::nio::file::Path) -> java::util::Optional {
+	pub fn get_source_root(&self, source_root: &Path) -> Optional {
 		return Optional::ofNullable(&self.cache.get(source_root));
 	}
 
-	pub fn get_source_roots(&self) -> java::util::List {
+	pub fn get_source_roots(&self) -> List {
 		return ArrayList::new(&self.cache.values());
 	}
 
-	pub fn add_source_root(&self, path: &java::nio::file::Path) {
+	pub fn add_source_root(&self, path: &Path) {
 		self.cache.put(path, &SourceRoot::new(path).set_parser_configuration(self.parser_configuration));
 	}
 
-	pub fn get_root(&self) -> java::nio::file::Path {
+	pub fn get_root(&self) -> Path {
 		return self.root;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "ProjectRoot at " + self.root + " with " + self.cache.values().toString();
 	}
 }

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
+use java::lang::*;
 use java::util::List;
 use java::util::ListIterator;
 use java::util::NoSuchElementException;
@@ -11,7 +13,7 @@ use java::util::Objects;
 /// @param <E> the type of elements returned by this iterator.
 /// @since 4.0
 pub struct PeekingIterator<E> {
-	iterator: java::util::ListIterator,
+	iterator: ListIterator,
 	exhausted: bool,
 	slot_filled: bool,
 	slot: E,
@@ -25,7 +27,7 @@ impl<E> PeekingIterator {
 	/// @param iterator  the iterator to decorate
 	/// @return a new peeking iterator
 	/// @throws NullPointerException if the iterator is null
-	pub fn peeking_iterator<E>(&self, iterator: &java::util::ListIterator) -> crate::com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
+	pub fn peeking_iterator<E>(&self, iterator: &ListIterator) -> PeekingIterator {
 		Objects::requireNonNull(iterator, "iterator");
 		if java::lang::instance_of::<PeekingIterator<?>>(iterator) {
 			/* final */ let it: PeekingIterator<E> = iterator as PeekingIterator<E>;
@@ -34,7 +36,7 @@ impl<E> PeekingIterator {
 		return PeekingIterator::new(iterator);
 	}
 
-	pub fn new(iterator: &java::util::ListIterator) -> crate::com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
+	pub fn new(iterator: &ListIterator) -> PeekingIterator {
 		let mut self_ = PeekingIterator {
 			iterator: null,
 			exhausted: false,
@@ -46,7 +48,7 @@ impl<E> PeekingIterator {
 		self_
 	}
 
-	pub fn new(list: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::peeking_iterator::PeekingIterator {
+	pub fn new(list: &List) -> PeekingIterator {
 		let mut self_ = PeekingIterator {
 			iterator: null,
 			exhausted: false,
@@ -169,8 +171,8 @@ impl<E> PeekingIterator {
 	}
 }
 
-impl<E> java::util::ListIterator for PeekingIterator<E> {}
+impl<E> ListIterator for PeekingIterator<E> {}
 
 impl<E> java::util::Iterator for PeekingIterator<E> {}
 
-impl<E> crate::com::github::javaparser::printer::lexicalpreservation::lookahead_iterator::LookaheadIterator for PeekingIterator<E> {}
+impl<E> LookaheadIterator for PeekingIterator<E> {}

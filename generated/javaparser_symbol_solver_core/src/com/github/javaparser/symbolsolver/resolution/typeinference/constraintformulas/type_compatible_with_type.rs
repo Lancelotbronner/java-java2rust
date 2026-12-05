@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::*;
+use java::lang::*;
 use crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::isCompatibleInALooseInvocationContext;
 use crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::isProperType;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
@@ -9,21 +11,21 @@ use crate::com::github::javaparser::symbolsolver::resolution::typesolvers::refle
 
 /// A type S is compatible in a loose invocation context with type T
 /// @author Federico Tomassetti
-pub trait TypeCompatibleWithType: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula {
-	fn equals(&self, o: &java::lang::Object) -> bool;
+pub trait TypeCompatibleWithType: ConstraintFormula {
+	fn equals(&self, o: &Object) -> bool;
 	fn hash_code(&self) -> i32;
-	fn to_string(&self) -> java::lang::String;
+	fn to_string(&self) -> String;
 }
 
 pub struct TypeCompatibleWithType {
-	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula,
-	s: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
-	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	base: ConstraintFormula,
+	s: ResolvedType,
+	t: ResolvedType,
+	type_solver: TypeSolver,
 }
 
-impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula for TypeCompatibleWithType {
-	fn reduce(&self, current_bound_set: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
+impl ConstraintFormula for TypeCompatibleWithType {
+	fn reduce(&self, current_bound_set: &BoundSet) -> ReductionResult {
 		if crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(self.s)? && crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(self.t)? {
 			if crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_compatible_in_a_loose_invocation_context(self.s, self.t) {
 				return ReductionResult::true_result();
@@ -59,8 +61,8 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 	}
 }
 
-impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::type_compatible_with_type::TypeCompatibleWithType for TypeCompatibleWithType {
-	fn equals(&self, o: &java::lang::Object) -> bool {
+impl TypeCompatibleWithType for TypeCompatibleWithType {
+	fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -78,13 +80,13 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 		result = 31 * result + self.t.hashCode();
 		return result;
 	}
-	fn to_string(&self) -> java::lang::String { "TypeCompatibleWithType{" + "s=" + self.s + ", t=" + self.t + '}' }
+	fn to_string(&self) -> String { "TypeCompatibleWithType{" + "s=" + self.s + ", t=" + self.t + '}' }
 }
 
 impl TypeCompatibleWithType {
-	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, s: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, t: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::type_compatible_with_type::TypeCompatibleWithType {
+	pub fn new(type_solver: &TypeSolver, s: &ResolvedType, t: &ResolvedType) -> TypeCompatibleWithType {
 		let mut self_ = TypeCompatibleWithType {
-			base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula::new(),
+			base: ConstraintFormula::new(),
 			s: null,
 			t: null,
 			type_solver: null,

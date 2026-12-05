@@ -1,18 +1,20 @@
+use crate::java2rust::*;
+use java::lang::*;
 use java::util::ArrayList;
 use java::util::List;
 use java::util::Objects;
 
 pub struct RustPrinter {
-	indentation: java::lang::String,
-	buf: java::lang::StringBuilder = StringBuilder::new(),
-	marks: java::util::List = ArrayList::new(),
+	indentation: String,
+	buf: StringBuilder = StringBuilder::new(),
+	marks: List = ArrayList::new(),
 	level: i32 = 0,
 	indented: bool = false,
 	is_within_comment: bool = false,
 }
 
 impl RustPrinter {
-	pub fn new(indentation: &java::lang::String) -> crate::java2rust::rust_printer::RustPrinter {
+	pub fn new(indentation: &String) -> RustPrinter {
 		let mut self_ = RustPrinter {
 			indentation: null,
 			..
@@ -30,12 +32,12 @@ impl RustPrinter {
 		self.level -= 1;
 	}
 
-	pub fn println(&mut self, arg: &java::lang::String) {
+	pub fn println(&mut self, arg: &String) {
 		self.print(arg);
 		self.println();
 	}
 
-	pub fn print(&mut self, arg: &java::lang::String) {
+	pub fn print(&mut self, arg: &String) {
 		if !self.indented {
 			self.make_indent();
 			self.indented = true;
@@ -44,6 +46,7 @@ impl RustPrinter {
 	}
 
 	pub fn println(&mut self) {
+		while !self.buf.isEmpty() && (self.buf.charAt(self.buf.length() - 1) == ' ' || self.buf.charAt(self.buf.length() - 1) == '\t') self.buf.setLength(self.buf.length() - 1);
 		self.buf.append(&System::lineSeparator());
 		self.indented = false;
 	}
@@ -64,7 +67,7 @@ impl RustPrinter {
 		self.print("/* ");
 	}
 
-	pub fn comment(&mut self, arg: &java::lang::String) {
+	pub fn comment(&mut self, arg: &String) {
 		self.start_comment();
 		self.print(arg);
 	}
@@ -86,7 +89,7 @@ impl RustPrinter {
 		self.marks.set(mark - 1, &self.buf.length());
 	}
 
-	pub fn get_mark(&self, mark: i32) -> java::lang::String {
+	pub fn get_mark(&self, mark: i32) -> String {
 		return self.buf.substring(&self.marks.get(mark - 1));
 	}
 
@@ -99,11 +102,11 @@ impl RustPrinter {
 		self.marks.removeLast();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.get_source();
 	}
 
-	pub fn get_source(&self) -> java::lang::String {
+	pub fn get_source(&self) -> String {
 		return self.buf.toString();
 	}
 }

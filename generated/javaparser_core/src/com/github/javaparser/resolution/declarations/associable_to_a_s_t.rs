@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::resolution::declarations::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use java::util::Optional;
 
@@ -20,7 +22,7 @@ pub trait AssociableToAST {
 	/// underlying AST node is an ObjectCreationExpr, while in the other case it is ClassOrInterfaceDeclaration.
 	/// In these cases getWrappedNode is particularly nice because it returns the right type of AST node,
 	/// not just a Node.
-	fn to_ast(&self) -> java::util::Optional {
+	fn to_ast(&self) -> Optional {
 		return Optional::empty();
 	}
 
@@ -30,7 +32,7 @@ pub trait AssociableToAST {
 	/// @param <N>   The expected type of AST Node.
 	/// @return The declaration with the expected {@link Class}.
 	/// @see AssociableToAST#toAst()
-	fn to_ast<N>(&self, clazz: &java::lang::Class) -> java::util::Optional {
+	fn to_ast<N>(&self, clazz: &Class) -> Optional {
 		return self.to_ast().filter(clazz::isInstance).map(clazz::cast);
 	}
 }

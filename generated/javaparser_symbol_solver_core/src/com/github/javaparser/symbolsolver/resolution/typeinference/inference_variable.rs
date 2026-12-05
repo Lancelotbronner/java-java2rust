@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::LinkedList;
@@ -8,12 +10,12 @@ use java::util::List;
 /// See JLS 18
 /// @author Federico Tomassetti
 pub struct InferenceVariable {
-	name: java::lang::String,
-	type_parameter_declaration: javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration,
+	name: String,
+	type_parameter_declaration: ResolvedTypeParameterDeclaration,
 }
 
 impl InferenceVariable {
-	pub fn instantiate(type_parameter_declarations: &java::util::List) -> java::util::List {
+	pub fn instantiate(type_parameter_declarations: &List) -> List {
 		let inference_variables: List = LinkedList::new();
 		for tp in type_parameter_declarations {
 			inference_variables.add(&InferenceVariable::unnamed(tp));
@@ -21,11 +23,11 @@ impl InferenceVariable {
 		return inference_variables;
 	}
 
-	pub fn unnamed(type_parameter_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable {
+	pub fn unnamed(type_parameter_declaration: &ResolvedTypeParameterDeclaration) -> InferenceVariable {
 		return InferenceVariable::new("__unnamed__" + ({ let unnamed_instantiated_ = crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::unnamedInstantiated; crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::unnamedInstantiated += 1; unnamed_instantiated_ }), type_parameter_declaration);
 	}
 
-	pub fn new(name: &java::lang::String, type_parameter_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable {
+	pub fn new(name: &String, type_parameter_declaration: &ResolvedTypeParameterDeclaration) -> InferenceVariable {
 		let mut self_ = InferenceVariable {
 			name: null,
 			type_parameter_declaration: null,
@@ -40,11 +42,11 @@ impl InferenceVariable {
 		return true;
 	}
 
-	pub fn describe(&self) -> java::lang::String {
+	pub fn describe(&self) -> String {
 		return self.name;
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -64,29 +66,29 @@ impl InferenceVariable {
 		return result;
 	}
 
-	pub fn is_assignable_by(&self, other: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &ResolvedType) -> bool {
 		if other.equals(self) {
 			return true;
 		}
 		return Err(UnsupportedOperationException::new("We are unable to determine the assignability of an inference variable without knowing the bounds and" + " constraints"));
 	}
 
-	pub fn get_type_parameter_declaration(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
+	pub fn get_type_parameter_declaration(&self) -> ResolvedTypeParameterDeclaration {
 		if self.type_parameter_declaration == null {
 			return Err(IllegalStateException::new("The type parameter declaration was not specified"));
 		}
 		return self.type_parameter_declaration;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "InferenceVariable{" + "name='" + self.name + '\'' + ", typeParameterDeclaration=" + self.type_parameter_declaration + '}';
 	}
 
-	pub fn mention(&self, type_parameters: &java::util::List) -> bool {
+	pub fn mention(&self, type_parameters: &List) -> bool {
 		return false;
 	}
 }
 
-impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for InferenceVariable {}
+impl ResolvedType for InferenceVariable {}
 
 static unnamedInstantiated: i32 = 0;

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::reflectionmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
@@ -5,15 +7,15 @@ use java::util::Objects;
 
 /// @author Federico Tomassetti
 pub struct ReflectionParameterDeclaration {
-	r#type: java::lang::Class,
+	r#type: Class,
 	generic_type: java::lang::reflect::Type,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	type_solver: TypeSolver,
 	variadic: bool,
-	name: java::lang::String,
+	name: String,
 }
 
 impl ReflectionParameterDeclaration {
-	pub fn new(r#type: &java::lang::Class, generic_type: &java::lang::reflect::Type, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, variadic: bool, name: &java::lang::String) -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_parameter_declaration::ReflectionParameterDeclaration {
+	pub fn new(r#type: &Class, generic_type: &java::lang::reflect::Type, type_solver: &TypeSolver, variadic: bool, name: &String) -> ReflectionParameterDeclaration {
 		let mut self_ = ReflectionParameterDeclaration {
 			r#type: null,
 			generic_type: null,
@@ -31,7 +33,7 @@ impl ReflectionParameterDeclaration {
 	}
 
 	/// @return the name, which can be potentially null
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.name;
 	}
 
@@ -39,7 +41,7 @@ impl ReflectionParameterDeclaration {
 		return self.name != null;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.getClass().getSimpleName() + "{" + "type=" + self.r#type + ", name=" + self.name + '}';
 	}
 
@@ -59,11 +61,11 @@ impl ReflectionParameterDeclaration {
 		return false;
 	}
 
-	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type(&self) -> ResolvedType {
 		return ReflectionFactory::type_usage_for(self.generic_type, self.type_solver)?;
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -79,10 +81,10 @@ impl ReflectionParameterDeclaration {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration for ReflectionParameterDeclaration {}
+impl ResolvedParameterDeclaration for ReflectionParameterDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for ReflectionParameterDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for ReflectionParameterDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionParameterDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionParameterDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionParameterDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionParameterDeclaration {}

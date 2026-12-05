@@ -1,11 +1,13 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
+
 /// This validator validates according to Java 12 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/12/">https://openjdk.java.net/projects/jdk/12/</a>
 pub struct Java12Validator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java11_validator::Java11Validator,
+	base: Java11Validator,
 }
 
 impl Java12Validator {
-	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java12_validator::Java12Validator {
+	pub fn new() -> Java12Validator {
 	// Released Language Features
 	// No new released language features added within Java 12
 		Java12Validator {

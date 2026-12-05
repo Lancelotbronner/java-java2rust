@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType;
 use java::util::Optional;
@@ -9,12 +10,12 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct PrimitiveTypeMetaModel {
-	base: crate::com::github::javaparser::metamodel::type_meta_model::TypeMetaModel,
-	type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: TypeMetaModel,
+	type_property_meta_model: PropertyMetaModel,
 }
 
 impl PrimitiveTypeMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::primitive_type_meta_model::PrimitiveTypeMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> PrimitiveTypeMetaModel {
 		PrimitiveTypeMetaModel {
 			base: TypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<PrimitiveType>(), "PrimitiveType", "com.github.javaparser.ast.type", false, false),
 			type_property_meta_model: null,

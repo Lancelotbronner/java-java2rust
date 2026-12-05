@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::javadoc::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::utils::Utils::nextWord;
 use crate::com::github::javaparser::utils::utils::Utils::screamingToCamelCase;
 use crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription;
@@ -12,14 +14,14 @@ use java::util::Optional;
 /// {@code @since v0.0.1}
 /// {@code @author Jim O'Java}
 pub struct JavadocBlockTag {
-	r#type: crate::com::github::javaparser::javadoc::javadoc_block_tag::Type,
-	content: crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription,
-	name: java::util::Optional = Optional::empty(),
-	tag_name: java::lang::String,
+	r#type: Type,
+	content: JavadocDescription,
+	name: Optional = Optional::empty(),
+	tag_name: String,
 }
 
 impl JavadocBlockTag {
-	pub fn new(r#type: &crate::com::github::javaparser::javadoc::javadoc_block_tag::Type, content: &mut java::lang::String) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
+	pub fn new(r#type: &Type, content: &mut String) /* thrown(java.lang.IllegalArgumentException) */ -> JavadocBlockTag {
 		let mut self_ = JavadocBlockTag {
 			r#type: null,
 			content: null,
@@ -37,34 +39,34 @@ impl JavadocBlockTag {
 		self_
 	}
 
-	pub fn new(tag_name: &java::lang::String, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
+	pub fn new(tag_name: &String, content: &String) -> JavadocBlockTag {
 		let mut self_ = JavadocBlockTag::new(&Type::from_name(tag_name), content);
 
 		self_.tagName = tag_name;
 		self_
 	}
 
-	pub fn create_param_block_tag(param_name: &java::lang::String, content: &java::lang::String) -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
+	pub fn create_param_block_tag(param_name: &String, content: &String) -> JavadocBlockTag {
 		return JavadocBlockTag::new(crate::com::github::javaparser::javadoc::javadoc_block_tag::Type::Param, param_name + " " + content);
 	}
 
-	pub fn get_type(&self) -> crate::com::github::javaparser::javadoc::javadoc_block_tag::Type {
+	pub fn get_type(&self) -> Type {
 		return self.r#type;
 	}
 
-	pub fn get_content(&self) -> crate::com::github::javaparser::javadoc::description::javadoc_description::JavadocDescription {
+	pub fn get_content(&self) -> JavadocDescription {
 		return self.content;
 	}
 
-	pub fn get_name(&self) -> java::util::Optional {
+	pub fn get_name(&self) -> Optional {
 		return self.name;
 	}
 
-	pub fn get_tag_name(&self) -> java::lang::String {
+	pub fn get_tag_name(&self) -> String {
 		return self.tag_name;
 	}
 
-	pub fn to_text(&self) -> java::lang::String {
+	pub fn to_text(&self) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		sb.append("@");
 		sb.append(self.tag_name);
@@ -76,7 +78,7 @@ impl JavadocBlockTag {
 		return sb.toString();
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -100,7 +102,7 @@ impl JavadocBlockTag {
 		return result;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "JavadocBlockTag{" + "type=" + self.r#type + ", content='" + self.content + '\'' + ", name=" + self.name + '}';
 	}
 }

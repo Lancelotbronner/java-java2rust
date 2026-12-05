@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::metamodel::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::r#type::reference_type::ReferenceType;
@@ -10,17 +12,17 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ReferenceTypeMetaModel {
-	base: crate::com::github::javaparser::metamodel::type_meta_model::TypeMetaModel,
+	base: TypeMetaModel,
 }
 
 impl ReferenceTypeMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::reference_type_meta_model::ReferenceTypeMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ReferenceTypeMetaModel {
 		ReferenceTypeMetaModel {
 			base: TypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ReferenceType>(), "ReferenceType", "com.github.javaparser.ast.type", true, false),
 		}
 	}
 
-	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::reference_type_meta_model::ReferenceTypeMetaModel {
+	fn new(super_node_meta_model: &Optional, r#type: &Class, name: &String, package_name: &String, is_abstract: bool, has_wildcard: bool) -> ReferenceTypeMetaModel {
 		ReferenceTypeMetaModel {
 			base: TypeMetaModel::new(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard),
 		}

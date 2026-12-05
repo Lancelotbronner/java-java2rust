@@ -1,11 +1,13 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
+
 /// This validator validates according to Java 19 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/19/">https://openjdk.java.net/projects/jdk/19/</a>
 pub struct Java19Validator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java18_validator::Java18Validator,
+	base: Java18Validator,
 }
 
 impl Java19Validator {
-	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java19_validator::Java19Validator {
+	pub fn new() -> Java19Validator {
 		Java19Validator {
 			base: Java18Validator::new(),
 		}

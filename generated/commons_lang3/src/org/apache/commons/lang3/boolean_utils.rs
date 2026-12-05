@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::util::Arrays;
 use java::util::Collections;
 use java::util::List;
@@ -13,17 +15,17 @@ use crate::org::apache::commons::lang3::math::number_utils::NumberUtils;
 pub struct BooleanUtils;
 
 impl BooleanUtils {
-	pub const FALSE: java::lang::String = "false";
+	pub const FALSE: String = "false";
 
-	pub const NO: java::lang::String = "no";
+	pub const NO: String = "no";
 
-	pub const OFF: java::lang::String = "off";
+	pub const OFF: String = "off";
 
-	pub const ON: java::lang::String = "on";
+	pub const ON: String = "on";
 
-	pub const TRUE: java::lang::String = "true";
+	pub const TRUE: String = "true";
 
-	pub const YES: java::lang::String = "yes";
+	pub const YES: String = "yes";
 
 	/// Performs an 'and' operation on a set of booleans.
 	/// <pre>
@@ -68,15 +70,15 @@ impl BooleanUtils {
 	/// @throws NullPointerException if {@code array} is {@code null}
 	/// @throws IllegalArgumentException if {@code array} is empty.
 	/// @since 3.0.1
-	pub fn and(array: &[java::lang::Boolean]) -> java::lang::Boolean {
+	pub fn and(array: &[Boolean]) -> Boolean {
 		ObjectUtils::require_non_empty(array, "array")?;
-		return if crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::and(&ArrayUtils::to_primitive(array))? { Boolean::TRUE } else { Boolean::FALSE };
+		return if BooleanUtils::and(&ArrayUtils::to_primitive(array))? { Boolean::TRUE } else { Boolean::FALSE };
 	}
 
 	/// Returns a new array of possible values (like an enum would).
 	/// @return a new array of possible values (like an enum would).
 	/// @since 3.12.0
-	pub fn boolean_values() -> &[java::lang::Boolean] {
+	pub fn boolean_values() -> &[Boolean] {
 		return &[Boolean::FALSE, Boolean::TRUE];
 	}
 
@@ -97,8 +99,8 @@ impl BooleanUtils {
 	/// Performs the given action for each Boolean {@link BooleanUtils#values()}.
 	/// @param action The action to be performed for each element
 	/// @since 3.13.0
-	pub fn for_each(action: &java::util::function::Consumer) {
-		crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::values().forEach(action);
+	pub fn for_each(action: &Consumer) {
+		BooleanUtils::values().forEach(action);
 	}
 
 	/// Checks if a {@link Boolean} value is {@code false},
@@ -111,7 +113,7 @@ impl BooleanUtils {
 	/// @param bool  the boolean to check, null returns {@code false}
 	/// @return {@code true} only if the input is non-{@code null} and {@code false}
 	/// @since 2.1
-	pub fn is_false(bool: &java::lang::Boolean) -> bool {
+	pub fn is_false(bool: &Boolean) -> bool {
 		return Boolean::FALSE.equals(bool);
 	}
 
@@ -125,8 +127,8 @@ impl BooleanUtils {
 	/// @param bool  the boolean to check, null returns {@code true}
 	/// @return {@code true} if the input is {@code null} or {@code true}
 	/// @since 2.3
-	pub fn is_not_false(bool: &java::lang::Boolean) -> bool {
-		return !crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::is_false(bool);
+	pub fn is_not_false(bool: &Boolean) -> bool {
+		return !BooleanUtils::is_false(bool);
 	}
 
 	/// Checks if a {@link Boolean} value is <em>not</em> {@code true},
@@ -139,8 +141,8 @@ impl BooleanUtils {
 	/// @param bool  the boolean to check, null returns {@code true}
 	/// @return {@code true} if the input is null or false
 	/// @since 2.3
-	pub fn is_not_true(bool: &java::lang::Boolean) -> bool {
-		return !crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::is_true(bool);
+	pub fn is_not_true(bool: &Boolean) -> bool {
+		return !BooleanUtils::is_true(bool);
 	}
 
 	/// Checks if a {@link Boolean} value is {@code true},
@@ -153,7 +155,7 @@ impl BooleanUtils {
 	/// @param bool the boolean to check, {@code null} returns {@code false}
 	/// @return {@code true} only if the input is non-null and true
 	/// @since 2.1
-	pub fn is_true(bool: &java::lang::Boolean) -> bool {
+	pub fn is_true(bool: &Boolean) -> bool {
 		return Boolean::TRUE.equals(bool);
 	}
 
@@ -168,7 +170,7 @@ impl BooleanUtils {
 	/// </pre>
 	/// @param bool  the Boolean to negate, may be null
 	/// @return the negated Boolean, or {@code null} if {@code null} input
-	pub fn negate(bool: &java::lang::Boolean) -> java::lang::Boolean {
+	pub fn negate(bool: &Boolean) -> Boolean {
 		if bool == null {
 			unimplemented!();
 		}
@@ -214,8 +216,8 @@ impl BooleanUtils {
 	/// @return the result of the one-hot operations
 	/// @throws NullPointerException if {@code array} is {@code null}
 	/// @throws IllegalArgumentException if {@code array} is empty.
-	pub fn one_hot(array: &[java::lang::Boolean]) -> java::lang::Boolean {
-		return Boolean::valueOf(&crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::one_hot(&ArrayUtils::to_primitive(array))?);
+	pub fn one_hot(array: &[Boolean]) -> Boolean {
+		return Boolean::valueOf(&BooleanUtils::one_hot(&ArrayUtils::to_primitive(array))?);
 	}
 
 	/// Performs an 'or' operation on a set of booleans.
@@ -262,9 +264,9 @@ impl BooleanUtils {
 	/// @throws NullPointerException if {@code array} is {@code null}
 	/// @throws IllegalArgumentException if {@code array} is empty.
 	/// @since 3.0.1
-	pub fn or(array: &[java::lang::Boolean]) -> java::lang::Boolean {
+	pub fn or(array: &[Boolean]) -> Boolean {
 		ObjectUtils::require_non_empty(array, "array")?;
-		return if crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::or(&ArrayUtils::to_primitive(array))? { Boolean::TRUE } else { Boolean::FALSE };
+		return if BooleanUtils::or(&ArrayUtils::to_primitive(array))? { Boolean::TRUE } else { Boolean::FALSE };
 	}
 
 	/// Returns a new array of possible values (like an enum would).
@@ -283,7 +285,7 @@ impl BooleanUtils {
 	/// </pre>
 	/// @param bool  the boolean to convert
 	/// @return {@code true} or {@code false}, {@code null} returns {@code false}
-	pub fn to_boolean(bool: &java::lang::Boolean) -> bool {
+	pub fn to_boolean(bool: &Boolean) -> bool {
 		return bool != null && bool.booleanValue();
 	}
 
@@ -340,7 +342,7 @@ impl BooleanUtils {
 	/// @param falseValue  the value to match for {@code false}, may be {@code null}
 	/// @return {@code true} or {@code false}
 	/// @throws IllegalArgumentException if no match
-	pub fn to_boolean(value: &java::lang::Integer, true_value: &java::lang::Integer, false_value: &java::lang::Integer) -> bool {
+	pub fn to_boolean(value: &Integer, true_value: &Integer, false_value: &Integer) -> bool {
 		if value == null {
 			if true_value == null {
 				return true;
@@ -379,8 +381,8 @@ impl BooleanUtils {
 	/// </pre>
 	/// @param str  the String to check
 	/// @return the boolean value of the string, {@code false} if no match or the String is null
-	pub fn to_boolean(str: &java::lang::String) -> bool {
-		return crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::to_boolean_object(str) == Boolean::TRUE;
+	pub fn to_boolean(str: &String) -> bool {
+		return BooleanUtils::to_boolean_object(str) == Boolean::TRUE;
 	}
 
 	/// Converts a String to a Boolean throwing an exception if no match found.
@@ -393,7 +395,7 @@ impl BooleanUtils {
 	/// @param falseString  the String to match for {@code false} (case-sensitive), may be {@code null}
 	/// @return the boolean value of the string
 	/// @throws IllegalArgumentException if the String doesn't match
-	pub fn to_boolean(str: &java::lang::String, true_string: &java::lang::String, false_string: &java::lang::String) -> bool {
+	pub fn to_boolean(str: &String, true_string: &String, false_string: &String) -> bool {
 		if str == true_string {
 			return true;
 		}
@@ -423,7 +425,7 @@ impl BooleanUtils {
 	/// @param bool  the boolean object to convert to primitive
 	/// @param valueIfNull  the boolean value to return if the parameter {@code bool} is {@code null}
 	/// @return {@code true} or {@code false}
-	pub fn to_boolean_default_if_null(bool: &java::lang::Boolean, value_if_null: bool) -> bool {
+	pub fn to_boolean_default_if_null(bool: &Boolean, value_if_null: bool) -> bool {
 		if bool == null {
 			return value_if_null;
 		}
@@ -440,7 +442,7 @@ impl BooleanUtils {
 	/// @param value  the int to convert
 	/// @return Boolean.TRUE if non-zero, Boolean.FALSE if zero,
 	/// {@code null} if {@code null}
-	pub fn to_boolean_object(value: i32) -> java::lang::Boolean {
+	pub fn to_boolean_object(value: i32) -> Boolean {
 		return if value == 0 { Boolean::FALSE } else { Boolean::TRUE };
 	}
 
@@ -463,7 +465,7 @@ impl BooleanUtils {
 	/// @param nullValue  the value to match for {@code null}
 	/// @return Boolean.TRUE, Boolean.FALSE, or {@code null}
 	/// @throws IllegalArgumentException if no match
-	pub fn to_boolean_object(value: i32, true_value: i32, false_value: i32, null_value: i32) -> java::lang::Boolean {
+	pub fn to_boolean_object(value: i32, true_value: i32, false_value: i32, null_value: i32) -> Boolean {
 		if value == true_value {
 			return Boolean::TRUE;
 		}
@@ -489,7 +491,7 @@ impl BooleanUtils {
 	/// @param value  the Integer to convert
 	/// @return Boolean.TRUE if non-zero, Boolean.FALSE if zero,
 	/// {@code null} if {@code null} input
-	pub fn to_boolean_object(value: &java::lang::Integer) -> java::lang::Boolean {
+	pub fn to_boolean_object(value: &Integer) -> Boolean {
 		if value == null {
 			unimplemented!();
 		}
@@ -516,7 +518,7 @@ impl BooleanUtils {
 	/// @param nullValue  the value to match for {@code null}, may be {@code null}
 	/// @return Boolean.TRUE, Boolean.FALSE, or {@code null}
 	/// @throws IllegalArgumentException if no match
-	pub fn to_boolean_object(value: &java::lang::Integer, true_value: &java::lang::Integer, false_value: &java::lang::Integer, null_value: &java::lang::Integer) -> java::lang::Boolean {
+	pub fn to_boolean_object(value: &Integer, true_value: &Integer, false_value: &Integer, null_value: &Integer) -> Boolean {
 		if value == null {
 			if true_value == null {
 				return Boolean::TRUE;
@@ -568,7 +570,7 @@ impl BooleanUtils {
 	/// </pre>
 	/// @param str  the String to check; upper and lower case are treated as the same
 	/// @return the Boolean value of the string, {@code null} if no match or {@code null} input
-	pub fn to_boolean_object(str: &java::lang::String) -> java::lang::Boolean {
+	pub fn to_boolean_object(str: &String) -> Boolean {
 		// 'true'/'TRUE' match 4 times slower, 'tRUE'/'True' 7 times slower.
 		if str == crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::TRUE {
 			return Boolean::TRUE;
@@ -653,7 +655,7 @@ impl BooleanUtils {
 	/// @return the Boolean value of the string, {@code null} if either the String matches {@code nullString}
 	/// or if {@code null} input and {@code nullString} is {@code null}
 	/// @throws IllegalArgumentException if the String doesn't match
-	pub fn to_boolean_object(str: &java::lang::String, true_string: &java::lang::String, false_string: &java::lang::String, null_string: &java::lang::String) -> java::lang::Boolean {
+	pub fn to_boolean_object(str: &String, true_string: &String, false_string: &String, null_string: &String) -> Boolean {
 		if str == null {
 			if true_string == null {
 				return Boolean::TRUE;
@@ -711,7 +713,7 @@ impl BooleanUtils {
 	/// @param falseValue  the value to return if {@code false}
 	/// @param nullValue  the value to return if {@code null}
 	/// @return the appropriate value
-	pub fn to_integer(bool: &java::lang::Boolean, true_value: i32, false_value: i32, null_value: i32) -> i32 {
+	pub fn to_integer(bool: &Boolean, true_value: i32, false_value: i32, null_value: i32) -> i32 {
 		if bool == null {
 			return null_value;
 		}
@@ -726,7 +728,7 @@ impl BooleanUtils {
 	/// </pre>
 	/// @param bool  the boolean to convert
 	/// @return one if {@code true}, zero if {@code false}
-	pub fn to_integer_object(bool: bool) -> java::lang::Integer {
+	pub fn to_integer_object(bool: bool) -> Integer {
 		return if bool { crate::org::apache::commons::lang3::math::number_utils::INTEGER_ONE } else { crate::org::apache::commons::lang3::math::number_utils::INTEGER_ZERO };
 	}
 
@@ -739,7 +741,7 @@ impl BooleanUtils {
 	/// @param trueValue  the value to return if {@code true}, may be {@code null}
 	/// @param falseValue  the value to return if {@code false}, may be {@code null}
 	/// @return the appropriate value
-	pub fn to_integer_object(bool: bool, true_value: &java::lang::Integer, false_value: &java::lang::Integer) -> java::lang::Integer {
+	pub fn to_integer_object(bool: bool, true_value: &Integer, false_value: &Integer) -> Integer {
 		return if bool { true_value } else { false_value };
 	}
 
@@ -752,7 +754,7 @@ impl BooleanUtils {
 	/// </pre>
 	/// @param bool  the Boolean to convert
 	/// @return one if Boolean.TRUE, zero if Boolean.FALSE, {@code null} if {@code null}
-	pub fn to_integer_object(bool: &java::lang::Boolean) -> java::lang::Integer {
+	pub fn to_integer_object(bool: &Boolean) -> Integer {
 		if bool == null {
 			unimplemented!();
 		}
@@ -770,7 +772,7 @@ impl BooleanUtils {
 	/// @param falseValue  the value to return if {@code false}, may be {@code null}
 	/// @param nullValue  the value to return if {@code null}, may be {@code null}
 	/// @return the appropriate value
-	pub fn to_integer_object(bool: &java::lang::Boolean, true_value: &java::lang::Integer, false_value: &java::lang::Integer, null_value: &java::lang::Integer) -> java::lang::Integer {
+	pub fn to_integer_object(bool: &Boolean, true_value: &Integer, false_value: &Integer, null_value: &Integer) -> Integer {
 		if bool == null {
 			return null_value;
 		}
@@ -786,7 +788,7 @@ impl BooleanUtils {
 	/// @param trueString  the String to return if {@code true}, may be {@code null}
 	/// @param falseString  the String to return if {@code false}, may be {@code null}
 	/// @return one of the two input Strings
-	pub fn to_string(bool: bool, true_string: &java::lang::String, false_string: &java::lang::String) -> java::lang::String {
+	pub fn to_string(bool: bool, true_string: &String, false_string: &String) -> String {
 		return if bool { true_string } else { false_string };
 	}
 
@@ -801,7 +803,7 @@ impl BooleanUtils {
 	/// @param falseString  the String to return if {@code false}, may be {@code null}
 	/// @param nullString  the String to return if {@code null}, may be {@code null}
 	/// @return one of the three input Strings
-	pub fn to_string(bool: &java::lang::Boolean, true_string: &java::lang::String, false_string: &java::lang::String, null_string: &java::lang::String) -> java::lang::String {
+	pub fn to_string(bool: &Boolean, true_string: &String, false_string: &String, null_string: &String) -> String {
 		if bool == null {
 			return null_string;
 		}
@@ -816,8 +818,8 @@ impl BooleanUtils {
 	/// </pre>
 	/// @param bool  the Boolean to check
 	/// @return {@code 'on'}, {@code 'off'}, or {@code null}
-	pub fn to_string_on_off(bool: bool) -> java::lang::String {
-		return crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::to_string(bool, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::ON, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::OFF);
+	pub fn to_string_on_off(bool: bool) -> String {
+		return BooleanUtils::to_string(bool, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::ON, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::OFF);
 	}
 
 	/// Converts a Boolean to a String returning {@code 'on'},
@@ -829,8 +831,8 @@ impl BooleanUtils {
 	/// </pre>
 	/// @param bool  the Boolean to check
 	/// @return {@code 'on'}, {@code 'off'}, or {@code null}
-	pub fn to_string_on_off(bool: &java::lang::Boolean) -> java::lang::String {
-		return crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::to_string(bool, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::ON, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::OFF, null);
+	pub fn to_string_on_off(bool: &Boolean) -> String {
+		return BooleanUtils::to_string(bool, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::ON, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::OFF, null);
 	}
 
 	/// Converts a boolean to a String returning {@code 'true'}
@@ -841,8 +843,8 @@ impl BooleanUtils {
 	/// </pre>
 	/// @param bool  the Boolean to check
 	/// @return {@code 'true'}, {@code 'false'}, or {@code null}
-	pub fn to_string_true_false(bool: bool) -> java::lang::String {
-		return crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::to_string(bool, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::TRUE, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::FALSE);
+	pub fn to_string_true_false(bool: bool) -> String {
+		return BooleanUtils::to_string(bool, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::TRUE, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::FALSE);
 	}
 
 	/// Converts a Boolean to a String returning {@code 'true'},
@@ -854,8 +856,8 @@ impl BooleanUtils {
 	/// </pre>
 	/// @param bool  the Boolean to check
 	/// @return {@code 'true'}, {@code 'false'}, or {@code null}
-	pub fn to_string_true_false(bool: &java::lang::Boolean) -> java::lang::String {
-		return crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::to_string(bool, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::TRUE, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::FALSE, null);
+	pub fn to_string_true_false(bool: &Boolean) -> String {
+		return BooleanUtils::to_string(bool, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::TRUE, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::FALSE, null);
 	}
 
 	/// Converts a boolean to a String returning {@code 'yes'}
@@ -866,8 +868,8 @@ impl BooleanUtils {
 	/// </pre>
 	/// @param bool  the Boolean to check
 	/// @return {@code 'yes'}, {@code 'no'}, or {@code null}
-	pub fn to_string_yes_no(bool: bool) -> java::lang::String {
-		return crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::to_string(bool, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::YES, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::NO);
+	pub fn to_string_yes_no(bool: bool) -> String {
+		return BooleanUtils::to_string(bool, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::YES, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::NO);
 	}
 
 	/// Converts a Boolean to a String returning {@code 'yes'},
@@ -879,14 +881,14 @@ impl BooleanUtils {
 	/// </pre>
 	/// @param bool  the Boolean to check
 	/// @return {@code 'yes'}, {@code 'no'}, or {@code null}
-	pub fn to_string_yes_no(bool: &java::lang::Boolean) -> java::lang::String {
-		return crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::to_string(bool, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::YES, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::NO, null);
+	pub fn to_string_yes_no(bool: &Boolean) -> String {
+		return BooleanUtils::to_string(bool, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::YES, crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::NO, null);
 	}
 
 	/// Returns an unmodifiable list of Booleans {@code [false, true]}.
 	/// @return an unmodifiable list of Booleans {@code [false, true]}.
 	/// @since 3.13.0
-	pub fn values() -> java::util::List {
+	pub fn values() -> List {
 		return crate::org::apache::commons::lang3::boolean_utils::BOOLEAN_LIST;
 	}
 
@@ -934,15 +936,15 @@ impl BooleanUtils {
 	/// @return the result of the xor operations
 	/// @throws NullPointerException if {@code array} is {@code null}
 	/// @throws IllegalArgumentException if {@code array} is empty.
-	pub fn xor(array: &[java::lang::Boolean]) -> java::lang::Boolean {
+	pub fn xor(array: &[Boolean]) -> Boolean {
 		ObjectUtils::require_non_empty(array, "array")?;
-		return if crate::org::apache::commons::lang3::boolean_utils::BooleanUtils::xor(&ArrayUtils::to_primitive(array))? { Boolean::TRUE } else { Boolean::FALSE };
+		return if BooleanUtils::xor(&ArrayUtils::to_primitive(array))? { Boolean::TRUE } else { Boolean::FALSE };
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::boolean_utils::BooleanUtils {
+	pub fn new() -> BooleanUtils {
 	// empty
 		BooleanUtils
 	}
 }
 
-static BOOLEAN_LIST: java::util::List = Collections::unmodifiableList(&Arrays::asList(Boolean::FALSE, Boolean::TRUE));
+static BOOLEAN_LIST: List = Collections::unmodifiableList(&Arrays::asList(Boolean::FALSE, Boolean::TRUE));

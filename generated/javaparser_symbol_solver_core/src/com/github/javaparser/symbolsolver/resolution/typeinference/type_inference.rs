@@ -1,4 +1,6 @@
-use javaparser_core::com::github::javaparser::ast::expr;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::*;
+use java::lang::*;
+use javaparser_core::com::github::javaparser::ast::expr::*;
 use javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration;
@@ -17,12 +19,12 @@ use java::util::Optional;
 /// The API exposed by the TypeInference subsystem.
 /// @author Federico Tomassetti
 pub struct TypeInference {
-	object: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	object: ResolvedType,
+	type_solver: TypeSolver,
 }
 
 impl TypeInference {
-	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(com.github.javaparser.resolution.UnsolvedSymbolException | java.lang.NullPointerException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_inference::TypeInference {
+	pub fn new(type_solver: &TypeSolver) /* thrown(com.github.javaparser.resolution.UnsolvedSymbolException | java.lang.NullPointerException) */ -> TypeInference {
 		let mut self_ = TypeInference {
 			object: null,
 			type_solver: null,
@@ -39,11 +41,11 @@ impl TypeInference {
 	/// ///
 	/// /// Public static methods
 	/// ///
-	pub fn to_method_usage(call: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, method_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn to_method_usage(call: &MethodCallExpr, method_declaration: &ResolvedMethodDeclaration, type_solver: &TypeSolver) -> MethodUsage {
 		let type_inference: TypeInference = TypeInference::new(type_solver);
 		let instantiation_set_opt: Optional = type_inference.instantiation_inference(call, method_declaration);
 		if instantiation_set_opt.isPresent() {
-			return crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_inference::TypeInference::instantiation_set_to_method_usage(method_declaration, &instantiation_set_opt.get());
+			return TypeInference::instantiation_set_to_method_usage(method_declaration, &instantiation_set_opt.get());
 		}
 		return Err(IllegalArgumentException::new());
 	}
@@ -51,11 +53,11 @@ impl TypeInference {
 	/// ///
 	/// /// Public instance methods
 	/// ///
-	pub fn instantiation_inference(&self, method_call_expr: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, method_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> java::util::Optional {
+	pub fn instantiation_inference(&self, method_call_expr: &MethodCallExpr, method_declaration: &ResolvedMethodDeclaration) -> Optional {
 		return self.instantiation_inference(&method_call_expr.get_arguments(), method_declaration);
 	}
 
-	pub fn instantiation_inference(&self, argument_expressions: &java::util::List, method_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> java::util::Optional {
+	pub fn instantiation_inference(&self, argument_expressions: &List, method_declaration: &ResolvedMethodDeclaration) -> Optional {
 		//        if (methodCallExpr.getTypeArguments().isPresent()) {
 		//            throw new IllegalArgumentException("Type inference unnecessary as type arguments have been
 		// specified");
@@ -112,7 +114,7 @@ impl TypeInference {
 
 	/// Determine whether a potentially applicable generic method m is applicable for a method invocation that
 	/// provides no explicit type arguments.
-	pub fn invocation_applicability_inference(&self, method_call_expr: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, method_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> bool {
+	pub fn invocation_applicability_inference(&self, method_call_expr: &MethodCallExpr, method_declaration: &ResolvedMethodDeclaration) -> bool {
 		if !method_call_expr.get_name_as_string().equals(&method_declaration.get_name()) {
 			return Err(IllegalArgumentException::new());
 		}
@@ -135,7 +137,7 @@ impl TypeInference {
 		return true;
 	}
 
-	pub fn invocation_type_inference_bounds_set_b3(&self) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet {
+	pub fn invocation_type_inference_bounds_set_b3(&self) -> BoundSet {
 		//   - Otherwise, the constraint formula ‹R θ → T› is reduced and incorporated with B2.
 		return Err(UnsupportedOperationException::new());
 	}
@@ -145,7 +147,7 @@ impl TypeInference {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	pub fn functional_interface_parameterization_inference(&self, lambda_expr: &javaparser_core::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr, interface_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration) /* thrown(java.lang.IllegalArgumentException | java.lang.UnsupportedOperationException) */ {
+	pub fn functional_interface_parameterization_inference(&self, lambda_expr: &LambdaExpr, interface_declaration: &ResolvedInterfaceDeclaration) /* thrown(java.lang.IllegalArgumentException | java.lang.UnsupportedOperationException) */ {
 		// Where a lambda expression with explicit parameter types P1, ..., Pn targets a functional interface
 		// type F<A1, ..., Am> with at least one wildcard type argument, then a parameterization of F may be derived
 		// as the ground target type of the lambda expression as follows.
@@ -180,7 +182,7 @@ impl TypeInference {
 	/// @param methodCall
 	/// @param m1
 	/// @param m2
-	pub fn more_specific_method_inference(&self, method_call: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr, m1: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, m2: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> bool {
+	pub fn more_specific_method_inference(&self, method_call: &MethodCallExpr, m1: &ResolvedMethodDeclaration, m2: &ResolvedMethodDeclaration) -> bool {
 		if !m2.is_generic() {
 			return Err(IllegalArgumentException::new("M2 is not generic (m2: " + m2 + ")"));
 		}
@@ -190,7 +192,7 @@ impl TypeInference {
 	/// ///
 	/// /// Private static methods
 	/// ///
-	fn instantiation_set_to_method_usage(method_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, instantiation_set: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation_set::InstantiationSet) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	fn instantiation_set_to_method_usage(method_declaration: &ResolvedMethodDeclaration, instantiation_set: &InstantiationSet) -> MethodUsage {
 		if instantiation_set.is_empty() {
 			return MethodUsage::new(method_declaration);
 		}
@@ -210,7 +212,7 @@ impl TypeInference {
 	/// @param typeParameterDeclarations
 	/// @param inferenceVariables
 	/// @return
-	fn bound_setup(&self, type_parameter_declarations: &java::util::List, inference_variables: &java::util::List) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet {
+	fn bound_setup(&self, type_parameter_declarations: &List, inference_variables: &List) -> BoundSet {
 		if type_parameter_declarations.size() != inference_variables.size() {
 			return Err(IllegalArgumentException::new());
 		}
@@ -241,7 +243,7 @@ impl TypeInference {
 		return bound_set;
 	}
 
-	fn appear_in_throws_clause(&self, p: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, method_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> bool {
+	fn appear_in_throws_clause(&self, p: &ResolvedTypeParameterDeclaration, method_declaration: &ResolvedMethodDeclaration) -> bool {
 		for thrown_type in method_declaration.get_specified_exceptions() {
 			if thrown_type.is_type_variable() && thrown_type.as_type_variable()?.as_type_parameter().equals(p) {
 				return true;
@@ -250,7 +252,7 @@ impl TypeInference {
 		return false;
 	}
 
-	fn formal_parameter_types(&self, method_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration) -> java::util::List {
+	fn formal_parameter_types(&self, method_declaration: &ResolvedMethodDeclaration) -> List {
 		let types: List = LinkedList::new();
 		for i in 0..method_declaration.get_number_of_params() {
 			types.add(&method_declaration.get_param(i).get_type());
@@ -258,15 +260,15 @@ impl TypeInference {
 		return types;
 	}
 
-	fn is_implicitly_typed(&self, lambda_expr: &javaparser_core::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr) -> bool {
+	fn is_implicitly_typed(&self, lambda_expr: &LambdaExpr) -> bool {
 		return lambda_expr.get_parameters().stream().anyMatch(|p| p.get_type().is_unknown_type());
 	}
 
-	fn is_inexact(&self, method_reference_expr: &javaparser_core::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr) -> bool {
+	fn is_inexact(&self, method_reference_expr: &MethodReferenceExpr) -> bool {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	fn is_pertinent_to_applicability(&self, argument: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression) -> bool {
+	fn is_pertinent_to_applicability(&self, argument: &Expression) -> bool {
 		if argument.is_lambda_expr() {
 			let lambda_expr: LambdaExpr = argument as LambdaExpr;
 			if self.is_implicitly_typed(lambda_expr) {
@@ -302,7 +304,7 @@ impl TypeInference {
 		return true;
 	}
 
-	fn test_for_applicability_by_strict_invocation(&self, fs: &java::util::List, es: &java::util::List, theta: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::substitution::Substitution) -> java::util::Optional {
+	fn test_for_applicability_by_strict_invocation(&self, fs: &List, es: &List, theta: &Substitution) -> Optional {
 		let n: i32 = fs.size();
 		let k: i32 = es.size();
 		// ii) Fi is a primitive type but ei is not a standalone expression of a primitive type;
@@ -324,11 +326,11 @@ impl TypeInference {
 		return Optional::of(&self.constraint_set_from_arguments_substitution(fs, es, theta, k));
 	}
 
-	fn type_with_substitution(&self, original_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, substitution: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::substitution::Substitution) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn type_with_substitution(&self, original_type: &ResolvedType, substitution: &Substitution) -> ResolvedType {
 		return substitution.apply(original_type);
 	}
 
-	fn test_for_applicability_by_loose_invocation(&self, fs: &java::util::List, es: &java::util::List, theta: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::substitution::Substitution) -> java::util::Optional {
+	fn test_for_applicability_by_loose_invocation(&self, fs: &List, es: &List, theta: &Substitution) -> Optional {
 		let n: i32 = fs.size();
 		let k: i32 = es.size();
 		if k != n {
@@ -338,7 +340,7 @@ impl TypeInference {
 		return Optional::of(&self.constraint_set_from_arguments_substitution(fs, es, theta, k));
 	}
 
-	fn constraint_set_from_arguments_substitution(&self, fs: &java::util::List, es: &java::util::List, theta: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::substitution::Substitution, k: i32) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula_set::ConstraintFormulaSet {
+	fn constraint_set_from_arguments_substitution(&self, fs: &List, es: &List, theta: &Substitution, k: i32) -> ConstraintFormulaSet {
 		let mut constraint_formula_set: ConstraintFormulaSet = ConstraintFormulaSet::empty();
 		for i in 0..k {
 			let ei: Expression = es.get(i);
@@ -349,7 +351,7 @@ impl TypeInference {
 		return constraint_formula_set;
 	}
 
-	fn test_for_applicability_by_variable_arity_invocation(&self, fs: &java::util::List, es: &java::util::List, theta: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::substitution::Substitution) -> java::util::Optional {
+	fn test_for_applicability_by_variable_arity_invocation(&self, fs: &List, es: &List, theta: &Substitution) -> Optional {
 		let k: i32 = es.size();
 		// Let F'1, ..., F'k be the first k variable arity parameter types of m (§15.12.2.4). C includes,
 		// for all i (1 ≤ i ≤ k) where ei is pertinent to applicability, ‹ei → F'i θ›.

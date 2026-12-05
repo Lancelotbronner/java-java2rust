@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::resolution::declarations::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
 
 /// Declaration of a type pattern expression.
@@ -5,12 +7,12 @@ use crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExp
 /// WARNING: Implemented fairly blindly. Unsure if required or even appropriate. Use with extreme caution.
 /// @author Roger Howell
 /// @see TypePatternExpr
-pub trait ResolvedTypePatternDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration {
+pub trait ResolvedTypePatternDeclaration: ResolvedValueDeclaration {
 	fn is_type_pattern(&self) -> bool {
 		return true;
 	}
 
-	fn as_type_pattern(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_type_pattern_declaration::ResolvedTypePatternDeclaration {
+	fn as_type_pattern(&self) -> ResolvedTypePatternDeclaration {
 		return self;
 	}
 
@@ -18,7 +20,7 @@ pub trait ResolvedTypePatternDeclaration: crate::com::github::javaparser::resolu
 		return true;
 	}
 
-	fn describe_type(&self) -> java::lang::String {
+	fn describe_type(&self) -> String {
 		return self.get_type().describe();
 	}
 }

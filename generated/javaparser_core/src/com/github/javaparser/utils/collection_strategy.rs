@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::utils::*;
+use java::lang::*;
 use crate::com::github::javaparser::java_parser::JavaParser;
 use crate::com::github::javaparser::parse_problem_exception::ParseProblemException;
 use crate::com::github::javaparser::parse_result::ParseResult;
@@ -12,11 +14,11 @@ use java::util::Optional;
 /// A strategy for discovering the structure of a project.
 /// Implementations could read a pom.xml, a Gradle build file, a makefile...
 pub trait CollectionStrategy {
-	fn get_parser_configuration(&self) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration;
+	fn get_parser_configuration(&self) -> ParserConfiguration;
 
-	fn collect(&self, path: &java::nio::file::Path) -> crate::com::github::javaparser::utils::project_root::ProjectRoot;
+	fn collect(&self, path: &Path) -> ProjectRoot;
 
-	fn get_root(&self, file: &java::nio::file::Path) -> java::util::Optional {
+	fn get_root(&self, file: &Path) -> Optional {
 		let r0 = 'try0: {
 			/* final */ let java_parser: JavaParser = JavaParser::new(&self.get_parser_configuration());
 			/* final */ let parse_result: ParseResult<CompilationUnit> = match java_parser.parse(file) {
@@ -31,7 +33,7 @@ pub trait CollectionStrategy {
 							// directory.
 							return Optional::empty();
 						}
-						return storage.map(Storage::getSourceRoot);
+						return storage.map(crate::com::github::javaparser::ast::compilation_unit::Storage::getSourceRoot);
 					}
 					Log::info("Storage information not present -- an issue with providing a string rather than file reference?");
 				}
@@ -57,7 +59,7 @@ pub trait CollectionStrategy {
 		return Optional::empty();
 	}
 
-	fn get_path_matcher(&self, pattern: &java::lang::String) -> java::nio::file::PathMatcher {
+	fn get_path_matcher(&self, pattern: &String) -> PathMatcher {
 		return FileSystems::getDefault().getPathMatcher(pattern);
 	}
 }

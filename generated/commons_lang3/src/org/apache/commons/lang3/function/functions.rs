@@ -1,3 +1,4 @@
+use crate::org::apache::commons::lang3::function::*;
 use java::util::Objects;
 use java::util::Optional;
 use java::util::function::Function;
@@ -14,7 +15,7 @@ impl Functions {
 	/// @param <R>      the type of the result the function returns.
 	/// @return the value the function returns if the function is not {@code null}; {@code null} otherwise.
 	/// @since 3.15.0
-	pub fn apply<T, R>(function: &java::util::function::Function, object: T) -> R {
+	pub fn apply<T, R>(function: &Function, object: T) -> R {
 		return if function != null { function.apply(object) } else { null };
 	}
 
@@ -37,7 +38,7 @@ impl Functions {
 	/// @see #applyNonNull(Object, Function, Function)
 	/// @see #applyNonNull(Object, Function, Function, Function)
 	/// @since 3.19.0
-	pub fn apply_non_null<T, R>(value: T, mapper: &java::util::function::Function) -> R {
+	pub fn apply_non_null<T, R>(value: T, mapper: &Function) -> R {
 		return if value != null { Objects::requireNonNull(mapper, "mapper").apply(value) } else { null };
 	}
 
@@ -63,8 +64,8 @@ impl Functions {
 	/// @see #applyNonNull(Object, Function)
 	/// @see #applyNonNull(Object, Function, Function, Function)
 	/// @since 3.19.0
-	pub fn apply_non_null<T, U, R>(value1: T, mapper1: &java::util::function::Function, mapper2: &java::util::function::Function) -> R {
-		return crate::org::apache::commons::lang3::function::functions::Functions::apply_non_null(&crate::org::apache::commons::lang3::function::functions::Functions::apply_non_null(value1, mapper1), mapper2);
+	pub fn apply_non_null<T, U, R>(value1: T, mapper1: &Function, mapper2: &Function) -> R {
+		return Functions::apply_non_null(&Functions::apply_non_null(value1, mapper1), mapper2);
 	}
 
 	/// Applies values to a chain of functions, where a {@code null} can short-circuit each step. A function is only applied if the previous value is not
@@ -92,8 +93,8 @@ impl Functions {
 	/// @see #applyNonNull(Object, Function)
 	/// @see #applyNonNull(Object, Function, Function)
 	/// @since 3.19.0
-	pub fn apply_non_null<T, U, V, R>(value1: T, mapper1: &java::util::function::Function, mapper2: &java::util::function::Function, mapper3: &java::util::function::Function) -> R {
-		return crate::org::apache::commons::lang3::function::functions::Functions::apply_non_null(&crate::org::apache::commons::lang3::function::functions::Functions::apply_non_null(&crate::org::apache::commons::lang3::function::functions::Functions::apply_non_null(value1, mapper1), mapper2), mapper3);
+	pub fn apply_non_null<T, U, V, R>(value1: T, mapper1: &Function, mapper2: &Function, mapper3: &Function) -> R {
+		return Functions::apply_non_null(&Functions::apply_non_null(&Functions::apply_non_null(value1, mapper1), mapper2), mapper3);
 	}
 
 	/// Starts a fluent chain like {@code function(foo::bar).andThen(...).andThen(...).apply(...);}
@@ -101,11 +102,11 @@ impl Functions {
 	/// @param <R>      Return type.
 	/// @param function the argument to return.
 	/// @return the argument
-	pub fn function<T, R>(function: &java::util::function::Function) -> java::util::function::Function {
+	pub fn function<T, R>(function: &Function) -> Function {
 		return function;
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::function::functions::Functions {
+	fn new() -> Functions {
 	// no instances needed.
 		Functions
 	}

@@ -67,7 +67,7 @@ public class MethodInfo extends FunctionInfo {
 
 	@Override
 	protected void prepare(JavaTranspiler transpiler) {
-		typarams.analyze(resolved, transpiler);
+		typarams.analyze(resolved, transpiler, item == null ? null : item.module);
 		params.analyze(transpiler);
 	}
 

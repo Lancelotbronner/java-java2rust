@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::builder::*;
+use java::lang::*;
 use java::lang::reflect::Type;
 use java::util::Objects;
 use crate::org::apache::commons::lang3::object_utils::ObjectUtils;
@@ -10,14 +12,14 @@ use crate::org::apache::commons::lang3::tuple::pair::Pair;
 /// </p>
 /// @param <T> The type of object contained within this {@link Diff}. Differences between primitive objects are stored as their Object wrapper equivalent.
 /// @since 3.3
-pub trait Diff: crate::org::apache::commons::lang3::tuple::pair::Pair {
+pub trait Diff: Pair {
 	/// Gets the name of the field.
 	/// @return the field name.
-	fn get_field_name(&self) -> java::lang::String;
+	fn get_field_name(&self) -> String;
 	/// Gets the type of the field.
 	/// @return the field type.
 	/// @deprecated Unused, will be removed in 4.0.0.
-	fn get_type(&self) -> java::lang::reflect::Type;
+	fn get_type(&self) -> Type;
 	/// Throws {@link UnsupportedOperationException}.
 	/// @param value
 	/// ignored.
@@ -26,18 +28,18 @@ pub trait Diff: crate::org::apache::commons::lang3::tuple::pair::Pair {
 }
 
 pub struct Diff<T> {
-	base: crate::org::apache::commons::lang3::tuple::pair::Pair,
-	r#type: java::lang::reflect::Type,
-	field_name: java::lang::String,
+	base: Pair,
+	r#type: Type,
+	field_name: String,
 }
 
-impl crate::org::apache::commons::lang3::tuple::pair::Pair for Diff {
+impl Pair for Diff {
 	/// Accepts this key and value as arguments to the given consumer.
 	/// @param <E> The kind of thrown exception or error.
 	/// @param consumer the consumer to call.
 	/// @throws E Thrown when the consumer fails.
 	/// @since 3.13.0
-	fn accept<E: java::lang::Throwable>(&self, consumer: &crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer) /* thrown(E | E) */ { consumer.accept(&self.get_key(), &self.get_value())? }
+	fn accept<E: Throwable>(&self, consumer: &FailableBiConsumer) /* thrown(E | E) */ { consumer.accept(&self.get_key(), &self.get_value())? }
 	/// Applies this key and value as arguments to the given function.
 	/// @param <V> The function return type.
 	/// @param <E> The kind of thrown exception or error.
@@ -45,21 +47,21 @@ impl crate::org::apache::commons::lang3::tuple::pair::Pair for Diff {
 	/// @return the function's return value.
 	/// @throws E Thrown when the consumer fails.
 	/// @since 3.13.0
-	fn apply<V, E: java::lang::Throwable>(&self, function: &crate::org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction) -> V { function.apply(&self.get_key(), &self.get_value())? }
+	fn apply<V, E: Throwable>(&self, function: &FailableBiFunction) -> V { function.apply(&self.get_key(), &self.get_value())? }
 	/// Compares the pair based on the left element followed by the right element.
 	/// The types must be {@link Comparable}.
 	/// @param other  the other pair, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	fn compare_to(&self, other: &crate::org::apache::commons::lang3::tuple::pair::Pair) -> i32 { CompareToBuilder::new().append(&self.get_left(), &other.get_left()).append(&self.get_right(), &other.get_right()).to_comparison() }
+	fn compare_to(&self, other: &Pair) -> i32 { CompareToBuilder::new().append(&self.get_left(), &other.get_left()).append(&self.get_right(), &other.get_right()).to_comparison() }
 	/// Compares this pair to another based on the two elements.
 	/// @param obj  the object to compare to, null returns false.
 	/// @return true if the elements of the pair are equal.
-	fn equals(&self, obj: &java::lang::Object) -> bool {
+	fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
-		if java::lang::instance_of::<Entry>(obj) {
-			/* final */ let other: Entry = obj as Entry;
+		if java::lang::instance_of::<java::util::Map::Entry>(obj) {
+			/* final */ let other: java::util::Map::Entry = obj as java::util::Map::Entry;
 			return Objects::equals(&self.get_key(), &other.getKey()) && Objects::equals(&self.get_value(), &other.getValue());
 		}
 		return false;
@@ -94,24 +96,24 @@ impl crate::org::apache::commons::lang3::tuple::pair::Pair for Diff {
 	/// [fieldname: left-value, right-value]
 	/// </pre>
 	/// @return the string representation.
-	fn to_string(&self) -> java::lang::String { String::format("[%s: %s, %s]", self.field_name, &self.get_left(), &self.get_right()) }
+	fn to_string(&self) -> String { String::format("[%s: %s, %s]", self.field_name, &self.get_left(), &self.get_right()) }
 	/// Returns a {@link String} representation of the {@link Diff}, with the
 	/// following format:
 	/// <pre>
 	/// [fieldname: left-value, right-value]
 	/// </pre>
 	/// @return the string representation.
-	fn to_string(&self) -> java::lang::String { String::format("[%s: %s, %s]", self.field_name, &self.get_left(), &self.get_right()) }
+	fn to_string(&self) -> String { String::format("[%s: %s, %s]", self.field_name, &self.get_left(), &self.get_right()) }
 }
 
-impl crate::org::apache::commons::lang3::builder::diff::Diff for Diff {
+impl Diff for Diff {
 	/// Gets the name of the field.
 	/// @return the field name.
-	fn get_field_name(&self) -> java::lang::String { self.field_name }
+	fn get_field_name(&self) -> String { self.field_name }
 	/// Gets the type of the field.
 	/// @return the field type.
 	/// @deprecated Unused, will be removed in 4.0.0.
-	fn get_type(&self) -> java::lang::reflect::Type { self.r#type }
+	fn get_type(&self) -> Type { self.r#type }
 	/// Throws {@link UnsupportedOperationException}.
 	/// @param value
 	/// ignored.
@@ -124,9 +126,9 @@ impl crate::org::apache::commons::lang3::builder::diff::Diff for Diff {
 impl<T> Diff {
 	const serialVersionUID: i64 = 1;
 
-	fn new(field_name: &java::lang::String) -> crate::org::apache::commons::lang3::builder::diff::Diff {
+	fn new(field_name: &String) -> Diff {
 		let mut self_ = Diff {
-			base: crate::org::apache::commons::lang3::tuple::pair::Pair::new(),
+			base: Pair::new(),
 			r#type: null,
 			field_name: null,
 		};
@@ -136,9 +138,9 @@ impl<T> Diff {
 		self_
 	}
 
-	fn new(field_name: &java::lang::String, r#type: &java::lang::reflect::Type) -> crate::org::apache::commons::lang3::builder::diff::Diff {
+	fn new(field_name: &String, r#type: &Type) -> Diff {
 		let mut self_ = Diff {
-			base: crate::org::apache::commons::lang3::tuple::pair::Pair::new(),
+			base: Pair::new(),
 			r#type: null,
 			field_name: null,
 		};
@@ -151,6 +153,6 @@ impl<T> Diff {
 
 impl<T> java::util::Map::Entry for Diff<T> {}
 
-impl<T> java::lang::Comparable for Diff<T> {}
+impl<T> Comparable for Diff<T> {}
 
 impl<T> java::io::Serializable for Diff<T> {}

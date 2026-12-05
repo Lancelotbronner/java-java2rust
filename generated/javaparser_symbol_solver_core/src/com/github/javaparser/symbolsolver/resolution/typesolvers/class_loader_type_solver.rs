@@ -1,22 +1,24 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typesolvers::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
 use crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory;
 use crate::com::github::javaparser::symbolsolver::utils::module_layer_helper::ModuleLayerHelper;
-use java::util;
+use java::util::*;
 
 /// This TypeSolver wraps a ClassLoader. It can solve all types that the given ClassLoader can load.
 /// This is intended to be used with custom classloaders. To support typical cases based on reflection
 /// just use the ReflectionTypeSolver
 /// @author Federico Tomassetti
 pub struct ClassLoaderTypeSolver {
-	parent: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	class_loader: java::lang::ClassLoader,
-	module_packages: java::util::HashMap,
+	parent: TypeSolver,
+	class_loader: ClassLoader,
+	module_packages: HashMap,
 }
 
 impl ClassLoaderTypeSolver {
-	pub fn new(class_loader: &java::lang::ClassLoader) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::class_loader_type_solver::ClassLoaderTypeSolver {
+	pub fn new(class_loader: &ClassLoader) -> ClassLoaderTypeSolver {
 		let mut self_ = ClassLoaderTypeSolver {
 			parent: null,
 			class_loader: null,
@@ -28,22 +30,22 @@ impl ClassLoaderTypeSolver {
 		self_
 	}
 
-	pub fn new(class_loader: &java::lang::ClassLoader, module_layers: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::class_loader_type_solver::ClassLoaderTypeSolver {
+	pub fn new(class_loader: &ClassLoader, module_layers: &Iterable) -> ClassLoaderTypeSolver {
 		let mut self_ = ClassLoaderTypeSolver::new(class_loader);
 
 		self_.set_module_packages_from_layers(module_layers);
 		self_
 	}
 
-	fn set_module_packages_from_layers(&mut self, module_layers: &java::lang::Iterable) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn set_module_packages_from_layers(&mut self, module_layers: &Iterable) /* thrown(java.lang.IllegalArgumentException) */ {
 		self.module_packages = ModuleLayerHelper::get_module_packages_from_layers(module_layers)?;
 	}
 
-	pub fn get_parent(&self) -> javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver {
+	pub fn get_parent(&self) -> TypeSolver {
 		return self.parent;
 	}
 
-	pub fn set_parent(&mut self, parent: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalStateException) */ {
+	pub fn set_parent(&mut self, parent: &TypeSolver) /* thrown(java.lang.IllegalStateException) */ {
 		Objects::requireNonNull(parent);
 		if self.parent != null {
 			return Err(IllegalStateException::new("This TypeSolver already has a parent."));
@@ -54,11 +56,11 @@ impl ClassLoaderTypeSolver {
 		self.parent = parent;
 	}
 
-	fn filter_name(&self, name: &java::lang::String) -> bool {
+	fn filter_name(&self, name: &String) -> bool {
 		return true;
 	}
 
-	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &java::lang::String, simple_type_name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &String, simple_type_name: &String) -> SymbolReference {
 		if self.filter_name(qualified_module_name) {
 			if self.class_loader == null {
 				return Err(RuntimeException::new("The ClassLoaderTypeSolver has been probably loaded through the bootstrap class loader. This usage is not supported by the JavaSymbolSolver"));
@@ -78,7 +80,7 @@ impl ClassLoaderTypeSolver {
 		return SymbolReference::unsolved();
 	}
 
-	pub fn try_to_solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type(&self, name: &String) -> SymbolReference {
 		if self.filter_name(name) {
 			let r0 = 'try0: {
 				// see https://docs.oracle.com/javase/8/docs/api/java/lang/Class.html#getClassLoader--
@@ -122,4 +124,4 @@ impl ClassLoaderTypeSolver {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::type_solver::TypeSolver for ClassLoaderTypeSolver {}
+impl TypeSolver for ClassLoaderTypeSolver {}

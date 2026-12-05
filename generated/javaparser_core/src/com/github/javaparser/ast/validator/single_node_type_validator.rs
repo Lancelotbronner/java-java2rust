@@ -1,13 +1,15 @@
+use crate::com::github::javaparser::ast::validator::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 
 /// Runs a validator on all nodes of a certain type.
 pub struct SingleNodeTypeValidator<N> {
-	r#type: java::lang::Class,
-	validator: crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator,
+	r#type: Class,
+	validator: TypedValidator,
 }
 
 impl<N> SingleNodeTypeValidator {
-	pub fn new(r#type: &java::lang::Class, validator: &crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator) -> crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator {
+	pub fn new(r#type: &Class, validator: &TypedValidator) -> SingleNodeTypeValidator {
 		let mut self_ = SingleNodeTypeValidator {
 			r#type: null,
 			validator: null,
@@ -18,7 +20,7 @@ impl<N> SingleNodeTypeValidator {
 		self_
 	}
 
-	pub fn accept(&self, node: &crate::com::github::javaparser::ast::node::Node, problem_reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn accept(&self, node: &Node, problem_reporter: &ProblemReporter) /* thrown(java.lang.IllegalArgumentException) */ {
 		if self.r#type.isInstance(node) {
 			self.validator.accept(&self.r#type.cast(node), problem_reporter);
 		}
@@ -26,8 +28,8 @@ impl<N> SingleNodeTypeValidator {
 	}
 }
 
-impl<N> crate::com::github::javaparser::ast::validator::validator::Validator for SingleNodeTypeValidator<N> {}
+impl<N> Validator for SingleNodeTypeValidator<N> {}
 
-impl<N> crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator for SingleNodeTypeValidator<N> {}
+impl<N> TypedValidator for SingleNodeTypeValidator<N> {}
 
 impl<N> java::util::function::BiConsumer for SingleNodeTypeValidator<N> {}

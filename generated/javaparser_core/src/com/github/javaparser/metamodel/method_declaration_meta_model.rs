@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 use java::util::Optional;
@@ -9,13 +10,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct MethodDeclarationMetaModel {
-	base: crate::com::github::javaparser::metamodel::callable_declaration_meta_model::CallableDeclarationMetaModel,
-	body_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: CallableDeclarationMetaModel,
+	body_property_meta_model: PropertyMetaModel,
+	type_property_meta_model: PropertyMetaModel,
 }
 
 impl MethodDeclarationMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::method_declaration_meta_model::MethodDeclarationMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> MethodDeclarationMetaModel {
 		MethodDeclarationMetaModel {
 			base: CallableDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<MethodDeclaration>(), "MethodDeclaration", "com.github.javaparser.ast.body", false, false),
 			body_property_meta_model: null,

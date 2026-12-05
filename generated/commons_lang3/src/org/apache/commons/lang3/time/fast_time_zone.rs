@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::time::*;
+use java::lang::*;
 use java::util::TimeZone;
 use java::util::regex::Matcher;
 use java::util::regex::Pattern;
@@ -9,7 +11,7 @@ pub struct FastTimeZone;
 impl FastTimeZone {
 	/// Gets the GMT TimeZone.
 	/// @return A TimeZone with a raw offset of zero.
-	pub fn get_gmt_time_zone() -> java::util::TimeZone {
+	pub fn get_gmt_time_zone() -> TimeZone {
 		return crate::org::apache::commons::lang3::time::fast_time_zone::GREENWICH;
 	}
 
@@ -17,18 +19,18 @@ impl FastTimeZone {
 	/// <em>(GMT)? hh?(:?mm?)?</em>, where h and m are digits representing hours and minutes.
 	/// @param pattern The GMT offset
 	/// @return A TimeZone with offset from GMT or null, if pattern does not match.
-	pub fn get_gmt_time_zone(pattern: &java::lang::String) -> java::util::TimeZone {
+	pub fn get_gmt_time_zone(pattern: &String) -> TimeZone {
 		if "Z".equals(pattern) || "UTC".equals(pattern) {
 			return crate::org::apache::commons::lang3::time::fast_time_zone::GREENWICH;
 		}
 		/* final */ let m: Matcher = crate::org::apache::commons::lang3::time::fast_time_zone::GMT_PATTERN.matcher(pattern);
 		if m.matches() {
-			/* final */ let hours: i32 = crate::org::apache::commons::lang3::time::fast_time_zone::FastTimeZone::parse_int(&m.group(2));
-			/* final */ let minutes: i32 = crate::org::apache::commons::lang3::time::fast_time_zone::FastTimeZone::parse_int(&m.group(4));
+			/* final */ let hours: i32 = FastTimeZone::parse_int(&m.group(2));
+			/* final */ let minutes: i32 = FastTimeZone::parse_int(&m.group(4));
 			if hours == 0 && minutes == 0 {
 				return crate::org::apache::commons::lang3::time::fast_time_zone::GREENWICH;
 			}
-			return GmtTimeZone::new(&crate::org::apache::commons::lang3::time::fast_time_zone::FastTimeZone::parse_sign(&m.group(1)), hours, minutes);
+			return GmtTimeZone::new(&FastTimeZone::parse_sign(&m.group(1)), hours, minutes);
 		}
 		unimplemented!();
 	}
@@ -39,27 +41,27 @@ impl FastTimeZone {
 	/// i.e. <em>[GMT] (+|-) Hours [[:] Minutes]</em>
 	/// @param id A GMT custom id (or Olson id
 	/// @return A time zone
-	pub fn get_time_zone(id: &java::lang::String) -> java::util::TimeZone {
-		/* final */ let tz: TimeZone = crate::org::apache::commons::lang3::time::fast_time_zone::FastTimeZone::get_gmt_time_zone(id);
+	pub fn get_time_zone(id: &String) -> TimeZone {
+		/* final */ let tz: TimeZone = FastTimeZone::get_gmt_time_zone(id);
 		if tz != null {
 			return tz;
 		}
 		return TimeZones::get_time_zone(id);
 	}
 
-	fn parse_int(group: &java::lang::String) -> i32 {
+	fn parse_int(group: &String) -> i32 {
 		return if group != null { Integer::parseInt(group) } else { 0 };
 	}
 
-	fn parse_sign(group: &java::lang::String) -> bool {
+	fn parse_sign(group: &String) -> bool {
 		return group != null && group.charAt(0) == '-';
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::time::fast_time_zone::FastTimeZone {
+	fn new() -> FastTimeZone {
 		FastTimeZone
 	}
 }
 
-static GMT_PATTERN: java::util::regex::Pattern = Pattern::compile("^(?:(?i)GMT)?([+-])?(\\d\\d?)?(:?(\\d\\d?))?$");
+static GMT_PATTERN: Pattern = Pattern::compile("^(?:(?i)GMT)?([+-])?(\\d\\d?)?(:?(\\d\\d?))?$");
 
-static GREENWICH: java::util::TimeZone = GmtTimeZone::new(false, 0, 0);
+static GREENWICH: TimeZone = GmtTimeZone::new(false, 0, 0);

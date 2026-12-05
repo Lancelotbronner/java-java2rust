@@ -1,9 +1,11 @@
+use crate::com::github::javaparser::symbolsolver::reflectionmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::resolution::context::Context;
 use javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations;
+use javaparser_core::com::github::javaparser::resolution::declarations::*;
 use javaparser_core::com::github::javaparser::resolution::logic::conflicting_generic_types_exception::ConflictingGenericTypesException;
 use javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext;
 use javaparser_core::com::github::javaparser::resolution::logic::method_resolution_capability::MethodResolutionCapability;
@@ -17,11 +19,11 @@ use crate::com::github::javaparser::symbolsolver::core::resolution::method_usage
 use crate::com::github::javaparser::symbolsolver::core::resolution::symbol_resolution_capability::SymbolResolutionCapability;
 use crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration;
 use java::lang::reflect::Field;
-use java::util;
+use java::util::*;
 use java::util::stream::Collectors;
 
 /// @author Federico Tomassetti
-pub trait ReflectionInterfaceDeclaration: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration {
+pub trait ReflectionInterfaceDeclaration: AbstractTypeDeclaration {
 	/// ///
 	/// /// Fields
 	/// ///
@@ -31,14 +33,14 @@ pub trait ReflectionInterfaceDeclaration: crate::com::github::javaparser::symbol
 	/// ///
 	/// /// Public methods
 	/// ///
-	fn is_assignable_by(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool;
-	fn get_package_name(&self) -> java::lang::String;
-	fn get_class_name(&self) -> java::lang::String;
-	fn get_qualified_name(&self) -> java::lang::String;
-	fn solve_method(&self, name: &java::lang::String, parameter_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
-	fn to_string(&self) -> java::lang::String;
-	fn get_usage(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
-	fn equals(&self, o: &java::lang::Object) -> bool;
+	fn is_assignable_by(&self, other: &ResolvedReferenceTypeDeclaration) -> bool;
+	fn get_package_name(&self) -> String;
+	fn get_class_name(&self) -> String;
+	fn get_qualified_name(&self) -> String;
+	fn solve_method(&self, name: &String, parameter_types: &List, static_only: bool) -> SymbolReference;
+	fn to_string(&self) -> String;
+	fn get_usage(&self, node: &Node) -> ResolvedType;
+	fn equals(&self, o: &Object) -> bool;
 	fn hash_code(&self) -> i32;
 	/// Solves method usage with proper generic type inference, including support for varargs methods.
 	/// This method first resolves the basic method signature, then performs generic type inference
@@ -48,14 +50,14 @@ pub trait ReflectionInterfaceDeclaration: crate::com::github::javaparser::symbol
 	/// @param invokationContext the context where the method is invoked
 	/// @param typeParameterValues explicit type parameter values (if any)
 	/// @return an Optional containing the resolved MethodUsage with inferred types, or empty if resolution fails
-	fn solve_method_as_usage(&self, name: &java::lang::String, parameter_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameter_values: &java::util::List) -> java::util::Optional;
+	fn solve_method_as_usage(&self, name: &String, parameter_types: &List, invokation_context: &Context, type_parameter_values: &List) -> Optional;
 	/// Performs generic type inference on a resolved method usage by analyzing the relationship
 	/// between formal parameter types and actual parameter types provided at the call site.
 	/// Handles both regular methods and varargs methods with appropriate constraint collection.
 	/// @param methodUsage the initially resolved method usage
 	/// @param parameterTypes the actual parameter types from the call site
 	/// @return an Optional containing the method usage with inferred generic types, or empty if inference fails
-	fn perform_type_inference(&self, method_usage: &javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, parameter_types: &java::util::List) -> java::util::Optional;
+	fn perform_type_inference(&self, method_usage: &MethodUsage, parameter_types: &List) -> Optional;
 	/// Collects type constraints by comparing formal parameter types with actual parameter types.
 	/// Automatically detects whether the method is varargs and delegates to the appropriate
 	/// constraint collection strategy. Also validates that parameter counts are compatible.
@@ -64,7 +66,7 @@ pub trait ReflectionInterfaceDeclaration: crate::com::github::javaparser::symbol
 	/// @param inferenceContext the inference context for collecting type constraints
 	/// @return a list of type constraints that will be used for generic type resolution
 	/// @throws IllegalArgumentException if parameter counts are incompatible
-	fn collect_type_constraints(&self, method_usage: &javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, parameter_types: &java::util::List, inference_context: &javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext) -> java::util::List;
+	fn collect_type_constraints(&self, method_usage: &MethodUsage, parameter_types: &List, inference_context: &InferenceContext) -> List;
 	/// Validates that the number of actual parameters is compatible with the method signature.
 	/// For regular methods, counts must match exactly. For varargs methods, actual parameter
 	/// count must be at least the number of required parameters (formal count - 1).
@@ -80,7 +82,7 @@ pub trait ReflectionInterfaceDeclaration: crate::com::github::javaparser::symbol
 	/// @param parameterTypes the actual parameter types from the call site
 	/// @param inferenceContext the inference context for collecting constraints
 	/// @return a list of type constraints, one for each parameter position
-	fn collect_regular_constraints(&self, method_usage: &javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, parameter_types: &java::util::List, inference_context: &javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext) -> java::util::List;
+	fn collect_regular_constraints(&self, method_usage: &MethodUsage, parameter_types: &List, inference_context: &InferenceContext) -> List;
 	/// Collects type constraints for varargs methods. This involves two phases:
 	/// 1. Regular parameters: handled like non-varargs methods (one-to-one mapping)
 	/// 2. Varargs parameter: handled specially based on how arguments are passed
@@ -92,7 +94,7 @@ pub trait ReflectionInterfaceDeclaration: crate::com::github::javaparser::symbol
 	/// @param inferenceContext the inference context for collecting constraints
 	/// @param formalParamCount the total number of formal parameters (including varargs)
 	/// @return a list of type constraints covering both regular and varargs parameters
-	fn collect_var_args_constraints(&self, method_usage: &javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, parameter_types: &java::util::List, inference_context: &javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext, formal_param_count: i32) -> java::util::List;
+	fn collect_var_args_constraints(&self, method_usage: &MethodUsage, parameter_types: &List, inference_context: &InferenceContext, formal_param_count: i32) -> List;
 	/// Processes the varargs parameter by determining how arguments are passed and creating
 	/// appropriate type constraints. Handles two scenarios:
 	/// 1. Direct array passing: When exactly one argument is passed to varargs and it's an array,
@@ -107,7 +109,7 @@ pub trait ReflectionInterfaceDeclaration: crate::com::github::javaparser::symbol
 	/// @param inferenceContext the inference context for collecting constraints
 	/// @param constraints the constraint list to add new constraints to
 	/// @throws IllegalStateException if the varargs parameter is not an array type
-	fn process_var_args_parameter(&self, varargs_param_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, parameter_types: &java::util::List, regular_param_count: i32, inference_context: &javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext, constraints: &java::util::List) /* thrown(com.github.javaparser.resolution.logic.ConflictingGenericTypesException | java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */;
+	fn process_var_args_parameter(&self, varargs_param_type: &ResolvedType, parameter_types: &List, regular_param_count: i32, inference_context: &InferenceContext, constraints: &List) /* thrown(com.github.javaparser.resolution.logic.ConflictingGenericTypesException | java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */;
 	/// Determines whether arguments are being passed directly as an array to the varargs parameter.
 	/// This happens when there is exactly one argument for the varargs parameter and that argument
 	/// is an array type. This is a special case that requires different constraint handling.
@@ -115,7 +117,7 @@ pub trait ReflectionInterfaceDeclaration: crate::com::github::javaparser::symbol
 	/// @param regularParamCount the number of regular (non-varargs) parameters
 	/// @param actualParamCount the total number of actual parameters
 	/// @return true if a single array is being passed directly to varargs, false otherwise
-	fn is_direct_array_passing(&self, parameter_types: &java::util::List, regular_param_count: i32, actual_param_count: i32) -> bool;
+	fn is_direct_array_passing(&self, parameter_types: &List, regular_param_count: i32, actual_param_count: i32) -> bool;
 	/// Applies the inferred generic types to the method usage by resolving all collected constraints
 	/// and updating both parameter types and return type with their concrete resolved types.
 	/// This is the final step that produces a fully resolved MethodUsage with no remaining generic placeholders.
@@ -124,43 +126,43 @@ pub trait ReflectionInterfaceDeclaration: crate::com::github::javaparser::symbol
 	/// @param inferenceContext the inference context containing all type relationships
 	/// @return an Optional containing the fully resolved MethodUsage
 	/// @throws ConflictingGenericTypesException if type constraints are contradictory
-	fn resolve_inferred_types(&self, method_usage: &mut javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, constraints: &java::util::List, inference_context: &javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext) -> java::util::Optional;
-	fn can_be_assigned_to(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool;
-	fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool;
+	fn resolve_inferred_types(&self, method_usage: &mut MethodUsage, constraints: &List, inference_context: &InferenceContext) -> Optional;
+	fn can_be_assigned_to(&self, other: &ResolvedReferenceTypeDeclaration) -> bool;
+	fn is_assignable_by(&self, r#type: &ResolvedType) -> bool;
 	fn is_type_parameter(&self) -> bool;
-	fn get_field(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration;
-	fn get_all_fields(&self) -> java::util::List;
-	fn solve_symbol(&self, name: &java::lang::String, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
-	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List;
-	fn get_declared_methods(&self) -> java::util::Set;
-	fn has_field(&self, name: &java::lang::String) -> bool;
-	fn get_name(&self) -> java::lang::String;
+	fn get_field(&self, name: &String) -> ResolvedFieldDeclaration;
+	fn get_all_fields(&self) -> List;
+	fn solve_symbol(&self, name: &String, type_solver: &TypeSolver) -> SymbolReference;
+	fn get_ancestors(&self, accept_incomplete_list: bool) -> List;
+	fn get_declared_methods(&self) -> Set;
+	fn has_field(&self, name: &String) -> bool;
+	fn get_name(&self) -> String;
 	fn is_interface(&self) -> bool;
-	fn get_interfaces_extended(&self) -> java::util::List;
-	fn container_type(&self) -> java::util::Optional;
-	fn internal_types(&self) -> java::util::Set;
-	fn as_interface(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration;
-	fn has_directly_annotation(&self, canonical_name: &java::lang::String) -> bool;
-	fn get_type_parameters(&self) -> java::util::List;
-	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
-	fn get_constructors(&self) -> java::util::List;
+	fn get_interfaces_extended(&self) -> List;
+	fn container_type(&self) -> Optional;
+	fn internal_types(&self) -> Set;
+	fn as_interface(&self) -> ResolvedInterfaceDeclaration;
+	fn has_directly_annotation(&self, canonical_name: &String) -> bool;
+	fn get_type_parameters(&self) -> List;
+	fn access_specifier(&self) -> AccessSpecifier;
+	fn get_constructors(&self) -> List;
 }
 
 pub struct ReflectionInterfaceDeclaration {
-	base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration,
-	clazz: java::lang::Class,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	reflection_class_adapter: crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_class_adapter::ReflectionClassAdapter,
+	base: AbstractTypeDeclaration,
+	clazz: Class,
+	type_solver: TypeSolver,
+	reflection_class_adapter: ReflectionClassAdapter,
 }
 
-impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration for ReflectionInterfaceDeclaration {
+impl AbstractTypeDeclaration for ReflectionInterfaceDeclaration {
 	/*
 	     * Returns all methods which have distinct "enhanced" signature declared in this type and all members.
 	     * An "enhanced" signature include the return type which is used sometimes to identify functional interfaces.
 	     * This is a different implementation from the previous one which returned all methods which have a distinct
 	     * signature (based on method name and qualified parameter types)
 	     */
-	fn get_all_methods(&self) -> java::util::Set {
+	fn get_all_methods(&self) -> Set {
 		let methods: Set = HashSet::new();
 		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
@@ -193,7 +195,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	fn is_functional_interface(&self) -> bool { FunctionalInterfaceLogic::get_functional_method(self).isPresent() }
 }
 
-impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_interface_declaration::ReflectionInterfaceDeclaration for ReflectionInterfaceDeclaration {
+impl ReflectionInterfaceDeclaration for ReflectionInterfaceDeclaration {
 	/// ///
 	/// /// Fields
 	/// ///
@@ -203,25 +205,25 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	/// ///
 	/// /// Public methods
 	/// ///
-	fn is_assignable_by(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool { self.is_assignable_by(ReferenceTypeImpl::new(other)) }
-	fn get_package_name(&self) -> java::lang::String {
+	fn is_assignable_by(&self, other: &ResolvedReferenceTypeDeclaration) -> bool { self.is_assignable_by(ReferenceTypeImpl::new(other)) }
+	fn get_package_name(&self) -> String {
 		if self.clazz.getPackage() != null {
 			return self.clazz.getPackage().getName();
 		}
 		unimplemented!();
 	}
-	fn get_class_name(&self) -> java::lang::String {
+	fn get_class_name(&self) -> String {
 		let canonical_name: String = self.clazz.getCanonicalName();
 		if canonical_name != null && self.get_package_name() != null {
 			return canonical_name.substring(self.get_package_name().length() + 1);
 		}
 		unimplemented!();
 	}
-	fn get_qualified_name(&self) -> java::lang::String { self.clazz.getCanonicalName() }
-	fn solve_method(&self, name: &java::lang::String, parameter_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { ReflectionMethodResolutionLogic::solve_method(name, parameter_types, static_only, self.type_solver, self, self.clazz) }
-	fn to_string(&self) -> java::lang::String { self.getClass().getSimpleName() + "{" + "clazz=" + self.clazz.getCanonicalName() + '}' }
-	fn get_usage(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType { ReferenceTypeImpl::new(self) }
-	fn equals(&self, o: &java::lang::Object) -> bool {
+	fn get_qualified_name(&self) -> String { self.clazz.getCanonicalName() }
+	fn solve_method(&self, name: &String, parameter_types: &List, static_only: bool) -> SymbolReference { ReflectionMethodResolutionLogic::solve_method(name, parameter_types, static_only, self.type_solver, self, self.clazz) }
+	fn to_string(&self) -> String { self.getClass().getSimpleName() + "{" + "clazz=" + self.clazz.getCanonicalName() + '}' }
+	fn get_usage(&self, node: &Node) -> ResolvedType { ReferenceTypeImpl::new(self) }
+	fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -243,7 +245,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	/// @param invokationContext the context where the method is invoked
 	/// @param typeParameterValues explicit type parameter values (if any)
 	/// @return an Optional containing the resolved MethodUsage with inferred types, or empty if resolution fails
-	fn solve_method_as_usage(&self, name: &java::lang::String, parameter_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameter_values: &java::util::List) -> java::util::Optional {
+	fn solve_method_as_usage(&self, name: &String, parameter_types: &List, invokation_context: &Context, type_parameter_values: &List) -> Optional {
 		let res: Optional = ReflectionMethodResolutionLogic::solve_method_as_usage(name, parameter_types, self.type_solver, invokation_context, type_parameter_values, self, self.clazz);
 		if !res.isPresent() {
 			return res;
@@ -256,7 +258,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	/// @param methodUsage the initially resolved method usage
 	/// @param parameterTypes the actual parameter types from the call site
 	/// @return an Optional containing the method usage with inferred generic types, or empty if inference fails
-	fn perform_type_inference(&self, method_usage: &javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, parameter_types: &java::util::List) -> java::util::Optional {
+	fn perform_type_inference(&self, method_usage: &MethodUsage, parameter_types: &List) -> Optional {
 		let r0 = 'try0: {
 			let inference_context: InferenceContext = InferenceContext::new(self.type_solver);
 			let constraint_pairs: List = self.collect_type_constraints(method_usage, parameter_types, inference_context);
@@ -283,7 +285,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	/// @param inferenceContext the inference context for collecting type constraints
 	/// @return a list of type constraints that will be used for generic type resolution
 	/// @throws IllegalArgumentException if parameter counts are incompatible
-	fn collect_type_constraints(&self, method_usage: &javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, parameter_types: &java::util::List, inference_context: &javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext) -> java::util::List {
+	fn collect_type_constraints(&self, method_usage: &MethodUsage, parameter_types: &List, inference_context: &InferenceContext) -> List {
 		let is_var_args: bool = method_usage.get_declaration().has_variadic_parameter();
 		let formal_param_count: i32 = method_usage.get_no_params();
 		let actual_param_count: i32 = parameter_types.size();
@@ -316,7 +318,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	/// @param parameterTypes the actual parameter types from the call site
 	/// @param inferenceContext the inference context for collecting constraints
 	/// @return a list of type constraints, one for each parameter position
-	fn collect_regular_constraints(&self, method_usage: &javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, parameter_types: &java::util::List, inference_context: &javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext) -> java::util::List {
+	fn collect_regular_constraints(&self, method_usage: &MethodUsage, parameter_types: &List, inference_context: &InferenceContext) -> List {
 		let constraints: List = LinkedList::new();
 		for i in 0..parameter_types.size() {
 			let formal_type: ResolvedType = method_usage.get_param_type(i);
@@ -336,7 +338,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	/// @param inferenceContext the inference context for collecting constraints
 	/// @param formalParamCount the total number of formal parameters (including varargs)
 	/// @return a list of type constraints covering both regular and varargs parameters
-	fn collect_var_args_constraints(&self, method_usage: &javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, parameter_types: &java::util::List, inference_context: &javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext, formal_param_count: i32) -> java::util::List {
+	fn collect_var_args_constraints(&self, method_usage: &MethodUsage, parameter_types: &List, inference_context: &InferenceContext, formal_param_count: i32) -> List {
 		let constraints: List = LinkedList::new();
 		let regular_param_count: i32 = formal_param_count - 1;
 		// Process regular parameters
@@ -366,7 +368,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	/// @param inferenceContext the inference context for collecting constraints
 	/// @param constraints the constraint list to add new constraints to
 	/// @throws IllegalStateException if the varargs parameter is not an array type
-	fn process_var_args_parameter(&self, varargs_param_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, parameter_types: &java::util::List, regular_param_count: i32, inference_context: &javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext, constraints: &java::util::List) /* thrown(com.github.javaparser.resolution.logic.ConflictingGenericTypesException | java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
+	fn process_var_args_parameter(&self, varargs_param_type: &ResolvedType, parameter_types: &List, regular_param_count: i32, inference_context: &InferenceContext, constraints: &List) /* thrown(com.github.javaparser.resolution.logic.ConflictingGenericTypesException | java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
 		if !varargs_param_type.is_array() {
 			return Err(IllegalStateException::new("Varargs parameter is not an array type"));
 		}
@@ -391,7 +393,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	/// @param regularParamCount the number of regular (non-varargs) parameters
 	/// @param actualParamCount the total number of actual parameters
 	/// @return true if a single array is being passed directly to varargs, false otherwise
-	fn is_direct_array_passing(&self, parameter_types: &java::util::List, regular_param_count: i32, actual_param_count: i32) -> bool { actual_param_count == regular_param_count + 1 && parameter_types.get(regular_param_count).is_array() }
+	fn is_direct_array_passing(&self, parameter_types: &List, regular_param_count: i32, actual_param_count: i32) -> bool { actual_param_count == regular_param_count + 1 && parameter_types.get(regular_param_count).is_array() }
 	/// Applies the inferred generic types to the method usage by resolving all collected constraints
 	/// and updating both parameter types and return type with their concrete resolved types.
 	/// This is the final step that produces a fully resolved MethodUsage with no remaining generic placeholders.
@@ -400,7 +402,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	/// @param inferenceContext the inference context containing all type relationships
 	/// @return an Optional containing the fully resolved MethodUsage
 	/// @throws ConflictingGenericTypesException if type constraints are contradictory
-	fn resolve_inferred_types(&self, method_usage: &mut javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage, constraints: &java::util::List, inference_context: &javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext) -> java::util::Optional {
+	fn resolve_inferred_types(&self, method_usage: &mut MethodUsage, constraints: &List, inference_context: &InferenceContext) -> Optional {
 		// Resolve return type
 		let return_type: ResolvedType = inference_context.add_single(&method_usage.return_type())?;
 		// Apply resolved parameter types
@@ -416,7 +418,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 		method_usage = method_usage.replace_return_type(&inference_context.resolve(return_type)?);
 		return Optional::of(method_usage);
 	}
-	fn can_be_assigned_to(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool {
+	fn can_be_assigned_to(&self, other: &ResolvedReferenceTypeDeclaration) -> bool {
 		if java::lang::instance_of::<LambdaArgumentTypePlaceholder>(other) {
 			return self.is_functional_interface();
 		}
@@ -443,11 +445,11 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 	/// ///
 	/// /// Public methods
 	/// ///
-	fn is_assignable_by(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool { self.is_assignable_by(ReferenceTypeImpl::new(other)) }
+	fn is_assignable_by(&self, other: &ResolvedReferenceTypeDeclaration) -> bool { self.is_assignable_by(ReferenceTypeImpl::new(other)) }
 	fn is_type_parameter(&self) -> bool { false }
-	fn get_field(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration { self.reflection_class_adapter.get_field(name)? }
-	fn get_all_fields(&self) -> java::util::List { self.reflection_class_adapter.get_all_fields() }
-	fn solve_symbol(&self, name: &java::lang::String, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn get_field(&self, name: &String) -> ResolvedFieldDeclaration { self.reflection_class_adapter.get_field(name)? }
+	fn get_all_fields(&self) -> List { self.reflection_class_adapter.get_all_fields() }
+	fn solve_symbol(&self, name: &String, type_solver: &TypeSolver) -> SymbolReference {
 		for field in self.clazz.getFields() {
 			if field.getName().equals(name) {
 				return SymbolReference::solved(ReflectionFieldDeclaration::new(field, type_solver));
@@ -455,31 +457,31 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_i
 		}
 		return SymbolReference::unsolved();
 	}
-	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List { self.reflection_class_adapter.get_ancestors()? }
-	fn get_declared_methods(&self) -> java::util::Set { self.reflection_class_adapter.get_declared_methods() }
-	fn has_field(&self, name: &java::lang::String) -> bool { self.reflection_class_adapter.has_field(name) }
-	fn get_name(&self) -> java::lang::String { self.clazz.getSimpleName() }
+	fn get_ancestors(&self, accept_incomplete_list: bool) -> List { self.reflection_class_adapter.get_ancestors()? }
+	fn get_declared_methods(&self) -> Set { self.reflection_class_adapter.get_declared_methods() }
+	fn has_field(&self, name: &String) -> bool { self.reflection_class_adapter.has_field(name) }
+	fn get_name(&self) -> String { self.clazz.getSimpleName() }
 	fn is_interface(&self) -> bool { true }
-	fn get_interfaces_extended(&self) -> java::util::List {
+	fn get_interfaces_extended(&self) -> List {
 		let res: List = ArrayList::new();
 		for i in self.clazz.getInterfaces() {
 			res.add(ReferenceTypeImpl::new(ReflectionInterfaceDeclaration::new(i, self.type_solver)));
 		}
 		return res;
 	}
-	fn container_type(&self) -> java::util::Optional { self.reflection_class_adapter.container_type()? }
-	fn internal_types(&self) -> java::util::Set { Arrays::stream(&self.clazz.getDeclaredClasses()).map(|ic| ReflectionFactory::type_declaration_for(ic, self.type_solver)?).collect(&Collectors::toSet()) }
-	fn as_interface(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration { self }
-	fn has_directly_annotation(&self, canonical_name: &java::lang::String) -> bool { self.reflection_class_adapter.has_directly_annotation(canonical_name) }
-	fn get_type_parameters(&self) -> java::util::List { self.reflection_class_adapter.get_type_parameters() }
-	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier { ReflectionFactory::modifiers_to_access_level(&self.clazz.getModifiers()) }
-	fn get_constructors(&self) -> java::util::List { Collections::emptyList() }
+	fn container_type(&self) -> Optional { self.reflection_class_adapter.container_type()? }
+	fn internal_types(&self) -> Set { Arrays::stream(&self.clazz.getDeclaredClasses()).map(|ic| ReflectionFactory::type_declaration_for(ic, self.type_solver)?).collect(&Collectors::toSet()) }
+	fn as_interface(&self) -> ResolvedInterfaceDeclaration { self }
+	fn has_directly_annotation(&self, canonical_name: &String) -> bool { self.reflection_class_adapter.has_directly_annotation(canonical_name) }
+	fn get_type_parameters(&self) -> List { self.reflection_class_adapter.get_type_parameters() }
+	fn access_specifier(&self) -> AccessSpecifier { ReflectionFactory::modifiers_to_access_level(&self.clazz.getModifiers()) }
+	fn get_constructors(&self) -> List { Collections::emptyList() }
 }
 
 impl ReflectionInterfaceDeclaration {
-	pub fn new(clazz: &java::lang::Class, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_interface_declaration::ReflectionInterfaceDeclaration {
+	pub fn new(clazz: &Class, type_solver: &TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> ReflectionInterfaceDeclaration {
 		let mut self_ = ReflectionInterfaceDeclaration {
-			base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration::new(),
+			base: AbstractTypeDeclaration::new(),
 			clazz: null,
 			type_solver: null,
 			reflection_class_adapter: null,
@@ -495,34 +497,34 @@ impl ReflectionInterfaceDeclaration {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration for ReflectionInterfaceDeclaration {}
+impl ResolvedInterfaceDeclaration for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration for ReflectionInterfaceDeclaration {}
+impl ResolvedReferenceTypeDeclaration for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for ReflectionInterfaceDeclaration {}
+impl ResolvedTypeDeclaration for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionInterfaceDeclaration {}
+impl ResolvedDeclaration for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionInterfaceDeclaration {}
+impl AssociableToAST for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for ReflectionInterfaceDeclaration {}
+impl ResolvedTypeParametrizable for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for ReflectionInterfaceDeclaration {}
+impl ResolvedTypeParametrizable for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for ReflectionInterfaceDeclaration {}
+impl HasAccessSpecifier for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::resolution::logic::method_resolution_capability::MethodResolutionCapability for ReflectionInterfaceDeclaration {}
+impl MethodResolutionCapability for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::symbolsolver::core::resolution::method_usage_resolution_capability::MethodUsageResolutionCapability for ReflectionInterfaceDeclaration {}
+impl MethodUsageResolutionCapability for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::symbolsolver::core::resolution::symbol_resolution_capability::SymbolResolutionCapability for ReflectionInterfaceDeclaration {}
+impl SymbolResolutionCapability for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration for ReflectionInterfaceDeclaration {}
+impl ResolvedReferenceTypeDeclaration for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for ReflectionInterfaceDeclaration {}
+impl ResolvedTypeDeclaration for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionInterfaceDeclaration {}
+impl ResolvedDeclaration for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionInterfaceDeclaration {}
+impl AssociableToAST for ReflectionInterfaceDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for ReflectionInterfaceDeclaration {}
+impl ResolvedTypeParametrizable for ReflectionInterfaceDeclaration {}

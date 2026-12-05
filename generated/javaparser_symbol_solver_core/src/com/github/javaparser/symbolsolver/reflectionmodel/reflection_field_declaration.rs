@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::reflectionmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration;
@@ -8,13 +10,13 @@ use java::lang::reflect::Modifier;
 
 /// @author Federico Tomassetti
 pub struct ReflectionFieldDeclaration {
-	field: java::lang::reflect::Field,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	r#type: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	field: Field,
+	type_solver: TypeSolver,
+	r#type: ResolvedType,
 }
 
 impl ReflectionFieldDeclaration {
-	pub fn new(field: &java::lang::reflect::Field, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_field_declaration::ReflectionFieldDeclaration {
+	pub fn new(field: &Field, type_solver: &TypeSolver) -> ReflectionFieldDeclaration {
 		let mut self_ = ReflectionFieldDeclaration {
 			field: null,
 			type_solver: null,
@@ -27,7 +29,7 @@ impl ReflectionFieldDeclaration {
 		self_
 	}
 
-	fn new(field: &java::lang::reflect::Field, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_field_declaration::ReflectionFieldDeclaration {
+	fn new(field: &Field, type_solver: &TypeSolver, r#type: &ResolvedType) -> ReflectionFieldDeclaration {
 		let mut self_ = ReflectionFieldDeclaration {
 			field: null,
 			type_solver: null,
@@ -40,16 +42,16 @@ impl ReflectionFieldDeclaration {
 		self_
 	}
 
-	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type(&self) -> ResolvedType {
 		return self.r#type;
 	}
 
-	fn calc_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn calc_type(&self) -> ResolvedType {
 		// TODO consider interfaces, enums, primitive types, arrays
 		return ReflectionFactory::type_usage_for(&self.field.getGenericType(), self.type_solver)?;
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.field.getName();
 	}
 
@@ -65,11 +67,11 @@ impl ReflectionFieldDeclaration {
 		return true;
 	}
 
-	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration {
+	pub fn declaring_type(&self) -> ResolvedTypeDeclaration {
 		return ReflectionFactory::type_declaration_for(&self.field.getDeclaringClass(), self.type_solver)?;
 	}
 
-	pub fn replace_type(&self, field_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
+	pub fn replace_type(&self, field_type: &ResolvedType) -> ResolvedFieldDeclaration {
 		return ReflectionFieldDeclaration::new(self.field, self.type_solver, field_type);
 	}
 
@@ -81,17 +83,17 @@ impl ReflectionFieldDeclaration {
 		return false;
 	}
 
-	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
+	pub fn access_specifier(&self) -> AccessSpecifier {
 		return ReflectionFactory::modifiers_to_access_level(&self.field.getModifiers());
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration for ReflectionFieldDeclaration {}
+impl ResolvedFieldDeclaration for ReflectionFieldDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for ReflectionFieldDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for ReflectionFieldDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionFieldDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionFieldDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionFieldDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionFieldDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for ReflectionFieldDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for ReflectionFieldDeclaration {}

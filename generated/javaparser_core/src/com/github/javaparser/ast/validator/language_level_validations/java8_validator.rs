@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
 use crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 use crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator;
 use crate::com::github::javaparser::ast::validator::validator::Validator;
@@ -7,9 +8,9 @@ use crate::com::github::javaparser::ast::validator::language_level_validations::
 /// @see <a href="https://openjdk.java.net/projects/jdk8/">https://openjdk.java.net/projects/jdk8/</a>
 /// @see <a href="https://openjdk.java.net/projects/jdk8/features">https://openjdk.java.net/projects/jdk8/features</a>
 pub struct Java8Validator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java7_validator::Java7Validator,
-	modifiers_without_private_interface_methods: crate::com::github::javaparser::ast::validator::validator::Validator = ModifierValidator::new(true, true, false),
-	default_methods_in_interface: crate::com::github::javaparser::ast::validator::validator::Validator = SingleNodeTypeValidator::new(java::lang::class_of::<ClassOrInterfaceDeclaration>(), |n, reporter| {
+	base: Java7Validator,
+	modifiers_without_private_interface_methods: Validator = ModifierValidator::new(true, true, false),
+	default_methods_in_interface: Validator = SingleNodeTypeValidator::new(java::lang::class_of::<ClassOrInterfaceDeclaration>(), |n, reporter| {
 	if n.is_interface() {
 		n.get_methods().for_each(|m| {
 			if m.is_default() && !m.get_body().is_present() {
@@ -21,7 +22,7 @@ pub struct Java8Validator {
 }
 
 impl Java8Validator {
-	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java8_validator::Java8Validator {
+	pub fn new() /* thrown(java.lang.AssertionError) */ -> Java8Validator {
 		let mut self_ = Java8Validator {
 			base: Java7Validator::new(),
 			..
@@ -36,7 +37,7 @@ impl Java8Validator {
 	}
 }
 
-impl crate::com::github::javaparser::ast::validator::validator::Validator for Java8Validator {}
+impl Validator for Java8Validator {}
 
 impl crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java8Validator {}
 

@@ -1,17 +1,20 @@
+use crate::com::github::javaparser::resolution::types::*;
+use java::lang::*;
+
 /// The special type void.
 /// @author Federico Tomassetti
 pub struct ResolvedVoidType;
 
 impl ResolvedVoidType {
-	fn new() -> crate::com::github::javaparser::resolution::types::resolved_void_type::ResolvedVoidType {
+	fn new() -> ResolvedVoidType {
 		ResolvedVoidType
 	}
 
-	pub fn describe(&self) -> java::lang::String {
+	pub fn describe(&self) -> String {
 		return "void";
 	}
 
-	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &ResolvedType) -> bool {
 		// In short, nothing can be assign to "void".
 		return false;
 	}
@@ -20,11 +23,11 @@ impl ResolvedVoidType {
 		return true;
 	}
 
-	pub fn to_descriptor(&self) -> java::lang::String {
+	pub fn to_descriptor(&self) -> String {
 		return "V";
 	}
 }
 
-impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for ResolvedVoidType {}
+impl ResolvedType for ResolvedVoidType {}
 
-pub static INSTANCE: crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType = ResolvedVoidType::new();
+pub static INSTANCE: ResolvedType = ResolvedVoidType::new();

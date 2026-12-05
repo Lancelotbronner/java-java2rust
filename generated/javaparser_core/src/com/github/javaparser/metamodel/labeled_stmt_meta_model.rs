@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt;
 use java::util::Optional;
@@ -9,13 +10,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct LabeledStmtMetaModel {
-	base: crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel,
-	label_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	statement_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: StatementMetaModel,
+	label_property_meta_model: PropertyMetaModel,
+	statement_property_meta_model: PropertyMetaModel,
 }
 
 impl LabeledStmtMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::labeled_stmt_meta_model::LabeledStmtMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> LabeledStmtMetaModel {
 		LabeledStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<LabeledStmt>(), "LabeledStmt", "com.github.javaparser.ast.stmt", false, false),
 			label_property_meta_model: null,

@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
 use java::util::Optional;
@@ -9,16 +10,16 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ExplicitConstructorInvocationStmtMetaModel {
-	base: crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel,
-	arguments_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	expression_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	is_this_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_arguments_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	using_diamond_operator_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: StatementMetaModel,
+	arguments_property_meta_model: PropertyMetaModel,
+	expression_property_meta_model: PropertyMetaModel,
+	is_this_property_meta_model: PropertyMetaModel,
+	type_arguments_property_meta_model: PropertyMetaModel,
+	using_diamond_operator_property_meta_model: PropertyMetaModel,
 }
 
 impl ExplicitConstructorInvocationStmtMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::explicit_constructor_invocation_stmt_meta_model::ExplicitConstructorInvocationStmtMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ExplicitConstructorInvocationStmtMetaModel {
 		ExplicitConstructorInvocationStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ExplicitConstructorInvocationStmt>(), "ExplicitConstructorInvocationStmt", "com.github.javaparser.ast.stmt", false, false),
 			arguments_property_meta_model: null,

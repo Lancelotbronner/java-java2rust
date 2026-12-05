@@ -84,6 +84,8 @@ public class EnumTest {
 			}
 			""";
 		String expected = """
+			use java::lang::*;
+
 			pub enum Color {
 				Red,
 				Green,
@@ -91,11 +93,11 @@ public class EnumTest {
 			}
 			
 			impl Color {
-				pub fn desc(&self) -> java::lang::String {
+				pub fn desc(&self) -> String {
 					return "c";
 				}
 			
-				pub fn find(s: &java::lang::String) -> crate::Color {
+				pub fn find(s: &String) -> Color {
 					return Color::Red;
 				}
 			}

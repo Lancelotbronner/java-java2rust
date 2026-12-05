@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::comments::line_comment::LineComment;
 use java::util::Optional;
@@ -9,11 +10,11 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct LineCommentMetaModel {
-	base: crate::com::github::javaparser::metamodel::comment_meta_model::CommentMetaModel,
+	base: CommentMetaModel,
 }
 
 impl LineCommentMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::line_comment_meta_model::LineCommentMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> LineCommentMetaModel {
 		LineCommentMetaModel {
 			base: CommentMetaModel::new(super_base_node_meta_model, java::lang::class_of::<LineComment>(), "LineComment", "com.github.javaparser.ast.comments", false, false),
 		}

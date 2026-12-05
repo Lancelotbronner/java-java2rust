@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::text::*;
+use java::lang::*;
 use java::text::Format;
 use java::util::Locale;
 
@@ -12,5 +14,5 @@ pub trait FormatFactory {
 	/// {@link java.text.MessageFormat}.
 	/// @param locale    The locale, may be null.
 	/// @return The format instance.
-	fn get_format(&self, name: &java::lang::String, arguments: &java::lang::String, locale: &java::util::Locale) -> java::text::Format;
+	fn get_format(&self, name: &String, arguments: &String, locale: &Locale) -> Format;
 }

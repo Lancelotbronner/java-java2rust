@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::util::Objects;
 
 //@Immutable
@@ -9,7 +11,7 @@ impl ClassPathUtils {
 	/// @return a package name.
 	/// @throws NullPointerException if {@code path} is null.
 	/// @since 3.13.0
-	pub fn package_to_path(path: &java::lang::String) -> java::lang::String {
+	pub fn package_to_path(path: &String) -> String {
 		return Objects::requireNonNull(path, "path").replace('.', '/');
 	}
 
@@ -18,7 +20,7 @@ impl ClassPathUtils {
 	/// @return a package name.
 	/// @throws NullPointerException if {@code path} is null.
 	/// @since 3.13.0
-	pub fn path_to_package(path: &java::lang::String) -> java::lang::String {
+	pub fn path_to_package(path: &String) -> String {
 		return Objects::requireNonNull(path, "path").replace('/', '.');
 	}
 
@@ -33,10 +35,10 @@ impl ClassPathUtils {
 	/// @param resourceName the resource name to construct the fully qualified name for.
 	/// @return the fully qualified name of the resource with name {@code resourceName}.
 	/// @throws NullPointerException if either {@code context} or {@code resourceName} is null.
-	pub fn to_fully_qualified_name(context: &java::lang::Class, resource_name: &java::lang::String) -> java::lang::String {
+	pub fn to_fully_qualified_name(context: &Class, resource_name: &String) -> String {
 		Objects::requireNonNull(context, "context");
 		Objects::requireNonNull(resource_name, "resourceName");
-		return crate::org::apache::commons::lang3::class_path_utils::ClassPathUtils::to_fully_qualified_name(&context.getPackage(), resource_name);
+		return ClassPathUtils::to_fully_qualified_name(&context.getPackage(), resource_name);
 	}
 
 	/// Returns the fully qualified name for the resource with name {@code resourceName} relative to the given context.
@@ -50,7 +52,7 @@ impl ClassPathUtils {
 	/// @param resourceName the resource name to construct the fully qualified name for.
 	/// @return the fully qualified name of the resource with name {@code resourceName}.
 	/// @throws NullPointerException if either {@code context} or {@code resourceName} is null.
-	pub fn to_fully_qualified_name(context: &java::lang::Package, resource_name: &java::lang::String) -> java::lang::String {
+	pub fn to_fully_qualified_name(context: &Package, resource_name: &String) -> String {
 		Objects::requireNonNull(context, "context");
 		Objects::requireNonNull(resource_name, "resourceName");
 		return context.getName() + "." + resource_name;
@@ -67,10 +69,10 @@ impl ClassPathUtils {
 	/// @param resourceName the resource name to construct the fully qualified path for.
 	/// @return the fully qualified path of the resource with name {@code resourceName}.
 	/// @throws NullPointerException if either {@code context} or {@code resourceName} is null.
-	pub fn to_fully_qualified_path(context: &java::lang::Class, resource_name: &java::lang::String) -> java::lang::String {
+	pub fn to_fully_qualified_path(context: &Class, resource_name: &String) -> String {
 		Objects::requireNonNull(context, "context");
 		Objects::requireNonNull(resource_name, "resourceName");
-		return crate::org::apache::commons::lang3::class_path_utils::ClassPathUtils::to_fully_qualified_path(&context.getPackage(), resource_name);
+		return ClassPathUtils::to_fully_qualified_path(&context.getPackage(), resource_name);
 	}
 
 	/// Returns the fully qualified path for the resource with name {@code resourceName} relative to the given context.
@@ -84,13 +86,13 @@ impl ClassPathUtils {
 	/// @param resourceName the resource name to construct the fully qualified path for.
 	/// @return the fully qualified path of the resource with name {@code resourceName}.
 	/// @throws NullPointerException if either {@code context} or {@code resourceName} is null.
-	pub fn to_fully_qualified_path(context: &java::lang::Package, resource_name: &java::lang::String) -> java::lang::String {
+	pub fn to_fully_qualified_path(context: &Package, resource_name: &String) -> String {
 		Objects::requireNonNull(context, "context");
 		Objects::requireNonNull(resource_name, "resourceName");
-		return crate::org::apache::commons::lang3::class_path_utils::ClassPathUtils::package_to_path(&context.getName()) + "/" + resource_name;
+		return ClassPathUtils::package_to_path(&context.getName()) + "/" + resource_name;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::class_path_utils::ClassPathUtils {
+	pub fn new() -> ClassPathUtils {
 	// empty
 		ClassPathUtils
 	}

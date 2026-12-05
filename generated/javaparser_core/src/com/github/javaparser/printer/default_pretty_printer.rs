@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
 use crate::com::github::javaparser::printer::configuration::default_printer_configuration::DefaultPrinterConfiguration;
@@ -6,29 +8,29 @@ use java::util::function::Function;
 
 /// Pretty printer for AST nodes.
 pub struct DefaultPrettyPrinter {
-	configuration: crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration,
-	visitor_factory: java::util::function::Function,
+	configuration: PrinterConfiguration,
+	visitor_factory: Function,
 }
 
 impl DefaultPrettyPrinter {
 	// static methods
-	fn create_default_visitor() -> java::util::function::Function {
+	fn create_default_visitor() -> Function {
 		return |config| DefaultPrettyPrinterVisitor::new(config, SourcePrinter::new(config));
 	}
 
-	fn create_default_configuration() -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
+	fn create_default_configuration() -> PrinterConfiguration {
 		return DefaultPrinterConfiguration::new();
 	}
 
-	pub fn new() -> crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
-		DefaultPrettyPrinter::new(&crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter::create_default_configuration())
+	pub fn new() -> DefaultPrettyPrinter {
+		DefaultPrettyPrinter::new(&DefaultPrettyPrinter::create_default_configuration())
 	}
 
-	pub fn new(configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
-		DefaultPrettyPrinter::new(&crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter::create_default_visitor(), configuration)
+	pub fn new(configuration: &PrinterConfiguration) -> DefaultPrettyPrinter {
+		DefaultPrettyPrinter::new(&DefaultPrettyPrinter::create_default_visitor(), configuration)
 	}
 
-	pub fn new(visitor_factory: &java::util::function::Function, configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::default_pretty_printer::DefaultPrettyPrinter {
+	pub fn new(visitor_factory: &Function, configuration: &PrinterConfiguration) -> DefaultPrettyPrinter {
 		let mut self_ = DefaultPrettyPrinter {
 			configuration: null,
 			visitor_factory: null,
@@ -44,19 +46,19 @@ impl DefaultPrettyPrinter {
 	/*
 	     * Returns the Printer configuration
 	     */
-	pub fn get_configuration(&self) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
+	pub fn get_configuration(&self) -> PrinterConfiguration {
 		return self.configuration;
 	}
 
 	/*
 	     * set or update the PrettyPrinter configuration
 	     */
-	pub fn set_configuration(&mut self, configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::printer::Printer {
+	pub fn set_configuration(&mut self, configuration: &PrinterConfiguration) -> Printer {
 		self.configuration = configuration;
 		return self;
 	}
 
-	pub fn print(&self, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::String {
+	pub fn print(&self, node: &Node) -> String {
 		// lazy initialization of visitor which can have a state (like a buffer)
 		let visitor: VoidVisitor<Void> = self.visitor_factory.apply(self.configuration);
 		node.accept(visitor, null);
@@ -64,6 +66,6 @@ impl DefaultPrettyPrinter {
 	}
 }
 
-impl crate::com::github::javaparser::printer::configurable_printer::ConfigurablePrinter for DefaultPrettyPrinter {}
+impl ConfigurablePrinter for DefaultPrettyPrinter {}
 
-impl crate::com::github::javaparser::printer::printer::Printer for DefaultPrettyPrinter {}
+impl Printer for DefaultPrettyPrinter {}

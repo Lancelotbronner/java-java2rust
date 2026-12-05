@@ -1,3 +1,6 @@
+use crate::com::github::javaparser::symbolsolver::resolution::naming::*;
+use java::lang::*;
+
 /// Context causes a name syntactically to fall into one of seven categories: ModuleName, PackageName, TypeName,
 /// ExpressionName, MethodName, PackageOrTypeName, or AmbiguousName.
 /// TypeName is less expressive than the other six categories, because it is denoted with TypeIdentifier, which excludes
@@ -36,7 +39,7 @@ impl NameCategory {
 	}
 
 	/// Is the given name acceptable for the given category?
-	pub fn is_name_acceptable(&self, name: &java::lang::String) -> bool {
+	pub fn is_name_acceptable(&self, name: &String) -> bool {
 		return self != NameCategory::TypeName || !name.equals("var");
 	}
 

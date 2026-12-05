@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typesolvers::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
@@ -11,19 +13,19 @@ use java::util::zip::ZipEntry;
 /// (It will look inside the contained classes.jar)
 /// @author Federico Tomassetti
 pub struct AarTypeSolver {
-	delegate: crate::com::github::javaparser::symbolsolver::resolution::typesolvers::jar_type_solver::JarTypeSolver,
+	delegate: JarTypeSolver,
 }
 
 impl AarTypeSolver {
-	pub fn new(aar_file: &java::lang::String) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::aar_type_solver::AarTypeSolver {
+	pub fn new(aar_file: &String) /* thrown(java.io.IOException) */ -> AarTypeSolver {
 		AarTypeSolver::new(File::new(aar_file))
 	}
 
-	pub fn new(aar_file: &java::nio::file::Path) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::aar_type_solver::AarTypeSolver {
+	pub fn new(aar_file: &Path) /* thrown(java.io.IOException) */ -> AarTypeSolver {
 		AarTypeSolver::new(&aar_file.toFile())
 	}
 
-	pub fn new(aar_file: &java::io::File) /* thrown(java.io.IOException | java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::aar_type_solver::AarTypeSolver {
+	pub fn new(aar_file: &File) /* thrown(java.io.IOException | java.lang.IllegalArgumentException) */ -> AarTypeSolver {
 		let mut self_ = AarTypeSolver {
 			delegate: null,
 		};
@@ -37,24 +39,24 @@ impl AarTypeSolver {
 		self_
 	}
 
-	pub fn get_parent(&self) -> javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver {
+	pub fn get_parent(&self) -> TypeSolver {
 		return self.delegate.get_parent();
 	}
 
-	pub fn set_parent(&mut self, parent: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalStateException) */ {
+	pub fn set_parent(&mut self, parent: &TypeSolver) /* thrown(java.lang.IllegalStateException) */ {
 		if parent == self {
 			return Err(IllegalStateException::new("The parent of this TypeSolver cannot be itself."));
 		}
 		self.delegate.set_parent(parent)?;
 	}
 
-	pub fn try_to_solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type(&self, name: &String) -> SymbolReference {
 		return self.delegate.try_to_solve_type(name)?;
 	}
 
-	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &java::lang::String, simple_type_name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &String, simple_type_name: &String) -> SymbolReference {
 		return self.delegate.try_to_solve_type_in_module(qualified_module_name, simple_type_name);
 	}
 }
 
-impl crate::com::github::javaparser::resolution::type_solver::TypeSolver for AarTypeSolver {}
+impl TypeSolver for AarTypeSolver {}

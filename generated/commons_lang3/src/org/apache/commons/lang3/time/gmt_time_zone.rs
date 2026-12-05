@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::time::*;
+use java::lang::*;
 use java::util::Date;
 use java::util::Objects;
 use java::util::TimeZone;
@@ -5,9 +7,9 @@ use java::util::TimeZone;
 /// Custom time zone that contains offset from GMT.
 /// @since 3.7
 struct GmtTimeZone {
-	base: java::util::TimeZone,
+	base: TimeZone,
 	offset: i32,
-	zone_id: java::lang::String,
+	zone_id: String,
 }
 
 impl GmtTimeZone {
@@ -19,13 +21,13 @@ impl GmtTimeZone {
 
 	const serialVersionUID: i64 = 1;
 
-	fn two_digits(sb: &java::lang::StringBuilder, n: i32) -> java::lang::StringBuilder {
+	fn two_digits(sb: &StringBuilder, n: i32) -> StringBuilder {
 		return sb.append(('0' + n / 10) as char).append(('0' + n % 10) as char);
 	}
 
-	fn new(negate: bool, hours: i32, minutes: i32) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone {
+	fn new(negate: bool, hours: i32, minutes: i32) /* thrown(java.lang.IllegalArgumentException) */ -> GmtTimeZone {
 		let mut self_ = GmtTimeZone {
-			base: java::util::TimeZone::new(),
+			base: TimeZone::new(),
 			offset: 0,
 			zone_id: null,
 		};
@@ -39,12 +41,12 @@ impl GmtTimeZone {
 		/* final */ let milliseconds: i32 = (minutes + hours * crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::MINUTES_PER_HOUR) * crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::MILLISECONDS_PER_MINUTE;
 		self_.offset = if negate { -milliseconds } else { milliseconds };
 		// @formatter:off
-		self_.zone_id = crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&crate::org::apache::commons::lang3::time::gmt_time_zone::GmtTimeZone::two_digits(&StringBuilder::new(9).append(crate::org::apache::commons::lang3::time::time_zones::TimeZones::GMT_ID).append(if negate { '-' } else { '+' }), hours).append(':'), minutes).toString();
+		self_.zone_id = GmtTimeZone::two_digits(&GmtTimeZone::two_digits(&StringBuilder::new(9).append(crate::org::apache::commons::lang3::time::time_zones::TimeZones::GMT_ID).append(if negate { '-' } else { '+' }), hours).append(':'), minutes).toString();
 	// @formatter:on
 		self_
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if self == obj {
 			return true;
 		}
@@ -55,7 +57,7 @@ impl GmtTimeZone {
 		return self.offset == other.offset && Objects::equals(self.zone_id, other.zoneId);
 	}
 
-	pub fn get_i_d(&self) -> java::lang::String {
+	pub fn get_i_d(&self) -> String {
 		return self.zone_id;
 	}
 
@@ -71,7 +73,7 @@ impl GmtTimeZone {
 		return Objects::hash(self.offset, self.zone_id);
 	}
 
-	pub fn in_daylight_time(&self, date: &java::util::Date) -> bool {
+	pub fn in_daylight_time(&self, date: &Date) -> bool {
 		return false;
 	}
 
@@ -79,7 +81,7 @@ impl GmtTimeZone {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "[GmtTimeZone id=\"" + self.zone_id + "\",offset=" + self.offset + ']';
 	}
 
@@ -90,4 +92,4 @@ impl GmtTimeZone {
 
 impl java::io::Serializable for GmtTimeZone {}
 
-impl java::lang::Cloneable for GmtTimeZone {}
+impl Cloneable for GmtTimeZone {}

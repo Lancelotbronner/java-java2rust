@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::mutable::*;
+use java::lang::*;
 use java::util::concurrent::atomic::AtomicInteger;
 
 /// A mutable {@code byte} wrapper.
@@ -11,23 +13,23 @@ use java::util::concurrent::atomic::AtomicInteger;
 /// @see AtomicInteger
 /// @since 2.1
 pub struct MutableByte {
-	base: java::lang::Number,
+	base: Number,
 	value: i8,
 }
 
 impl MutableByte {
 	const serialVersionUID: i64 = -1585823265;
 
-	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_byte::MutableByte {
+	pub fn new() -> MutableByte {
 		MutableByte {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		}
 	}
 
-	pub fn new(value: i8) -> crate::org::apache::commons::lang3::mutable::mutable_byte::MutableByte {
+	pub fn new(value: i8) -> MutableByte {
 		let mut self_ = MutableByte {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		};
 
@@ -35,9 +37,9 @@ impl MutableByte {
 		self_
 	}
 
-	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_byte::MutableByte {
+	pub fn new(value: &Number) -> MutableByte {
 		let mut self_ = MutableByte {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		};
 
@@ -45,9 +47,9 @@ impl MutableByte {
 		self_
 	}
 
-	pub fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::mutable::mutable_byte::MutableByte {
+	pub fn new(value: &String) -> MutableByte {
 		let mut self_ = MutableByte {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		};
 
@@ -66,7 +68,7 @@ impl MutableByte {
 	/// @param operand  the value to add, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn add(&mut self, operand: &java::lang::Number) {
+	pub fn add(&mut self, operand: &Number) {
 		self.value += operand.byteValue();
 	}
 
@@ -86,7 +88,7 @@ impl MutableByte {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance after adding the operand.
 	/// @since 3.5
-	pub fn add_and_get(&mut self, operand: &java::lang::Number) -> i8 {
+	pub fn add_and_get(&mut self, operand: &Number) -> i8 {
 		self.value += operand.byteValue();
 		return self.value;
 	}
@@ -101,7 +103,7 @@ impl MutableByte {
 	/// Compares this mutable to another in ascending order.
 	/// @param other  the other mutable to compare to, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	pub fn compare_to(&self, other: &crate::org::apache::commons::lang3::mutable::mutable_byte::MutableByte) -> i32 {
+	pub fn compare_to(&self, other: &MutableByte) -> i32 {
 		return Byte::compare(self.value, other.value);
 	}
 
@@ -131,7 +133,7 @@ impl MutableByte {
 	/// as this object.
 	/// @param obj  the object to compare with, null returns false.
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if java::lang::instance_of::<MutableByte>(obj) {
 			return self.value == (obj as MutableByte).byte_value();
 		}
@@ -161,7 +163,7 @@ impl MutableByte {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance immediately before the operand was added.
 	/// @since 3.5
-	pub fn get_and_add(&mut self, operand: &java::lang::Number) -> i8 {
+	pub fn get_and_add(&mut self, operand: &Number) -> i8 {
 		/* final */ let last: i8 = self.value;
 		self.value += operand.byteValue();
 		return last;
@@ -190,7 +192,7 @@ impl MutableByte {
 	/// Gets the value as a Byte instance.
 	/// @return the value as a Byte, never null.
 	/// @deprecated Use {@link #get()}.
-	pub fn get_value(&self) -> java::lang::Byte {
+	pub fn get_value(&self) -> Byte {
 		return Byte::valueOf(self.value);
 	}
 
@@ -236,7 +238,7 @@ impl MutableByte {
 	/// Sets the value from any Number instance.
 	/// @param value  the value to set, not null.
 	/// @throws NullPointerException if the object is null.
-	pub fn set_value(&mut self, value: &java::lang::Number) {
+	pub fn set_value(&mut self, value: &Number) {
 		self.value = value.byteValue();
 	}
 
@@ -251,26 +253,26 @@ impl MutableByte {
 	/// @param operand  the value to subtract, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn subtract(&mut self, operand: &java::lang::Number) {
+	pub fn subtract(&mut self, operand: &Number) {
 		self.value -= operand.byteValue();
 	}
 
 	/// Gets this mutable as an instance of Byte.
 	/// @return a Byte instance containing the value from this mutable.
-	pub fn to_byte(&self) -> java::lang::Byte {
+	pub fn to_byte(&self) -> Byte {
 		return Byte::valueOf(&self.byte_value());
 	}
 
 	/// Returns the String value of this mutable.
 	/// @return the mutable value as a string.
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::valueOf(self.value);
 	}
 }
 
-impl java::lang::Comparable for MutableByte {}
+impl Comparable for MutableByte {}
 
-impl crate::org::apache::commons::lang3::mutable::mutable::Mutable for MutableByte {}
+impl Mutable for MutableByte {}
 
 impl java::util::function::Supplier for MutableByte {}
 

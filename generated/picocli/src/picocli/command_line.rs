@@ -1,10 +1,12 @@
-use java::io;
+use crate::picocli::*;
+use java::lang::*;
+use java::io::*;
 use java::lang::annotation::Annotation;
 use java::lang::annotation::ElementType;
 use java::lang::annotation::Retention;
 use java::lang::annotation::RetentionPolicy;
 use java::lang::annotation::Target;
-use java::lang::reflect;
+use java::lang::reflect::*;
 use java::math::BigDecimal;
 use java::math::BigInteger;
 use java::net::InetAddress;
@@ -18,7 +20,7 @@ use java::nio::charset::Charset;
 use java::text::BreakIterator;
 use java::text::ParseException;
 use java::text::SimpleDateFormat;
-use java::util;
+use java::util::*;
 use java::util::concurrent::Callable;
 use java::util::concurrent::atomic::AtomicInteger;
 use java::util::regex::Matcher;
@@ -26,7 +28,7 @@ use java::util::regex::Pattern;
 use crate::picocli::command_line::IStyle;
 use crate::picocli::command_line::Style;
 use crate::picocli::command_line::Text;
-// use picocli::CommandLine::Model;  // no such package in this run
+// use picocli::CommandLine::Model::*;  // no such package in this run
 use crate::picocli::command_line::GroupMatchContainer;
 use java::util::Locale::ENGLISH;
 use crate::picocli::command_line::Overflow::SPAN;
@@ -117,37 +119,37 @@ use crate::picocli::command_line::Overflow::WRAP;
 /// <img src="doc-files/class-diagram-parsing.png" alt="Classes Related to Parsing Command Line Arguments">
 /// </p>
 pub struct CommandLine {
-	command_spec: crate::picocli::command_line::CommandSpec,
-	interpreter: crate::picocli::command_line::Interpreter,
-	factory: crate::picocli::command_line::IFactory,
-	execution_result: java::lang::Object,
-	out: java::io::PrintWriter,
-	err: java::io::PrintWriter,
-	color_scheme: crate::picocli::command_line::ColorScheme = Help::default_color_scheme(crate::picocli::command_line::Ansi::Auto),
-	exit_code_exception_mapper: crate::picocli::command_line::IExitCodeExceptionMapper,
-	execution_strategy: crate::picocli::command_line::IExecutionStrategy = RunLast::new(),
-	parameter_exception_handler: crate::picocli::command_line::IParameterExceptionHandler = |ex, args| {
+	command_spec: CommandSpec,
+	interpreter: Interpreter,
+	factory: IFactory,
+	execution_result: Object,
+	out: PrintWriter,
+	err: PrintWriter,
+	color_scheme: ColorScheme = Help::default_color_scheme(crate::picocli::command_line::Ansi::Auto),
+	exit_code_exception_mapper: IExitCodeExceptionMapper,
+	execution_strategy: IExecutionStrategy = RunLast::new(),
+	parameter_exception_handler: IParameterExceptionHandler = |ex, args| {
 	let cmd: CommandLine = ex.get_command_line();
 	DefaultExceptionHandler::internal_handle_parse_exception(ex, &cmd.get_err(), &cmd.get_color_scheme());
-	return crate::picocli::command_line::CommandLine::mapped_exit_code(ex, &cmd.get_exit_code_exception_mapper(), &cmd.get_command_spec().exit_code_on_invalid_input());
+	return CommandLine::mapped_exit_code(ex, &cmd.get_exit_code_exception_mapper(), &cmd.get_command_spec().exit_code_on_invalid_input());
 },
-	execution_exception_handler: crate::picocli::command_line::IExecutionExceptionHandler = |ex, command_line, parse_result| {
+	execution_exception_handler: IExecutionExceptionHandler = |ex, command_line, parse_result| {
 	return Err(ex);
 },
 }
 
 impl CommandLine {
-	pub const VERSION: java::lang::String = "4.7.7";
+	pub const VERSION: String = "4.7.7";
 
-	pub fn new(command: &java::lang::Object) -> crate::picocli::command_line::CommandLine {
+	pub fn new(command: &Object) -> CommandLine {
 		CommandLine::new(command, DefaultFactory::new())
 	}
 
-	pub fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::CommandLine {
+	pub fn new(command: &Object, factory: &IFactory) -> CommandLine {
 		CommandLine::new(command, factory, true)
 	}
 
-	fn new(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, user_called: bool) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::CommandLine {
+	fn new(command: &Object, factory: &IFactory, user_called: bool) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> CommandLine {
 		let mut self_ = CommandLine {
 			command_spec: null,
 			interpreter: null,
@@ -183,7 +185,7 @@ impl CommandLine {
 		}
 	}
 
-	fn copy(&self) -> crate::picocli::command_line::CommandLine {
+	fn copy(&self) -> CommandLine {
 		// create a new sub-hierarchy
 		let result: CommandLine = CommandLine::new(&self.command_spec.copy(), self.factory);
 		result.err = self.err;
@@ -201,7 +203,7 @@ impl CommandLine {
 	/// Returns the {@code CommandSpec} model that this {@code CommandLine} was constructed with.
 	/// @return the {@code CommandSpec} model
 	/// @since 3.0
-	pub fn get_command_spec(&self) -> crate::picocli::command_line::CommandSpec {
+	pub fn get_command_spec(&self) -> CommandSpec {
 		return self.command_spec;
 	}
 
@@ -214,7 +216,7 @@ impl CommandLine {
 	/// @param mixin an annotated user object or a {@link CommandSpec CommandSpec} object whose options and positional parameters to add to this command
 	/// @return this CommandLine object, to allow method chaining
 	/// @since 3.0
-	pub fn add_mixin(&self, name: &java::lang::String, mixin: &java::lang::Object) -> crate::picocli::command_line::CommandLine {
+	pub fn add_mixin(&self, name: &String, mixin: &Object) -> CommandLine {
 		self.get_command_spec().add_mixin(name, &CommandSpec::for_annotated_object(mixin, self.factory));
 		return self;
 	}
@@ -223,7 +225,7 @@ impl CommandLine {
 	/// @return a new Map containing the user objects mixed in with this command. If {@code CommandSpec} objects without
 	/// user objects were programmatically added, use the {@link CommandSpec#mixins() underlying model} directly.
 	/// @since 3.0
-	pub fn get_mixins(&self) -> java::util::Map {
+	pub fn get_mixins(&self) -> Map {
 		let mixins: Map = self.get_command_spec().mixins();
 		let result: Map = LinkedHashMap::new();
 		for name in mixins.keySet() {
@@ -242,7 +244,7 @@ impl CommandLine {
 	/// or if another subcommand was already registered under the same name, or if one of the aliases
 	/// of the specified subcommand was already used by another subcommand.
 	/// @see #addSubcommand(String, Object)
-	pub fn add_subcommand(&self, command: &java::lang::Object) -> crate::picocli::command_line::CommandLine {
+	pub fn add_subcommand(&self, command: &Object) -> CommandLine {
 		return self.add_subcommand(null, command, &[None; 0]);
 	}
 
@@ -290,7 +292,7 @@ impl CommandLine {
 	/// @throws InitializationException if the specified name is {@code null}, and no alternative name could be found,
 	/// or if another subcommand was already registered under the same name, or if one of the aliases
 	/// of the specified subcommand was already used by another subcommand.
-	pub fn add_subcommand(&self, name: &java::lang::String, command: &java::lang::Object) -> crate::picocli::command_line::CommandLine {
+	pub fn add_subcommand(&self, name: &String, command: &Object) -> CommandLine {
 		return self.add_subcommand(name, command, &[None; 0]);
 	}
 
@@ -308,8 +310,8 @@ impl CommandLine {
 	/// @throws InitializationException if the specified name is {@code null}, and no alternative name could be found,
 	/// or if another subcommand was already registered under the same name, or if one of the aliases
 	/// of the specified subcommand was already used by another subcommand.
-	pub fn add_subcommand(&self, name: &java::lang::String, command: &java::lang::Object, aliases: &[java::lang::String]) -> crate::picocli::command_line::CommandLine {
-		let subcommand_line: CommandLine = crate::picocli::command_line::CommandLine::to_command_line(command, self.factory);
+	pub fn add_subcommand(&self, name: &String, command: &Object, aliases: &[String]) -> CommandLine {
+		let subcommand_line: CommandLine = CommandLine::to_command_line(command, self.factory);
 		subcommand_line.get_command_spec().aliases.addAll(&Arrays::asList(aliases));
 		self.get_command_spec().add_subcommand(name, subcommand_line);
 		return self;
@@ -318,7 +320,7 @@ impl CommandLine {
 	/// Returns a map with the subcommands {@linkplain #addSubcommand(String, Object) registered} on this instance.
 	/// @return a map with the registered subcommands
 	/// @since 0.9.7
-	pub fn get_subcommands(&self) -> java::util::Map {
+	pub fn get_subcommands(&self) -> Map {
 		return CaseAwareLinkedMap<String, CommandLine>::new(self.get_command_spec().commands);
 	}
 
@@ -327,7 +329,7 @@ impl CommandLine {
 	/// @see #addSubcommand(String, Object)
 	/// @see Command#subcommands()
 	/// @since 0.9.8
-	pub fn get_parent(&self) -> crate::picocli::command_line::CommandLine {
+	pub fn get_parent(&self) -> CommandLine {
 		let parent: CommandSpec = self.get_command_spec().parent();
 		return if parent == null { null } else { parent.command_line() };
 	}
@@ -343,7 +345,7 @@ impl CommandLine {
 	/// Returns the factory that this {@code CommandLine} was constructed with.
 	/// @return the factory that this {@code CommandLine} was constructed with, never {@code null}
 	/// @since 4.6
-	pub fn get_factory(&self) -> crate::picocli::command_line::IFactory {
+	pub fn get_factory(&self) -> IFactory {
 		return self.factory;
 	}
 
@@ -367,14 +369,14 @@ impl CommandLine {
 	/// @see #getCommandSpec()
 	/// @see #getColorScheme()
 	/// @since 4.1
-	pub fn get_help(&self) -> crate::picocli::command_line::Help {
+	pub fn get_help(&self) -> Help {
 		return self.get_help_factory().create(&self.get_command_spec(), &self.get_color_scheme());
 	}
 
 	/// Returns the {@code IHelpFactory} that is used to construct the usage help message.
 	/// @see #setHelpFactory(IHelpFactory)
 	/// @since 3.9
-	pub fn get_help_factory(&self) -> crate::picocli::command_line::IHelpFactory {
+	pub fn get_help_factory(&self) -> IHelpFactory {
 		return self.get_command_spec().usage_message().help_factory();
 	}
 
@@ -386,7 +388,7 @@ impl CommandLine {
 	/// @param helpFactory the new help factory. Must be non-{@code null}.
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 3.9
-	pub fn set_help_factory(&self, help_factory: &crate::picocli::command_line::IHelpFactory) -> crate::picocli::command_line::CommandLine {
+	pub fn set_help_factory(&self, help_factory: &IHelpFactory) -> CommandLine {
 		self.get_command_spec().usage_message().help_factory(help_factory);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_help_factory(help_factory);
@@ -416,7 +418,7 @@ impl CommandLine {
 	/// <li>{@link UsageMessageSpec#SECTION_KEY_FOOTER SECTION_KEY_FOOTER}</li>
 	/// </ol>
 	/// @since 3.9
-	pub fn get_help_section_keys(&self) -> java::util::List {
+	pub fn get_help_section_keys(&self) -> List {
 		return self.get_command_spec().usage_message().section_keys();
 	}
 
@@ -428,7 +430,7 @@ impl CommandLine {
 	/// <p>Use {@link UsageMessageSpec#sectionKeys(List)} to customize a command without affecting its subcommands.</p>
 	/// @see #getHelpSectionKeys
 	/// @since 3.9
-	pub fn set_help_section_keys(&self, keys: &java::util::List) -> crate::picocli::command_line::CommandLine {
+	pub fn set_help_section_keys(&self, keys: &List) -> CommandLine {
 		self.get_command_spec().usage_message().section_keys(keys);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_help_section_keys(keys);
@@ -445,7 +447,7 @@ impl CommandLine {
 	/// Use {@link #setHelpSectionMap(Map)} to customize the usage help message for this command <em>and all subcommands</em>.
 	/// </p>
 	/// @since 3.9
-	pub fn get_help_section_map(&self) -> java::util::Map {
+	pub fn get_help_section_map(&self) -> Map {
 		return self.get_command_spec().usage_message().section_map();
 	}
 
@@ -457,7 +459,7 @@ impl CommandLine {
 	/// <p>Use {@link UsageMessageSpec#sectionMap(Map)} to customize a command without affecting its subcommands.</p>
 	/// @see #getHelpSectionMap
 	/// @since 3.9
-	pub fn set_help_section_map(&self, map: &java::util::Map) -> crate::picocli::command_line::CommandLine {
+	pub fn set_help_section_map(&self, map: &Map) -> CommandLine {
 		self.get_command_spec().usage_message().section_map(map);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_help_section_map(map);
@@ -479,7 +481,7 @@ impl CommandLine {
 	/// subcommands, call the setter last, after adding subcommands.</p>
 	/// @param adjustForWideChars if true, wide Chinese, Japanese and Korean characters are counted as double the size of other characters for line-breaking purposes
 	/// @since 4.0
-	pub fn set_adjust_line_breaks_for_wide_c_j_k_characters(&self, adjust_for_wide_chars: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_adjust_line_breaks_for_wide_c_j_k_characters(&self, adjust_for_wide_chars: bool) -> CommandLine {
 		self.get_command_spec().usage_message().adjust_line_breaks_for_wide_c_j_k_characters(adjust_for_wide_chars);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_adjust_line_breaks_for_wide_c_j_k_characters(adjust_for_wide_chars);
@@ -508,7 +510,7 @@ impl CommandLine {
 	/// @param newValue the new setting
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 3.0
-	pub fn set_toggle_boolean_flags(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_toggle_boolean_flags(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().toggle_boolean_flags(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_toggle_boolean_flags(new_value);
@@ -528,7 +530,7 @@ impl CommandLine {
 	/// later will have the default setting. To ensure a setting is applied to all
 	/// subcommands, call the setter last, after adding subcommands.</p>
 	/// @since 4.0
-	pub fn set_interpolate_variables(&self, interpolate: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_interpolate_variables(&self, interpolate: bool) -> CommandLine {
 		self.get_command_spec().interpolate_variables(interpolate);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_interpolate_variables(interpolate);
@@ -554,7 +556,7 @@ impl CommandLine {
 	/// @param newValue the new setting
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 0.9.7
-	pub fn set_overwritten_options_allowed(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_overwritten_options_allowed(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().overwritten_options_allowed(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_overwritten_options_allowed(new_value);
@@ -577,7 +579,7 @@ impl CommandLine {
 	/// @param newValue the new setting
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 3.0
-	pub fn set_posix_clustered_short_options_allowed(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_posix_clustered_short_options_allowed(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().posix_clustered_short_options_allowed(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_posix_clustered_short_options_allowed(new_value);
@@ -604,7 +606,7 @@ impl CommandLine {
 	/// @param newValue the new setting
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 3.4
-	pub fn set_case_insensitive_enum_values_allowed(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_case_insensitive_enum_values_allowed(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().case_insensitive_enum_values_allowed(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_case_insensitive_enum_values_allowed(new_value);
@@ -650,7 +652,7 @@ impl CommandLine {
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @see ParserSpec#trimQuotes(boolean)
 	/// @since 3.7
-	pub fn set_trim_quotes(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_trim_quotes(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().trim_quotes(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_trim_quotes(new_value);
@@ -697,7 +699,7 @@ impl CommandLine {
 	/// @see ArgSpec#splitRegex()
 	/// @see ParserSpec#splitQuotedStrings(boolean)
 	/// @since 3.7
-	pub fn set_split_quoted_strings(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_split_quoted_strings(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().split_quoted_strings(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_split_quoted_strings(new_value);
@@ -708,7 +710,7 @@ impl CommandLine {
 	/// Returns the end-of-options delimiter that signals that the remaining command line arguments should be treated as positional parameters.
 	/// @return the end-of-options delimiter. The default is {@code "--"}.
 	/// @since 3.5
-	pub fn get_end_of_options_delimiter(&self) -> java::lang::String {
+	pub fn get_end_of_options_delimiter(&self) -> String {
 		return self.get_command_spec().parser().end_of_options_delimiter();
 	}
 
@@ -716,7 +718,7 @@ impl CommandLine {
 	/// @param delimiter the end-of-options delimiter; must not be {@code null}. The default is {@code "--"}.
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 3.5
-	pub fn set_end_of_options_delimiter(&self, delimiter: &java::lang::String) -> crate::picocli::command_line::CommandLine {
+	pub fn set_end_of_options_delimiter(&self, delimiter: &String) -> CommandLine {
 		self.get_command_spec().parser().end_of_options_delimiter(delimiter);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_end_of_options_delimiter(delimiter);
@@ -741,7 +743,7 @@ impl CommandLine {
 	/// @param newValue the new setting
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 4.3
-	pub fn set_subcommands_case_insensitive(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_subcommands_case_insensitive(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().subcommands_case_insensitive(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_subcommands_case_insensitive(new_value);
@@ -769,7 +771,7 @@ impl CommandLine {
 	/// @param newValue the new setting
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 4.3
-	pub fn set_options_case_insensitive(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_options_case_insensitive(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().options_case_insensitive(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_options_case_insensitive(new_value);
@@ -794,7 +796,7 @@ impl CommandLine {
 	/// @param newValue the new setting
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 4.4
-	pub fn set_abbreviated_subcommands_allowed(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_abbreviated_subcommands_allowed(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().abbreviated_subcommands_allowed(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_abbreviated_subcommands_allowed(new_value);
@@ -819,7 +821,7 @@ impl CommandLine {
 	/// @param newValue the new setting
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 4.4
-	pub fn set_abbreviated_options_allowed(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_abbreviated_options_allowed(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().abbreviated_options_allowed(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_abbreviated_options_allowed(new_value);
@@ -833,7 +835,7 @@ impl CommandLine {
 	/// @see Command#defaultValueProvider()
 	/// @see CommandSpec#defaultValueProvider()
 	/// @see ArgSpec#defaultValueString()
-	pub fn get_default_value_provider(&self) -> crate::picocli::command_line::IDefaultValueProvider {
+	pub fn get_default_value_provider(&self) -> IDefaultValueProvider {
 		return self.get_command_spec().default_value_provider();
 	}
 
@@ -845,7 +847,7 @@ impl CommandLine {
 	/// @param newValue the default value provider to use
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 3.6
-	pub fn set_default_value_provider(&self, new_value: &crate::picocli::command_line::IDefaultValueProvider) -> crate::picocli::command_line::CommandLine {
+	pub fn set_default_value_provider(&self, new_value: &IDefaultValueProvider) -> CommandLine {
 		self.get_command_spec().default_value_provider(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_default_value_provider(new_value);
@@ -870,7 +872,7 @@ impl CommandLine {
 	/// @param newValue {@code true} if all values following the first positional parameter should be treated as positional parameters, {@code false} otherwise
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 2.3
-	pub fn set_stop_at_positional(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_stop_at_positional(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().stop_at_positional(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_stop_at_positional(new_value);
@@ -903,7 +905,7 @@ impl CommandLine {
 	/// {@linkplain #getUnmatchedArguments() unmatchedArguments list}
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 2.3
-	pub fn set_stop_at_unmatched(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_stop_at_unmatched(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().stop_at_unmatched(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_stop_at_unmatched(new_value);
@@ -935,7 +937,7 @@ impl CommandLine {
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 4.7.7
 	/// @see ParserSpec#allowSubcommandsAsOptionParameters(boolean)
-	pub fn set_allow_subcommands_as_option_parameters(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_allow_subcommands_as_option_parameters(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().allow_subcommands_as_option_parameters(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_allow_subcommands_as_option_parameters(new_value);
@@ -971,7 +973,7 @@ impl CommandLine {
 	/// @since 4.7.7
 	/// @see #setUnmatchedOptionsAllowedAsOptionParameters(boolean)
 	/// @see ParserSpec#allowOptionsAsOptionParameters(boolean)
-	pub fn set_allow_options_as_option_parameters(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_allow_options_as_option_parameters(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().allow_options_as_option_parameters(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_allow_options_as_option_parameters(new_value);
@@ -1003,7 +1005,7 @@ impl CommandLine {
 	/// @since 4.4
 	/// @see #setAllowOptionsAsOptionParameters(boolean)
 	/// @see ParserSpec#unmatchedOptionsAllowedAsOptionParameters(boolean)
-	pub fn set_unmatched_options_allowed_as_option_parameters(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_unmatched_options_allowed_as_option_parameters(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().unmatched_options_allowed_as_option_parameters(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_unmatched_options_allowed_as_option_parameters(new_value);
@@ -1031,7 +1033,7 @@ impl CommandLine {
 	/// @since 3.0
 	/// @see #getUnmatchedArguments()
 	/// @see #isUnmatchedArgumentsAllowed
-	pub fn set_unmatched_options_are_positional_params(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_unmatched_options_are_positional_params(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().unmatched_options_are_positional_params(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_unmatched_options_are_positional_params(new_value);
@@ -1059,7 +1061,7 @@ impl CommandLine {
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 0.9.7
 	/// @see #getUnmatchedArguments()
-	pub fn set_unmatched_arguments_allowed(&self, new_value: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_unmatched_arguments_allowed(&self, new_value: bool) -> CommandLine {
 		self.get_command_spec().parser().unmatched_arguments_allowed(new_value);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_unmatched_arguments_allowed(new_value);
@@ -1071,11 +1073,11 @@ impl CommandLine {
 	/// @return the list of unmatched command line arguments or an empty list
 	/// @see #isUnmatchedArgumentsAllowed()
 	/// @since 0.9.7
-	pub fn get_unmatched_arguments(&self) -> java::util::List {
+	pub fn get_unmatched_arguments(&self) -> List {
 		return if self.interpreter.parseResultBuilder == null { Collections<String>::emptyList() } else { UnmatchedArgumentException::strip_error_message(self.interpreter.parseResultBuilder.unmatched) };
 	}
 
-	fn mapped_exit_code(t: &java::lang::Throwable, mapper: &crate::picocli::command_line::IExitCodeExceptionMapper, default_exit_code: i32) -> i32 {
+	fn mapped_exit_code(t: &Throwable, mapper: &IExitCodeExceptionMapper, default_exit_code: i32) -> i32 {
 		let r0 = 'try0: {
 			return if (mapper != null) { mapper.get_exit_code(t) } else { default_exit_code };
 			break 'try0 Ok(());
@@ -1102,7 +1104,7 @@ impl CommandLine {
 	/// @see #getUsageMessage()
 	/// @see Help#defaultColorScheme(CommandLine.Help.Ansi)
 	/// @since 4.0
-	pub fn get_color_scheme(&self) -> crate::picocli::command_line::ColorScheme {
+	pub fn get_color_scheme(&self) -> ColorScheme {
 		return self.color_scheme;
 	}
 
@@ -1117,7 +1119,7 @@ impl CommandLine {
 	/// @see #usage(PrintWriter)
 	/// @see #getUsageMessage()
 	/// @since 4.0
-	pub fn set_color_scheme(&mut self, color_scheme: &crate::picocli::command_line::ColorScheme) -> crate::picocli::command_line::CommandLine {
+	pub fn set_color_scheme(&mut self, color_scheme: &ColorScheme) -> CommandLine {
 		self.colorScheme = Assert::not_null(color_scheme, "colorScheme")?;
 		for sub in self.get_subcommands().values() {
 			sub.set_color_scheme(color_scheme)?;
@@ -1132,9 +1134,9 @@ impl CommandLine {
 	/// By <a href="http://www.gnu.org/prep/standards/html_node/_002d_002dhelp.html">convention</a>, when the user requests
 	/// help with a {@code --help} or similar option, the usage help message is printed to the standard output stream so that it can be easily searched and paged.</p>
 	/// @since 4.0
-	pub fn get_out(&mut self) -> java::io::PrintWriter {
+	pub fn get_out(&mut self) -> PrintWriter {
 		if self.out == null {
-			self.set_out(&crate::picocli::command_line::CommandLine::new_print_writer(System::out, &crate::picocli::command_line::CommandLine::get_stdout_encoding()));
+			self.set_out(&CommandLine::new_print_writer(System::out, &CommandLine::get_stdout_encoding()));
 		}
 		return self.out;
 	}
@@ -1148,7 +1150,7 @@ impl CommandLine {
 	/// @param out the new PrintWriter to use
 	/// @return this CommandLine for method chaining
 	/// @since 4.0
-	pub fn set_out(&mut self, out: &java::io::PrintWriter) -> crate::picocli::command_line::CommandLine {
+	pub fn set_out(&mut self, out: &PrintWriter) -> CommandLine {
 		self.out = Assert::not_null(out, "out")?;
 		for sub in self.get_subcommands().values() {
 			sub.set_out(out)?;
@@ -1162,9 +1164,9 @@ impl CommandLine {
 	/// {@link IParameterExceptionHandler IParameterExceptionHandler} and {@link IExecutionExceptionHandler IExecutionExceptionHandler} implementations
 	/// should use this writer to print error messages (which may include a usage help message) when an unexpected error occurs.</p>
 	/// @since 4.0
-	pub fn get_err(&mut self) -> java::io::PrintWriter {
+	pub fn get_err(&mut self) -> PrintWriter {
 		if self.err == null {
-			self.set_err(&crate::picocli::command_line::CommandLine::new_print_writer(System::err, &crate::picocli::command_line::CommandLine::get_stderr_encoding()));
+			self.set_err(&CommandLine::new_print_writer(System::err, &CommandLine::get_stderr_encoding()));
 		}
 		return self.err;
 	}
@@ -1180,7 +1182,7 @@ impl CommandLine {
 	/// @param err the new PrintWriter to use
 	/// @return this CommandLine for method chaining
 	/// @since 4.0
-	pub fn set_err(&mut self, err: &java::io::PrintWriter) -> crate::picocli::command_line::CommandLine {
+	pub fn set_err(&mut self, err: &PrintWriter) -> CommandLine {
 		self.err = Assert::not_null(err, "err")?;
 		for sub in self.get_subcommands().values() {
 			sub.set_err(err)?;
@@ -1191,7 +1193,7 @@ impl CommandLine {
 	/// Returns the mapper that was set by the application to map from exceptions to exit codes, for use by the {@link #execute(String...) execute} method.
 	/// @return the mapper that was {@linkplain #setExitCodeExceptionMapper(IExitCodeExceptionMapper) set}, or {@code null} if none was set
 	/// @since 4.0
-	pub fn get_exit_code_exception_mapper(&self) -> crate::picocli::command_line::IExitCodeExceptionMapper {
+	pub fn get_exit_code_exception_mapper(&self) -> IExitCodeExceptionMapper {
 		return self.exit_code_exception_mapper;
 	}
 
@@ -1203,7 +1205,7 @@ impl CommandLine {
 	/// @param exitCodeExceptionMapper the new value
 	/// @return this CommandLine for method chaining
 	/// @since 4.0
-	pub fn set_exit_code_exception_mapper(&mut self, exit_code_exception_mapper: &crate::picocli::command_line::IExitCodeExceptionMapper) -> crate::picocli::command_line::CommandLine {
+	pub fn set_exit_code_exception_mapper(&mut self, exit_code_exception_mapper: &IExitCodeExceptionMapper) -> CommandLine {
 		self.exitCodeExceptionMapper = Assert::not_null(exit_code_exception_mapper, "exitCodeExceptionMapper")?;
 		for sub in self.get_subcommands().values() {
 			sub.set_exit_code_exception_mapper(exit_code_exception_mapper)?;
@@ -1216,7 +1218,7 @@ impl CommandLine {
 	/// The default value is {@link RunLast RunLast}.
 	/// @return the execution strategy to run the user-specified command
 	/// @since 4.0
-	pub fn get_execution_strategy(&self) -> crate::picocli::command_line::IExecutionStrategy {
+	pub fn get_execution_strategy(&self) -> IExecutionStrategy {
 		return self.execution_strategy;
 	}
 
@@ -1229,7 +1231,7 @@ impl CommandLine {
 	/// @param executionStrategy the new execution strategy to run the user-specified command
 	/// @return this CommandLine for method chaining
 	/// @since 4.0
-	pub fn set_execution_strategy(&mut self, execution_strategy: &crate::picocli::command_line::IExecutionStrategy) -> crate::picocli::command_line::CommandLine {
+	pub fn set_execution_strategy(&mut self, execution_strategy: &IExecutionStrategy) -> CommandLine {
 		self.executionStrategy = Assert::not_null(execution_strategy, "executionStrategy")?;
 		for sub in self.get_subcommands().values() {
 			sub.set_execution_strategy(execution_strategy)?;
@@ -1269,7 +1271,7 @@ impl CommandLine {
 	/// </pre>
 	/// @return the handler for dealing with invalid user input
 	/// @since 4.0
-	pub fn get_parameter_exception_handler(&self) -> crate::picocli::command_line::IParameterExceptionHandler {
+	pub fn get_parameter_exception_handler(&self) -> IParameterExceptionHandler {
 		return self.parameter_exception_handler;
 	}
 
@@ -1282,7 +1284,7 @@ impl CommandLine {
 	/// @return this CommandLine for method chaining
 	/// @see #getParameterExceptionHandler()  an example short exception handler
 	/// @since 4.0
-	pub fn set_parameter_exception_handler(&mut self, parameter_exception_handler: &crate::picocli::command_line::IParameterExceptionHandler) -> crate::picocli::command_line::CommandLine {
+	pub fn set_parameter_exception_handler(&mut self, parameter_exception_handler: &IParameterExceptionHandler) -> CommandLine {
 		self.parameterExceptionHandler = Assert::not_null(parameter_exception_handler, "parameterExceptionHandler")?;
 		for sub in self.get_subcommands().values() {
 			sub.set_parameter_exception_handler(parameter_exception_handler)?;
@@ -1295,7 +1297,7 @@ impl CommandLine {
 	/// <p>The default implementation rethrows the specified exception.</p>
 	/// @return the handler for dealing with exceptions that occurred in the business logic when the {@link #execute(String...) execute} method was invoked.
 	/// @since 4.0
-	pub fn get_execution_exception_handler(&self) -> crate::picocli::command_line::IExecutionExceptionHandler {
+	pub fn get_execution_exception_handler(&self) -> IExecutionExceptionHandler {
 		return self.execution_exception_handler;
 	}
 
@@ -1308,7 +1310,7 @@ impl CommandLine {
 	/// @param executionExceptionHandler the handler for dealing with exceptions that occurred in the business logic when the {@link #execute(String...) execute} method was invoked.
 	/// @return this CommandLine for method chaining
 	/// @since 4.0
-	pub fn set_execution_exception_handler(&mut self, execution_exception_handler: &crate::picocli::command_line::IExecutionExceptionHandler) -> crate::picocli::command_line::CommandLine {
+	pub fn set_execution_exception_handler(&mut self, execution_exception_handler: &IExecutionExceptionHandler) -> CommandLine {
 		self.executionExceptionHandler = Assert::not_null(execution_exception_handler, "executionExceptionHandler")?;
 		for sub in self.get_subcommands().values() {
 			sub.set_execution_exception_handler(execution_exception_handler)?;
@@ -1337,8 +1339,8 @@ impl CommandLine {
 	/// @throws ParameterException if the specified command line arguments are invalid
 	/// @see #execute(String...)
 	/// @since 0.9.7
-	pub fn populate_command<T>(command: T, args: &[java::lang::String]) -> T {
-		let cli: CommandLine = crate::picocli::command_line::CommandLine::to_command_line(command, DefaultFactory::new());
+	pub fn populate_command<T>(command: T, args: &[String]) -> T {
+		let cli: CommandLine = CommandLine::to_command_line(command, DefaultFactory::new());
 		cli.parse(args);
 		return command;
 	}
@@ -1367,8 +1369,8 @@ impl CommandLine {
 	/// @throws ParameterException if the specified command line arguments are invalid
 	/// @see #execute(String...)
 	/// @since 3.1
-	pub fn populate_spec<T>(spec: &java::lang::Class, args: &[java::lang::String]) -> T {
-		let cli: CommandLine = crate::picocli::command_line::CommandLine::to_command_line(spec, DefaultFactory::new());
+	pub fn populate_spec<T>(spec: &Class, args: &[String]) -> T {
+		let cli: CommandLine = CommandLine::to_command_line(spec, DefaultFactory::new());
 		cli.parse(args);
 		return cli<T>.get_command();
 	}
@@ -1391,7 +1393,7 @@ impl CommandLine {
 	/// @throws ParameterException if the specified command line arguments are invalid; use
 	/// {@link ParameterException#getCommandLine()} to get the command or subcommand whose user input was invalid
 	/// @deprecated use {@link #parseArgs(String...)} instead
-	pub fn parse(&mut self, args: &[java::lang::String]) -> java::util::List {
+	pub fn parse(&mut self, args: &[String]) -> List {
 		return self.interpreter.parse(args);
 	}
 
@@ -1408,12 +1410,12 @@ impl CommandLine {
 	/// @throws ParameterException if the specified command line arguments are invalid; use
 	/// {@link ParameterException#getCommandLine()} to get the command or subcommand whose user input was invalid
 	/// @see #execute(String...)
-	pub fn parse_args(&mut self, args: &[java::lang::String]) -> crate::picocli::command_line::ParseResult {
+	pub fn parse_args(&mut self, args: &[String]) -> ParseResult {
 		self.interpreter.parse(args);
 		return self.get_parse_result();
 	}
 
-	pub fn get_parse_result(&self) -> crate::picocli::command_line::ParseResult {
+	pub fn get_parse_result(&self) -> ParseResult {
 		return if self.interpreter.parseResultBuilder == null { null } else { self.interpreter.parseResultBuilder.build() };
 	}
 
@@ -1434,7 +1436,7 @@ impl CommandLine {
 	/// @see #execute(String...)
 	/// @see IExecutionStrategy
 	/// @since 4.0
-	pub fn set_execution_result(&mut self, result: &java::lang::Object) {
+	pub fn set_execution_result(&mut self, result: &Object) {
 		self.execution_result = result;
 	}
 
@@ -1448,22 +1450,22 @@ impl CommandLine {
 	}
 
 	/// Convenience method that returns {@code new DefaultExceptionHandler<List<Object>>()}.
-	pub fn default_exception_handler() -> crate::picocli::command_line::DefaultExceptionHandler {
+	pub fn default_exception_handler() -> DefaultExceptionHandler {
 		return DefaultExceptionHandler<List>::new();
 	}
 
 	/// @deprecated use {@link #printHelpIfRequested(ParseResult)} instead
 	/// @since 2.0
-	pub fn print_help_if_requested(parsed_commands: &java::util::List, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi) -> bool {
-		return crate::picocli::command_line::CommandLine::print_help_if_requested(parsed_commands, out, out, ansi);
+	pub fn print_help_if_requested(parsed_commands: &List, out: &PrintStream, ansi: &Ansi) -> bool {
+		return CommandLine::print_help_if_requested(parsed_commands, out, out, ansi);
 	}
 
 	/// Delegates to {@link #executeHelpRequest(ParseResult)}.
 	/// @param parseResult contains the {@code CommandLine} objects found during parsing; check these to see if help was requested
 	/// @return {@code true} if help was printed, {@code false} otherwise
 	/// @since 3.0
-	pub fn print_help_if_requested(parse_result: &crate::picocli::command_line::ParseResult) -> bool {
-		return crate::picocli::command_line::CommandLine::execute_help_request(parse_result) != null;
+	pub fn print_help_if_requested(parse_result: &ParseResult) -> bool {
+		return CommandLine::execute_help_request(parse_result) != null;
 	}
 
 	/// Delegates to the implementation of {@link #executeHelpRequest(ParseResult)}.
@@ -1474,8 +1476,8 @@ impl CommandLine {
 	/// @param ansi for printing help messages using ANSI styles and colors
 	/// @return {@code true} if help was printed, {@code false} otherwise
 	/// @since 3.0
-	pub fn print_help_if_requested(parsed_commands: &java::util::List, out: &java::io::PrintStream, err: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi) -> bool {
-		return crate::picocli::command_line::CommandLine::print_help_if_requested(parsed_commands, out, err, &Help::default_color_scheme(ansi));
+	pub fn print_help_if_requested(parsed_commands: &List, out: &PrintStream, err: &PrintStream, ansi: &Ansi) -> bool {
+		return CommandLine::print_help_if_requested(parsed_commands, out, err, &Help::default_color_scheme(ansi));
 	}
 
 	/// Delegates to the implementation of {@link #executeHelpRequest(ParseResult)}.
@@ -1486,12 +1488,12 @@ impl CommandLine {
 	/// @param colorScheme for printing help messages using ANSI styles and colors
 	/// @return {@code true} if help was printed, {@code false} otherwise
 	/// @since 3.6
-	pub fn print_help_if_requested(parsed_commands: &java::util::List, out: &java::io::PrintStream, err: &java::io::PrintStream, color_scheme: &crate::picocli::command_line::ColorScheme) -> bool {
+	pub fn print_help_if_requested(parsed_commands: &List, out: &PrintStream, err: &PrintStream, color_scheme: &ColorScheme) -> bool {
 		// for backwards compatibility
 		for cmd in parsed_commands {
-			cmd.set_out(&crate::picocli::command_line::CommandLine::new_print_writer(out, &crate::picocli::command_line::CommandLine::get_stdout_encoding()))?.set_err(&crate::picocli::command_line::CommandLine::new_print_writer(err, &crate::picocli::command_line::CommandLine::get_stderr_encoding()))?.set_color_scheme(color_scheme)?;
+			cmd.set_out(&CommandLine::new_print_writer(out, &CommandLine::get_stdout_encoding()))?.set_err(&CommandLine::new_print_writer(err, &CommandLine::get_stderr_encoding()))?.set_color_scheme(color_scheme)?;
 		}
-		return crate::picocli::command_line::CommandLine::execute_help_request(parsed_commands) != null;
+		return CommandLine::execute_help_request(parsed_commands) != null;
 	}
 
 	/// Helper method that may be useful when processing the {@code ParseResult} that results from successfully
@@ -1516,12 +1518,12 @@ impl CommandLine {
 	/// {@link CommandSpec#exitCodeOnVersionHelp()} if version help was requested, and {@code null} otherwise
 	/// @see IHelpCommandInitializable2
 	/// @since 4.0
-	pub fn execute_help_request(parse_result: &crate::picocli::command_line::ParseResult) -> java::lang::Integer {
-		return crate::picocli::command_line::CommandLine::execute_help_request(&parse_result.as_command_line_list());
+	pub fn execute_help_request(parse_result: &ParseResult) -> Integer {
+		return CommandLine::execute_help_request(&parse_result.as_command_line_list());
 	}
 
 	/// @since 4.0
-	fn execute_help_request(parsed_commands: &java::util::List) -> java::lang::Integer {
+	fn execute_help_request(parsed_commands: &List) -> Integer {
 		let t: Tracer = CommandLine::tracer();
 		for parsed in parsed_commands {
 			let color_scheme: ColorScheme = parsed.get_color_scheme();
@@ -1547,7 +1549,7 @@ impl CommandLine {
 					t.debug("helpCommand '%s' does not implement IHelpCommandInitializable2 or IHelpCommandInitializable...", full_name);
 				}
 				t.debug("Executing helpCommand '%s'...", full_name);
-				let exec_result: List = crate::picocli::command_line::CommandLine::execute_user_object(parsed, ArrayList::new())?;
+				let exec_result: List = CommandLine::execute_user_object(parsed, ArrayList::new())?;
 				return AbstractParseResultHandler::resolve_execution_result_as_exit_code(crate::picocli::command_line::ExitCode::OK, exec_result);
 			}
 		}
@@ -1555,7 +1557,7 @@ impl CommandLine {
 		unimplemented!();
 	}
 
-	fn execute_user_object(parsed: &crate::picocli::command_line::CommandLine, execution_result_list: &java::util::List) -> java::util::List {
+	fn execute_user_object(parsed: &CommandLine, execution_result_list: &List) -> List {
 		let tracer: Tracer = CommandLine::tracer();
 		let command: Object = parsed.get_command();
 		if java::lang::instance_of::<Callable>(command) {
@@ -1727,7 +1729,7 @@ impl CommandLine {
 	/// @see #getExecutionExceptionHandler()
 	/// @see #getExitCodeExceptionMapper()
 	/// @since 4.0
-	pub fn execute(&mut self, args: &[java::lang::String]) -> i32 {
+	pub fn execute(&mut self, args: &[String]) -> i32 {
 		let parse_result: [Option<ParseResult>; 1] = [None; 1];
 		self.clear_execution_results();
 		let r0 = 'try0: {
@@ -1743,10 +1745,10 @@ impl CommandLine {
 				};
 				match r1 {
 					Err(ex2) if java::lang::instance_of::<Exception>(ex2) => {
-						return crate::picocli::command_line::CommandLine::handle_unhandled(ex2, &ex.get_command_line(), &ex.get_command_line().get_command_spec().exit_code_on_invalid_input());
+						return CommandLine::handle_unhandled(ex2, &ex.get_command_line(), &ex.get_command_line().get_command_spec().exit_code_on_invalid_input());
 					},
 					Err(_) => {
-						return crate::picocli::command_line::CommandLine::handle_unhandled(ex2, &ex.get_command_line(), &ex.get_command_line().get_command_spec().exit_code_on_invalid_input());
+						return CommandLine::handle_unhandled(ex2, &ex.get_command_line(), &ex.get_command_line().get_command_spec().exit_code_on_invalid_input());
 					},
 					Ok(_) => {
 						return self.get_parameter_exception_handler().handle_parse_exception(ex, args);
@@ -1761,10 +1763,10 @@ impl CommandLine {
 				};
 				match r2 {
 					Err(ex2) if java::lang::instance_of::<Exception>(ex2) => {
-						return crate::picocli::command_line::CommandLine::handle_unhandled(ex2, &ex.get_command_line(), &ex.get_command_line().get_command_spec().exit_code_on_execution_exception());
+						return CommandLine::handle_unhandled(ex2, &ex.get_command_line(), &ex.get_command_line().get_command_spec().exit_code_on_execution_exception());
 					},
 					Err(_) => {
-						return crate::picocli::command_line::CommandLine::handle_unhandled(ex2, &ex.get_command_line(), &ex.get_command_line().get_command_spec().exit_code_on_execution_exception());
+						return CommandLine::handle_unhandled(ex2, &ex.get_command_line(), &ex.get_command_line().get_command_spec().exit_code_on_execution_exception());
 					},
 					Ok(_) => {
 						return self.get_execution_exception_handler().handle_execution_exception(cause, &ex.get_command_line(), parse_result[0]);
@@ -1772,10 +1774,10 @@ impl CommandLine {
 				}
 			},
 			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
-				return crate::picocli::command_line::CommandLine::handle_unhandled(ex, self, &self.get_command_spec().exit_code_on_execution_exception());
+				return CommandLine::handle_unhandled(ex, self, &self.get_command_spec().exit_code_on_execution_exception());
 			},
 			Err(_) => {
-				return crate::picocli::command_line::CommandLine::handle_unhandled(ex, self, &self.get_command_spec().exit_code_on_execution_exception());
+				return CommandLine::handle_unhandled(ex, self, &self.get_command_spec().exit_code_on_execution_exception());
 			},
 			Ok(_) => {
 				return self.enrich_for_backwards_compatibility(&self.get_execution_strategy()).execute(parse_result[0]);
@@ -1783,10 +1785,10 @@ impl CommandLine {
 		}
 	}
 
-	fn handle_unhandled(ex: &java::lang::Exception, cmd: &crate::picocli::command_line::CommandLine, default_exit_code: i32) -> i32 {
-		cmd.get_err().print(&crate::picocli::command_line::CommandLine::throwable_to_color_string(ex, &cmd.get_color_scheme()));
+	fn handle_unhandled(ex: &Exception, cmd: &CommandLine, default_exit_code: i32) -> i32 {
+		cmd.get_err().print(&CommandLine::throwable_to_color_string(ex, &cmd.get_color_scheme()));
 		cmd.get_err().flush();
-		return crate::picocli::command_line::CommandLine::mapped_exit_code(ex, &cmd.get_exit_code_exception_mapper(), default_exit_code);
+		return CommandLine::mapped_exit_code(ex, &cmd.get_exit_code_exception_mapper(), default_exit_code);
 	}
 
 	/// Convert a {@code Throwable} to a {@code String} , with message and stack traces extracted and colored
@@ -1794,7 +1796,7 @@ impl CommandLine {
 	/// @param t the {@code Throwable} to be converted
 	/// @param existingColorScheme the {@code ColorScheme} to use
 	/// @return converted and colored {@code String}
-	fn throwable_to_color_string(t: &java::lang::Throwable, existing_color_scheme: &crate::picocli::command_line::ColorScheme) -> java::lang::String {
+	fn throwable_to_color_string(t: &Throwable, existing_color_scheme: &ColorScheme) -> String {
 		let color_scheme: ColorScheme = Builder::new(existing_color_scheme).apply_system_properties().build();
 		let string_writer: StringWriter = ColoredStackTraceWriter::new(color_scheme);
 		t.printStackTrace(PrintWriter::new(string_writer));
@@ -1806,10 +1808,10 @@ impl CommandLine {
 		if java::lang::instance_of::<AbstractHandler<?, ?>>(obj) {
 			let handler: AbstractHandler<?, ?> = obj as AbstractHandler<?, ?>;
 			if handler.out() != System::out {
-				self.set_out(&crate::picocli::command_line::CommandLine::new_print_writer(&handler.out(), &crate::picocli::command_line::CommandLine::get_stdout_encoding()))?;
+				self.set_out(&CommandLine::new_print_writer(&handler.out(), &CommandLine::get_stdout_encoding()))?;
 			}
 			if handler.err() != System::err {
-				self.set_err(&crate::picocli::command_line::CommandLine::new_print_writer(&handler.err(), &crate::picocli::command_line::CommandLine::get_stderr_encoding()))?;
+				self.set_err(&CommandLine::new_print_writer(&handler.err(), &CommandLine::get_stderr_encoding()))?;
 			}
 			if handler.ansi() != crate::picocli::command_line::Ansi::Auto {
 				self.set_color_scheme(&handler.color_scheme())?;
@@ -1820,8 +1822,8 @@ impl CommandLine {
 
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 2.0
-	pub fn parse_with_handler(&mut self, handler: &crate::picocli::command_line::IParseResultHandler, out: &java::io::PrintStream, args: &[java::lang::String]) -> java::util::List {
-		return self.parse_with_handlers(handler, out, crate::picocli::command_line::Ansi::Auto, &crate::picocli::command_line::CommandLine::default_exception_handler(), args);
+	pub fn parse_with_handler(&mut self, handler: &IParseResultHandler, out: &PrintStream, args: &[String]) -> List {
+		return self.parse_with_handlers(handler, out, crate::picocli::command_line::Ansi::Auto, &CommandLine::default_exception_handler(), args);
 	}
 
 	/// Returns the result of calling {@link #parseWithHandlers(IParseResultHandler2,  IExceptionHandler2, String...)} with
@@ -1860,13 +1862,13 @@ impl CommandLine {
 	/// @see RunAll
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 3.0
-	pub fn parse_with_handler<R>(&mut self, handler: &crate::picocli::command_line::IParseResultHandler2, args: &[java::lang::String]) -> R {
+	pub fn parse_with_handler<R>(&mut self, handler: &IParseResultHandler2, args: &[String]) -> R {
 		return self.parse_with_handlers(handler, DefaultExceptionHandler<R>::new(), args);
 	}
 
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 2.0
-	pub fn parse_with_handlers(&mut self, handler: &crate::picocli::command_line::IParseResultHandler, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, exception_handler: &crate::picocli::command_line::IExceptionHandler, args: &[java::lang::String]) -> java::util::List {
+	pub fn parse_with_handlers(&mut self, handler: &IParseResultHandler, out: &PrintStream, ansi: &Ansi, exception_handler: &IExceptionHandler, args: &[String]) -> List {
 		self.clear_execution_results();
 		let r0 = 'try0: {
 			let result: List = self.parse(args);
@@ -1929,7 +1931,7 @@ impl CommandLine {
 	/// @see DefaultExceptionHandler
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 3.0
-	pub fn parse_with_handlers<R>(&mut self, handler: &crate::picocli::command_line::IParseResultHandler2, exception_handler: &crate::picocli::command_line::IExceptionHandler2, args: &[java::lang::String]) -> R {
+	pub fn parse_with_handlers<R>(&mut self, handler: &IParseResultHandler2, exception_handler: &IExceptionHandler2, args: &[String]) -> R {
 		self.clear_execution_results();
 		let mut parse_result: ParseResult = null;
 		let r0 = 'try0: {
@@ -1953,7 +1955,7 @@ impl CommandLine {
 		}
 	}
 
-	fn version_string() -> java::lang::String {
+	fn version_string() -> String {
 		return String::format("%s, JVM: %s (%s %s %s), OS: %s %s %s", crate::picocli::command_line::CommandLine::VERSION, &System::getProperty("java.version"), &System::getProperty("java.vendor"), &System::getProperty("java.vm.name"), &System::getProperty("java.vm.version"), &System::getProperty("os.name"), &System::getProperty("os.version"), &System::getProperty("os.arch"));
 	}
 
@@ -1961,8 +1963,8 @@ impl CommandLine {
 	/// @param command the object annotated with {@link Command}, {@link Option} and {@link Parameters}
 	/// @param out the print stream to print the help message to
 	/// @throws IllegalArgumentException if the specified command object does not have a {@link Command}, {@link Option} or {@link Parameters} annotation
-	pub fn usage(command: &java::lang::Object, out: &java::io::PrintStream) {
-		crate::picocli::command_line::CommandLine::to_command_line(command, DefaultFactory::new()).usage(out);
+	pub fn usage(command: &Object, out: &PrintStream) {
+		CommandLine::to_command_line(command, DefaultFactory::new()).usage(out);
 	}
 
 	/// Equivalent to {@code new CommandLine(command).usage(out, ansi)}.
@@ -1971,8 +1973,8 @@ impl CommandLine {
 	/// @param out the print stream to print the help message to
 	/// @param ansi whether the usage message should contain ANSI escape codes or not
 	/// @throws IllegalArgumentException if the specified command object does not have a {@link Command}, {@link Option} or {@link Parameters} annotation
-	pub fn usage(command: &java::lang::Object, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi) {
-		crate::picocli::command_line::CommandLine::to_command_line(command, DefaultFactory::new()).usage(out, ansi);
+	pub fn usage(command: &Object, out: &PrintStream, ansi: &Ansi) {
+		CommandLine::to_command_line(command, DefaultFactory::new()).usage(out, ansi);
 	}
 
 	/// Equivalent to {@code new CommandLine(command).usage(out, colorScheme)}.
@@ -1981,14 +1983,14 @@ impl CommandLine {
 	/// @param out the print stream to print the help message to
 	/// @param colorScheme the {@code ColorScheme} defining the styles for options, parameters and commands when ANSI is enabled
 	/// @throws IllegalArgumentException if the specified command object does not have a {@link Command}, {@link Option} or {@link Parameters} annotation
-	pub fn usage(command: &java::lang::Object, out: &java::io::PrintStream, color_scheme: &crate::picocli::command_line::ColorScheme) {
-		crate::picocli::command_line::CommandLine::to_command_line(command, DefaultFactory::new()).usage(out, color_scheme);
+	pub fn usage(command: &Object, out: &PrintStream, color_scheme: &ColorScheme) {
+		CommandLine::to_command_line(command, DefaultFactory::new()).usage(out, color_scheme);
 	}
 
 	/// Delegates to {@link #usage(PrintStream, Help.ColorScheme)} with the {@linkplain #getColorScheme() configured} color scheme.
 	/// @param out the printStream to print to
 	/// @see #usage(PrintStream, Help.ColorScheme)
-	pub fn usage(&self, out: &java::io::PrintStream) {
+	pub fn usage(&self, out: &PrintStream) {
 		self.usage(out, &self.get_color_scheme());
 	}
 
@@ -1996,7 +1998,7 @@ impl CommandLine {
 	/// @param writer the PrintWriter to print to
 	/// @see #usage(PrintWriter, Help.ColorScheme)
 	/// @since 3.0
-	pub fn usage(&self, writer: &java::io::PrintWriter) {
+	pub fn usage(&self, writer: &PrintWriter) {
 		self.usage(writer, &self.get_color_scheme());
 	}
 
@@ -2004,13 +2006,13 @@ impl CommandLine {
 	/// @param out the printStream to print to
 	/// @param ansi whether the usage message should include ANSI escape codes or not
 	/// @see #usage(PrintStream, Help.ColorScheme)
-	pub fn usage(&self, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi) {
+	pub fn usage(&self, out: &PrintStream, ansi: &Ansi) {
 		self.usage(out, &Help::default_color_scheme(ansi));
 	}
 
 	/// Similar to {@link #usage(PrintStream, Help.Ansi)} but with the specified {@code PrintWriter} instead of a {@code PrintStream}.
 	/// @since 3.0
-	pub fn usage(&self, writer: &java::io::PrintWriter, ansi: &crate::picocli::command_line::Ansi) {
+	pub fn usage(&self, writer: &PrintWriter, ansi: &Ansi) {
 		self.usage(writer, &Help::default_color_scheme(ansi));
 	}
 
@@ -2036,37 +2038,37 @@ impl CommandLine {
 	/// @param out the {@code PrintStream} to print the usage help message to
 	/// @param colorScheme the {@code ColorScheme} defining the styles for options, parameters and commands when ANSI is enabled
 	/// @see UsageMessageSpec
-	pub fn usage(&self, out: &java::io::PrintStream, color_scheme: &crate::picocli::command_line::ColorScheme) {
+	pub fn usage(&self, out: &PrintStream, color_scheme: &ColorScheme) {
 		out.print(&self.usage(StringBuilder::new(), &self.get_help_factory().create(&self.get_command_spec(), color_scheme)));
 		out.flush();
 	}
 
 	/// Similar to {@link #usage(PrintStream, Help.ColorScheme)}, but with the specified {@code PrintWriter} instead of a {@code PrintStream}.
 	/// @since 3.0
-	pub fn usage(&self, writer: &java::io::PrintWriter, color_scheme: &crate::picocli::command_line::ColorScheme) {
+	pub fn usage(&self, writer: &PrintWriter, color_scheme: &ColorScheme) {
 		writer.print(&self.usage(StringBuilder::new(), &self.get_help_factory().create(&self.get_command_spec(), color_scheme)));
 		writer.flush();
 	}
 
 	/// Similar to {@link #usage(PrintStream)}, but returns the usage help message as a String instead of printing it to the {@code PrintStream}.
 	/// @since 3.2
-	pub fn get_usage_message(&self) -> java::lang::String {
+	pub fn get_usage_message(&self) -> String {
 		return self.usage(StringBuilder::new(), &self.get_help()).toString();
 	}
 
 	/// Similar to {@link #usage(PrintStream, Help.Ansi)}, but returns the usage help message as a String instead of printing it to the {@code PrintStream}.
 	/// @since 3.2
-	pub fn get_usage_message(&self, ansi: &crate::picocli::command_line::Ansi) -> java::lang::String {
+	pub fn get_usage_message(&self, ansi: &Ansi) -> String {
 		return self.usage(StringBuilder::new(), &self.get_help_factory().create(&self.get_command_spec(), &Help::default_color_scheme(ansi))).toString();
 	}
 
 	/// Similar to {@link #usage(PrintStream, Help.ColorScheme)}, but returns the usage help message as a String instead of printing it to the {@code PrintStream}.
 	/// @since 3.2
-	pub fn get_usage_message(&self, color_scheme: &crate::picocli::command_line::ColorScheme) -> java::lang::String {
+	pub fn get_usage_message(&self, color_scheme: &ColorScheme) -> String {
 		return self.usage(StringBuilder::new(), &self.get_help_factory().create(&self.get_command_spec(), color_scheme)).toString();
 	}
 
-	fn usage(&self, sb: &java::lang::StringBuilder, help: &crate::picocli::command_line::Help) -> java::lang::StringBuilder {
+	fn usage(&self, sb: &StringBuilder, help: &Help) -> StringBuilder {
 		for key in self.get_help_section_keys() {
 			let renderer: IHelpSectionRenderer = self.get_help_section_map().get(key);
 			if renderer != null {
@@ -2080,7 +2082,7 @@ impl CommandLine {
 	/// @param out the printStream to print to
 	/// @see #printVersionHelp(PrintStream, Help.Ansi)
 	/// @since 0.9.8
-	pub fn print_version_help(&self, out: &java::io::PrintStream) {
+	pub fn print_version_help(&self, out: &PrintStream) {
 		self.print_version_help(out, &self.get_color_scheme().ansi());
 	}
 
@@ -2093,7 +2095,7 @@ impl CommandLine {
 	/// @see Option#versionHelp()
 	/// @see #isVersionHelpRequested()
 	/// @since 0.9.8
-	pub fn print_version_help(&self, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi) /* thrown(picocli.CommandLine.ExecutionException) */ {
+	pub fn print_version_help(&self, out: &PrintStream, ansi: &Ansi) /* thrown(picocli.CommandLine.ExecutionException) */ {
 		for version_info in self.get_command_spec().version()? {
 			out.println(ansi.Text::new(version_info, &self.get_color_scheme()));
 		}
@@ -2111,9 +2113,9 @@ impl CommandLine {
 	/// @see Option#versionHelp()
 	/// @see #isVersionHelpRequested()
 	/// @since 1.0.0
-	pub fn print_version_help(&self, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, params: &[java::lang::Object]) /* thrown(picocli.CommandLine.ExecutionException) */ {
+	pub fn print_version_help(&self, out: &PrintStream, ansi: &Ansi, params: &[Object]) /* thrown(picocli.CommandLine.ExecutionException) */ {
 		for version_info in self.get_command_spec().version()? {
-			out.println(ansi.Text::new(&crate::picocli::command_line::CommandLine::format(version_info, params), &self.get_color_scheme()));
+			out.println(ansi.Text::new(&CommandLine::format(version_info, params), &self.get_color_scheme()));
 		}
 		out.flush();
 	}
@@ -2121,7 +2123,7 @@ impl CommandLine {
 	/// Delegates to {@link #printVersionHelp(PrintWriter, Help.Ansi, Object...)} with the ANSI setting of the {@linkplain #getColorScheme() configured} color scheme.
 	/// @param out the PrintWriter to print to
 	/// @since 4.0
-	pub fn print_version_help(&self, out: &java::io::PrintWriter) {
+	pub fn print_version_help(&self, out: &PrintWriter) {
 		self.print_version_help(out, &self.get_color_scheme().ansi())?;
 	}
 
@@ -2136,9 +2138,9 @@ impl CommandLine {
 	/// @see Option#versionHelp()
 	/// @see #isVersionHelpRequested()
 	/// @since 4.0
-	pub fn print_version_help(&self, out: &java::io::PrintWriter, ansi: &crate::picocli::command_line::Ansi, params: &[java::lang::Object]) /* thrown(picocli.CommandLine.ExecutionException) */ {
+	pub fn print_version_help(&self, out: &PrintWriter, ansi: &Ansi, params: &[Object]) /* thrown(picocli.CommandLine.ExecutionException) */ {
 		for version_info in self.get_command_spec().version()? {
-			out.println(ansi.Text::new(&crate::picocli::command_line::CommandLine::format(version_info, params), &self.get_color_scheme()));
+			out.println(ansi.Text::new(&CommandLine::format(version_info, params), &self.get_color_scheme()));
 		}
 		out.flush();
 	}
@@ -2154,7 +2156,7 @@ impl CommandLine {
 	/// @see #execute(String...)
 	/// @since 3.0
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
-	pub fn call<C: java::util::concurrent::Callable, T>(callable: C, args: &[java::lang::String]) -> T {
+	pub fn call<C: Callable, T>(callable: C, args: &[String]) -> T {
 		let cmd: CommandLine = CommandLine::new(callable);
 		let results: List = cmd.parse_with_handler(RunLast::new(), args);
 		return CommandLine<T>::first_element(results);
@@ -2172,8 +2174,8 @@ impl CommandLine {
 	/// @return {@code null} if an error occurred while parsing the command line options, or if help was requested and printed. Otherwise returns the result of calling the Callable
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @see RunLast
-	pub fn call<C: java::util::concurrent::Callable, T>(callable: C, out: &java::io::PrintStream, args: &[java::lang::String]) -> T {
-		return crate::picocli::command_line::CommandLine::call(callable, out, System::err, crate::picocli::command_line::Ansi::Auto, args);
+	pub fn call<C: Callable, T>(callable: C, out: &PrintStream, args: &[String]) -> T {
+		return CommandLine::call(callable, out, System::err, crate::picocli::command_line::Ansi::Auto, args);
 	}
 
 	/// Delegates to {@link #call(Callable, PrintStream, PrintStream, Help.Ansi, String...)} with {@code System.err} for diagnostic error messages.
@@ -2188,8 +2190,8 @@ impl CommandLine {
 	/// @return {@code null} if an error occurred while parsing the command line options, or if help was requested and printed. Otherwise returns the result of calling the Callable
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @see RunLast
-	pub fn call<C: java::util::concurrent::Callable, T>(callable: C, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, args: &[java::lang::String]) -> T {
-		return crate::picocli::command_line::CommandLine::call(callable, out, System::err, ansi, args);
+	pub fn call<C: Callable, T>(callable: C, out: &PrintStream, ansi: &Ansi, args: &[String]) -> T {
+		return CommandLine::call(callable, out, System::err, ansi, args);
 	}
 
 	/// Convenience method to allow command line application authors to avoid some boilerplate code in their application.
@@ -2219,7 +2221,7 @@ impl CommandLine {
 	/// @return {@code null} if an error occurred while parsing the command line options, or if help was requested and printed. Otherwise returns the result of calling the Callable
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 3.0
-	pub fn call<C: java::util::concurrent::Callable, T>(callable: C, out: &java::io::PrintStream, err: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, args: &[java::lang::String]) -> T {
+	pub fn call<C: Callable, T>(callable: C, out: &PrintStream, err: &PrintStream, ansi: &Ansi, args: &[String]) -> T {
 		let cmd: CommandLine = CommandLine::new(callable);
 		let results: List = cmd.parse_with_handlers(&RunLast::new().use_out(out).use_ansi(ansi), &DefaultExceptionHandler<List>::new().use_err(err).use_ansi(ansi), args);
 		return CommandLine<T>::first_element(results);
@@ -2237,7 +2239,7 @@ impl CommandLine {
 	/// @see #execute(String...)
 	/// @since 3.2
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
-	pub fn call<C: java::util::concurrent::Callable, T>(callable_class: &java::lang::Class, factory: &crate::picocli::command_line::IFactory, args: &[java::lang::String]) -> T {
+	pub fn call<C: Callable, T>(callable_class: &Class, factory: &IFactory, args: &[String]) -> T {
 		let cmd: CommandLine = CommandLine::new(callable_class, factory);
 		let results: List = cmd.parse_with_handler(RunLast::new(), args);
 		return CommandLine<T>::first_element(results);
@@ -2256,8 +2258,8 @@ impl CommandLine {
 	/// @return {@code null} if an error occurred while parsing the command line options, or if help was requested and printed. Otherwise returns the result of calling the Callable
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 3.2
-	pub fn call<C: java::util::concurrent::Callable, T>(callable_class: &java::lang::Class, factory: &crate::picocli::command_line::IFactory, out: &java::io::PrintStream, args: &[java::lang::String]) -> T {
-		return crate::picocli::command_line::CommandLine::call(callable_class, factory, out, System::err, crate::picocli::command_line::Ansi::Auto, args);
+	pub fn call<C: Callable, T>(callable_class: &Class, factory: &IFactory, out: &PrintStream, args: &[String]) -> T {
+		return CommandLine::call(callable_class, factory, out, System::err, crate::picocli::command_line::Ansi::Auto, args);
 	}
 
 	/// Delegates to {@link #call(Class, IFactory, PrintStream, PrintStream, Help.Ansi, String...)} with
@@ -2274,8 +2276,8 @@ impl CommandLine {
 	/// @return {@code null} if an error occurred while parsing the command line options, or if help was requested and printed. Otherwise returns the result of calling the Callable
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 3.2
-	pub fn call<C: java::util::concurrent::Callable, T>(callable_class: &java::lang::Class, factory: &crate::picocli::command_line::IFactory, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, args: &[java::lang::String]) -> T {
-		return crate::picocli::command_line::CommandLine::call(callable_class, factory, out, System::err, ansi, args);
+	pub fn call<C: Callable, T>(callable_class: &Class, factory: &IFactory, out: &PrintStream, ansi: &Ansi, args: &[String]) -> T {
+		return CommandLine::call(callable_class, factory, out, System::err, ansi, args);
 	}
 
 	/// Convenience method to allow command line application authors to avoid some boilerplate code in their application.
@@ -2309,13 +2311,13 @@ impl CommandLine {
 	/// @return {@code null} if an error occurred while parsing the command line options, or if help was requested and printed. Otherwise returns the result of calling the Callable
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 3.2
-	pub fn call<C: java::util::concurrent::Callable, T>(callable_class: &java::lang::Class, factory: &crate::picocli::command_line::IFactory, out: &java::io::PrintStream, err: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, args: &[java::lang::String]) -> T {
+	pub fn call<C: Callable, T>(callable_class: &Class, factory: &IFactory, out: &PrintStream, err: &PrintStream, ansi: &Ansi, args: &[String]) -> T {
 		let cmd: CommandLine = CommandLine::new(callable_class, factory);
 		let results: List = cmd.parse_with_handlers(&RunLast::new().use_out(out).use_ansi(ansi), &DefaultExceptionHandler<List>::new().use_err(err).use_ansi(ansi), args);
 		return CommandLine<T>::first_element(results);
 	}
 
-	fn first_element<T>(results: &java::util::List) -> T {
+	fn first_element<T>(results: &List) -> T {
 		return if (results == null || results.isEmpty()) { null } else { results.get(0) as T };
 	}
 
@@ -2328,8 +2330,8 @@ impl CommandLine {
 	/// @see #execute(String...)
 	/// @since 3.0
 	/// @deprecated use {@link #execute(String...)} instead
-	pub fn run<R: java::lang::Runnable>(runnable: R, args: &[java::lang::String]) {
-		crate::picocli::command_line::CommandLine::run(runnable, System::out, System::err, crate::picocli::command_line::Ansi::Auto, args);
+	pub fn run<R: Runnable>(runnable: R, args: &[String]) {
+		CommandLine::run(runnable, System::out, System::err, crate::picocli::command_line::Ansi::Auto, args);
 	}
 
 	/// Delegates to {@link #run(Runnable, PrintStream, PrintStream, Help.Ansi, String...)} with {@code System.err} for diagnostic error messages and {@link Help.Ansi#AUTO}.
@@ -2341,8 +2343,8 @@ impl CommandLine {
 	/// @throws ExecutionException if the Runnable throws an exception
 	/// @deprecated use {@link #execute(String...)} instead
 	/// @see RunLast
-	pub fn run<R: java::lang::Runnable>(runnable: R, out: &java::io::PrintStream, args: &[java::lang::String]) {
-		crate::picocli::command_line::CommandLine::run(runnable, out, System::err, crate::picocli::command_line::Ansi::Auto, args);
+	pub fn run<R: Runnable>(runnable: R, out: &PrintStream, args: &[String]) {
+		CommandLine::run(runnable, out, System::err, crate::picocli::command_line::Ansi::Auto, args);
 	}
 
 	/// Delegates to {@link #run(Runnable, PrintStream, PrintStream, Help.Ansi, String...)} with {@code System.err} for diagnostic error messages.
@@ -2355,8 +2357,8 @@ impl CommandLine {
 	/// @throws ExecutionException if the Runnable throws an exception
 	/// @deprecated use {@link #execute(String...)} instead
 	/// @see RunLast
-	pub fn run<R: java::lang::Runnable>(runnable: R, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, args: &[java::lang::String]) {
-		crate::picocli::command_line::CommandLine::run(runnable, out, System::err, ansi, args);
+	pub fn run<R: Runnable>(runnable: R, out: &PrintStream, ansi: &Ansi, args: &[String]) {
+		CommandLine::run(runnable, out, System::err, ansi, args);
 	}
 
 	/// Convenience method to allow command line application authors to avoid some boilerplate code in their application.
@@ -2387,7 +2389,7 @@ impl CommandLine {
 	/// @throws ExecutionException if the Runnable throws an exception
 	/// @deprecated use {@link #execute(String...)} instead
 	/// @since 3.0
-	pub fn run<R: java::lang::Runnable>(runnable: R, out: &java::io::PrintStream, err: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, args: &[java::lang::String]) {
+	pub fn run<R: Runnable>(runnable: R, out: &PrintStream, err: &PrintStream, ansi: &Ansi, args: &[String]) {
 		let cmd: CommandLine = CommandLine::new(runnable);
 		cmd.parse_with_handlers(&RunLast::new().use_out(out).use_ansi(ansi), &DefaultExceptionHandler<List>::new().use_err(err).use_ansi(ansi), args);
 	}
@@ -2402,8 +2404,8 @@ impl CommandLine {
 	/// @see #execute(String...)
 	/// @since 3.2
 	/// @deprecated use {@link #execute(String...)} instead
-	pub fn run<R: java::lang::Runnable>(runnable_class: &java::lang::Class, factory: &crate::picocli::command_line::IFactory, args: &[java::lang::String]) {
-		crate::picocli::command_line::CommandLine::run(runnable_class, factory, System::out, System::err, crate::picocli::command_line::Ansi::Auto, args);
+	pub fn run<R: Runnable>(runnable_class: &Class, factory: &IFactory, args: &[String]) {
+		CommandLine::run(runnable_class, factory, System::out, System::err, crate::picocli::command_line::Ansi::Auto, args);
 	}
 
 	/// Delegates to {@link #run(Class, IFactory, PrintStream, PrintStream, Help.Ansi, String...)} with
@@ -2420,8 +2422,8 @@ impl CommandLine {
 	/// @see RunLast
 	/// @deprecated use {@link #execute(String...)} instead
 	/// @since 3.2
-	pub fn run<R: java::lang::Runnable>(runnable_class: &java::lang::Class, factory: &crate::picocli::command_line::IFactory, out: &java::io::PrintStream, args: &[java::lang::String]) {
-		crate::picocli::command_line::CommandLine::run(runnable_class, factory, out, System::err, crate::picocli::command_line::Ansi::Auto, args);
+	pub fn run<R: Runnable>(runnable_class: &Class, factory: &IFactory, out: &PrintStream, args: &[String]) {
+		CommandLine::run(runnable_class, factory, out, System::err, crate::picocli::command_line::Ansi::Auto, args);
 	}
 
 	/// Delegates to {@link #run(Class, IFactory, PrintStream, PrintStream, Help.Ansi, String...)} with
@@ -2439,8 +2441,8 @@ impl CommandLine {
 	/// @see RunLast
 	/// @deprecated use {@link #execute(String...)} instead
 	/// @since 3.2
-	pub fn run<R: java::lang::Runnable>(runnable_class: &java::lang::Class, factory: &crate::picocli::command_line::IFactory, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, args: &[java::lang::String]) {
-		crate::picocli::command_line::CommandLine::run(runnable_class, factory, out, System::err, ansi, args);
+	pub fn run<R: Runnable>(runnable_class: &Class, factory: &IFactory, out: &PrintStream, ansi: &Ansi, args: &[String]) {
+		CommandLine::run(runnable_class, factory, out, System::err, ansi, args);
 	}
 
 	/// Convenience method to allow command line application authors to avoid some boilerplate code in their application.
@@ -2473,7 +2475,7 @@ impl CommandLine {
 	/// @param <R> the annotated class must implement Runnable
 	/// @deprecated use {@link #execute(String...)} instead
 	/// @since 3.2
-	pub fn run<R: java::lang::Runnable>(runnable_class: &java::lang::Class, factory: &crate::picocli::command_line::IFactory, out: &java::io::PrintStream, err: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, args: &[java::lang::String]) {
+	pub fn run<R: Runnable>(runnable_class: &Class, factory: &IFactory, out: &PrintStream, err: &PrintStream, ansi: &Ansi, args: &[String]) {
 		let cmd: CommandLine = CommandLine::new(runnable_class, factory);
 		cmd.parse_with_handlers(&RunLast::new().use_out(out).use_ansi(ansi), &DefaultExceptionHandler<List>::new().use_err(err).use_ansi(ansi), args);
 	}
@@ -2491,8 +2493,8 @@ impl CommandLine {
 	/// @see #parseWithHandlers(IParseResultHandler2, IExceptionHandler2, String...)
 	/// @since 3.6
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
-	pub fn invoke(method_name: &java::lang::String, cls: &java::lang::Class, args: &[java::lang::String]) -> java::lang::Object {
-		return crate::picocli::command_line::CommandLine::invoke(method_name, cls, System::out, System::err, crate::picocli::command_line::Ansi::Auto, args)?;
+	pub fn invoke(method_name: &String, cls: &Class, args: &[String]) -> Object {
+		return CommandLine::invoke(method_name, cls, System::out, System::err, crate::picocli::command_line::Ansi::Auto, args)?;
 	}
 
 	/// Delegates to {@link #invoke(String, Class, PrintStream, PrintStream, Help.Ansi, String...)} with the specified stream for
@@ -2509,8 +2511,8 @@ impl CommandLine {
 	/// @see #parseWithHandlers(IParseResultHandler2, IExceptionHandler2, String...)
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 3.6
-	pub fn invoke(method_name: &java::lang::String, cls: &java::lang::Class, out: &java::io::PrintStream, args: &[java::lang::String]) -> java::lang::Object {
-		return crate::picocli::command_line::CommandLine::invoke(method_name, cls, out, System::err, crate::picocli::command_line::Ansi::Auto, args)?;
+	pub fn invoke(method_name: &String, cls: &Class, out: &PrintStream, args: &[String]) -> Object {
+		return CommandLine::invoke(method_name, cls, out, System::err, crate::picocli::command_line::Ansi::Auto, args)?;
 	}
 
 	/// Delegates to {@link #invoke(String, Class, PrintStream, PrintStream, Help.Ansi, String...)} with the specified stream for
@@ -2528,8 +2530,8 @@ impl CommandLine {
 	/// @see #parseWithHandlers(IParseResultHandler2, IExceptionHandler2, String...)
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 3.6
-	pub fn invoke(method_name: &java::lang::String, cls: &java::lang::Class, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, args: &[java::lang::String]) -> java::lang::Object {
-		return crate::picocli::command_line::CommandLine::invoke(method_name, cls, out, System::err, ansi, args)?;
+	pub fn invoke(method_name: &String, cls: &Class, out: &PrintStream, ansi: &Ansi, args: &[String]) -> Object {
+		return CommandLine::invoke(method_name, cls, out, System::err, ansi, args)?;
 	}
 
 	/// Convenience method to allow command line application authors to avoid some boilerplate code in their application.
@@ -2557,8 +2559,8 @@ impl CommandLine {
 	/// @throws ExecutionException if the method throws an exception
 	/// @deprecated use {@link #execute(String...)} and {@link #getExecutionResult()} instead
 	/// @since 3.6
-	pub fn invoke(method_name: &java::lang::String, cls: &java::lang::Class, out: &java::io::PrintStream, err: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, args: &[java::lang::String]) -> java::lang::Object {
-		let candidates: List = crate::picocli::command_line::CommandLine::get_command_methods(cls, method_name);
+	pub fn invoke(method_name: &String, cls: &Class, out: &PrintStream, err: &PrintStream, ansi: &Ansi, args: &[String]) -> Object {
+		let candidates: List = CommandLine::get_command_methods(cls, method_name);
 		if candidates.size() != 1 {
 			return Err(InitializationException::new("Expected exactly one @Command-annotated method for " + cls.getName() + "::" + method_name + "(...), but got: " + candidates));
 		}
@@ -2575,11 +2577,11 @@ impl CommandLine {
 	/// @return the matching command methods, or an empty list
 	/// @see #invoke(String, Class, String...)
 	/// @since 3.6.0
-	pub fn get_command_methods(cls: &java::lang::Class, method_name: &java::lang::String) -> java::util::List {
-		return crate::picocli::command_line::CommandLine::get_command_methods(cls, method_name, true);
+	pub fn get_command_methods(cls: &Class, method_name: &String) -> List {
+		return CommandLine::get_command_methods(cls, method_name, true);
 	}
 
-	fn get_command_methods(cls: &java::lang::Class, method_name: &java::lang::String, include_inherited: bool) -> java::util::List {
+	fn get_command_methods(cls: &Class, method_name: &String, include_inherited: bool) -> List {
 		let candidates: Set = HashSet::new();
 		if include_inherited {
 			// traverse public member methods (excludes static/non-public, includes inherited)
@@ -2639,7 +2641,7 @@ impl CommandLine {
 	/// @param <K> the target type
 	/// @return this CommandLine object, to allow method chaining
 	/// @see #addSubcommand(String, Object)
-	pub fn register_converter<K>(&self, cls: &java::lang::Class, converter: &crate::picocli::command_line::ITypeConverter) -> crate::picocli::command_line::CommandLine {
+	pub fn register_converter<K>(&self, cls: &Class, converter: &ITypeConverter) -> CommandLine {
 		self.interpreter.converterRegistry.put(&Assert::not_null(cls, "class")?, &Assert::not_null(converter, "converter")?);
 		for command in self.get_command_spec().commands.values() {
 			command.register_converter(cls, converter)?;
@@ -2650,7 +2652,7 @@ impl CommandLine {
 	/// Returns the String that separates option names from option values when parsing command line options.
 	/// @return the String the parser uses to separate option names from option values
 	/// @see ParserSpec#separator()
-	pub fn get_separator(&self) -> java::lang::String {
+	pub fn get_separator(&self) -> String {
 		return self.get_command_spec().parser().separator();
 	}
 
@@ -2663,7 +2665,7 @@ impl CommandLine {
 	/// @param separator the String that separates option names from option values
 	/// @see ParserSpec#separator(String)
 	/// @return this {@code CommandLine} object, to allow method chaining
-	pub fn set_separator(&self, separator: &java::lang::String) -> crate::picocli::command_line::CommandLine {
+	pub fn set_separator(&self, separator: &String) -> CommandLine {
 		self.get_command_spec().parser().separator(&Assert::not_null(separator, "separator")?);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_separator(separator)?;
@@ -2675,7 +2677,7 @@ impl CommandLine {
 	/// @see Command#resourceBundle()
 	/// @see CommandSpec#resourceBundle()
 	/// @since 3.6
-	pub fn get_resource_bundle(&self) -> java::util::ResourceBundle {
+	pub fn get_resource_bundle(&self) -> ResourceBundle {
 		return self.get_command_spec().resource_bundle();
 	}
 
@@ -2689,7 +2691,7 @@ impl CommandLine {
 	/// @see Command#resourceBundle()
 	/// @see CommandSpec#resourceBundle(ResourceBundle)
 	/// @since 3.6
-	pub fn set_resource_bundle(&self, bundle: &java::util::ResourceBundle) -> crate::picocli::command_line::CommandLine {
+	pub fn set_resource_bundle(&self, bundle: &ResourceBundle) -> CommandLine {
 		self.get_command_spec().resource_bundle(bundle);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_resource_bundle(bundle);
@@ -2711,7 +2713,7 @@ impl CommandLine {
 	/// @param width the maximum width of the usage help message
 	/// @see UsageMessageSpec#width(int)
 	/// @return this {@code CommandLine} object, to allow method chaining
-	pub fn set_usage_help_width(&self, width: i32) -> crate::picocli::command_line::CommandLine {
+	pub fn set_usage_help_width(&self, width: i32) -> CommandLine {
 		self.get_command_spec().usage_message().width(width)?;
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_usage_help_width(width)?;
@@ -2741,7 +2743,7 @@ impl CommandLine {
 	/// @see UsageMessageSpec#longOptionsMaxWidth(int)
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 4.2
-	pub fn set_usage_help_long_options_max_width(&self, column_width: i32) -> crate::picocli::command_line::CommandLine {
+	pub fn set_usage_help_long_options_max_width(&self, column_width: i32) -> CommandLine {
 		self.get_command_spec().usage_message().long_options_max_width(column_width);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_usage_help_long_options_max_width(column_width);
@@ -2769,7 +2771,7 @@ impl CommandLine {
 	/// @see UsageMessageSpec#autoWidth(boolean)
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @since 4.0
-	pub fn set_usage_help_auto_width(&self, detect_terminal_size: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_usage_help_auto_width(&self, detect_terminal_size: bool) -> CommandLine {
 		self.get_command_spec().usage_message().auto_width(detect_terminal_size);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_usage_help_auto_width(detect_terminal_size);
@@ -2781,7 +2783,7 @@ impl CommandLine {
 	/// @return the command name (also called program name) displayed in the usage
 	/// @see CommandSpec#name()
 	/// @since 2.0
-	pub fn get_command_name(&self) -> java::lang::String {
+	pub fn get_command_name(&self) -> String {
 		return self.get_command_spec().name();
 	}
 
@@ -2792,7 +2794,7 @@ impl CommandLine {
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @see CommandSpec#name(String)
 	/// @since 2.0
-	pub fn set_command_name(&self, command_name: &java::lang::String) -> crate::picocli::command_line::CommandLine {
+	pub fn set_command_name(&self, command_name: &String) -> CommandLine {
 		self.get_command_spec().name(&Assert::not_null(command_name, "commandName")?);
 		return self;
 	}
@@ -2813,7 +2815,7 @@ impl CommandLine {
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @see ParserSpec#expandAtFiles(boolean)
 	/// @since 2.1
-	pub fn set_expand_at_files(&self, expand_at_files: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_expand_at_files(&self, expand_at_files: bool) -> CommandLine {
 		self.get_command_spec().parser().expand_at_files(expand_at_files);
 		return self;
 	}
@@ -2824,7 +2826,7 @@ impl CommandLine {
 	/// @return the character that starts a single-line comment or {@code null}. The default is {@code '#'}.
 	/// @see ParserSpec#atFileCommentChar()
 	/// @since 3.5
-	pub fn get_at_file_comment_char(&self) -> java::lang::Character {
+	pub fn get_at_file_comment_char(&self) -> Character {
 		return self.get_command_spec().parser().at_file_comment_char();
 	}
 
@@ -2835,7 +2837,7 @@ impl CommandLine {
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @see ParserSpec#atFileCommentChar(Character)
 	/// @since 3.5
-	pub fn set_at_file_comment_char(&self, at_file_comment_char: &java::lang::Character) -> crate::picocli::command_line::CommandLine {
+	pub fn set_at_file_comment_char(&self, at_file_comment_char: &Character) -> CommandLine {
 		self.get_command_spec().parser().at_file_comment_char(at_file_comment_char);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_at_file_comment_char(at_file_comment_char);
@@ -2862,7 +2864,7 @@ impl CommandLine {
 	/// @return this {@code CommandLine} object, to allow method chaining
 	/// @see ParserSpec#useSimplifiedAtFiles(boolean)
 	/// @since 3.9
-	pub fn set_use_simplified_at_files(&self, simplified_at_files: bool) -> crate::picocli::command_line::CommandLine {
+	pub fn set_use_simplified_at_files(&self, simplified_at_files: bool) -> CommandLine {
 		self.get_command_spec().parser().use_simplified_at_files(simplified_at_files);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_use_simplified_at_files(simplified_at_files);
@@ -2876,7 +2878,7 @@ impl CommandLine {
 	/// @see Option#negatable()
 	/// @see CommandSpec#negatableOptionTransformer()
 	/// @since 4.0
-	pub fn get_negatable_option_transformer(&self) -> crate::picocli::command_line::INegatableOptionTransformer {
+	pub fn get_negatable_option_transformer(&self) -> INegatableOptionTransformer {
 		return self.get_command_spec().negatable_option_transformer();
 	}
 
@@ -2893,7 +2895,7 @@ impl CommandLine {
 	/// @see Option#negatable()
 	/// @see CommandSpec#negatableOptionTransformer(CommandLine.INegatableOptionTransformer)
 	/// @since 4.0
-	pub fn set_negatable_option_transformer(&self, transformer: &crate::picocli::command_line::INegatableOptionTransformer) -> crate::picocli::command_line::CommandLine {
+	pub fn set_negatable_option_transformer(&self, transformer: &INegatableOptionTransformer) -> CommandLine {
 		self.get_command_spec().negatable_option_transformer(transformer);
 		for command in self.get_command_spec().subcommands().values() {
 			command.set_negatable_option_transformer(transformer);
@@ -2901,48 +2903,48 @@ impl CommandLine {
 		return self;
 	}
 
-	fn empty(str: &java::lang::String) -> bool {
+	fn empty(str: &String) -> bool {
 		return str == null || str.trim().length() == 0;
 	}
 
-	fn empty(array: &[java::lang::Object]) -> bool {
+	fn empty(array: &[Object]) -> bool {
 		return array == null || array.length == 0;
 	}
 
-	fn str(arr: &[java::lang::String], i: i32) -> java::lang::String {
+	fn str(arr: &[String], i: i32) -> String {
 		return if (arr == null || arr.length <= i) { "" } else { arr[i] };
 	}
 
-	fn is_boolean(types: &[java::lang::Class]) -> bool {
-		return crate::picocli::command_line::CommandLine::is_boolean(types[0]) || (crate::picocli::command_line::CommandLine::is_optional(types[0]) && crate::picocli::command_line::CommandLine::is_boolean(types[1]));
+	fn is_boolean(types: &[Class]) -> bool {
+		return CommandLine::is_boolean(types[0]) || (CommandLine::is_optional(types[0]) && CommandLine::is_boolean(types[1]));
 	}
 
-	fn is_boolean(r#type: &java::lang::Class) -> bool {
+	fn is_boolean(r#type: &Class) -> bool {
 		return r#type == java::lang::class_of::<Boolean>() || r#type == Boolean::TYPE;
 	}
 
-	fn to_command_line(obj: &java::lang::Object, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::CommandLine {
+	fn to_command_line(obj: &Object, factory: &IFactory) -> CommandLine {
 		return if java::lang::instance_of::<CommandLine>(obj) { obj as CommandLine } else { CommandLine::new(obj, factory, false) };
 	}
 
-	fn is_multi_value(cls: &java::lang::Class) -> bool {
+	fn is_multi_value(cls: &Class) -> bool {
 		return (cls.isArray() && cls != java::lang::class_of::<[char; _]>()) || java::lang::class_of::<Collection>().isAssignableFrom(cls) || java::lang::class_of::<Map>().isAssignableFrom(cls);
 	}
 
 	// #1108
-	fn is_optional(cls: &java::lang::Class) -> bool {
+	fn is_optional(cls: &Class) -> bool {
 		return cls != null && "java.util.Optional".equals(&cls.getName());
 	}
 
-	fn get_optional_empty() -> java::lang::Object {
+	fn get_optional_empty() -> Object {
 		return Class::forName("java.util.Optional").getMethod("empty").invoke(null);
 	}
 
-	fn get_optional_of_nullable(new_value: &java::lang::Object) -> java::lang::Object {
+	fn get_optional_of_nullable(new_value: &Object) -> Object {
 		return Class::forName("java.util.Optional").getMethod("ofNullable", java::lang::class_of::<Object>()).invoke(null, new_value);
 	}
 
-	fn format(format_string: &java::lang::String, params: &[java::lang::Object]) -> java::lang::String {
+	fn format(format_string: &String, params: &[Object]) -> String {
 		let r0 = 'try0: {
 			return if format_string == null { "" } else { String::format(format_string, params) };
 			break 'try0 Ok(());
@@ -2961,7 +2963,7 @@ impl CommandLine {
 		}
 	}
 
-	fn map_of(key: &java::lang::String, value: &java::lang::Object, other: &[java::lang::Object]) -> java::util::Map {
+	fn map_of(key: &String, value: &Object, other: &[Object]) -> Map {
 		let result: LinkedHashMap = LinkedHashMap::new();
 		result.put(key, value);
 		{
@@ -2990,11 +2992,11 @@ impl CommandLine {
 	/// 2. if this fails, return a LinkedHashMap
 	/// }</pre>
 	/// @since 4.0
-	pub fn default_factory() -> crate::picocli::command_line::IFactory {
+	pub fn default_factory() -> IFactory {
 		return DefaultFactory::new();
 	}
 
-	fn validate_positional_parameters(positionals: &java::util::List) /* thrown(picocli.CommandLine.ParameterIndexGapException) */ {
+	fn validate_positional_parameters(positionals: &List) /* thrown(picocli.CommandLine.ParameterIndexGapException) */ {
 		let mut min: i32 = 0;
 		for positional in positionals {
 			let index: Range = positional.index();
@@ -3010,16 +3012,16 @@ impl CommandLine {
 		}
 	}
 
-	fn copy(stack: &java::util::Stack) -> java::util::Stack {
+	fn copy(stack: &Stack) -> Stack {
 		return stack.clone() as Stack;
 	}
 
-	fn reverse<T>(stack: &java::util::Stack) -> java::util::Stack {
+	fn reverse<T>(stack: &Stack) -> Stack {
 		Collections::reverse(stack);
 		return stack;
 	}
 
-	fn reverse_list<T>(list: &java::util::List) -> java::util::List {
+	fn reverse_list<T>(list: &List) -> List {
 		Collections::reverse(list);
 		return list;
 	}
@@ -3033,7 +3035,7 @@ impl CommandLine {
 		return all;
 	}
 
-	fn add_value_to_list_in_map<K, T>(map: &java::util::Map, key: K, value: T) {
+	fn add_value_to_list_in_map<K, T>(map: &Map, key: K, value: T) {
 		let mut values: List = map.get(key);
 		if values == null {
 			values = ArrayList::new();
@@ -3042,7 +3044,7 @@ impl CommandLine {
 		values.add(value);
 	}
 
-	fn flat_list<T>(collection: &java::util::Collection) -> java::util::List {
+	fn flat_list<T>(collection: &Collection) -> List {
 		let result: List = ArrayList::new();
 		for sub in collection {
 			result.addAll(sub);
@@ -3050,7 +3052,7 @@ impl CommandLine {
 		return result;
 	}
 
-	fn option_description(prefix: &java::lang::String, arg_spec: &crate::picocli::command_line::ArgSpec, option_param_index: i32) -> java::lang::String {
+	fn option_description(prefix: &String, arg_spec: &ArgSpec, option_param_index: i32) -> String {
 		let mut desc: String;
 		if arg_spec.is_option() {
 			desc = prefix + "option '" + (arg_spec as OptionSpec).longest_name() + "'";
@@ -3069,10 +3071,10 @@ impl CommandLine {
 		return desc;
 	}
 
-	fn create_missing_parameter_message(arg_spec: &crate::picocli::command_line::ArgSpec, arity: &crate::picocli::command_line::Range, missing_list: &java::util::List, args: &java::util::Stack, available: i32) -> java::lang::String {
+	fn create_missing_parameter_message(arg_spec: &ArgSpec, arity: &Range, missing_list: &List, args: &Stack, available: i32) -> String {
 		if arity.min == 1 {
 			if arg_spec.is_option() {
-				return "Missing required parameter for " + crate::picocli::command_line::CommandLine::option_description("", arg_spec, 0);
+				return "Missing required parameter for " + CommandLine::option_description("", arg_spec, 0);
 			}
 			let mut sep: String = "";
 			let mut names: String = ": ";
@@ -3096,22 +3098,22 @@ impl CommandLine {
 			}
 			return if System::getProperty("picocli.verbose.errors") != null { msg + names + infix + indices } else { msg + names };
 		} else if args.isEmpty() {
-			return crate::picocli::command_line::CommandLine::option_description("", arg_spec, 0) + " requires at least " + arity.min + " values, but none were specified.";
+			return CommandLine::option_description("", arg_spec, 0) + " requires at least " + arity.min + " values, but none were specified.";
 		} else {
-			return crate::picocli::command_line::CommandLine::option_description("", arg_spec, 0) + " requires at least " + arity.min + " values, but only " + available + " were specified: " + crate::picocli::command_line::CommandLine::reverse(args);
+			return CommandLine::option_description("", arg_spec, 0) + " requires at least " + arity.min + " values, but only " + available + " were specified: " + CommandLine::reverse(args);
 		}
 	}
 
 	/// Return the unquoted value if the value contains no nested quotes, otherwise, return the value as is.
-	fn smart_unquote_if_enabled(&self, value: &java::lang::String) -> java::lang::String {
+	fn smart_unquote_if_enabled(&self, value: &String) -> String {
 		if value == null || !self.command_spec.parser().trim_quotes() {
 			return value;
 		}
-		return crate::picocli::command_line::CommandLine::smart_unquote(value);
+		return CommandLine::smart_unquote(value);
 	}
 
-	fn smart_unquote(value: &java::lang::String) -> java::lang::String {
-		let unquoted: String = crate::picocli::command_line::CommandLine::unquote(value);
+	fn smart_unquote(value: &String) -> String {
+		let unquoted: String = CommandLine::unquote(value);
 		if unquoted == value {
 			return value;
 		}
@@ -3146,14 +3148,14 @@ impl CommandLine {
 		return result.toString();
 	}
 
-	fn unquote(value: &java::lang::String) -> java::lang::String {
+	fn unquote(value: &String) -> String {
 		if value == null {
 			unimplemented!();
 		}
 		return if (value.length() > 1 && value.startsWith("\"") && value.endsWith("\"")) { value.substring(1, value.length() - 1) } else { value };
 	}
 
-	fn close(closeable: &java::io::Closeable) {
+	fn close(closeable: &Closeable) {
 		if closeable == null {
 			return;
 		}
@@ -3170,15 +3172,15 @@ impl CommandLine {
 		}
 	}
 
-	fn get_stdout_encoding() -> java::nio::charset::Charset {
-		return crate::picocli::command_line::CommandLine::charset_for_name(&System::getProperty("sun.stdout.encoding"));
+	fn get_stdout_encoding() -> Charset {
+		return CommandLine::charset_for_name(&System::getProperty("sun.stdout.encoding"));
 	}
 
-	fn get_stderr_encoding() -> java::nio::charset::Charset {
-		return crate::picocli::command_line::CommandLine::charset_for_name(&System::getProperty("sun.stderr.encoding"));
+	fn get_stderr_encoding() -> Charset {
+		return CommandLine::charset_for_name(&System::getProperty("sun.stderr.encoding"));
 	}
 
-	fn charset_for_name(encoding: &mut java::lang::String) -> java::nio::charset::Charset {
+	fn charset_for_name(encoding: &mut String) -> Charset {
 		if encoding != null {
 			// #1474 MS Windows uses code page 65001 for UTF8
 			if "cp65001".equalsIgnoreCase(encoding) {
@@ -3206,14 +3208,14 @@ impl CommandLine {
 		return Charset::defaultCharset();
 	}
 
-	fn new_print_writer(stream: &java::io::OutputStream, charset: &java::nio::charset::Charset) -> java::io::PrintWriter {
+	fn new_print_writer(stream: &OutputStream, charset: &Charset) -> PrintWriter {
 		return PrintWriter::new(BufferedWriter::new(OutputStreamWriter::new(stream, charset)), true);
 	}
 
 	/// Returns the {@code Tracer} used internally for printing internal debug statements.
 	/// @return the {@code Tracer} used internally for printing internal debug statements
 	/// @since 4.7.7
-	pub fn tracer() -> crate::picocli::command_line::Tracer {
+	pub fn tracer() -> Tracer {
 		// Refresh to pick up changes to the system property after the CommandLine class was loaded.
 		if !crate::picocli::command_line::TRACER.modified {
 			crate::picocli::command_line::TRACER.level = TraceLevel::lookup(&System::getProperty("picocli.trace"));
@@ -3223,7 +3225,7 @@ impl CommandLine {
 	}
 }
 
-static TRACER: crate::picocli::command_line::Tracer = Tracer::new();
+static TRACER: Tracer = Tracer::new();
 
 /// Defines some exit codes used by picocli as default return values from the {@link #execute(String...) execute}
 /// and {@link #executeHelpRequest(ParseResult) executeHelpRequest} methods.
@@ -3254,7 +3256,7 @@ impl ExitCode {
 
 	pub const USAGE: i32 = 2;
 
-	fn new() -> crate::picocli::command_line::ExitCode {
+	fn new() -> ExitCode {
 		ExitCode
 	}
 }
@@ -3310,7 +3312,7 @@ pub trait IExitCodeExceptionMapper {
 	/// Returns the exit code that should be returned from the {@link #execute(String...) execute} method.
 	/// @param exception the exception that occurred during parsing or while invoking the command's Runnable, Callable, or Method.
 	/// @return the exit code
-	fn get_exit_code(&self, exception: &java::lang::Throwable) -> i32;
+	fn get_exit_code(&self, exception: &Throwable) -> i32;
 }
 
 /// Represents a function that can process a List of {@code CommandLine} objects resulting from successfully
@@ -3337,7 +3339,7 @@ pub trait IParseResultHandler {
 	/// thrown from this method are treated as if this exception was thrown during parsing and passed to the {@link IExceptionHandler}
 	/// @throws ExecutionException if a problem occurred while processing the parse results; use
 	/// {@link ExecutionException#getCommandLine()} to get the command or subcommand where processing failed
-	fn handle_parse_result(&self, parsed_commands: &java::util::List, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi) -> java::util::List;
+	fn handle_parse_result(&self, parsed_commands: &List, out: &PrintStream, ansi: &Ansi) -> List;
 }
 
 /// Represents a function that can process the {@code ParseResult} object resulting from successfully
@@ -3366,7 +3368,7 @@ pub trait IParseResultHandler2<R> {
 	/// thrown from this method are treated as if this exception was thrown during parsing and passed to the {@link IExceptionHandler2}
 	/// @throws ExecutionException if a problem occurred while processing the parse results; use
 	/// {@link ExecutionException#getCommandLine()} to get the command or subcommand where processing failed
-	fn handle_parse_result(&self, parse_result: &crate::picocli::command_line::ParseResult) -> R;
+	fn handle_parse_result(&self, parse_result: &ParseResult) -> R;
 }
 
 /// Implementations are responsible for "executing" the user input and returning an exit code.
@@ -3392,7 +3394,7 @@ pub trait IExecutionStrategy {
 	/// @return an exit code
 	/// @throws ParameterException if the invoked method on the CommandSpec's user object threw a ParameterException to signify invalid user input.
 	/// @throws ExecutionException if any problem occurred while executing the command. Any exceptions (other than ParameterException) should be wrapped in a ExecutionException and not thrown as is.
-	fn execute(&self, parse_result: &crate::picocli::command_line::ParseResult) -> i32;
+	fn execute(&self, parse_result: &ParseResult) -> i32;
 }
 
 /// Represents a function that can handle a {@code ParameterException} that occurred while
@@ -3414,7 +3416,7 @@ pub trait IExceptionHandler {
 	/// @param ansi for printing help messages using ANSI styles and colors
 	/// @param args the command line arguments that could not be parsed
 	/// @return a list of results, or an empty list if there are no results
-	fn handle_exception(&self, ex: &crate::picocli::command_line::ParameterException, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, args: &[java::lang::String]) -> java::util::List;
+	fn handle_exception(&self, ex: &ParameterException, out: &PrintStream, ansi: &Ansi, args: &[String]) -> List;
 }
 
 /// Classes implementing this interface know how to handle {@code ParameterExceptions} (usually from invalid user input)
@@ -3436,7 +3438,7 @@ pub trait IExceptionHandler2<R> {
 	/// and the CommandLine representing the command or subcommand whose input was invalid
 	/// @param args the command line arguments that could not be parsed
 	/// @return an object resulting from handling the exception
-	fn handle_parse_exception(&self, ex: &crate::picocli::command_line::ParameterException, args: &[java::lang::String]) -> R;
+	fn handle_parse_exception(&self, ex: &ParameterException, args: &[String]) -> R;
 
 	/// Handles a {@code ExecutionException} that occurred while executing the {@code Runnable} or
 	/// {@code Callable} command and optionally returns a list of results.
@@ -3444,7 +3446,7 @@ pub trait IExceptionHandler2<R> {
 	/// {@code Callable} command, and the CommandLine representing the command or subcommand that was being executed
 	/// @param parseResult the result of parsing the command line arguments
 	/// @return an object resulting from handling the exception
-	fn handle_execution_exception(&self, ex: &crate::picocli::command_line::ExecutionException, parse_result: &crate::picocli::command_line::ParseResult) -> R;
+	fn handle_execution_exception(&self, ex: &ExecutionException, parse_result: &ParseResult) -> R;
 }
 
 /// Classes implementing this interface know how to handle {@code ParameterExceptions} (usually from invalid user input).
@@ -3464,7 +3466,7 @@ pub trait IParameterExceptionHandler {
 	/// and the CommandLine representing the command or subcommand whose input was invalid
 	/// @param args the command line arguments that could not be parsed
 	/// @return an exit code
-	fn handle_parse_exception(&self, ex: &crate::picocli::command_line::ParameterException, args: &[java::lang::String]) -> i32;
+	fn handle_parse_exception(&self, ex: &ParameterException, args: &[String]) -> i32;
 }
 
 /// Classes implementing this interface know how to handle Exceptions that occurred while executing the {@code Runnable}, {@code Callable} or {@code Method} user object of the command.
@@ -3502,7 +3504,7 @@ pub trait IExecutionExceptionHandler {
 	/// the subcommand that threw the exception, which can be obtained by calling {@code commandLine.getParseResult()}
 	/// on the CommandLine object passed to this method.
 	/// @return an exit code
-	fn handle_execution_exception(&self, ex: &java::lang::Exception, command_line: &crate::picocli::command_line::CommandLine, full_parse_result: &crate::picocli::command_line::ParseResult) -> i32;
+	fn handle_execution_exception(&self, ex: &Exception, command_line: &CommandLine, full_parse_result: &ParseResult) -> i32;
 }
 
 /// Abstract superclass for {@link IParseResultHandler2} and {@link IExceptionHandler2} implementations.
@@ -3519,10 +3521,10 @@ pub trait IExecutionExceptionHandler {
 /// @deprecated see {@link #execute(String...)}
 /// @since 3.0
 pub struct AbstractHandler<R, T> {
-	color_scheme: crate::picocli::command_line::ColorScheme = Help::default_color_scheme(crate::picocli::command_line::Ansi::Auto),
-	exit_code: java::lang::Integer,
-	out: java::io::PrintStream = System::out,
-	err: java::io::PrintStream = System::err,
+	color_scheme: ColorScheme = Help::default_color_scheme(crate::picocli::command_line::Ansi::Auto),
+	exit_code: Integer,
+	out: PrintStream = System::out,
+	err: PrintStream = System::err,
 }
 
 impl<R, T> AbstractHandler {
@@ -3531,33 +3533,33 @@ impl<R, T> AbstractHandler {
 	/// <p>{@code IParseResultHandler2} implementations should use this stream.
 	/// By <a href="http://www.gnu.org/prep/standards/html_node/_002d_002dhelp.html">convention</a>, when the user requests
 	/// help with a {@code --help} or similar option, the usage help message is printed to the standard output stream so that it can be easily searched and paged.</p>
-	pub fn out(&self) -> java::io::PrintStream {
+	pub fn out(&self) -> PrintStream {
 		return self.out;
 	}
 
 	/// Returns the stream to print diagnostic messages to. Defaults to {@code System.err}, unless {@link #useErr(PrintStream)}
 	/// was called with a different stream. <p>{@code IExceptionHandler2} implementations should use this stream to print error
 	/// messages (which may include a usage help message) when an unexpected error occurs.</p>
-	pub fn err(&self) -> java::io::PrintStream {
+	pub fn err(&self) -> PrintStream {
 		return self.err;
 	}
 
 	/// Returns the ANSI style to use. Defaults to {@code Help.Ansi.AUTO}, unless {@link #useAnsi(CommandLine.Help.Ansi)} was called with a different setting.
 	/// @deprecated use {@link #colorScheme()} instead
-	pub fn ansi(&self) -> crate::picocli::command_line::Ansi {
+	pub fn ansi(&self) -> Ansi {
 		return self.color_scheme.ansi();
 	}
 
 	/// Returns the ColorScheme to use. Defaults to {@code Help#defaultColorScheme(Help.Ansi.AUTO)}.
 	/// @since 4.0
-	pub fn color_scheme(&self) -> crate::picocli::command_line::ColorScheme {
+	pub fn color_scheme(&self) -> ColorScheme {
 		return self.color_scheme;
 	}
 
 	/// Returns the exit code to use as the termination status, or {@code null} (the default) if the handler should
 	/// not call {@link System#exit(int)} after processing completes.
 	/// @see #andExit(int)
-	pub fn exit_code(&self) -> java::lang::Integer {
+	pub fn exit_code(&self) -> Integer {
 		return self.exit_code;
 	}
 
@@ -3581,7 +3583,7 @@ impl<R, T> AbstractHandler {
 	/// or otherwise, if an exit code {@linkplain #andExit(int) was set}, prints the stacktrace of the specified exception
 	/// to the diagnostic error stream and calls {@code System.exit} with the configured
 	/// exit code to terminate the currently running Java virtual machine.
-	fn throw_or_exit(&self, ex: &crate::picocli::command_line::ExecutionException) -> R {
+	fn throw_or_exit(&self, ex: &ExecutionException) -> R {
 		if self.has_exit_code() {
 			ex.printStackTrace(&self.err());
 			self.exit(&self.exit_code());
@@ -3600,14 +3602,14 @@ impl<R, T> AbstractHandler {
 
 	/// Sets the stream to print command output to.
 	/// @deprecated use {@link CommandLine#setOut(PrintWriter)} and {@link CommandLine#execute(String...)} instead
-	pub fn use_out(&mut self, out: &java::io::PrintStream) -> T {
+	pub fn use_out(&mut self, out: &PrintStream) -> T {
 		self.out = Assert::not_null(out, "out")?;
 		return self.r#self();
 	}
 
 	/// Sets the stream to print diagnostic messages to.
 	/// @deprecated use {@link CommandLine#setErr(PrintWriter)} and {@link CommandLine#execute(String...)} instead
-	pub fn use_err(&mut self, err: &java::io::PrintStream) -> T {
+	pub fn use_err(&mut self, err: &PrintStream) -> T {
 		self.err = Assert::not_null(err, "err")?;
 		return self.r#self();
 	}
@@ -3615,7 +3617,7 @@ impl<R, T> AbstractHandler {
 	/// Sets the ANSI style to use and resets the color scheme to the default.
 	/// @deprecated use {@link CommandLine#setColorScheme(Help.ColorScheme)} and {@link CommandLine#execute(String...)} instead
 	/// @see #ansi()
-	pub fn use_ansi(&mut self, ansi: &crate::picocli::command_line::Ansi) -> T {
+	pub fn use_ansi(&mut self, ansi: &Ansi) -> T {
 		self.colorScheme = Help::default_color_scheme(&Assert::not_null(ansi, "ansi")?);
 		return self.r#self();
 	}
@@ -3640,12 +3642,12 @@ impl<R, T> AbstractHandler {
 /// @deprecated see {@link #execute(String...)}, {@link #getParameterExceptionHandler()} and {@link #getExecutionExceptionHandler()}
 /// @since 2.0
 pub struct DefaultExceptionHandler<R> {
-	base: crate::picocli::command_line::AbstractHandler,
+	base: AbstractHandler,
 }
 
 impl<R> DefaultExceptionHandler {
-	pub fn handle_exception(&self, ex: &crate::picocli::command_line::ParameterException, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi, args: &[java::lang::String]) -> java::util::List {
-		crate::picocli::command_line::DefaultExceptionHandler::internal_handle_parse_exception(ex, &crate::picocli::command_line::CommandLine::new_print_writer(out, &crate::picocli::command_line::CommandLine::get_stdout_encoding()), &Help::default_color_scheme(ansi));
+	pub fn handle_exception(&self, ex: &ParameterException, out: &PrintStream, ansi: &Ansi, args: &[String]) -> List {
+		DefaultExceptionHandler::internal_handle_parse_exception(ex, &CommandLine::new_print_writer(out, &CommandLine::get_stdout_encoding()), &Help::default_color_scheme(ansi));
 		return Collections::emptyList();
 	}
 
@@ -3656,12 +3658,12 @@ impl<R> DefaultExceptionHandler {
 	/// @param args the command line arguments that could not be parsed
 	/// @return the empty list
 	/// @since 3.0
-	pub fn handle_parse_exception(&self, ex: &crate::picocli::command_line::ParameterException, args: &[java::lang::String]) -> R {
-		crate::picocli::command_line::DefaultExceptionHandler::internal_handle_parse_exception(ex, &crate::picocli::command_line::CommandLine::new_print_writer(&self.err(), &crate::picocli::command_line::CommandLine::get_stderr_encoding()), &self.color_scheme());
+	pub fn handle_parse_exception(&self, ex: &ParameterException, args: &[String]) -> R {
+		DefaultExceptionHandler::internal_handle_parse_exception(ex, &CommandLine::new_print_writer(&self.err(), &CommandLine::get_stderr_encoding()), &self.color_scheme());
 		return self.return_result_or_exit(null);
 	}
 
-	fn internal_handle_parse_exception(ex: &crate::picocli::command_line::ParameterException, writer: &java::io::PrintWriter, color_scheme: &crate::picocli::command_line::ColorScheme) {
+	fn internal_handle_parse_exception(ex: &ParameterException, writer: &PrintWriter, color_scheme: &ColorScheme) {
 		writer.println(&color_scheme.error_text(&ex.getMessage()));
 		if !UnmatchedArgumentException::print_suggestions(ex, writer) {
 			ex.get_command_line().usage(writer, color_scheme);
@@ -3679,30 +3681,30 @@ impl<R> DefaultExceptionHandler {
 	/// @return nothing: this method always rethrows the specified exception
 	/// @throws ExecutionException always rethrows the specified exception
 	/// @since 3.0
-	pub fn handle_execution_exception(&self, ex: &crate::picocli::command_line::ExecutionException, parse_result: &crate::picocli::command_line::ParseResult) -> R {
+	pub fn handle_execution_exception(&self, ex: &ExecutionException, parse_result: &ParseResult) -> R {
 		return self.throw_or_exit(ex)?;
 	}
 
-	fn r#self(&self) -> crate::picocli::command_line::DefaultExceptionHandler {
+	fn r#self(&self) -> DefaultExceptionHandler {
 		return self;
 	}
 }
 
-impl<R> crate::picocli::command_line::IExceptionHandler for DefaultExceptionHandler<R> {}
+impl<R> IExceptionHandler for DefaultExceptionHandler<R> {}
 
-impl<R> crate::picocli::command_line::IExceptionHandler2 for DefaultExceptionHandler<R> {}
+impl<R> IExceptionHandler2 for DefaultExceptionHandler<R> {}
 
 /// Extends StringWriter to use ColorScheme. Allows separating
 /// exception messages from stack traces by intercepting write method.
 struct ColoredStackTraceWriter {
-	base: java::io::StringWriter,
-	color_scheme: crate::picocli::command_line::ColorScheme,
+	base: StringWriter,
+	color_scheme: ColorScheme,
 }
 
 impl ColoredStackTraceWriter {
-	pub fn new(color_scheme: &crate::picocli::command_line::ColorScheme) -> crate::picocli::command_line::ColoredStackTraceWriter {
+	pub fn new(color_scheme: &ColorScheme) -> ColoredStackTraceWriter {
 		let mut self_ = ColoredStackTraceWriter {
-			base: java::io::StringWriter::new(),
+			base: StringWriter::new(),
 			color_scheme: null,
 		};
 
@@ -3710,19 +3712,19 @@ impl ColoredStackTraceWriter {
 		self_
 	}
 
-	pub fn write(&self, str: &java::lang::String, off: i32, len: i32) {
+	pub fn write(&self, str: &String, off: i32, len: i32) {
 		let styles: List = if str.startsWith("\t") { self.color_scheme.stack_trace_styles() } else { self.color_scheme.error_styles() };
 		self.base.write(&self.color_scheme.apply(&str.substring(off, len), styles).to_string());
 	}
 }
 
-impl java::lang::Appendable for ColoredStackTraceWriter {}
+impl Appendable for ColoredStackTraceWriter {}
 
-impl java::io::Closeable for ColoredStackTraceWriter {}
+impl Closeable for ColoredStackTraceWriter {}
 
-impl java::lang::AutoCloseable for ColoredStackTraceWriter {}
+impl AutoCloseable for ColoredStackTraceWriter {}
 
-impl java::io::Flushable for ColoredStackTraceWriter {}
+impl Flushable for ColoredStackTraceWriter {}
 
 /// Command line parse result handler that returns a value. This handler prints help if requested, and otherwise calls
 /// {@link #handle(CommandLine.ParseResult)} with the parse result. Facilitates implementation of the {@link IParseResultHandler2} interface.
@@ -3737,7 +3739,7 @@ impl java::io::Flushable for ColoredStackTraceWriter {}
 /// @deprecated see {@link #execute(String...)}, {@link #getExecutionStrategy()}, {@link #getParameterExceptionHandler()}, {@link #getExecutionExceptionHandler()}
 /// @since 3.0
 pub struct AbstractParseResultHandler<R> {
-	base: crate::picocli::command_line::AbstractHandler,
+	base: AbstractHandler,
 }
 
 impl<R> AbstractParseResultHandler {
@@ -3749,15 +3751,15 @@ impl<R> AbstractParseResultHandler {
 	/// thrown from this method are treated as if this exception was thrown during parsing and passed to the {@link IExceptionHandler2}
 	/// @throws ExecutionException if a problem occurred while processing the parse results; client code can use
 	/// {@link ExecutionException#getCommandLine()} to get the command or subcommand where processing failed
-	pub fn handle_parse_result(&self, parse_result: &crate::picocli::command_line::ParseResult) -> R {
-		if crate::picocli::command_line::CommandLine::print_help_if_requested(&parse_result.as_command_line_list(), &self.out(), &self.err(), &self.color_scheme())? {
+	pub fn handle_parse_result(&self, parse_result: &ParseResult) -> R {
+		if CommandLine::print_help_if_requested(&parse_result.as_command_line_list(), &self.out(), &self.err(), &self.color_scheme())? {
 			return self.return_result_or_exit(null);
 		}
 		return self.return_result_or_exit(&self.handle(parse_result));
 	}
 
-	pub fn execute(&self, parse_result: &crate::picocli::command_line::ParseResult) -> i32 {
-		let help_exit_code: Integer = crate::picocli::command_line::CommandLine::execute_help_request(parse_result);
+	pub fn execute(&self, parse_result: &ParseResult) -> i32 {
+		let help_exit_code: Integer = CommandLine::execute_help_request(parse_result);
 		if help_exit_code != null {
 			return help_exit_code;
 		}
@@ -3770,7 +3772,7 @@ impl<R> AbstractParseResultHandler {
 	}
 
 	// Use the highest value (or if all values are negative, use the lowest value).
-	fn resolve_exit_code(&self, exit_code_on_success: i32, execution_result: R, exit_code_generators: &java::util::List) -> i32 {
+	fn resolve_exit_code(&self, exit_code_on_success: i32, execution_result: R, exit_code_generators: &List) -> i32 {
 		let mut result: i32 = 0;
 		for generator in exit_code_generators {
 			let r0 = 'try0: {
@@ -3793,14 +3795,14 @@ impl<R> AbstractParseResultHandler {
 		t.debug("resolveExitCode: exit code generators resulted in exit code=%d", result);
 		if java::lang::instance_of::<List>(execution_result) {
 			let result_list: List = execution_result as List;
-			result = crate::picocli::command_line::AbstractParseResultHandler::resolve_execution_result_as_exit_code(result, execution_result as List);
+			result = AbstractParseResultHandler::resolve_execution_result_as_exit_code(result, execution_result as List);
 		}
 		t.debug("resolveExitCode: execution results resulted in exit code=%d", result);
 		t.debug("resolveExitCode: returning exit code=%d", if result == 0 { exit_code_on_success } else { result });
 		return if result == 0 { exit_code_on_success } else { result };
 	}
 
-	fn resolve_execution_result_as_exit_code(mut result: i32, execution_result_list: &java::util::List) -> java::lang::Integer {
+	fn resolve_execution_result_as_exit_code(mut result: i32, execution_result_list: &List) -> Integer {
 		for obj in execution_result_list {
 			if java::lang::instance_of::<Integer>(obj) {
 				let exit_code: i32 = obj as Integer;
@@ -3819,28 +3821,28 @@ impl<R> AbstractParseResultHandler {
 	/// @return the result of processing parse results
 	/// @throws ExecutionException if a problem occurred while processing the parse results; client code can use
 	/// {@link ExecutionException#getCommandLine()} to get the command or subcommand where processing failed
-	fn handle(&self, parse_result: &crate::picocli::command_line::ParseResult) -> R {}
+	fn handle(&self, parse_result: &ParseResult) -> R {}
 
-	fn extract_exit_code_generators(&self, parse_result: &crate::picocli::command_line::ParseResult) -> java::util::List {
+	fn extract_exit_code_generators(&self, parse_result: &ParseResult) -> List {
 		return Collections::emptyList();
 	}
 }
 
-impl<R> crate::picocli::command_line::IParseResultHandler2 for AbstractParseResultHandler<R> {}
+impl<R> IParseResultHandler2 for AbstractParseResultHandler<R> {}
 
-impl<R> crate::picocli::command_line::IExecutionStrategy for AbstractParseResultHandler<R> {}
+impl<R> IExecutionStrategy for AbstractParseResultHandler<R> {}
 
 /// Command line {@linkplain IExecutionStrategy execution strategy} that prints help if requested, and otherwise executes the top-level
 /// {@code Runnable} or {@code Callable} command.
 /// For use by the {@link #execute(String...) execute} method.
 /// @since 2.0
 pub struct RunFirst {
-	base: crate::picocli::command_line::AbstractParseResultHandler,
+	base: AbstractParseResultHandler,
 }
 
 impl RunFirst {
 	/// {@inheritDoc}
-	pub fn execute(&self, parse_result: &crate::picocli::command_line::ParseResult) -> i32 {
+	pub fn execute(&self, parse_result: &ParseResult) -> i32 {
 		return self.base.execute(parse_result)?;
 	}
 
@@ -3857,11 +3859,11 @@ impl RunFirst {
 	/// thrown from this method are treated as if this exception was thrown during parsing and passed to the {@link IExceptionHandler}
 	/// @throws ExecutionException if a problem occurred while processing the parse results; use
 	/// {@link ExecutionException#getCommandLine()} to get the command or subcommand where processing failed
-	pub fn handle_parse_result(&self, parsed_commands: &java::util::List, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi) -> java::util::List {
-		if crate::picocli::command_line::CommandLine::print_help_if_requested(parsed_commands, out, &self.err(), ansi) {
+	pub fn handle_parse_result(&self, parsed_commands: &List, out: &PrintStream, ansi: &Ansi) -> List {
+		if CommandLine::print_help_if_requested(parsed_commands, out, &self.err(), ansi) {
 			return self.return_result_or_exit(&Collections::emptyList());
 		}
-		return self.return_result_or_exit(&crate::picocli::command_line::CommandLine::execute_user_object(&parsed_commands.get(0), ArrayList::new())?);
+		return self.return_result_or_exit(&CommandLine::execute_user_object(&parsed_commands.get(0), ArrayList::new())?);
 	}
 
 	/// Executes the top-level {@code Runnable} or {@code Callable} subcommand.
@@ -3873,30 +3875,30 @@ impl RunFirst {
 	/// @throws ExecutionException if a problem occurred while processing the parse results; use
 	/// {@link ExecutionException#getCommandLine()} to get the command or subcommand where processing failed
 	/// @since 3.0
-	fn handle(&self, parse_result: &crate::picocli::command_line::ParseResult) -> java::util::List {
+	fn handle(&self, parse_result: &ParseResult) -> List {
 		let t: Tracer = CommandLine::tracer();
 		t.debug("RunFirst: executing user object for '%s'...", &parse_result.command_spec().qualified_name());
 		// first
-		return crate::picocli::command_line::CommandLine::execute_user_object(&parse_result.command_spec().command_line(), ArrayList::new())?;
+		return CommandLine::execute_user_object(&parse_result.command_spec().command_line(), ArrayList::new())?;
 	}
 
-	fn extract_exit_code_generators(&self, parse_result: &crate::picocli::command_line::ParseResult) -> java::util::List {
+	fn extract_exit_code_generators(&self, parse_result: &ParseResult) -> List {
 		if java::lang::instance_of::<IExitCodeGenerator>(parse_result.command_spec().user_object()) {
 			return Collections::singletonList(parse_result.command_spec().user_object() as IExitCodeGenerator);
 		}
 		return Collections::emptyList();
 	}
 
-	fn r#self(&self) -> crate::picocli::command_line::RunFirst {
+	fn r#self(&self) -> RunFirst {
 		return self;
 	}
 }
 
-impl crate::picocli::command_line::IParseResultHandler for RunFirst {}
+impl IParseResultHandler for RunFirst {}
 
-impl crate::picocli::command_line::IParseResultHandler2 for RunFirst {}
+impl IParseResultHandler2 for RunFirst {}
 
-impl crate::picocli::command_line::IExecutionStrategy for RunFirst {}
+impl IExecutionStrategy for RunFirst {}
 
 /// Command line {@linkplain IExecutionStrategy execution strategy} that prints help if requested, and otherwise executes the most specific
 /// {@code Runnable} or {@code Callable} subcommand.
@@ -3936,12 +3938,12 @@ impl crate::picocli::command_line::IExecutionStrategy for RunFirst {}
 /// </p>
 /// @since 2.0
 pub struct RunLast {
-	base: crate::picocli::command_line::AbstractParseResultHandler,
+	base: AbstractParseResultHandler,
 }
 
 impl RunLast {
 	/// {@inheritDoc}
-	pub fn execute(&self, parse_result: &crate::picocli::command_line::ParseResult) -> i32 {
+	pub fn execute(&self, parse_result: &ParseResult) -> i32 {
 		return self.base.execute(parse_result)?;
 	}
 
@@ -3960,11 +3962,11 @@ impl RunLast {
 	/// thrown from this method are treated as if this exception was thrown during parsing and passed to the {@link IExceptionHandler}
 	/// @throws ExecutionException if a problem occurred while processing the parse results; use
 	/// {@link ExecutionException#getCommandLine()} to get the command or subcommand where processing failed
-	pub fn handle_parse_result(&self, parsed_commands: &java::util::List, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi) -> java::util::List {
-		if crate::picocli::command_line::CommandLine::print_help_if_requested(parsed_commands, out, &self.err(), ansi) {
+	pub fn handle_parse_result(&self, parsed_commands: &List, out: &PrintStream, ansi: &Ansi) -> List {
+		if CommandLine::print_help_if_requested(parsed_commands, out, &self.err(), ansi) {
 			return self.return_result_or_exit(&Collections::emptyList());
 		}
-		return self.return_result_or_exit(&crate::picocli::command_line::RunLast::execute_user_object_of_last_subcommand_with_same_parent(parsed_commands));
+		return self.return_result_or_exit(&RunLast::execute_user_object_of_last_subcommand_with_same_parent(parsed_commands));
 	}
 
 	/// Executes the most specific {@code Runnable} or {@code Callable} subcommand.
@@ -3978,23 +3980,23 @@ impl RunLast {
 	/// @throws ExecutionException if a problem occurred while processing the parse results; use
 	/// {@link ExecutionException#getCommandLine()} to get the command or subcommand where processing failed
 	/// @since 3.0
-	fn handle(&self, parse_result: &crate::picocli::command_line::ParseResult) -> java::util::List {
-		return crate::picocli::command_line::RunLast::execute_user_object_of_last_subcommand_with_same_parent(&parse_result.as_command_line_list());
+	fn handle(&self, parse_result: &ParseResult) -> List {
+		return RunLast::execute_user_object_of_last_subcommand_with_same_parent(&parse_result.as_command_line_list());
 	}
 
-	fn execute_user_object_of_last_subcommand_with_same_parent(parsed_commands: &java::util::List) -> java::util::List {
+	fn execute_user_object_of_last_subcommand_with_same_parent(parsed_commands: &List) -> List {
 		let t: Tracer = CommandLine::tracer();
-		let start: i32 = crate::picocli::command_line::RunLast::index_of_last_subcommand_with_same_parent(parsed_commands);
+		let start: i32 = RunLast::index_of_last_subcommand_with_same_parent(parsed_commands);
 		let result: List = ArrayList::new();
 		for i in start..parsed_commands.size() {
 			t.debug("RunLast: executing user object for '%s'...", &parsed_commands.get(i).commandSpec.qualified_name());
-			crate::picocli::command_line::CommandLine::execute_user_object(&parsed_commands.get(i), result)?;
+			CommandLine::execute_user_object(&parsed_commands.get(i), result)?;
 		}
 		return result;
 	}
 
 	// find list of most deeply nested sub-(sub*)-commands
-	fn index_of_last_subcommand_with_same_parent(parsed_commands: &java::util::List) -> i32 {
+	fn index_of_last_subcommand_with_same_parent(parsed_commands: &List) -> i32 {
 		let mut start: i32 = parsed_commands.size() - 1;
 		{
 			let mut i: i32 = parsed_commands.size() - 2;
@@ -4009,9 +4011,9 @@ impl RunLast {
 		return start;
 	}
 
-	fn extract_exit_code_generators(&self, parse_result: &crate::picocli::command_line::ParseResult) -> java::util::List {
+	fn extract_exit_code_generators(&self, parse_result: &ParseResult) -> List {
 		let parsed_commands: List = parse_result.as_command_line_list();
-		let start: i32 = crate::picocli::command_line::RunLast::index_of_last_subcommand_with_same_parent(parsed_commands);
+		let start: i32 = RunLast::index_of_last_subcommand_with_same_parent(parsed_commands);
 		let result: List = ArrayList::new();
 		for i in start..parsed_commands.size() {
 			let user_object: Object = parsed_commands.get(i).get_command_spec().user_object();
@@ -4022,28 +4024,28 @@ impl RunLast {
 		return result;
 	}
 
-	fn r#self(&self) -> crate::picocli::command_line::RunLast {
+	fn r#self(&self) -> RunLast {
 		return self;
 	}
 }
 
-impl crate::picocli::command_line::IParseResultHandler for RunLast {}
+impl IParseResultHandler for RunLast {}
 
-impl crate::picocli::command_line::IParseResultHandler2 for RunLast {}
+impl IParseResultHandler2 for RunLast {}
 
-impl crate::picocli::command_line::IExecutionStrategy for RunLast {}
+impl IExecutionStrategy for RunLast {}
 
 /// Command line {@linkplain IExecutionStrategy execution strategy} that prints help if requested, and otherwise executes the top-level command and
 /// all subcommands as {@code Runnable}, {@code Callable} or {@code Method}.
 /// For use by the {@link #execute(String...) execute} method.
 /// @since 2.0
 pub struct RunAll {
-	base: crate::picocli::command_line::AbstractParseResultHandler,
+	base: AbstractParseResultHandler,
 }
 
 impl RunAll {
 	/// {@inheritDoc}
-	pub fn execute(&self, parse_result: &crate::picocli::command_line::ParseResult) -> i32 {
+	pub fn execute(&self, parse_result: &ParseResult) -> i32 {
 		return self.base.execute(parse_result)?;
 	}
 
@@ -4061,13 +4063,13 @@ impl RunAll {
 	/// thrown from this method are treated as if this exception was thrown during parsing and passed to the {@link IExceptionHandler}
 	/// @throws ExecutionException if a problem occurred while processing the parse results; use
 	/// {@link ExecutionException#getCommandLine()} to get the command or subcommand where processing failed
-	pub fn handle_parse_result(&self, parsed_commands: &java::util::List, out: &java::io::PrintStream, ansi: &crate::picocli::command_line::Ansi) -> java::util::List {
-		if crate::picocli::command_line::CommandLine::print_help_if_requested(parsed_commands, out, &self.err(), ansi) {
+	pub fn handle_parse_result(&self, parsed_commands: &List, out: &PrintStream, ansi: &Ansi) -> List {
+		if CommandLine::print_help_if_requested(parsed_commands, out, &self.err(), ansi) {
 			return self.return_result_or_exit(&Collections::emptyList());
 		}
 		let result: List = ArrayList::new();
 		for parsed in parsed_commands {
-			crate::picocli::command_line::CommandLine::execute_user_object(parsed, result)?;
+			CommandLine::execute_user_object(parsed, result)?;
 		}
 		return self.return_result_or_exit(result);
 	}
@@ -4081,25 +4083,25 @@ impl RunAll {
 	/// @throws ExecutionException if a problem occurred while processing the parse results; use
 	/// {@link ExecutionException#getCommandLine()} to get the command or subcommand where processing failed
 	/// @since 3.0
-	fn handle(&self, parse_result: &crate::picocli::command_line::ParseResult) -> java::util::List {
+	fn handle(&self, parse_result: &ParseResult) -> List {
 		let t: Tracer = CommandLine::tracer();
 		return self.return_result_or_exit(&self.recursively_execute_user_object(parse_result, ArrayList::new(), t));
 	}
 
-	fn recursively_execute_user_object(&self, parse_result: &crate::picocli::command_line::ParseResult, result: &java::util::List, t: &crate::picocli::command_line::Tracer) -> java::util::List {
+	fn recursively_execute_user_object(&self, parse_result: &ParseResult, result: &List, t: &Tracer) -> List {
 		t.debug("%s: executing user object for '%s'...", &self.getClass().getSimpleName(), &parse_result.commandSpec.qualified_name());
-		crate::picocli::command_line::CommandLine::execute_user_object(&parse_result.command_spec().command_line(), result)?;
+		CommandLine::execute_user_object(&parse_result.command_spec().command_line(), result)?;
 		for pr in parse_result.subcommands() {
 			self.recursively_execute_user_object(pr, result, t)?;
 		}
 		return result;
 	}
 
-	fn extract_exit_code_generators(&self, parse_result: &crate::picocli::command_line::ParseResult) -> java::util::List {
+	fn extract_exit_code_generators(&self, parse_result: &ParseResult) -> List {
 		return self.recursively_extract_exit_code_generators(parse_result, ArrayList::new());
 	}
 
-	fn recursively_extract_exit_code_generators(&self, parse_result: &crate::picocli::command_line::ParseResult, result: &java::util::List) -> java::util::List {
+	fn recursively_extract_exit_code_generators(&self, parse_result: &ParseResult, result: &List) -> List {
 		if java::lang::instance_of::<IExitCodeGenerator>(parse_result.command_spec().user_object()) {
 			result.add(parse_result.command_spec().user_object() as IExitCodeGenerator);
 		}
@@ -4109,21 +4111,21 @@ impl RunAll {
 		return result;
 	}
 
-	fn r#self(&self) -> crate::picocli::command_line::RunAll {
+	fn r#self(&self) -> RunAll {
 		return self;
 	}
 }
 
-impl crate::picocli::command_line::IParseResultHandler for RunAll {}
+impl IParseResultHandler for RunAll {}
 
-impl crate::picocli::command_line::IParseResultHandler2 for RunAll {}
+impl IParseResultHandler2 for RunAll {}
 
-impl crate::picocli::command_line::IExecutionStrategy for RunAll {}
+impl IExecutionStrategy for RunAll {}
 
 struct Anon;
 
 impl Anon {
-	pub fn compare(&self, o1: &java::lang::reflect::Method, o2: &java::lang::reflect::Method) -> i32 {
+	pub fn compare(&self, o1: &Method, o2: &Method) -> i32 {
 		return o1.getName().compareTo(&o2.getName());
 	}
 }
@@ -4131,12 +4133,12 @@ impl Anon {
 struct NoCompletionCandidates;
 
 impl NoCompletionCandidates {
-	pub fn iterator(&self) -> java::util::Iterator {
+	pub fn iterator(&self) -> Iterator {
 		return Err(UnsupportedOperationException::new());
 	}
 }
 
-impl java::lang::Iterable for NoCompletionCandidates {}
+impl Iterable for NoCompletionCandidates {}
 
 /// Specifies the scope of the element.
 /// @since 4.3
@@ -4170,7 +4172,7 @@ pub enum ScopeType {
 /// {@code ParameterException} is thrown.
 /// </p>
 pub trait Option {
-	fn names(&self) -> &[java::lang::String];
+	fn names(&self) -> &[String];
 
 	fn required(&self) -> bool;
 
@@ -4180,51 +4182,51 @@ pub trait Option {
 
 	fn version_help(&self) -> bool;
 
-	fn description(&self) -> &[java::lang::String];
+	fn description(&self) -> &[String];
 
-	fn arity(&self) -> java::lang::String;
+	fn arity(&self) -> String;
 
-	fn param_label(&self) -> java::lang::String;
+	fn param_label(&self) -> String;
 
 	fn hide_param_syntax(&self) -> bool;
 
-	fn r#type(&self) -> &[java::lang::Class];
+	fn r#type(&self) -> &[Class];
 
-	fn converter(&self) -> &[java::lang::Class];
+	fn converter(&self) -> &[Class];
 
-	fn split(&self) -> java::lang::String;
+	fn split(&self) -> String;
 
-	fn split_synopsis_label(&self) -> java::lang::String;
+	fn split_synopsis_label(&self) -> String;
 
 	fn hidden(&self) -> bool;
 
-	fn default_value(&self) -> java::lang::String;
+	fn default_value(&self) -> String;
 
-	fn show_default_value(&self) -> crate::picocli::command_line::Visibility;
+	fn show_default_value(&self) -> Visibility;
 
-	fn completion_candidates(&self) -> java::lang::Class;
+	fn completion_candidates(&self) -> Class;
 
 	fn interactive(&self) -> bool;
 
 	fn echo(&self) -> bool;
 
-	fn prompt(&self) -> java::lang::String;
+	fn prompt(&self) -> String;
 
-	fn description_key(&self) -> java::lang::String;
+	fn description_key(&self) -> String;
 
 	fn order(&self) -> i32;
 
 	fn negatable(&self) -> bool;
 
-	fn scope(&self) -> crate::picocli::command_line::ScopeType;
+	fn scope(&self) -> ScopeType;
 
-	fn fallback_value(&self) -> java::lang::String;
+	fn fallback_value(&self) -> String;
 
-	fn map_fallback_value(&self) -> java::lang::String;
+	fn map_fallback_value(&self) -> String;
 
-	fn parameter_consumer(&self) -> java::lang::Class;
+	fn parameter_consumer(&self) -> Class;
 
-	fn preprocessor(&self) -> java::lang::Class;
+	fn preprocessor(&self) -> Class;
 }
 
 /// <p>
@@ -4249,47 +4251,47 @@ pub trait Option {
 /// A field cannot be annotated with both {@code @Parameters} and {@code @Option} or a {@code ParameterException}
 /// is thrown.</p>
 pub trait Parameters {
-	fn index(&self) -> java::lang::String;
+	fn index(&self) -> String;
 
-	fn description(&self) -> &[java::lang::String];
+	fn description(&self) -> &[String];
 
-	fn arity(&self) -> java::lang::String;
+	fn arity(&self) -> String;
 
-	fn param_label(&self) -> java::lang::String;
+	fn param_label(&self) -> String;
 
 	fn hide_param_syntax(&self) -> bool;
 
-	fn r#type(&self) -> &[java::lang::Class];
+	fn r#type(&self) -> &[Class];
 
-	fn converter(&self) -> &[java::lang::Class];
+	fn converter(&self) -> &[Class];
 
-	fn split(&self) -> java::lang::String;
+	fn split(&self) -> String;
 
-	fn split_synopsis_label(&self) -> java::lang::String;
+	fn split_synopsis_label(&self) -> String;
 
 	fn hidden(&self) -> bool;
 
-	fn default_value(&self) -> java::lang::String;
+	fn default_value(&self) -> String;
 
-	fn show_default_value(&self) -> crate::picocli::command_line::Visibility;
+	fn show_default_value(&self) -> Visibility;
 
-	fn completion_candidates(&self) -> java::lang::Class;
+	fn completion_candidates(&self) -> Class;
 
 	fn interactive(&self) -> bool;
 
 	fn echo(&self) -> bool;
 
-	fn prompt(&self) -> java::lang::String;
+	fn prompt(&self) -> String;
 
-	fn description_key(&self) -> java::lang::String;
+	fn description_key(&self) -> String;
 
-	fn scope(&self) -> crate::picocli::command_line::ScopeType;
+	fn scope(&self) -> ScopeType;
 
-	fn parameter_consumer(&self) -> java::lang::Class;
+	fn parameter_consumer(&self) -> Class;
 
-	fn map_fallback_value(&self) -> java::lang::String;
+	fn map_fallback_value(&self) -> String;
 
-	fn preprocessor(&self) -> java::lang::Class;
+	fn preprocessor(&self) -> Class;
 }
 
 /// <p>
@@ -4351,7 +4353,7 @@ pub trait Unmatched {}
 /// </pre>
 /// @since 3.0
 pub trait Mixin {
-	fn name(&self) -> java::lang::String;
+	fn name(&self) -> String;
 }
 
 /// Fields annotated with {@code @Spec} will be initialized with the {@code CommandSpec} for the command the field is part of. Example usage:
@@ -4366,7 +4368,7 @@ pub trait Mixin {
 /// </pre>
 /// @since 3.2
 pub trait Spec {
-	fn value(&self) -> crate::picocli::command_line::Target;
+	fn value(&self) -> Target;
 }
 
 /// Identifies what kind of {@code CommandSpec} should be injected.
@@ -4409,45 +4411,45 @@ enum Target {
 /// <li>[footer]</li>
 /// </ul>
 pub trait Command {
-	fn name(&self) -> java::lang::String;
+	fn name(&self) -> String;
 
-	fn aliases(&self) -> &[java::lang::String];
+	fn aliases(&self) -> &[String];
 
-	fn subcommands(&self) -> &[java::lang::Class];
+	fn subcommands(&self) -> &[Class];
 
 	fn subcommands_repeatable(&self) -> bool;
 
 	fn add_method_subcommands(&self) -> bool;
 
-	fn separator(&self) -> java::lang::String;
+	fn separator(&self) -> String;
 
-	fn version(&self) -> &[java::lang::String];
+	fn version(&self) -> &[String];
 
-	fn version_provider(&self) -> java::lang::Class;
+	fn version_provider(&self) -> Class;
 
 	fn mixin_standard_help_options(&self) -> bool;
 
 	fn help_command(&self) -> bool;
 
-	fn header_heading(&self) -> java::lang::String;
+	fn header_heading(&self) -> String;
 
-	fn header(&self) -> &[java::lang::String];
+	fn header(&self) -> &[String];
 
-	fn synopsis_heading(&self) -> java::lang::String;
+	fn synopsis_heading(&self) -> String;
 
 	fn abbreviate_synopsis(&self) -> bool;
 
-	fn custom_synopsis(&self) -> &[java::lang::String];
+	fn custom_synopsis(&self) -> &[String];
 
-	fn synopsis_subcommand_label(&self) -> java::lang::String;
+	fn synopsis_subcommand_label(&self) -> String;
 
-	fn description_heading(&self) -> java::lang::String;
+	fn description_heading(&self) -> String;
 
-	fn description(&self) -> &[java::lang::String];
+	fn description(&self) -> &[String];
 
-	fn parameter_list_heading(&self) -> java::lang::String;
+	fn parameter_list_heading(&self) -> String;
 
-	fn option_list_heading(&self) -> java::lang::String;
+	fn option_list_heading(&self) -> String;
 
 	fn sort_options(&self) -> bool;
 
@@ -4455,7 +4457,7 @@ pub trait Command {
 
 	fn required_option_marker(&self) -> u16;
 
-	fn default_value_provider(&self) -> java::lang::Class;
+	fn default_value_provider(&self) -> Class;
 
 	fn show_default_values(&self) -> bool;
 
@@ -4463,15 +4465,15 @@ pub trait Command {
 
 	fn show_end_of_options_delimiter_in_usage_help(&self) -> bool;
 
-	fn command_list_heading(&self) -> java::lang::String;
+	fn command_list_heading(&self) -> String;
 
-	fn footer_heading(&self) -> java::lang::String;
+	fn footer_heading(&self) -> String;
 
-	fn footer(&self) -> &[java::lang::String];
+	fn footer(&self) -> &[String];
 
 	fn hidden(&self) -> bool;
 
-	fn resource_bundle(&self) -> java::lang::String;
+	fn resource_bundle(&self) -> String;
 
 	fn usage_help_width(&self) -> i32;
 
@@ -4487,15 +4489,15 @@ pub trait Command {
 
 	fn exit_code_on_execution_exception(&self) -> i32;
 
-	fn exit_code_list_heading(&self) -> java::lang::String;
+	fn exit_code_list_heading(&self) -> String;
 
-	fn exit_code_list(&self) -> &[java::lang::String];
+	fn exit_code_list(&self) -> &[String];
 
-	fn scope(&self) -> crate::picocli::command_line::ScopeType;
+	fn scope(&self) -> ScopeType;
 
-	fn model_transformer(&self) -> java::lang::Class;
+	fn model_transformer(&self) -> Class;
 
-	fn preprocessor(&self) -> java::lang::Class;
+	fn preprocessor(&self) -> Class;
 }
 
 /// A {@code Command} may define one or more {@code ArgGroups}: a group of options, positional parameters or a mixture of the two.
@@ -4539,13 +4541,13 @@ pub trait Command {
 /// @see ArgGroupSpec
 /// @since 4.0
 pub trait ArgGroup {
-	fn heading(&self) -> java::lang::String;
+	fn heading(&self) -> String;
 
-	fn heading_key(&self) -> java::lang::String;
+	fn heading_key(&self) -> String;
 
 	fn exclusive(&self) -> bool;
 
-	fn multiplicity(&self) -> java::lang::String;
+	fn multiplicity(&self) -> String;
 
 	fn validate(&self) -> bool;
 
@@ -4600,7 +4602,7 @@ pub trait ITypeConverter<K> {
 	/// message that is shown to the end user when type conversion fails.
 	/// An example message shown to the user could look like this:
 	/// {@code Invalid value for option '--some-option': Invalid format: must be 'x:y:z' but was 'xxxinvalidinput'}
-	fn convert(&self, value: &java::lang::String) -> K;
+	fn convert(&self, value: &String) -> K;
 }
 
 /// Provides version information for a command. Commands may configure a provider with the
@@ -4610,7 +4612,7 @@ pub trait IVersionProvider {
 	/// Returns version information for a command.
 	/// @return version information (each string in the array is displayed on a separate line)
 	/// @throws Exception an exception detailing what went wrong when obtaining version information
-	fn get_version(&self) -> &[java::lang::String];
+	fn get_version(&self) -> &[String];
 }
 
 /// Converter that can be used to signal to picocli that it should use the default converter.
@@ -4628,22 +4630,22 @@ pub struct UseDefaultConverter;
 impl UseDefaultConverter {
 	/// Always throws UnsupportedOperationException.
 	/// @throws UnsupportedOperationException always
-	pub fn convert(&self, value: &java::lang::String) -> java::lang::Object {
+	pub fn convert(&self, value: &String) -> Object {
 		return Err(UnsupportedOperationException::new("This method should never be called."));
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for UseDefaultConverter {}
+impl ITypeConverter for UseDefaultConverter {}
 
 struct NoVersionProvider;
 
 impl NoVersionProvider {
-	pub fn get_version(&self) -> &[java::lang::String] {
+	pub fn get_version(&self) -> &[String] {
 		return Err(UnsupportedOperationException::new());
 	}
 }
 
-impl crate::picocli::command_line::IVersionProvider for NoVersionProvider {}
+impl IVersionProvider for NoVersionProvider {}
 
 /// Provides a way to modify how the command model is built.
 /// This is useful for applications that need to modify the model dynamically depending on the runtime environment.
@@ -4667,18 +4669,18 @@ pub trait IModelTransformer {
 	/// constructed, and before any command line arguments are parsed.
 	/// </p>
 	/// @return the CommandSpec to use instead of the specified one
-	fn transform(&self, command_spec: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::CommandSpec;
+	fn transform(&self, command_spec: &CommandSpec) -> CommandSpec;
 }
 
 struct NoOpModelTransformer;
 
 impl NoOpModelTransformer {
-	pub fn transform(&self, command_spec: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::CommandSpec {
+	pub fn transform(&self, command_spec: &CommandSpec) -> CommandSpec {
 		return command_spec;
 	}
 }
 
-impl crate::picocli::command_line::IModelTransformer for NoOpModelTransformer {}
+impl IModelTransformer for NoOpModelTransformer {}
 
 /// Provides default value for a command. Commands may configure a provider with the
 /// {@link Command#defaultValueProvider()} annotation attribute.
@@ -4692,18 +4694,18 @@ pub trait IDefaultValueProvider {
 	/// @return the default value for the option or positional parameter, or {@code null} if
 	/// this provider has no default value for the specified option or positional parameter
 	/// @throws Exception when there was a problem obtaining the default value
-	fn default_value(&self, arg_spec: &crate::picocli::command_line::ArgSpec) -> java::lang::String;
+	fn default_value(&self, arg_spec: &ArgSpec) -> String;
 }
 
 struct NoDefaultProvider;
 
 impl NoDefaultProvider {
-	pub fn default_value(&self, arg_spec: &crate::picocli::command_line::ArgSpec) -> java::lang::String {
+	pub fn default_value(&self, arg_spec: &ArgSpec) -> String {
 		return Err(UnsupportedOperationException::new());
 	}
 }
 
-impl crate::picocli::command_line::IDefaultValueProvider for NoDefaultProvider {}
+impl IDefaultValueProvider for NoDefaultProvider {}
 
 /// Options or positional parameters can be assigned a {@code IParameterConsumer} that implements
 /// custom logic to process the parameters for this option or this position.
@@ -4759,18 +4761,18 @@ pub trait IParameterConsumer {
 	/// @param argSpec the option or positional parameter for which to consume command line arguments
 	/// @param commandSpec the command that the option or positional parameter belongs to
 	/// @throws ParameterException if the user input is invalid
-	fn consume_parameters(&self, args: &java::util::Stack, arg_spec: &crate::picocli::command_line::ArgSpec, command_spec: &crate::picocli::command_line::CommandSpec);
+	fn consume_parameters(&self, args: &Stack, arg_spec: &ArgSpec, command_spec: &CommandSpec);
 }
 
 struct NullParameterConsumer;
 
 impl NullParameterConsumer {
-	pub fn consume_parameters(&self, args: &java::util::Stack, arg_spec: &crate::picocli::command_line::ArgSpec, command_spec: &crate::picocli::command_line::CommandSpec) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn consume_parameters(&self, args: &Stack, arg_spec: &ArgSpec, command_spec: &CommandSpec) /* thrown(java.lang.UnsupportedOperationException) */ {
 		return Err(UnsupportedOperationException::new());
 	}
 }
 
-impl crate::picocli::command_line::IParameterConsumer for NullParameterConsumer {}
+impl IParameterConsumer for NullParameterConsumer {}
 
 /// Options, positional parameters and commands can be assigned a {@code IParameterPreprocessor} that
 /// implements custom logic to preprocess the parameters for this option, position or command.
@@ -4883,17 +4885,17 @@ pub trait IParameterPreprocessor {
 	/// and picocli should skip further processing of the stack for this option or positional parameter;
 	/// false if picocli should continue processing the stack for this option or positional parameter
 	/// @throws ParameterException if the user input is invalid
-	fn preprocess(&self, args: &java::util::Stack, command_spec: &crate::picocli::command_line::CommandSpec, arg_spec: &crate::picocli::command_line::ArgSpec, info: &java::util::Map) -> bool;
+	fn preprocess(&self, args: &Stack, command_spec: &CommandSpec, arg_spec: &ArgSpec, info: &Map) -> bool;
 }
 
 struct NoOpParameterPreprocessor;
 
 impl NoOpParameterPreprocessor {
-	pub fn preprocess(&self, args: &java::util::Stack, command_spec: &crate::picocli::command_line::CommandSpec, arg_spec: &crate::picocli::command_line::ArgSpec, info: &java::util::Map) -> bool {
+	pub fn preprocess(&self, args: &Stack, command_spec: &CommandSpec, arg_spec: &ArgSpec, info: &Map) -> bool {
 		return false;
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		return java::lang::instance_of::<NoOpParameterPreprocessor>(obj);
 	}
 
@@ -4902,7 +4904,7 @@ impl NoOpParameterPreprocessor {
 	}
 }
 
-impl crate::picocli::command_line::IParameterPreprocessor for NoOpParameterPreprocessor {}
+impl IParameterPreprocessor for NoOpParameterPreprocessor {}
 
 /// Determines the option name transformation of {@linkplain Option#negatable() negatable} boolean options.
 /// Making an option negatable has two aspects:
@@ -4921,14 +4923,14 @@ pub trait INegatableOptionTransformer {
 	/// @param optionName the option name to create a negative form for, for example {@code --force}
 	/// @param cmd the command that the option is part of
 	/// @return the negative form of the specified option name, for example {@code --no-force}
-	fn make_negative(&self, option_name: &java::lang::String, cmd: &crate::picocli::command_line::CommandSpec) -> java::lang::String;
+	fn make_negative(&self, option_name: &String, cmd: &CommandSpec) -> String;
 
 	/// Returns the documentation string to show in the synopsis and usage help message for the specified option.
 	/// The returned value should be concise and clearly suggest that both the positive and the negative form are valid option names
 	/// @param optionName the option name to create a documentation string for, for example {@code --force}, or {@code -XX:+<option>}
 	/// @param cmd the command that the option is part of
 	/// @return the documentation string for the negatable option, for example {@code --[no-]force}, or {@code -XX:(+|-)<option>}
-	fn make_synopsis(&self, option_name: &java::lang::String, cmd: &crate::picocli::command_line::CommandSpec) -> java::lang::String;
+	fn make_synopsis(&self, option_name: &String, cmd: &CommandSpec) -> String;
 }
 
 /// A regular expression-based option name transformation for {@linkplain Option#negatable() negatable} options.
@@ -4942,12 +4944,12 @@ pub trait INegatableOptionTransformer {
 /// </p>
 /// @since 4.0
 pub struct RegexTransformer {
-	replacements: java::util::Map,
-	synopsis: java::util::Map,
+	replacements: Map,
+	synopsis: Map,
 }
 
 impl RegexTransformer {
-	fn new(builder: &crate::picocli::command_line::Builder) -> crate::picocli::command_line::RegexTransformer {
+	fn new(builder: &Builder) -> RegexTransformer {
 		let mut self_ = RegexTransformer {
 			replacements: null,
 			synopsis: null,
@@ -4992,7 +4994,7 @@ impl RegexTransformer {
 	/// <td>Converts <code>-XX:-Inline</code> to <code>-XX:+Inline</code></td>
 	/// </tr>
 	/// </table>
-	pub fn create_default() -> crate::picocli::command_line::RegexTransformer {
+	pub fn create_default() -> RegexTransformer {
 		let transformer: RegexTransformer = Builder::new().add_pattern("^--no-(\\w(-|\\w)*)$", "--$1", "--[no-]$1").add_pattern("^--(\\w(-|\\w)*)$", "--no-$1", "--[no-]$1").add_pattern("^(-|--)(\\w*:)\\+(\\w(-|\\w)*)$", "$1$2-$3", "$1$2(+|-)$3").add_pattern("^(-|--)(\\w*:)\\-(\\w(-|\\w)*)$", "$1$2+$3", "$1$2(+|-)$3").build();
 		return transformer;
 	}
@@ -5032,13 +5034,13 @@ impl RegexTransformer {
 	/// <td>Converts <code>-XX:-Inline</code> to <code>-XX:+Inline</code></td>
 	/// </tr>
 	/// </table>
-	pub fn create_case_insensitive() -> crate::picocli::command_line::RegexTransformer {
+	pub fn create_case_insensitive() -> RegexTransformer {
 		let transformer: RegexTransformer = Builder::new().add_pattern("^--((?i)no)-(\\w(-|\\w)*)$", "--$2", "--[$1-]$2").add_pattern("^--(\\w(-|\\w)*)$", "--no-$1", "--[no-]$1").add_pattern("^(-|--)(\\w*:)\\+(\\w(-|\\w)*)$", "$1$2-$3", "$1$2(+|-)$3").add_pattern("^(-|--)(\\w*:)\\-(\\w(-|\\w)*)$", "$1$2+$3", "$1$2(+|-)$3").build();
 		return transformer;
 	}
 
 	/// {@inheritDoc}
-	pub fn make_negative(&self, option_name: &java::lang::String, cmd: &crate::picocli::command_line::CommandSpec) -> java::lang::String {
+	pub fn make_negative(&self, option_name: &String, cmd: &CommandSpec) -> String {
 		for entry in self.replacements.entrySet() {
 			let matcher: Matcher = entry.getKey().matcher(option_name);
 			if matcher.find() {
@@ -5049,7 +5051,7 @@ impl RegexTransformer {
 	}
 
 	/// {@inheritDoc}
-	pub fn make_synopsis(&self, option_name: &java::lang::String, cmd: &crate::picocli::command_line::CommandSpec) -> java::lang::String {
+	pub fn make_synopsis(&self, option_name: &String, cmd: &CommandSpec) -> String {
 		for entry in self.synopsis.entrySet() {
 			let matcher: Matcher = entry.getKey().matcher(option_name);
 			if matcher.find() {
@@ -5059,28 +5061,28 @@ impl RegexTransformer {
 		return option_name;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.getClass().getName() + "[replacements=" + self.replacements + ", synopsis=" + self.synopsis + "]@" + System::identityHashCode(self);
 	}
 }
 
-impl crate::picocli::command_line::INegatableOptionTransformer for RegexTransformer {}
+impl INegatableOptionTransformer for RegexTransformer {}
 
 /// Builder for creating {@code RegexTransformer} objects.
 /// @since 4.0
 pub struct Builder {
-	replacements: java::util::Map = LinkedHashMap::new(),
-	synopsis: java::util::Map = LinkedHashMap::new(),
+	replacements: Map = LinkedHashMap::new(),
+	synopsis: Map = LinkedHashMap::new(),
 }
 
 impl Builder {
-	pub fn new() -> crate::picocli::command_line::Builder {
+	pub fn new() -> Builder {
 		Builder {
 			..
 		}
 	}
 
-	pub fn new(old: &crate::picocli::command_line::RegexTransformer) -> crate::picocli::command_line::Builder {
+	pub fn new(old: &RegexTransformer) -> Builder {
 		let mut self_ = Builder {
 			..
 		};
@@ -5117,7 +5119,7 @@ impl Builder {
 	/// @param negativeReplacement the replacement to use to generate a {@linkplain RegexTransformer#makeNegative(String, CommandLine.Model.CommandSpec) negative name} when the option name matches
 	/// @param synopsisReplacement the replacement to use to generate a {@linkplain RegexTransformer#makeSynopsis(String, CommandLine.Model.CommandSpec) documentation string} when the option name matches
 	/// @return this {@code RegexTransformer} for method chaining
-	pub fn add_pattern(&self, regex: &java::lang::String, negative_replacement: &java::lang::String, synopsis_replacement: &java::lang::String) -> crate::picocli::command_line::Builder {
+	pub fn add_pattern(&self, regex: &String, negative_replacement: &String, synopsis_replacement: &String) -> Builder {
 		let pattern: Pattern = Pattern::compile(regex);
 		self.replacements.put(pattern, negative_replacement);
 		self.synopsis.put(pattern, synopsis_replacement);
@@ -5127,7 +5129,7 @@ impl Builder {
 	/// Removes the negative replacement and synopsis replacement for the specified regular expression.
 	/// @param regex regular expression to remove
 	/// @return this {@code RegexTransformer} for method chaining
-	pub fn remove_pattern(&self, regex: &java::lang::String) -> crate::picocli::command_line::Builder {
+	pub fn remove_pattern(&self, regex: &String) -> Builder {
 		{
 			let mut iter: Iterator = self.replacements.keySet().iterator();
 			while iter.hasNext() {
@@ -5141,7 +5143,7 @@ impl Builder {
 		return self;
 	}
 
-	pub fn build(&self) -> crate::picocli::command_line::RegexTransformer {
+	pub fn build(&self) -> RegexTransformer {
 		return RegexTransformer::new(self);
 	}
 }
@@ -5153,18 +5155,18 @@ pub trait IHelpFactory {
 	/// @param commandSpec the command to create usage help for
 	/// @param colorScheme the color scheme to use when rendering usage help
 	/// @return a {@code Help} instance
-	fn create(&self, command_spec: &crate::picocli::command_line::CommandSpec, color_scheme: &crate::picocli::command_line::ColorScheme) -> crate::picocli::command_line::Help;
+	fn create(&self, command_spec: &CommandSpec, color_scheme: &ColorScheme) -> Help;
 }
 
 struct DefaultHelpFactory;
 
 impl DefaultHelpFactory {
-	pub fn create(&self, command_spec: &crate::picocli::command_line::CommandSpec, color_scheme: &crate::picocli::command_line::ColorScheme) -> crate::picocli::command_line::Help {
+	pub fn create(&self, command_spec: &CommandSpec, color_scheme: &ColorScheme) -> Help {
 		return Help::new(command_spec, color_scheme);
 	}
 }
 
-impl crate::picocli::command_line::IHelpFactory for DefaultHelpFactory {}
+impl IHelpFactory for DefaultHelpFactory {}
 
 /// Factory for instantiating classes that are registered declaratively with annotation attributes, like
 /// {@link Command#subcommands()}, {@link Option#converter()}, {@link Parameters#converter()} and {@link Command#versionProvider()}.
@@ -5211,15 +5213,15 @@ pub trait IFactory {
 	/// @param <K> the type of the object to return
 	/// @return the instance
 	/// @throws Exception an exception detailing what went wrong when creating or obtaining the instance
-	fn create<K>(&self, cls: &java::lang::Class) -> K;
+	fn create<K>(&self, cls: &Class) -> K;
 }
 
 struct DefaultFactory;
 
 impl DefaultFactory {
-	fn load_closure_class() -> java::lang::Class {
+	fn load_closure_class() -> Class {
 		if Boolean::getBoolean("picocli.disable.closures") {
-			crate::picocli::command_line::CommandLine::tracer().info("DefaultFactory: groovy Closures in annotations are disabled and will not be loaded");
+			CommandLine::tracer().info("DefaultFactory: groovy Closures in annotations are disabled and will not be loaded");
 			unimplemented!();
 		}
 		let r0 = 'try0: {
@@ -5239,7 +5241,7 @@ impl DefaultFactory {
 		}
 	}
 
-	pub fn create<T>(&self, cls: &java::lang::Class) -> T {
+	pub fn create<T>(&self, cls: &Class) -> T {
 		if crate::picocli::command_line::GROOVY_CLOSURE_CLASS != null && crate::picocli::command_line::GROOVY_CLOSURE_CLASS.isAssignableFrom(cls) {
 			let callable: Callable = java::lang::class_of::<Callable>().cast(&cls.getConstructor(java::lang::class_of::<Object>(), java::lang::class_of::<Object>()).newInstance(null, null));
 			let r0 = 'try0: {
@@ -5311,31 +5313,31 @@ impl DefaultFactory {
 		}
 	}
 
-	fn create_converter(factory: &crate::picocli::command_line::IFactory, classes: &[java::lang::Class]) -> &[crate::picocli::command_line::ITypeConverter] {
+	fn create_converter(factory: &IFactory, classes: &[Class]) -> &[ITypeConverter] {
 		let result: [Option<ITypeConverter<?>>; classes.length] = [None; classes.length];
 		for i in 0..classes.length {
-			result[i] = crate::picocli::command_line::DefaultFactory::create(factory, classes[i])?;
+			result[i] = DefaultFactory::create(factory, classes[i])?;
 		}
 		return result;
 	}
 
-	fn create_version_provider(factory: &crate::picocli::command_line::IFactory, cls: &java::lang::Class) -> crate::picocli::command_line::IVersionProvider {
-		return crate::picocli::command_line::DefaultFactory::create(factory, cls)?;
+	fn create_version_provider(factory: &IFactory, cls: &Class) -> IVersionProvider {
+		return DefaultFactory::create(factory, cls)?;
 	}
 
-	fn create_default_value_provider(factory: &crate::picocli::command_line::IFactory, cls: &java::lang::Class) -> crate::picocli::command_line::IDefaultValueProvider {
-		return crate::picocli::command_line::DefaultFactory::create(factory, cls)?;
+	fn create_default_value_provider(factory: &IFactory, cls: &Class) -> IDefaultValueProvider {
+		return DefaultFactory::create(factory, cls)?;
 	}
 
-	fn create_completion_candidates(factory: &crate::picocli::command_line::IFactory, cls: &java::lang::Class) -> java::lang::Iterable {
-		return crate::picocli::command_line::DefaultFactory::create(factory, cls)?;
+	fn create_completion_candidates(factory: &IFactory, cls: &Class) -> Iterable {
+		return DefaultFactory::create(factory, cls)?;
 	}
 
-	fn create_parameter_consumer(factory: &crate::picocli::command_line::IFactory, cls: &java::lang::Class) -> crate::picocli::command_line::IParameterConsumer {
-		return crate::picocli::command_line::DefaultFactory::create(factory, cls)?;
+	fn create_parameter_consumer(factory: &IFactory, cls: &Class) -> IParameterConsumer {
+		return DefaultFactory::create(factory, cls)?;
 	}
 
-	fn create<T>(factory: &crate::picocli::command_line::IFactory, cls: &java::lang::Class) -> T {
+	fn create<T>(factory: &IFactory, cls: &Class) -> T {
 		let r0 = 'try0: {
 			return match factory.create(cls) {
 				Err(e) => break 'try0 Err(e),
@@ -5361,9 +5363,9 @@ impl DefaultFactory {
 	}
 }
 
-impl crate::picocli::command_line::IFactory for DefaultFactory {}
+impl IFactory for DefaultFactory {}
 
-static GROOVY_CLOSURE_CLASS: java::lang::Class = crate::picocli::command_line::DefaultFactory::load_closure_class();
+static GROOVY_CLOSURE_CLASS: Class = DefaultFactory::load_closure_class();
 
 /// Describes the number of parameters required and accepted by an option or a positional parameter.
 /// @since 0.9.7
@@ -5372,13 +5374,13 @@ pub struct Range {
 	max: i32,
 	is_variable: bool,
 	is_unspecified: bool,
-	original_value: java::lang::String,
+	original_value: String,
 	relative: bool,
 	anchor: i32,
 }
 
 impl Range {
-	pub fn new(min: i32, max: i32, variable: bool, unspecified: bool, original_value: &java::lang::String) /* thrown(picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::Range {
+	pub fn new(min: i32, max: i32, variable: bool, unspecified: bool, original_value: &String) /* thrown(picocli.CommandLine.InitializationException) */ -> Range {
 		let mut self_ = Range {
 			min: 0,
 			max: 0,
@@ -5403,7 +5405,7 @@ impl Range {
 		self_.relative = original_value != null && original_value.contains("+");
 		// relative indices have an anchorPoint that is used for sorting
 		if self_.relative {
-			self_.anchor = if "+".equals(original_value) { Integer::MAX_VALUE } else { crate::picocli::command_line::Range::parse_int(original_value, Integer::MAX_VALUE) };
+			self_.anchor = if "+".equals(original_value) { Integer::MAX_VALUE } else { Range::parse_int(original_value, Integer::MAX_VALUE) };
 		} else {
 			self_.anchor = min;
 		}
@@ -5414,38 +5416,38 @@ impl Range {
 	/// or the field type's default arity if no arity was specified.
 	/// @param field the field whose Option annotation to inspect
 	/// @return a new {@code Range} based on the Option arity annotation on the specified field
-	pub fn option_arity(field: &java::lang::reflect::Field) -> crate::picocli::command_line::Range {
-		return crate::picocli::command_line::Range::option_arity(TypedMember::new(field));
+	pub fn option_arity(field: &Field) -> Range {
+		return Range::option_arity(TypedMember::new(field));
 	}
 
-	fn option_arity(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
-		return if member.is_annotation_present(java::lang::class_of::<Option>()) { crate::picocli::command_line::Range::adjust_for_type(&Range::value_of(&member.get_annotation(java::lang::class_of::<Option>()).arity()), member) } else { Range::new(0, 0, false, true, "0") };
+	fn option_arity(member: &IAnnotatedElement) -> Range {
+		return if member.is_annotation_present(java::lang::class_of::<Option>()) { Range::adjust_for_type(&Range::value_of(&member.get_annotation(java::lang::class_of::<Option>()).arity()), member) } else { Range::new(0, 0, false, true, "0") };
 	}
 
 	/// Returns a new {@code Range} based on the {@link Parameters#arity()} annotation on the specified field,
 	/// or the field type's default arity if no arity was specified.
 	/// @param field the field whose Parameters annotation to inspect
 	/// @return a new {@code Range} based on the Parameters arity annotation on the specified field
-	pub fn parameter_arity(field: &java::lang::reflect::Field) -> crate::picocli::command_line::Range {
-		return crate::picocli::command_line::Range::parameter_arity(TypedMember::new(field));
+	pub fn parameter_arity(field: &Field) -> Range {
+		return Range::parameter_arity(TypedMember::new(field));
 	}
 
-	fn parameter_arity(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
+	fn parameter_arity(member: &IAnnotatedElement) -> Range {
 		if member.is_annotation_present(java::lang::class_of::<Parameters>()) {
-			return crate::picocli::command_line::Range::adjust_for_type(&Range::value_of(&member.get_annotation(java::lang::class_of::<Parameters>()).arity()), member);
+			return Range::adjust_for_type(&Range::value_of(&member.get_annotation(java::lang::class_of::<Parameters>()).arity()), member);
 		} else {
-			return if member.is_method_parameter() { crate::picocli::command_line::Range::adjust_for_type(&Range::value_of(""), member) } else { Range::new(0, 0, false, true, "0") };
+			return if member.is_method_parameter() { Range::adjust_for_type(&Range::value_of(""), member) } else { Range::new(0, 0, false, true, "0") };
 		}
 	}
 
 	/// Returns a new {@code Range} based on the {@link Parameters#index()} annotation on the specified field.
 	/// @param field the field whose Parameters annotation to inspect
 	/// @return a new {@code Range} based on the Parameters index annotation on the specified field
-	pub fn parameter_index(field: &java::lang::reflect::Field) -> crate::picocli::command_line::Range {
-		return crate::picocli::command_line::Range::parameter_index(TypedMember::new(field));
+	pub fn parameter_index(field: &Field) -> Range {
+		return Range::parameter_index(TypedMember::new(field));
 	}
 
-	fn parameter_index(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
+	fn parameter_index(member: &IAnnotatedElement) -> Range {
 		if member.is_annotation_present(java::lang::class_of::<Parameters>()) {
 			let result: Range = Range::value_of(&member.get_annotation(java::lang::class_of::<Parameters>()).index());
 			if !result.isUnspecified {
@@ -5457,16 +5459,16 @@ impl Range {
 			let max: i32 = if member.is_multi_value() { Integer::MAX_VALUE } else { min };
 			return Range::new(min, max, &member.is_multi_value(), false, null);
 		}
-		return crate::picocli::command_line::Range::default_parameter_index(&member.get_type_info());
+		return Range::default_parameter_index(&member.get_type_info());
 	}
 
-	fn default_parameter_index(type_info: &crate::picocli::command_line::ITypeInfo) -> crate::picocli::command_line::Range {
+	fn default_parameter_index(type_info: &ITypeInfo) -> Range {
 		// the default
 		return Range::value_of(if type_info.is_multi_value() { "*" } else { "0+" });
 	}
 
-	fn adjust_for_type(result: &crate::picocli::command_line::Range, member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
-		return if result.isUnspecified { crate::picocli::command_line::Range::default_arity(member) } else { result };
+	fn adjust_for_type(result: &Range, member: &IAnnotatedElement) -> Range {
+		return if result.isUnspecified { Range::default_arity(member) } else { result };
 	}
 
 	/// Returns the default arity {@code Range}: for interactive options/positional parameters,
@@ -5481,11 +5483,11 @@ impl Range {
 	/// @param field the field whose default arity to return
 	/// @return a new {@code Range} indicating the default arity of the specified field
 	/// @since 2.0
-	pub fn default_arity(field: &java::lang::reflect::Field) -> crate::picocli::command_line::Range {
-		return crate::picocli::command_line::Range::default_arity(TypedMember::new(field));
+	pub fn default_arity(field: &Field) -> Range {
+		return Range::default_arity(TypedMember::new(field));
 	}
 
-	fn default_arity(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
+	fn default_arity(member: &IAnnotatedElement) -> Range {
 		if member.is_interactive() {
 			return Range::value_of("0").unspecified(true);
 		}
@@ -5505,24 +5507,24 @@ impl Range {
 	/// @param type the type whose default arity to return
 	/// @return a new {@code Range} indicating the default arity of the specified type
 	/// @deprecated use {@link #defaultArity(Field)} instead
-	pub fn default_arity(r#type: &java::lang::Class) -> crate::picocli::command_line::Range {
-		return if crate::picocli::command_line::CommandLine::is_boolean(r#type) { Range::value_of("0").unspecified(true) } else { Range::value_of("1").unspecified(true) };
+	pub fn default_arity(r#type: &Class) -> Range {
+		return if CommandLine::is_boolean(r#type) { Range::value_of("0").unspecified(true) } else { Range::value_of("1").unspecified(true) };
 	}
 
 	fn size(&self) -> i32 {
 		return if self.is_relative() { 1 } else { 1 + self.max - self.min };
 	}
 
-	fn parameter_capacity(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Range {
-		let arity: Range = crate::picocli::command_line::Range::parameter_arity(member);
+	fn parameter_capacity(member: &IAnnotatedElement) -> Range {
+		let arity: Range = Range::parameter_arity(member);
 		if !member.is_multi_value() {
 			return arity;
 		}
-		let index: Range = crate::picocli::command_line::Range::parameter_index(member);
-		return crate::picocli::command_line::Range::parameter_capacity(arity, index);
+		let index: Range = Range::parameter_index(member);
+		return Range::parameter_capacity(arity, index);
 	}
 
-	fn parameter_capacity(arity: &crate::picocli::command_line::Range, index: &crate::picocli::command_line::Range) -> crate::picocli::command_line::Range {
+	fn parameter_capacity(arity: &Range, index: &Range) -> Range {
 		if arity.max == 0 {
 			return arity;
 		}
@@ -5547,7 +5549,7 @@ impl Range {
 	/// range is taken to be variable and the maximum is {@code Integer.MAX_VALUE}.
 	/// @param range the value range string to parse
 	/// @return a new {@code Range} value
-	pub fn value_of(range: &mut java::lang::String) -> crate::picocli::command_line::Range {
+	pub fn value_of(range: &mut String) -> Range {
 		if range.contains("${") {
 			// unresolved
 			return Range::new(0, 0, false, false, range);
@@ -5560,18 +5562,18 @@ impl Range {
 		let mut variable: bool;
 		let mut dots: i32;
 		if (dots = range.indexOf("..")) >= 0 {
-			min = crate::picocli::command_line::Range::parse_int(&range.substring(0, dots), 0);
-			max = crate::picocli::command_line::Range::parse_int(&range.substring(dots + 2), Integer::MAX_VALUE);
+			min = Range::parse_int(&range.substring(0, dots), 0);
+			max = Range::parse_int(&range.substring(dots + 2), Integer::MAX_VALUE);
 			variable = max == Integer::MAX_VALUE;
 		} else {
-			max = crate::picocli::command_line::Range::parse_int(range, Integer::MAX_VALUE);
+			max = Range::parse_int(range, Integer::MAX_VALUE);
 			variable = !range.contains("+") && max == Integer::MAX_VALUE;
 			min = if variable { 0 } else { max };
 		}
 		return Range::new(min, max, variable, unspecified, if unspecified { null } else { range });
 	}
 
-	fn parse_int(str: &java::lang::String, default_value: i32) -> i32 {
+	fn parse_int(str: &String, default_value: i32) -> i32 {
 		let r0 = 'try0: {
 			let pos: i32 = str.indexOf('+');
 			return Integer::parseInt(if pos < 0 { str } else { str.substring(0, &str.indexOf('+')) });
@@ -5594,7 +5596,7 @@ impl Range {
 	/// The {@code max} of the returned Range is guaranteed not to be less than the new {@code min} value.
 	/// @param newMin the {@code min} value of the returned Range object
 	/// @return a new Range object with the specified {@code min} value
-	pub fn min(&self, new_min: i32) -> crate::picocli::command_line::Range {
+	pub fn min(&self, new_min: i32) -> Range {
 		return Range::new(new_min, &Math::max(new_min, self.max), self.is_variable, self.is_unspecified, self.original_value);
 	}
 
@@ -5602,14 +5604,14 @@ impl Range {
 	/// The {@code min} of the returned Range is guaranteed not to be greater than the new {@code max} value.
 	/// @param newMax the {@code max} value of the returned Range object
 	/// @return a new Range object with the specified {@code max} value
-	pub fn max(&self, new_max: i32) -> crate::picocli::command_line::Range {
+	pub fn max(&self, new_max: i32) -> Range {
 		return Range::new(&Math::min(self.min, new_max), new_max, self.is_variable, self.is_unspecified, self.original_value);
 	}
 
 	/// Returns a new Range object with the {@code isUnspecified} value replaced by the specified value.
 	/// @param unspecified the {@code unspecified} value of the returned Range object
 	/// @return a new Range object with the specified {@code unspecified} value
-	pub fn unspecified(&self, unspecified: bool) -> crate::picocli::command_line::Range {
+	pub fn unspecified(&self, unspecified: bool) -> Range {
 		return Range::new(self.min, self.max, self.is_variable, unspecified, self.original_value);
 	}
 
@@ -5649,7 +5651,7 @@ impl Range {
 
 	/// Returns the original String value that this range was constructed with.
 	/// @since 4.3
-	pub fn original_value(&self) -> java::lang::String {
+	pub fn original_value(&self) -> String {
 		return self.original_value;
 	}
 
@@ -5678,7 +5680,7 @@ impl Range {
 		return self.min <= value && self.max >= value;
 	}
 
-	pub fn equals(&self, object: &java::lang::Object) -> bool {
+	pub fn equals(&self, object: &Object) -> bool {
 		if !(java::lang::instance_of::<Range>(object)) {
 			return false;
 		}
@@ -5690,7 +5692,7 @@ impl Range {
 		return ((17 * 37 + self.max) * 37 + self.min) * 37 + (if self.is_variable { 1 } else { 0 });
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		if self.is_unresolved() {
 			return self.original_value;
 		}
@@ -5702,14 +5704,14 @@ impl Range {
 	}
 
 	/// Returns equivalent of {@code format("%s (%s)", originalValue, toString())}.
-	fn internal_to_string(&self) -> java::lang::String {
+	fn internal_to_string(&self) -> String {
 		if self.is_unresolved() {
 			return self.original_value;
 		}
 		return if self.is_relative() { self.original_value + " (" + self.to_string() + ")" } else { self.to_string() };
 	}
 
-	pub fn compare_to(&self, other: &crate::picocli::command_line::Range) -> i32 {
+	pub fn compare_to(&self, other: &Range) -> i32 {
 		if self.original_value != null && other.originalValue != null && self.original_value.equals(other.originalValue) {
 			// try to keep stable sort for relative indexes
 			return 0;
@@ -5733,35 +5735,35 @@ impl Range {
 		return (self.min == 0 && (self.max == 0 || self.max == 1));
 	}
 
-	fn overlaps(&self, index: &crate::picocli::command_line::Range) -> bool {
+	fn overlaps(&self, index: &Range) -> bool {
 		return self.contains(index.min) || self.contains(index.max) || index.contains(self.min) || index.contains(self.max);
 	}
 }
 
-impl java::lang::Comparable for Range {}
+impl Comparable for Range {}
 
 /// This class provides a namespace for classes and interfaces that model concepts and attributes of command line interfaces in picocli.
 /// @since 3.0
 pub struct Model;
 
 impl Model {
-	fn new() -> crate::picocli::command_line::Model {
+	fn new() -> Model {
 		Model
 	}
 
-	fn initializable(current: &java::lang::Object, candidate: &java::lang::Object, default_value: &java::lang::Object) -> bool {
-		return current == null && crate::picocli::command_line::Model::is_non_default(candidate, default_value);
+	fn initializable(current: &Object, candidate: &Object, default_value: &Object) -> bool {
+		return current == null && Model::is_non_default(candidate, default_value);
 	}
 
-	fn initializable(current: &java::lang::Object, candidate: &[java::lang::Object], default_value: &[java::lang::Object]) -> bool {
-		return current == null && crate::picocli::command_line::Model::is_non_default(candidate, default_value);
+	fn initializable(current: &Object, candidate: &[Object], default_value: &[Object]) -> bool {
+		return current == null && Model::is_non_default(candidate, default_value);
 	}
 
-	fn is_non_default(candidate: &java::lang::Object, default_value: &java::lang::Object) -> bool {
+	fn is_non_default(candidate: &Object, default_value: &Object) -> bool {
 		return !Assert::not_null(default_value, "defaultValue")?.equals(candidate);
 	}
 
-	fn is_non_default(candidate: &[java::lang::Object], default_value: &[java::lang::Object]) -> bool {
+	fn is_non_default(candidate: &[Object], default_value: &[Object]) -> bool {
 		return !Arrays::equals(&Assert::not_null(default_value, "defaultValue")?, candidate);
 	}
 }
@@ -5771,14 +5773,14 @@ impl Model {
 /// For a method binding, it is the object on which the method should be invoked.
 /// <p>The getter and setter of the scope allow you to change the object onto which the option and positional parameter getters and setters should be applied.</p>
 /// @since 4.0
-pub trait IScope: crate::picocli::command_line::IGetter, crate::picocli::command_line::ISetter {}
+pub trait IScope: IGetter, ISetter {}
 
 /// This interface provides access to an {@link IScope} instance.
 /// @since 4.7
 pub trait IScoped {
 	/// Get the {@link IScope} instance.
 	/// @return {@link IScope} instance
-	fn get_scope(&self) -> crate::picocli::command_line::IScope;
+	fn get_scope(&self) -> IScope;
 }
 
 /// Customizable getter for obtaining the current value of an option or positional parameter.
@@ -5812,22 +5814,22 @@ pub trait ISetter {
 /// This class provides a case-aware Linked HashMap. Supports both case-sensitive and case-insensitive modes.
 /// @param <V> type of the value
 struct CaseAwareLinkedMap<K, V> {
-	base: java::util::AbstractMap,
-	target_map: java::util::LinkedHashMap = LinkedHashMap::new(),
-	key_map: java::util::HashMap = HashMap::new(),
-	key_set: java::util::Set = CaseAwareKeySet::new(),
+	base: AbstractMap,
+	target_map: LinkedHashMap = LinkedHashMap::new(),
+	key_map: HashMap = HashMap::new(),
+	key_set: Set = CaseAwareKeySet::new(),
 	case_insensitive: bool = false,
-	locale: java::util::Locale,
+	locale: Locale,
 }
 
 impl<K, V> CaseAwareLinkedMap {
-	pub fn new() -> crate::picocli::command_line::CaseAwareLinkedMap {
+	pub fn new() -> CaseAwareLinkedMap {
 		CaseAwareLinkedMap::new(ENGLISH)
 	}
 
-	pub fn new(locale: &java::util::Locale) -> crate::picocli::command_line::CaseAwareLinkedMap {
+	pub fn new(locale: &Locale) -> CaseAwareLinkedMap {
 		let mut self_ = CaseAwareLinkedMap {
-			base: java::util::AbstractMap::new(),
+			base: AbstractMap::new(),
 			locale: null,
 			..
 		};
@@ -5836,9 +5838,9 @@ impl<K, V> CaseAwareLinkedMap {
 		self_
 	}
 
-	pub fn new(map: &crate::picocli::command_line::CaseAwareLinkedMap) -> crate::picocli::command_line::CaseAwareLinkedMap {
+	pub fn new(map: &CaseAwareLinkedMap) -> CaseAwareLinkedMap {
 		let mut self_ = CaseAwareLinkedMap {
-			base: java::util::AbstractMap::new(),
+			base: AbstractMap::new(),
 			locale: null,
 			..
 		};
@@ -5850,11 +5852,11 @@ impl<K, V> CaseAwareLinkedMap {
 		self_
 	}
 
-	fn is_case_convertible(clazz: &java::lang::Class) -> bool {
+	fn is_case_convertible(clazz: &Class) -> bool {
 		return clazz == java::lang::class_of::<String>() || clazz == java::lang::class_of::<Character>();
 	}
 
-	fn to_lower_case(&self, case_sensitive_key: &java::lang::Object) -> K {
+	fn to_lower_case(&self, case_sensitive_key: &Object) -> K {
 		if case_sensitive_key.getClass() == java::lang::class_of::<String>() {
 			return (case_sensitive_key as String).toLowerCase(self.locale) as K;
 		} else if case_sensitive_key.getClass() == java::lang::class_of::<Character>() {
@@ -5885,7 +5887,7 @@ impl<K, V> CaseAwareLinkedMap {
 	}
 
 	/// Returns the locale of the map.
-	pub fn get_locale(&self) -> java::util::Locale {
+	pub fn get_locale(&self) -> Locale {
 		return self.locale;
 	}
 
@@ -5903,9 +5905,9 @@ impl<K, V> CaseAwareLinkedMap {
 		return self.target_map.size();
 	}
 
-	pub fn contains_key(&self, key: &java::lang::Object) -> bool {
+	pub fn contains_key(&self, key: &Object) -> bool {
 		if key != null && self.case_insensitive {
-			if !crate::picocli::command_line::CaseAwareLinkedMap::is_case_convertible(&key.getClass()) {
+			if !CaseAwareLinkedMap::is_case_convertible(&key.getClass()) {
 				return false;
 			}
 			return self.key_map.containsKey(&self.to_lower_case(key)?);
@@ -5914,12 +5916,12 @@ impl<K, V> CaseAwareLinkedMap {
 		}
 	}
 
-	pub fn contains_value(&self, value: &java::lang::Object) -> bool {
+	pub fn contains_value(&self, value: &Object) -> bool {
 		return self.target_map.containsValue(value);
 	}
 
-	pub fn get(&self, key: &java::lang::Object) -> V {
-		if key != null && crate::picocli::command_line::CaseAwareLinkedMap::is_case_convertible(&key.getClass()) && self.case_insensitive {
+	pub fn get(&self, key: &Object) -> V {
+		if key != null && CaseAwareLinkedMap::is_case_convertible(&key.getClass()) && self.case_insensitive {
 			let case_sensitive_key: K = self.key_map.get(&self.to_lower_case(key)?);
 			if case_sensitive_key == null {
 				unimplemented!();
@@ -5942,7 +5944,7 @@ impl<K, V> CaseAwareLinkedMap {
 		return self.target_map.put(key, value);
 	}
 
-	pub fn remove(&self, key: &java::lang::Object) -> V {
+	pub fn remove(&self, key: &Object) -> V {
 		if key != null && self.case_insensitive {
 			let case_sensitive_key: K = self.key_map.remove(&self.to_lower_case(key)?);
 			if case_sensitive_key == null {
@@ -5959,31 +5961,31 @@ impl<K, V> CaseAwareLinkedMap {
 		self.key_map.clear();
 	}
 
-	pub fn key_set(&self) -> java::util::Set {
+	pub fn key_set(&self) -> Set {
 		return self.key_set;
 	}
 
-	pub fn values(&self) -> java::util::Collection {
+	pub fn values(&self) -> Collection {
 		return self.target_map.values();
 	}
 
-	pub fn entry_set(&self) -> java::util::Set {
+	pub fn entry_set(&self) -> Set {
 		return self.target_map.entrySet();
 	}
 }
 
-impl<K, V> java::util::Map for CaseAwareLinkedMap<K, V> {}
+impl<K, V> Map for CaseAwareLinkedMap<K, V> {}
 
 struct CaseAwareKeySet {
-	base: java::util::AbstractSet,
+	base: AbstractSet,
 }
 
 impl CaseAwareKeySet {
-	pub fn contains(&self, o: &java::lang::Object) -> bool {
+	pub fn contains(&self, o: &Object) -> bool {
 		return self.contains_key(o)?;
 	}
 
-	pub fn iterator(&self) -> java::util::Iterator {
+	pub fn iterator(&self) -> Iterator {
 		return target_map.keySet().iterator();
 	}
 
@@ -5992,11 +5994,11 @@ impl CaseAwareKeySet {
 	}
 }
 
-impl java::util::Collection for CaseAwareKeySet {}
+impl Collection for CaseAwareKeySet {}
 
-impl java::lang::Iterable for CaseAwareKeySet {}
+impl Iterable for CaseAwareKeySet {}
 
-impl java::util::Set for CaseAwareKeySet {}
+impl Set for CaseAwareKeySet {}
 
 /// The {@code CommandSpec} class models a command specification, including the options, positional parameters and subcommands
 /// supported by the command, as well as attributes for the version help message and the usage help message of the command.
@@ -6013,61 +6015,61 @@ impl java::util::Set for CaseAwareKeySet {}
 /// </p>
 /// @since 3.0
 pub struct CommandSpec {
-	commands: crate::picocli::command_line::CaseAwareLinkedMap = CaseAwareLinkedMap<String, CommandLine>::new(),
-	options_by_name_map: crate::picocli::command_line::CaseAwareLinkedMap = CaseAwareLinkedMap<String, OptionSpec>::new(),
-	negated_options_by_name_map: crate::picocli::command_line::CaseAwareLinkedMap = CaseAwareLinkedMap<String, OptionSpec>::new(),
-	posix_options_by_key_map: crate::picocli::command_line::CaseAwareLinkedMap = CaseAwareLinkedMap<Character, OptionSpec>::new(),
-	mixins: java::util::Map = LinkedHashMap::new(),
-	mixin_annotated_elements: java::util::Map = LinkedHashMap::new(),
-	required_args: java::util::List = ArrayList::new(),
-	args: java::util::List = ArrayList::new(),
-	options: java::util::List = ArrayList::new(),
-	positional_parameters: java::util::List = ArrayList::new(),
-	unmatched_args: java::util::List = ArrayList::new(),
-	spec_elements: java::util::List = ArrayList::new(),
-	parent_command_elements: java::util::List = ArrayList::new(),
-	groups: java::util::List = ArrayList::new(),
-	parser: crate::picocli::command_line::ParserSpec = ParserSpec::new(),
-	interpolator: crate::picocli::command_line::Interpolator = Interpolator::new(self),
-	usage_message: crate::picocli::command_line::UsageMessageSpec = UsageMessageSpec::new(interpolator),
-	method_params: &[crate::picocli::command_line::TypedMember],
-	user_object: crate::picocli::command_line::CommandUserObject,
-	command_line: crate::picocli::command_line::CommandLine,
-	parent: crate::picocli::command_line::CommandSpec,
-	is_add_method_subcommands: java::lang::Boolean,
-	interpolate_variables: java::lang::Boolean,
-	name: java::lang::String,
-	aliases: java::util::Set = LinkedHashSet::new(),
-	is_help_command: java::lang::Boolean,
-	version_provider: crate::picocli::command_line::IVersionProvider,
-	default_value_provider: crate::picocli::command_line::IDefaultValueProvider,
-	negatable_option_transformer: crate::picocli::command_line::INegatableOptionTransformer = RegexTransformer::create_default(),
-	subcommands_repeatable: java::lang::Boolean,
-	version: &[java::lang::String],
-	to_string: java::lang::String,
+	commands: CaseAwareLinkedMap = CaseAwareLinkedMap<String, CommandLine>::new(),
+	options_by_name_map: CaseAwareLinkedMap = CaseAwareLinkedMap<String, OptionSpec>::new(),
+	negated_options_by_name_map: CaseAwareLinkedMap = CaseAwareLinkedMap<String, OptionSpec>::new(),
+	posix_options_by_key_map: CaseAwareLinkedMap = CaseAwareLinkedMap<Character, OptionSpec>::new(),
+	mixins: Map = LinkedHashMap::new(),
+	mixin_annotated_elements: Map = LinkedHashMap::new(),
+	required_args: List = ArrayList::new(),
+	args: List = ArrayList::new(),
+	options: List = ArrayList::new(),
+	positional_parameters: List = ArrayList::new(),
+	unmatched_args: List = ArrayList::new(),
+	spec_elements: List = ArrayList::new(),
+	parent_command_elements: List = ArrayList::new(),
+	groups: List = ArrayList::new(),
+	parser: ParserSpec = ParserSpec::new(),
+	interpolator: Interpolator = Interpolator::new(self),
+	usage_message: UsageMessageSpec = UsageMessageSpec::new(interpolator),
+	method_params: &[TypedMember],
+	user_object: CommandUserObject,
+	command_line: CommandLine,
+	parent: CommandSpec,
+	is_add_method_subcommands: Boolean,
+	interpolate_variables: Boolean,
+	name: String,
+	aliases: Set = LinkedHashSet::new(),
+	is_help_command: Boolean,
+	version_provider: IVersionProvider,
+	default_value_provider: IDefaultValueProvider,
+	negatable_option_transformer: INegatableOptionTransformer = RegexTransformer::create_default(),
+	subcommands_repeatable: Boolean,
+	version: &[String],
+	to_string: String,
 	inherited: bool = false,
-	scope_type: crate::picocli::command_line::ScopeType = null,
-	exit_code_on_success: java::lang::Integer,
-	exit_code_on_usage_help: java::lang::Integer,
-	exit_code_on_version_help: java::lang::Integer,
-	exit_code_on_invalid_input: java::lang::Integer,
-	exit_code_on_execution_exception: java::lang::Integer,
-	model_transformer: crate::picocli::command_line::IModelTransformer = null,
-	preprocessor: crate::picocli::command_line::IParameterPreprocessor = NoOpParameterPreprocessor::new(),
+	scope_type: ScopeType = null,
+	exit_code_on_success: Integer,
+	exit_code_on_usage_help: Integer,
+	exit_code_on_version_help: Integer,
+	exit_code_on_invalid_input: Integer,
+	exit_code_on_execution_exception: Integer,
+	model_transformer: IModelTransformer = null,
+	preprocessor: IParameterPreprocessor = NoOpParameterPreprocessor::new(),
 }
 
 impl CommandSpec {
-	pub const DEFAULT_COMMAND_NAME: java::lang::String = "<main class>";
+	pub const DEFAULT_COMMAND_NAME: String = "<main class>";
 
-	const DEFAULT_IS_HELP_COMMAND: java::lang::Boolean = false;
+	const DEFAULT_IS_HELP_COMMAND: Boolean = false;
 
-	const DEFAULT_IS_ADD_METHOD_SUBCOMMANDS: java::lang::Boolean = true;
+	const DEFAULT_IS_ADD_METHOD_SUBCOMMANDS: Boolean = true;
 
-	const DEFAULT_INTERPOLATE_VARIABLES: java::lang::Boolean = true;
+	const DEFAULT_INTERPOLATE_VARIABLES: Boolean = true;
 
-	const DEFAULT_SUBCOMMANDS_REPEATABLE: java::lang::Boolean = false;
+	const DEFAULT_SUBCOMMANDS_REPEATABLE: Boolean = false;
 
-	fn new(user_object: &crate::picocli::command_line::CommandUserObject) -> crate::picocli::command_line::CommandSpec {
+	fn new(user_object: &CommandUserObject) -> CommandSpec {
 		let mut self_ = CommandSpec {
 			method_params: null,
 			user_object: null,
@@ -6095,7 +6097,7 @@ impl CommandSpec {
 		self_
 	}
 
-	fn copy(&self) -> crate::picocli::command_line::CommandSpec {
+	fn copy(&self) -> CommandSpec {
 		let obj: Object = if self.user_object.type == null { self.user_object.instance } else { self.user_object.type };
 		let result: CommandSpec = if obj == null { CommandSpec::create() } else { CommandSpec::for_annotated_object(obj, self.user_object.factory) };
 		result.commandLine = self.command_line;
@@ -6127,15 +6129,15 @@ impl CommandSpec {
 	}
 
 	/// Creates and returns a new {@code CommandSpec} without any associated user object.
-	pub fn create() -> crate::picocli::command_line::CommandSpec {
-		return crate::picocli::command_line::CommandSpec::wrap_without_inspection(null);
+	pub fn create() -> CommandSpec {
+		return CommandSpec::wrap_without_inspection(null);
 	}
 
 	/// Creates and returns a new {@code CommandSpec} with the specified associated user object.
 	/// The specified user object is <em>not</em> inspected for annotations.
 	/// @param userObject the associated user object. May be any object, may be {@code null}.
-	pub fn wrap_without_inspection(user_object: &java::lang::Object) -> crate::picocli::command_line::CommandSpec {
-		return CommandSpec::new(&CommandUserObject::create(user_object, &crate::picocli::command_line::CommandLine::default_factory()));
+	pub fn wrap_without_inspection(user_object: &Object) -> CommandSpec {
+		return CommandSpec::new(&CommandUserObject::create(user_object, &CommandLine::default_factory()));
 	}
 
 	/// Creates and returns a new {@code CommandSpec} with the specified associated user object.
@@ -6143,7 +6145,7 @@ impl CommandSpec {
 	/// @param userObject the associated user object. May be any object, may be {@code null}.
 	/// @param factory the factory used to create instances of {@linkplain Command#subcommands() subcommands}, {@linkplain Option#converter() converters}, etc., that are registered declaratively with annotation attributes
 	/// @since 4.2
-	pub fn wrap_without_inspection(user_object: &java::lang::Object, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::CommandSpec {
+	pub fn wrap_without_inspection(user_object: &Object, factory: &IFactory) -> CommandSpec {
 		return CommandSpec::new(&CommandUserObject::create(user_object, factory));
 	}
 
@@ -6151,8 +6153,8 @@ impl CommandSpec {
 	/// user object must have at least one {@link Command}, {@link Option} or {@link Parameters} annotation.
 	/// @param userObject the user object annotated with {@link Command}, {@link Option} and/or {@link Parameters} annotations.
 	/// @throws InitializationException if the specified object has no picocli annotations or has invalid annotations
-	pub fn for_annotated_object(user_object: &java::lang::Object) -> crate::picocli::command_line::CommandSpec {
-		return crate::picocli::command_line::CommandSpec::for_annotated_object(user_object, DefaultFactory::new());
+	pub fn for_annotated_object(user_object: &Object) -> CommandSpec {
+		return CommandSpec::for_annotated_object(user_object, DefaultFactory::new());
 	}
 
 	/// Creates and returns a new {@code CommandSpec} initialized from the specified associated user object. The specified
@@ -6160,7 +6162,7 @@ impl CommandSpec {
 	/// @param userObject the user object annotated with {@link Command}, {@link Option} and/or {@link Parameters} annotations.
 	/// @param factory the factory used to create instances of {@linkplain Command#subcommands() subcommands}, {@linkplain Option#converter() converters}, etc., that are registered declaratively with annotation attributes
 	/// @throws InitializationException if the specified object has no picocli annotations or has invalid annotations
-	pub fn for_annotated_object(user_object: &java::lang::Object, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::CommandSpec {
+	pub fn for_annotated_object(user_object: &Object, factory: &IFactory) -> CommandSpec {
 		return CommandReflection::extract_command_spec(user_object, factory, true);
 	}
 
@@ -6168,8 +6170,8 @@ impl CommandSpec {
 	/// user object has no {@link Command}, {@link Option} or {@link Parameters} annotations, an empty {@code CommandSpec} is returned.
 	/// @param userObject the user object annotated with {@link Command}, {@link Option} and/or {@link Parameters} annotations.
 	/// @throws InitializationException if the specified object has invalid annotations
-	pub fn for_annotated_object_lenient(user_object: &java::lang::Object) -> crate::picocli::command_line::CommandSpec {
-		return crate::picocli::command_line::CommandSpec::for_annotated_object_lenient(user_object, DefaultFactory::new());
+	pub fn for_annotated_object_lenient(user_object: &Object) -> CommandSpec {
+		return CommandSpec::for_annotated_object_lenient(user_object, DefaultFactory::new());
 	}
 
 	/// Creates and returns a new {@code CommandSpec} initialized from the specified associated user object. If the specified
@@ -6177,14 +6179,14 @@ impl CommandSpec {
 	/// @param userObject the user object annotated with {@link Command}, {@link Option} and/or {@link Parameters} annotations.
 	/// @param factory the factory used to create instances of {@linkplain Command#subcommands() subcommands}, {@linkplain Option#converter() converters}, etc., that are registered declaratively with annotation attributes
 	/// @throws InitializationException if the specified object has invalid annotations
-	pub fn for_annotated_object_lenient(user_object: &java::lang::Object, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::CommandSpec {
+	pub fn for_annotated_object_lenient(user_object: &Object, factory: &IFactory) -> CommandSpec {
 		return CommandReflection::extract_command_spec(user_object, factory, false);
 	}
 
 	/// Ensures all attributes of this {@code CommandSpec} have a valid value; throws an {@link InitializationException} if this cannot be achieved.
 	fn validate(&self) /* thrown(picocli.CommandLine.InitializationException | picocli.CommandLine.ParameterIndexGapException) */ {
 		Collections::sort(self.positional_parameters, PositionalParametersSorter::new());
-		crate::picocli::command_line::CommandLine::validate_positional_parameters(self.positional_parameters)?;
+		CommandLine::validate_positional_parameters(self.positional_parameters)?;
 		let wrong_usage_help_attr: List = ArrayList::new();
 		let wrong_version_help_attr: List = ArrayList::new();
 		let usage_help_attr: List = ArrayList::new();
@@ -6192,13 +6194,13 @@ impl CommandSpec {
 		for option in self.options() {
 			if option.usage_help() {
 				usage_help_attr.add(&option.longest_name());
-				if !crate::picocli::command_line::CommandLine::is_boolean(&option.r#type()) {
+				if !CommandLine::is_boolean(&option.r#type()) {
 					wrong_usage_help_attr.add(&option.longest_name());
 				}
 			}
 			if option.version_help() {
 				version_help_attr.add(&option.longest_name());
-				if !crate::picocli::command_line::CommandLine::is_boolean(&option.r#type()) {
+				if !CommandLine::is_boolean(&option.r#type()) {
 					wrong_version_help_attr.add(&option.longest_name());
 				}
 			}
@@ -6221,17 +6223,17 @@ impl CommandSpec {
 
 	/// Returns the user object associated with this command.
 	/// @see CommandLine#getCommand()
-	pub fn user_object(&mut self) -> java::lang::Object {
+	pub fn user_object(&mut self) -> Object {
 		return self.user_object.get_instance()?;
 	}
 
 	/// Returns the CommandLine constructed with this {@code CommandSpec} model.
-	pub fn command_line(&self) -> crate::picocli::command_line::CommandLine {
+	pub fn command_line(&self) -> CommandLine {
 		return self.command_line;
 	}
 
 	/// Sets the CommandLine constructed with this {@code CommandSpec} model.
-	fn command_line(&mut self, command_line: &crate::picocli::command_line::CommandLine) -> crate::picocli::command_line::CommandSpec {
+	fn command_line(&mut self, command_line: &CommandLine) -> CommandSpec {
 		self.commandLine = command_line;
 		for mixed_in_spec in self.mixins.values() {
 			mixed_in_spec.command_line(command_line);
@@ -6243,23 +6245,23 @@ impl CommandSpec {
 	}
 
 	/// Returns the parser specification for this command.
-	pub fn parser(&self) -> crate::picocli::command_line::ParserSpec {
+	pub fn parser(&self) -> ParserSpec {
 		return self.parser;
 	}
 
 	/// Initializes the parser specification for this command from the specified settings and returns this commandSpec.
-	pub fn parser(&mut self, settings: &crate::picocli::command_line::ParserSpec) -> crate::picocli::command_line::CommandSpec {
+	pub fn parser(&mut self, settings: &ParserSpec) -> CommandSpec {
 		self.parser.init_from(settings);
 		return self;
 	}
 
 	/// Returns the usage help message specification for this command.
-	pub fn usage_message(&self) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn usage_message(&self) -> UsageMessageSpec {
 		return self.usage_message;
 	}
 
 	/// Initializes the usageMessage specification for this command from the specified settings and returns this commandSpec.
-	pub fn usage_message(&mut self, settings: &crate::picocli::command_line::UsageMessageSpec) -> crate::picocli::command_line::CommandSpec {
+	pub fn usage_message(&mut self, settings: &UsageMessageSpec) -> CommandSpec {
 		self.usage_message.init_from(settings, self);
 		return self;
 	}
@@ -6272,7 +6274,7 @@ impl CommandSpec {
 
 	/// Sets the case-insensitivity of subcommands.
 	/// @since 4.3
-	pub fn subcommands_case_insensitive(&mut self, case_insensitive_subcommands: bool) -> crate::picocli::command_line::CommandSpec {
+	pub fn subcommands_case_insensitive(&mut self, case_insensitive_subcommands: bool) -> CommandSpec {
 		// no change, no action
 		if self.subcommands_case_insensitive() == case_insensitive_subcommands {
 			return self;
@@ -6293,7 +6295,7 @@ impl CommandSpec {
 	/// any custom {@link INegatableOptionTransformer} that was previously installed will be replaced by the case-insensitive
 	/// version of the default transformer. To ensure your custom transformer is used, install it last, after changing case sensitivity.
 	/// @since 4.3
-	pub fn options_case_insensitive(&mut self, case_insensitive_options: bool) -> crate::picocli::command_line::CommandSpec {
+	pub fn options_case_insensitive(&mut self, case_insensitive_options: bool) -> CommandSpec {
 		// no change, no action
 		if self.options_case_insensitive() == case_insensitive_options {
 			return self;
@@ -6310,7 +6312,7 @@ impl CommandSpec {
 	/// Returns the resource bundle base name for this command.
 	/// @return the resource bundle base name from the {@linkplain UsageMessageSpec#messages()}
 	/// @since 4.0
-	pub fn resource_bundle_base_name(&self) -> java::lang::String {
+	pub fn resource_bundle_base_name(&self) -> String {
 		return Messages::resource_bundle_base_name(&self.usage_message.messages());
 	}
 
@@ -6323,8 +6325,8 @@ impl CommandSpec {
 	/// @return this commandSpec
 	/// @see #addSubcommand(String, CommandLine)
 	/// @since 4.0
-	pub fn resource_bundle_base_name(&self, resource_bundle_base_name: &java::lang::String) -> crate::picocli::command_line::CommandSpec {
-		let bundle: ResourceBundle = if crate::picocli::command_line::CommandLine::empty(resource_bundle_base_name) { null } else { ResourceBundle::getBundle(resource_bundle_base_name) };
+	pub fn resource_bundle_base_name(&self, resource_bundle_base_name: &String) -> CommandSpec {
+		let bundle: ResourceBundle = if CommandLine::empty(resource_bundle_base_name) { null } else { ResourceBundle::getBundle(resource_bundle_base_name) };
 		self.set_bundle(resource_bundle_base_name, bundle);
 		return self;
 	}
@@ -6332,7 +6334,7 @@ impl CommandSpec {
 	/// Returns the resource bundle for this command.
 	/// @return the resource bundle from the {@linkplain UsageMessageSpec#messages()}
 	/// @since 3.6
-	pub fn resource_bundle(&self) -> java::util::ResourceBundle {
+	pub fn resource_bundle(&self) -> ResourceBundle {
 		return Messages::resource_bundle(&self.usage_message.messages());
 	}
 
@@ -6344,12 +6346,12 @@ impl CommandSpec {
 	/// @return this commandSpec
 	/// @see #addSubcommand(String, CommandLine)
 	/// @since 3.6
-	pub fn resource_bundle(&self, bundle: &java::util::ResourceBundle) -> crate::picocli::command_line::CommandSpec {
+	pub fn resource_bundle(&self, bundle: &ResourceBundle) -> CommandSpec {
 		self.set_bundle(&Messages::extract_name(bundle), bundle);
 		return self;
 	}
 
-	fn set_bundle(&self, bundle_base_name: &java::lang::String, bundle: &java::util::ResourceBundle) {
+	fn set_bundle(&self, bundle_base_name: &String, bundle: &ResourceBundle) {
 		self.usage_message().messages(Messages::new(self, bundle_base_name, bundle));
 		self.update_arg_spec_messages();
 	}
@@ -6367,7 +6369,7 @@ impl CommandSpec {
 	}
 
 	/// Returns a read-only view of the subcommand map.
-	pub fn subcommands(&self) -> java::util::Map {
+	pub fn subcommands(&self) -> Map {
 		return Collections::unmodifiableMap(self.commands);
 	}
 
@@ -6382,7 +6384,7 @@ impl CommandSpec {
 	/// @throws InitializationException if the specified name is {@code null}, and no alternative name could be found,
 	/// or if another subcommand was already registered under the same name, or if one of the aliases
 	/// of the specified subcommand was already used by another subcommand.
-	pub fn add_subcommand(&self, name: &java::lang::String, subcommand: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::CommandSpec {
+	pub fn add_subcommand(&self, name: &String, subcommand: &CommandSpec) -> CommandSpec {
 		return self.add_subcommand(name, CommandLine::new(subcommand))?;
 	}
 
@@ -6397,7 +6399,7 @@ impl CommandSpec {
 	/// @throws InitializationException if the specified name is {@code null}, and no alternative name could be found,
 	/// or if another subcommand was already registered under the same name, or if one of the aliases
 	/// of the specified subcommand was already used by another subcommand.
-	pub fn add_subcommand(&self, name: &java::lang::String, sub_command_line: &crate::picocli::command_line::CommandLine) -> crate::picocli::command_line::CommandSpec {
+	pub fn add_subcommand(&self, name: &String, sub_command_line: &CommandLine) -> CommandSpec {
 		let sub_spec: CommandSpec = sub_command_line.get_command_spec();
 		let actual_name: String = self.validate_subcommand_name(&self.interpolator.interpolate_command_name(name), sub_spec)?;
 		let t: Tracer = CommandLine::tracer();
@@ -6437,7 +6439,7 @@ impl CommandSpec {
 		return self;
 	}
 
-	fn add_alias(&self, alias: &java::lang::String, name: &java::lang::String, sub_command_line: &crate::picocli::command_line::CommandLine, t: &crate::picocli::command_line::Tracer) /* thrown(java.lang.UnsupportedOperationException | picocli.CommandLine.DuplicateNameException) */ {
+	fn add_alias(&self, alias: &String, name: &String, sub_command_line: &CommandLine, t: &Tracer) /* thrown(java.lang.UnsupportedOperationException | picocli.CommandLine.DuplicateNameException) */ {
 		let sub_spec: CommandSpec = sub_command_line.get_command_spec();
 		if t.is_debug() {
 			t.debug("Adding alias '%s' for '%s'", (if sub_spec.parent() == null { "" } else { sub_spec.parent().qualified_name() + " " }) + alias, &sub_spec.qualified_name());
@@ -6448,7 +6450,7 @@ impl CommandSpec {
 		}
 	}
 
-	fn remove_alias(&self, alias: &java::lang::String, sub_command_line: &crate::picocli::command_line::CommandLine, t: &crate::picocli::command_line::Tracer) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn remove_alias(&self, alias: &String, sub_command_line: &CommandLine, t: &Tracer) /* thrown(java.lang.UnsupportedOperationException) */ {
 		let sub_spec: CommandSpec = sub_command_line.get_command_spec();
 		if t.is_debug() {
 			t.debug("Removing alias '%s' for '%s'", (if sub_spec.parent() == null { "" } else { sub_spec.parent().qualified_name() + " " }) + alias, &sub_spec.qualified_name());
@@ -6456,7 +6458,7 @@ impl CommandSpec {
 		self.commands.remove(&self.interpolator.interpolate(alias))?;
 	}
 
-	fn inherit_attributes_from(&mut self, root: &crate::picocli::command_line::CommandSpec) {
+	fn inherit_attributes_from(&mut self, root: &CommandSpec) {
 		self.set_inherited_deep();
 		self.init_from(root);
 		self.updated_subcommands_to_inherit_from(root);
@@ -6471,7 +6473,7 @@ impl CommandSpec {
 		}
 	}
 
-	fn updated_subcommands_to_inherit_from(&mut self, root: &crate::picocli::command_line::CommandSpec) {
+	fn updated_subcommands_to_inherit_from(&mut self, root: &CommandSpec) {
 		if root != self && root.mixin_standard_help_options() {
 			// #1331 only add, don't remove
 			self.mixin_standard_help_options(true);
@@ -6489,7 +6491,7 @@ impl CommandSpec {
 	/// {@link #isAbbreviatedSubcommandsAllowed() abbreviated} or {@link #isSubcommandsCaseInsensitive() case-insensitive}
 	/// @return the removed {@code CommandLine} instance or {@code null}
 	/// @since 4.6
-	pub fn remove_subcommand(&self, name: &java::lang::String) -> crate::picocli::command_line::CommandLine {
+	pub fn remove_subcommand(&self, name: &String) -> CommandLine {
 		let mut actual_name: String = name;
 		if self.parser().abbreviated_subcommands_allowed() {
 			actual_name = AbbreviationMatcher::r#match(self.commands, name, &self.subcommands_case_insensitive(), self.command_line)?.get_full_name();
@@ -6512,7 +6514,7 @@ impl CommandSpec {
 		return result;
 	}
 
-	fn validate_subcommand_name(&self, name: &java::lang::String, sub_spec: &crate::picocli::command_line::CommandSpec) -> java::lang::String {
+	fn validate_subcommand_name(&self, name: &String, sub_spec: &CommandSpec) -> String {
 		if name != null {
 			return name;
 		}
@@ -6531,7 +6533,7 @@ impl CommandSpec {
 		return Err(InitializationException::new("Cannot add subcommand with null name to " + self.qualified_name()));
 	}
 
-	fn init_command_hierarchy_with_resource_bundle(&self, bundle_base_name: &java::lang::String, rb: &java::util::ResourceBundle) {
+	fn init_command_hierarchy_with_resource_bundle(&self, bundle_base_name: &String, rb: &ResourceBundle) {
 		if self.resource_bundle() == null && self.resource_bundle_base_name() == null {
 			self.set_bundle(bundle_base_name, rb);
 		}
@@ -6549,7 +6551,7 @@ impl CommandSpec {
 
 	/// Sets whether method commands should be added as subcommands. True by default. Used by the annotation processor.
 	/// @since 4.0
-	pub fn set_add_method_subcommands(&mut self, add_method_subcommands: &java::lang::Boolean) -> crate::picocli::command_line::CommandSpec {
+	pub fn set_add_method_subcommands(&mut self, add_method_subcommands: &Boolean) -> CommandSpec {
 		self.is_add_method_subcommands = add_method_subcommands;
 		return self;
 	}
@@ -6562,7 +6564,7 @@ impl CommandSpec {
 
 	/// Sets whether variables should be interpolated in String values. True by default.
 	/// @since 4.0
-	pub fn interpolate_variables(&mut self, interpolate: &java::lang::Boolean) -> crate::picocli::command_line::CommandSpec {
+	pub fn interpolate_variables(&mut self, interpolate: &Boolean) -> CommandSpec {
 		self.interpolate_variables = interpolate;
 		return self;
 	}
@@ -6573,7 +6575,7 @@ impl CommandSpec {
 	/// @see #addMethodSubcommands(CommandLine.IFactory)
 	/// @see #addSubcommand(String, CommandLine)
 	/// @since 3.6.0
-	pub fn add_method_subcommands(&mut self) -> crate::picocli::command_line::CommandSpec {
+	pub fn add_method_subcommands(&mut self) -> CommandSpec {
 		return self.add_method_subcommands(DefaultFactory::new())?;
 	}
 
@@ -6583,33 +6585,33 @@ impl CommandSpec {
 	/// @return this {@link CommandSpec} object for method chaining
 	/// @see #addSubcommand(String, CommandLine)
 	/// @since 3.7.0
-	pub fn add_method_subcommands(&mut self, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::CommandSpec {
+	pub fn add_method_subcommands(&mut self, factory: &IFactory) -> CommandSpec {
 		if self.user_object.is_method() {
 			return Err(InitializationException::new("Cannot discover subcommand methods of this Command Method: " + self.user_object));
 		}
-		for sub in crate::picocli::command_line::CommandSpec::create_method_subcommands(&self.user_object.get_type(), factory, true) {
+		for sub in CommandSpec::create_method_subcommands(&self.user_object.get_type(), factory, true) {
 			self.add_subcommand(&sub.get_command_name(), sub)?;
 		}
 		self.is_add_method_subcommands = true;
 		return self;
 	}
 
-	fn create_method_subcommands(cls: &java::lang::Class, factory: &crate::picocli::command_line::IFactory, include_inherited: bool) -> java::util::List {
+	fn create_method_subcommands(cls: &Class, factory: &IFactory, include_inherited: bool) -> List {
 		let result: List = ArrayList::new();
-		for method in crate::picocli::command_line::CommandLine::get_command_methods(cls, null, include_inherited)? {
+		for method in CommandLine::get_command_methods(cls, null, include_inherited)? {
 			result.add(CommandLine::new(method, factory));
 		}
 		return result;
 	}
 
 	/// Returns the parent command of this subcommand, or {@code null} if this is a top-level command.
-	pub fn parent(&self) -> crate::picocli::command_line::CommandSpec {
+	pub fn parent(&self) -> CommandSpec {
 		return self.parent;
 	}
 
 	/// Returns the root command: the top-level command of the hierarchy, never {@code null}.
 	/// @since 4.3
-	pub fn root(&self) -> crate::picocli::command_line::CommandSpec {
+	pub fn root(&self) -> CommandSpec {
 		let mut root: CommandSpec = self;
 		while root.parent != null {
 			root = root.parent;
@@ -6619,7 +6621,7 @@ impl CommandSpec {
 
 	/// Sets the parent command of this subcommand.
 	/// @return this CommandSpec for method chaining
-	pub fn parent(&mut self, parent: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::CommandSpec {
+	pub fn parent(&mut self, parent: &CommandSpec) -> CommandSpec {
 		self.parent = parent;
 		self.inject_parent_command(parent.userObject)?;
 		return self;
@@ -6628,7 +6630,7 @@ impl CommandSpec {
 	/// Adds the specified option spec or positional parameter spec to the list of configured arguments to expect.
 	/// @param arg the option spec or positional parameter spec to add
 	/// @return this CommandSpec for method chaining
-	pub fn add(&self, arg: &crate::picocli::command_line::ArgSpec) -> crate::picocli::command_line::CommandSpec {
+	pub fn add(&self, arg: &ArgSpec) -> CommandSpec {
 		return if arg.is_option() { self.add_option(arg as OptionSpec)? } else { self.add_positional(arg as PositionalParamSpec) };
 	}
 
@@ -6640,13 +6642,13 @@ impl CommandSpec {
 	/// @param option the option spec to add
 	/// @return this CommandSpec for method chaining
 	/// @throws DuplicateOptionAnnotationsException if any of the names of the specified option is the same as the name of another option
-	pub fn add_option(&self, option: &crate::picocli::command_line::OptionSpec) -> crate::picocli::command_line::CommandSpec {
+	pub fn add_option(&self, option: &OptionSpec) -> CommandSpec {
 		let tracer: Tracer = CommandLine::tracer();
 		for name in self.interpolator.interpolate(&option.names()) {
 			// cannot be null or empty
 			let existing_name: String = self.options_by_name_map.get_case_sensitive_key(name)?;
 			let existing: OptionSpec = self.options_by_name_map.put(name, option)?;
-			if existing != null && !existing.equals(option) /*  equals check needed after fix for #2149 */ 
+			if existing != null && !existing.equals(option) /*  equals check needed after fix for #2149 */
 			{
 				// since 4.0 ArgGroups: an option cannot be in multiple groups
 				return Err(DuplicateOptionAnnotationsException::create(existing_name, option, existing));
@@ -6675,7 +6677,7 @@ impl CommandSpec {
 		return self.add_arg(option);
 	}
 
-	fn add_option_negative(&self, option: &crate::picocli::command_line::OptionSpec, tracer: &crate::picocli::command_line::Tracer) /* thrown(java.lang.UnsupportedOperationException | picocli.CommandLine.DuplicateOptionAnnotationsException | picocli.CommandLine.InitializationException) */ {
+	fn add_option_negative(&self, option: &OptionSpec, tracer: &Tracer) /* thrown(java.lang.UnsupportedOperationException | picocli.CommandLine.DuplicateOptionAnnotationsException | picocli.CommandLine.InitializationException) */ {
 		if option.negatable() {
 			if !option.type_info().is_boolean() && !option.type_info().is_optional() {
 				// #1108
@@ -6718,7 +6720,7 @@ impl CommandSpec {
 	/// now return Strings from this CommandSpec's {@link CommandSpec#defaultValueProvider()} IDefaultValueProvider}.
 	/// @param positional the positional parameter spec to add
 	/// @return this CommandSpec for method chaining
-	pub fn add_positional(&self, positional: &mut crate::picocli::command_line::PositionalParamSpec) -> crate::picocli::command_line::CommandSpec {
+	pub fn add_positional(&self, positional: &mut PositionalParamSpec) -> CommandSpec {
 		self.positional_parameters.add(positional);
 		self.add_arg(positional);
 		if positional.index().is_unresolved() {
@@ -6739,7 +6741,7 @@ impl CommandSpec {
 	/// Adjusts the index of the new positional param and all others with relative indices
 	/// that were sorted after this positional.
 	/// @param newlyAdded the newly added positional parameter
-	fn adjust_relative_indices(&self, newly_added: &crate::picocli::command_line::PositionalParamSpec) {
+	fn adjust_relative_indices(&self, newly_added: &PositionalParamSpec) {
 		Collections::sort(self.positional_parameters, PositionalParametersSorter::new());
 		for i in self.positional_parameters.indexOf(newly_added)..self.positional_parameters.size() {
 			let adjust: PositionalParamSpec = self.positional_parameters.get(i);
@@ -6757,7 +6759,7 @@ impl CommandSpec {
 		}
 	}
 
-	fn add_arg(&self, arg: &mut crate::picocli::command_line::ArgSpec) -> crate::picocli::command_line::CommandSpec {
+	fn add_arg(&self, arg: &mut ArgSpec) -> CommandSpec {
 		self.args.add(arg);
 		arg.messages(&self.usage_message().messages());
 		arg.commandSpec = self;
@@ -6782,13 +6784,13 @@ impl CommandSpec {
 	/// @throws UnsupportedOperationException if the specified ArgSpec is part of a {@link ArgGroupSpec}
 	/// @throws NoSuchElementException if the specified ArgSpec is not part of this {@code CommandSpec}
 	/// @since 4.0
-	pub fn remove(&self, arg: &mut crate::picocli::command_line::ArgSpec) -> crate::picocli::command_line::CommandSpec {
+	pub fn remove(&self, arg: &mut ArgSpec) -> CommandSpec {
 		if arg.group() != null {
 			return Err(UnsupportedOperationException::new("Cannot remove ArgSpec that is part of an ArgGroup"));
 		}
-		let mut removed: i32 = crate::picocli::command_line::CommandSpec::remove(arg, self.options_by_name_map);
-		removed += crate::picocli::command_line::CommandSpec::remove(arg, self.posix_options_by_key_map);
-		removed += crate::picocli::command_line::CommandSpec::remove(arg, self.negated_options_by_name_map);
+		let mut removed: i32 = CommandSpec::remove(arg, self.options_by_name_map);
+		removed += CommandSpec::remove(arg, self.posix_options_by_key_map);
+		removed += CommandSpec::remove(arg, self.negated_options_by_name_map);
 		self.required_args.remove(arg);
 		self.options.remove(arg);
 		if self.positional_parameters.remove(arg) {
@@ -6803,7 +6805,7 @@ impl CommandSpec {
 		return self;
 	}
 
-	fn remove<T: java::lang::Object>(arg: &crate::picocli::command_line::ArgSpec, map: &java::util::Map) -> i32 {
+	fn remove<T: Object>(arg: &ArgSpec, map: &Map) -> i32 {
 		let mut result: i32 = 0;
 		{
 			let mut iterator: Iterator = map.entrySet().iterator();
@@ -6823,11 +6825,11 @@ impl CommandSpec {
 	/// @return this CommandSpec for method chaining
 	/// @throws InitializationException if the specified group or one of its {@linkplain ArgGroupSpec#parentGroup() ancestors} has already been added
 	/// @since 4.0
-	pub fn add_arg_group(&self, group: &crate::picocli::command_line::ArgGroupSpec) -> crate::picocli::command_line::CommandSpec {
+	pub fn add_arg_group(&self, group: &ArgGroupSpec) -> CommandSpec {
 		return self.add_arg_group(group, ArrayList::new(), ArrayList::new())?;
 	}
 
-	fn add_arg_group(&self, group: &crate::picocli::command_line::ArgGroupSpec, group_options: &java::util::List, group_positionals: &java::util::List) -> crate::picocli::command_line::CommandSpec {
+	fn add_arg_group(&self, group: &ArgGroupSpec, group_options: &List, group_positionals: &List) -> CommandSpec {
 		Assert::not_null(group, "group")?;
 		if group.parent_group() != null {
 			return Err(InitializationException::new("Groups that are part of another group should not be added to a command. Add only the top-level group."));
@@ -6838,7 +6840,7 @@ impl CommandSpec {
 		return self;
 	}
 
-	fn add_group_args_to_command(&self, group: &crate::picocli::command_line::ArgGroupSpec, added: &java::util::Map, group_options: &java::util::List, group_positionals: &java::util::List) /* thrown(picocli.CommandLine.DuplicateNameException | picocli.CommandLine.DuplicateOptionAnnotationsException) */ {
+	fn add_group_args_to_command(&self, group: &ArgGroupSpec, added: &Map, group_options: &List, group_positionals: &List) /* thrown(picocli.CommandLine.DuplicateNameException | picocli.CommandLine.DuplicateOptionAnnotationsException) */ {
 		let options: Map = HashMap::new();
 		for arg in group.args() {
 			if arg.is_option() {
@@ -6872,14 +6874,14 @@ impl CommandSpec {
 		group.interpolator(if self.interpolate_variables() { self.interpolator } else { null });
 	}
 
-	fn flatten(&self, groups: &java::util::Collection, result: &java::util::Set) -> java::util::Set {
+	fn flatten(&self, groups: &Collection, result: &Set) -> Set {
 		for group in groups {
 			self.flatten(group, result);
 		}
 		return result;
 	}
 
-	fn flatten(&self, group: &crate::picocli::command_line::ArgGroupSpec, result: &java::util::Set) -> java::util::Set {
+	fn flatten(&self, group: &ArgGroupSpec, result: &Set) -> Set {
 		result.add(group);
 		for sub in group.subgroups() {
 			self.flatten(sub, result);
@@ -6887,7 +6889,7 @@ impl CommandSpec {
 		return result;
 	}
 
-	fn check(&self, group: &crate::picocli::command_line::ArgGroupSpec, existing: &java::util::Set) /* thrown(picocli.CommandLine.InitializationException) */ {
+	fn check(&self, group: &ArgGroupSpec, existing: &Set) /* thrown(picocli.CommandLine.InitializationException) */ {
 		if existing.contains(group) {
 			return Err(InitializationException::new("The specified group " + group.synopsis_unit() + " has already been added to the " + self.qualified_name() + " command."));
 		}
@@ -6903,7 +6905,7 @@ impl CommandSpec {
 	/// @return this CommandSpec for method chaining
 	/// @see #mixinAnnotatedElements()
 	/// @since 4.1
-	pub fn add_mixin(&mut self, name: &java::lang::String, mixin: &crate::picocli::command_line::CommandSpec, annotated_element: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::CommandSpec {
+	pub fn add_mixin(&mut self, name: &String, mixin: &CommandSpec, annotated_element: &IAnnotatedElement) -> CommandSpec {
 		let result: CommandSpec = self.add_mixin(name, mixin);
 		self.mixin_annotated_elements.put(&self.interpolator.interpolate(name), annotated_element);
 		return result;
@@ -6913,7 +6915,7 @@ impl CommandSpec {
 	/// @param name the name that can be used to later retrieve the mixin
 	/// @param mixin the mixin whose options and positional parameters and other attributes to add to this command
 	/// @return this CommandSpec for method chaining
-	pub fn add_mixin(&mut self, name: &java::lang::String, mixin: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::CommandSpec {
+	pub fn add_mixin(&mut self, name: &String, mixin: &CommandSpec) -> CommandSpec {
 		self.mixins.put(&self.interpolator.interpolate(name), mixin);
 		self.init_name(&self.interpolator.interpolate_command_name(&mixin.name()));
 		// should we?
@@ -6942,7 +6944,7 @@ impl CommandSpec {
 		return self;
 	}
 
-	fn init_from(&mut self, spec: &crate::picocli::command_line::CommandSpec) /* thrown(picocli.CommandLine.ExecutionException) */ {
+	fn init_from(&mut self, spec: &CommandSpec) /* thrown(picocli.CommandLine.ExecutionException) */ {
 		self.init_exit_code_on_success(&spec.exit_code_on_success());
 		self.init_exit_code_on_usage_help(&spec.exit_code_on_usage_help());
 		self.init_exit_code_on_version_help(&spec.exit_code_on_version_help());
@@ -6962,7 +6964,7 @@ impl CommandSpec {
 	/// Adds the specified {@code UnmatchedArgsBinding} to the list of model objects to capture unmatched arguments for this command.
 	/// @param spec the unmatched arguments binding to capture unmatched arguments
 	/// @return this CommandSpec for method chaining
-	pub fn add_unmatched_args_binding(&self, spec: &crate::picocli::command_line::UnmatchedArgsBinding) -> crate::picocli::command_line::CommandSpec {
+	pub fn add_unmatched_args_binding(&self, spec: &UnmatchedArgsBinding) -> CommandSpec {
 		self.unmatched_args.add(spec);
 		self.parser().unmatched_arguments_allowed(true);
 		return self;
@@ -6971,7 +6973,7 @@ impl CommandSpec {
 	/// Adds the specified {@code {@literal @}Spec}-annotated program element to the list of elements for this command.
 	/// @return this CommandSpec for method chaining
 	/// @since 4.0
-	pub fn add_spec_element(&self, spec: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::CommandSpec {
+	pub fn add_spec_element(&self, spec: &IAnnotatedElement) -> CommandSpec {
 		self.spec_elements.add(spec);
 		return self;
 	}
@@ -6979,12 +6981,12 @@ impl CommandSpec {
 	/// Adds the specified {@code {@literal @}ParentCommand}-annotated program element to the list of elements for this command.
 	/// @return this CommandSpec for method chaining
 	/// @since 4.0
-	pub fn add_parent_command_element(&self, spec: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::CommandSpec {
+	pub fn add_parent_command_element(&self, spec: &IAnnotatedElement) -> CommandSpec {
 		self.parent_command_elements.add(spec);
 		return self;
 	}
 
-	fn inject_parent_command(&self, command_user_object: &crate::picocli::command_line::CommandUserObject) /* thrown(java.lang.Exception | picocli.CommandLine.InitializationException) */ {
+	fn inject_parent_command(&self, command_user_object: &CommandUserObject) /* thrown(java.lang.Exception | picocli.CommandLine.InitializationException) */ {
 		let r0 = 'try0: {
 			for injection_target in self.parent_command_elements() {
 				match injection_target.setter().set(&match command_user_object.get_instance() {
@@ -7008,7 +7010,7 @@ impl CommandSpec {
 
 	/// Returns a map of the mixin names to mixin {@code CommandSpec} objects configured for this command.
 	/// @return an immutable map of mixins added to this command.
-	pub fn mixins(&self) -> java::util::Map {
+	pub fn mixins(&self) -> Map {
 		return Collections::unmodifiableMap(self.mixins);
 	}
 
@@ -7016,89 +7018,89 @@ impl CommandSpec {
 	/// @return an immutable map of `{@literal @}Mixin`-annotated elements added to this command.
 	/// @see #addMixin(String, CommandLine.Model.CommandSpec, CommandLine.Model.IAnnotatedElement)
 	/// @since 4.1
-	pub fn mixin_annotated_elements(&self) -> java::util::Map {
+	pub fn mixin_annotated_elements(&self) -> Map {
 		return Collections::unmodifiableMap(self.mixin_annotated_elements);
 	}
 
 	/// Returns the list of options configured for this command.
 	/// @return an immutable list of options that this command recognizes.
-	pub fn options(&self) -> java::util::List {
+	pub fn options(&self) -> List {
 		return Collections::unmodifiableList(self.options);
 	}
 
 	/// Returns the list of positional parameters configured for this command.
 	/// @return an immutable list of positional parameters that this command recognizes.
-	pub fn positional_parameters(&self) -> java::util::List {
+	pub fn positional_parameters(&self) -> List {
 		return Collections::unmodifiableList(self.positional_parameters);
 	}
 
 	/// Returns the {@linkplain ArgGroupSpec argument groups} in this command.
 	/// @return an immutable list of groups of options and positional parameters in this command
 	/// @since 4.0
-	pub fn arg_groups(&self) -> java::util::List {
+	pub fn arg_groups(&self) -> List {
 		return Collections::unmodifiableList(self.groups);
 	}
 
 	/// Returns a map of the option names to option spec objects configured for this command.
 	/// @return an immutable map of options that this command recognizes.
-	pub fn options_map(&self) -> java::util::Map {
+	pub fn options_map(&self) -> Map {
 		return Collections::unmodifiableMap(self.options_by_name_map);
 	}
 
 	/// Returns a map of the negated option names to option spec objects configured for this command.
 	/// @return an immutable map of negatable options that this command recognizes.
 	/// @since 4.0
-	pub fn negated_options_map(&self) -> java::util::Map {
+	pub fn negated_options_map(&self) -> Map {
 		return Collections::unmodifiableMap(self.negated_options_by_name_map);
 	}
 
 	/// Returns a map of the short (single character) option names to option spec objects configured for this command.
 	/// @return an immutable map of options that this command recognizes.
-	pub fn posix_options_map(&self) -> java::util::Map {
+	pub fn posix_options_map(&self) -> Map {
 		return Collections::unmodifiableMap(self.posix_options_by_key_map);
 	}
 
 	/// Returns the list of required options and positional parameters configured for this command.
 	/// This does not include options and positional parameters that are part of a {@linkplain ArgGroupSpec group}.
 	/// @return an immutable list of the required options and positional parameters for this command.
-	pub fn required_args(&self) -> java::util::List {
+	pub fn required_args(&self) -> List {
 		return Collections::unmodifiableList(self.required_args);
 	}
 
 	/// Returns the list of {@link UnmatchedArgsBinding UnmatchedArgumentsBindings} configured for this command;
 	/// each {@code UnmatchedArgsBinding} captures the arguments that could not be matched to any options or positional parameters.
-	pub fn unmatched_args_bindings(&self) -> java::util::List {
+	pub fn unmatched_args_bindings(&self) -> List {
 		return Collections::unmodifiableList(self.unmatched_args);
 	}
 
 	/// Returns the list of program elements annotated with {@code {@literal @}Spec} configured for this command.
 	/// @since 4.0
-	pub fn spec_elements(&self) -> java::util::List {
+	pub fn spec_elements(&self) -> List {
 		return Collections::unmodifiableList(self.spec_elements);
 	}
 
 	/// Returns the list of program elements annotated with {@code {@literal @}ParentCommand} configured for this command.
 	/// @since 4.0
-	pub fn parent_command_elements(&self) -> java::util::List {
+	pub fn parent_command_elements(&self) -> List {
 		return Collections::unmodifiableList(self.parent_command_elements);
 	}
 
 	/// Returns name of this command. Used in the synopsis line of the help message.
 	/// {@link #DEFAULT_COMMAND_NAME} by default, initialized from {@link Command#name()} if defined.
 	/// @see #qualifiedName()
-	pub fn name(&self) -> java::lang::String {
+	pub fn name(&self) -> String {
 		return self.interpolator.interpolate_command_name(if (self.name == null) { crate::picocli::command_line::CommandSpec::DEFAULT_COMMAND_NAME } else { self.name });
 	}
 
 	/// Returns the alias command names of this subcommand.
 	/// @since 3.1
-	pub fn aliases(&self) -> &[java::lang::String] {
+	pub fn aliases(&self) -> &[String] {
 		return self.interpolator.interpolate(&self.aliases.toArray(&[None; 0]));
 	}
 
 	/// Returns all names of this command, including {@link #name()} and {@link #aliases()}.
 	/// @since 3.9
-	pub fn names(&self) -> java::util::Set {
+	pub fn names(&self) -> Set {
 		let result: Set = LinkedHashSet::new();
 		result.add(&self.name());
 		result.addAll(&Arrays::asList(&self.aliases()));
@@ -7107,18 +7109,18 @@ impl CommandSpec {
 
 	/// Returns the list of all options and positional parameters configured for this command.
 	/// @return an immutable list of all options and positional parameters for this command.
-	pub fn args(&self) -> java::util::List {
+	pub fn args(&self) -> List {
 		return Collections::unmodifiableList(self.args);
 	}
 
-	fn command_method_param_values(&self) -> &[java::lang::Object] {
+	fn command_method_param_values(&self) -> &[Object] {
 		let values: [Option<Object>; self.method_params.length] = [None; self.method_params.length];
 		let auto_help_mixin: CommandSpec = self.mixins.get(crate::picocli::command_line::AutoHelpMixin::KEY);
 		let mut arg_index: i32 = if auto_help_mixin == null || auto_help_mixin.inherited() { 0 } else { 2 };
 		for i in 0..self.method_params.length {
 			if self.method_params[i].is_annotation_present(java::lang::class_of::<Mixin>()) {
 				let name: String = self.method_params[i].get_annotation(java::lang::class_of::<Mixin>()).name();
-				let mixin: CommandSpec = self.mixins.get(if crate::picocli::command_line::CommandLine::empty(name) { self.method_params[i].name } else { name });
+				let mixin: CommandSpec = self.mixins.get(if CommandLine::empty(name) { self.method_params[i].name } else { name });
 				values[i] = mixin.userObject.get_instance()?;
 				arg_index += mixin.args.size();
 			} else if self.method_params[i].is_annotation_present(java::lang::class_of::<ArgGroup>()) {
@@ -7141,7 +7143,7 @@ impl CommandSpec {
 	/// this command's {@link #name() name}, preceded by the qualified name of the parent command, if any, separated by a space.
 	/// @return {@link #DEFAULT_COMMAND_NAME} by default, initialized from {@link Command#name()} and the parent command if defined.
 	/// @since 3.0.1
-	pub fn qualified_name(&self) -> java::lang::String {
+	pub fn qualified_name(&self) -> String {
 		return self.qualified_name(" ");
 	}
 
@@ -7149,7 +7151,7 @@ impl CommandSpec {
 	/// @return {@link #DEFAULT_COMMAND_NAME} by default, initialized from {@link Command#name()} and the parent command if any.
 	/// @param separator the string to put between the names of the commands in the hierarchy
 	/// @since 3.6
-	pub fn qualified_name(&self, separator: &java::lang::String) -> java::lang::String {
+	pub fn qualified_name(&self, separator: &String) -> String {
 		let mut result: String = self.name();
 		if self.parent() != null {
 			result = self.parent().qualified_name(separator) + separator + result;
@@ -7160,7 +7162,7 @@ impl CommandSpec {
 	/// Returns version information for this command, to print to the console when the user specifies an
 	/// {@linkplain OptionSpec#versionHelp() option} to request version help. This is not part of the usage help message.
 	/// @return the version strings generated by the {@link #versionProvider() version provider} if one is set, otherwise the {@linkplain #version(String...) version literals}
-	pub fn version(&self) -> &[java::lang::String] {
+	pub fn version(&self) -> &[String] {
 		if self.version_provider != null {
 			let r0 = 'try0: {
 				return self.interpolator.interpolate(&match self.version_provider.get_version() {
@@ -7185,7 +7187,7 @@ impl CommandSpec {
 
 	/// Returns the version provider for this command, to generate the {@link #version()} strings.
 	/// @return the version provider or {@code null} if the version strings should be returned from the {@linkplain #version(String...) version literals}.
-	pub fn version_provider(&self) -> crate::picocli::command_line::IVersionProvider {
+	pub fn version_provider(&self) -> IVersionProvider {
 		return self.version_provider;
 	}
 
@@ -7237,7 +7239,7 @@ impl CommandSpec {
 	/// Returns the {@code INegatableOptionTransformer} used to create the negative form of {@linkplain Option#negatable() negatable} options.
 	/// @see Option#negatable()
 	/// @since 4.0
-	pub fn negatable_option_transformer(&self) -> crate::picocli::command_line::INegatableOptionTransformer {
+	pub fn negatable_option_transformer(&self) -> INegatableOptionTransformer {
 		return self.negatable_option_transformer;
 	}
 
@@ -7255,13 +7257,13 @@ impl CommandSpec {
 	}
 
 	/// Returns a string representation of this command, used in error messages and trace messages.
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return if self.to_string == null { "command '" + self.name + "' (user object: " + self.user_object + ")" } else { self.to_string };
 	}
 
 	/// Sets the String to use as the program name in the synopsis line of the help message.
 	/// @return this CommandSpec for method chaining
-	pub fn name(&mut self, name: &java::lang::String) -> crate::picocli::command_line::CommandSpec {
+	pub fn name(&mut self, name: &String) -> CommandSpec {
 		self.name = name;
 		return self;
 	}
@@ -7269,7 +7271,7 @@ impl CommandSpec {
 	/// Sets the alternative names by which this subcommand is recognized on the command line.
 	/// @return this CommandSpec for method chaining
 	/// @since 3.1
-	pub fn aliases(&mut self, aliases: &[java::lang::String]) -> crate::picocli::command_line::CommandSpec {
+	pub fn aliases(&mut self, aliases: &[String]) -> CommandSpec {
 		let previous_alias_set: Set = self.aliases;
 		self.aliases = LinkedHashSet::new(&Arrays::asList(if aliases == null { [None; 0] } else { aliases }));
 		if self.parent != null {
@@ -7291,7 +7293,7 @@ impl CommandSpec {
 	/// Returns the default value provider for this command.
 	/// @return the default value provider or {@code null}
 	/// @since 3.6
-	pub fn default_value_provider(&self) -> crate::picocli::command_line::IDefaultValueProvider {
+	pub fn default_value_provider(&self) -> IDefaultValueProvider {
 		return self.default_value_provider;
 	}
 
@@ -7299,7 +7301,7 @@ impl CommandSpec {
 	/// @param defaultValueProvider the default value provider to use, or {@code null}.
 	/// @return this CommandSpec for method chaining
 	/// @since 3.6
-	pub fn default_value_provider(&mut self, default_value_provider: &crate::picocli::command_line::IDefaultValueProvider) -> crate::picocli::command_line::CommandSpec {
+	pub fn default_value_provider(&mut self, default_value_provider: &IDefaultValueProvider) -> CommandSpec {
 		self.defaultValueProvider = default_value_provider;
 		return self;
 	}
@@ -7307,7 +7309,7 @@ impl CommandSpec {
 	/// Sets version information literals for this command, to print to the console when the user specifies an
 	/// {@linkplain OptionSpec#versionHelp() option} to request version help. Only used if no {@link #versionProvider() versionProvider} is set.
 	/// @return this CommandSpec for method chaining
-	pub fn version(&mut self, version: &[java::lang::String]) -> crate::picocli::command_line::CommandSpec {
+	pub fn version(&mut self, version: &[String]) -> CommandSpec {
 		self.version = version;
 		return self;
 	}
@@ -7315,7 +7317,7 @@ impl CommandSpec {
 	/// Sets version provider for this command, to generate the {@link #version()} strings.
 	/// @param versionProvider the version provider to use to generate the version strings, or {@code null} if the {@linkplain #version(String...) version literals} should be used.
 	/// @return this CommandSpec for method chaining
-	pub fn version_provider(&mut self, version_provider: &crate::picocli::command_line::IVersionProvider) -> crate::picocli::command_line::CommandSpec {
+	pub fn version_provider(&mut self, version_provider: &IVersionProvider) -> CommandSpec {
 		self.versionProvider = version_provider;
 		return self;
 	}
@@ -7323,7 +7325,7 @@ impl CommandSpec {
 	/// Sets whether this is a help command and required parameter checking should be suspended.
 	/// @return this CommandSpec for method chaining
 	/// @see Command#helpCommand()
-	pub fn help_command(&mut self, new_value: bool) -> crate::picocli::command_line::CommandSpec {
+	pub fn help_command(&mut self, new_value: bool) -> CommandSpec {
 		self.is_help_command = new_value;
 		return self;
 	}
@@ -7331,7 +7333,7 @@ impl CommandSpec {
 	/// Sets exit code for successful termination. {@value picocli.CommandLine.ExitCode#OK} by default.
 	/// @see #execute(String...)
 	/// @since 4.0
-	pub fn exit_code_on_success(&mut self, new_value: i32) -> crate::picocli::command_line::CommandSpec {
+	pub fn exit_code_on_success(&mut self, new_value: i32) -> CommandSpec {
 		self.exit_code_on_success = new_value;
 		return self;
 	}
@@ -7339,7 +7341,7 @@ impl CommandSpec {
 	/// Sets exit code for successful termination after printing usage help on user request. {@value picocli.CommandLine.ExitCode#OK} by default.
 	/// @see #execute(String...)
 	/// @since 4.0
-	pub fn exit_code_on_usage_help(&mut self, new_value: i32) -> crate::picocli::command_line::CommandSpec {
+	pub fn exit_code_on_usage_help(&mut self, new_value: i32) -> CommandSpec {
 		self.exit_code_on_usage_help = new_value;
 		return self;
 	}
@@ -7347,7 +7349,7 @@ impl CommandSpec {
 	/// Sets exit code for successful termination after printing version help on user request. {@value picocli.CommandLine.ExitCode#OK} by default.
 	/// @see #execute(String...)
 	/// @since 4.0
-	pub fn exit_code_on_version_help(&mut self, new_value: i32) -> crate::picocli::command_line::CommandSpec {
+	pub fn exit_code_on_version_help(&mut self, new_value: i32) -> CommandSpec {
 		self.exit_code_on_version_help = new_value;
 		return self;
 	}
@@ -7355,7 +7357,7 @@ impl CommandSpec {
 	/// Sets exit code for command line usage error. {@value picocli.CommandLine.ExitCode#USAGE} by default.
 	/// @see #execute(String...)
 	/// @since 4.0
-	pub fn exit_code_on_invalid_input(&mut self, new_value: i32) -> crate::picocli::command_line::CommandSpec {
+	pub fn exit_code_on_invalid_input(&mut self, new_value: i32) -> CommandSpec {
 		self.exit_code_on_invalid_input = new_value;
 		return self;
 	}
@@ -7364,7 +7366,7 @@ impl CommandSpec {
 	/// {@value picocli.CommandLine.ExitCode#SOFTWARE} by default.
 	/// @see #execute(String...)
 	/// @since 4.0
-	pub fn exit_code_on_execution_exception(&mut self, new_value: i32) -> crate::picocli::command_line::CommandSpec {
+	pub fn exit_code_on_execution_exception(&mut self, new_value: i32) -> CommandSpec {
 		self.exit_code_on_execution_exception = new_value;
 		return self;
 	}
@@ -7379,13 +7381,13 @@ impl CommandSpec {
 	/// Returns the scope of this argument; is it local, or inherited (it applies to this command as well as all sub- and sub-subcommands).
 	/// @return whether this argument applies to all descendent subcommands of the command where it is defined
 	/// @since 4.6
-	pub fn scope_type(&self) -> crate::picocli::command_line::ScopeType {
+	pub fn scope_type(&self) -> ScopeType {
 		return if self.scope_type == null { crate::picocli::command_line::ScopeType::Local } else { self.scope_type };
 	}
 
 	/// Sets the scope of where this argument applies: only this command, or also all sub (and sub-sub) commands, and returns this builder.
 	/// @since 4.6
-	pub fn scope_type(&mut self, scope_type: &crate::picocli::command_line::ScopeType) -> crate::picocli::command_line::CommandSpec {
+	pub fn scope_type(&mut self, scope_type: &ScopeType) -> CommandSpec {
 		if self.scopeType == crate::picocli::command_line::ScopeType::Inherit && scope_type != crate::picocli::command_line::ScopeType::Inherit && !self.subcommands().isEmpty() {
 			return Err(IllegalStateException::new("Cannot un-inherit: subcommands have already been initialized with values from this command"));
 		}
@@ -7398,26 +7400,26 @@ impl CommandSpec {
 
 	/// Returns the model transformer for this CommandSpec instance.
 	/// @since 4.6
-	pub fn model_transformer(&self) -> crate::picocli::command_line::IModelTransformer {
+	pub fn model_transformer(&self) -> IModelTransformer {
 		return self.model_transformer;
 	}
 
 	/// Sets the model transformer for this CommandSpec instance.
 	/// @since 4.6
-	pub fn model_transformer(&mut self, model_transformer: &crate::picocli::command_line::IModelTransformer) -> crate::picocli::command_line::CommandSpec {
+	pub fn model_transformer(&mut self, model_transformer: &IModelTransformer) -> CommandSpec {
 		self.modelTransformer = model_transformer;
 		return self;
 	}
 
 	/// Returns the preprocessor for this CommandSpec instance.
 	/// @since 4.6
-	pub fn preprocessor(&self) -> crate::picocli::command_line::IParameterPreprocessor {
+	pub fn preprocessor(&self) -> IParameterPreprocessor {
 		return self.preprocessor;
 	}
 
 	/// Sets the preprocessor for this CommandSpec instance.
 	/// @since 4.6
-	pub fn preprocessor(&mut self, preprocessor: &crate::picocli::command_line::IParameterPreprocessor) -> crate::picocli::command_line::CommandSpec {
+	pub fn preprocessor(&mut self, preprocessor: &IParameterPreprocessor) -> CommandSpec {
 		self.preprocessor = Assert::not_null(preprocessor, "preprocessor")?;
 		return self;
 	}
@@ -7428,7 +7430,7 @@ impl CommandSpec {
 	/// version of the default transformer. To ensure your custom transformer is used, install it last, after changing case sensitivity.
 	/// @see Option#negatable()
 	/// @since 4.0
-	pub fn negatable_option_transformer(&mut self, new_value: &crate::picocli::command_line::INegatableOptionTransformer) -> crate::picocli::command_line::CommandSpec {
+	pub fn negatable_option_transformer(&mut self, new_value: &INegatableOptionTransformer) -> CommandSpec {
 		let tracer: Tracer = CommandLine::tracer();
 		tracer.debug("Replacing negatableOptionTransformer %s with %s", self.negatable_option_transformer, new_value);
 		self.negatable_option_transformer = new_value;
@@ -7439,7 +7441,7 @@ impl CommandSpec {
 	/// Sets whether the standard help options should be mixed in with this command.
 	/// @return this CommandSpec for method chaining
 	/// @see Command#mixinStandardHelpOptions()
-	pub fn mixin_standard_help_options(&mut self, new_value: bool) -> crate::picocli::command_line::CommandSpec {
+	pub fn mixin_standard_help_options(&mut self, new_value: bool) -> CommandSpec {
 		if new_value {
 			let mixin: CommandSpec = CommandSpec::for_annotated_object(AutoHelpMixin::new(), DefaultFactory::new());
 			let mut overlap: bool = false;
@@ -7482,7 +7484,7 @@ impl CommandSpec {
 	/// occur multiple times and may be followed by sibling commands instead of just child commands.
 	/// @see Command#subcommandsRepeatable()
 	/// @since 4.2
-	pub fn subcommands_repeatable(&mut self, subcommands_repeatable: bool) -> crate::picocli::command_line::CommandSpec {
+	pub fn subcommands_repeatable(&mut self, subcommands_repeatable: bool) -> CommandSpec {
 		self.subcommandsRepeatable = subcommands_repeatable;
 		return self;
 	}
@@ -7490,7 +7492,7 @@ impl CommandSpec {
 	/// Sets the string representation of this command, used in error messages and trace messages.
 	/// @param newValue the string representation
 	/// @return this CommandSpec for method chaining
-	pub fn with_to_string(&mut self, new_value: &java::lang::String) -> crate::picocli::command_line::CommandSpec {
+	pub fn with_to_string(&mut self, new_value: &String) -> CommandSpec {
 		self.toString = new_value;
 		return self;
 	}
@@ -7501,7 +7503,7 @@ impl CommandSpec {
 	/// @param cmd the {@code @Command} annotation to get attribute values from
 	/// @param factory factory used to instantiate classes
 	/// @since 3.7
-	pub fn update_command_attributes(&self, cmd: &crate::picocli::command_line::Command, factory: &crate::picocli::command_line::IFactory) {
+	pub fn update_command_attributes(&self, cmd: &Command, factory: &IFactory) {
 		self.parser().update_separator(&self.interpolator.interpolate(&cmd.separator()));
 		self.update_exit_code_on_success(&cmd.exit_code_on_success());
 		self.update_exit_code_on_usage_help(&cmd.exit_code_on_usage_help());
@@ -7524,192 +7526,192 @@ impl CommandSpec {
 		}
 	}
 
-	fn init_aliases(&self, aliases: &[java::lang::String]) {
+	fn init_aliases(&self, aliases: &[String]) {
 		if aliases != null {
 			self.aliases.addAll(&Arrays::asList(aliases));
 		}
 	}
 
-	fn init_name(&mut self, value: &java::lang::String) {
-		if crate::picocli::command_line::Model::initializable(self.name, value, crate::picocli::command_line::CommandSpec::DEFAULT_COMMAND_NAME) {
+	fn init_name(&mut self, value: &String) {
+		if Model::initializable(self.name, value, crate::picocli::command_line::CommandSpec::DEFAULT_COMMAND_NAME) {
 			self.name = value;
 		}
 	}
 
 	fn init_help_command(&mut self, value: bool) {
-		if crate::picocli::command_line::Model::initializable(self.is_help_command, value, crate::picocli::command_line::CommandSpec::DEFAULT_IS_HELP_COMMAND) {
+		if Model::initializable(self.is_help_command, value, crate::picocli::command_line::CommandSpec::DEFAULT_IS_HELP_COMMAND) {
 			self.is_help_command = value;
 		}
 	}
 
-	fn init_version(&mut self, value: &[java::lang::String]) {
-		if crate::picocli::command_line::Model::initializable(self.version, value, crate::picocli::command_line::DEFAULT_MULTI_LINE) {
+	fn init_version(&mut self, value: &[String]) {
+		if Model::initializable(self.version, value, crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.version = value.clone();
 		}
 	}
 
-	fn init_version_provider(&mut self, value: &crate::picocli::command_line::IVersionProvider) {
+	fn init_version_provider(&mut self, value: &IVersionProvider) {
 		if self.version_provider == null {
 			self.version_provider = value;
 		}
 	}
 
-	fn init_default_value_provider(&mut self, value: &crate::picocli::command_line::IDefaultValueProvider) {
+	fn init_default_value_provider(&mut self, value: &IDefaultValueProvider) {
 		if self.default_value_provider == null {
 			self.default_value_provider = value;
 		}
 	}
 
-	fn init_default_value_provider(&mut self, value: &java::lang::Class, factory: &crate::picocli::command_line::IFactory) /* thrown(picocli.CommandLine.InitializationException) */ {
-		if crate::picocli::command_line::Model::initializable(self.default_value_provider, value, java::lang::class_of::<NoDefaultProvider>()) {
+	fn init_default_value_provider(&mut self, value: &Class, factory: &IFactory) /* thrown(picocli.CommandLine.InitializationException) */ {
+		if Model::initializable(self.default_value_provider, value, java::lang::class_of::<NoDefaultProvider>()) {
 			self.default_value_provider = (DefaultFactory::create_default_value_provider(factory, value)?);
 		}
 	}
 
 	fn init_subcommands_repeatable(&mut self, value: bool) {
-		if crate::picocli::command_line::Model::initializable(self.subcommands_repeatable, value, crate::picocli::command_line::CommandSpec::DEFAULT_SUBCOMMANDS_REPEATABLE) {
+		if Model::initializable(self.subcommands_repeatable, value, crate::picocli::command_line::CommandSpec::DEFAULT_SUBCOMMANDS_REPEATABLE) {
 			self.subcommands_repeatable = value;
 		}
 	}
 
 	fn init_exit_code_on_success(&mut self, exit_code: i32) {
-		if crate::picocli::command_line::Model::initializable(self.exit_code_on_success, exit_code, crate::picocli::command_line::ExitCode::OK) {
+		if Model::initializable(self.exit_code_on_success, exit_code, crate::picocli::command_line::ExitCode::OK) {
 			self.exit_code_on_success = exit_code;
 		}
 	}
 
 	fn init_exit_code_on_usage_help(&mut self, exit_code: i32) {
-		if crate::picocli::command_line::Model::initializable(self.exit_code_on_usage_help, exit_code, crate::picocli::command_line::ExitCode::OK) {
+		if Model::initializable(self.exit_code_on_usage_help, exit_code, crate::picocli::command_line::ExitCode::OK) {
 			self.exit_code_on_usage_help = exit_code;
 		}
 	}
 
 	fn init_exit_code_on_version_help(&mut self, exit_code: i32) {
-		if crate::picocli::command_line::Model::initializable(self.exit_code_on_version_help, exit_code, crate::picocli::command_line::ExitCode::OK) {
+		if Model::initializable(self.exit_code_on_version_help, exit_code, crate::picocli::command_line::ExitCode::OK) {
 			self.exit_code_on_version_help = exit_code;
 		}
 	}
 
 	fn init_exit_code_on_invalid_input(&mut self, exit_code: i32) {
-		if crate::picocli::command_line::Model::initializable(self.exit_code_on_invalid_input, exit_code, crate::picocli::command_line::ExitCode::USAGE) {
+		if Model::initializable(self.exit_code_on_invalid_input, exit_code, crate::picocli::command_line::ExitCode::USAGE) {
 			self.exit_code_on_invalid_input = exit_code;
 		}
 	}
 
 	fn init_exit_code_on_execution_exception(&mut self, exit_code: i32) {
-		if crate::picocli::command_line::Model::initializable(self.exit_code_on_execution_exception, exit_code, crate::picocli::command_line::ExitCode::SOFTWARE) {
+		if Model::initializable(self.exit_code_on_execution_exception, exit_code, crate::picocli::command_line::ExitCode::SOFTWARE) {
 			self.exit_code_on_execution_exception = exit_code;
 		}
 	}
 
-	fn update_name(&mut self, value: &java::lang::String) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, crate::picocli::command_line::CommandSpec::DEFAULT_COMMAND_NAME)? {
+	fn update_name(&mut self, value: &String) /* thrown(java.lang.NullPointerException) */ {
+		if Model::is_non_default(value, crate::picocli::command_line::CommandSpec::DEFAULT_COMMAND_NAME)? {
 			self.name = value;
 		}
 	}
 
-	fn init_model_transformer(&mut self, value: &crate::picocli::command_line::IModelTransformer) {
+	fn init_model_transformer(&mut self, value: &IModelTransformer) {
 		if self.model_transformer == null {
 			self.model_transformer = value;
 		}
 	}
 
-	fn update_model_transformer(&mut self, value: &java::lang::Class, factory: &crate::picocli::command_line::IFactory) /* thrown(java.lang.Exception | java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, java::lang::class_of::<NoOpModelTransformer>())? {
+	fn update_model_transformer(&mut self, value: &Class, factory: &IFactory) /* thrown(java.lang.Exception | java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ {
+		if Model::is_non_default(value, java::lang::class_of::<NoOpModelTransformer>())? {
 			self.modelTransformer = DefaultFactory::create(factory, value)?;
 		}
 	}
 
-	fn init_preprocessor(&mut self, value: &crate::picocli::command_line::IParameterPreprocessor) /* thrown(java.lang.NullPointerException) */ {
+	fn init_preprocessor(&mut self, value: &IParameterPreprocessor) /* thrown(java.lang.NullPointerException) */ {
 		if java::lang::instance_of::<NoOpParameterPreprocessor>(self.preprocessor) {
 			self.preprocessor = Assert::not_null(value, "preprocessor")?;
 		}
 	}
 
-	fn update_preprocessor(&mut self, value: &java::lang::Class, factory: &crate::picocli::command_line::IFactory) /* thrown(java.lang.Exception | java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, java::lang::class_of::<NoOpParameterPreprocessor>())? {
+	fn update_preprocessor(&mut self, value: &Class, factory: &IFactory) /* thrown(java.lang.Exception | java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ {
+		if Model::is_non_default(value, java::lang::class_of::<NoOpParameterPreprocessor>())? {
 			self.preprocessor = DefaultFactory::create(factory, value)?;
 		}
 	}
 
 	fn update_help_command(&mut self, value: bool) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, crate::picocli::command_line::CommandSpec::DEFAULT_IS_HELP_COMMAND)? {
+		if Model::is_non_default(value, crate::picocli::command_line::CommandSpec::DEFAULT_IS_HELP_COMMAND)? {
 			self.is_help_command = value;
 		}
 	}
 
 	fn update_subcommands_repeatable(&mut self, value: bool) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, crate::picocli::command_line::CommandSpec::DEFAULT_SUBCOMMANDS_REPEATABLE)? {
+		if Model::is_non_default(value, crate::picocli::command_line::CommandSpec::DEFAULT_SUBCOMMANDS_REPEATABLE)? {
 			self.subcommands_repeatable = value;
 		}
 	}
 
 	fn update_add_method_subcommands(&mut self, value: bool) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, crate::picocli::command_line::CommandSpec::DEFAULT_IS_ADD_METHOD_SUBCOMMANDS)? {
+		if Model::is_non_default(value, crate::picocli::command_line::CommandSpec::DEFAULT_IS_ADD_METHOD_SUBCOMMANDS)? {
 			self.is_add_method_subcommands = value;
 		}
 	}
 
-	fn update_version(&mut self, value: &[java::lang::String]) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, crate::picocli::command_line::DEFAULT_MULTI_LINE)? {
+	fn update_version(&mut self, value: &[String]) /* thrown(java.lang.NullPointerException) */ {
+		if Model::is_non_default(value, crate::picocli::command_line::DEFAULT_MULTI_LINE)? {
 			self.version = value.clone();
 		}
 	}
 
-	fn update_version_provider(&mut self, value: &java::lang::Class, factory: &crate::picocli::command_line::IFactory) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, java::lang::class_of::<NoVersionProvider>())? {
+	fn update_version_provider(&mut self, value: &Class, factory: &IFactory) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ {
+		if Model::is_non_default(value, java::lang::class_of::<NoVersionProvider>())? {
 			self.version_provider = (DefaultFactory::create_version_provider(factory, value)?);
 		}
 	}
 
 	fn update_exit_code_on_success(&mut self, exit_code: i32) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(exit_code, crate::picocli::command_line::ExitCode::OK)? {
+		if Model::is_non_default(exit_code, crate::picocli::command_line::ExitCode::OK)? {
 			self.exit_code_on_success = exit_code;
 		}
 	}
 
 	fn update_exit_code_on_usage_help(&mut self, exit_code: i32) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(exit_code, crate::picocli::command_line::ExitCode::OK)? {
+		if Model::is_non_default(exit_code, crate::picocli::command_line::ExitCode::OK)? {
 			self.exit_code_on_usage_help = exit_code;
 		}
 	}
 
 	fn update_exit_code_on_version_help(&mut self, exit_code: i32) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(exit_code, crate::picocli::command_line::ExitCode::OK)? {
+		if Model::is_non_default(exit_code, crate::picocli::command_line::ExitCode::OK)? {
 			self.exit_code_on_version_help = exit_code;
 		}
 	}
 
 	fn update_exit_code_on_invalid_input(&mut self, exit_code: i32) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(exit_code, crate::picocli::command_line::ExitCode::USAGE)? {
+		if Model::is_non_default(exit_code, crate::picocli::command_line::ExitCode::USAGE)? {
 			self.exit_code_on_invalid_input = exit_code;
 		}
 	}
 
 	fn update_exit_code_on_execution_exception(&mut self, exit_code: i32) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(exit_code, crate::picocli::command_line::ExitCode::SOFTWARE)? {
+		if Model::is_non_default(exit_code, crate::picocli::command_line::ExitCode::SOFTWARE)? {
 			self.exit_code_on_execution_exception = exit_code;
 		}
 	}
 
-	fn update_scope_type(&mut self, scope_type: &crate::picocli::command_line::ScopeType) /* thrown(java.lang.IllegalStateException) */ {
+	fn update_scope_type(&mut self, scope_type: &ScopeType) /* thrown(java.lang.IllegalStateException) */ {
 		if self.scopeType == null {
 			self.scope_type(scope_type)?;
 		}
 	}
 
 	/// Returns the option with the specified short name, or {@code null} if no option with that name is defined for this command.
-	pub fn find_option(&self, short_name: u16) -> crate::picocli::command_line::OptionSpec {
-		return crate::picocli::command_line::CommandSpec::find_option(short_name, &self.options());
+	pub fn find_option(&self, short_name: u16) -> OptionSpec {
+		return CommandSpec::find_option(short_name, &self.options());
 	}
 
 	/// Returns the option with the specified name, or {@code null} if no option with that name is defined for this command.
 	/// @param name used to search the options. May include option name prefix characters or not.
-	pub fn find_option(&self, name: &java::lang::String) -> crate::picocli::command_line::OptionSpec {
-		return crate::picocli::command_line::CommandSpec::find_option(name, &self.options());
+	pub fn find_option(&self, name: &String) -> OptionSpec {
+		return CommandSpec::find_option(name, &self.options());
 	}
 
-	fn find_option(short_name: u16, options: &java::lang::Iterable) -> crate::picocli::command_line::OptionSpec {
+	fn find_option(short_name: u16, options: &Iterable) -> OptionSpec {
 		for option in options {
 			for name in option.names() {
 				if name.length() == 2 && name.charAt(0) == '-' && name.charAt(1) == short_name {
@@ -7723,10 +7725,10 @@ impl CommandSpec {
 		unimplemented!();
 	}
 
-	fn find_option(name: &java::lang::String, options: &java::util::List) -> crate::picocli::command_line::OptionSpec {
+	fn find_option(name: &String, options: &List) -> OptionSpec {
 		for option in options {
 			for prefixed in option.names() {
-				if prefixed.equals(name) || crate::picocli::command_line::CommandSpec::strip_prefix(prefixed).equals(name) {
+				if prefixed.equals(name) || CommandSpec::strip_prefix(prefixed).equals(name) {
 					return option;
 				}
 			}
@@ -7734,7 +7736,7 @@ impl CommandSpec {
 		unimplemented!();
 	}
 
-	fn strip_prefix(prefixed: &java::lang::String) -> java::lang::String {
+	fn strip_prefix(prefixed: &String) -> String {
 		for i in 0..prefixed.length() {
 			if Character::isJavaIdentifierPart(&prefixed.charAt(i)) {
 				return prefixed.substring(i);
@@ -7743,11 +7745,11 @@ impl CommandSpec {
 		return prefixed;
 	}
 
-	fn find_visible_option_names_with_prefix(&self, prefix: &java::lang::String) -> java::util::List {
+	fn find_visible_option_names_with_prefix(&self, prefix: &String) -> List {
 		let result: List = ArrayList::new();
 		for option in self.options() {
 			for name in option.names() {
-				if !option.hidden() && crate::picocli::command_line::CommandSpec::strip_prefix(name).startsWith(prefix) {
+				if !option.hidden() && CommandSpec::strip_prefix(name).startsWith(prefix) {
 					result.add(name);
 				}
 			}
@@ -7755,11 +7757,11 @@ impl CommandSpec {
 		return result;
 	}
 
-	fn resembles_option(&self, arg: &java::lang::String) -> bool {
+	fn resembles_option(&self, arg: &String) -> bool {
 		if arg == null {
 			return false;
 		}
-		let tracer: Tracer = crate::picocli::command_line::CommandLine::tracer();
+		let tracer: Tracer = CommandLine::tracer();
 		if arg.length() == 1 {
 			if tracer != null && tracer.is_debug() {
 				tracer.debug("Single-character arguments that don't match known options are considered positional parameters: %s", arg);
@@ -7873,79 +7875,79 @@ impl CommandSpec {
 /// }</pre>
 /// @since 3.0
 pub struct UsageMessageSpec {
-	help_factory: crate::picocli::command_line::IHelpFactory,
-	section_keys: java::util::List = Collections::unmodifiableList(&Arrays::asList(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_HEADER_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_HEADER, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_SYNOPSIS_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_SYNOPSIS, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_DESCRIPTION_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_DESCRIPTION, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_PARAMETER_LIST_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_AT_FILE_PARAMETER, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_PARAMETER_LIST, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_OPTION_LIST_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_OPTION_LIST, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_END_OF_OPTIONS, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_COMMAND_LIST_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_COMMAND_LIST, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_EXIT_CODE_LIST_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_EXIT_CODE_LIST, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_FOOTER_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_FOOTER)),
-	help_section_renderer_map: java::util::Map = self.create_help_section_renderer_map(),
-	description: &[java::lang::String],
-	custom_synopsis: &[java::lang::String],
-	header: &[java::lang::String],
-	footer: &[java::lang::String],
-	abbreviate_synopsis: java::lang::Boolean,
-	sort_options: java::lang::Boolean,
-	sort_synopsis: java::lang::Boolean,
-	show_default_values: java::lang::Boolean,
-	show_at_file_in_usage_help: java::lang::Boolean,
-	show_end_of_options_delimiter_in_usage_help: java::lang::Boolean,
-	hidden: java::lang::Boolean,
-	auto_width: java::lang::Boolean,
-	required_option_marker: java::lang::Character,
-	header_heading: java::lang::String,
-	synopsis_heading: java::lang::String,
-	synopsis_subcommand_label: java::lang::String,
-	synopsis_auto_indent_threshold: java::lang::Double,
-	synopsis_indent: java::lang::Integer,
-	description_heading: java::lang::String,
-	parameter_list_heading: java::lang::String,
-	option_list_heading: java::lang::String,
-	command_list_heading: java::lang::String,
-	footer_heading: java::lang::String,
-	exit_code_list_heading: java::lang::String,
-	exit_code_list_strings: &[java::lang::String],
-	exit_code_list: java::util::Map,
-	width: java::lang::Integer,
-	long_options_max_width: java::lang::Integer,
-	cached_terminal_width: java::lang::Integer,
-	interpolator: crate::picocli::command_line::Interpolator,
-	messages: crate::picocli::command_line::Messages,
-	adjust_line_breaks_for_wide_c_j_k_characters: java::lang::Boolean,
+	help_factory: IHelpFactory,
+	section_keys: List = Collections::unmodifiableList(&Arrays::asList(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_HEADER_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_HEADER, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_SYNOPSIS_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_SYNOPSIS, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_DESCRIPTION_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_DESCRIPTION, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_PARAMETER_LIST_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_AT_FILE_PARAMETER, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_PARAMETER_LIST, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_OPTION_LIST_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_OPTION_LIST, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_END_OF_OPTIONS, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_COMMAND_LIST_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_COMMAND_LIST, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_EXIT_CODE_LIST_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_EXIT_CODE_LIST, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_FOOTER_HEADING, crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_FOOTER)),
+	help_section_renderer_map: Map = self.create_help_section_renderer_map(),
+	description: &[String],
+	custom_synopsis: &[String],
+	header: &[String],
+	footer: &[String],
+	abbreviate_synopsis: Boolean,
+	sort_options: Boolean,
+	sort_synopsis: Boolean,
+	show_default_values: Boolean,
+	show_at_file_in_usage_help: Boolean,
+	show_end_of_options_delimiter_in_usage_help: Boolean,
+	hidden: Boolean,
+	auto_width: Boolean,
+	required_option_marker: Character,
+	header_heading: String,
+	synopsis_heading: String,
+	synopsis_subcommand_label: String,
+	synopsis_auto_indent_threshold: Double,
+	synopsis_indent: Integer,
+	description_heading: String,
+	parameter_list_heading: String,
+	option_list_heading: String,
+	command_list_heading: String,
+	footer_heading: String,
+	exit_code_list_heading: String,
+	exit_code_list_strings: &[String],
+	exit_code_list: Map,
+	width: Integer,
+	long_options_max_width: Integer,
+	cached_terminal_width: Integer,
+	interpolator: Interpolator,
+	messages: Messages,
+	adjust_line_breaks_for_wide_c_j_k_characters: Boolean,
 }
 
 impl UsageMessageSpec {
-	pub const SECTION_KEY_HEADER_HEADING: java::lang::String = "headerHeading";
+	pub const SECTION_KEY_HEADER_HEADING: String = "headerHeading";
 
-	pub const SECTION_KEY_HEADER: java::lang::String = "header";
+	pub const SECTION_KEY_HEADER: String = "header";
 
-	pub const SECTION_KEY_SYNOPSIS_HEADING: java::lang::String = "synopsisHeading";
+	pub const SECTION_KEY_SYNOPSIS_HEADING: String = "synopsisHeading";
 
-	pub const SECTION_KEY_SYNOPSIS: java::lang::String = "synopsis";
+	pub const SECTION_KEY_SYNOPSIS: String = "synopsis";
 
-	pub const SECTION_KEY_DESCRIPTION_HEADING: java::lang::String = "descriptionHeading";
+	pub const SECTION_KEY_DESCRIPTION_HEADING: String = "descriptionHeading";
 
-	pub const SECTION_KEY_DESCRIPTION: java::lang::String = "description";
+	pub const SECTION_KEY_DESCRIPTION: String = "description";
 
-	pub const SECTION_KEY_PARAMETER_LIST_HEADING: java::lang::String = "parameterListHeading";
+	pub const SECTION_KEY_PARAMETER_LIST_HEADING: String = "parameterListHeading";
 
-	pub const SECTION_KEY_AT_FILE_PARAMETER: java::lang::String = "atFileParameterList";
+	pub const SECTION_KEY_AT_FILE_PARAMETER: String = "atFileParameterList";
 
-	pub const SECTION_KEY_PARAMETER_LIST: java::lang::String = "parameterList";
+	pub const SECTION_KEY_PARAMETER_LIST: String = "parameterList";
 
-	pub const SECTION_KEY_OPTION_LIST_HEADING: java::lang::String = "optionListHeading";
+	pub const SECTION_KEY_OPTION_LIST_HEADING: String = "optionListHeading";
 
-	pub const SECTION_KEY_OPTION_LIST: java::lang::String = "optionList";
+	pub const SECTION_KEY_OPTION_LIST: String = "optionList";
 
-	pub const SECTION_KEY_END_OF_OPTIONS: java::lang::String = "endOfOptionsList";
+	pub const SECTION_KEY_END_OF_OPTIONS: String = "endOfOptionsList";
 
-	pub const SECTION_KEY_COMMAND_LIST_HEADING: java::lang::String = "commandListHeading";
+	pub const SECTION_KEY_COMMAND_LIST_HEADING: String = "commandListHeading";
 
-	pub const SECTION_KEY_COMMAND_LIST: java::lang::String = "commandList";
+	pub const SECTION_KEY_COMMAND_LIST: String = "commandList";
 
-	pub const SECTION_KEY_EXIT_CODE_LIST_HEADING: java::lang::String = "exitCodeListHeading";
+	pub const SECTION_KEY_EXIT_CODE_LIST_HEADING: String = "exitCodeListHeading";
 
-	pub const SECTION_KEY_EXIT_CODE_LIST: java::lang::String = "exitCodeList";
+	pub const SECTION_KEY_EXIT_CODE_LIST: String = "exitCodeList";
 
-	pub const SECTION_KEY_FOOTER_HEADING: java::lang::String = "footerHeading";
+	pub const SECTION_KEY_FOOTER_HEADING: String = "footerHeading";
 
-	pub const SECTION_KEY_FOOTER: java::lang::String = "footer";
+	pub const SECTION_KEY_FOOTER: String = "footer";
 
 	pub const DEFAULT_USAGE_WIDTH: i32 = 80;
 
@@ -7959,21 +7961,21 @@ impl UsageMessageSpec {
 
 	const MAX_SYNOPSIS_AUTO_INDENT_THRESHOLD: f64 = 0.9;
 
-	const DEFAULT_SYNOPSIS_HEADING: java::lang::String = "Usage: ";
+	const DEFAULT_SYNOPSIS_HEADING: String = "Usage: ";
 
-	const DEFAULT_SYNOPSIS_SUBCOMMANDS: java::lang::String = "[COMMAND]";
+	const DEFAULT_SYNOPSIS_SUBCOMMANDS: String = "[COMMAND]";
 
-	const DEFAULT_COMMAND_LIST_HEADING: java::lang::String = "Commands:%n";
+	const DEFAULT_COMMAND_LIST_HEADING: String = "Commands:%n";
 
 	const DEFAULT_REQUIRED_OPTION_MARKER: u16 = ' ';
 
-	const DEFAULT_SINGLE_VALUE: java::lang::String = "";
+	const DEFAULT_SINGLE_VALUE: String = "";
 
-	pub fn new() -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn new() -> UsageMessageSpec {
 		UsageMessageSpec::new(null)
 	}
 
-	fn new(interpolator: &crate::picocli::command_line::Interpolator) -> crate::picocli::command_line::UsageMessageSpec {
+	fn new(interpolator: &Interpolator) -> UsageMessageSpec {
 		let mut self_ = UsageMessageSpec {
 			help_factory: null,
 			description: null,
@@ -8019,7 +8021,7 @@ impl UsageMessageSpec {
 	/// @param newValue the new maximum usage help message width. Must be 55 or greater.
 	/// @return this {@code UsageMessageSpec} for method chaining
 	/// @throws IllegalArgumentException if the specified width is less than 55
-	pub fn width(&mut self, new_value: i32) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn width(&mut self, new_value: i32) -> UsageMessageSpec {
 		if new_value < crate::picocli::command_line::UsageMessageSpec::MINIMUM_USAGE_WIDTH {
 			return Err(InitializationException::new("Invalid usage message width " + new_value + ". Minimum value is " + crate::picocli::command_line::UsageMessageSpec::MINIMUM_USAGE_WIDTH));
 		}
@@ -8032,7 +8034,7 @@ impl UsageMessageSpec {
 	/// @param newValue the new maximum usage help long options column max width. Must be 20 or greater, otherwise the new value will be ignored.
 	/// @return this {@code UsageMessageSpec} for method chaining
 	/// @since 4.2
-	pub fn long_options_max_width(&mut self, new_value: i32) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn long_options_max_width(&mut self, new_value: i32) -> UsageMessageSpec {
 		if new_value < crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH {
 			CommandLine::tracer().info("Invalid usage long options max width %d. Minimum value is %d", new_value, crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH);
 		} else if new_value > self.width() - crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH {
@@ -8046,7 +8048,7 @@ impl UsageMessageSpec {
 	fn get_sys_property_width_or_default(&mut self, default_width: i32, detect_terminal_size: bool) -> i32 {
 		if detect_terminal_size {
 			if self.cached_terminal_width == null {
-				self.cached_terminal_width = crate::picocli::command_line::UsageMessageSpec::get_terminal_width();
+				self.cached_terminal_width = UsageMessageSpec::get_terminal_width();
 			}
 			return if self.cached_terminal_width < 0 { default_width } else { Math::max(self.cached_terminal_width, crate::picocli::command_line::UsageMessageSpec::MINIMUM_USAGE_WIDTH) };
 		}
@@ -8080,10 +8082,10 @@ impl UsageMessageSpec {
 	fn should_detect_terminal_size(auto_width_enabled_in_application: bool) -> bool {
 		let user_value: String = System::getProperty("picocli.usage.width");
 		let sys_prop_auto_width: bool = Arrays::asList("AUTO", "TERM", "TERMINAL").contains(&String::valueOf(user_value).toUpperCase(Locale::ENGLISH));
-		return sys_prop_auto_width || (auto_width_enabled_in_application && !crate::picocli::command_line::UsageMessageSpec::is_numeric(user_value));
+		return sys_prop_auto_width || (auto_width_enabled_in_application && !UsageMessageSpec::is_numeric(user_value));
 	}
 
-	fn is_numeric(user_value: &java::lang::String) -> bool {
+	fn is_numeric(user_value: &String) -> bool {
 		let r0 = 'try0: {
 			Integer::parseInt(user_value);
 			return true;
@@ -8103,7 +8105,7 @@ impl UsageMessageSpec {
 	}
 
 	fn get_terminal_width() -> i32 {
-		return if (Ansi::is_t_t_y() || Ansi::is_pseudo_t_t_y()) { crate::picocli::command_line::UsageMessageSpec::detect_terminal_width() } else { -1 };
+		return if (Ansi::is_t_t_y() || Ansi::is_pseudo_t_t_y()) { UsageMessageSpec::detect_terminal_width() } else { -1 };
 	}
 
 	fn detect_terminal_width() -> i32 {
@@ -8148,7 +8150,7 @@ impl UsageMessageSpec {
 			if proc != null {
 				proc.destroy();
 			}
-			crate::picocli::command_line::CommandLine::close(reader);
+			CommandLine::close(reader);
 
 		});
 		t.start();
@@ -8197,7 +8199,7 @@ impl UsageMessageSpec {
 	/// @see Command#usageHelpAutoWidth()
 	/// @since 4.0
 	pub fn auto_width(&self) -> bool {
-		return crate::picocli::command_line::UsageMessageSpec::should_detect_terminal_size(if (self.auto_width == null) { crate::picocli::command_line::DEFAULT_USAGE_AUTO_WIDTH } else { self.auto_width });
+		return UsageMessageSpec::should_detect_terminal_size(if (self.auto_width == null) { crate::picocli::command_line::DEFAULT_USAGE_AUTO_WIDTH } else { self.auto_width });
 	}
 
 	/// Sets whether picocli should attempt to detect the terminal size and adjust the usage help message width
@@ -8205,7 +8207,7 @@ impl UsageMessageSpec {
 	/// @param detectTerminalSize whether picocli should attempt to detect the terminal size
 	/// @see Command#usageHelpAutoWidth()
 	/// @since 4.0
-	pub fn auto_width(&mut self, detect_terminal_size: bool) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn auto_width(&mut self, detect_terminal_size: bool) -> UsageMessageSpec {
 		self.auto_width = detect_terminal_size;
 		return self;
 	}
@@ -8223,7 +8225,7 @@ impl UsageMessageSpec {
 	}
 
 	/// Returns the help section renderers for the predefined section keys. see: {@link #sectionKeys()}
-	fn create_help_section_renderer_map(&self) -> java::util::Map {
+	fn create_help_section_renderer_map(&self) -> Map {
 		let result: Map = HashMap::new();
 		result.put(crate::picocli::command_line::UsageMessageSpec::SECTION_KEY_HEADER_HEADING, |help| {
 			return help.header_heading();
@@ -8317,14 +8319,14 @@ impl UsageMessageSpec {
 	/// <li>{@link UsageMessageSpec#SECTION_KEY_FOOTER SECTION_KEY_FOOTER}</li>
 	/// </ol>
 	/// @since 3.9
-	pub fn section_keys(&self) -> java::util::List {
+	pub fn section_keys(&self) -> List {
 		return self.section_keys;
 	}
 
 	/// Sets the section keys in the order that the usage help message should render the sections.
 	/// @see #sectionKeys
 	/// @since 3.9
-	pub fn section_keys(&mut self, keys: &java::util::List) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn section_keys(&mut self, keys: &List) -> UsageMessageSpec {
 		self.section_keys = Collections::unmodifiableList(ArrayList::new(keys));
 		return self;
 	}
@@ -8335,7 +8337,7 @@ impl UsageMessageSpec {
 	/// Sections that are either not in this map or not in the list returned by {@link #sectionKeys() sectionKeys} are omitted.
 	/// @see #sectionKeys
 	/// @since 3.9
-	pub fn section_map(&self) -> java::util::Map {
+	pub fn section_map(&self) -> Map {
 		return self.help_section_renderer_map;
 	}
 
@@ -8345,7 +8347,7 @@ impl UsageMessageSpec {
 	/// @see #sectionKeys
 	/// @see #setHelpSectionMap(Map)
 	/// @since 3.9
-	pub fn section_map(&mut self, map: &java::util::Map) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn section_map(&mut self, map: &Map) -> UsageMessageSpec {
 		self.helpSectionRendererMap = LinkedHashMap::new(map);
 		return self;
 	}
@@ -8353,7 +8355,7 @@ impl UsageMessageSpec {
 	/// Returns the {@code IHelpFactory} that is used to construct the usage help message.
 	/// @see #setHelpFactory(IHelpFactory)
 	/// @since 3.9
-	pub fn help_factory(&mut self) -> crate::picocli::command_line::IHelpFactory {
+	pub fn help_factory(&mut self) -> IHelpFactory {
 		if self.help_factory == null {
 			self.help_factory = DefaultHelpFactory::new();
 		}
@@ -8363,37 +8365,37 @@ impl UsageMessageSpec {
 	/// Sets a new {@code IHelpFactory} to customize the usage help message.
 	/// @param helpFactory the new help factory. Must be non-{@code null}.
 	/// @return this {@code UsageMessageSpec} object, to allow method chaining
-	pub fn help_factory(&mut self, help_factory: &crate::picocli::command_line::IHelpFactory) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn help_factory(&mut self, help_factory: &IHelpFactory) -> UsageMessageSpec {
 		self.helpFactory = Assert::not_null(help_factory, "helpFactory")?;
 		return self;
 	}
 
-	fn interpolate(&self, value: &java::lang::String) -> java::lang::String {
+	fn interpolate(&self, value: &String) -> String {
 		return if self.interpolator == null { value } else { self.interpolator.interpolate(value) };
 	}
 
-	fn interpolate(&self, values: &[java::lang::String]) -> &[java::lang::String] {
+	fn interpolate(&self, values: &[String]) -> &[String] {
 		return if self.interpolator == null { values } else { self.interpolator.interpolate(values) };
 	}
 
-	fn str(&self, localized: &java::lang::String, value: &java::lang::String, default_value: &java::lang::String) -> java::lang::String {
+	fn str(&self, localized: &String, value: &String, default_value: &String) -> String {
 		return self.interpolate(if localized != null { localized } else { (if value != null { value } else { default_value }) });
 	}
 
-	fn arr(&self, localized: &[java::lang::String], value: &[java::lang::String], default_value: &[java::lang::String]) -> &[java::lang::String] {
+	fn arr(&self, localized: &[String], value: &[String], default_value: &[String]) -> &[String] {
 		return self.interpolate(if localized != null { localized } else { (if value != null { value.clone() } else { default_value }) });
 	}
 
-	fn resource_str(&mut self, key: &java::lang::String) -> java::lang::String {
+	fn resource_str(&mut self, key: &String) -> String {
 		return if self.messages == null { null } else { self.messages.get_string(key, null) };
 	}
 
-	fn resource_arr(&mut self, key: &java::lang::String) -> &[java::lang::String] {
+	fn resource_arr(&mut self, key: &String) -> &[String] {
 		return if self.messages == null { null } else { self.messages.get_string_array(key, null) };
 	}
 
 	/// Returns the optional heading preceding the header section. Initialized from {@link Command#headerHeading()}, or {@code ""} (empty string).
-	pub fn header_heading(&mut self) -> java::lang::String {
+	pub fn header_heading(&mut self) -> String {
 		return self.str(&self.resource_str("usage.headerHeading"), self.header_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE);
 	}
 
@@ -8401,18 +8403,18 @@ impl UsageMessageSpec {
 	/// displayed in the list of commands. Values are initialized from {@link Command#header()}
 	/// if the {@code Command} annotation is present, otherwise this is an empty array and the help message has no
 	/// header. Applications may programmatically set this field to create a custom help message.
-	pub fn header(&mut self) -> &[java::lang::String] {
+	pub fn header(&mut self) -> &[String] {
 		return self.arr(&self.resource_arr("usage.header"), self.header, crate::picocli::command_line::DEFAULT_MULTI_LINE);
 	}
 
 	/// Returns the optional heading preceding the synopsis. Initialized from {@link Command#synopsisHeading()}, {@code "Usage: "} by default.
-	pub fn synopsis_heading(&mut self) -> java::lang::String {
+	pub fn synopsis_heading(&mut self) -> String {
 		return self.str(&self.resource_str("usage.synopsisHeading"), self.synopsis_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_HEADING);
 	}
 
 	/// Returns the String representing the subcommands in the synopsis. Initialized from {@link Command#synopsisSubcommandLabel()}, {@code "[COMMANDS]"} by default.
 	/// @since 4.0
-	pub fn synopsis_subcommand_label(&mut self) -> java::lang::String {
+	pub fn synopsis_subcommand_label(&mut self) -> String {
 		return self.str(&self.resource_str("usage.synopsisSubcommandLabel"), self.synopsis_subcommand_label, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_SUBCOMMANDS);
 	}
 
@@ -8444,12 +8446,12 @@ impl UsageMessageSpec {
 	/// Initialized from {@link Command#customSynopsis()} if the {@code Command} annotation is present,
 	/// otherwise this is an empty array and the synopsis is generated.
 	/// Applications may programmatically set this field to create a custom help message.
-	pub fn custom_synopsis(&mut self) -> &[java::lang::String] {
+	pub fn custom_synopsis(&mut self) -> &[String] {
 		return self.arr(&self.resource_arr("usage.customSynopsis"), self.custom_synopsis, crate::picocli::command_line::DEFAULT_MULTI_LINE);
 	}
 
 	/// Returns the optional heading preceding the description section. Initialized from {@link Command#descriptionHeading()}, or null.
-	pub fn description_heading(&mut self) -> java::lang::String {
+	pub fn description_heading(&mut self) -> String {
 		return self.str(&self.resource_str("usage.descriptionHeading"), self.description_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE);
 	}
 
@@ -8457,17 +8459,17 @@ impl UsageMessageSpec {
 	/// options list. Initialized from {@link Command#description()} if the {@code Command} annotation is present,
 	/// otherwise this is an empty array and the help message has no description.
 	/// Applications may programmatically set this field to create a custom help message.
-	pub fn description(&mut self) -> &[java::lang::String] {
+	pub fn description(&mut self) -> &[String] {
 		return self.arr(&self.resource_arr("usage.description"), self.description, crate::picocli::command_line::DEFAULT_MULTI_LINE);
 	}
 
 	/// Returns the optional heading preceding the parameter list. Initialized from {@link Command#parameterListHeading()}, or null.
-	pub fn parameter_list_heading(&mut self) -> java::lang::String {
+	pub fn parameter_list_heading(&mut self) -> String {
 		return self.str(&self.resource_str("usage.parameterListHeading"), self.parameter_list_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE);
 	}
 
 	/// Returns the optional heading preceding the options list. Initialized from {@link Command#optionListHeading()}, or null.
-	pub fn option_list_heading(&mut self) -> java::lang::String {
+	pub fn option_list_heading(&mut self) -> String {
 		return self.str(&self.resource_str("usage.optionListHeading"), self.option_list_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE);
 	}
 
@@ -8514,12 +8516,12 @@ impl UsageMessageSpec {
 	}
 
 	/// Returns the optional heading preceding the subcommand list. Initialized from {@link Command#commandListHeading()}. {@code "Commands:%n"} by default.
-	pub fn command_list_heading(&mut self) -> java::lang::String {
+	pub fn command_list_heading(&mut self) -> String {
 		return self.str(&self.resource_str("usage.commandListHeading"), self.command_list_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_COMMAND_LIST_HEADING);
 	}
 
 	/// Returns the optional heading preceding the exit codes section, may contain {@code "%n"} line separators. {@code ""} (empty string) by default.
-	pub fn exit_code_list_heading(&mut self) -> java::lang::String {
+	pub fn exit_code_list_heading(&mut self) -> String {
 		return self.str(&self.resource_str("usage.exitCodeListHeading"), self.exit_code_list_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE);
 	}
 
@@ -8535,12 +8537,12 @@ impl UsageMessageSpec {
 	/// @return an unmodifiable map with values to be displayed in the exit codes section, or an empty map if no exit codes are {@linkplain #exitCodeList(Map) registered}.
 	/// @see #keyValuesMap(String...)
 	/// @since 4.0
-	pub fn exit_code_list(&mut self) -> java::util::Map {
+	pub fn exit_code_list(&mut self) -> Map {
 		let bundle_values: [String; _] = self.resource_arr("usage.exitCodeList");
 		if bundle_values == null && self.exit_code_list != null {
 			return self.exit_code_list;
 		}
-		let result: Map = crate::picocli::command_line::UsageMessageSpec::key_values_map(&self.arr(bundle_values, self.exit_code_list_strings, crate::picocli::command_line::DEFAULT_MULTI_LINE));
+		let result: Map = UsageMessageSpec::key_values_map(&self.arr(bundle_values, self.exit_code_list_strings, crate::picocli::command_line::DEFAULT_MULTI_LINE));
 		return Collections::unmodifiableMap(result);
 	}
 
@@ -8548,7 +8550,7 @@ impl UsageMessageSpec {
 	/// @param entries the strings to process; values that are not in {@code "key:value"} format are ignored
 	/// @return a {@code Map} with an entry for each line, preserving the input order
 	/// @since 4.0
-	pub fn key_values_map(entries: &[java::lang::String]) -> java::util::Map {
+	pub fn key_values_map(entries: &[String]) -> Map {
 		let result: Map = LinkedHashMap::new();
 		if entries == null {
 			return result;
@@ -8565,7 +8567,7 @@ impl UsageMessageSpec {
 	}
 
 	/// Returns the optional heading preceding the footer section. Initialized from {@link Command#footerHeading()}, or {@code ""} (empty string).
-	pub fn footer_heading(&mut self) -> java::lang::String {
+	pub fn footer_heading(&mut self) -> String {
 		return self.str(&self.resource_str("usage.footerHeading"), self.footer_heading, crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE);
 	}
 
@@ -8573,13 +8575,13 @@ impl UsageMessageSpec {
 	/// {@link Command#footer()} if the {@code Command} annotation is present, otherwise this is an empty array and
 	/// the help message has no footer.
 	/// Applications may programmatically set this field to create a custom help message.
-	pub fn footer(&mut self) -> &[java::lang::String] {
+	pub fn footer(&mut self) -> &[String] {
 		return self.arr(&self.resource_arr("usage.footer"), self.footer, crate::picocli::command_line::DEFAULT_MULTI_LINE);
 	}
 
 	/// Sets the heading preceding the header section. Initialized from {@link Command#headerHeading()}, or null.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn header_heading(&mut self, header_heading: &java::lang::String) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn header_heading(&mut self, header_heading: &String) -> UsageMessageSpec {
 		self.headerHeading = header_heading;
 		return self;
 	}
@@ -8587,14 +8589,14 @@ impl UsageMessageSpec {
 	/// Sets the optional header lines displayed at the top of the help message. For subcommands, the first header line is
 	/// displayed in the list of commands.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn header(&mut self, header: &[java::lang::String]) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn header(&mut self, header: &[String]) -> UsageMessageSpec {
 		self.header = header;
 		return self;
 	}
 
 	/// Sets the optional heading preceding the synopsis.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn synopsis_heading(&mut self, new_value: &java::lang::String) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn synopsis_heading(&mut self, new_value: &String) -> UsageMessageSpec {
 		self.synopsis_heading = new_value;
 		return self;
 	}
@@ -8602,7 +8604,7 @@ impl UsageMessageSpec {
 	/// Sets the String representing the subcommands in the synopsis.
 	/// @return this UsageMessageSpec for method chaining
 	/// @since 4.0
-	pub fn synopsis_subcommand_label(&mut self, new_value: &java::lang::String) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn synopsis_subcommand_label(&mut self, new_value: &String) -> UsageMessageSpec {
 		self.synopsis_subcommand_label = new_value;
 		return self;
 	}
@@ -8616,7 +8618,7 @@ impl UsageMessageSpec {
 	/// @return this UsageMessageSpec for method chaining
 	/// @throws IllegalArgumentException if the specified value is less than 0.0 or greater than 0.9
 	/// @since 4.0
-	pub fn synopsis_auto_indent_threshold(&mut self, new_value: f64) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn synopsis_auto_indent_threshold(&mut self, new_value: f64) -> UsageMessageSpec {
 		if new_value < 0 || new_value > crate::picocli::command_line::UsageMessageSpec::MAX_SYNOPSIS_AUTO_INDENT_THRESHOLD {
 			return Err(IllegalArgumentException::new("synopsisAutoIndentThreshold must be between 0.0 and 0.9 (inclusive), but was " + new_value));
 		}
@@ -8630,28 +8632,28 @@ impl UsageMessageSpec {
 	/// A positive value means the exact number of spaces to indent for the 2nd line and subsequent lines of the synopsis.
 	/// @return this UsageMessageSpec for method chaining
 	/// @since 4.0
-	pub fn synopsis_indent(&mut self, new_value: i32) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn synopsis_indent(&mut self, new_value: i32) -> UsageMessageSpec {
 		self.synopsis_indent = new_value;
 		return self;
 	}
 
 	/// Sets whether the synopsis line(s) should show an abbreviated synopsis without detailed option names.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn abbreviate_synopsis(&mut self, new_value: bool) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn abbreviate_synopsis(&mut self, new_value: bool) -> UsageMessageSpec {
 		self.abbreviate_synopsis = new_value;
 		return self;
 	}
 
 	/// Sets the optional custom synopsis lines to use instead of the auto-generated synopsis.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn custom_synopsis(&mut self, custom_synopsis: &[java::lang::String]) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn custom_synopsis(&mut self, custom_synopsis: &[String]) -> UsageMessageSpec {
 		self.customSynopsis = custom_synopsis;
 		return self;
 	}
 
 	/// Sets the heading preceding the description section.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn description_heading(&mut self, new_value: &java::lang::String) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn description_heading(&mut self, new_value: &String) -> UsageMessageSpec {
 		self.description_heading = new_value;
 		return self;
 	}
@@ -8659,28 +8661,28 @@ impl UsageMessageSpec {
 	/// Sets the optional text lines to use as the description of the help message, displayed between the synopsis and the
 	/// options list.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn description(&mut self, description: &[java::lang::String]) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn description(&mut self, description: &[String]) -> UsageMessageSpec {
 		self.description = description;
 		return self;
 	}
 
 	/// Sets the optional heading preceding the parameter list.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn parameter_list_heading(&mut self, new_value: &java::lang::String) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn parameter_list_heading(&mut self, new_value: &String) -> UsageMessageSpec {
 		self.parameter_list_heading = new_value;
 		return self;
 	}
 
 	/// Sets the heading preceding the options list.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn option_list_heading(&mut self, new_value: &java::lang::String) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn option_list_heading(&mut self, new_value: &String) -> UsageMessageSpec {
 		self.option_list_heading = new_value;
 		return self;
 	}
 
 	/// Sets whether the options list in the usage help message should be sorted alphabetically.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn sort_options(&mut self, new_value: bool) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn sort_options(&mut self, new_value: bool) -> UsageMessageSpec {
 		self.sort_options = new_value;
 		return self;
 	}
@@ -8688,21 +8690,21 @@ impl UsageMessageSpec {
 	/// Sets whether the options in the synopsis should be sorted alphabetically.
 	/// @return this UsageMessageSpec for method chaining
 	/// @since 4.7.7
-	pub fn sort_synopsis(&mut self, new_value: bool) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn sort_synopsis(&mut self, new_value: bool) -> UsageMessageSpec {
 		self.sort_synopsis = new_value;
 		return self;
 	}
 
 	/// Sets the character used to prefix required options in the options list.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn required_option_marker(&mut self, new_value: u16) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn required_option_marker(&mut self, new_value: u16) -> UsageMessageSpec {
 		self.required_option_marker = new_value;
 		return self;
 	}
 
 	/// Sets whether the options list in the usage help message should show default values for all non-boolean options.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn show_default_values(&mut self, new_value: bool) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn show_default_values(&mut self, new_value: bool) -> UsageMessageSpec {
 		self.show_default_values = new_value;
 		return self;
 	}
@@ -8712,7 +8714,7 @@ impl UsageMessageSpec {
 	/// @see Command#showAtFileInUsageHelp()
 	/// @return this UsageMessageSpec for method chaining
 	/// @since 4.2
-	pub fn show_at_file_in_usage_help(&mut self, new_value: bool) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn show_at_file_in_usage_help(&mut self, new_value: bool) -> UsageMessageSpec {
 		self.show_at_file_in_usage_help = new_value;
 		return self;
 	}
@@ -8721,7 +8723,7 @@ impl UsageMessageSpec {
 	/// @see Command#showEndOfOptionsDelimiterInUsageHelp()
 	/// @return this UsageMessageSpec for method chaining
 	/// @since 4.3
-	pub fn show_end_of_options_delimiter_in_usage_help(&mut self, new_value: bool) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn show_end_of_options_delimiter_in_usage_help(&mut self, new_value: bool) -> UsageMessageSpec {
 		self.show_end_of_options_delimiter_in_usage_help = new_value;
 		return self;
 	}
@@ -8730,21 +8732,21 @@ impl UsageMessageSpec {
 	/// @param value enable or disable the hidden flag
 	/// @return this UsageMessageSpec for method chaining
 	/// @see Command#hidden()
-	pub fn hidden(&mut self, value: bool) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn hidden(&mut self, value: bool) -> UsageMessageSpec {
 		self.hidden = value;
 		return self;
 	}
 
 	/// Sets the optional heading preceding the subcommand list.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn command_list_heading(&mut self, new_value: &java::lang::String) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn command_list_heading(&mut self, new_value: &String) -> UsageMessageSpec {
 		self.command_list_heading = new_value;
 		return self;
 	}
 
 	/// Sets the optional heading preceding the exit codes section, may contain {@code "%n"} line separators. {@code ""} (empty string) by default.
 	/// @since 4.0
-	pub fn exit_code_list_heading(&mut self, new_value: &java::lang::String) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn exit_code_list_heading(&mut self, new_value: &String) -> UsageMessageSpec {
 		self.exit_code_list_heading = new_value;
 		return self;
 	}
@@ -8760,21 +8762,21 @@ impl UsageMessageSpec {
 	/// @param newValue a map with values to be displayed in the exit codes section
 	/// @see #keyValuesMap(String...)
 	/// @since 4.0
-	pub fn exit_code_list(&mut self, new_value: &java::util::Map) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn exit_code_list(&mut self, new_value: &Map) -> UsageMessageSpec {
 		self.exit_code_list = if new_value == null { null } else { Collections::unmodifiableMap(LinkedHashMap::new(new_value)) };
 		return self;
 	}
 
 	/// Sets the optional heading preceding the footer section.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn footer_heading(&mut self, new_value: &java::lang::String) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn footer_heading(&mut self, new_value: &String) -> UsageMessageSpec {
 		self.footer_heading = new_value;
 		return self;
 	}
 
 	/// Sets the optional footer text lines displayed at the bottom of the help message.
 	/// @return this UsageMessageSpec for method chaining
-	pub fn footer(&mut self, footer: &[java::lang::String]) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn footer(&mut self, footer: &[String]) -> UsageMessageSpec {
 		self.footer = footer;
 		return self;
 	}
@@ -8782,14 +8784,14 @@ impl UsageMessageSpec {
 	/// Returns the Messages for this usage help message specification, or {@code null}.
 	/// @return the Messages object that encapsulates this {@linkplain CommandSpec#resourceBundle() command's resource bundle}
 	/// @since 3.6
-	pub fn messages(&self) -> crate::picocli::command_line::Messages {
+	pub fn messages(&self) -> Messages {
 		return self.messages;
 	}
 
 	/// Sets the Messages for this usageMessage specification, and returns this UsageMessageSpec.
 	/// @param msgs the new Messages value that encapsulates this {@linkplain CommandSpec#resourceBundle() command's resource bundle}, may be {@code null}
 	/// @since 3.6
-	pub fn messages(&mut self, msgs: &crate::picocli::command_line::Messages) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn messages(&mut self, msgs: &Messages) -> UsageMessageSpec {
 		self.messages = msgs;
 		return self;
 	}
@@ -8804,12 +8806,12 @@ impl UsageMessageSpec {
 	/// Sets whether line breaks should take wide Chinese, Japanese and Korean characters into account, and returns this UsageMessageSpec.
 	/// @param adjustForWideChars if true, wide Chinese, Japanese and Korean characters are counted as double the size of other characters for line-breaking purposes
 	/// @since 4.0
-	pub fn adjust_line_breaks_for_wide_c_j_k_characters(&mut self, adjust_for_wide_chars: bool) -> crate::picocli::command_line::UsageMessageSpec {
+	pub fn adjust_line_breaks_for_wide_c_j_k_characters(&mut self, adjust_for_wide_chars: bool) -> UsageMessageSpec {
 		self.adjust_line_breaks_for_wide_c_j_k_characters = adjust_for_wide_chars;
 		return self;
 	}
 
-	fn update_from_command(&mut self, cmd: &crate::picocli::command_line::Command, command_spec: &crate::picocli::command_line::CommandSpec, load_resource_bundle: bool) {
+	fn update_from_command(&mut self, cmd: &Command, command_spec: &CommandSpec, load_resource_bundle: bool) {
 		if !self.empty(&cmd.resource_bundle()) {
 			// else preserve superclass bundle
 			if load_resource_bundle {
@@ -8909,91 +8911,91 @@ impl UsageMessageSpec {
 		}
 	}
 
-	fn init_from_mixin(&mut self, mixin: &crate::picocli::command_line::UsageMessageSpec, command_spec: &crate::picocli::command_line::CommandSpec) {
-		if crate::picocli::command_line::Model::initializable(self.abbreviate_synopsis, &mixin.abbreviate_synopsis(), crate::picocli::command_line::DEFAULT_ABBREVIATE_SYNOPSIS) {
+	fn init_from_mixin(&mut self, mixin: &UsageMessageSpec, command_spec: &CommandSpec) {
+		if Model::initializable(self.abbreviate_synopsis, &mixin.abbreviate_synopsis(), crate::picocli::command_line::DEFAULT_ABBREVIATE_SYNOPSIS) {
 			self.abbreviate_synopsis = mixin.abbreviate_synopsis();
 		}
-		if crate::picocli::command_line::Model::initializable(self.adjust_line_breaks_for_wide_c_j_k_characters, &mixin.adjust_line_breaks_for_wide_c_j_k_characters(), crate::picocli::command_line::DEFAULT_ADJUST_CJK) {
+		if Model::initializable(self.adjust_line_breaks_for_wide_c_j_k_characters, &mixin.adjust_line_breaks_for_wide_c_j_k_characters(), crate::picocli::command_line::DEFAULT_ADJUST_CJK) {
 			self.adjust_line_breaks_for_wide_c_j_k_characters = mixin.adjust_line_breaks_for_wide_c_j_k_characters();
 		}
-		if crate::picocli::command_line::Model::initializable(self.auto_width, &mixin.auto_width(), crate::picocli::command_line::DEFAULT_USAGE_AUTO_WIDTH) {
+		if Model::initializable(self.auto_width, &mixin.auto_width(), crate::picocli::command_line::DEFAULT_USAGE_AUTO_WIDTH) {
 			self.auto_width = mixin.auto_width();
 		}
-		if crate::picocli::command_line::Model::initializable(self.command_list_heading, &mixin.command_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_COMMAND_LIST_HEADING) {
+		if Model::initializable(self.command_list_heading, &mixin.command_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_COMMAND_LIST_HEADING) {
 			self.command_list_heading = mixin.command_list_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.custom_synopsis, &mixin.custom_synopsis(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
+		if Model::initializable(self.custom_synopsis, &mixin.custom_synopsis(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.custom_synopsis = mixin.custom_synopsis().clone();
 		}
-		if crate::picocli::command_line::Model::initializable(self.description, &mixin.description(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
+		if Model::initializable(self.description, &mixin.description(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.description = mixin.description().clone();
 		}
-		if crate::picocli::command_line::Model::initializable(self.description_heading, &mixin.description_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
+		if Model::initializable(self.description_heading, &mixin.description_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.description_heading = mixin.description_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.exit_code_list, &mixin.exit_code_list(), &Collections::emptyMap()) && self.exit_code_list_strings == null {
+		if Model::initializable(self.exit_code_list, &mixin.exit_code_list(), &Collections::emptyMap()) && self.exit_code_list_strings == null {
 			self.exit_code_list = Collections::unmodifiableMap(LinkedHashMap::new(&mixin.exit_code_list()));
 		}
-		if crate::picocli::command_line::Model::initializable(self.exit_code_list_heading, &mixin.exit_code_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
+		if Model::initializable(self.exit_code_list_heading, &mixin.exit_code_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.exit_code_list_heading = mixin.exit_code_list_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.footer, &mixin.footer(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
+		if Model::initializable(self.footer, &mixin.footer(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.footer = mixin.footer().clone();
 		}
-		if crate::picocli::command_line::Model::initializable(self.footer_heading, &mixin.footer_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
+		if Model::initializable(self.footer_heading, &mixin.footer_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.footer_heading = mixin.footer_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.header, &mixin.header(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
+		if Model::initializable(self.header, &mixin.header(), crate::picocli::command_line::DEFAULT_MULTI_LINE) {
 			self.header = mixin.header().clone();
 		}
-		if crate::picocli::command_line::Model::initializable(self.header_heading, &mixin.header_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
+		if Model::initializable(self.header_heading, &mixin.header_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.header_heading = mixin.header_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.hidden, &mixin.hidden(), crate::picocli::command_line::DEFAULT_HIDDEN) {
+		if Model::initializable(self.hidden, &mixin.hidden(), crate::picocli::command_line::DEFAULT_HIDDEN) {
 			self.hidden = mixin.hidden();
 		}
-		if crate::picocli::command_line::Model::initializable(self.long_options_max_width, &mixin.long_options_max_width(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH) {
+		if Model::initializable(self.long_options_max_width, &mixin.long_options_max_width(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH) {
 			self.long_options_max_width = mixin.long_options_max_width();
 		}
 		if Messages::empty(self.messages) && Messages::resource_bundle_base_name(self.messages) == null {
 			self.messages(&Messages::copy(command_spec, &mixin.messages()));
 		}
-		if crate::picocli::command_line::Model::initializable(self.option_list_heading, &mixin.option_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
+		if Model::initializable(self.option_list_heading, &mixin.option_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.option_list_heading = mixin.option_list_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.parameter_list_heading, &mixin.parameter_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
+		if Model::initializable(self.parameter_list_heading, &mixin.parameter_list_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SINGLE_VALUE) {
 			self.parameter_list_heading = mixin.parameter_list_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.required_option_marker, &mixin.required_option_marker(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_REQUIRED_OPTION_MARKER) {
+		if Model::initializable(self.required_option_marker, &mixin.required_option_marker(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_REQUIRED_OPTION_MARKER) {
 			self.required_option_marker = mixin.required_option_marker();
 		}
-		if crate::picocli::command_line::Model::initializable(self.show_at_file_in_usage_help, &mixin.show_at_file_in_usage_help(), crate::picocli::command_line::DEFAULT_SHOW_AT_FILE) {
+		if Model::initializable(self.show_at_file_in_usage_help, &mixin.show_at_file_in_usage_help(), crate::picocli::command_line::DEFAULT_SHOW_AT_FILE) {
 			self.show_at_file_in_usage_help = mixin.show_at_file_in_usage_help();
 		}
-		if crate::picocli::command_line::Model::initializable(self.show_default_values, &mixin.show_default_values(), crate::picocli::command_line::DEFAULT_SHOW_DEFAULT_VALUES) {
+		if Model::initializable(self.show_default_values, &mixin.show_default_values(), crate::picocli::command_line::DEFAULT_SHOW_DEFAULT_VALUES) {
 			self.show_default_values = mixin.show_default_values();
 		}
-		if crate::picocli::command_line::Model::initializable(self.show_end_of_options_delimiter_in_usage_help, &mixin.show_end_of_options_delimiter_in_usage_help(), crate::picocli::command_line::DEFAULT_SHOW_END_OF_OPTIONS) {
+		if Model::initializable(self.show_end_of_options_delimiter_in_usage_help, &mixin.show_end_of_options_delimiter_in_usage_help(), crate::picocli::command_line::DEFAULT_SHOW_END_OF_OPTIONS) {
 			self.show_end_of_options_delimiter_in_usage_help = mixin.show_end_of_options_delimiter_in_usage_help();
 		}
-		if crate::picocli::command_line::Model::initializable(self.sort_options, &mixin.sort_options(), crate::picocli::command_line::DEFAULT_SORT_OPTIONS) {
+		if Model::initializable(self.sort_options, &mixin.sort_options(), crate::picocli::command_line::DEFAULT_SORT_OPTIONS) {
 			self.sort_options = mixin.sort_options();
 		}
-		if crate::picocli::command_line::Model::initializable(self.sort_synopsis, &mixin.sort_synopsis(), crate::picocli::command_line::DEFAULT_SORT_SYNOPSIS) {
+		if Model::initializable(self.sort_synopsis, &mixin.sort_synopsis(), crate::picocli::command_line::DEFAULT_SORT_SYNOPSIS) {
 			self.sort_synopsis = mixin.sort_synopsis();
 		}
-		if crate::picocli::command_line::Model::initializable(self.synopsis_heading, &mixin.synopsis_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_HEADING) {
+		if Model::initializable(self.synopsis_heading, &mixin.synopsis_heading(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_HEADING) {
 			self.synopsis_heading = mixin.synopsis_heading();
 		}
-		if crate::picocli::command_line::Model::initializable(self.synopsis_subcommand_label, &mixin.synopsis_subcommand_label(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_SUBCOMMANDS) {
+		if Model::initializable(self.synopsis_subcommand_label, &mixin.synopsis_subcommand_label(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_SYNOPSIS_SUBCOMMANDS) {
 			self.synopsis_subcommand_label = mixin.synopsis_subcommand_label();
 		}
-		if crate::picocli::command_line::Model::initializable(self.width, &mixin.width(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_WIDTH) {
+		if Model::initializable(self.width, &mixin.width(), crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_WIDTH) {
 			self.width = mixin.width();
 		}
 	}
 
-	fn init_from(&mut self, settings: &crate::picocli::command_line::UsageMessageSpec, command_spec: &crate::picocli::command_line::CommandSpec) {
+	fn init_from(&mut self, settings: &UsageMessageSpec, command_spec: &CommandSpec) {
 		self.abbreviate_synopsis = settings.abbreviateSynopsis;
 		self.adjust_line_breaks_for_wide_c_j_k_characters = settings.adjustLineBreaksForWideCJKCharacters;
 		self.auto_width = settings.autoWidth;
@@ -9031,25 +9033,25 @@ impl UsageMessageSpec {
 	}
 }
 
-static DEFAULT_USAGE_AUTO_WIDTH: java::lang::Boolean = Boolean::FALSE;
+static DEFAULT_USAGE_AUTO_WIDTH: Boolean = Boolean::FALSE;
 
-static DEFAULT_ABBREVIATE_SYNOPSIS: java::lang::Boolean = Boolean::FALSE;
+static DEFAULT_ABBREVIATE_SYNOPSIS: Boolean = Boolean::FALSE;
 
-static DEFAULT_SORT_OPTIONS: java::lang::Boolean = Boolean::TRUE;
+static DEFAULT_SORT_OPTIONS: Boolean = Boolean::TRUE;
 
-static DEFAULT_SORT_SYNOPSIS: java::lang::Boolean = Boolean::TRUE;
+static DEFAULT_SORT_SYNOPSIS: Boolean = Boolean::TRUE;
 
-static DEFAULT_SHOW_AT_FILE: java::lang::Boolean = Boolean::FALSE;
+static DEFAULT_SHOW_AT_FILE: Boolean = Boolean::FALSE;
 
-static DEFAULT_SHOW_END_OF_OPTIONS: java::lang::Boolean = Boolean::FALSE;
+static DEFAULT_SHOW_END_OF_OPTIONS: Boolean = Boolean::FALSE;
 
-static DEFAULT_SHOW_DEFAULT_VALUES: java::lang::Boolean = Boolean::FALSE;
+static DEFAULT_SHOW_DEFAULT_VALUES: Boolean = Boolean::FALSE;
 
-static DEFAULT_HIDDEN: java::lang::Boolean = Boolean::FALSE;
+static DEFAULT_HIDDEN: Boolean = Boolean::FALSE;
 
-static DEFAULT_ADJUST_CJK: java::lang::Boolean = Boolean::TRUE;
+static DEFAULT_ADJUST_CJK: Boolean = Boolean::TRUE;
 
-static DEFAULT_MULTI_LINE: &[java::lang::String] = ;
+static DEFAULT_MULTI_LINE: &[String] = ;
 
 /// Models parser configuration specification.
 /// @since 3.0
@@ -9059,15 +9061,15 @@ pub struct ParserSpec {
 	allow_options_as_option_parameters: bool = false,
 	allow_subcommands_as_option_parameters: bool = false,
 	arity_satisfied_by_attached_option_param: bool = false,
-	at_file_comment_char: java::lang::Character = '#',
+	at_file_comment_char: Character = '#',
 	case_insensitive_enum_values_allowed: bool = false,
 	collect_errors: bool = false,
-	end_of_options_delimiter: java::lang::String = crate::picocli::command_line::ParserSpec::DEFAULT_END_OF_OPTIONS_DELIMITER,
+	end_of_options_delimiter: String = crate::picocli::command_line::ParserSpec::DEFAULT_END_OF_OPTIONS_DELIMITER,
 	expand_at_files: bool = true,
 	limit_split: bool = false,
 	overwritten_options_allowed: bool = false,
 	posix_clustered_short_options_allowed: bool = true,
-	separator: java::lang::String,
+	separator: String,
 	split_quoted_strings: bool = false,
 	stop_at_positional: bool = false,
 	stop_at_unmatched: bool = false,
@@ -9080,13 +9082,13 @@ pub struct ParserSpec {
 }
 
 impl ParserSpec {
-	const DEFAULT_SEPARATOR: java::lang::String = "=";
+	const DEFAULT_SEPARATOR: String = "=";
 
-	const DEFAULT_END_OF_OPTIONS_DELIMITER: java::lang::String = "--";
+	const DEFAULT_END_OF_OPTIONS_DELIMITER: String = "--";
 
 	/// Returns the String to use as the separator between options and option parameters. {@code "="} by default,
 	/// initialized from {@link Command#separator()} if defined.
-	pub fn separator(&self) -> java::lang::String {
+	pub fn separator(&self) -> String {
 		return if (self.separator == null) { crate::picocli::command_line::ParserSpec::DEFAULT_SEPARATOR } else { self.separator };
 	}
 
@@ -9102,7 +9104,7 @@ impl ParserSpec {
 
 	/// @see CommandLine#getEndOfOptionsDelimiter()
 	/// @since 3.5
-	pub fn end_of_options_delimiter(&self) -> java::lang::String {
+	pub fn end_of_options_delimiter(&self) -> String {
 		return self.end_of_options_delimiter;
 	}
 
@@ -9138,7 +9140,7 @@ impl ParserSpec {
 
 	/// @see CommandLine#getAtFileCommentChar()
 	/// @since 3.5
-	pub fn at_file_comment_char(&self) -> java::lang::Character {
+	pub fn at_file_comment_char(&self) -> Character {
 		return self.at_file_comment_char;
 	}
 
@@ -9222,130 +9224,130 @@ impl ParserSpec {
 
 	/// Sets the String to use as the separator between options and option parameters.
 	/// @return this ParserSpec for method chaining
-	pub fn separator(&mut self, separator: &java::lang::String) -> crate::picocli::command_line::ParserSpec {
+	pub fn separator(&mut self, separator: &String) -> ParserSpec {
 		self.separator = separator;
 		return self;
 	}
 
 	/// @see CommandLine#setStopAtUnmatched(boolean)
-	pub fn stop_at_unmatched(&mut self, stop_at_unmatched: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn stop_at_unmatched(&mut self, stop_at_unmatched: bool) -> ParserSpec {
 		self.stopAtUnmatched = stop_at_unmatched;
 		return self;
 	}
 
 	/// @see CommandLine#setStopAtPositional(boolean)
-	pub fn stop_at_positional(&mut self, stop_at_positional: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn stop_at_positional(&mut self, stop_at_positional: bool) -> ParserSpec {
 		self.stopAtPositional = stop_at_positional;
 		return self;
 	}
 
 	/// @see CommandLine#setEndOfOptionsDelimiter(String)
 	/// @since 3.5
-	pub fn end_of_options_delimiter(&mut self, delimiter: &java::lang::String) -> crate::picocli::command_line::ParserSpec {
+	pub fn end_of_options_delimiter(&mut self, delimiter: &String) -> ParserSpec {
 		self.endOfOptionsDelimiter = Assert::not_null(delimiter, "end-of-options delimiter")?;
 		return self;
 	}
 
 	/// @see CommandLine#setToggleBooleanFlags(boolean)
-	pub fn toggle_boolean_flags(&mut self, toggle_boolean_flags: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn toggle_boolean_flags(&mut self, toggle_boolean_flags: bool) -> ParserSpec {
 		self.toggleBooleanFlags = toggle_boolean_flags;
 		return self;
 	}
 
 	/// @see CommandLine#setOverwrittenOptionsAllowed(boolean)
-	pub fn overwritten_options_allowed(&mut self, overwritten_options_allowed: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn overwritten_options_allowed(&mut self, overwritten_options_allowed: bool) -> ParserSpec {
 		self.overwrittenOptionsAllowed = overwritten_options_allowed;
 		return self;
 	}
 
 	/// @see CommandLine#setUnmatchedArgumentsAllowed(boolean)
-	pub fn unmatched_arguments_allowed(&mut self, unmatched_arguments_allowed: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn unmatched_arguments_allowed(&mut self, unmatched_arguments_allowed: bool) -> ParserSpec {
 		self.unmatchedArgumentsAllowed = unmatched_arguments_allowed;
 		return self;
 	}
 
 	/// @see CommandLine#setAbbreviatedSubcommandsAllowed(boolean)
-	pub fn abbreviated_subcommands_allowed(&mut self, abbreviated_subcommands_allowed: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn abbreviated_subcommands_allowed(&mut self, abbreviated_subcommands_allowed: bool) -> ParserSpec {
 		self.abbreviatedSubcommandsAllowed = abbreviated_subcommands_allowed;
 		return self;
 	}
 
 	/// @see CommandLine#setAbbreviatedOptionsAllowed(boolean)
-	pub fn abbreviated_options_allowed(&mut self, abbreviated_options_allowed: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn abbreviated_options_allowed(&mut self, abbreviated_options_allowed: bool) -> ParserSpec {
 		self.abbreviatedOptionsAllowed = abbreviated_options_allowed;
 		return self;
 	}
 
 	/// @see CommandLine#setExpandAtFiles(boolean)
-	pub fn expand_at_files(&mut self, expand_at_files: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn expand_at_files(&mut self, expand_at_files: bool) -> ParserSpec {
 		self.expandAtFiles = expand_at_files;
 		return self;
 	}
 
 	/// @see CommandLine#setAtFileCommentChar(Character)
 	/// @since 3.5
-	pub fn at_file_comment_char(&mut self, at_file_comment_char: &java::lang::Character) -> crate::picocli::command_line::ParserSpec {
+	pub fn at_file_comment_char(&mut self, at_file_comment_char: &Character) -> ParserSpec {
 		self.atFileCommentChar = at_file_comment_char;
 		return self;
 	}
 
 	/// @see CommandLine#setUseSimplifiedAtFiles(boolean)
 	/// @since 3.9
-	pub fn use_simplified_at_files(&mut self, use_simplified_at_files: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn use_simplified_at_files(&mut self, use_simplified_at_files: bool) -> ParserSpec {
 		self.useSimplifiedAtFiles = use_simplified_at_files;
 		return self;
 	}
 
 	/// @see CommandLine#setPosixClusteredShortOptionsAllowed(boolean)
-	pub fn posix_clustered_short_options_allowed(&mut self, posix_clustered_short_options_allowed: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn posix_clustered_short_options_allowed(&mut self, posix_clustered_short_options_allowed: bool) -> ParserSpec {
 		self.posixClusteredShortOptionsAllowed = posix_clustered_short_options_allowed;
 		return self;
 	}
 
 	/// @see CommandLine#setCaseInsensitiveEnumValuesAllowed(boolean)
 	/// @since 3.4
-	pub fn case_insensitive_enum_values_allowed(&mut self, case_insensitive_enum_values_allowed: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn case_insensitive_enum_values_allowed(&mut self, case_insensitive_enum_values_allowed: bool) -> ParserSpec {
 		self.caseInsensitiveEnumValuesAllowed = case_insensitive_enum_values_allowed;
 		return self;
 	}
 
 	/// @see CommandLine#setTrimQuotes(boolean)
 	/// @since 3.7
-	pub fn trim_quotes(&mut self, trim_quotes: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn trim_quotes(&mut self, trim_quotes: bool) -> ParserSpec {
 		self.trimQuotes = trim_quotes;
 		return self;
 	}
 
 	/// @see CommandLine#setSplitQuotedStrings(boolean)
 	/// @since 3.7
-	pub fn split_quoted_strings(&mut self, split_quoted_strings: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn split_quoted_strings(&mut self, split_quoted_strings: bool) -> ParserSpec {
 		self.splitQuotedStrings = split_quoted_strings;
 		return self;
 	}
 
 	/// @see CommandLine#setUnmatchedOptionsAllowedAsOptionParameters(boolean)
 	/// @since 4.4
-	pub fn unmatched_options_allowed_as_option_parameters(&mut self, unmatched_options_allowed_as_option_parameters: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn unmatched_options_allowed_as_option_parameters(&mut self, unmatched_options_allowed_as_option_parameters: bool) -> ParserSpec {
 		self.unmatchedOptionsAllowedAsOptionParameters = unmatched_options_allowed_as_option_parameters;
 		return self;
 	}
 
 	/// @see CommandLine#setUnmatchedOptionsArePositionalParams(boolean)
-	pub fn unmatched_options_are_positional_params(&mut self, unmatched_options_are_positional_params: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn unmatched_options_are_positional_params(&mut self, unmatched_options_are_positional_params: bool) -> ParserSpec {
 		self.unmatchedOptionsArePositionalParams = unmatched_options_are_positional_params;
 		return self;
 	}
 
 	/// @see CommandLine#setAllowSubcommandsAsOptionParameters(boolean)
 	/// @since 4.7.7
-	pub fn allow_subcommands_as_option_parameters(&mut self, allow_subcommands_as_option_parameters: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn allow_subcommands_as_option_parameters(&mut self, allow_subcommands_as_option_parameters: bool) -> ParserSpec {
 		self.allowSubcommandsAsOptionParameters = allow_subcommands_as_option_parameters;
 		return self;
 	}
 
 	/// @see CommandLine#setAllowOptionsAsOptionParameters(boolean)
 	/// @since 4.7.7
-	pub fn allow_options_as_option_parameters(&mut self, allow_options_as_option_parameters: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn allow_options_as_option_parameters(&mut self, allow_options_as_option_parameters: bool) -> ParserSpec {
 		self.allowOptionsAsOptionParameters = allow_options_as_option_parameters;
 		return self;
 	}
@@ -9353,20 +9355,20 @@ impl ParserSpec {
 	/// Sets whether exceptions during parsing should be collected instead of thrown.
 	/// Multiple errors may be encountered during parsing. These can be obtained from {@link ParseResult#errors()}.
 	/// @since 3.2
-	pub fn collect_errors(&mut self, collect_errors: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn collect_errors(&mut self, collect_errors: bool) -> ParserSpec {
 		self.collectErrors = collect_errors;
 		return self;
 	}
 
 	/// Returns true if options with attached arguments should not consume subsequent arguments and should not validate arity. The default is {@code false}.
-	pub fn arity_satisfied_by_attached_option_param(&mut self, new_value: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn arity_satisfied_by_attached_option_param(&mut self, new_value: bool) -> ParserSpec {
 		self.arity_satisfied_by_attached_option_param = new_value;
 		return self;
 	}
 
 	/// Sets whether arguments should be {@linkplain ArgSpec#splitRegex() split} first before any further processing.
 	/// If true, the original argument will only be split into as many parts as allowed by max arity.
-	pub fn limit_split(&mut self, limit_split: bool) -> crate::picocli::command_line::ParserSpec {
+	pub fn limit_split(&mut self, limit_split: bool) -> ParserSpec {
 		self.limitSplit = limit_split;
 		return self;
 	}
@@ -9379,23 +9381,23 @@ impl ParserSpec {
 		return Boolean::parseBoolean(value);
 	}
 
-	fn init_separator(&mut self, value: &java::lang::String) {
-		if crate::picocli::command_line::Model::initializable(self.separator, value, crate::picocli::command_line::ParserSpec::DEFAULT_SEPARATOR) {
+	fn init_separator(&mut self, value: &String) {
+		if Model::initializable(self.separator, value, crate::picocli::command_line::ParserSpec::DEFAULT_SEPARATOR) {
 			self.separator = value;
 		}
 	}
 
-	fn update_separator(&mut self, value: &java::lang::String) /* thrown(java.lang.NullPointerException) */ {
-		if crate::picocli::command_line::Model::is_non_default(value, crate::picocli::command_line::ParserSpec::DEFAULT_SEPARATOR)? {
+	fn update_separator(&mut self, value: &String) /* thrown(java.lang.NullPointerException) */ {
+		if Model::is_non_default(value, crate::picocli::command_line::ParserSpec::DEFAULT_SEPARATOR)? {
 			self.separator = value;
 		}
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::format("abbreviatedOptionsAllowed=%s, abbreviatedSubcommandsAllowed=%s, allowOptionsAsOptionParameters=%s, " + "allowSubcommandsAsOptionParameters=%s, aritySatisfiedByAttachedOptionParam=%s, atFileCommentChar=%s, " + "caseInsensitiveEnumValuesAllowed=%s, collectErrors=%s, endOfOptionsDelimiter=%s, expandAtFiles=%s, " + "limitSplit=%s, overwrittenOptionsAllowed=%s, posixClusteredShortOptionsAllowed=%s, " + "separator=%s, splitQuotedStrings=%s, stopAtPositional=%s, stopAtUnmatched=%s, " + "toggleBooleanFlags=%s, trimQuotes=%s, " + "unmatchedArgumentsAllowed=%s, unmatchedOptionsAllowedAsOptionParameters=%s, unmatchedOptionsArePositionalParams=%s, useSimplifiedAtFiles=%s", self.abbreviated_options_allowed, self.abbreviated_subcommands_allowed, self.allow_options_as_option_parameters, self.allow_subcommands_as_option_parameters, self.arity_satisfied_by_attached_option_param, self.at_file_comment_char, self.case_insensitive_enum_values_allowed, self.collect_errors, self.end_of_options_delimiter, self.expand_at_files, self.limit_split, self.overwritten_options_allowed, self.posix_clustered_short_options_allowed, self.separator, self.split_quoted_strings, self.stop_at_positional, self.stop_at_unmatched, self.toggle_boolean_flags, self.trim_quotes, self.unmatched_arguments_allowed, self.unmatched_options_allowed_as_option_parameters, self.unmatched_options_are_positional_params, self.use_simplified_at_files);
 	}
 
-	fn init_from(&mut self, settings: &crate::picocli::command_line::ParserSpec) {
+	fn init_from(&mut self, settings: &ParserSpec) {
 		self.abbreviated_options_allowed = settings.abbreviatedOptionsAllowed;
 		self.abbreviated_subcommands_allowed = settings.abbreviatedSubcommandsAllowed;
 		self.allow_options_as_option_parameters = settings.allowOptionsAsOptionParameters;
@@ -9432,66 +9434,66 @@ enum InitialValueState {
 /// @since 3.0
 pub struct ArgSpec {
 	inherited: bool,
-	root: crate::picocli::command_line::ArgSpec,
+	root: ArgSpec,
 	hidden: bool,
-	param_label: java::lang::String,
+	param_label: String,
 	hide_param_syntax: bool,
-	description: &[java::lang::String],
-	description_key: java::lang::String,
-	show_default_value: crate::picocli::command_line::Visibility,
-	messages: crate::picocli::command_line::Messages,
-	command_spec: crate::picocli::command_line::CommandSpec,
-	group: crate::picocli::command_line::ArgGroupSpec,
-	user_object: java::lang::Object,
+	description: &[String],
+	description_key: String,
+	show_default_value: Visibility,
+	messages: Messages,
+	command_spec: CommandSpec,
+	group: ArgGroupSpec,
+	user_object: Object,
 	required: bool,
 	originally_required: bool,
 	interactive: bool,
 	echo: bool,
-	prompt: java::lang::String,
-	split_regex: java::lang::String,
-	split_regex_synopsis_label: java::lang::String,
-	type_info: crate::picocli::command_line::ITypeInfo,
-	converters: &[crate::picocli::command_line::ITypeConverter],
-	completion_candidates: java::lang::Iterable,
-	parameter_consumer: crate::picocli::command_line::IParameterConsumer,
-	preprocessor: crate::picocli::command_line::IParameterPreprocessor,
-	map_fallback_value: java::lang::String,
-	default_value: java::lang::String,
-	original_default_value: java::lang::String,
-	original_map_fallback_value: java::lang::String,
-	initial_value: java::lang::Object,
+	prompt: String,
+	split_regex: String,
+	split_regex_synopsis_label: String,
+	type_info: ITypeInfo,
+	converters: &[ITypeConverter],
+	completion_candidates: Iterable,
+	parameter_consumer: IParameterConsumer,
+	preprocessor: IParameterPreprocessor,
+	map_fallback_value: String,
+	default_value: String,
+	original_default_value: String,
+	original_map_fallback_value: String,
+	initial_value: Object,
 	has_initial_value: bool,
-	initial_value_state: crate::picocli::command_line::InitialValueState,
+	initial_value_state: InitialValueState,
 	value_is_default_value: bool,
-	annotated_element: crate::picocli::command_line::IAnnotatedElement,
-	getter: crate::picocli::command_line::IGetter,
-	setter: crate::picocli::command_line::ISetter,
-	scope: crate::picocli::command_line::IScope,
-	scope_type: crate::picocli::command_line::ScopeType,
-	arity: crate::picocli::command_line::Range,
-	string_values: java::util::List = ArrayList::new(),
-	original_string_values: java::util::List = ArrayList::new(),
-	to_string: java::lang::String,
-	typed_values: java::util::List = ArrayList::new(),
-	typed_value_at_position: java::util::Map = TreeMap::new(),
+	annotated_element: IAnnotatedElement,
+	getter: IGetter,
+	setter: ISetter,
+	scope: IScope,
+	scope_type: ScopeType,
+	arity: Range,
+	string_values: List = ArrayList::new(),
+	original_string_values: List = ArrayList::new(),
+	to_string: String,
+	typed_values: List = ArrayList::new(),
+	typed_value_at_position: Map = TreeMap::new(),
 }
 
 impl ArgSpec {
-	const NULL_VALUE: java::lang::String = "_NULL_";
+	const NULL_VALUE: String = "_NULL_";
 
-	const DESCRIPTION_VARIABLE_DEFAULT_VALUE: java::lang::String = "${DEFAULT-VALUE}";
+	const DESCRIPTION_VARIABLE_DEFAULT_VALUE: String = "${DEFAULT-VALUE}";
 
-	const DESCRIPTION_VARIABLE_FALLBACK_VALUE: java::lang::String = "${FALLBACK-VALUE}";
+	const DESCRIPTION_VARIABLE_FALLBACK_VALUE: String = "${FALLBACK-VALUE}";
 
-	const DESCRIPTION_VARIABLE_MAP_FALLBACK_VALUE: java::lang::String = "${MAP-FALLBACK-VALUE}";
+	const DESCRIPTION_VARIABLE_MAP_FALLBACK_VALUE: String = "${MAP-FALLBACK-VALUE}";
 
-	const DESCRIPTION_VARIABLE_COMPLETION_CANDIDATES: java::lang::String = "${COMPLETION-CANDIDATES}";
+	const DESCRIPTION_VARIABLE_COMPLETION_CANDIDATES: String = "${COMPLETION-CANDIDATES}";
 
-	const NO_DEFAULT_VALUE: java::lang::String = "__no_default_value__";
+	const NO_DEFAULT_VALUE: String = "__no_default_value__";
 
-	const UNSPECIFIED: java::lang::String = "__unspecified__";
+	const UNSPECIFIED: String = "__unspecified__";
 
-	fn new<T>(builder: &crate::picocli::command_line::Builder) /* thrown(picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::ArgSpec {
+	fn new<T>(builder: &Builder) /* thrown(picocli.CommandLine.InitializationException) */ -> ArgSpec {
 		let mut self_ = ArgSpec {
 			inherited: false,
 			root: null,
@@ -9540,7 +9542,7 @@ impl ArgSpec {
 		self_.description_key = builder.descriptionKey;
 		self_.split_regex = if builder.splitRegex == null { "" } else { builder.splitRegex };
 		self_.split_regex_synopsis_label = if builder.splitRegexSynopsisLabel == null { "" } else { builder.splitRegexSynopsisLabel };
-		self_.param_label = if crate::picocli::command_line::CommandLine::empty(builder.paramLabel) { "PARAM" } else { builder.paramLabel };
+		self_.param_label = if CommandLine::empty(builder.paramLabel) { "PARAM" } else { builder.paramLabel };
 		self_.hide_param_syntax = builder.hideParamSyntax;
 		self_.converters = if builder.converters == null { &[None; 0] } else { builder.converters };
 		self_.parameter_consumer = builder.parameterConsumer;
@@ -9572,7 +9574,7 @@ impl ArgSpec {
 			if self_.interactive {
 				temp_arity = Range::value_of("0");
 			} else if self_.is_option() {
-				temp_arity = if (builder.type == null || crate::picocli::command_line::CommandLine::is_boolean(builder.type)) { Range::value_of("0") } else { Range::value_of("1") };
+				temp_arity = if (builder.type == null || CommandLine::is_boolean(builder.type)) { Range::value_of("0") } else { Range::value_of("1") };
 			} else {
 				temp_arity = Range::value_of("1");
 			}
@@ -9597,7 +9599,7 @@ impl ArgSpec {
 			return Err(InitializationException::new("Interactive options and positional parameters are only supported for arity=0 and arity=0..1; not for arity=" + self_.arity));
 		}
 		// https://github.com/remkop/picocli/issues/745
-		if !crate::picocli::command_line::CommandLine::empty(self_.split_regex) && !self_.type_info.is_multi_value() && System::getProperty("picocli.ignore.invalid.split") == null {
+		if !CommandLine::empty(self_.split_regex) && !self_.type_info.is_multi_value() && System::getProperty("picocli.ignore.invalid.split") == null {
 			return Err(InitializationException::new("Only multi-value options and positional parameters should have a split regex (this check can be disabled by setting system property 'picocli.ignore.invalid.split')"));
 		}
 		self_
@@ -9660,7 +9662,7 @@ impl ArgSpec {
 	/// @see Option#prompt()
 	/// @see Parameters#prompt()
 	/// @since 4.6
-	pub fn prompt(&self) -> java::lang::String {
+	pub fn prompt(&self) -> String {
 		return self.prompt;
 	}
 
@@ -9677,7 +9679,7 @@ impl ArgSpec {
 	/// @see #getAdditionalDescriptionKeys()
 	/// @see Parameters#description()
 	/// @see Option#description()
-	pub fn description(&mut self) -> &[java::lang::String] {
+	pub fn description(&mut self) -> &[String] {
 		let mut result: [String; _] = self.description.clone();
 		if self.messages() != null {
 			// localize if possible
@@ -9706,17 +9708,17 @@ impl ArgSpec {
 	/// @see OptionSpec#getAdditionalDescriptionKeys()
 	/// @see PositionalParamSpec#getAdditionalDescriptionKeys()
 	/// @since 4.0
-	fn get_additional_description_keys(&self) -> java::util::Collection {}
+	fn get_additional_description_keys(&self) -> Collection {}
 
 	/// Returns the description key of this arg spec, used to get the description from a resource bundle.
 	/// @see Option#descriptionKey()
 	/// @see Parameters#descriptionKey()
 	/// @since 3.6
-	pub fn description_key(&self) -> java::lang::String {
+	pub fn description_key(&self) -> String {
 		return self.interpolate(self.description_key);
 	}
 
-	fn expand_variables(&mut self, desc: &[java::lang::String]) -> &[java::lang::String] {
+	fn expand_variables(&mut self, desc: &[String]) -> &[String] {
 		if desc.length == 0 {
 			return desc;
 		}
@@ -9747,26 +9749,26 @@ impl ArgSpec {
 		let map_fallback_value_string: String = String::valueOf(self.map_fallback_value);
 		let result: [Option<String>; desc.length] = [None; desc.length];
 		for i in 0..desc.length {
-			result[i] = crate::picocli::command_line::CommandLine::format(&desc[i].replace(crate::picocli::command_line::ArgSpec::DESCRIPTION_VARIABLE_DEFAULT_VALUE, &default_value_string.replace("%", "%%")).replace(crate::picocli::command_line::ArgSpec::DESCRIPTION_VARIABLE_FALLBACK_VALUE, &fallback_value_string.replace("%", "%%")).replace(crate::picocli::command_line::ArgSpec::DESCRIPTION_VARIABLE_MAP_FALLBACK_VALUE, &map_fallback_value_string.replace("%", "%%")).replace(crate::picocli::command_line::ArgSpec::DESCRIPTION_VARIABLE_COMPLETION_CANDIDATES, &candidates.toString()));
+			result[i] = CommandLine::format(&desc[i].replace(crate::picocli::command_line::ArgSpec::DESCRIPTION_VARIABLE_DEFAULT_VALUE, &default_value_string.replace("%", "%%")).replace(crate::picocli::command_line::ArgSpec::DESCRIPTION_VARIABLE_FALLBACK_VALUE, &fallback_value_string.replace("%", "%%")).replace(crate::picocli::command_line::ArgSpec::DESCRIPTION_VARIABLE_MAP_FALLBACK_VALUE, &map_fallback_value_string.replace("%", "%%")).replace(crate::picocli::command_line::ArgSpec::DESCRIPTION_VARIABLE_COMPLETION_CANDIDATES, &candidates.toString()));
 		}
 		return self.interpolate(result);
 	}
 
 	/// @deprecated Use {@link #description()} instead
-	pub fn rendered_description(&mut self) -> &[java::lang::String] {
+	pub fn rendered_description(&mut self) -> &[String] {
 		return self.description();
 	}
 
 	/// Returns how many arguments this option or positional parameter requires.
 	/// @see Option#arity()
-	pub fn arity(&self) -> crate::picocli::command_line::Range {
+	pub fn arity(&self) -> Range {
 		return self.arity;
 	}
 
 	/// Returns the name of the option or positional parameter used in the usage help message.
 	/// @see Option#paramLabel()
 	/// @see Parameters#paramLabel()
-	pub fn param_label(&self) -> java::lang::String {
+	pub fn param_label(&self) -> String {
 		return self.interpolate(self.param_label);
 	}
 
@@ -9782,7 +9784,7 @@ impl ArgSpec {
 	/// {@code Collection}, {@code Map} or {@code Optional}; returns the concrete type when {@link #type()}
 	/// is an abstract class, otherwise, returns the same as {@link #type()}.
 	/// @see Option#type()
-	pub fn auxiliary_types(&self) -> &[java::lang::Class] {
+	pub fn auxiliary_types(&self) -> &[Class] {
 		return self.type_info.get_auxiliary_types();
 	}
 
@@ -9790,20 +9792,20 @@ impl ArgSpec {
 	/// argument into a strongly typed value (or key-value pair for map fields). This is useful when a particular
 	/// option or positional parameter should use a custom conversion that is different from the normal conversion for the arg spec's type.
 	/// @see Option#converter()
-	pub fn converters(&self) -> &[crate::picocli::command_line::ITypeConverter] {
+	pub fn converters(&self) -> &[ITypeConverter] {
 		return self.converters.clone();
 	}
 
 	/// Returns a regular expression to split option parameter values or {@code ""} if the value should not be split.
 	/// @see Option#split()
-	pub fn split_regex(&self) -> java::lang::String {
+	pub fn split_regex(&self) -> String {
 		return self.interpolate(self.split_regex);
 	}
 
 	/// Returns a regular expression to split option parameter for usage information.
 	/// @see Option#splitSynopsisLabel()
 	/// @since 4.3
-	pub fn split_regex_synopsis_label(&self) -> java::lang::String {
+	pub fn split_regex_synopsis_label(&self) -> String {
 		return self.interpolate(self.split_regex_synopsis_label);
 	}
 
@@ -9824,27 +9826,27 @@ impl ArgSpec {
 	/// or {@code null} if it was not.
 	/// @see Option#scope()
 	/// @since 4.6.0
-	pub fn root(&self) -> crate::picocli::command_line::ArgSpec {
+	pub fn root(&self) -> ArgSpec {
 		return self.root;
 	}
 
 	/// Returns the type to convert the option or positional parameter to before {@linkplain #setValue(Object) setting} the value.
 	/// This may be a container type like {@code List}, {@code Map}, or {@code Optional},
 	/// in which case the type or types of the elements are returned by {@link #auxiliaryTypes()}.
-	pub fn r#type(&self) -> java::lang::Class {
+	pub fn r#type(&self) -> Class {
 		return self.type_info.get_type();
 	}
 
 	/// Returns the {@code ITypeInfo} that can be used both at compile time (by annotation processors) and at runtime.
 	/// @since 4.0
-	pub fn type_info(&self) -> crate::picocli::command_line::ITypeInfo {
+	pub fn type_info(&self) -> ITypeInfo {
 		return self.type_info;
 	}
 
 	/// Returns the user object associated with this option or positional parameters.
 	/// @return may return the annotated program element, or some other useful object
 	/// @since 4.0
-	pub fn user_object(&self) -> java::lang::Object {
+	pub fn user_object(&self) -> Object {
 		return self.user_object;
 	}
 
@@ -9856,7 +9858,7 @@ impl ArgSpec {
 	/// @see Option#mapFallbackValue()
 	/// @see Parameters#mapFallbackValue()
 	/// @since 4.6
-	pub fn map_fallback_value(&self) -> java::lang::String {
+	pub fn map_fallback_value(&self) -> String {
 		let result: String = self.interpolate(self.map_fallback_value);
 		return if crate::picocli::command_line::ArgSpec::NULL_VALUE.equals(result) { null } else { result };
 	}
@@ -9870,14 +9872,14 @@ impl ArgSpec {
 	/// returning {@code null} means this option or positional parameter does not have a default
 	/// @see CommandSpec#defaultValueProvider()
 	/// @see OptionSpec#fallbackValue()
-	pub fn default_value(&self) -> java::lang::String {
+	pub fn default_value(&self) -> String {
 		return self.interpolate(self.default_value);
 	}
 
 	/// Returns the initial value of this option or positional parameter: the value that, if {@link #hasInitialValue()} is true,
 	/// the option will be reset to before parsing (regardless of whether a default value exists),
 	/// to clear values that would otherwise remain from parsing previous input.
-	pub fn initial_value(&mut self) -> java::lang::Object {
+	pub fn initial_value(&mut self) -> Object {
 		// Do not initialize if already CACHED, or UNAVAILABLE, or if annotatedElement==null
 		if self.initial_value_state == crate::picocli::command_line::InitialValueState::Postponed && self.annotated_element != null {
 			let r0 = 'try0: {
@@ -9905,13 +9907,13 @@ impl ArgSpec {
 	}
 
 	/// Returns whether this option or positional parameter's default value should be shown in the usage help.
-	pub fn show_default_value(&self) -> crate::picocli::command_line::Visibility {
+	pub fn show_default_value(&self) -> Visibility {
 		return self.show_default_value;
 	}
 
 	/// Returns the default value String for the purpose of displaying it in the description, without interpolating variables.
 	/// @see #defaultValueString(boolean)
-	pub fn default_value_string(&mut self) -> java::lang::String {
+	pub fn default_value_string(&mut self) -> String {
 		return self.default_value_string(false);
 	}
 
@@ -9924,7 +9926,7 @@ impl ArgSpec {
 	/// @see CommandSpec#defaultValueProvider()
 	/// @see ArgSpec#defaultValue()
 	/// @since 4.0
-	pub fn default_value_string(&mut self, interpolate_variables: bool) -> java::lang::String {
+	pub fn default_value_string(&mut self, interpolate_variables: bool) -> String {
 		// implementation note: don't call this.defaultValue(), that will interpolate variables too soon!
 		let value: Object = self.calc_default_value(interpolate_variables);
 		if value != null && value.getClass().isArray() {
@@ -9937,7 +9939,7 @@ impl ArgSpec {
 		return String::valueOf(value);
 	}
 
-	fn calc_default_value(&mut self, interpolate: bool) -> java::lang::Object {
+	fn calc_default_value(&mut self, interpolate: bool) -> Object {
 		let mut result: String = self.default_value_from_provider();
 		if result == null {
 			result = if interpolate { self.default_value() } else { self.defaultValue };
@@ -9945,7 +9947,7 @@ impl ArgSpec {
 		return if result == null { self.initial_value()? } else { result };
 	}
 
-	fn default_value_from_provider(&self) -> java::lang::String {
+	fn default_value_from_provider(&self) -> String {
 		// still initializing...
 		if self.command_spec == null {
 			unimplemented!();
@@ -9976,7 +9978,7 @@ impl ArgSpec {
 	/// @return the completion candidates for this option or positional parameter, valid enum constant names,
 	/// or {@code null}
 	/// @since 3.2
-	pub fn completion_candidates(&self) -> java::lang::Iterable {
+	pub fn completion_candidates(&self) -> Iterable {
 		return self.completion_candidates;
 	}
 
@@ -9984,36 +9986,36 @@ impl ArgSpec {
 	/// and process one or more command line arguments in a custom manner, or {@code null}.
 	/// An example of when this may be useful is when passing arguments through to another program.
 	/// @since 4.0
-	pub fn parameter_consumer(&self) -> crate::picocli::command_line::IParameterConsumer {
+	pub fn parameter_consumer(&self) -> IParameterConsumer {
 		return self.parameter_consumer;
 	}
 
 	/// Returns a custom {@code IParameterPreprocessor} to either replace or complement picocli's parsing logic
 	/// for the parameter(s) of this option or position.
 	/// @since 4.6
-	pub fn preprocessor(&self) -> crate::picocli::command_line::IParameterPreprocessor {
+	pub fn preprocessor(&self) -> IParameterPreprocessor {
 		return self.preprocessor;
 	}
 
 	/// Returns the {@link IGetter} that is responsible for supplying the value of this argument.
-	pub fn getter(&self) -> crate::picocli::command_line::IGetter {
+	pub fn getter(&self) -> IGetter {
 		return self.getter;
 	}
 
 	/// Returns the {@link ISetter} that is responsible for modifying the value of this argument.
-	pub fn setter(&self) -> crate::picocli::command_line::ISetter {
+	pub fn setter(&self) -> ISetter {
 		return self.setter;
 	}
 
 	/// Returns the binding {@link IScope} that determines on which object to set the value (or from which object to get the value) of this argument.
-	pub fn scope(&self) -> crate::picocli::command_line::IScope {
+	pub fn scope(&self) -> IScope {
 		return self.scope;
 	}
 
 	/// Returns the scope of this argument; is it local, or inherited (it applies to this command as well as all sub- and sub-subcommands).
 	/// @return whether this argument applies to all descendent subcommands of the command where it is defined
 	/// @since 4.3
-	pub fn scope_type(&self) -> crate::picocli::command_line::ScopeType {
+	pub fn scope_type(&self) -> ScopeType {
 		return self.scope_type;
 	}
 
@@ -10103,7 +10105,7 @@ impl ArgSpec {
 	/// Sets the value of this argument to the specified value and returns the previous value. Delegates to the current {@link #setter()}.
 	/// @deprecated use {@link #setValue(Object)} instead. This was a design mistake.
 	/// @since 3.5
-	pub fn set_value<T>(&self, new_value: T, command_line: &crate::picocli::command_line::CommandLine) -> T {
+	pub fn set_value<T>(&self, new_value: T, command_line: &CommandLine) -> T {
 		return self.set_value(new_value)?;
 	}
 
@@ -10120,7 +10122,7 @@ impl ArgSpec {
 
 	/// Returns the groups this option or positional parameter belongs to, or {@code null} if this option is not part of a group.
 	/// @since 4.0
-	pub fn group(&self) -> crate::picocli::command_line::ArgGroupSpec {
+	pub fn group(&self) -> ArgGroupSpec {
 		return self.group;
 	}
 
@@ -10130,21 +10132,21 @@ impl ArgSpec {
 	/// the one it was added to last.
 	/// <p>If the option or positional parameter has not yet been attached to a command, {@code null} will be returned.
 	/// @since 4.1
-	pub fn command(&self) -> crate::picocli::command_line::CommandSpec {
+	pub fn command(&self) -> CommandSpec {
 		return self.command_spec;
 	}
 
 	/// Returns the untyped command line arguments matched by this option or positional parameter spec.
 	/// @return the matched arguments after {@linkplain #splitRegex() splitting}, but before type conversion.
 	/// For map properties, {@code "key=value"} values are split into the key and the value part.
-	pub fn string_values(&self) -> java::util::List {
+	pub fn string_values(&self) -> List {
 		return Collections::unmodifiableList(self.string_values);
 	}
 
 	/// Returns the typed command line arguments matched by this option or positional parameter spec.
 	/// @return the matched arguments after {@linkplain #splitRegex() splitting} and type conversion.
 	/// For map properties, {@code "key=value"} values are split into the key and the value part.
-	pub fn typed_values(&self) -> java::util::List {
+	pub fn typed_values(&self) -> List {
 		return Collections::unmodifiableList(self.typed_values);
 	}
 
@@ -10156,7 +10158,7 @@ impl ArgSpec {
 	/// Returns the original command line arguments matched by this option or positional parameter spec.
 	/// @return the matched arguments as found on the command line: empty Strings for options without value, the
 	/// values have not been {@linkplain #splitRegex() split}, and for map properties values may look like {@code "key=value"}
-	pub fn original_string_values(&self) -> java::util::List {
+	pub fn original_string_values(&self) -> List {
 		return Collections::unmodifiableList(self.original_string_values);
 	}
 
@@ -10180,12 +10182,12 @@ impl ArgSpec {
 		if self.initial_value()? == null && self.default_value() == null && self.default_value_from_provider()? == null {
 			return false;
 		}
-		return usage_help_show_defaults && !crate::picocli::command_line::CommandLine::is_boolean(&self.r#type());
+		return usage_help_show_defaults && !CommandLine::is_boolean(&self.r#type());
 	}
 
 	/// Returns the Messages for this arg specification, or {@code null}.
 	/// @since 3.6
-	pub fn messages(&self) -> crate::picocli::command_line::Messages {
+	pub fn messages(&self) -> Messages {
 		return self.messages;
 	}
 
@@ -10195,17 +10197,17 @@ impl ArgSpec {
 	/// @see OptionSpec#description()
 	/// @see PositionalParamSpec#description()
 	/// @since 3.6
-	pub fn messages(&mut self, msgs: &crate::picocli::command_line::Messages) -> crate::picocli::command_line::ArgSpec {
+	pub fn messages(&mut self, msgs: &Messages) -> ArgSpec {
 		self.messages = msgs;
 		return self;
 	}
 
 	/// Returns a string respresentation of this option or positional parameter.
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.to_string;
 	}
 
-	fn scope_string(&self) -> java::lang::String {
+	fn scope_string(&self) -> String {
 		let r0 = 'try0: {
 			let obj: Object = match self.scope.get() {
 				Err(e) => break 'try0 Err(e),
@@ -10230,7 +10232,7 @@ impl ArgSpec {
 		}
 	}
 
-	fn split_value(&self, value: &java::lang::String, parser: &crate::picocli::command_line::ParserSpec, arity: &crate::picocli::command_line::Range, consumed: i32) -> &[java::lang::String] {
+	fn split_value(&self, value: &String, parser: &ParserSpec, arity: &Range, consumed: i32) -> &[String] {
 		if self.split_regex().length() == 0 {
 			return &[value];
 		}
@@ -10238,10 +10240,10 @@ impl ArgSpec {
 		if parser.split_quoted_strings() {
 			return self.debug(&value.split(&self.split_regex(), limit), "Split (ignoring quotes)", value);
 		}
-		return self.debug(&crate::picocli::command_line::ArgSpec::split_respecting_quoted_strings(value, limit, parser, self, &self.split_regex()), "Split", value);
+		return self.debug(&ArgSpec::split_respecting_quoted_strings(value, limit, parser, self, &self.split_regex()), "Split", value);
 	}
 
-	fn debug(&self, result: &[java::lang::String], msg: &java::lang::String, value: &java::lang::String) -> &[java::lang::String] {
+	fn debug(&self, result: &[String], msg: &String, value: &String) -> &[String] {
 		let t: Tracer = CommandLine::tracer();
 		if t.is_debug() {
 			t.debug("%s with regex '%s' resulted in %s parts: %s", msg, &self.split_regex(), result.length, &Arrays::asList(result));
@@ -10250,7 +10252,7 @@ impl ArgSpec {
 	}
 
 	// @since 3.7
-	fn split_respecting_quoted_strings(value: &java::lang::String, limit: i32, parser: &crate::picocli::command_line::ParserSpec, arg_spec: &crate::picocli::command_line::ArgSpec, split_regex: &java::lang::String) -> &[java::lang::String] {
+	fn split_respecting_quoted_strings(value: &String, limit: i32, parser: &ParserSpec, arg_spec: &ArgSpec, split_regex: &String) -> &[String] {
 		let quoted_values: Queue = LinkedList::new();
 		let splittable: StringBuilder = StringBuilder::new();
 		let temp: StringBuilder = StringBuilder::new();
@@ -10296,7 +10298,7 @@ impl ArgSpec {
 		// if value was 'a,b,"c,d",e' -> splittable now contains 'a,b,"",e', and quotedValues contains ['c,d']
 		let result: [String; _] = splittable.toString().split(split_regex, limit);
 		for i in 0..result.length {
-			result[i] = crate::picocli::command_line::ArgSpec::restore_quoted_values(result[i], quoted_values, parser);
+			result[i] = ArgSpec::restore_quoted_values(result[i], quoted_values, parser);
 		}
 		if !quoted_values.isEmpty() {
 			CommandLine::tracer().warn("Unable to respect quotes while splitting value %s for %s (unprocessed remainder: %s)", value, arg_spec, quoted_values);
@@ -10305,7 +10307,7 @@ impl ArgSpec {
 		return result;
 	}
 
-	fn restore_quoted_values(part: &java::lang::String, quoted_values: &java::util::Queue, parser: &crate::picocli::command_line::ParserSpec) -> java::lang::String {
+	fn restore_quoted_values(part: &String, quoted_values: &Queue, parser: &ParserSpec) -> String {
 		let result: StringBuilder = StringBuilder::new();
 		let mut escaping: bool = false;
 		let mut in_quote: bool = false;
@@ -10339,10 +10341,10 @@ impl ArgSpec {
 				i += Character::charCount(ch);
 			}
 		}
-		return if parser.trim_quotes() { crate::picocli::command_line::CommandLine::smart_unquote(&result.toString()) } else { result.toString() };
+		return if parser.trim_quotes() { CommandLine::smart_unquote(&result.toString()) } else { result.toString() };
 	}
 
-	fn equals_impl(&self, other: &crate::picocli::command_line::ArgSpec) -> bool {
+	fn equals_impl(&self, other: &ArgSpec) -> bool {
 		return self.commandSpec == other.commandSpec && Assert::equals(self.defaultValue, other.defaultValue) && Assert::equals(self.mapFallbackValue, other.mapFallbackValue) && Assert::equals(self.arity, other.arity) && Assert::equals(self.hidden, other.hidden) && Assert::equals(self.inherited, other.inherited) && Assert::equals(self.paramLabel, other.paramLabel) && Assert::equals(self.hideParamSyntax, other.hideParamSyntax) && Assert::equals(self.required, other.required) && Assert::equals(self.splitRegex, other.splitRegex) && Assert::equals(self.splitRegexSynopsisLabel, other.splitRegexSynopsisLabel) && Arrays::equals(self.description, other.description) && Assert::equals(self.descriptionKey, other.descriptionKey) && Assert::equals(self.parameterConsumer, other.parameterConsumer) && Assert::equals(self.preprocessor, other.preprocessor) && self.typeInfo.equals(other.typeInfo) && self.scopeType.equals(other.scopeType);
 	}
 
@@ -10350,7 +10352,7 @@ impl ArgSpec {
 		return 17 + 37 * Assert::hash_code(self.command_spec) + 37 * Assert::hash_code(self.default_value) + 37 * Assert::hash_code(self.map_fallback_value) + 37 * Assert::hash_code(self.arity) + 37 * Assert::hash_code(self.hidden) + 37 * Assert::hash_code(self.inherited) + 37 * Assert::hash_code(self.param_label) + 37 * Assert::hash_code(self.hide_param_syntax) + 37 * Assert::hash_code(self.required) + 37 * Assert::hash_code(self.split_regex) + 37 * Assert::hash_code(self.split_regex_synopsis_label) + 37 * Arrays::hashCode(self.description) + 37 * Assert::hash_code(self.description_key) + 37 * Assert::hash_code(self.parameter_consumer) + 37 * Assert::hash_code(self.preprocessor) + 37 * self.type_info.hashCode() + 37 * self.scope_type.hashCode();
 	}
 
-	fn describe_types(args: &java::util::Collection) -> java::lang::String {
+	fn describe_types(args: &Collection) -> String {
 		if args.isEmpty() {
 			return "";
 		}
@@ -10372,11 +10374,11 @@ impl ArgSpec {
 		return "options and parameters";
 	}
 
-	fn describe(args: &java::util::Collection) -> java::lang::String {
-		return crate::picocli::command_line::ArgSpec::describe(args, ", ", "=", "", "");
+	fn describe(args: &Collection) -> String {
+		return ArgSpec::describe(args, ", ", "=", "", "");
 	}
 
-	fn describe(args: &java::util::Collection, separator: &java::lang::String, option_param_separator: &java::lang::String, opening_quote: &java::lang::String, closing_quote: &java::lang::String) -> java::lang::String {
+	fn describe(args: &Collection, separator: &String, option_param_separator: &String, opening_quote: &String, closing_quote: &String) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		for arg in args {
 			if sb.length() > 0 {
@@ -10397,69 +10399,69 @@ impl ArgSpec {
 
 	/// Returns a description of the option or positional arg, e.g. {@code -a=<a>}
 	/// @param separator separator between arg and arg parameter label, usually '='
-	fn describe(arg_spec: &crate::picocli::command_line::ArgSpec, separator: &java::lang::String) -> java::lang::String {
-		return crate::picocli::command_line::ArgSpec::describe(arg_spec, separator, &arg_spec.param_label());
+	fn describe(arg_spec: &ArgSpec, separator: &String) -> String {
+		return ArgSpec::describe(arg_spec, separator, &arg_spec.param_label());
 	}
 
 	/// Returns a description of the option or positional arg
 	/// @param separator separator between arg and arg parameter value, usually '='
 	/// @param value the value to append after the separator
-	fn describe(arg_spec: &crate::picocli::command_line::ArgSpec, separator: &java::lang::String, value: &java::lang::String) -> java::lang::String {
+	fn describe(arg_spec: &ArgSpec, separator: &String, value: &String) -> String {
 		let prefix: String = if (arg_spec.is_option()) { (arg_spec as OptionSpec).longest_name() } else { "params[" + (arg_spec as PositionalParamSpec).index() + "]" };
 		return if arg_spec.arity().min > 0 { prefix + separator + value } else { prefix };
 	}
 
-	fn interpolate(&self, value: &java::lang::String) -> java::lang::String {
+	fn interpolate(&self, value: &String) -> String {
 		return if self.command_spec == null { value } else { self.command_spec.interpolator.interpolate(value) };
 	}
 
-	fn interpolate(&self, values: &[java::lang::String]) -> &[java::lang::String] {
+	fn interpolate(&self, values: &[String]) -> &[String] {
 		return if self.command_spec == null { values } else { self.command_spec.interpolator.interpolate(values) };
 	}
 }
 
 struct Builder<T> {
-	user_object: java::lang::Object,
-	arity: crate::picocli::command_line::Range,
-	description: &[java::lang::String],
-	description_key: java::lang::String,
+	user_object: Object,
+	arity: Range,
+	description: &[String],
+	description_key: String,
 	required: bool,
 	originally_required: bool,
 	interactive: bool,
 	echo: bool,
-	prompt: java::lang::String,
-	param_label: java::lang::String,
+	prompt: String,
+	param_label: String,
 	hide_param_syntax: bool,
-	split_regex: java::lang::String,
-	split_regex_synopsis_label: java::lang::String,
+	split_regex: String,
+	split_regex_synopsis_label: String,
 	hidden: bool,
-	root: crate::picocli::command_line::ArgSpec,
+	root: ArgSpec,
 	inherited: bool,
-	r#type: java::lang::Class,
-	auxiliary_types: &[java::lang::Class],
-	type_info: crate::picocli::command_line::ITypeInfo,
-	converters: &[crate::picocli::command_line::ITypeConverter],
-	default_value: java::lang::String,
-	initial_value: java::lang::Object,
+	r#type: Class,
+	auxiliary_types: &[Class],
+	type_info: ITypeInfo,
+	converters: &[ITypeConverter],
+	default_value: String,
+	initial_value: Object,
 	has_initial_value: bool = true,
-	initial_value_state: crate::picocli::command_line::InitialValueState = crate::picocli::command_line::InitialValueState::Unavailable,
-	show_default_value: crate::picocli::command_line::Visibility,
-	completion_candidates: java::lang::Iterable,
-	parameter_consumer: crate::picocli::command_line::IParameterConsumer,
-	preprocessor: crate::picocli::command_line::IParameterPreprocessor,
-	to_string: java::lang::String,
-	getter: crate::picocli::command_line::IGetter = ObjectBinding::new(),
-	setter: crate::picocli::command_line::ISetter = getter as ISetter,
-	scope: crate::picocli::command_line::IScope = ObjectScope::new(null),
-	scope_type: crate::picocli::command_line::ScopeType = crate::picocli::command_line::ScopeType::Local,
-	annotated_element: crate::picocli::command_line::IAnnotatedElement,
-	map_fallback_value: java::lang::String = crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-	original_default_value: java::lang::String = crate::picocli::command_line::ArgSpec::UNSPECIFIED,
-	original_map_fallback_value: java::lang::String = crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+	initial_value_state: InitialValueState = crate::picocli::command_line::InitialValueState::Unavailable,
+	show_default_value: Visibility,
+	completion_candidates: Iterable,
+	parameter_consumer: IParameterConsumer,
+	preprocessor: IParameterPreprocessor,
+	to_string: String,
+	getter: IGetter = ObjectBinding::new(),
+	setter: ISetter = getter as ISetter,
+	scope: IScope = ObjectScope::new(null),
+	scope_type: ScopeType = crate::picocli::command_line::ScopeType::Local,
+	annotated_element: IAnnotatedElement,
+	map_fallback_value: String = crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+	original_default_value: String = crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+	original_map_fallback_value: String = crate::picocli::command_line::ArgSpec::UNSPECIFIED,
 }
 
 impl<T> Builder {
-	fn new() -> crate::picocli::command_line::Builder {
+	fn new() -> Builder {
 		Builder {
 			user_object: null,
 			arity: null,
@@ -10493,7 +10495,7 @@ impl<T> Builder {
 		}
 	}
 
-	fn new(original: &crate::picocli::command_line::ArgSpec) -> crate::picocli::command_line::Builder {
+	fn new(original: &ArgSpec) -> Builder {
 		let mut self_ = Builder {
 			user_object: null,
 			arity: null,
@@ -10564,7 +10566,7 @@ impl<T> Builder {
 		self_
 	}
 
-	fn new(annotated_element: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Builder {
+	fn new(annotated_element: &IAnnotatedElement) -> Builder {
 		let mut self_ = Builder {
 			user_object: null,
 			arity: null,
@@ -10611,7 +10613,7 @@ impl<T> Builder {
 		self_
 	}
 
-	fn new(option: &crate::picocli::command_line::Option, annotated_element: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
+	fn new(option: &Option, annotated_element: &IAnnotatedElement, factory: &IFactory) -> Builder {
 		let mut self_ = Builder::new(annotated_element);
 
 		self_.arity = Range::option_arity(annotated_element);
@@ -10648,7 +10650,7 @@ impl<T> Builder {
 		self_
 	}
 
-	fn new(parameters: &crate::picocli::command_line::Parameters, annotated_element: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
+	fn new(parameters: &Parameters, annotated_element: &IAnnotatedElement, factory: &IFactory) -> Builder {
 		let mut self_ = Builder::new(annotated_element);
 
 		self_.arity = Range::parameter_arity(annotated_element);
@@ -10656,7 +10658,7 @@ impl<T> Builder {
 		self_.required = self_.arity.min > 0;
 		// method parameters may be positional parameters without @Parameters annotation
 		if parameters == null {
-			self_.param_label = crate::picocli::command_line::Builder::infer_label(null, annotated_element);
+			self_.param_label = Builder::infer_label(null, annotated_element);
 		} else {
 			self_.param_label = self_.infer_label(&parameters.param_label(), annotated_element);
 			self_.hide_param_syntax = parameters.hide_param_syntax();
@@ -10692,8 +10694,8 @@ impl<T> Builder {
 		self_
 	}
 
-	fn infer_label(label: &java::lang::String, annotated_element: &crate::picocli::command_line::IAnnotatedElement) -> java::lang::String {
-		if !crate::picocli::command_line::CommandLine::empty(label) {
+	fn infer_label(label: &String, annotated_element: &IAnnotatedElement) -> String {
+		if !CommandLine::empty(label) {
 			return label.trim();
 		}
 		let mut name: String = annotated_element.get_name();
@@ -10715,7 +10717,7 @@ impl<T> Builder {
 		return "<" + name + ">";
 	}
 
-	pub fn build(&self) -> crate::picocli::command_line::ArgSpec {}
+	pub fn build(&self) -> ArgSpec {}
 
 	// subclasses must override to return "this"
 	fn r#self(&self) -> T {}
@@ -10744,13 +10746,13 @@ impl<T> Builder {
 	/// @see Option#prompt()
 	/// @see Parameters#prompt()
 	/// @since 4.6
-	pub fn prompt(&self) -> java::lang::String {
+	pub fn prompt(&self) -> String {
 		return self.prompt;
 	}
 
 	/// Returns the description of this option, used when generating the usage documentation.
 	/// @see Option#description()
-	pub fn description(&self) -> &[java::lang::String] {
+	pub fn description(&self) -> &[String] {
 		return self.description;
 	}
 
@@ -10758,20 +10760,20 @@ impl<T> Builder {
 	/// @see Option#descriptionKey()
 	/// @see Parameters#descriptionKey()
 	/// @since 3.6
-	pub fn description_key(&self) -> java::lang::String {
+	pub fn description_key(&self) -> String {
 		return self.description_key;
 	}
 
 	/// Returns how many arguments this option or positional parameter requires.
 	/// @see Option#arity()
-	pub fn arity(&self) -> crate::picocli::command_line::Range {
+	pub fn arity(&self) -> Range {
 		return self.arity;
 	}
 
 	/// Returns the name of the option or positional parameter used in the usage help message.
 	/// @see Option#paramLabel()
 	/// @see Parameters#paramLabel()
-	pub fn param_label(&self) -> java::lang::String {
+	pub fn param_label(&self) -> String {
 		return self.param_label;
 	}
 
@@ -10786,7 +10788,7 @@ impl<T> Builder {
 	/// Returns auxiliary type information used when the {@link #type()} is a generic container like
 	/// {@code Collection}, {@code Map}, {@code Optional} or an abstract class.
 	/// @see Option#type()
-	pub fn auxiliary_types(&self) -> &[java::lang::Class] {
+	pub fn auxiliary_types(&self) -> &[Class] {
 		return self.auxiliary_types;
 	}
 
@@ -10794,20 +10796,20 @@ impl<T> Builder {
 	/// argument into a strongly typed value (or key-value pair for map fields). This is useful when a particular
 	/// option or positional parameter should use a custom conversion that is different from the normal conversion for the arg spec's type.
 	/// @see Option#converter()
-	pub fn converters(&self) -> &[crate::picocli::command_line::ITypeConverter] {
+	pub fn converters(&self) -> &[ITypeConverter] {
 		return self.converters;
 	}
 
 	/// Returns a regular expression to split option parameter values or {@code ""} if the value should not be split.
 	/// @see Option#split()
-	pub fn split_regex(&self) -> java::lang::String {
+	pub fn split_regex(&self) -> String {
 		return self.split_regex;
 	}
 
 	/// Returns a regular expression to split option parameter for usage information.
 	/// @see Option#splitSynopsisLabel()
 	/// @since 4.3
-	pub fn split_regex_synopsis_label(&self) -> java::lang::String {
+	pub fn split_regex_synopsis_label(&self) -> String {
 		return self.split_regex_synopsis_label;
 	}
 
@@ -10828,28 +10830,28 @@ impl<T> Builder {
 	/// or {@code null} if it was not.
 	/// @see Option#scope()
 	/// @since 4.6.0
-	pub fn root(&self) -> crate::picocli::command_line::ArgSpec {
+	pub fn root(&self) -> ArgSpec {
 		return self.root;
 	}
 
 	/// Returns the type to convert the option or positional parameter to before {@linkplain #setValue(Object) setting} the value.
 	/// This may be a container type like {@code List}, {@code Map}, or {@code Optional},
 	/// in which case the type or types of the elements are returned by {@link #auxiliaryTypes()}.
-	pub fn r#type(&self) -> java::lang::Class {
+	pub fn r#type(&self) -> Class {
 		return self.r#type;
 	}
 
 	/// Returns the type info for this option or positional parameter.
 	/// @return type information that does not require {@code Class} objects and be constructed both at runtime and compile time
 	/// @since 4.0
-	pub fn type_info(&self) -> crate::picocli::command_line::ITypeInfo {
+	pub fn type_info(&self) -> ITypeInfo {
 		return self.type_info;
 	}
 
 	/// Returns the user object associated with this option or positional parameters.
 	/// @return may return the annotated program element, or some other useful object
 	/// @since 4.0
-	pub fn user_object(&self) -> java::lang::Object {
+	pub fn user_object(&self) -> Object {
 		return self.user_object;
 	}
 
@@ -10861,20 +10863,20 @@ impl<T> Builder {
 	/// @see Option#mapFallbackValue()
 	/// @see Parameters#mapFallbackValue()
 	/// @since 4.6
-	pub fn map_fallback_value(&self) -> java::lang::String {
+	pub fn map_fallback_value(&self) -> String {
 		return self.map_fallback_value;
 	}
 
 	/// Returns the default value of this option or positional parameter, before splitting and type conversion.
 	/// A value of {@code null} means this option or positional parameter does not have a default.
-	pub fn default_value(&self) -> java::lang::String {
+	pub fn default_value(&self) -> String {
 		return self.default_value;
 	}
 
 	/// Returns the initial value this option or positional parameter. If {@link #hasInitialValue()} is true,
 	/// the option will be reset to the initial value before parsing (regardless of whether a default value exists),
 	/// to clear values that would otherwise remain from parsing previous input.
-	pub fn initial_value(&self) -> java::lang::Object {
+	pub fn initial_value(&self) -> Object {
 		return self.initial_value;
 	}
 
@@ -10885,52 +10887,52 @@ impl<T> Builder {
 	}
 
 	/// Returns whether this option or positional parameter's default value should be shown in the usage help.
-	pub fn show_default_value(&self) -> crate::picocli::command_line::Visibility {
+	pub fn show_default_value(&self) -> Visibility {
 		return self.show_default_value;
 	}
 
 	/// Returns the completion candidates for this option or positional parameter, or {@code null}.
 	/// @since 3.2
-	pub fn completion_candidates(&self) -> java::lang::Iterable {
+	pub fn completion_candidates(&self) -> Iterable {
 		return self.completion_candidates;
 	}
 
 	/// Returns the custom parameter handler for this option or positional parameter, or {@code null}.
 	/// @since 4.0
-	pub fn parameter_consumer(&self) -> crate::picocli::command_line::IParameterConsumer {
+	pub fn parameter_consumer(&self) -> IParameterConsumer {
 		return self.parameter_consumer;
 	}
 
 	/// Returns the custom {@code IParameterPreprocessor} to either replace or complement picocli's parsing logic
 	/// for the parameter(s) of this option or position, or {@code null}.
 	/// @since 4.6
-	pub fn preprocessor(&self) -> crate::picocli::command_line::IParameterPreprocessor {
+	pub fn preprocessor(&self) -> IParameterPreprocessor {
 		return self.preprocessor;
 	}
 
 	/// Returns the {@link IGetter} that is responsible for supplying the value of this argument.
-	pub fn getter(&self) -> crate::picocli::command_line::IGetter {
+	pub fn getter(&self) -> IGetter {
 		return self.getter;
 	}
 
 	/// Returns the {@link ISetter} that is responsible for modifying the value of this argument.
-	pub fn setter(&self) -> crate::picocli::command_line::ISetter {
+	pub fn setter(&self) -> ISetter {
 		return self.setter;
 	}
 
 	/// Returns the binding {@link IScope} that determines the instance of the enclosing element where the setter sets the value (or the getter gets the value) of this argument.
-	pub fn scope(&self) -> crate::picocli::command_line::IScope {
+	pub fn scope(&self) -> IScope {
 		return self.scope;
 	}
 
 	/// Returns the scope of this argument.
 	/// @return whether this argument applies to all descendent subcommands of the command where it is defined
 	/// @since 4.3
-	pub fn scope_type(&self) -> crate::picocli::command_line::ScopeType {
+	pub fn scope_type(&self) -> ScopeType {
 		return self.scope_type;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.to_string;
 	}
 
@@ -10953,14 +10955,14 @@ impl<T> Builder {
 	}
 
 	/// Sets the text displayed to the end user for an interactive option or positional parameter when asking for user input.
-	pub fn prompt(&mut self, prompt: &java::lang::String) -> T {
+	pub fn prompt(&mut self, prompt: &String) -> T {
 		self.prompt = prompt;
 		return self.r#self();
 	}
 
 	/// Sets the description of this option, used when generating the usage documentation, and returns this builder.
 	/// @see Option#description()
-	pub fn description(&mut self, description: &[java::lang::String]) -> T {
+	pub fn description(&mut self, description: &[String]) -> T {
 		self.description = Assert::not_null(description, "description")?.clone();
 		return self.r#self();
 	}
@@ -10969,24 +10971,24 @@ impl<T> Builder {
 	/// @see Option#descriptionKey()
 	/// @see Parameters#descriptionKey()
 	/// @since 3.6
-	pub fn description_key(&mut self, description_key: &java::lang::String) -> T {
+	pub fn description_key(&mut self, description_key: &String) -> T {
 		self.descriptionKey = description_key;
 		return self.r#self();
 	}
 
 	/// Sets how many arguments this option or positional parameter requires, and returns this builder.
-	pub fn arity(&mut self, range: &java::lang::String) -> T {
+	pub fn arity(&mut self, range: &String) -> T {
 		return self.arity(&Range::value_of(range));
 	}
 
 	/// Sets how many arguments this option or positional parameter requires, and returns this builder.
-	pub fn arity(&mut self, arity: &crate::picocli::command_line::Range) -> T {
+	pub fn arity(&mut self, arity: &Range) -> T {
 		self.arity = Assert::not_null(arity, "arity")?;
 		return self.r#self();
 	}
 
 	/// Sets the name of the option or positional parameter used in the usage help message, and returns this builder.
-	pub fn param_label(&mut self, param_label: &java::lang::String) -> T {
+	pub fn param_label(&mut self, param_label: &String) -> T {
 		self.paramLabel = Assert::not_null(param_label, "paramLabel")?;
 		return self.r#self();
 	}
@@ -11003,52 +11005,52 @@ impl<T> Builder {
 	/// Sets auxiliary type information, and returns this builder.
 	/// @param types  the element type(s) when the {@link #type()} is a generic type like {@code Collection}, {@code Map} or {@code Optional};
 	/// or the concrete type when the {@link #type()} is an abstract class.
-	pub fn auxiliary_types(&mut self, types: &[java::lang::Class]) -> T {
+	pub fn auxiliary_types(&mut self, types: &[Class]) -> T {
 		self.auxiliaryTypes = Assert::not_null(types, "types")?.clone();
 		return self.r#self();
 	}
 
 	/// Sets option/positional param-specific converter (or converters for Maps), and returns this builder.
-	pub fn converters(&mut self, cs: &[crate::picocli::command_line::ITypeConverter]) -> T {
+	pub fn converters(&mut self, cs: &[ITypeConverter]) -> T {
 		self.converters = Assert::not_null(cs, "type converters")?.clone();
 		return self.r#self();
 	}
 
 	/// Sets a regular expression to split option parameter values or {@code ""} if the value should not be split, and returns this builder.
-	pub fn split_regex(&mut self, split_regex: &java::lang::String) -> T {
+	pub fn split_regex(&mut self, split_regex: &String) -> T {
 		self.splitRegex = Assert::not_null(split_regex, "splitRegex")?;
 		return self.r#self();
 	}
 
 	/// Sets a regular expression to split option parameter for usage information.
-	pub fn split_regex_synopsis_label(&mut self, split_regex_synopsis_label: &java::lang::String) -> T {
+	pub fn split_regex_synopsis_label(&mut self, split_regex_synopsis_label: &String) -> T {
 		self.splitRegexSynopsisLabel = Assert::not_null(split_regex_synopsis_label, "splitRegexSynopsisLabel")?;
 		return self.r#self();
 	}
 
 	/// Sets whether this option or positional parameter's default value should be shown in the usage help, and returns this builder.
-	pub fn show_default_value(&mut self, visibility: &crate::picocli::command_line::Visibility) -> T {
+	pub fn show_default_value(&mut self, visibility: &Visibility) -> T {
 		self.show_default_value = Assert::not_null(visibility, "visibility")?;
 		return self.r#self();
 	}
 
 	/// Sets the completion candidates for this option or positional parameter, and returns this builder.
 	/// @since 3.2
-	pub fn completion_candidates(&mut self, completion_candidates: &java::lang::Iterable) -> T {
+	pub fn completion_candidates(&mut self, completion_candidates: &Iterable) -> T {
 		self.completionCandidates = completion_candidates;
 		return self.r#self();
 	}
 
 	/// Sets the parameterConsumer for this option or positional parameter, and returns this builder.
 	/// @since 4.0
-	pub fn parameter_consumer(&mut self, parameter_consumer: &crate::picocli::command_line::IParameterConsumer) -> T {
+	pub fn parameter_consumer(&mut self, parameter_consumer: &IParameterConsumer) -> T {
 		self.parameterConsumer = parameter_consumer;
 		return self.r#self();
 	}
 
 	/// Sets the custom {@code IParameterPreprocessor} for this option or position, and returns this builder.
 	/// @since 4.6
-	pub fn preprocessor(&mut self, preprocessor: &crate::picocli::command_line::IParameterPreprocessor) -> T {
+	pub fn preprocessor(&mut self, preprocessor: &IParameterPreprocessor) -> T {
 		self.preprocessor = preprocessor;
 		return self.r#self();
 	}
@@ -11068,14 +11070,14 @@ impl<T> Builder {
 
 	/// Sets the root object for this inherited option, and returns this builder.
 	/// @since 4.6.0
-	pub fn root(&mut self, root: &crate::picocli::command_line::ArgSpec) -> T {
+	pub fn root(&mut self, root: &ArgSpec) -> T {
 		self.root = root;
 		return self.r#self();
 	}
 
 	/// Sets the type to convert the option or positional parameter to before {@linkplain #setValue(Object) setting} the value, and returns this builder.
 	/// @param propertyType the type of this option or parameter. For multi-value options and positional parameters this can be an array, or a (sub-type of) Collection or Map.
-	pub fn r#type(&mut self, property_type: &java::lang::Class) -> T {
+	pub fn r#type(&mut self, property_type: &Class) -> T {
 		self.type = Assert::not_null(property_type, "type")?;
 		return self.r#self();
 	}
@@ -11083,12 +11085,12 @@ impl<T> Builder {
 	/// Sets the type info for this option or positional parameter, and returns this builder.
 	/// @param typeInfo type information that does not require {@code Class} objects and be constructed both at runtime and compile time
 	/// @since 4.0
-	pub fn type_info(&mut self, type_info: &crate::picocli::command_line::ITypeInfo) -> T {
+	pub fn type_info(&mut self, type_info: &ITypeInfo) -> T {
 		self.set_type_info(&Assert::not_null(type_info, "typeInfo")?);
 		return self.r#self();
 	}
 
-	fn set_type_info(&mut self, new_value: &crate::picocli::command_line::ITypeInfo) {
+	fn set_type_info(&mut self, new_value: &ITypeInfo) {
 		self.typeInfo = new_value;
 		if self.type_info != null {
 			self.r#type = self.type_info.get_type();
@@ -11099,7 +11101,7 @@ impl<T> Builder {
 	/// Sets the user object associated with this option or positional parameters, and returns this builder.
 	/// @param userObject may be the annotated program element, or some other useful object
 	/// @since 4.0
-	pub fn user_object(&mut self, user_object: &java::lang::Object) -> T {
+	pub fn user_object(&mut self, user_object: &Object) -> T {
 		self.userObject = Assert::not_null(user_object, "userObject")?;
 		return self.r#self();
 	}
@@ -11111,7 +11113,7 @@ impl<T> Builder {
 	/// @see Option#mapFallbackValue()
 	/// @see Parameters#mapFallbackValue()
 	/// @since 4.6
-	pub fn map_fallback_value(&mut self, fallback_value: &java::lang::String) -> crate::picocli::command_line::Builder {
+	pub fn map_fallback_value(&mut self, fallback_value: &String) -> Builder {
 		self.mapFallbackValue = fallback_value;
 		return self.r#self();
 	}
@@ -11119,7 +11121,7 @@ impl<T> Builder {
 	/// Sets the default value of this option or positional parameter to the specified value, and returns this builder.
 	/// Before parsing the command line, the result of {@linkplain #splitRegex() splitting} and {@linkplain #converters() type converting}
 	/// this default value is applied to the option or positional parameter. A value of {@code null} or {@code "__no_default_value__"} means no default.
-	pub fn default_value(&mut self, default_value: &java::lang::String) -> T {
+	pub fn default_value(&mut self, default_value: &String) -> T {
 		self.defaultValue = default_value;
 		return self.r#self();
 	}
@@ -11129,9 +11131,9 @@ impl<T> Builder {
 	/// of whether a default value exists), to clear values that would otherwise remain from parsing previous input.
 	// TODO test ModelCommandSpecTest.testDontClearScalarOptionOldValueBeforeParseIfInitialValueFalse and Groovy CliBuilder before setting state to CACHED
 	//   testDontClearListOptionOldValueBeforeParseIfInitialValueFalse and testDontClearArrayOptionOldValueBeforeParse
-	pub fn initial_value(&mut self, initial_value: &java::lang::Object) -> T {
+	pub fn initial_value(&mut self, initial_value: &Object) -> T {
 		self.initialValue = initial_value;
-		/* initialValueState = InitialValueState.CACHED;*/ 
+		/* initialValueState = InitialValueState.CACHED;*/
 		return self.r#self();
 	}
 
@@ -11143,32 +11145,32 @@ impl<T> Builder {
 	}
 
 	/// Sets the {@link IGetter} that is responsible for getting the value of this argument, and returns this builder.
-	pub fn getter(&mut self, getter: &crate::picocli::command_line::IGetter) -> T {
+	pub fn getter(&mut self, getter: &IGetter) -> T {
 		self.getter = getter;
 		return self.r#self();
 	}
 
 	/// Sets the {@link ISetter} that is responsible for modifying the value of this argument, and returns this builder.
-	pub fn setter(&mut self, setter: &crate::picocli::command_line::ISetter) -> T {
+	pub fn setter(&mut self, setter: &ISetter) -> T {
 		self.setter = setter;
 		return self.r#self();
 	}
 
 	/// Sets the binding {@link IScope} that targets where the setter sets the value, and returns this builder.
-	pub fn scope(&mut self, scope: &crate::picocli::command_line::IScope) -> T {
+	pub fn scope(&mut self, scope: &IScope) -> T {
 		self.scope = scope;
 		return self.r#self();
 	}
 
 	/// Sets the scope of where this argument applies: only this command, or also all sub (and sub-sub) commands, and returns this builder.
 	/// @since 4.3
-	pub fn scope_type(&mut self, scope_type: &crate::picocli::command_line::ScopeType) -> T {
+	pub fn scope_type(&mut self, scope_type: &ScopeType) -> T {
 		self.scopeType = scope_type;
 		return self.r#self();
 	}
 
 	/// Sets the string representation of this option or positional parameter to the specified value, and returns this builder.
-	pub fn with_to_string(&mut self, to_string: &java::lang::String) -> T {
+	pub fn with_to_string(&mut self, to_string: &String) -> T {
 		self.toString = to_string;
 		return self.r#self();
 	}
@@ -11216,44 +11218,44 @@ impl<T> Builder {
 /// </p>
 /// @since 3.0
 pub struct OptionSpec {
-	base: crate::picocli::command_line::ArgSpec,
-	names: &[java::lang::String],
+	base: ArgSpec,
+	names: &[String],
 	help: bool,
 	usage_help: bool,
 	version_help: bool,
 	negatable: bool,
-	fallback_value: java::lang::String,
-	original_fallback_value: java::lang::String,
+	fallback_value: String,
+	original_fallback_value: String,
 	order: i32,
 }
 
 impl OptionSpec {
-	pub const DEFAULT_FALLBACK_VALUE: java::lang::String = "";
+	pub const DEFAULT_FALLBACK_VALUE: String = "";
 
 	const DEFAULT_ORDER: i32 = -1;
 
-	pub fn builder(name: &java::lang::String, names: &[java::lang::String]) -> crate::picocli::command_line::Builder {
+	pub fn builder(name: &String, names: &[String]) -> Builder {
 		let copy: [Option<String>; Assert::not_null(names, "names")?.length + 1] = [None; Assert::not_null(names, "names")?.length + 1];
 		copy[0] = Assert::not_null(name, "name")?;
 		System::arraycopy(names, 0, copy, 1, names.length);
 		return Builder::new(copy);
 	}
 
-	pub fn builder(names: &[java::lang::String]) -> crate::picocli::command_line::Builder {
+	pub fn builder(names: &[String]) -> Builder {
 		return Builder::new(names);
 	}
 
-	pub fn builder(source: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
+	pub fn builder(source: &IAnnotatedElement, factory: &IFactory) -> Builder {
 		return Builder::new(source, factory);
 	}
 
 	/// Returns a Builder initialized from the specified {@code OptionSpec}.
 	/// @since 4.0
-	pub fn builder(original: &crate::picocli::command_line::OptionSpec) -> crate::picocli::command_line::Builder {
+	pub fn builder(original: &OptionSpec) -> Builder {
 		return Builder::new(original);
 	}
 
-	fn new(builder: &crate::picocli::command_line::Builder) /* thrown(picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::OptionSpec {
+	fn new(builder: &Builder) /* thrown(picocli.CommandLine.InitializationException) */ -> OptionSpec {
 		let mut self_ = OptionSpec {
 			base: ArgSpec::new(builder),
 			names: null,
@@ -11292,7 +11294,7 @@ impl OptionSpec {
 
 	/// Returns a new Builder initialized with the attributes from this {@code OptionSpec}. Calling {@code build} immediately will return a copy of this {@code OptionSpec}.
 	/// @return a builder that can create a copy of this spec
-	pub fn to_builder(&self) -> crate::picocli::command_line::Builder {
+	pub fn to_builder(&self) -> Builder {
 		return Builder::new(self);
 	}
 
@@ -11311,7 +11313,7 @@ impl OptionSpec {
 	/// Returns the additional lookup keys for finding description lines in the resource bundle for this option.
 	/// @return option names (after variable interpolation), without leading hyphens, slashes and other non-Java identifier characters.
 	/// @since 4.0
-	fn get_additional_description_keys(&self) -> java::util::Collection {
+	fn get_additional_description_keys(&self) -> Collection {
 		let result: Set = LinkedHashSet::new();
 		for name in self.names() {
 			result.add(&CommandSpec::strip_prefix(name));
@@ -11321,18 +11323,18 @@ impl OptionSpec {
 
 	/// Returns one or more option names. The returned array will contain at least one option name.
 	/// @see Option#names()
-	pub fn names(&self) -> &[java::lang::String] {
+	pub fn names(&self) -> &[String] {
 		return self.interpolate(&self.names.clone());
 	}
 
 	/// Returns the longest {@linkplain #names() option name}.
-	pub fn longest_name(&self) -> java::lang::String {
+	pub fn longest_name(&self) -> String {
 		return ShortestFirst::longest_first(&self.names())[0];
 	}
 
 	/// Returns the shortest {@linkplain #names() option name}.
 	/// @since 3.8
-	pub fn shortest_name(&self) -> java::lang::String {
+	pub fn shortest_name(&self) -> String {
 		return ShortestFirst::sort(&self.names())[0];
 	}
 
@@ -11378,11 +11380,11 @@ impl OptionSpec {
 	/// @see Option#fallbackValue()
 	/// @see #defaultValue()
 	/// @since 4.0
-	pub fn fallback_value(&self) -> java::lang::String {
+	pub fn fallback_value(&self) -> String {
 		return self.interpolate(self.fallback_value);
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -11398,24 +11400,24 @@ impl OptionSpec {
 	}
 }
 
-impl crate::picocli::command_line::IOrdered for OptionSpec {}
+impl IOrdered for OptionSpec {}
 
 /// Builder responsible for creating valid {@code OptionSpec} objects.
 /// @since 3.0
 pub struct Builder {
 	base: Builder,
-	names: &[java::lang::String],
+	names: &[String],
 	help: bool,
 	usage_help: bool,
 	version_help: bool,
 	negatable: bool,
-	fallback_value: java::lang::String = crate::picocli::command_line::OptionSpec::DEFAULT_FALLBACK_VALUE,
-	original_fallback_value: java::lang::String = crate::picocli::command_line::ArgSpec::UNSPECIFIED,
+	fallback_value: String = crate::picocli::command_line::OptionSpec::DEFAULT_FALLBACK_VALUE,
+	original_fallback_value: String = crate::picocli::command_line::ArgSpec::UNSPECIFIED,
 	order: i32 = crate::picocli::command_line::OptionSpec::DEFAULT_ORDER,
 }
 
 impl Builder {
-	fn new(names: &[java::lang::String]) -> crate::picocli::command_line::Builder {
+	fn new(names: &[String]) -> Builder {
 		let mut self_ = Builder {
 			base: Builder::new(),
 			names: null,
@@ -11430,7 +11432,7 @@ impl Builder {
 		self_
 	}
 
-	fn new(original: &crate::picocli::command_line::OptionSpec) -> crate::picocli::command_line::Builder {
+	fn new(original: &OptionSpec) -> Builder {
 		let mut self_ = Builder {
 			base: Builder::new(original),
 			names: null,
@@ -11452,7 +11454,7 @@ impl Builder {
 		self_
 	}
 
-	fn new(member: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
+	fn new(member: &IAnnotatedElement, factory: &IFactory) -> Builder {
 		let mut self_ = Builder {
 			base: Builder::new(&member.get_annotation(java::lang::class_of::<Option>()), member, factory),
 			names: null,
@@ -11476,18 +11478,18 @@ impl Builder {
 	}
 
 	/// Returns a valid {@code OptionSpec} instance.
-	pub fn build(&self) -> crate::picocli::command_line::OptionSpec {
+	pub fn build(&self) -> OptionSpec {
 		return OptionSpec::new(self);
 	}
 
 	/// Returns this builder.
-	fn r#self(&self) -> crate::picocli::command_line::Builder {
+	fn r#self(&self) -> Builder {
 		return self;
 	}
 
 	/// Returns one or more option names. At least one option name is required.
 	/// @see Option#names()
-	pub fn names(&self) -> &[java::lang::String] {
+	pub fn names(&self) -> &[String] {
 		return self.names.clone();
 	}
 
@@ -11522,7 +11524,7 @@ impl Builder {
 	/// parameter if the option was specified on the command line without parameter.
 	/// @see Option#fallbackValue()
 	/// @since 4.0
-	pub fn fallback_value(&self) -> java::lang::String {
+	pub fn fallback_value(&self) -> String {
 		return self.fallback_value;
 	}
 
@@ -11537,32 +11539,32 @@ impl Builder {
 
 	/// Replaces the option names with the specified values. At least one option name is required, and returns this builder.
 	/// @return this builder instance to provide a fluent interface
-	pub fn names(&mut self, names: &[java::lang::String]) -> crate::picocli::command_line::Builder {
+	pub fn names(&mut self, names: &[String]) -> Builder {
 		self.names = Assert::not_null(names, "names")?.clone();
 		return self.r#self();
 	}
 
 	/// Sets whether this option disables validation of the other arguments, and returns this builder.
-	pub fn help(&mut self, help: bool) -> crate::picocli::command_line::Builder {
+	pub fn help(&mut self, help: bool) -> Builder {
 		self.help = help;
 		return self.r#self();
 	}
 
 	/// Sets whether this option allows the user to request usage help, and returns this builder.
-	pub fn usage_help(&mut self, usage_help: bool) -> crate::picocli::command_line::Builder {
+	pub fn usage_help(&mut self, usage_help: bool) -> Builder {
 		self.usageHelp = usage_help;
 		return self.r#self();
 	}
 
 	/// Sets whether this option allows the user to request version information, and returns this builder.
-	pub fn version_help(&mut self, version_help: bool) -> crate::picocli::command_line::Builder {
+	pub fn version_help(&mut self, version_help: bool) -> Builder {
 		self.versionHelp = version_help;
 		return self.r#self();
 	}
 
 	/// Sets whether a negative version for this boolean option is automatically added, and returns this builder.
 	/// @since 4.0
-	pub fn negatable(&mut self, negatable: bool) -> crate::picocli::command_line::Builder {
+	pub fn negatable(&mut self, negatable: bool) -> Builder {
 		self.negatable = negatable;
 		return self.r#self();
 	}
@@ -11571,14 +11573,14 @@ impl Builder {
 	/// parameter if the option was specified on the command line without parameter, and returns this builder.
 	/// @see Option#fallbackValue()
 	/// @since 4.0
-	pub fn fallback_value(&mut self, fallback_value: &java::lang::String) -> crate::picocli::command_line::Builder {
+	pub fn fallback_value(&mut self, fallback_value: &String) -> Builder {
 		self.fallbackValue = fallback_value;
 		return self.r#self();
 	}
 
 	/// Sets the position in the options list in the usage help message at which this option should be shown, and returns this builder.
 	/// @since 3.9
-	pub fn order(&mut self, order: i32) -> crate::picocli::command_line::Builder {
+	pub fn order(&mut self, order: i32) -> Builder {
 		self.order = order;
 		return self.r#self();
 	}
@@ -11626,14 +11628,14 @@ impl Builder {
 /// </p>
 /// @since 3.0
 pub struct PositionalParamSpec {
-	base: crate::picocli::command_line::ArgSpec,
-	index: crate::picocli::command_line::Range,
-	capacity: crate::picocli::command_line::Range,
-	builder_capacity: crate::picocli::command_line::Range,
+	base: ArgSpec,
+	index: Range,
+	capacity: Range,
+	builder_capacity: Range,
 }
 
 impl PositionalParamSpec {
-	fn new(builder: &crate::picocli::command_line::Builder) -> crate::picocli::command_line::PositionalParamSpec {
+	fn new(builder: &Builder) -> PositionalParamSpec {
 		let mut self_ = PositionalParamSpec {
 			base: ArgSpec::new(builder),
 			index: null,
@@ -11658,23 +11660,23 @@ impl PositionalParamSpec {
 		self.capacity = if self.builder_capacity == null { Range::parameter_capacity(&self.arity(), self.index) } else { self.builder_capacity };
 	}
 
-	pub fn builder() -> crate::picocli::command_line::Builder {
+	pub fn builder() -> Builder {
 		return Builder::new();
 	}
 
 	/// Returns a Builder initialized from the specified {@code PositionalSpec}.
 	/// @since 4.0
-	pub fn builder(original: &crate::picocli::command_line::PositionalParamSpec) -> crate::picocli::command_line::Builder {
+	pub fn builder(original: &PositionalParamSpec) -> Builder {
 		return Builder::new(original);
 	}
 
-	pub fn builder(source: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
+	pub fn builder(source: &IAnnotatedElement, factory: &IFactory) -> Builder {
 		return Builder::new(source, factory);
 	}
 
 	/// Returns a new Builder initialized with the attributes from this {@code PositionalParamSpec}. Calling {@code build} immediately will return a copy of this {@code PositionalParamSpec}.
 	/// @return a builder that can create a copy of this spec
-	pub fn to_builder(&self) -> crate::picocli::command_line::Builder {
+	pub fn to_builder(&self) -> Builder {
 		return Builder::new(self);
 	}
 
@@ -11689,17 +11691,17 @@ impl PositionalParamSpec {
 	/// Returns the additional lookup keys for finding description lines in the resource bundle for this positional parameter.
 	/// @return a collection with the following single value: {@code paramLabel() + "[" + index() + "]"}.
 	/// @since 4.0
-	fn get_additional_description_keys(&self) -> java::util::Collection {
+	fn get_additional_description_keys(&self) -> Collection {
 		return Collections::singletonList(self.param_label() + "[" + self.index() + "]");
 	}
 
 	/// Returns an index or range specifying which of the command line arguments should be assigned to this positional parameter.
 	/// @see Parameters#index()
-	pub fn index(&self) -> crate::picocli::command_line::Range {
+	pub fn index(&self) -> Range {
 		return self.index;
 	}
 
-	fn capacity(&self) -> crate::picocli::command_line::Range {
+	fn capacity(&self) -> Range {
 		return self.capacity;
 	}
 
@@ -11707,7 +11709,7 @@ impl PositionalParamSpec {
 		return self.base.hash_code_impl() + 37 * Assert::hash_code(self.capacity) + 37 * Assert::hash_code(self.index);
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -11723,12 +11725,12 @@ impl PositionalParamSpec {
 /// @since 3.0
 pub struct Builder {
 	base: Builder,
-	capacity: crate::picocli::command_line::Range,
-	index: crate::picocli::command_line::Range,
+	capacity: Range,
+	index: Range,
 }
 
 impl Builder {
-	fn new() -> crate::picocli::command_line::Builder {
+	fn new() -> Builder {
 		Builder {
 			base: Builder::new(),
 			capacity: null,
@@ -11736,7 +11738,7 @@ impl Builder {
 		}
 	}
 
-	fn new(original: &crate::picocli::command_line::PositionalParamSpec) -> crate::picocli::command_line::Builder {
+	fn new(original: &PositionalParamSpec) -> Builder {
 		let mut self_ = Builder {
 			base: Builder::new(original),
 			capacity: null,
@@ -11748,7 +11750,7 @@ impl Builder {
 		self_
 	}
 
-	fn new(member: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::Builder {
+	fn new(member: &IAnnotatedElement, factory: &IFactory) -> Builder {
 		let mut self_ = Builder {
 			base: Builder::new(&member.get_annotation(java::lang::class_of::<Parameters>()), member, factory),
 			capacity: null,
@@ -11761,37 +11763,37 @@ impl Builder {
 	}
 
 	/// Returns a valid {@code PositionalParamSpec} instance.
-	pub fn build(&self) -> crate::picocli::command_line::PositionalParamSpec {
+	pub fn build(&self) -> PositionalParamSpec {
 		return PositionalParamSpec::new(self);
 	}
 
 	/// Returns this builder.
-	fn r#self(&self) -> crate::picocli::command_line::Builder {
+	fn r#self(&self) -> Builder {
 		return self;
 	}
 
 	/// Returns an index or range specifying which of the command line arguments should be assigned to this positional parameter.
 	/// @see Parameters#index()
-	pub fn index(&self) -> crate::picocli::command_line::Range {
+	pub fn index(&self) -> Range {
 		return self.index;
 	}
 
 	/// Sets the index or range specifying which of the command line arguments should be assigned to this positional parameter, and returns this builder.
-	pub fn index(&mut self, range: &java::lang::String) -> crate::picocli::command_line::Builder {
+	pub fn index(&mut self, range: &String) -> Builder {
 		return self.index(&Range::value_of(range));
 	}
 
 	/// Sets the index or range specifying which of the command line arguments should be assigned to this positional parameter, and returns this builder.
-	pub fn index(&mut self, index: &crate::picocli::command_line::Range) -> crate::picocli::command_line::Builder {
+	pub fn index(&mut self, index: &Range) -> Builder {
 		self.index = index;
 		return self.r#self();
 	}
 
-	fn capacity(&self) -> crate::picocli::command_line::Range {
+	fn capacity(&self) -> Range {
 		return self.capacity;
 	}
 
-	fn capacity(&mut self, capacity: &crate::picocli::command_line::Range) -> crate::picocli::command_line::Builder {
+	fn capacity(&mut self, capacity: &Range) -> Builder {
 		self.capacity = capacity;
 		return self.r#self();
 	}
@@ -11811,33 +11813,33 @@ pub trait IOrdered {
 /// @see ArgGroup
 /// @since 4.0
 pub struct ArgGroupSpec {
-	heading: java::lang::String,
-	heading_key: java::lang::String,
+	heading: String,
+	heading_key: String,
 	exclusive: bool,
-	multiplicity: crate::picocli::command_line::Range,
+	multiplicity: Range,
 	validate: bool,
 	order: i32,
-	getter: crate::picocli::command_line::IGetter,
-	setter: crate::picocli::command_line::ISetter,
-	scope: crate::picocli::command_line::IScope,
-	type_info: crate::picocli::command_line::ITypeInfo,
-	subgroups: java::util::List,
-	args: java::util::Set,
-	messages: crate::picocli::command_line::Messages,
-	interpolator: crate::picocli::command_line::Interpolator,
-	parent_group: crate::picocli::command_line::ArgGroupSpec,
-	id: java::lang::String = "1",
-	spec_elements: java::util::List,
+	getter: IGetter,
+	setter: ISetter,
+	scope: IScope,
+	type_info: ITypeInfo,
+	subgroups: List,
+	args: Set,
+	messages: Messages,
+	interpolator: Interpolator,
+	parent_group: ArgGroupSpec,
+	id: String = "1",
+	spec_elements: List,
 }
 
 impl ArgGroupSpec {
 	const DEFAULT_ORDER: i32 = -1;
 
-	const NO_HEADING: java::lang::String = "__no_heading__";
+	const NO_HEADING: String = "__no_heading__";
 
-	const NO_HEADING_KEY: java::lang::String = "__no_heading_key__";
+	const NO_HEADING_KEY: String = "__no_heading_key__";
 
-	fn new(builder: &crate::picocli::command_line::Builder) /* thrown(picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::ArgGroupSpec {
+	fn new(builder: &Builder) /* thrown(picocli.CommandLine.InitializationException) */ -> ArgGroupSpec {
 		let mut self_ = ArgGroupSpec {
 			heading: null,
 			heading_key: null,
@@ -11910,14 +11912,14 @@ impl ArgGroupSpec {
 
 	/// Returns a new {@link Builder}.
 	/// @return a new ArgGroupSpec.Builder instance
-	pub fn builder() -> crate::picocli::command_line::Builder {
+	pub fn builder() -> Builder {
 		return Builder::new();
 	}
 
 	/// Returns a new {@link Builder} associated with the specified annotated element.
 	/// @param annotatedElement the annotated element containing {@code @Option} and {@code @Parameters}
 	/// @return a new ArgGroupSpec.Builder instance
-	pub fn builder(annotated_element: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Builder {
+	pub fn builder(annotated_element: &IAnnotatedElement) -> Builder {
 		return Builder::new(&Assert::not_null(annotated_element, "annotatedElement")?);
 	}
 
@@ -11934,7 +11936,7 @@ impl ArgGroupSpec {
 	/// For a group of co-occurring arguments, being required means that all arguments in the group must appear on the command line.
 	/// Ignored if {@link #validate()} is {@code false}.
 	/// @see ArgGroup#multiplicity()
-	pub fn multiplicity(&self) -> crate::picocli::command_line::Range {
+	pub fn multiplicity(&self) -> Range {
 		return self.multiplicity;
 	}
 
@@ -11956,7 +11958,7 @@ impl ArgGroupSpec {
 
 	/// Returns the heading of this group (may be {@code null}), used when generating the usage documentation.
 	/// @see ArgGroup#heading()
-	pub fn heading(&self) -> java::lang::String {
+	pub fn heading(&self) -> String {
 		let mut result: String = self.heading;
 		if self.messages() != null {
 			let new_value: String = self.messages().get_string(&self.heading_key(), null);
@@ -11969,24 +11971,24 @@ impl ArgGroupSpec {
 
 	/// Returns the heading key of this group (may be {@code null}), used to get the heading from a resource bundle.
 	/// @see ArgGroup#headingKey()
-	pub fn heading_key(&self) -> java::lang::String {
+	pub fn heading_key(&self) -> String {
 		return self.heading_key;
 	}
 
 	/// Returns the parent group that this group is part of, or {@code null} if this group is not part of a composite.
-	pub fn parent_group(&self) -> crate::picocli::command_line::ArgGroupSpec {
+	pub fn parent_group(&self) -> ArgGroupSpec {
 		return self.parent_group;
 	}
 
 	/// Return the subgroups that this group is composed of; may be empty but not {@code null}.
 	/// @return immutable list of subgroups that this group is composed of.
-	pub fn subgroups(&self) -> java::util::List {
+	pub fn subgroups(&self) -> List {
 		return self.subgroups;
 	}
 
 	/// Returns the list of program elements annotated with {@code {@literal @}Spec} configured for this group.
 	/// @since 4.6
-	pub fn spec_elements(&self) -> java::util::List {
+	pub fn spec_elements(&self) -> List {
 		return self.spec_elements;
 	}
 
@@ -11994,7 +11996,7 @@ impl ArgGroupSpec {
 	/// of the specified group, {@code false} otherwise.
 	/// @param group the group to check if it contains this group
 	/// @return {@code true} if this group is a subgroup or a nested sub-subgroup of the specified group
-	pub fn is_subgroup_of(&self, group: &crate::picocli::command_line::ArgGroupSpec) -> bool {
+	pub fn is_subgroup_of(&self, group: &ArgGroupSpec) -> bool {
 		for sub in group.subgroups {
 			if self == sub {
 				return true;
@@ -12008,26 +12010,26 @@ impl ArgGroupSpec {
 
 	/// Returns the type info for the annotated program element associated with this group.
 	/// @return type information that does not require {@code Class} objects and be constructed both at runtime and compile time
-	pub fn type_info(&self) -> crate::picocli::command_line::ITypeInfo {
+	pub fn type_info(&self) -> ITypeInfo {
 		return self.type_info;
 	}
 
 	/// Returns the {@link IGetter} that is responsible for supplying the value of the annotated program element associated with this group.
-	pub fn getter(&self) -> crate::picocli::command_line::IGetter {
+	pub fn getter(&self) -> IGetter {
 		return self.getter;
 	}
 
 	/// Returns the {@link ISetter} that is responsible for modifying the value of the annotated program element associated with this group.
-	pub fn setter(&self) -> crate::picocli::command_line::ISetter {
+	pub fn setter(&self) -> ISetter {
 		return self.setter;
 	}
 
 	/// Returns the {@link IScope} that determines where the setter sets the value (or the getter gets the value) of the annotated program element associated with this group.
-	pub fn scope(&self) -> crate::picocli::command_line::IScope {
+	pub fn scope(&self) -> IScope {
 		return self.scope;
 	}
 
-	fn user_object(&self) -> java::lang::Object {
+	fn user_object(&self) -> Object {
 		let r0 = 'try0: {
 			return match self.getter.get() {
 				Err(e) => break 'try0 Err(e),
@@ -12051,7 +12053,7 @@ impl ArgGroupSpec {
 		}
 	}
 
-	fn user_object_or(&self, default_value: &java::lang::Object) -> java::lang::Object {
+	fn user_object_or(&self, default_value: &Object) -> Object {
 		let r0 = 'try0: {
 			return match self.getter.get() {
 				Err(e) => break 'try0 Err(e),
@@ -12075,7 +12077,7 @@ impl ArgGroupSpec {
 		}
 	}
 
-	fn id(&self) -> java::lang::String {
+	fn id(&self) -> String {
 		return self.id;
 	}
 
@@ -12098,12 +12100,12 @@ impl ArgGroupSpec {
 	}
 
 	/// Returns the options and positional parameters in this group; may be empty but not {@code null}.
-	pub fn args(&self) -> java::util::Set {
+	pub fn args(&self) -> Set {
 		return self.args;
 	}
 
 	/// Returns the required options and positional parameters in this group; may be empty but not {@code null}.
-	pub fn required_args(&self) -> java::util::Set {
+	pub fn required_args(&self) -> Set {
 		let result: Set = LinkedHashSet::new(self.args);
 		{
 			let mut iter: Iterator = result.iterator();
@@ -12118,7 +12120,7 @@ impl ArgGroupSpec {
 
 	/// Returns the list of positional parameters configured for this group.
 	/// @return an immutable list of positional parameters in this group.
-	pub fn positional_parameters(&self) -> java::util::List {
+	pub fn positional_parameters(&self) -> List {
 		let result: List = ArrayList::new();
 		for arg in self.args() {
 			if java::lang::instance_of::<PositionalParamSpec>(arg) {
@@ -12130,7 +12132,7 @@ impl ArgGroupSpec {
 
 	/// Returns the list of options configured for this group.
 	/// @return an immutable list of options in this group.
-	pub fn options(&self) -> java::util::List {
+	pub fn options(&self) -> List {
 		let result: List = ArrayList::new();
 		for arg in self.args() {
 			if java::lang::instance_of::<OptionSpec>(arg) {
@@ -12143,11 +12145,11 @@ impl ArgGroupSpec {
 	/// Returns all options configured for this group and all subgroups.
 	/// @return an immutable list of all options in this group and its subgroups.
 	/// @since 4.4
-	pub fn all_options_nested(&self) -> java::util::List {
+	pub fn all_options_nested(&self) -> List {
 		return self.add_group_options_to_list_recursively(ArrayList::new());
 	}
 
-	fn add_group_options_to_list_recursively(&self, result: &java::util::List) -> java::util::List {
+	fn add_group_options_to_list_recursively(&self, result: &List) -> List {
 		result.addAll(&self.options());
 		for sub_group in self.subgroups() {
 			sub_group.add_group_options_to_list_recursively(result);
@@ -12158,11 +12160,11 @@ impl ArgGroupSpec {
 	/// Returns all positional parameters configured for this group and all subgroups.
 	/// @return an immutable list of all positional parameters in this group and its subgroups.
 	/// @since 4.4
-	pub fn all_positional_parameters_nested(&self) -> java::util::List {
+	pub fn all_positional_parameters_nested(&self) -> List {
 		return self.add_group_positionals_to_list_recursively(ArrayList::new());
 	}
 
-	fn add_group_positionals_to_list_recursively(&self, result: &java::util::List) -> java::util::List {
+	fn add_group_positionals_to_list_recursively(&self, result: &List) -> List {
 		result.addAll(&self.positional_parameters());
 		for sub_group in self.subgroups() {
 			sub_group.add_group_positionals_to_list_recursively(result);
@@ -12171,11 +12173,11 @@ impl ArgGroupSpec {
 	}
 
 	/// Returns the synopsis of this group.
-	pub fn synopsis(&self) -> java::lang::String {
+	pub fn synopsis(&self) -> String {
 		return self.synopsis_text(&Builder::new(crate::picocli::command_line::Ansi::Off).build(), HashSet::new()).to_string();
 	}
 
-	fn synopsis_unit(&self) -> java::lang::String {
+	fn synopsis_unit(&self) -> String {
 		let color_scheme: ColorScheme = Builder::new(crate::picocli::command_line::Ansi::Off).build();
 		return self.synopsis_unit_text(color_scheme, &self.raw_synopsis_unit_text(color_scheme, HashSet::new())).to_string();
 	}
@@ -12185,7 +12187,7 @@ impl ArgGroupSpec {
 	/// @param outparam_groupArgs all options and positional parameters in the groups this method generates a synopsis for;
 	/// these options and positional parameters should be excluded from appearing elsewhere in the synopsis
 	/// @return the synopsis Text
-	pub fn synopsis_text(&self, color_scheme: &crate::picocli::command_line::ColorScheme, outparam_group_args: &java::util::Set) -> crate::picocli::command_line::Text {
+	pub fn synopsis_text(&self, color_scheme: &ColorScheme, outparam_group_args: &Set) -> Text {
 		let synopsis: Text = self.raw_synopsis_unit_text(color_scheme, outparam_group_args);
 		let mut result: Text = self.synopsis_unit_text(color_scheme, synopsis);
 		let mut i: i32 = 1;
@@ -12208,7 +12210,7 @@ impl ArgGroupSpec {
 		return result;
 	}
 
-	fn synopsis_unit_text(&self, color_scheme: &crate::picocli::command_line::ColorScheme, synopsis: &crate::picocli::command_line::Text) -> crate::picocli::command_line::Text {
+	fn synopsis_unit_text(&self, color_scheme: &ColorScheme, synopsis: &Text) -> Text {
 		let required_open: String = if self.args().size() > 1 || !self.subgroups().isEmpty() { "(" } else { "" };
 		let required_close: String = if self.args().size() > 1 || !self.subgroups().isEmpty() { ")" } else { "" };
 		let prefix: String = if self.multiplicity().min() > 0 { required_open } else { "[" };
@@ -12216,7 +12218,7 @@ impl ArgGroupSpec {
 		return color_scheme.text(prefix).concat(synopsis).concat(postfix);
 	}
 
-	fn raw_synopsis_unit_text(&self, color_scheme: &crate::picocli::command_line::ColorScheme, outparam_group_args: &java::util::Set) -> crate::picocli::command_line::Text {
+	fn raw_synopsis_unit_text(&self, color_scheme: &ColorScheme, outparam_group_args: &Set) -> Text {
 		let infix: String = if self.exclusive() { " | " } else { " " };
 		let mut synopsis: Text = color_scheme.ansi().Text::new(0);
 		// if not sorted alphabetically then SortByOrder
@@ -12267,20 +12269,20 @@ impl ArgGroupSpec {
 		return synopsis;
 	}
 
-	fn concat_option_text(&self, prefix: &java::lang::String, text: &crate::picocli::command_line::Text, color_scheme: &crate::picocli::command_line::ColorScheme, option: &crate::picocli::command_line::OptionSpec) -> crate::picocli::command_line::Text {
+	fn concat_option_text(&self, prefix: &String, text: &Text, color_scheme: &ColorScheme, option: &OptionSpec) -> Text {
 		return Help::concat_option_text(prefix, text, color_scheme, option, &self.create_label_renderer(option.commandSpec));
 	}
 
-	fn concat_positional_text(&self, prefix: &java::lang::String, text: &crate::picocli::command_line::Text, color_scheme: &crate::picocli::command_line::ColorScheme, positional_param: &crate::picocli::command_line::PositionalParamSpec) -> crate::picocli::command_line::Text {
+	fn concat_positional_text(&self, prefix: &String, text: &Text, color_scheme: &ColorScheme, positional_param: &PositionalParamSpec) -> Text {
 		return Help::concat_positional_text(prefix, text, color_scheme, positional_param, &self.create_label_renderer(positional_param.commandSpec));
 	}
 
-	pub fn create_label_renderer(&self, command_spec: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::IParamLabelRenderer {
+	pub fn create_label_renderer(&self, command_spec: &CommandSpec) -> IParamLabelRenderer {
 		return DefaultParamLabelRenderer::new(if command_spec == null { CommandSpec::create() } else { command_spec });
 	}
 
 	/// Returns the Messages for this argument group specification, or {@code null}.
-	pub fn messages(&self) -> crate::picocli::command_line::Messages {
+	pub fn messages(&self) -> Messages {
 		return self.messages;
 	}
 
@@ -12288,7 +12290,7 @@ impl ArgGroupSpec {
 	/// @param msgs the new Messages value, may be {@code null}
 	/// @see Command#resourceBundle()
 	/// @see #headingKey()
-	pub fn messages(&mut self, msgs: &crate::picocli::command_line::Messages) -> crate::picocli::command_line::ArgGroupSpec {
+	pub fn messages(&mut self, msgs: &Messages) -> ArgGroupSpec {
 		self.messages = msgs;
 		for sub in self.subgroups() {
 			sub.messages(msgs);
@@ -12296,7 +12298,7 @@ impl ArgGroupSpec {
 		return self;
 	}
 
-	fn interpolator(&mut self, interpoltr: &crate::picocli::command_line::Interpolator) -> crate::picocli::command_line::ArgGroupSpec {
+	fn interpolator(&mut self, interpoltr: &Interpolator) -> ArgGroupSpec {
 		self.interpolator = interpoltr;
 		for sub in self.subgroups() {
 			sub.interpolator(interpoltr);
@@ -12304,7 +12306,7 @@ impl ArgGroupSpec {
 		return self;
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -12328,15 +12330,15 @@ impl ArgGroupSpec {
 		return result;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
-		return "ArgGroup[exclusive=" + self.exclusive + ", multiplicity=" + self.multiplicity + ", validate=" + self.validate + ", order=" + self.order + ", args=[" + ArgSpec::describe(&self.args()) + "], headingKey=" + crate::picocli::command_line::ArgGroupSpec::quote(self.heading_key) + ", heading=" + crate::picocli::command_line::ArgGroupSpec::quote(self.heading) + ", subgroups=" + self.subgroups + "]";
+	pub fn to_string(&self) -> String {
+		return "ArgGroup[exclusive=" + self.exclusive + ", multiplicity=" + self.multiplicity + ", validate=" + self.validate + ", order=" + self.order + ", args=[" + ArgSpec::describe(&self.args()) + "], headingKey=" + ArgGroupSpec::quote(self.heading_key) + ", heading=" + ArgGroupSpec::quote(self.heading) + ", subgroups=" + self.subgroups + "]";
 	}
 
-	fn quote(s: &java::lang::String) -> java::lang::String {
+	fn quote(s: &String) -> String {
 		return if s == null { "null" } else { "'" + s + "'" };
 	}
 
-	fn init_user_object(&self, command_line: &crate::picocli::command_line::CommandLine) /* thrown(picocli.CommandLine.InitializationException | picocli.CommandLine.PicocliException) */ {
+	fn init_user_object(&self, command_line: &CommandLine) /* thrown(picocli.CommandLine.InitializationException | picocli.CommandLine.PicocliException) */ {
 		if command_line == null {
 			CommandLine::tracer().debug("Could not create user object for %s with null CommandLine%n.", self);
 			return;
@@ -12357,8 +12359,8 @@ impl ArgGroupSpec {
 		}
 	}
 
-	fn try_init_user_object(&self, command_line: &mut crate::picocli::command_line::CommandLine) /* thrown(java.lang.Exception | picocli.CommandLine.InitializationException) */ {
-		let tracer: Tracer = crate::picocli::command_line::CommandLine::tracer();
+	fn try_init_user_object(&self, command_line: &mut CommandLine) /* thrown(java.lang.Exception | picocli.CommandLine.InitializationException) */ {
+		let tracer: Tracer = CommandLine::tracer();
 		if self.type_info() != null {
 			tracer.debug("Creating new user object of type %s for group %s", self.type_info().get_auxiliary_types()[0], &self.synopsis());
 			let user_object: Object = DefaultFactory::create(command_line.factory, self.type_info().get_auxiliary_types()[0])?;
@@ -12389,7 +12391,7 @@ impl ArgGroupSpec {
 		tracer.debug("Initialization complete for group %s", &self.synopsis());
 	}
 
-	fn set_user_object(&self, user_object: &java::lang::Object, factory: &crate::picocli::command_line::IFactory) /* thrown(java.lang.Exception | picocli.CommandLine.InitializationException) */ {
+	fn set_user_object(&self, user_object: &Object, factory: &IFactory) /* thrown(java.lang.Exception | picocli.CommandLine.InitializationException) */ {
 		if self.type_info().is_collection() {
 			let mut c: Collection = self.getter().get()?;
 			if c == null {
@@ -12411,7 +12413,7 @@ impl ArgGroupSpec {
 		}
 	}
 
-	fn validate_args(&self, command_line: &crate::picocli::command_line::CommandLine, matched_args: &java::util::Collection) -> crate::picocli::command_line::GroupValidationResult {
+	fn validate_args(&self, command_line: &CommandLine, matched_args: &Collection) -> GroupValidationResult {
 		let intersection: Set = LinkedHashSet::new(&self.args());
 		let missing: Set = LinkedHashSet::new(&self.required_args());
 		let found: Set = LinkedHashSet::new(matched_args);
@@ -12426,7 +12428,7 @@ impl ArgGroupSpec {
 		return self.validate(command_line, present_count, have_missing, some_but_not_all_specified, exclusive_elements, required_elements, missing_elements);
 	}
 
-	fn validate(&self, command_line: &crate::picocli::command_line::CommandLine, present_count: i32, have_missing: bool, some_but_not_all_specified: bool, exclusive_elements: &java::lang::String, required_elements: &java::lang::String, missing_elements: &java::lang::String) -> crate::picocli::command_line::GroupValidationResult {
+	fn validate(&self, command_line: &CommandLine, present_count: i32, have_missing: bool, some_but_not_all_specified: bool, exclusive_elements: &String, required_elements: &String, missing_elements: &String) -> GroupValidationResult {
 		if self.exclusive() {
 			if present_count > 1 {
 				return GroupValidationResult::new(crate::picocli::command_line::Type::FailurePresent, MutuallyExclusiveArgsException::new(command_line, "Error: " + exclusive_elements + " are mutually exclusive (specify only one)"));
@@ -12448,30 +12450,30 @@ impl ArgGroupSpec {
 	}
 }
 
-impl crate::picocli::command_line::IOrdered for ArgGroupSpec {}
+impl IOrdered for ArgGroupSpec {}
 
 /// Builder responsible for creating valid {@code ArgGroupSpec} objects.
 /// @since 4.0
 pub struct Builder {
-	getter: crate::picocli::command_line::IGetter,
-	setter: crate::picocli::command_line::ISetter,
-	scope: crate::picocli::command_line::IScope,
-	type_info: crate::picocli::command_line::ITypeInfo,
-	heading: java::lang::String,
-	heading_key: java::lang::String,
+	getter: IGetter,
+	setter: ISetter,
+	scope: IScope,
+	type_info: ITypeInfo,
+	heading: String,
+	heading_key: String,
 	exclusive: bool = true,
-	multiplicity: crate::picocli::command_line::Range = Range::value_of("0..1"),
+	multiplicity: Range = Range::value_of("0..1"),
 	validate: bool = true,
 	order: i32 = crate::picocli::command_line::ArgGroupSpec::DEFAULT_ORDER,
-	args: java::util::List = ArrayList::new(),
-	subgroups: java::util::List = ArrayList::new(),
-	spec_elements: java::util::List = ArrayList::new(),
-	topological_sort_done: java::lang::Boolean,
-	composites_referencing_me: java::util::List = ArrayList::new(),
+	args: List = ArrayList::new(),
+	subgroups: List = ArrayList::new(),
+	spec_elements: List = ArrayList::new(),
+	topological_sort_done: Boolean,
+	composites_referencing_me: List = ArrayList::new(),
 }
 
 impl Builder {
-	fn new() -> crate::picocli::command_line::Builder {
+	fn new() -> Builder {
 		Builder {
 			getter: null,
 			setter: null,
@@ -12484,7 +12486,7 @@ impl Builder {
 		}
 	}
 
-	fn new(source: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Builder {
+	fn new(source: &IAnnotatedElement) -> Builder {
 		let mut self_ = Builder {
 			getter: null,
 			setter: null,
@@ -12506,12 +12508,12 @@ impl Builder {
 	/// Updates this builder from the specified annotation values.
 	/// @param group annotation values
 	/// @return this builder for method chaining
-	pub fn update_arg_group_attributes(&self, group: &crate::picocli::command_line::ArgGroup) -> crate::picocli::command_line::Builder {
+	pub fn update_arg_group_attributes(&self, group: &ArgGroup) -> Builder {
 		return self.heading(&group.heading()).heading_key(&group.heading_key()).exclusive(&group.exclusive()).multiplicity(&group.multiplicity()).validate(&group.validate()).order(&group.order());
 	}
 
 	/// Returns a valid {@code ArgGroupSpec} instance.
-	pub fn build(&self) -> crate::picocli::command_line::ArgGroupSpec {
+	pub fn build(&self) -> ArgGroupSpec {
 		return ArgGroupSpec::new(self);
 	}
 
@@ -12525,7 +12527,7 @@ impl Builder {
 	/// Sets whether this is a mutually exclusive group; {@code true} by default.
 	/// If {@code false}, this is a co-occurring group. Ignored if {@link #validate()} is {@code false}.
 	/// @see ArgGroup#exclusive()
-	pub fn exclusive(&mut self, new_value: bool) -> crate::picocli::command_line::Builder {
+	pub fn exclusive(&mut self, new_value: bool) -> Builder {
 		self.exclusive = new_value;
 		return self;
 	}
@@ -12536,7 +12538,7 @@ impl Builder {
 	/// For a group of co-occurring arguments, being required means that all arguments in the group must appear on the command line.
 	/// Ignored if {@link #validate()} is {@code false}.
 	/// @see ArgGroup#multiplicity()
-	pub fn multiplicity(&self) -> crate::picocli::command_line::Range {
+	pub fn multiplicity(&self) -> Range {
 		return self.multiplicity;
 	}
 
@@ -12546,7 +12548,7 @@ impl Builder {
 	/// For a group of co-occurring arguments, being required means that all arguments in the group must appear on the command line.
 	/// Ignored if {@link #validate()} is {@code false}.
 	/// @see ArgGroup#multiplicity()
-	pub fn multiplicity(&mut self, new_value: &java::lang::String) -> crate::picocli::command_line::Builder {
+	pub fn multiplicity(&mut self, new_value: &String) -> Builder {
 		return self.multiplicity(&Range::value_of(new_value));
 	}
 
@@ -12556,7 +12558,7 @@ impl Builder {
 	/// For a group of co-occurring arguments, being required means that all arguments in the group must appear on the command line.
 	/// Ignored if {@link #validate()} is {@code false}.
 	/// @see ArgGroup#multiplicity()
-	pub fn multiplicity(&mut self, new_value: &crate::picocli::command_line::Range) -> crate::picocli::command_line::Builder {
+	pub fn multiplicity(&mut self, new_value: &Range) -> Builder {
 		self.multiplicity = new_value;
 		return self;
 	}
@@ -12575,7 +12577,7 @@ impl Builder {
 	/// for a co-occurring group this means that all arguments in the group are specified on the command line.
 	/// {@code true} by default.
 	/// @see ArgGroup#validate()
-	pub fn validate(&mut self, new_value: bool) -> crate::picocli::command_line::Builder {
+	pub fn validate(&mut self, new_value: bool) -> Builder {
 		self.validate = new_value;
 		return self;
 	}
@@ -12588,115 +12590,115 @@ impl Builder {
 	}
 
 	/// Sets the position in the options list in the usage help message at which this group should be shown, and returns this builder.
-	pub fn order(&mut self, order: i32) -> crate::picocli::command_line::Builder {
+	pub fn order(&mut self, order: i32) -> Builder {
 		self.order = order;
 		return self;
 	}
 
 	/// Returns the heading of this group, used when generating the usage documentation.
 	/// @see ArgGroup#heading()
-	pub fn heading(&self) -> java::lang::String {
+	pub fn heading(&self) -> String {
 		return self.heading;
 	}
 
 	/// Sets the heading of this group (may be {@code null}), used when generating the usage documentation.
 	/// @see ArgGroup#heading()
-	pub fn heading(&mut self, new_value: &java::lang::String) -> crate::picocli::command_line::Builder {
+	pub fn heading(&mut self, new_value: &String) -> Builder {
 		self.heading = new_value;
 		return self;
 	}
 
 	/// Returns the heading key of this group, used to get the heading from a resource bundle.
 	/// @see ArgGroup#headingKey()
-	pub fn heading_key(&self) -> java::lang::String {
+	pub fn heading_key(&self) -> String {
 		return self.heading_key;
 	}
 
 	/// Sets the heading key of this group, used to get the heading from a resource bundle.
 	/// @see ArgGroup#headingKey()
-	pub fn heading_key(&mut self, new_value: &java::lang::String) -> crate::picocli::command_line::Builder {
+	pub fn heading_key(&mut self, new_value: &String) -> Builder {
 		self.headingKey = new_value;
 		return self;
 	}
 
 	/// Returns the type info for the annotated program element associated with this group.
 	/// @return type information that does not require {@code Class} objects and be constructed both at runtime and compile time
-	pub fn type_info(&self) -> crate::picocli::command_line::ITypeInfo {
+	pub fn type_info(&self) -> ITypeInfo {
 		return self.type_info;
 	}
 
 	/// Sets the type info for the annotated program element associated with this group, and returns this builder.
 	/// @param newValue type information that does not require {@code Class} objects and be constructed both at runtime and compile time
-	pub fn type_info(&mut self, new_value: &crate::picocli::command_line::ITypeInfo) -> crate::picocli::command_line::Builder {
+	pub fn type_info(&mut self, new_value: &ITypeInfo) -> Builder {
 		self.typeInfo = new_value;
 		return self;
 	}
 
 	/// Returns the {@link IGetter} that is responsible for supplying the value of the annotated program element associated with this group.
-	pub fn getter(&self) -> crate::picocli::command_line::IGetter {
+	pub fn getter(&self) -> IGetter {
 		return self.getter;
 	}
 
 	/// Sets the {@link IGetter} that is responsible for getting the value of the annotated program element associated with this group, and returns this builder.
-	pub fn getter(&mut self, getter: &crate::picocli::command_line::IGetter) -> crate::picocli::command_line::Builder {
+	pub fn getter(&mut self, getter: &IGetter) -> Builder {
 		self.getter = getter;
 		return self;
 	}
 
 	/// Returns the {@link ISetter} that is responsible for modifying the value of the annotated program element associated with this group.
-	pub fn setter(&self) -> crate::picocli::command_line::ISetter {
+	pub fn setter(&self) -> ISetter {
 		return self.setter;
 	}
 
 	/// Sets the {@link ISetter} that is responsible for modifying the value of the annotated program element associated with this group, and returns this builder.
-	pub fn setter(&mut self, setter: &crate::picocli::command_line::ISetter) -> crate::picocli::command_line::Builder {
+	pub fn setter(&mut self, setter: &ISetter) -> Builder {
 		self.setter = setter;
 		return self;
 	}
 
 	/// Returns the {@link IScope} that determines where the setter sets the value (or the getter gets the value) of the annotated program element associated with this group.
-	pub fn scope(&self) -> crate::picocli::command_line::IScope {
+	pub fn scope(&self) -> IScope {
 		return self.scope;
 	}
 
 	/// Sets the {@link IScope} that targets where the setter sets the value of the annotated program element associated with this group, and returns this builder.
-	pub fn scope(&mut self, scope: &crate::picocli::command_line::IScope) -> crate::picocli::command_line::Builder {
+	pub fn scope(&mut self, scope: &IScope) -> Builder {
 		self.scope = scope;
 		return self;
 	}
 
 	/// Adds the specified argument to the list of options and positional parameters that depend on this group.
-	pub fn add_arg(&self, arg: &crate::picocli::command_line::ArgSpec) -> crate::picocli::command_line::Builder {
+	pub fn add_arg(&self, arg: &ArgSpec) -> Builder {
 		self.args.add(arg);
 		return self;
 	}
 
 	/// Returns the list of options and positional parameters that depend on this group.
-	pub fn args(&self) -> java::util::List {
+	pub fn args(&self) -> List {
 		return self.args;
 	}
 
 	/// Adds the specified group to the list of subgroups that this group is composed of.
-	pub fn add_subgroup(&self, group: &crate::picocli::command_line::ArgGroupSpec) -> crate::picocli::command_line::Builder {
+	pub fn add_subgroup(&self, group: &ArgGroupSpec) -> Builder {
 		self.subgroups.add(group);
 		return self;
 	}
 
 	/// Returns the list of subgroups that this group is composed of.
-	pub fn subgroups(&self) -> java::util::List {
+	pub fn subgroups(&self) -> List {
 		return self.subgroups;
 	}
 
 	/// Adds the specified {@code {@literal @}Spec} annotated program element to the list of spec elements for this group.
 	/// @since 4.6
-	pub fn add_spec_element(&self, element: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::Builder {
+	pub fn add_spec_element(&self, element: &IAnnotatedElement) -> Builder {
 		self.spec_elements.add(element);
 		return self;
 	}
 
 	/// Returns the list of program elements annotated with {@code {@literal @}Spec} configured for this group.
 	/// @since 4.6
-	pub fn spec_elements(&self) -> java::util::List {
+	pub fn spec_elements(&self) -> List {
 		return self.spec_elements;
 	}
 }
@@ -12706,25 +12708,25 @@ impl Builder {
 /// {@code IGetter} that produces a {@code Collection<String>} that the unmatched arguments can be added to.
 /// @since 3.0
 pub struct UnmatchedArgsBinding {
-	getter: crate::picocli::command_line::IGetter,
-	setter: crate::picocli::command_line::ISetter,
-	initial_value: java::lang::Object,
+	getter: IGetter,
+	setter: ISetter,
+	initial_value: Object,
 }
 
 impl UnmatchedArgsBinding {
 	/// Creates a {@code UnmatchedArgsBinding} for a setter that consumes {@code String[]} objects.
 	/// @param setter consumes the String[] array with unmatched arguments.
-	pub fn for_string_array_consumer(setter: &crate::picocli::command_line::ISetter) -> crate::picocli::command_line::UnmatchedArgsBinding {
+	pub fn for_string_array_consumer(setter: &ISetter) -> UnmatchedArgsBinding {
 		return UnmatchedArgsBinding::new(null, setter);
 	}
 
 	/// Creates a {@code UnmatchedArgsBinding} for a getter that produces a {@code Collection<String>} that the unmatched arguments can be added to.
 	/// @param getter supplies a {@code Collection<String>} that the unmatched arguments can be added to.
-	pub fn for_string_collection_supplier(getter: &crate::picocli::command_line::IGetter) -> crate::picocli::command_line::UnmatchedArgsBinding {
+	pub fn for_string_collection_supplier(getter: &IGetter) -> UnmatchedArgsBinding {
 		return UnmatchedArgsBinding::new(getter, null);
 	}
 
-	fn new(getter: &crate::picocli::command_line::IGetter, setter: &crate::picocli::command_line::ISetter) /* thrown(java.lang.Exception | java.lang.IllegalArgumentException) */ -> crate::picocli::command_line::UnmatchedArgsBinding {
+	fn new(getter: &IGetter, setter: &ISetter) /* thrown(java.lang.Exception | java.lang.IllegalArgumentException) */ -> UnmatchedArgsBinding {
 		let mut self_ = UnmatchedArgsBinding {
 			getter: null,
 			setter: null,
@@ -12755,16 +12757,16 @@ impl UnmatchedArgsBinding {
 	}
 
 	/// Returns the getter responsible for producing a {@code Collection} that the unmatched arguments can be added to.
-	pub fn getter(&self) -> crate::picocli::command_line::IGetter {
+	pub fn getter(&self) -> IGetter {
 		return self.getter;
 	}
 
 	/// Returns the setter responsible for consuming the unmatched arguments.
-	pub fn setter(&self) -> crate::picocli::command_line::ISetter {
+	pub fn setter(&self) -> ISetter {
 		return self.setter;
 	}
 
-	fn add_all(&self, unmatched: &[java::lang::String]) /* thrown(java.lang.Exception | picocli.CommandLine.PicocliException) */ {
+	fn add_all(&self, unmatched: &[String]) /* thrown(java.lang.Exception | picocli.CommandLine.PicocliException) */ {
 		if self.setter != null {
 			let r0 = 'try0: {
 				match self.setter.set(unmatched) {
@@ -12836,17 +12838,17 @@ impl UnmatchedArgsBinding {
 /// Command method parameter, similar to java.lang.reflect.Parameter (not available before Java 8).
 /// @since 4.0
 pub struct MethodParam {
-	base: java::lang::reflect::AccessibleObject,
-	method: java::lang::reflect::Method,
+	base: AccessibleObject,
+	method: Method,
 	param_index: i32,
-	name: java::lang::String,
+	name: String,
 	position: i32,
 }
 
 impl MethodParam {
-	pub fn new(method: &java::lang::reflect::Method, param_index: i32) -> crate::picocli::command_line::MethodParam {
+	pub fn new(method: &Method, param_index: i32) -> MethodParam {
 		let mut self_ = MethodParam {
-			base: java::lang::reflect::AccessibleObject::new(),
+			base: AccessibleObject::new(),
 			method: null,
 			param_index: 0,
 			name: null,
@@ -12872,23 +12874,23 @@ impl MethodParam {
 		self_
 	}
 
-	pub fn get_parameterized_type(&self) -> java::lang::reflect::Type {
+	pub fn get_parameterized_type(&self) -> Type {
 		return self.method.getGenericParameterTypes()[self.param_index];
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.name;
 	}
 
-	pub fn get_type(&self) -> java::lang::Class {
+	pub fn get_type(&self) -> Class {
 		return self.method.getParameterTypes()[self.param_index];
 	}
 
-	pub fn get_declaring_executable(&self) -> java::lang::reflect::Method {
+	pub fn get_declaring_executable(&self) -> Method {
 		return self.method;
 	}
 
-	pub fn get_annotation<T: java::lang::annotation::Annotation>(&self, annotation_class: &java::lang::Class) -> T {
+	pub fn get_annotation<T: Annotation>(&self, annotation_class: &Class) -> T {
 		for annotation in self.get_declared_annotations() {
 			if annotation_class.isAssignableFrom(&annotation.annotationType()) {
 				return annotation_class.cast(annotation);
@@ -12897,7 +12899,7 @@ impl MethodParam {
 		unimplemented!();
 	}
 
-	pub fn get_declared_annotations(&self) -> &[java::lang::annotation::Annotation] {
+	pub fn get_declared_annotations(&self) -> &[Annotation] {
 		return self.method.getParameterAnnotations()[self.param_index];
 	}
 
@@ -12909,12 +12911,12 @@ impl MethodParam {
 		return self.method.isAccessible();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.method.toString() + ":" + self.get_name();
 	}
 }
 
-impl java::lang::reflect::AnnotatedElement for MethodParam {}
+impl AnnotatedElement for MethodParam {}
 
 /// Encapculates type information for an option or parameter to make this information available both at runtime
 /// and at compile time (when {@code Class} values are not available).
@@ -12943,40 +12945,40 @@ pub trait ITypeInfo {
 	/// Returns {@code true} if {@link #getType()} is an enum.
 	fn is_enum(&self) -> bool;
 
-	fn get_enum_constant_names(&self) -> java::util::List;
+	fn get_enum_constant_names(&self) -> List;
 
-	fn get_class_name(&self) -> java::lang::String;
+	fn get_class_name(&self) -> String;
 
-	fn get_class_simple_name(&self) -> java::lang::String;
+	fn get_class_simple_name(&self) -> String;
 
 	/// Returns type information of components or elements of a {@link #isMultiValue() multivalue} type.
-	fn get_auxiliary_type_infos(&self) -> java::util::List;
+	fn get_auxiliary_type_infos(&self) -> List;
 
 	/// Returns the names of the type arguments if this is a generic type. For example, returns {@code ["java.lang.String"]} if this type is {@code List<String>}.
-	fn get_actual_generic_type_arguments(&self) -> java::util::List;
+	fn get_actual_generic_type_arguments(&self) -> List;
 
 	/// Returns the class that the option or parameter value should be converted to when matched on the command
 	/// line. This method is <em>not</em> safe for annotation processors to use.
 	/// @return the class that the option or parameter value should be converted to
-	fn get_type(&self) -> java::lang::Class;
+	fn get_type(&self) -> Class;
 
 	/// Returns the component class of an array, or the parameter type of a generic Collection, or the parameter
 	/// types of the key and the value of a generic Map.
 	/// This method is <em>not</em> safe for annotation processors to use.
 	/// @return the component type or types of an array, Collection or Map type
-	fn get_auxiliary_types(&self) -> &[java::lang::Class];
+	fn get_auxiliary_types(&self) -> &[Class];
 }
 
 struct RuntimeTypeInfo {
-	r#type: java::lang::Class,
-	auxiliary_types: &[java::lang::Class],
-	actual_generic_type_arguments: java::util::List,
+	r#type: Class,
+	auxiliary_types: &[Class],
+	actual_generic_type_arguments: List,
 }
 
 impl RuntimeTypeInfo {
-	const ERRORMSG: java::lang::String = "Unsupported generic type %s. Only List<T>, Map<K,V>, Optional<T>, and Map<K, Optional<V>> are supported. Type parameters may be char[], a non-array type, or a wildcard type with an upper or lower bound.";
+	const ERRORMSG: String = "Unsupported generic type %s. Only List<T>, Map<K,V>, Optional<T>, and Map<K, Optional<V>> are supported. Type parameters may be char[], a non-array type, or a wildcard type with an upper or lower bound.";
 
-	fn new(r#type: &java::lang::Class, auxiliary_types: &[java::lang::Class], actual_generic_type_arguments: &java::util::List) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::RuntimeTypeInfo {
+	fn new(r#type: &Class, auxiliary_types: &[Class], actual_generic_type_arguments: &List) /* thrown(java.lang.NullPointerException) */ -> RuntimeTypeInfo {
 		let mut self_ = RuntimeTypeInfo {
 			r#type: null,
 			auxiliary_types: null,
@@ -12989,23 +12991,23 @@ impl RuntimeTypeInfo {
 		self_
 	}
 
-	fn create_for_aux_type(r#type: &java::lang::Class) -> crate::picocli::command_line::ITypeInfo {
-		return crate::picocli::command_line::RuntimeTypeInfo::create(r#type, &[None; 0], null as Type, &Range::value_of("1"), java::lang::class_of::<String>(), false);
+	fn create_for_aux_type(r#type: &Class) -> ITypeInfo {
+		return RuntimeTypeInfo::create(r#type, &[None; 0], null as Type, &Range::value_of("1"), java::lang::class_of::<String>(), false);
 	}
 
-	pub fn create(r#type: &java::lang::Class, annotation_types: &[java::lang::Class], generic_type: &java::lang::reflect::Type, arity: &crate::picocli::command_line::Range, default_type: &java::lang::Class, interactive: bool) -> crate::picocli::command_line::ITypeInfo {
+	pub fn create(r#type: &Class, annotation_types: &[Class], generic_type: &Type, arity: &Range, default_type: &Class, interactive: bool) -> ITypeInfo {
 		let auxiliary_types: [Class; _] = RuntimeTypeInfo::infer_types(r#type, annotation_types, generic_type)?;
 		let actual_generic_type_arguments: List = ArrayList::new();
 		if java::lang::instance_of::<ParameterizedType>(generic_type) {
-			let declared_type_parameters: [Class; _] = crate::picocli::command_line::RuntimeTypeInfo::extract_type_parameters(generic_type as ParameterizedType)?;
+			let declared_type_parameters: [Class; _] = RuntimeTypeInfo::extract_type_parameters(generic_type as ParameterizedType)?;
 			for c in declared_type_parameters {
 				actual_generic_type_arguments.add(&c.getName());
 			}
 		}
-		return crate::picocli::command_line::RuntimeTypeInfo::create(r#type, auxiliary_types, actual_generic_type_arguments, arity, default_type, interactive);
+		return RuntimeTypeInfo::create(r#type, auxiliary_types, actual_generic_type_arguments, arity, default_type, interactive);
 	}
 
-	pub fn create(r#type: &mut java::lang::Class, auxiliary_types: &mut [java::lang::Class], actual_generic_type_arguments: &java::util::List, arity: &crate::picocli::command_line::Range, default_type: &java::lang::Class, interactive: bool) -> crate::picocli::command_line::ITypeInfo {
+	pub fn create(r#type: &mut Class, auxiliary_types: &mut [Class], actual_generic_type_arguments: &List, arity: &Range, default_type: &Class, interactive: bool) -> ITypeInfo {
 		if r#type == null {
 			if auxiliary_types == null || auxiliary_types.length == 0 {
 				if interactive {
@@ -13044,7 +13046,7 @@ impl RuntimeTypeInfo {
 		return RuntimeTypeInfo::new(r#type, auxiliary_types, actual_generic_type_arguments);
 	}
 
-	fn infer_types(property_type: &java::lang::Class, annotation_types: &[java::lang::Class], generic_type: &java::lang::reflect::Type) -> &[java::lang::Class] {
+	fn infer_types(property_type: &Class, annotation_types: &[Class], generic_type: &Type) -> &[Class] {
 		if annotation_types != null && annotation_types.length > 0 {
 			return annotation_types;
 		}
@@ -13064,7 +13066,7 @@ impl RuntimeTypeInfo {
 			// #1108
 			if java::lang::instance_of::<ParameterizedType>(generic_type) {
 				// e.g. Map<Long, ? extends Number>
-				return crate::picocli::command_line::RuntimeTypeInfo::extract_type_parameters(generic_type as ParameterizedType)?;
+				return RuntimeTypeInfo::extract_type_parameters(generic_type as ParameterizedType)?;
 			}
 			// field is multi-value but not ParameterizedType
 			return &[java::lang::class_of::<String>(), java::lang::class_of::<String>()];
@@ -13073,7 +13075,7 @@ impl RuntimeTypeInfo {
 		return &[property_type];
 	}
 
-	fn extract_type_parameters(generic_type: &java::lang::reflect::ParameterizedType) -> &[java::lang::Class] {
+	fn extract_type_parameters(generic_type: &ParameterizedType) -> &[Class] {
 		// e.g. ? extends Number
 		let param_types: [Type; _] = generic_type.getActualTypeArguments();
 		let result: List = ArrayList::new();
@@ -13090,7 +13092,7 @@ impl RuntimeTypeInfo {
 					result.add(raw as Class);
 					if i == 1 && CommandLine::is_optional(raw as Class) {
 						// #1108 and #1214
-						let aux: [Class; _] = crate::picocli::command_line::RuntimeTypeInfo::extract_type_parameters(parameterized_param_type)?;
+						let aux: [Class; _] = RuntimeTypeInfo::extract_type_parameters(parameterized_param_type)?;
 						if aux.length == 1 {
 							result.add(aux[0]);
 							continue;
@@ -13158,35 +13160,35 @@ impl RuntimeTypeInfo {
 		return self.auxiliary_types[0].isEnum();
 	}
 
-	pub fn get_class_name(&self) -> java::lang::String {
+	pub fn get_class_name(&self) -> String {
 		return self.r#type.getName();
 	}
 
-	pub fn get_class_simple_name(&self) -> java::lang::String {
+	pub fn get_class_simple_name(&self) -> String {
 		return self.r#type.getSimpleName();
 	}
 
-	pub fn get_type(&self) -> java::lang::Class {
+	pub fn get_type(&self) -> Class {
 		return self.r#type;
 	}
 
-	pub fn get_auxiliary_types(&self) -> &[java::lang::Class] {
+	pub fn get_auxiliary_types(&self) -> &[Class] {
 		return self.auxiliary_types;
 	}
 
-	pub fn get_actual_generic_type_arguments(&self) -> java::util::List {
+	pub fn get_actual_generic_type_arguments(&self) -> List {
 		return self.actual_generic_type_arguments;
 	}
 
-	pub fn get_auxiliary_type_infos(&self) -> java::util::List {
+	pub fn get_auxiliary_type_infos(&self) -> List {
 		let result: List = ArrayList::new();
 		for c in self.auxiliary_types {
-			result.add(&crate::picocli::command_line::RuntimeTypeInfo::create_for_aux_type(c));
+			result.add(&RuntimeTypeInfo::create_for_aux_type(c));
 		}
 		return result;
 	}
 
-	pub fn get_enum_constant_names(&self) -> java::util::List {
+	pub fn get_enum_constant_names(&self) -> List {
 		if !self.is_enum() {
 			return Collections::emptyList();
 		}
@@ -13197,7 +13199,7 @@ impl RuntimeTypeInfo {
 		return result;
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -13212,25 +13214,25 @@ impl RuntimeTypeInfo {
 		return Arrays::hashCode(self.auxiliary_types) + 37 * Assert::hash_code(self.r#type);
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::format("RuntimeTypeInfo(%s, aux=%s, collection=%s, map=%s)", &self.r#type.getCanonicalName(), &Arrays::toString(self.auxiliary_types), &self.is_collection(), &self.is_map());
 	}
 }
 
-impl crate::picocli::command_line::ITypeInfo for RuntimeTypeInfo {}
+impl ITypeInfo for RuntimeTypeInfo {}
 
 /// Internal interface to allow annotation processors to construct a command model at compile time.
 /// @since 4.0
 pub trait IAnnotatedElement {
-	fn user_object(&self) -> java::lang::Object;
+	fn user_object(&self) -> Object;
 
-	fn is_annotation_present(&self, annotation_class: &java::lang::Class) -> bool;
+	fn is_annotation_present(&self, annotation_class: &Class) -> bool;
 
-	fn get_annotation<T: java::lang::annotation::Annotation>(&self, annotation_class: &java::lang::Class) -> T;
+	fn get_annotation<T: Annotation>(&self, annotation_class: &Class) -> T;
 
-	fn get_name(&self) -> java::lang::String;
+	fn get_name(&self) -> String;
 
-	fn get_mixin_name(&self) -> java::lang::String;
+	fn get_mixin_name(&self) -> String;
 
 	fn is_arg_spec(&self) -> bool;
 
@@ -13258,15 +13260,15 @@ pub trait IAnnotatedElement {
 
 	fn get_method_param_position(&self) -> i32;
 
-	fn scope(&self) -> crate::picocli::command_line::IScope;
+	fn scope(&self) -> IScope;
 
-	fn getter(&self) -> crate::picocli::command_line::IGetter;
+	fn getter(&self) -> IGetter;
 
-	fn setter(&self) -> crate::picocli::command_line::ISetter;
+	fn setter(&self) -> ISetter;
 
-	fn get_type_info(&self) -> crate::picocli::command_line::ITypeInfo;
+	fn get_type_info(&self) -> ITypeInfo;
 
-	fn get_to_string(&self) -> java::lang::String;
+	fn get_to_string(&self) -> String;
 }
 
 /// Interface to allow extending the capabilities of other interface without Java 8 default methods.
@@ -13284,29 +13286,29 @@ pub trait IAnnotatedElement {
 pub trait IExtensible {
 	/// Returns an instance of the specified class, or {@code null} if this extension is not supported.
 	/// @param cls class of the desired extension
-	fn get_extension<T>(&self, cls: &java::lang::Class) -> T;
+	fn get_extension<T>(&self, cls: &Class) -> T;
 }
 
 struct TypedMember {
-	accessible: java::lang::reflect::AccessibleObject,
-	name: java::lang::String,
-	type_info: crate::picocli::command_line::ITypeInfo,
-	initial_value_state: crate::picocli::command_line::InitialValueState,
-	scope: crate::picocli::command_line::IScope,
-	getter: crate::picocli::command_line::IGetter,
-	setter: crate::picocli::command_line::ISetter,
+	accessible: AccessibleObject,
+	name: String,
+	type_info: ITypeInfo,
+	initial_value_state: InitialValueState,
+	scope: IScope,
+	getter: IGetter,
+	setter: ISetter,
 }
 
 impl TypedMember {
-	fn create_if_annotated(field: &java::lang::reflect::Field, scope: &crate::picocli::command_line::IScope) -> crate::picocli::command_line::TypedMember {
-		return if crate::picocli::command_line::TypedMember::is_annotated(field) { TypedMember::new(field, scope) } else { null };
+	fn create_if_annotated(field: &Field, scope: &IScope) -> TypedMember {
+		return if TypedMember::is_annotated(field) { TypedMember::new(field, scope) } else { null };
 	}
 
-	fn is_annotated(e: &java::lang::reflect::AnnotatedElement) -> bool {
+	fn is_annotated(e: &AnnotatedElement) -> bool {
 		return false || e.isAnnotationPresent(java::lang::class_of::<Option>()) || e.isAnnotationPresent(java::lang::class_of::<Parameters>()) || e.isAnnotationPresent(java::lang::class_of::<ArgGroup>()) || e.isAnnotationPresent(java::lang::class_of::<Unmatched>()) || e.isAnnotationPresent(java::lang::class_of::<Mixin>()) || e.isAnnotationPresent(java::lang::class_of::<Spec>()) || e.isAnnotationPresent(java::lang::class_of::<ParentCommand>());
 	}
 
-	fn new(field: &java::lang::reflect::Field) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(field: &Field) /* thrown(java.lang.NullPointerException) */ -> TypedMember {
 		let mut self_ = TypedMember {
 			accessible: null,
 			name: null,
@@ -13325,7 +13327,7 @@ impl TypedMember {
 		self_
 	}
 
-	fn new(field: &java::lang::reflect::Field, scope: &crate::picocli::command_line::IScope) /* thrown(picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(field: &Field, scope: &IScope) /* thrown(picocli.CommandLine.InitializationException) */ -> TypedMember {
 		let mut self_ = TypedMember::new(field);
 
 		if ObjectScope::is_proxy_class(scope) {
@@ -13338,11 +13340,11 @@ impl TypedMember {
 		self_
 	}
 
-	fn create_if_annotated(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::TypedMember {
-		return if crate::picocli::command_line::TypedMember::is_annotated(method) { TypedMember::new(method, scope, spec) } else { null };
+	fn create_if_annotated(method: &Method, scope: &IScope, spec: &CommandSpec) -> TypedMember {
+		return if TypedMember::is_annotated(method) { TypedMember::new(method, scope, spec) } else { null };
 	}
 
-	fn new(method: &java::lang::reflect::Method, scope: &crate::picocli::command_line::IScope, spec: &crate::picocli::command_line::CommandSpec) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(method: &Method, scope: &IScope, spec: &CommandSpec) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> TypedMember {
 		let mut self_ = TypedMember {
 			accessible: null,
 			name: null,
@@ -13356,7 +13358,7 @@ impl TypedMember {
 		self_.scope = scope;
 		self_.accessible = Assert::not_null(method, "method")?;
 		self_.accessible.setAccessible(true);
-		self_.name = crate::picocli::command_line::TypedMember::property_name(&method.getName());
+		self_.name = TypedMember::property_name(&method.getName());
 		let parameter_types: [Class; _] = method.getParameterTypes();
 		if parameter_types.length > 0 {
 			// accepts arguments, so must be a setter
@@ -13392,7 +13394,7 @@ impl TypedMember {
 		self_
 	}
 
-	fn new(param: &crate::picocli::command_line::MethodParam, scope: &crate::picocli::command_line::IScope) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> crate::picocli::command_line::TypedMember {
+	fn new(param: &MethodParam, scope: &IScope) /* thrown(java.lang.NullPointerException | picocli.CommandLine.InitializationException) */ -> TypedMember {
 		let mut self_ = TypedMember {
 			accessible: null,
 			name: null,
@@ -13419,7 +13421,7 @@ impl TypedMember {
 		self_
 	}
 
-	fn create_type_info(&self, r#type: &java::lang::Class, generic_type: &java::lang::reflect::Type) -> crate::picocli::command_line::ITypeInfo {
+	fn create_type_info(&self, r#type: &Class, generic_type: &Type) -> ITypeInfo {
 		let mut arity: Range = null;
 		if self.is_option() {
 			arity = Range::value_of(&self.get_annotation(java::lang::class_of::<Option>()).arity());
@@ -13429,7 +13431,7 @@ impl TypedMember {
 		}
 		if arity == null || arity.isUnspecified {
 			if self.is_option() {
-				arity = if (r#type == null || crate::picocli::command_line::CommandLine::is_boolean(r#type)) { Range::value_of("0") } else { Range::value_of("1") };
+				arity = if (r#type == null || CommandLine::is_boolean(r#type)) { Range::value_of("0") } else { Range::value_of("1") };
 			} else {
 				arity = Range::value_of("1");
 			}
@@ -13438,7 +13440,7 @@ impl TypedMember {
 		return RuntimeTypeInfo::create(r#type, &self.annotation_types(), generic_type, arity, (if self.is_option() { java::lang::class_of::<bool>() } else { java::lang::class_of::<String>() }), &self.is_interactive());
 	}
 
-	fn initialize_initial_value(&self, arg: &java::lang::Object) /* thrown(java.lang.Exception | picocli.CommandLine.InitializationException) */ {
+	fn initialize_initial_value(&self, arg: &Object) /* thrown(java.lang.Exception | picocli.CommandLine.InitializationException) */ {
 		let r#type: Class = self.type_info.get_type();
 		let r0 = 'try0: {
 			if r#type == Boolean::TYPE {
@@ -13498,19 +13500,19 @@ impl TypedMember {
 		}
 	}
 
-	pub fn user_object(&self) -> java::lang::Object {
+	pub fn user_object(&self) -> Object {
 		return self.accessible;
 	}
 
-	pub fn is_annotation_present(&self, annotation_class: &java::lang::Class) -> bool {
+	pub fn is_annotation_present(&self, annotation_class: &Class) -> bool {
 		return self.accessible.isAnnotationPresent(annotation_class);
 	}
 
-	pub fn get_annotation<T: java::lang::annotation::Annotation>(&self, annotation_class: &java::lang::Class) -> T {
+	pub fn get_annotation<T: Annotation>(&self, annotation_class: &Class) -> T {
 		return self.accessible.getAnnotation(annotation_class);
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.name;
 	}
 
@@ -13554,31 +13556,31 @@ impl TypedMember {
 		return (self.is_option() && self.get_annotation(java::lang::class_of::<Option>()).interactive()) || (self.is_parameter() && self.get_annotation(java::lang::class_of::<Parameters>()).interactive());
 	}
 
-	pub fn scope(&self) -> crate::picocli::command_line::IScope {
+	pub fn scope(&self) -> IScope {
 		return self.scope;
 	}
 
-	pub fn getter(&self) -> crate::picocli::command_line::IGetter {
+	pub fn getter(&self) -> IGetter {
 		return self.getter;
 	}
 
-	pub fn setter(&self) -> crate::picocli::command_line::ISetter {
+	pub fn setter(&self) -> ISetter {
 		return self.setter;
 	}
 
-	pub fn get_type_info(&self) -> crate::picocli::command_line::ITypeInfo {
+	pub fn get_type_info(&self) -> ITypeInfo {
 		return self.type_info;
 	}
 
-	pub fn get_type(&self) -> java::lang::Class {
+	pub fn get_type(&self) -> Class {
 		return self.type_info.get_type();
 	}
 
-	pub fn get_auxiliary_types(&self) -> &[java::lang::Class] {
+	pub fn get_auxiliary_types(&self) -> &[Class] {
 		return self.type_info.get_auxiliary_types();
 	}
 
-	fn annotation_types(&self) -> &[java::lang::Class] {
+	fn annotation_types(&self) -> &[Class] {
 		if self.is_option() {
 			return self.get_annotation(java::lang::class_of::<Option>()).r#type();
 		}
@@ -13588,18 +13590,18 @@ impl TypedMember {
 		return &[None; 0];
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.accessible.toString();
 	}
 
-	pub fn get_to_string(&self) -> java::lang::String {
+	pub fn get_to_string(&self) -> String {
 		if self.is_mixin() {
-			return crate::picocli::command_line::TypedMember::abbreviate("mixin from member " + self.to_generic_string());
+			return TypedMember::abbreviate("mixin from member " + self.to_generic_string());
 		}
-		return (if java::lang::instance_of::<Field>(self.accessible) { "field " } else { if java::lang::instance_of::<Method>(self.accessible) { "method " } else { self.accessible.getClass().getSimpleName() + " " } }) + crate::picocli::command_line::TypedMember::abbreviate(&self.to_generic_string());
+		return (if java::lang::instance_of::<Field>(self.accessible) { "field " } else { if java::lang::instance_of::<Method>(self.accessible) { "method " } else { self.accessible.getClass().getSimpleName() + " " } }) + TypedMember::abbreviate(&self.to_generic_string());
 	}
 
-	pub fn to_generic_string(&self) -> java::lang::String {
+	pub fn to_generic_string(&self) -> String {
 		return if java::lang::instance_of::<Field>(self.accessible) { (self.accessible as Field).toGenericString() } else { if java::lang::instance_of::<Method>(self.accessible) { (self.accessible as Method).toGenericString() } else { self.accessible.toString() } };
 	}
 
@@ -13615,19 +13617,19 @@ impl TypedMember {
 		return if self.is_method_parameter() { (self.accessible as MethodParam).position } else { -1 };
 	}
 
-	pub fn get_mixin_name(&self) -> java::lang::String {
+	pub fn get_mixin_name(&self) -> String {
 		let annotation_name: String = self.get_annotation(java::lang::class_of::<Mixin>()).name();
-		return if crate::picocli::command_line::CommandLine::empty(annotation_name) { self.get_name() } else { annotation_name };
+		return if CommandLine::empty(annotation_name) { self.get_name() } else { annotation_name };
 	}
 
-	fn property_name(method_name: &java::lang::String) -> java::lang::String {
+	fn property_name(method_name: &String) -> String {
 		if method_name.length() > 3 && (method_name.startsWith("get") || method_name.startsWith("set")) {
-			return crate::picocli::command_line::TypedMember::decapitalize(&method_name.substring(3));
+			return TypedMember::decapitalize(&method_name.substring(3));
 		}
-		return crate::picocli::command_line::TypedMember::decapitalize(method_name);
+		return TypedMember::decapitalize(method_name);
 	}
 
-	fn decapitalize(name: &java::lang::String) -> java::lang::String {
+	fn decapitalize(name: &String) -> String {
 		if name == null || name.length() == 0 {
 			return name;
 		}
@@ -13636,11 +13638,11 @@ impl TypedMember {
 		return String::new(chars);
 	}
 
-	fn abbreviate(text: &java::lang::String) -> java::lang::String {
+	fn abbreviate(text: &String) -> String {
 		return text.replace("private ", "").replace("protected ", "").replace("public ", "").replace("java.lang.", "");
 	}
 
-	pub fn get_extension<T>(&self, cls: &java::lang::Class) -> T {
+	pub fn get_extension<T>(&self, cls: &Class) -> T {
 		if cls == java::lang::class_of::<InitialValueState>() {
 			return cls.cast(self.initial_value_state);
 		}
@@ -13648,9 +13650,9 @@ impl TypedMember {
 	}
 }
 
-impl crate::picocli::command_line::IAnnotatedElement for TypedMember {}
+impl IAnnotatedElement for TypedMember {}
 
-impl crate::picocli::command_line::IExtensible for TypedMember {}
+impl IExtensible for TypedMember {}
 
 /// Utility class for getting resource bundle strings.
 /// Enhances the standard <a href="https://docs.oracle.com/javase/8/docs/api/java/util/ResourceBundle.html">ResourceBundle</a>
@@ -13706,23 +13708,23 @@ impl crate::picocli::command_line::IExtensible for TypedMember {}
 /// @see CommandSpec#qualifiedName(String)
 /// @since 3.6
 pub struct Messages {
-	spec: crate::picocli::command_line::CommandSpec,
-	bundle_base_name: java::lang::String,
-	rb: java::util::ResourceBundle,
-	keys: java::util::Set,
-	parent: crate::picocli::command_line::Messages,
+	spec: CommandSpec,
+	bundle_base_name: String,
+	rb: ResourceBundle,
+	keys: Set,
+	parent: Messages,
 }
 
 impl Messages {
-	pub fn new(spec: &crate::picocli::command_line::CommandSpec, base_name: &java::lang::String) -> crate::picocli::command_line::Messages {
-		Messages::new(spec, base_name, &crate::picocli::command_line::Messages::create_bundle(base_name))
+	pub fn new(spec: &CommandSpec, base_name: &String) -> Messages {
+		Messages::new(spec, base_name, &Messages::create_bundle(base_name))
 	}
 
-	pub fn new(spec: &crate::picocli::command_line::CommandSpec, rb: &java::util::ResourceBundle) -> crate::picocli::command_line::Messages {
-		Messages::new(spec, &crate::picocli::command_line::Messages::extract_name(rb), rb)
+	pub fn new(spec: &CommandSpec, rb: &ResourceBundle) -> Messages {
+		Messages::new(spec, &Messages::extract_name(rb), rb)
 	}
 
-	pub fn new(spec: &crate::picocli::command_line::CommandSpec, base_name: &java::lang::String, rb: &java::util::ResourceBundle) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Messages {
+	pub fn new(spec: &CommandSpec, base_name: &String, rb: &ResourceBundle) /* thrown(java.lang.NullPointerException) */ -> Messages {
 		let mut self_ = Messages {
 			spec: null,
 			bundle_base_name: null,
@@ -13734,24 +13736,24 @@ impl Messages {
 		self_.spec = Assert::not_null(spec, "CommandSpec")?;
 		self_.bundleBaseName = base_name;
 		self_.rb = rb;
-		self_.keys = crate::picocli::command_line::Messages::keys(rb);
+		self_.keys = Messages::keys(rb);
 		if rb != null {
 			CommandLine::tracer().debug("Created Messages from resourceBundle[base=%s] for command '%s' (%s)", base_name, &spec.name(), spec);
 		}
 		self_
 	}
 
-	fn create_bundle(base_name: &java::lang::String) -> java::util::ResourceBundle {
+	fn create_bundle(base_name: &String) -> ResourceBundle {
 		if crate::picocli::command_line::loadBundles {
-			crate::picocli::command_line::CommandLine::tracer().debug("Messages: Loading ResourceBundle[base=%s]...", base_name);
+			CommandLine::tracer().debug("Messages: Loading ResourceBundle[base=%s]...", base_name);
 			return ResourceBundle::getBundle(base_name);
 		} else {
-			crate::picocli::command_line::CommandLine::tracer().debug("Messages: Returning new dummy ResourceBundle", crate::picocli::command_line::loadBundles);
+			CommandLine::tracer().debug("Messages: Returning new dummy ResourceBundle", crate::picocli::command_line::loadBundles);
 			return Anon_2::new();
 		}
 	}
 
-	fn extract_name(rb: &java::util::ResourceBundle) -> java::lang::String {
+	fn extract_name(rb: &ResourceBundle) -> String {
 		let r0 = 'try0: {
 			// ResourceBundle.getBaseBundleName was introduced in Java 8
 			return java::lang::class_of::<ResourceBundle>().getDeclaredMethod("getBaseBundleName").invoke(rb) as String;
@@ -13771,7 +13773,7 @@ impl Messages {
 		}
 	}
 
-	pub fn parent(&mut self) -> crate::picocli::command_line::Messages {
+	pub fn parent(&mut self) -> Messages {
 		let mut parent_spec: CommandSpec = self.spec.parent();
 		if self.parent == null || self.parent.spec != parent_spec {
 			// Refresh if parentSpec doesn't match
@@ -13788,7 +13790,7 @@ impl Messages {
 		return self.parent;
 	}
 
-	fn keys(rb: &java::util::ResourceBundle) -> java::util::Set {
+	fn keys(rb: &ResourceBundle) -> Set {
 		if rb == null {
 			return Collections::emptySet();
 		}
@@ -13810,7 +13812,7 @@ impl Messages {
 	/// @since 4.7.7
 	/// @param loadBundles true if bundles should be loaded (default), false if bundles should not be loaded
 	pub fn set_load_bundles(load_bundles: bool) {
-		crate::picocli::command_line::CommandLine::tracer().debug("Messages: loadBundles was set to %s", load_bundles);
+		CommandLine::tracer().debug("Messages: loadBundles was set to %s", load_bundles);
 		crate::picocli::command_line::loadBundles = load_bundles;
 	}
 
@@ -13818,12 +13820,12 @@ impl Messages {
 	/// @param spec the CommandSpec of the returned Messages
 	/// @param original the Messages object whose ResourceBundle to reference
 	/// @return a Messages object with the specified CommandSpec and the ResourceBundle of the specified Messages object
-	pub fn copy(spec: &crate::picocli::command_line::CommandSpec, original: &crate::picocli::command_line::Messages) -> crate::picocli::command_line::Messages {
+	pub fn copy(spec: &CommandSpec, original: &Messages) -> Messages {
 		return if original == null { null } else { Messages::new(spec, original.bundleBaseName, original.rb) };
 	}
 
 	/// Returns {@code true} if the specified {@code Messages} is {@code null}, has a {@code null ResourceBundle}, or has a {@code null parent Messages}.
-	pub fn empty(messages: &crate::picocli::command_line::Messages) -> bool {
+	pub fn empty(messages: &Messages) -> bool {
 		return messages == null || messages.is_empty();
 	}
 
@@ -13832,7 +13834,7 @@ impl Messages {
 	/// and if not found, it will try with the unqualified key.
 	/// @param defaultValue value to return if the resource bundle is null or empty, or if no value was found by the qualified or unqualified key
 	/// @return the String value found in the resource bundle for the specified key, or the specified default value
-	pub fn get_string(&mut self, key: &java::lang::String, default_value: &java::lang::String) -> java::lang::String {
+	pub fn get_string(&mut self, key: &String, default_value: &String) -> String {
 		if self.is_empty() {
 			return default_value;
 		}
@@ -13845,7 +13847,7 @@ impl Messages {
 		return if result != null { result } else { default_value };
 	}
 
-	fn get_string_for_exact_key(&mut self, key: &java::lang::String) -> java::lang::String {
+	fn get_string_for_exact_key(&mut self, key: &String) -> String {
 		if self.keys.contains(key) {
 			return self.rb.getString(key);
 		} else if self.parent() != null {
@@ -13865,7 +13867,7 @@ impl Messages {
 	/// and if not found, it will try with the unqualified key.
 	/// @param defaultValues value to return if the resource bundle is null or empty, or if no value was found by the qualified or unqualified key
 	/// @return the String array value found in the resource bundle for the specified key, or the specified default value
-	pub fn get_string_array(&mut self, key: &java::lang::String, default_values: &[java::lang::String]) -> &[java::lang::String] {
+	pub fn get_string_array(&mut self, key: &String, default_values: &[String]) -> &[String] {
 		if self.is_empty() {
 			return default_values;
 		}
@@ -13878,15 +13880,15 @@ impl Messages {
 		return if result != null { result } else { default_values };
 	}
 
-	fn get_string_array_for_exact_key(&mut self, key: &java::lang::String) -> &[java::lang::String] {
-		let result: List = crate::picocli::command_line::Messages::add_all_with_prefix(self.rb, key, self.keys, ArrayList::new());
+	fn get_string_array_for_exact_key(&mut self, key: &String) -> &[String] {
+		let result: List = Messages::add_all_with_prefix(self.rb, key, self.keys, ArrayList::new());
 		if !result.isEmpty() {
 			return result.toArray(&[None; 0]);
 		}
 		return if self.parent() == null { null } else { self.parent().get_string_array_for_exact_key(key) };
 	}
 
-	fn add_all_with_prefix(rb: &java::util::ResourceBundle, key: &java::lang::String, keys: &java::util::Set, result: &java::util::List) -> java::util::List {
+	fn add_all_with_prefix(rb: &ResourceBundle, key: &String, keys: &Set, result: &List) -> List {
 		if keys.contains(key) {
 			result.add(&rb.getString(key));
 		}
@@ -13906,28 +13908,28 @@ impl Messages {
 
 	/// Returns the ResourceBundle of the specified Messages object or {@code null} if the specified Messages object is {@code null}.
 	/// @since 4.0
-	pub fn resource_bundle_base_name(messages: &crate::picocli::command_line::Messages) -> java::lang::String {
+	pub fn resource_bundle_base_name(messages: &Messages) -> String {
 		return if messages == null { null } else { messages.resource_bundle_base_name() };
 	}
 
 	/// Returns the ResourceBundle of the specified Messages object or {@code null} if the specified Messages object is {@code null}.
-	pub fn resource_bundle(messages: &crate::picocli::command_line::Messages) -> java::util::ResourceBundle {
+	pub fn resource_bundle(messages: &Messages) -> ResourceBundle {
 		return if messages == null { null } else { messages.resource_bundle() };
 	}
 
 	/// Returns the base name of the ResourceBundle of this object or {@code null}.
 	/// @since 4.0
-	pub fn resource_bundle_base_name(&self) -> java::lang::String {
+	pub fn resource_bundle_base_name(&self) -> String {
 		return self.bundle_base_name;
 	}
 
 	/// Returns the ResourceBundle of this object or {@code null}.
-	pub fn resource_bundle(&self) -> java::util::ResourceBundle {
+	pub fn resource_bundle(&self) -> ResourceBundle {
 		return self.rb;
 	}
 
 	/// Returns the CommandSpec of this object, never {@code null}.
-	pub fn command_spec(&self) -> crate::picocli::command_line::CommandSpec {
+	pub fn command_spec(&self) -> CommandSpec {
 		return self.spec;
 	}
 }
@@ -13937,11 +13939,11 @@ static loadBundles: bool = true;
 struct Anon_2;
 
 impl Anon_2 {
-	fn handle_get_object(&self, key: &java::lang::String) -> java::lang::Object {
+	fn handle_get_object(&self, key: &String) -> Object {
 		unimplemented!();
 	}
 
-	pub fn get_keys(&self) -> java::util::Enumeration {
+	pub fn get_keys(&self) -> Enumeration {
 		return Collections::enumeration(&Collections<String>::emptyList());
 	}
 }
@@ -13953,7 +13955,7 @@ trait Predicate<T> {
 struct CommandReflection;
 
 impl CommandReflection {
-	fn extract_arg_group_spec(member: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory, command_spec: &crate::picocli::command_line::CommandSpec, annotations_are_mandatory: bool) -> crate::picocli::command_line::ArgGroupSpec {
+	fn extract_arg_group_spec(member: &IAnnotatedElement, factory: &IFactory, command_spec: &CommandSpec, annotations_are_mandatory: bool) -> ArgGroupSpec {
 		let mut instance: Object = null;
 		let r0 = 'try0: {
 			instance = match member.getter().get() {
@@ -13979,11 +13981,11 @@ impl CommandReflection {
 		builder.update_arg_group_attributes(&member.get_annotation(java::lang::class_of::<ArgGroup>()));
 		if member.is_option() || member.is_parameter() {
 			if java::lang::instance_of::<TypedMember>(member) {
-				if let Err(e) = crate::picocli::command_line::CommandReflection::validate_arg_spec_member(member as TypedMember) {
+				if let Err(e) = CommandReflection::validate_arg_spec_member(member as TypedMember) {
 					return Err(e);
 				};
 			}
-			builder.add_arg(&crate::picocli::command_line::CommandReflection::build_arg_for_member(member, factory));
+			builder.add_arg(&CommandReflection::build_arg_for_member(member, factory));
 		}
 		let hierarchy: Stack = Stack::new();
 		while cls != null {
@@ -13993,18 +13995,18 @@ impl CommandReflection {
 		let mut has_arg_annotation: bool = false;
 		while !hierarchy.isEmpty() {
 			cls = hierarchy.pop();
-			has_arg_annotation |= crate::picocli::command_line::CommandReflection::init_from_annotated_members(scope, cls, command_spec, builder, factory, null);
+			has_arg_annotation |= CommandReflection::init_from_annotated_members(scope, cls, command_spec, builder, factory, null);
 		}
 		let result: ArgGroupSpec = builder.build();
 		if annotations_are_mandatory {
-			if let Err(e) = crate::picocli::command_line::CommandReflection::validate_arg_group_spec(result, has_arg_annotation, &cls.getName()) {
+			if let Err(e) = CommandReflection::validate_arg_group_spec(result, has_arg_annotation, &cls.getName()) {
 				return Err(e);
 			};
 		}
 		return result;
 	}
 
-	fn extract_command_spec(command: &java::lang::Object, factory: &crate::picocli::command_line::IFactory, annotations_are_mandatory: bool) -> crate::picocli::command_line::CommandSpec {
+	fn extract_command_spec(command: &Object, factory: &IFactory, annotations_are_mandatory: bool) -> CommandSpec {
 		Assert::not_null(command, "command user object")?;
 		let t: Tracer = CommandLine::tracer();
 		if java::lang::instance_of::<CommandSpec>(command) {
@@ -14021,15 +14023,15 @@ impl CommandReflection {
 			method.setAccessible(true);
 			let cmd: Command = method.getAnnotation(java::lang::class_of::<Command>());
 			result.update_command_attributes(cmd, factory);
-			crate::picocli::command_line::CommandReflection::inject_spec_into_version_provider(result, cmd, factory);
+			CommandReflection::inject_spec_into_version_provider(result, cmd, factory);
 			// method commands don't have method subcommands
 			result.set_add_method_subcommands(false);
 			has_command_annotation = true;
 			// after adding options
-			crate::picocli::command_line::CommandReflection::init_subcommands(cmd, null, result, factory, &Collections<Class>::emptySet())?;
+			CommandReflection::init_subcommands(cmd, null, result, factory, &Collections<Class>::emptySet())?;
 			// do this last
 			result.mixin_standard_help_options(&cmd.mixin_standard_help_options())?;
-			crate::picocli::command_line::CommandReflection::init_from_method_parameters(user_object, method, result, null, factory);
+			CommandReflection::init_from_method_parameters(user_object, method, result, null, factory);
 			// set command name to method name, unless @Command#name is set
 			result.init_name(&(command as Method).getName());
 		} else {
@@ -14046,37 +14048,37 @@ impl CommandReflection {
 				let cmd: Command = cls.getAnnotation(java::lang::class_of::<Command>());
 				if cmd != null {
 					result.update_command_attributes(cmd, factory);
-					crate::picocli::command_line::CommandReflection::inject_spec_into_version_provider(result, cmd, factory);
+					CommandReflection::inject_spec_into_version_provider(result, cmd, factory);
 					has_command_annotation = true;
 					mixin_standard_help_options |= cmd.mixin_standard_help_options();
 				}
 				// after adding options
-				crate::picocli::command_line::CommandReflection::init_subcommands(cmd, cls, result, factory, full_hierarchy_set)?;
+				CommandReflection::init_subcommands(cmd, cls, result, factory, full_hierarchy_set)?;
 				// regardless of @Command annotation. NOTE: after adding options
-				crate::picocli::command_line::CommandReflection::init_method_subcommands(cls, result, factory);
-				has_command_annotation |= crate::picocli::command_line::CommandReflection::init_from_annotated_members(user_object, cls, result, null, factory, null);
+				CommandReflection::init_method_subcommands(cls, result, factory);
+				has_command_annotation |= CommandReflection::init_from_annotated_members(user_object, cls, result, null, factory, null);
 			}
 			//#377 Standard help options should be added last
 			result.mixin_standard_help_options(mixin_standard_help_options)?;
 		}
 		result.update_arg_spec_messages();
 		if annotations_are_mandatory {
-			crate::picocli::command_line::CommandReflection::validate_command_spec(result, has_command_annotation, &user_object.to_string())?;
+			CommandReflection::validate_command_spec(result, has_command_annotation, &user_object.to_string())?;
 		}
 		result.validate()?;
 		return result;
 	}
 
-	fn inject_spec_into_version_provider(result: &crate::picocli::command_line::CommandSpec, cmd: &crate::picocli::command_line::Command, factory: &crate::picocli::command_line::IFactory) {
+	fn inject_spec_into_version_provider(result: &CommandSpec, cmd: &Command, factory: &IFactory) {
 		if result.version_provider() == null {
 			return;
 		}
-		crate::picocli::command_line::CommandReflection::init_from_annotated_members(ObjectScope::new(&result.version_provider()), &cmd.version_provider(), result, null, factory, |tm| {
+		CommandReflection::init_from_annotated_members(ObjectScope::new(&result.version_provider()), &cmd.version_provider(), result, null, factory, |tm| {
 			return tm.is_spec() && !(tm.is_arg_group() || tm.is_unmatched() || tm.is_mixin() || tm.is_option() || tm.is_parameter() || tm.is_parent_command());
 		});
 	}
 
-	fn init_subcommands(cmd: &crate::picocli::command_line::Command, cls: &java::lang::Class, parent: &crate::picocli::command_line::CommandSpec, factory: &crate::picocli::command_line::IFactory, hierarchy: &java::util::Set) /* thrown(java.lang.Exception | java.lang.UnsupportedOperationException | picocli.CommandLine.DuplicateNameException | picocli.CommandLine.InitializationException) */ {
+	fn init_subcommands(cmd: &Command, cls: &Class, parent: &CommandSpec, factory: &IFactory, hierarchy: &Set) /* thrown(java.lang.Exception | java.lang.UnsupportedOperationException | picocli.CommandLine.DuplicateNameException | picocli.CommandLine.InitializationException) */ {
 		if cmd == null {
 			return;
 		}
@@ -14091,8 +14093,8 @@ impl CommandReflection {
 				if java::lang::class_of::<Help>() == sub {
 					break 'try0 Err(InitializationException::new(java::lang::class_of::<Help>().getName() + " is not a valid subcommand. Did you mean " + java::lang::class_of::<HelpCommand>().getName() + "?"));
 				}
-				let subcommand_line: CommandLine = crate::picocli::command_line::CommandLine::to_command_line(sub, factory);
-				parent.add_subcommand(&crate::picocli::command_line::CommandReflection::subcommand_name(sub)?, subcommand_line)?;
+				let subcommand_line: CommandLine = CommandLine::to_command_line(sub, factory);
+				parent.add_subcommand(&CommandReflection::subcommand_name(sub)?, subcommand_line)?;
 				subcommand_line.get_command_spec().inject_parent_command(parent.userObject)?;
 				for mixin in subcommand_line.get_command_spec().mixins().values() {
 					mixin.inject_parent_command(parent.userObject)?;
@@ -14112,7 +14114,7 @@ impl CommandReflection {
 		}
 	}
 
-	fn init_method_subcommands(cls: &java::lang::Class, parent: &crate::picocli::command_line::CommandSpec, factory: &crate::picocli::command_line::IFactory) /* thrown(java.lang.Exception | java.lang.NullPointerException | java.lang.UnsupportedOperationException | picocli.CommandLine.DuplicateNameException | picocli.CommandLine.InitializationException) */ {
+	fn init_method_subcommands(cls: &Class, parent: &CommandSpec, factory: &IFactory) /* thrown(java.lang.Exception | java.lang.NullPointerException | java.lang.UnsupportedOperationException | picocli.CommandLine.DuplicateNameException | picocli.CommandLine.InitializationException) */ {
 		if parent.is_add_method_subcommands() && cls != null {
 			for sub in CommandSpec::create_method_subcommands(cls, factory, false)? {
 				parent.add_subcommand(&sub.get_command_name(), sub)?;
@@ -14123,7 +14125,7 @@ impl CommandReflection {
 		}
 	}
 
-	fn subcommand_name(sub: &java::lang::Class) -> java::lang::String {
+	fn subcommand_name(sub: &Class) -> String {
 		let sub_command: Command = sub.getAnnotation(java::lang::class_of::<Command>());
 		if sub_command == null || crate::picocli::command_line::Help::DEFAULT_COMMAND_NAME.equals(&sub_command.name()) {
 			return Err(InitializationException::new("Subcommand " + sub.getName() + " is missing the mandatory @Command annotation with a 'name' attribute"));
@@ -14131,29 +14133,29 @@ impl CommandReflection {
 		return sub_command.name();
 	}
 
-	fn init_from_annotated_members(scope: &crate::picocli::command_line::IScope, cls: &java::lang::Class, receiver: &crate::picocli::command_line::CommandSpec, group_builder: &crate::picocli::command_line::Builder, factory: &crate::picocli::command_line::IFactory, predicate: &crate::picocli::command_line::Predicate) -> bool {
+	fn init_from_annotated_members(scope: &IScope, cls: &Class, receiver: &CommandSpec, group_builder: &Builder, factory: &IFactory, predicate: &Predicate) -> bool {
 		let mut result: bool = false;
 		for field in cls.getDeclaredFields() {
-			result |= crate::picocli::command_line::CommandReflection::init_from_annotated_typed_members(&TypedMember::create_if_annotated(field, scope), predicate, receiver, group_builder, factory)?;
+			result |= CommandReflection::init_from_annotated_typed_members(&TypedMember::create_if_annotated(field, scope), predicate, receiver, group_builder, factory)?;
 		}
 		for method in cls.getDeclaredMethods() {
-			result |= crate::picocli::command_line::CommandReflection::init_from_annotated_typed_members(&TypedMember::create_if_annotated(method, scope, receiver), predicate, receiver, group_builder, factory)?;
+			result |= CommandReflection::init_from_annotated_typed_members(&TypedMember::create_if_annotated(method, scope, receiver), predicate, receiver, group_builder, factory)?;
 		}
 		return result;
 	}
 
-	fn init_from_annotated_typed_members(member: &crate::picocli::command_line::TypedMember, predicate: &crate::picocli::command_line::Predicate, command_spec: &crate::picocli::command_line::CommandSpec, group_builder: &crate::picocli::command_line::Builder, factory: &crate::picocli::command_line::IFactory) -> bool {
+	fn init_from_annotated_typed_members(member: &TypedMember, predicate: &Predicate, command_spec: &CommandSpec, group_builder: &Builder, factory: &IFactory) -> bool {
 		if member == null || (predicate != null && !predicate.test(member)) {
 			return false;
 		}
 		let mut result: bool = false;
 		if member.is_mixin() {
-			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Mixin>(), java::lang::class_of::<Option>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Spec>(), java::lang::class_of::<ArgGroup>())?;
+			CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Mixin>(), java::lang::class_of::<Option>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Spec>(), java::lang::class_of::<ArgGroup>())?;
 			if group_builder != null {
 				return Err(InitializationException::new("@Mixins are not supported on @ArgGroups"));
 			// TODO groupBuilder.addMixin(member.getMixinName(), buildMixinForMember(member, factory));
 			} else {
-				let mixin: CommandSpec = crate::picocli::command_line::CommandReflection::build_mixin_for_member(member, factory)?;
+				let mixin: CommandSpec = CommandReflection::build_mixin_for_member(member, factory)?;
 				command_spec.add_mixin(&member.get_mixin_name(), mixin, member);
 				for spec_element in mixin.specElements {
 					if spec_element.get_annotation(java::lang::class_of::<Spec>()).value() == crate::picocli::command_line::Target::Mixee {
@@ -14177,34 +14179,34 @@ impl CommandReflection {
 			result = true;
 		}
 		if member.is_arg_group() {
-			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<ArgGroup>(), java::lang::class_of::<Spec>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Option>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>())?;
+			CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<ArgGroup>(), java::lang::class_of::<Spec>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Option>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>())?;
 			if group_builder != null {
-				group_builder.add_subgroup(&crate::picocli::command_line::CommandReflection::build_arg_group_for_member(member, factory, command_spec)?);
+				group_builder.add_subgroup(&CommandReflection::build_arg_group_for_member(member, factory, command_spec)?);
 			} else {
-				command_spec.add_arg_group(&crate::picocli::command_line::CommandReflection::build_arg_group_for_member(member, factory, command_spec)?)?;
+				command_spec.add_arg_group(&CommandReflection::build_arg_group_for_member(member, factory, command_spec)?)?;
 			}
 			return true;
 		}
 		if member.is_unmatched() {
-			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>(), java::lang::class_of::<Option>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Spec>(), java::lang::class_of::<ArgGroup>())?;
+			CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>(), java::lang::class_of::<Option>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Spec>(), java::lang::class_of::<ArgGroup>())?;
 			if group_builder != null {
 				// we don't support @Unmatched on @ArgGroup class members...
 				return Err(InitializationException::new("@Unmatched are not supported on @ArgGroups"));
 			} else {
-				command_spec.add_unmatched_args_binding(&crate::picocli::command_line::CommandReflection::build_unmatched_for_member(member)?);
+				command_spec.add_unmatched_args_binding(&CommandReflection::build_unmatched_for_member(member)?);
 			}
 		}
 		if member.is_arg_spec() {
-			crate::picocli::command_line::CommandReflection::validate_arg_spec_member(member)?;
+			CommandReflection::validate_arg_spec_member(member)?;
 			if group_builder != null {
-				group_builder.add_arg(&crate::picocli::command_line::CommandReflection::build_arg_for_member(member, factory));
+				group_builder.add_arg(&CommandReflection::build_arg_for_member(member, factory));
 			} else {
-				command_spec.add(&crate::picocli::command_line::CommandReflection::build_arg_for_member(member, factory))?;
+				command_spec.add(&CommandReflection::build_arg_for_member(member, factory))?;
 			}
 			result = true;
 		}
 		if member.is_spec() {
-			crate::picocli::command_line::CommandReflection::validate_inject_spec(member)?;
+			CommandReflection::validate_inject_spec(member)?;
 			if group_builder != null {
 				group_builder.add_spec_element(member);
 			// for ArgGroups, injecting the command spec is postponed until the user object is created
@@ -14234,7 +14236,7 @@ impl CommandReflection {
 		return result;
 	}
 
-	fn init_from_method_parameters(scope: &crate::picocli::command_line::IScope, method: &java::lang::reflect::Method, receiver: &mut crate::picocli::command_line::CommandSpec, group_builder: &crate::picocli::command_line::Builder, factory: &crate::picocli::command_line::IFactory) -> bool {
+	fn init_from_method_parameters(scope: &IScope, method: &Method, receiver: &mut CommandSpec, group_builder: &Builder, factory: &IFactory) -> bool {
 		let mut result: bool = false;
 		let mut option_count: i32 = 0;
 		let members: [Option<TypedMember>; method.getParameterTypes().length] = [None; method.getParameterTypes().length];
@@ -14249,7 +14251,7 @@ impl CommandReflection {
 					param.position = i - option_count;
 				}
 				members[i] = TypedMember::new(param, scope);
-				result |= crate::picocli::command_line::CommandReflection::init_from_annotated_typed_members(members[i], null, receiver, group_builder, factory)?;
+				result |= CommandReflection::init_from_annotated_typed_members(members[i], null, receiver, group_builder, factory)?;
 				i += 1;
 			}
 		}
@@ -14257,14 +14259,14 @@ impl CommandReflection {
 		return result;
 	}
 
-	fn validate_arg_spec_member(member: &crate::picocli::command_line::TypedMember) /* thrown(java.lang.IllegalStateException | picocli.CommandLine.DuplicateOptionAnnotationsException | picocli.CommandLine.InitializationException) */ {
+	fn validate_arg_spec_member(member: &TypedMember) /* thrown(java.lang.IllegalStateException | picocli.CommandLine.DuplicateOptionAnnotationsException | picocli.CommandLine.InitializationException) */ {
 		if !member.is_arg_spec() {
 			return Err(IllegalStateException::new("Bug: validateArgSpecMember() should only be called with an @Option or @Parameters member"));
 		}
 		if member.is_option() {
-			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Option>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Spec>(), java::lang::class_of::<ArgGroup>())?;
+			CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Option>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Spec>(), java::lang::class_of::<ArgGroup>())?;
 		} else {
-			crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Parameters>(), java::lang::class_of::<Option>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>(), java::lang::class_of::<Spec>(), java::lang::class_of::<ArgGroup>())?;
+			CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Parameters>(), java::lang::class_of::<Option>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>(), java::lang::class_of::<Spec>(), java::lang::class_of::<ArgGroup>())?;
 		}
 		if !(java::lang::instance_of::<Field>(member.accessible)) {
 			return;
@@ -14275,29 +14277,29 @@ impl CommandReflection {
 		}
 	}
 
-	fn validate_command_spec(result: &crate::picocli::command_line::CommandSpec, has_command_annotation: bool, command_class_name: &java::lang::String) /* thrown(picocli.CommandLine.InitializationException) */ {
+	fn validate_command_spec(result: &CommandSpec, has_command_annotation: bool, command_class_name: &String) /* thrown(picocli.CommandLine.InitializationException) */ {
 		if !has_command_annotation && result.positionalParameters.isEmpty() && result.optionsByNameMap.isEmpty() && result.unmatchedArgs.isEmpty() {
 			return Err(InitializationException::new(command_class_name + " is not a command: it has no @Command, @Option, @Parameters or @Unmatched annotations"));
 		}
 	}
 
-	fn validate_arg_group_spec(result: &crate::picocli::command_line::ArgGroupSpec, has_arg_annotation: bool, class_name: &java::lang::String) /* thrown(picocli.CommandLine.InitializationException) */ {
+	fn validate_arg_group_spec(result: &ArgGroupSpec, has_arg_annotation: bool, class_name: &String) /* thrown(picocli.CommandLine.InitializationException) */ {
 		if !has_arg_annotation && result.args().isEmpty() {
 			return Err(InitializationException::new(class_name + " is not a group: it has no @Option or @Parameters annotations"));
 		}
 	}
 
-	fn validate_inject_spec(member: &crate::picocli::command_line::TypedMember) /* thrown(java.lang.IllegalStateException | picocli.CommandLine.DuplicateOptionAnnotationsException | picocli.CommandLine.InitializationException) */ {
+	fn validate_inject_spec(member: &TypedMember) /* thrown(java.lang.IllegalStateException | picocli.CommandLine.DuplicateOptionAnnotationsException | picocli.CommandLine.InitializationException) */ {
 		if !member.is_spec() {
 			return Err(IllegalStateException::new("Bug: validateInjectSpec() should only be called with @Spec members"));
 		}
-		crate::picocli::command_line::CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Spec>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Option>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>(), java::lang::class_of::<ArgGroup>())?;
+		CommandReflection::assert_no_duplicate_annotations(member, java::lang::class_of::<Spec>(), java::lang::class_of::<Parameters>(), java::lang::class_of::<Option>(), java::lang::class_of::<Unmatched>(), java::lang::class_of::<Mixin>(), java::lang::class_of::<ArgGroup>())?;
 		if !java::lang::class_of::<CommandSpec>().getName().equals(&member.get_type_info().get_class_name()) {
 			return Err(InitializationException::new("@picocli.CommandLine.Spec annotation is only supported on fields of type " + java::lang::class_of::<CommandSpec>().getName()));
 		}
 	}
 
-	fn assert_no_duplicate_annotations(member: &crate::picocli::command_line::TypedMember, my_annotation: &java::lang::Class, forbidden: &[java::lang::Class]) /* thrown(picocli.CommandLine.DuplicateOptionAnnotationsException) */ {
+	fn assert_no_duplicate_annotations(member: &TypedMember, my_annotation: &Class, forbidden: &[Class]) /* thrown(picocli.CommandLine.DuplicateOptionAnnotationsException) */ {
 		for annotation in forbidden {
 			if member.is_annotation_present(annotation) {
 				return Err(DuplicateOptionAnnotationsException::new("A member cannot have both @" + my_annotation.getSimpleName() + " and @" + annotation.getSimpleName() + " annotations, but '" + member + "' has both."));
@@ -14305,7 +14307,7 @@ impl CommandReflection {
 		}
 	}
 
-	fn build_mixin_for_member(member: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::CommandSpec {
+	fn build_mixin_for_member(member: &IAnnotatedElement, factory: &IFactory) -> CommandSpec {
 		let r0 = 'try0: {
 			let mut user_object: Object = match member.getter().get() {
 				Err(e) => break 'try0 Err(e),
@@ -14339,7 +14341,7 @@ impl CommandReflection {
 		}
 	}
 
-	fn build_arg_for_member(member: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::ArgSpec {
+	fn build_arg_for_member(member: &IAnnotatedElement, factory: &IFactory) -> ArgSpec {
 		if member.is_option() {
 			return OptionSpec::builder(member, factory).build();
 		} else if member.is_parameter() {
@@ -14349,9 +14351,9 @@ impl CommandReflection {
 		}
 	}
 
-	fn build_arg_group_for_member(member: &crate::picocli::command_line::IAnnotatedElement, factory: &crate::picocli::command_line::IFactory, command_spec: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::ArgGroupSpec {
+	fn build_arg_group_for_member(member: &IAnnotatedElement, factory: &IFactory, command_spec: &CommandSpec) -> ArgGroupSpec {
 		let r0 = 'try0: {
-			return match crate::picocli::command_line::CommandReflection::extract_arg_group_spec(member, factory, command_spec, true) {
+			return match CommandReflection::extract_arg_group_spec(member, factory, command_spec, true) {
 				Err(e) => break 'try0 Err(e),
 				Ok(s) => s,
 			};
@@ -14366,12 +14368,12 @@ impl CommandReflection {
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return crate::picocli::command_line::CommandReflection::extract_arg_group_spec(member, factory, command_spec, true)?;
+				return CommandReflection::extract_arg_group_spec(member, factory, command_spec, true)?;
 			}
 		}
 	}
 
-	fn build_unmatched_for_member(member: &crate::picocli::command_line::IAnnotatedElement) -> crate::picocli::command_line::UnmatchedArgsBinding {
+	fn build_unmatched_for_member(member: &IAnnotatedElement) -> UnmatchedArgsBinding {
 		let info: ITypeInfo = member.get_type_info();
 		if !(info.get_class_name().equals(&java::lang::class_of::<[String; _]>().getName()) || (info.is_collection() && info.get_actual_generic_type_arguments().equals(&Collections::singletonList(&java::lang::class_of::<String>().getName())))) {
 			return Err(InitializationException::new("Invalid type for " + member + ": must be either String[] or List<String>"));
@@ -14385,16 +14387,16 @@ impl CommandReflection {
 }
 
 struct FieldBinding {
-	scope: crate::picocli::command_line::IScope,
-	field: java::lang::reflect::Field,
+	scope: IScope,
+	field: Field,
 }
 
 impl FieldBinding {
-	fn new(scope: &java::lang::Object, field: &java::lang::reflect::Field) -> crate::picocli::command_line::FieldBinding {
+	fn new(scope: &Object, field: &Field) -> FieldBinding {
 		FieldBinding::new(&ObjectScope::as_scope(scope), field)
 	}
 
-	fn new(scope: &crate::picocli::command_line::IScope, field: &java::lang::reflect::Field) -> crate::picocli::command_line::FieldBinding {
+	fn new(scope: &IScope, field: &Field) -> FieldBinding {
 		let mut self_ = FieldBinding {
 			scope: null,
 			field: null,
@@ -14405,7 +14407,7 @@ impl FieldBinding {
 		self_
 	}
 
-	pub fn get_scope(&self) -> crate::picocli::command_line::IScope {
+	pub fn get_scope(&self) -> IScope {
 		return self.scope;
 	}
 
@@ -14474,26 +14476,26 @@ impl FieldBinding {
 		}
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::format("%s(%s %s.%s)", &self.getClass().getSimpleName(), &self.field.getType().getName(), &self.field.getDeclaringClass().getName(), &self.field.getName());
 	}
 }
 
-impl crate::picocli::command_line::IGetter for FieldBinding {}
+impl IGetter for FieldBinding {}
 
-impl crate::picocli::command_line::ISetter for FieldBinding {}
+impl ISetter for FieldBinding {}
 
-impl crate::picocli::command_line::IScoped for FieldBinding {}
+impl IScoped for FieldBinding {}
 
 struct MethodBinding {
-	scope: crate::picocli::command_line::IScope,
-	method: java::lang::reflect::Method,
-	spec: crate::picocli::command_line::CommandSpec,
-	current_value: java::lang::Object,
+	scope: IScope,
+	method: Method,
+	spec: CommandSpec,
+	current_value: Object,
 }
 
 impl MethodBinding {
-	fn new(scope: &crate::picocli::command_line::IScope, method: &java::lang::reflect::Method, spec: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::MethodBinding {
+	fn new(scope: &IScope, method: &Method, spec: &CommandSpec) -> MethodBinding {
 		let mut self_ = MethodBinding {
 			scope: null,
 			method: null,
@@ -14507,7 +14509,7 @@ impl MethodBinding {
 		self_
 	}
 
-	pub fn get_scope(&self) -> crate::picocli::command_line::IScope {
+	pub fn get_scope(&self) -> IScope {
 		return self.scope;
 	}
 
@@ -14555,40 +14557,40 @@ impl MethodBinding {
 		}
 	}
 
-	fn create_parameter_exception(&self, value: &java::lang::Object, t: &java::lang::Throwable) -> crate::picocli::command_line::ParameterException {
+	fn create_parameter_exception(&self, value: &Object, t: &Throwable) -> ParameterException {
 		let cmd: CommandLine = if self.spec.command_line() == null { CommandLine::new(self.spec) } else { self.spec.command_line() };
 		return ParameterException::new(cmd, "Could not invoke " + self.method + " with " + value + " (" + t + ")", t);
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::format("%s(%s)", &self.getClass().getSimpleName(), self.method);
 	}
 }
 
-impl crate::picocli::command_line::IGetter for MethodBinding {}
+impl IGetter for MethodBinding {}
 
-impl crate::picocli::command_line::ISetter for MethodBinding {}
+impl ISetter for MethodBinding {}
 
-impl crate::picocli::command_line::IScoped for MethodBinding {}
+impl IScoped for MethodBinding {}
 
 struct PicocliInvocationHandler {
-	map: java::util::Map = HashMap::new(),
+	map: Map = HashMap::new(),
 }
 
 impl PicocliInvocationHandler {
-	pub fn invoke(&self, proxy: &java::lang::Object, method: &java::lang::reflect::Method, args: &[java::lang::Object]) -> java::lang::Object {
+	pub fn invoke(&self, proxy: &Object, method: &Method, args: &[Object]) -> Object {
 		return self.map.get(&method.getName());
 	}
 }
 
-impl java::lang::reflect::InvocationHandler for PicocliInvocationHandler {}
+impl InvocationHandler for PicocliInvocationHandler {}
 
 struct ProxyBinding {
-	method: java::lang::reflect::Method,
+	method: Method,
 }
 
 impl ProxyBinding {
-	fn new(method: &java::lang::reflect::Method) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::ProxyBinding {
+	fn new(method: &Method) /* thrown(java.lang.NullPointerException) */ -> ProxyBinding {
 		let mut self_ = ProxyBinding {
 			method: null,
 		};
@@ -14608,12 +14610,12 @@ impl ProxyBinding {
 	}
 }
 
-impl crate::picocli::command_line::IGetter for ProxyBinding {}
+impl IGetter for ProxyBinding {}
 
-impl crate::picocli::command_line::ISetter for ProxyBinding {}
+impl ISetter for ProxyBinding {}
 
 struct ObjectBinding {
-	value: java::lang::Object,
+	value: Object,
 }
 
 impl ObjectBinding {
@@ -14627,21 +14629,21 @@ impl ObjectBinding {
 		return result;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::format("%s(value=%s)", &self.getClass().getSimpleName(), self.value);
 	}
 }
 
-impl crate::picocli::command_line::IGetter for ObjectBinding {}
+impl IGetter for ObjectBinding {}
 
-impl crate::picocli::command_line::ISetter for ObjectBinding {}
+impl ISetter for ObjectBinding {}
 
 struct ObjectScope {
-	value: java::lang::Object,
+	value: Object,
 }
 
 impl ObjectScope {
-	pub fn new(value: &java::lang::Object) -> crate::picocli::command_line::ObjectScope {
+	pub fn new(value: &Object) -> ObjectScope {
 		let mut self_ = ObjectScope {
 			value: null,
 		};
@@ -14650,7 +14652,7 @@ impl ObjectScope {
 		self_
 	}
 
-	pub fn is_proxy_class(scope: &crate::picocli::command_line::IScope) -> bool {
+	pub fn is_proxy_class(scope: &IScope) -> bool {
 		if java::lang::instance_of::<CommandUserObject>(scope) {
 			return (scope as CommandUserObject).is_proxy_class();
 		}
@@ -14658,7 +14660,7 @@ impl ObjectScope {
 		return obj != null && Proxy::isProxyClass(&obj.getClass());
 	}
 
-	pub fn has_instance(scope: &crate::picocli::command_line::IScope) -> bool {
+	pub fn has_instance(scope: &IScope) -> bool {
 		if java::lang::instance_of::<CommandUserObject>(scope) {
 			return (scope as CommandUserObject).instance != null;
 		}
@@ -14675,7 +14677,7 @@ impl ObjectScope {
 		return old;
 	}
 
-	pub fn try_get(scope: &crate::picocli::command_line::IScope) -> java::lang::Object {
+	pub fn try_get(scope: &IScope) -> Object {
 		let r0 = 'try0: {
 			return match scope.get() {
 				Err(e) => break 'try0 Err(e),
@@ -14694,30 +14696,30 @@ impl ObjectScope {
 		}
 	}
 
-	fn as_scope(scope: &java::lang::Object) -> crate::picocli::command_line::IScope {
+	fn as_scope(scope: &Object) -> IScope {
 		return if java::lang::instance_of::<IScope>(scope) { (scope as IScope) } else { ObjectScope::new(scope) };
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::format("Scope(value=%s)", self.value);
 	}
 }
 
-impl crate::picocli::command_line::IScope for ObjectScope {}
+impl IScope for ObjectScope {}
 
-impl crate::picocli::command_line::IGetter for ObjectScope {}
+impl IGetter for ObjectScope {}
 
-impl crate::picocli::command_line::ISetter for ObjectScope {}
+impl ISetter for ObjectScope {}
 
 struct CommandUserObject {
-	factory: crate::picocli::command_line::IFactory,
-	instance: java::lang::Object,
-	r#type: java::lang::Class,
-	command_spec: crate::picocli::command_line::CommandSpec,
+	factory: IFactory,
+	instance: Object,
+	r#type: Class,
+	command_spec: CommandSpec,
 }
 
 impl CommandUserObject {
-	fn new(object_or_class: &java::lang::Object, factory: &crate::picocli::command_line::IFactory) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::CommandUserObject {
+	fn new(object_or_class: &Object, factory: &IFactory) /* thrown(java.lang.NullPointerException) */ -> CommandUserObject {
 		let mut self_ = CommandUserObject {
 			factory: null,
 			instance: null,
@@ -14737,7 +14739,7 @@ impl CommandUserObject {
 		self_
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		if self.r#type == null && self.instance == null {
 			return "null";
 		}
@@ -14750,19 +14752,19 @@ impl CommandUserObject {
 		return self.r#type.getName() + "@" + Integer::toHexString(&System::identityHashCode(self.instance));
 	}
 
-	pub fn copy(&self) -> crate::picocli::command_line::CommandUserObject {
+	pub fn copy(&self) -> CommandUserObject {
 		// type is only null for @Command-annotated Methods
 		return CommandUserObject::new(if self.r#type == null { self.instance } else { self.r#type }, self.factory);
 	}
 
-	pub fn create(user_object: &java::lang::Object, factory: &crate::picocli::command_line::IFactory) -> crate::picocli::command_line::CommandUserObject {
+	pub fn create(user_object: &Object, factory: &IFactory) -> CommandUserObject {
 		if java::lang::instance_of::<CommandUserObject>(user_object) {
 			return user_object as CommandUserObject;
 		}
 		return CommandUserObject::new(user_object, factory);
 	}
 
-	pub fn get_instance(&mut self) -> java::lang::Object {
+	pub fn get_instance(&mut self) -> Object {
 		if self.instance == null {
 			let t: Tracer = CommandLine::tracer();
 			if self.r#type == null {
@@ -14806,7 +14808,7 @@ impl CommandUserObject {
 		return self.instance;
 	}
 
-	pub fn get_type(&self) -> java::lang::Class {
+	pub fn get_type(&self) -> Class {
 		return self.r#type;
 	}
 
@@ -14830,19 +14832,19 @@ impl CommandUserObject {
 	}
 }
 
-impl crate::picocli::command_line::IScope for CommandUserObject {}
+impl IScope for CommandUserObject {}
 
-impl crate::picocli::command_line::IGetter for CommandUserObject {}
+impl IGetter for CommandUserObject {}
 
-impl crate::picocli::command_line::ISetter for CommandUserObject {}
+impl ISetter for CommandUserObject {}
 
 struct Interpolator {
-	command_spec: crate::picocli::command_line::CommandSpec,
-	lookups: java::util::Map = LinkedHashMap::new(),
+	command_spec: CommandSpec,
+	lookups: Map = LinkedHashMap::new(),
 }
 
 impl Interpolator {
-	pub fn new(command_spec: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::Interpolator {
+	pub fn new(command_spec: &CommandSpec) -> Interpolator {
 		let mut self_ = Interpolator {
 			command_spec: null,
 			..
@@ -14857,7 +14859,7 @@ impl Interpolator {
 		});
 		self_.lookups.put("bundle:", |key| {
 			//commandSpec.usageMessage().messages().
-			return crate::picocli::command_line::Interpolator::bundle_value(&command_spec.resource_bundle(), key);
+			return Interpolator::bundle_value(&command_spec.resource_bundle(), key);
 		});
 		self_.lookups.put("", |key| {
 			let mut result: String = if "COMMAND-NAME".equals(key) { command_spec.name() } else { if "COMMAND-FULL-NAME".equals(key) { command_spec.qualified_name() } else { if "PARENT-COMMAND-NAME".equals(key) && command_spec.parent() != null { command_spec.parent().name() } else { if "PARENT-COMMAND-FULL-NAME".equals(key) && command_spec.parent() != null { command_spec.parent().qualified_name() } else { if "ROOT-COMMAND-NAME".equals(key) { command_spec.root().name() } else { null } } } } };
@@ -14868,14 +14870,14 @@ impl Interpolator {
 				result = System::getenv(key);
 			}
 			if result == null {
-				result = crate::picocli::command_line::Interpolator::bundle_value(&command_spec.resource_bundle(), key);
+				result = Interpolator::bundle_value(&command_spec.resource_bundle(), key);
 			}
 			return result;
 		});
 		self_
 	}
 
-	fn bundle_value(rb: &java::util::ResourceBundle, key: &java::lang::String) -> java::lang::String {
+	fn bundle_value(rb: &ResourceBundle, key: &String) -> String {
 		if rb != null {
 			let r0 = 'try0: {
 				return rb.getString(key);
@@ -14896,7 +14898,7 @@ impl Interpolator {
 		unimplemented!();
 	}
 
-	pub fn interpolate(&self, values: &[java::lang::String]) -> &[java::lang::String] {
+	pub fn interpolate(&self, values: &[String]) -> &[String] {
 		if values == null || values.length == 0 {
 			return values;
 		}
@@ -14907,21 +14909,21 @@ impl Interpolator {
 		return result;
 	}
 
-	pub fn interpolate(&self, original: &java::lang::String) -> java::lang::String {
+	pub fn interpolate(&self, original: &String) -> String {
 		if original == null || !self.command_spec.interpolate_variables() {
 			return original;
 		}
 		return self.resolve_lookups(original, HashSet::new(), HashMap::new())?;
 	}
 
-	pub fn interpolate_command_name(&self, original: &java::lang::String) -> java::lang::String {
+	pub fn interpolate_command_name(&self, original: &String) -> String {
 		if original == null || !self.command_spec.interpolate_variables() {
 			return original;
 		}
 		return self.resolve_lookups(original, HashSet::new(), HashMap::new())?;
 	}
 
-	fn resolve_lookups(&self, text: &mut java::lang::String, visited: &java::util::Set, resolved: &java::util::Map) -> java::lang::String {
+	fn resolve_lookups(&self, text: &mut String, visited: &Set, resolved: &Map) -> String {
 		if text == null {
 			unimplemented!();
 		}
@@ -14962,7 +14964,7 @@ impl Interpolator {
 		return text.replace("$$", "$");
 	}
 
-	fn find_opening_dollar(&self, text: &java::lang::String, prefix: &java::lang::String, start: i32) -> i32 {
+	fn find_opening_dollar(&self, text: &String, prefix: &String, start: i32) -> i32 {
 		let mut open: i32 = -1;
 		let mut escaping: bool = false;
 		{
@@ -14988,7 +14990,7 @@ impl Interpolator {
 		return -1;
 	}
 
-	fn find_closing_brace(&self, text: &java::lang::String, start: i32) -> i32 {
+	fn find_closing_brace(&self, text: &String, start: i32) -> i32 {
 		let mut open: i32 = 1;
 		let mut escaping: bool = false;
 		{
@@ -15027,32 +15029,32 @@ impl Interpolator {
 }
 
 trait ILookup {
-	fn get(&self, key: &java::lang::String) -> java::lang::String;
+	fn get(&self, key: &String) -> String;
 }
 
 /// Encapsulates the result of parsing an array of command line arguments.
 /// @since 3.0
 pub struct ParseResult {
-	command_spec: crate::picocli::command_line::CommandSpec,
-	matched_unique_options: java::util::Set,
-	matched_unique_positionals: java::util::Set,
-	matched_args: java::util::List,
-	matched_options: java::util::List,
-	matched_positionals: java::util::List,
-	original_args: java::util::List,
-	expanded_args: java::util::List,
-	unmatched: java::util::List,
-	matched_positional_params: java::util::List,
-	errors: java::util::List,
-	group_match_container: crate::picocli::command_line::GroupMatchContainer,
-	subcommands: java::util::List,
-	tentative_match: java::util::List,
+	command_spec: CommandSpec,
+	matched_unique_options: Set,
+	matched_unique_positionals: Set,
+	matched_args: List,
+	matched_options: List,
+	matched_positionals: List,
+	original_args: List,
+	expanded_args: List,
+	unmatched: List,
+	matched_positional_params: List,
+	errors: List,
+	group_match_container: GroupMatchContainer,
+	subcommands: List,
+	tentative_match: List,
 	usage_help_requested: bool,
 	version_help_requested: bool,
 }
 
 impl ParseResult {
-	fn new(builder: &crate::picocli::command_line::Builder) -> crate::picocli::command_line::ParseResult {
+	fn new(builder: &Builder) -> ParseResult {
 		let mut self_ = ParseResult {
 			command_spec: null,
 			matched_unique_options: null,
@@ -15092,13 +15094,13 @@ impl ParseResult {
 	}
 
 	/// Creates and returns a new {@code ParseResult.Builder} for the specified command spec.
-	pub fn builder(command_spec: &crate::picocli::command_line::CommandSpec) -> crate::picocli::command_line::Builder {
+	pub fn builder(command_spec: &CommandSpec) -> Builder {
 		return Builder::new(command_spec);
 	}
 
 	/// Returns the matches for the specified argument group.
 	/// @since 4.0
-	pub fn find_matches(&self, group: &crate::picocli::command_line::ArgGroupSpec) -> java::util::List {
+	pub fn find_matches(&self, group: &ArgGroupSpec) -> List {
 		return self.group_match_container.find_match_containers(group, ArrayList::new());
 	}
 
@@ -15115,7 +15117,7 @@ impl ParseResult {
 	/// being thrown by the {@code parse} method, unless the parser is configured to {@linkplain ParserSpec#collectErrors() collect errors}.
 	/// </p>
 	/// @since 4.0
-	pub fn get_group_matches(&self) -> java::util::List {
+	pub fn get_group_matches(&self) -> List {
 		return self.group_match_container.matches();
 	}
 
@@ -15130,7 +15132,7 @@ impl ParseResult {
 	/// {@linkplain #hasMatchedOption(char) <em>not</em> matched} on the command line, use
 	/// {@code parseResult.commandSpec().findOption(shortName).getValue()}. </p>
 	/// @see CommandSpec#findOption(char)
-	pub fn matched_option(&self, short_name: u16) -> crate::picocli::command_line::OptionSpec {
+	pub fn matched_option(&self, short_name: u16) -> OptionSpec {
 		return CommandSpec::find_option(short_name, self.matched_options);
 	}
 
@@ -15146,12 +15148,12 @@ impl ParseResult {
 	/// @see CommandSpec#findOption(String)
 	/// @param name used to search the matched options. May be an alias of the option name that was actually specified on the command line.
 	/// The specified name may include option name prefix characters or not.
-	pub fn matched_option(&self, name: &java::lang::String) -> crate::picocli::command_line::OptionSpec {
+	pub fn matched_option(&self, name: &String) -> OptionSpec {
 		return CommandSpec::find_option(name, self.matched_options);
 	}
 
 	/// Returns the first {@code PositionalParamSpec} that matched an argument at the specified position, or {@code null} if no positional parameters were matched at that position.
-	pub fn matched_positional(&self, position: i32) -> crate::picocli::command_line::PositionalParamSpec {
+	pub fn matched_positional(&self, position: i32) -> PositionalParamSpec {
 		if self.matched_positional_params.size() <= position || self.matched_positional_params.get(position).isEmpty() {
 			unimplemented!();
 		}
@@ -15159,7 +15161,7 @@ impl ParseResult {
 	}
 
 	/// Returns all {@code PositionalParamSpec} objects that matched an argument at the specified position, or an empty list if no positional parameters were matched at that position.
-	pub fn matched_positionals(&self, position: i32) -> java::util::List {
+	pub fn matched_positionals(&self, position: i32) -> List {
 		if self.matched_positional_params.size() <= position {
 			return Collections::emptyList();
 		}
@@ -15167,7 +15169,7 @@ impl ParseResult {
 	}
 
 	/// Returns the {@code CommandSpec} for the matched command.
-	pub fn command_spec(&self) -> crate::picocli::command_line::CommandSpec {
+	pub fn command_spec(&self) -> CommandSpec {
 		return self.command_spec;
 	}
 
@@ -15180,12 +15182,12 @@ impl ParseResult {
 	/// Returns whether an option whose aliases include the specified name was matched on the command line.
 	/// @param name used to search the matched options. May be an alias of the option name that was actually specified on the command line.
 	/// The specified name may include option name prefix characters or not.
-	pub fn has_matched_option(&self, name: &java::lang::String) -> bool {
+	pub fn has_matched_option(&self, name: &String) -> bool {
 		return self.matched_option(name) != null;
 	}
 
 	/// Returns whether the specified option was matched on the command line.
-	pub fn has_matched_option(&self, option: &crate::picocli::command_line::OptionSpec) -> bool {
+	pub fn has_matched_option(&self, option: &OptionSpec) -> bool {
 		return self.matched_options.contains(option);
 	}
 
@@ -15195,49 +15197,49 @@ impl ParseResult {
 	}
 
 	/// Returns whether the specified positional parameter was matched on the command line.
-	pub fn has_matched_positional(&self, positional: &crate::picocli::command_line::PositionalParamSpec) -> bool {
+	pub fn has_matched_positional(&self, positional: &PositionalParamSpec) -> bool {
 		return self.matched_unique_positionals.contains(positional);
 	}
 
 	/// Returns a set of matched options.
 	/// @since 4.0
-	pub fn matched_options_set(&self) -> java::util::Set {
+	pub fn matched_options_set(&self) -> Set {
 		return Collections::unmodifiableSet(self.matched_unique_options);
 	}
 
 	/// Returns a list of matched options, in order they were matched on the command line.
 	/// The returned list may contain the same {@code OptionSpec} multiple times, if the option was matched multiple times on the command line.
-	pub fn matched_options(&self) -> java::util::List {
+	pub fn matched_options(&self) -> List {
 		return Collections::unmodifiableList(self.matched_options);
 	}
 
 	/// Returns a set of matched positional parameters.
 	/// @since 4.0
-	pub fn matched_positionals_set(&self) -> java::util::Set {
+	pub fn matched_positionals_set(&self) -> Set {
 		return Collections::unmodifiableSet(self.matched_unique_positionals);
 	}
 
 	/// Returns a list of matched positional parameters, in order they were matched on the command line.
 	/// The returned list may contain the same {@code PositionalParamSpec} multiple times, if the parameter was matched multiple times on the command line.
-	pub fn matched_positionals(&self) -> java::util::List {
+	pub fn matched_positionals(&self) -> List {
 		return Collections::unmodifiableList(self.matched_positionals);
 	}
 
 	/// Returns a list of matched options and positional parameters, in order they were matched on the command line.
 	/// The returned list may contain an {@code OptionSpec} or {@code PositionalParamSpec} multiple times, if the option or parameter was matched multiple times on the command line.
 	/// @since 4.0
-	pub fn matched_args(&self) -> java::util::List {
+	pub fn matched_args(&self) -> List {
 		return Collections::unmodifiableList(self.matched_args);
 	}
 
 	/// Returns a list of command line arguments that did not match any options or positional parameters.
-	pub fn unmatched(&self) -> java::util::List {
+	pub fn unmatched(&self) -> List {
 		return Collections::unmodifiableList(self.unmatched);
 	}
 
 	/// Returns the original command line arguments that were passed to the {@link CommandLine#parseArgs(String...)} method, before {@linkplain CommandLine#isExpandAtFiles() @-file expansion}.
 	/// @see #expandedArgs()
-	pub fn original_args(&self) -> java::util::List {
+	pub fn original_args(&self) -> List {
 		return Collections::unmodifiableList(self.original_args);
 	}
 
@@ -15245,13 +15247,13 @@ impl ParseResult {
 	/// these are the arguments that were actually parsed.
 	/// @see #originalArgs()
 	/// @since 4.4
-	pub fn expanded_args(&self) -> java::util::List {
+	pub fn expanded_args(&self) -> List {
 		return Collections::unmodifiableList(self.expanded_args);
 	}
 
 	/// If {@link ParserSpec#collectErrors} is {@code true}, returns the list of exceptions that were encountered during parsing, otherwise, returns an empty list.
 	/// @since 3.2
-	pub fn errors(&self) -> java::util::List {
+	pub fn errors(&self) -> List {
 		return Collections::unmodifiableList(self.errors);
 	}
 
@@ -15261,12 +15263,12 @@ impl ParseResult {
 	}
 
 	/// Returns the command line argument value of the option with the specified name, converted to the {@linkplain OptionSpec#type() type} of the option, or the specified default value if no option with the specified name was matched.
-	pub fn matched_option_value<T>(&self, name: &java::lang::String, default_value: T) -> T {
+	pub fn matched_option_value<T>(&self, name: &String, default_value: T) -> T {
 		return self.matched_option_value(&self.matched_option(name), default_value);
 	}
 
 	/// Returns the command line argument value of the specified option, converted to the {@linkplain OptionSpec#type() type} of the option, or the specified default value if the specified option is {@code null}.
-	fn matched_option_value<T>(&self, option: &crate::picocli::command_line::OptionSpec, default_value: T) -> T {
+	fn matched_option_value<T>(&self, option: &OptionSpec, default_value: T) -> T {
 		return if option == null { default_value } else { option.get_value()? as T };
 	}
 
@@ -15276,7 +15278,7 @@ impl ParseResult {
 	}
 
 	/// Returns the command line argument value of the specified positional parameter, converted to the {@linkplain PositionalParamSpec#type() type} of the positional parameter, or the specified default value if the specified positional parameter is {@code null}.
-	fn matched_positional_value<T>(&self, positional: &crate::picocli::command_line::PositionalParamSpec, default_value: T) -> T {
+	fn matched_positional_value<T>(&self, positional: &PositionalParamSpec, default_value: T) -> T {
 		return if positional == null { default_value } else { positional.get_value()? as T };
 	}
 
@@ -15286,7 +15288,7 @@ impl ParseResult {
 	}
 
 	/// Returns the {@code ParseResult} for the last subcommand of this command that was matched on the command line, or {@code null} if no subcommand was matched.
-	pub fn subcommand(&self) -> crate::picocli::command_line::ParseResult {
+	pub fn subcommand(&self) -> ParseResult {
 		return if !self.has_subcommand() { null } else { self.subcommands.get(self.subcommands.size() - 1) };
 	}
 
@@ -15294,7 +15296,7 @@ impl ParseResult {
 	/// that was matched on the command line or an empty list if no subcommands were matched.
 	/// The returned list can only contain multiple values if this command's {@link CommandSpec#subcommandsRepeatable() subcommandsRepeatable} attribute is {@code true}.
 	/// @since 4.2
-	pub fn subcommands(&self) -> java::util::List {
+	pub fn subcommands(&self) -> List {
 		return Collections::unmodifiableList(self.subcommands);
 	}
 
@@ -15311,11 +15313,11 @@ impl ParseResult {
 	/// Returns this {@code ParseResult} as a list of {@code CommandLine} objects, one for each matched command/subcommand.
 	/// Note that for repeatable subcommands, there may be multiple commands at each level of the hierarchy in the returned list.
 	/// @since 3.0
-	pub fn as_command_line_list(&self) -> java::util::List {
+	pub fn as_command_line_list(&self) -> List {
 		return self.recursively_add_command_line_to(ArrayList::new());
 	}
 
-	fn recursively_add_command_line_to(&self, result: &java::util::List) -> java::util::List {
+	fn recursively_add_command_line_to(&self, result: &List) -> List {
 		result.add(&self.command_spec().command_line());
 		for sub in self.subcommands() {
 			sub.recursively_add_command_line_to(result);
@@ -15333,28 +15335,28 @@ impl ParseResult {
 
 /// Builds immutable {@code ParseResult} instances.
 pub struct Builder {
-	command_spec: crate::picocli::command_line::CommandSpec,
-	matched_args_list: java::util::List = ArrayList::new(),
-	matched_options_list: java::util::List = ArrayList::new(),
-	matched_positionals_list: java::util::List = ArrayList::new(),
-	options: java::util::Set = LinkedHashSet::new(),
-	positionals: java::util::Set = LinkedHashSet::new(),
-	unmatched: java::util::List = ArrayList::new(),
+	command_spec: CommandSpec,
+	matched_args_list: List = ArrayList::new(),
+	matched_options_list: List = ArrayList::new(),
+	matched_positionals_list: List = ArrayList::new(),
+	options: Set = LinkedHashSet::new(),
+	positionals: Set = LinkedHashSet::new(),
+	unmatched: List = ArrayList::new(),
 	first_unmatched_position: i32 = Integer::MAX_VALUE,
-	original_arg_list: java::util::List = ArrayList::new(),
-	expanded_arg_list: java::util::List = ArrayList::new(),
-	positional_params: java::util::List = ArrayList::new(),
-	subcommands: java::util::List = ArrayList::new(),
+	original_arg_list: List = ArrayList::new(),
+	expanded_arg_list: List = ArrayList::new(),
+	positional_params: List = ArrayList::new(),
+	subcommands: List = ArrayList::new(),
 	usage_help_requested: bool,
 	version_help_requested: bool,
 	is_initializing_default_values: bool,
-	errors: java::util::List = ArrayList::new(1),
-	now_processing: java::util::List,
-	group_match_container: crate::picocli::command_line::GroupMatchContainer = GroupMatchContainer::new(null, null),
+	errors: List = ArrayList::new(1),
+	now_processing: List,
+	group_match_container: GroupMatchContainer = GroupMatchContainer::new(null, null),
 }
 
 impl Builder {
-	fn new(spec: &crate::picocli::command_line::CommandSpec) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Builder {
+	fn new(spec: &CommandSpec) /* thrown(java.lang.NullPointerException) */ -> Builder {
 		let mut self_ = Builder {
 			command_spec: null,
 			usage_help_requested: false,
@@ -15369,11 +15371,11 @@ impl Builder {
 	}
 
 	/// Creates and returns a new {@code ParseResult} instance for this builder's configuration.
-	pub fn build(&self) -> crate::picocli::command_line::ParseResult {
+	pub fn build(&self) -> ParseResult {
 		return ParseResult::new(self);
 	}
 
-	fn now_processing(&self, spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::Object) {
+	fn now_processing(&self, spec: &ArgSpec, value: &Object) {
 		if self.now_processing != null && !self.is_initializing_default_values {
 			self.now_processing.add(if spec.is_positional() { spec } else { value });
 		}
@@ -15384,7 +15386,7 @@ impl Builder {
 	/// @param arg the matched {@code OptionSpec} or {@code PositionalParamSpec}
 	/// @param position the command line position at which the  {@code PositionalParamSpec} was matched. Ignored for {@code OptionSpec}s.
 	/// @return this builder for method chaining
-	pub fn add(&self, arg: &crate::picocli::command_line::ArgSpec, position: i32) -> crate::picocli::command_line::Builder {
+	pub fn add(&self, arg: &ArgSpec, position: i32) -> Builder {
 		if arg.is_option() {
 			self.add_option(arg as OptionSpec);
 		} else {
@@ -15394,7 +15396,7 @@ impl Builder {
 	}
 
 	/// Adds the specified {@code OptionSpec} to the list of options that were matched on the command line.
-	pub fn add_option(&self, option: &crate::picocli::command_line::OptionSpec) -> crate::picocli::command_line::Builder {
+	pub fn add_option(&self, option: &OptionSpec) -> Builder {
 		if !self.is_initializing_default_values {
 			self.options.add(option);
 			self.matched_options_list.add(option);
@@ -15407,7 +15409,7 @@ impl Builder {
 	/// @param positionalParam the matched {@code PositionalParamSpec}
 	/// @param position the command line position at which the  {@code PositionalParamSpec} was matched.
 	/// @return this builder for method chaining
-	pub fn add_positional_param(&self, positional_param: &crate::picocli::command_line::PositionalParamSpec, position: i32) -> crate::picocli::command_line::Builder {
+	pub fn add_positional_param(&self, positional_param: &PositionalParamSpec, position: i32) -> Builder {
 		if self.is_initializing_default_values {
 			return self;
 		}
@@ -15425,7 +15427,7 @@ impl Builder {
 	/// and remembers the position of this argument. This position is used in the UnmatchedArgumentException message.
 	/// @position ignored if negative, remembered in firstUnmatchedPosition if it precedes a previously set value
 	/// @since 4.6
-	fn add_unmatched(&mut self, position: i32, arg: &java::lang::String) -> crate::picocli::command_line::Builder {
+	fn add_unmatched(&mut self, position: i32, arg: &String) -> Builder {
 		if position >= 0 {
 			self.first_unmatched_position = Math::min(position, self.first_unmatched_position);
 		}
@@ -15434,12 +15436,12 @@ impl Builder {
 	}
 
 	/// Adds the specified command line argument to the list of unmatched command line arguments.
-	pub fn add_unmatched(&mut self, arg: &java::lang::String) -> crate::picocli::command_line::Builder {
+	pub fn add_unmatched(&mut self, arg: &String) -> Builder {
 		return self.add_unmatched(-1, arg);
 	}
 
 	/// Adds all elements of the specified command line arguments stack to the list of unmatched command line arguments.
-	pub fn add_unmatched(&mut self, args: &java::util::Stack) -> crate::picocli::command_line::Builder {
+	pub fn add_unmatched(&mut self, args: &Stack) -> Builder {
 		while !args.isEmpty() {
 			self.add_unmatched(self.total_arg_count() - args.size(), &args.pop());
 		}
@@ -15454,7 +15456,7 @@ impl Builder {
 
 	/// Sets the specified {@code ParseResult} for a subcommand that was matched on the command line.
 	// implementation note: this method gets called with the most recently matched subcommand first, then the subcommand matched before that, etc
-	pub fn subcommand(&self, subcommand: &crate::picocli::command_line::ParseResult) -> crate::picocli::command_line::Builder {
+	pub fn subcommand(&self, subcommand: &ParseResult) -> Builder {
 		self.subcommands.add(0, subcommand);
 		return self;
 	}
@@ -15462,7 +15464,7 @@ impl Builder {
 	/// Sets the specified original command line arguments that were passed to the {@link CommandLine#parseArgs(String...)} method, before {@linkplain CommandLine#isExpandAtFiles() @-file expansion}.
 	/// @see #expandedArgs(Collection)
 	/// @see ParseResult#originalArgs()
-	pub fn original_args(&self, original_args: &[java::lang::String]) -> crate::picocli::command_line::Builder {
+	pub fn original_args(&self, original_args: &[String]) -> Builder {
 		self.original_arg_list.addAll(&Arrays::asList(original_args));
 		return self;
 	}
@@ -15472,18 +15474,18 @@ impl Builder {
 	/// @see #originalArgs(String[])
 	/// @see ParseResult#expandedArgs()
 	/// @since 4.4
-	pub fn expanded_args(&self, expanded_args: &java::util::Collection) -> crate::picocli::command_line::Builder {
+	pub fn expanded_args(&self, expanded_args: &Collection) -> Builder {
 		self.expanded_arg_list.addAll(expanded_args);
 		return self;
 	}
 
-	fn add_string_value(&self, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) {
+	fn add_string_value(&self, arg_spec: &ArgSpec, value: &String) {
 		if !self.is_initializing_default_values {
 			arg_spec.stringValues.add(value);
 		}
 	}
 
-	fn add_original_string_value(&self, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) {
+	fn add_original_string_value(&self, arg_spec: &ArgSpec, value: &String) {
 		if !self.is_initializing_default_values {
 			arg_spec.originalStringValues.add(value);
 			if arg_spec.group() != null {
@@ -15493,7 +15495,7 @@ impl Builder {
 		}
 	}
 
-	fn add_typed_values(&self, arg_spec: &crate::picocli::command_line::ArgSpec, position: i32, typed_value: &java::lang::Object) {
+	fn add_typed_values(&self, arg_spec: &ArgSpec, position: i32, typed_value: &Object) {
 		if !self.is_initializing_default_values {
 			arg_spec.typedValues.add(typed_value);
 			if arg_spec.group() == null {
@@ -15505,11 +15507,11 @@ impl Builder {
 		}
 	}
 
-	pub fn add_error(&self, ex: &crate::picocli::command_line::PicocliException) /* thrown(java.lang.NullPointerException) */ {
+	pub fn add_error(&self, ex: &PicocliException) /* thrown(java.lang.NullPointerException) */ {
 		self.errors.add(&Assert::not_null(ex, "exception")?);
 	}
 
-	fn before_matching_group_element(&self, arg_spec: &crate::picocli::command_line::ArgSpec) /* thrown(java.lang.Exception) */ {
+	fn before_matching_group_element(&self, arg_spec: &ArgSpec) /* thrown(java.lang.Exception) */ {
 		let group: ArgGroupSpec = arg_spec.group();
 		if group == null || self.is_initializing_default_values {
 			return;
@@ -15537,12 +15539,12 @@ impl Builder {
 }
 
 struct GroupValidationResult {
-	r#type: crate::picocli::command_line::Type,
-	exception: crate::picocli::command_line::ParameterException,
+	r#type: Type,
+	exception: ParameterException,
 }
 
 impl GroupValidationResult {
-	fn new(r#type: &crate::picocli::command_line::Type) -> crate::picocli::command_line::GroupValidationResult {
+	fn new(r#type: &Type) -> GroupValidationResult {
 		let mut self_ = GroupValidationResult {
 			r#type: null,
 			exception: null,
@@ -15552,7 +15554,7 @@ impl GroupValidationResult {
 		self_
 	}
 
-	fn new(r#type: &crate::picocli::command_line::Type, exception: &crate::picocli::command_line::ParameterException) -> crate::picocli::command_line::GroupValidationResult {
+	fn new(r#type: &Type, exception: &ParameterException) -> GroupValidationResult {
 		let mut self_ = GroupValidationResult {
 			r#type: null,
 			exception: null,
@@ -15563,7 +15565,7 @@ impl GroupValidationResult {
 		self_
 	}
 
-	fn extract_blocking_failure(set: &java::util::List) -> crate::picocli::command_line::GroupValidationResult {
+	fn extract_blocking_failure(set: &List) -> GroupValidationResult {
 		for element in set {
 			if element.blocking_failure() {
 				return element;
@@ -15585,14 +15587,14 @@ impl GroupValidationResult {
 		return self.r#type == crate::picocli::command_line::Type::SuccessAbsent || self.r#type == crate::picocli::command_line::Type::SuccessPresent;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.r#type + (if self.exception == null { "" } else { ": " + self.exception.getMessage() });
 	}
 }
 
-static SUCCESS_PRESENT: crate::picocli::command_line::GroupValidationResult = GroupValidationResult::new(crate::picocli::command_line::Type::SuccessPresent);
+static SUCCESS_PRESENT: GroupValidationResult = GroupValidationResult::new(crate::picocli::command_line::Type::SuccessPresent);
 
-static SUCCESS_ABSENT: crate::picocli::command_line::GroupValidationResult = GroupValidationResult::new(crate::picocli::command_line::Type::SuccessAbsent);
+static SUCCESS_ABSENT: GroupValidationResult = GroupValidationResult::new(crate::picocli::command_line::Type::SuccessAbsent);
 
 enum Type {
 	SuccessPresent,
@@ -15613,15 +15615,15 @@ enum Type {
 /// </p>
 /// @since 4.0
 pub struct GroupMatchContainer {
-	group: crate::picocli::command_line::ArgGroupSpec,
-	parent_container: crate::picocli::command_line::GroupMatchContainer,
-	unmatched_subgroups: java::util::List = ArrayList::new(),
-	matches: java::util::List = ArrayList::new(),
-	validation_result: crate::picocli::command_line::GroupValidationResult,
+	group: ArgGroupSpec,
+	parent_container: GroupMatchContainer,
+	unmatched_subgroups: List = ArrayList::new(),
+	matches: List = ArrayList::new(),
+	validation_result: GroupValidationResult,
 }
 
 impl GroupMatchContainer {
-	fn new(group: &crate::picocli::command_line::ArgGroupSpec, cmd: &crate::picocli::command_line::CommandLine) -> crate::picocli::command_line::GroupMatchContainer {
+	fn new(group: &ArgGroupSpec, cmd: &CommandLine) -> GroupMatchContainer {
 		let mut self_ = GroupMatchContainer {
 			group: null,
 			parent_container: null,
@@ -15635,18 +15637,18 @@ impl GroupMatchContainer {
 	}
 
 	/// Returns the {@code ArgGroupSpec} whose matches are captured in this {@code GroupMatchContainer}.
-	pub fn group(&self) -> crate::picocli::command_line::ArgGroupSpec {
+	pub fn group(&self) -> ArgGroupSpec {
 		return self.group;
 	}
 
 	//            /** Returns the {@code GroupMatchContainer} of the parent {@code ArgGroupSpec}, or {@code null} if this group has no parent. */
 	//            public GroupMatchContainer parentContainer() { return parentContainer; }
 	/// Returns the list of {@code GroupMatch} instances: {@code ArgGroupSpec}s with a multiplicity greater than one may be matched multiple times.
-	pub fn matches(&self) -> java::util::List {
+	pub fn matches(&self) -> List {
 		return Collections::unmodifiableList(self.matches);
 	}
 
-	fn add_match(&self, command_line: &crate::picocli::command_line::CommandLine) /* thrown(picocli.CommandLine.InitializationException | picocli.CommandLine.PicocliException) */ {
+	fn add_match(&self, command_line: &CommandLine) /* thrown(picocli.CommandLine.InitializationException | picocli.CommandLine.PicocliException) */ {
 		let tracer: Tracer = CommandLine::tracer();
 		if self.group != null && self.is_max_multiplicity_reached() {
 			tracer.info("Completing GroupMatchContainer %s: max multiplicity is reached.", self);
@@ -15663,7 +15665,7 @@ impl GroupMatchContainer {
 		self.group.init_user_object(command_line)?;
 	}
 
-	fn complete(&self, command_line: &crate::picocli::command_line::CommandLine) /* thrown(picocli.CommandLine.InitializationException | picocli.CommandLine.PicocliException) */ {
+	fn complete(&self, command_line: &CommandLine) /* thrown(picocli.CommandLine.InitializationException | picocli.CommandLine.PicocliException) */ {
 		if self.parent_container == null {
 			// we have no choice but to potentially exceed the max multiplicity of this group...
 			self.add_match(command_line)?;
@@ -15673,7 +15675,7 @@ impl GroupMatchContainer {
 	}
 
 	/// Returns the "active" multiple of this GroupMatchContainer.
-	fn last_match(&self) -> crate::picocli::command_line::GroupMatch {
+	fn last_match(&self) -> GroupMatch {
 		return self.matches.get(self.matches.size() - 1);
 	}
 
@@ -15710,7 +15712,7 @@ impl GroupMatchContainer {
 		return if all_required { self.is_max_multiplicity_reached() } else { self.is_min_multiplicity_reached() };
 	}
 
-	fn find_or_create_matching_group(&self, arg_spec: &crate::picocli::command_line::ArgSpec, command_line: &crate::picocli::command_line::CommandLine) -> crate::picocli::command_line::GroupMatchContainer {
+	fn find_or_create_matching_group(&self, arg_spec: &ArgSpec, command_line: &CommandLine) -> GroupMatchContainer {
 		let mut search_group: ArgGroupSpec = Assert::not_null(&arg_spec.group(), "group for " + arg_spec)?;
 		let mut container: GroupMatchContainer = self;
 		if search_group == container.group() {
@@ -15732,14 +15734,14 @@ impl GroupMatchContainer {
 		return container;
 	}
 
-	fn create_group_match_container(&self, group: &crate::picocli::command_line::ArgGroupSpec, parent: &crate::picocli::command_line::GroupMatchContainer, command_line: &crate::picocli::command_line::CommandLine) -> crate::picocli::command_line::GroupMatchContainer {
+	fn create_group_match_container(&self, group: &ArgGroupSpec, parent: &GroupMatchContainer, command_line: &CommandLine) -> GroupMatchContainer {
 		let result: GroupMatchContainer = GroupMatchContainer::new(group, command_line);
 		result.parentContainer = parent;
 		parent.last_match().matchedSubgroups.put(group, result);
 		return result;
 	}
 
-	fn trim(&self) -> crate::picocli::command_line::GroupMatchContainer {
+	fn trim(&self) -> GroupMatchContainer {
 		{
 			let mut iter: Iterator = self.matches.iterator();
 			while iter.hasNext() {
@@ -15755,7 +15757,7 @@ impl GroupMatchContainer {
 		return self;
 	}
 
-	fn find_match_containers(&self, group: &crate::picocli::command_line::ArgGroupSpec, result: &java::util::List) -> java::util::List {
+	fn find_match_containers(&self, group: &ArgGroupSpec, result: &List) -> List {
 		if self.group == group {
 			result.add(self);
 			return result;
@@ -15768,16 +15770,16 @@ impl GroupMatchContainer {
 		return result;
 	}
 
-	fn find_last_match_container(&self, group: &crate::picocli::command_line::ArgGroupSpec) -> crate::picocli::command_line::GroupMatchContainer {
+	fn find_last_match_container(&self, group: &ArgGroupSpec) -> GroupMatchContainer {
 		let all: List = self.find_match_containers(group, ArrayList::new());
 		return if all.isEmpty() { null } else { all.get(all.size() - 1) };
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.to_string(StringBuilder::new()).toString();
 	}
 
-	fn to_string(&self, result: &java::lang::StringBuilder) -> java::lang::StringBuilder {
+	fn to_string(&self, result: &StringBuilder) -> StringBuilder {
 		let prefix: String = if result.length() == 0 { "={" } else { "" };
 		let suffix: String = if result.length() == 0 { "}" } else { "" };
 		if self.group != null && result.length() == 0 {
@@ -15793,7 +15795,7 @@ impl GroupMatchContainer {
 		return result.append(suffix);
 	}
 
-	fn update_unmatched_groups(&self, group: &crate::picocli::command_line::ArgGroupSpec) /* thrown(java.lang.IllegalStateException) */ {
+	fn update_unmatched_groups(&self, group: &ArgGroupSpec) /* thrown(java.lang.IllegalStateException) */ {
 		Assert::assert_true(&Assert::equals(&self.group(), &group.parent_group()), |h| {
 			return "Internal error: expected " + group.parent_group() + " (the parent of " + group + "), but was " + self.group();
 		})?;
@@ -15808,7 +15810,7 @@ impl GroupMatchContainer {
 		}
 	}
 
-	fn validate(&mut self, command_line: &crate::picocli::command_line::CommandLine) /* thrown(picocli.CommandLine.PicocliException) */ {
+	fn validate(&mut self, command_line: &CommandLine) /* thrown(picocli.CommandLine.PicocliException) */ {
 		// was forced to "spill over" matches into additional GroupMatches because max multiplicity was exceeded.
 		if self.group() == null && self.matches.size() > 1 {
 			self.fail_group_multiplicity_exceeded(self.matches, command_line);
@@ -15865,14 +15867,14 @@ impl GroupMatchContainer {
 	/// </ul>
 	/// @see <a href="https://github.com/remkop/picocli/issues/1848">https://github.com/remkop/picocli/issues/1848</a>
 	/// and <a href="https://github.com/remkop/picocli/issues/2059">https://github.com/remkop/picocli/issues/2059</a>
-	fn is_group_effectively_optional(&self, arg_group_spec: &crate::picocli::command_line::ArgGroupSpec) -> bool {
+	fn is_group_effectively_optional(&self, arg_group_spec: &ArgGroupSpec) -> bool {
 		if arg_group_spec.multiplicity().min == 0 {
 			return true;
 		}
 		return self.required_options_exist_and_all_have_default_values(arg_group_spec) && !self.contains_required_subgroups(arg_group_spec);
 	}
 
-	fn required_options_exist_and_all_have_default_values(&self, arg_group_spec: &crate::picocli::command_line::ArgGroupSpec) -> bool {
+	fn required_options_exist_and_all_have_default_values(&self, arg_group_spec: &ArgGroupSpec) -> bool {
 		if arg_group_spec.required_args().size() == 0 {
 			return false;
 		}
@@ -15889,7 +15891,7 @@ impl GroupMatchContainer {
 		return true;
 	}
 
-	fn contains_required_subgroups(&self, arg_group_spec: &crate::picocli::command_line::ArgGroupSpec) -> bool {
+	fn contains_required_subgroups(&self, arg_group_spec: &ArgGroupSpec) -> bool {
 		for subgroup in arg_group_spec.subgroups() {
 			if subgroup.exclusive() {
 				// Only return true if all of the subgroups contain required options or subgroups
@@ -15905,7 +15907,7 @@ impl GroupMatchContainer {
 		return false;
 	}
 
-	fn fail_group_multiplicity_exceeded(&self, group_matches: &java::util::List, command_line: &crate::picocli::command_line::CommandLine) /* thrown(picocli.CommandLine.PicocliException) */ {
+	fn fail_group_multiplicity_exceeded(&self, group_matches: &List, command_line: &CommandLine) /* thrown(picocli.CommandLine.PicocliException) */ {
 		let matches_per_group: Map = LinkedHashMap::new();
 		let mut msg: String = "";
 		for r#match in group_matches {
@@ -15917,7 +15919,7 @@ impl GroupMatchContainer {
 			for group in subgroups.keySet() {
 				if group.validate() {
 					// don't raise errors for non-validating groups: https://github.com/remkop/picocli/issues/810
-					crate::picocli::command_line::CommandLine::add_value_to_list_in_map(matches_per_group, group, &subgroups.get(group).matches());
+					CommandLine::add_value_to_list_in_map(matches_per_group, group, &subgroups.get(group).matches());
 				}
 			}
 		}
@@ -15928,9 +15930,9 @@ impl GroupMatchContainer {
 		}
 	}
 
-	fn simplify_error_message_for_single_group(&self, matches_per_group: &java::util::Map, command_line: &crate::picocli::command_line::CommandLine) -> bool {
+	fn simplify_error_message_for_single_group(&self, matches_per_group: &Map, command_line: &CommandLine) -> bool {
 		for group in matches_per_group.keySet() {
-			let flat: List = crate::picocli::command_line::CommandLine::flat_list(&matches_per_group.get(group));
+			let flat: List = CommandLine::flat_list(&matches_per_group.get(group));
 			let matched_args: Set = LinkedHashSet::new();
 			for r#match in flat {
 				if !r#match.matched_subgroups().isEmpty() {
@@ -15948,7 +15950,7 @@ impl GroupMatchContainer {
 		return false;
 	}
 
-	fn validate_group_multiplicity(&mut self, command_line: &crate::picocli::command_line::CommandLine) {
+	fn validate_group_multiplicity(&mut self, command_line: &CommandLine) {
 		if self.group == null || !self.group.validate() {
 			return;
 		}
@@ -15966,7 +15968,7 @@ impl GroupMatchContainer {
 		}
 	}
 
-	fn can_match_positional_param(&self, positional_param: &crate::picocli::command_line::PositionalParamSpec) -> bool {
+	fn can_match_positional_param(&self, positional_param: &PositionalParamSpec) -> bool {
 		let may_create_new_match: bool = !self.matches.isEmpty() && self.last_match().matched_min_elements();
 		let must_create_new_match: bool = !self.matches.isEmpty() && self.last_match().matched_max_elements();
 		if must_create_new_match && self.is_max_multiplicity_reached() {
@@ -15993,16 +15995,16 @@ impl GroupMatchContainer {
 pub struct GroupMatch {
 	position: i32,
 	start_position: i32,
-	container: crate::picocli::command_line::GroupMatchContainer,
-	matched_subgroups: java::util::Map = LinkedHashMap::new(2),
-	matched_values: java::util::Map = IdentityHashMap::new(),
-	original_string_values: java::util::Map = LinkedHashMap::new(),
-	matched_values_at_position: java::util::Map = IdentityHashMap::new(),
-	validation_result: crate::picocli::command_line::GroupValidationResult,
+	container: GroupMatchContainer,
+	matched_subgroups: Map = LinkedHashMap::new(2),
+	matched_values: Map = IdentityHashMap::new(),
+	original_string_values: Map = LinkedHashMap::new(),
+	matched_values_at_position: Map = IdentityHashMap::new(),
+	validation_result: GroupValidationResult,
 }
 
 impl GroupMatch {
-	fn new(container: &crate::picocli::command_line::GroupMatchContainer) -> crate::picocli::command_line::GroupMatch {
+	fn new(container: &GroupMatchContainer) -> GroupMatch {
 		let mut self_ = GroupMatch {
 			position: 0,
 			start_position: 0,
@@ -16025,44 +16027,44 @@ impl GroupMatch {
 	}
 
 	/// Returns the {@code ArgGroupSpec} of the container {@code GroupMatchContainer} of this match.
-	pub fn group(&self) -> crate::picocli::command_line::ArgGroupSpec {
+	pub fn group(&self) -> ArgGroupSpec {
 		return self.container.group;
 	}
 
 	/// Returns the container {@code GroupMatchContainer} of this match.
-	pub fn container(&self) -> crate::picocli::command_line::GroupMatchContainer {
+	pub fn container(&self) -> GroupMatchContainer {
 		return self.container;
 	}
 
 	/// Returns matches for the subgroups, if any.
-	pub fn matched_subgroups(&self) -> java::util::Map {
+	pub fn matched_subgroups(&self) -> Map {
 		return Collections::unmodifiableMap(self.matched_subgroups);
 	}
 
-	fn match_count(&self, arg_spec: &crate::picocli::command_line::ArgSpec) -> i32 {
+	fn match_count(&self, arg_spec: &ArgSpec) -> i32 {
 		return if self.matched_values.get(arg_spec) == null { 0 } else { self.matched_values.get(arg_spec).size() };
 	}
 
 	/// Returns the values matched for the specified argument, converted to the type of the argument.
-	pub fn matched_values(&self, arg_spec: &crate::picocli::command_line::ArgSpec) -> java::util::List {
+	pub fn matched_values(&self, arg_spec: &ArgSpec) -> List {
 		return if self.matched_values.get(arg_spec) == null { Collections::emptyList() } else { Collections::unmodifiableList(&self.matched_values.get(arg_spec)) };
 	}
 
-	fn add_original_string_value(&self, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) {
-		crate::picocli::command_line::CommandLine::add_value_to_list_in_map(self.original_string_values, arg_spec, value);
+	fn add_original_string_value(&self, arg_spec: &ArgSpec, value: &String) {
+		CommandLine::add_value_to_list_in_map(self.original_string_values, arg_spec, value);
 	}
 
-	fn add_matched_value(&self, arg_spec: &crate::picocli::command_line::ArgSpec, match_position: i32, strongly_typed_value: &java::lang::Object, tracer: &crate::picocli::command_line::Tracer) {
-		crate::picocli::command_line::CommandLine::add_value_to_list_in_map(self.matched_values, arg_spec, strongly_typed_value);
+	fn add_matched_value(&self, arg_spec: &ArgSpec, match_position: i32, strongly_typed_value: &Object, tracer: &Tracer) {
+		CommandLine::add_value_to_list_in_map(self.matched_values, arg_spec, strongly_typed_value);
 		let mut positional_values: Map = self.matched_values_at_position.get(arg_spec);
 		if positional_values == null {
 			positional_values = TreeMap::new();
 			self.matched_values_at_position.put(arg_spec, positional_values);
 		}
-		crate::picocli::command_line::CommandLine::add_value_to_list_in_map(positional_values, match_position, strongly_typed_value);
+		CommandLine::add_value_to_list_in_map(positional_values, match_position, strongly_typed_value);
 	}
 
-	fn has_matched_value_at_position(&self, arg: &crate::picocli::command_line::ArgSpec, position: i32) -> bool {
+	fn has_matched_value_at_position(&self, arg: &ArgSpec, position: i32) -> bool {
 		let at_pos: Map = self.matched_values_at_position.get(arg);
 		return at_pos != null && at_pos.containsKey(position);
 	}
@@ -16114,11 +16116,11 @@ impl GroupMatch {
 		return false;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.to_string(StringBuilder::new()).toString();
 	}
 
-	fn to_string(&self, result: &java::lang::StringBuilder) -> java::lang::StringBuilder {
+	fn to_string(&self, result: &StringBuilder) -> StringBuilder {
 		let original_length: i32 = result.length();
 		for arg in self.original_string_values.keySet() {
 			let values: List = self.original_string_values.get(arg);
@@ -16144,7 +16146,7 @@ impl GroupMatch {
 		return result;
 	}
 
-	fn validate(&mut self, command_line: &crate::picocli::command_line::CommandLine) /* thrown(picocli.CommandLine.PicocliException) */ {
+	fn validate(&mut self, command_line: &CommandLine) /* thrown(picocli.CommandLine.PicocliException) */ {
 		// we matched _something_ or this object would not exist...
 		self.validation_result = crate::picocli::command_line::SUCCESS_PRESENT;
 		if self.group() != null && !self.group().validate() {
@@ -16214,18 +16216,18 @@ enum LookBehind {
 
 /// Helper class responsible for processing command line arguments.
 struct Interpreter {
-	converter_registry: java::util::Map = HashMap::new(),
+	converter_registry: Map = HashMap::new(),
 	is_help_requested: bool,
 	position: i32,
 	interactive_count: i32,
 	end_of_options: bool,
-	parse_result_builder: crate::picocli::command_line::Builder,
+	parse_result_builder: Builder,
 }
 
 impl Interpreter {
-	const MASKED_VALUE: java::lang::String = "*****(masked)";
+	const MASKED_VALUE: String = "*****(masked)";
 
-	fn new() -> crate::picocli::command_line::Interpreter {
+	fn new() -> Interpreter {
 		let mut self_ = Interpreter {
 			is_help_requested: false,
 			position: 0,
@@ -16527,19 +16529,19 @@ impl Interpreter {
 		}
 	}
 
-	fn excl(&self, fqcn: &java::lang::String) -> bool {
+	fn excl(&self, fqcn: &String) -> bool {
 		return BuiltIn::excluded(fqcn);
 	}
 
-	fn reg(&self, cls: &java::lang::Class, method: &java::lang::reflect::Method, param_types: &[java::lang::Class]) {
+	fn reg(&self, cls: &Class, method: &Method, param_types: &[Class]) {
 		self.converter_registry.put(cls, ReflectionConverter::new(method, param_types));
 	}
 
-	fn reg(&self, time_class: &java::lang::Class, converter: &crate::picocli::command_line::ISO8601TimeConverter) {
+	fn reg(&self, time_class: &Class, converter: &ISO8601TimeConverter) {
 		self.converter_registry.put(time_class, converter);
 	}
 
-	fn config(&self) -> crate::picocli::command_line::ParserSpec {
+	fn config(&self) -> ParserSpec {
 		return command_spec.parser();
 	}
 
@@ -16547,11 +16549,11 @@ impl Interpreter {
 	/// @param args the command line arguments
 	/// @return a list with all commands and subcommands initialized by this method
 	/// @throws ParameterException if the specified command line arguments are invalid
-	fn parse(&mut self, args: &[java::lang::String]) -> java::util::List {
+	fn parse(&mut self, args: &[String]) -> List {
 		Assert::not_null(args, "argument array")?;
-		let tracer: Tracer = crate::picocli::command_line::CommandLine::tracer();
+		let tracer: Tracer = CommandLine::tracer();
 		if tracer.is_info() {
-			tracer.info("Picocli version: %s", &crate::picocli::command_line::CommandLine::version_string());
+			tracer.info("Picocli version: %s", &CommandLine::version_string());
 		}
 		if tracer.is_info() {
 			tracer.info("Parsing %d command line args %s", args.length, &Arrays::toString(args));
@@ -16567,16 +16569,16 @@ impl Interpreter {
 			self.add_or_expand(arg, expanded, LinkedHashSet::new());
 		}
 		let arguments: Stack = Stack::new();
-		arguments.addAll(&crate::picocli::command_line::CommandLine::reverse_list(expanded));
+		arguments.addAll(&CommandLine::reverse_list(expanded));
 		let result: List = ArrayList::new();
 		self.parse(result, arguments, args, ArrayList::new(), HashSet::new());
 		return result;
 	}
 
-	fn add_or_expand(&self, arg: &mut java::lang::String, arguments: &java::util::List, visited: &java::util::Set) {
+	fn add_or_expand(&self, arg: &mut String, arguments: &List, visited: &Set) {
 		if self.config().expand_at_files() && !arg.equals("@") && arg.startsWith("@") {
 			arg = arg.substring(1);
-			let tracer: Tracer = crate::picocli::command_line::CommandLine::tracer();
+			let tracer: Tracer = CommandLine::tracer();
 			if arg.startsWith("@") {
 				if tracer.is_info() {
 					tracer.info("Not expanding @-escaped argument %s (trimmed leading '@' char)", arg);
@@ -16592,8 +16594,8 @@ impl Interpreter {
 		arguments.add(arg);
 	}
 
-	fn expand_argument_file(&self, file_name: &java::lang::String, arguments: &java::util::List, visited: &java::util::Set) /* thrown(picocli.CommandLine.InitializationException) */ {
-		let tracer: Tracer = crate::picocli::command_line::CommandLine::tracer();
+	fn expand_argument_file(&self, file_name: &String, arguments: &List, visited: &Set) /* thrown(picocli.CommandLine.InitializationException) */ {
+		let tracer: Tracer = CommandLine::tracer();
 		let file: File = File::new(file_name);
 		if !file.canRead() {
 			if tracer.is_info() {
@@ -16609,7 +16611,7 @@ impl Interpreter {
 		}
 	}
 
-	fn expand_valid_argument_file(&self, file_name: &java::lang::String, file: &java::io::File, arguments: &java::util::List, visited: &java::util::Set) /* thrown(picocli.CommandLine.InitializationException) */ {
+	fn expand_valid_argument_file(&self, file_name: &String, file: &File, arguments: &List, visited: &Set) /* thrown(picocli.CommandLine.InitializationException) */ {
 		let result: List = ArrayList::new();
 		let mut reader: LineNumberReader = null;
 		let r0 = 'try0: {
@@ -16645,9 +16647,9 @@ impl Interpreter {
 			Err(_) => (),
 			Ok(_) => (),
 		}
-		crate::picocli::command_line::CommandLine::close(reader);
+		CommandLine::close(reader);
 
-		let tracer: Tracer = crate::picocli::command_line::CommandLine::tracer();
+		let tracer: Tracer = CommandLine::tracer();
 		if tracer.is_info() {
 			tracer.info("Expanded file @%s to arguments %s", file_name, result);
 		}
@@ -16675,14 +16677,14 @@ impl Interpreter {
 		}
 	}
 
-	fn clear(&self, arg_spec: &crate::picocli::command_line::ArgSpec) /* thrown(java.lang.Exception) */ {
+	fn clear(&self, arg_spec: &ArgSpec) /* thrown(java.lang.Exception) */ {
 		arg_spec.reset_string_values();
 		arg_spec.reset_original_string_values();
 		arg_spec.typedValues.clear();
 		arg_spec.typedValueAtPosition.clear();
 		if arg_spec.inherited() {
 			//inherited args are cleared only at their origin
-			crate::picocli::command_line::CommandLine::tracer().debug("Not applying initial value for inherited %s", &crate::picocli::command_line::CommandLine::option_description("", arg_spec, -1));
+			CommandLine::tracer().debug("Not applying initial value for inherited %s", &CommandLine::option_description("", arg_spec, -1));
 		} else {
 			// groups do their own initialization;
 			if arg_spec.group() == null {
@@ -16691,7 +16693,7 @@ impl Interpreter {
 		}
 	}
 
-	fn clear(&self, group: &crate::picocli::command_line::ArgGroupSpec) /* thrown(java.lang.Exception) */ {
+	fn clear(&self, group: &ArgGroupSpec) /* thrown(java.lang.Exception) */ {
 		for arg in group.args() {
 			self.clear(arg)?;
 		}
@@ -16700,7 +16702,7 @@ impl Interpreter {
 		}
 	}
 
-	fn maybe_throw(&self, ex: &crate::picocli::command_line::PicocliException) /* thrown(java.lang.NullPointerException | picocli.CommandLine.PicocliException) */ {
+	fn maybe_throw(&self, ex: &PicocliException) /* thrown(java.lang.NullPointerException | picocli.CommandLine.PicocliException) */ {
 		if command_spec.parser().collectErrors {
 			self.parse_result_builder.add_error(ex)?;
 		} else {
@@ -16708,11 +16710,11 @@ impl Interpreter {
 		}
 	}
 
-	fn parse(&mut self, parsed_commands: &java::util::List, argument_stack: &java::util::Stack, original_args: &[java::lang::String], now_processing: &java::util::List, inherited_required: &java::util::Collection) {
+	fn parse(&mut self, parsed_commands: &List, argument_stack: &Stack, original_args: &[String], now_processing: &List, inherited_required: &Collection) {
 		self.parse(parsed_commands, argument_stack, original_args, now_processing, inherited_required, LinkedHashSet::new());
 	}
 
-	fn parse(&mut self, parsed_commands: &java::util::List, argument_stack: &java::util::Stack, original_args: &[java::lang::String], now_processing: &java::util::List, inherited_required: &java::util::Collection, initialized: &java::util::Set) /* thrown(java.lang.Exception | java.lang.NullPointerException | picocli.CommandLine.InitializationException | picocli.CommandLine.PicocliException) */ {
+	fn parse(&mut self, parsed_commands: &List, argument_stack: &Stack, original_args: &[String], now_processing: &List, inherited_required: &Collection, initialized: &Set) /* thrown(java.lang.Exception | java.lang.NullPointerException | picocli.CommandLine.InitializationException | picocli.CommandLine.PicocliException) */ {
 		let tracer: Tracer = CommandLine::tracer();
 		if tracer.is_debug() {
 			tracer.debug("Initializing %s: %d options, %d positional parameters, %d required, %d groups, %d subcommands.", &command_spec.to_string(), &HashSet::new(&command_spec.options_map().values()).size(), &command_spec.positional_parameters().size(), &command_spec.required_args().size(), &command_spec.arg_groups().size(), &command_spec.subcommands().size());
@@ -16725,7 +16727,7 @@ impl Interpreter {
 		Collections::sort(required, PositionalParametersSorter::new());
 		// TODO Callback to preprocessor here? // https://github.com/remkop/picocli/issues/1217
 		let continue_on_error: bool = command_spec.parser().collect_errors();
-		let info: Map = crate::picocli::command_line::CommandLine::map_of("versionHelpRequested", self.parse_result_builder.versionHelpRequested, "usageHelpRequested", self.parse_result_builder.usageHelpRequested);
+		let info: Map = CommandLine::map_of("versionHelpRequested", self.parse_result_builder.versionHelpRequested, "usageHelpRequested", self.parse_result_builder.usageHelpRequested);
 		if command_spec.preprocessor().preprocess(argument_stack, command_spec, null, info) {
 			self.parse_result_builder.versionHelpRequested = info.get("versionHelpRequested") as Boolean;
 			self.parse_result_builder.usageHelpRequested = info.get("usageHelpRequested") as Boolean;
@@ -16777,7 +16779,7 @@ impl Interpreter {
 		}
 	}
 
-	fn add_postponed_required_args(&self, inherited_required: &java::util::Collection, required: &java::util::List) /* thrown(java.lang.NullPointerException) */ {
+	fn add_postponed_required_args(&self, inherited_required: &Collection, required: &List) /* thrown(java.lang.NullPointerException) */ {
 		for postponed in inherited_required {
 			if postponed.is_option() {
 				let inherited: OptionSpec = command_spec.find_option(&(postponed as OptionSpec).longest_name());
@@ -16794,7 +16796,7 @@ impl Interpreter {
 		}
 	}
 
-	fn validate_constraints(&self, argument_stack: &java::util::Stack, required: &java::util::List, matched: &java::util::Set) /* thrown(java.lang.IllegalStateException | java.lang.NullPointerException | picocli.CommandLine.PicocliException) */ {
+	fn validate_constraints(&self, argument_stack: &Stack, required: &List, matched: &Set) /* thrown(java.lang.IllegalStateException | java.lang.NullPointerException | picocli.CommandLine.PicocliException) */ {
 		if !required.isEmpty() {
 			for missing in required {
 				Assert::assert_true(missing.group() == null, "Arguments in a group are not necessarily required for the command")?;
@@ -16822,14 +16824,14 @@ impl Interpreter {
 		pr.validate_groups();
 	}
 
-	fn apply_default_values(&mut self, required: &java::util::List, initialized: &java::util::Set) /* thrown(java.lang.Exception) */ {
+	fn apply_default_values(&mut self, required: &List, initialized: &Set) /* thrown(java.lang.Exception) */ {
 		self.parse_result_builder.isInitializingDefaultValues = true;
 		let tracer: Tracer = CommandLine::tracer();
 		tracer.debug("Applying default values for command '%s'", &CommandLine.commandSpec.qualified_name());
 		for arg in command_spec.args() {
 			if arg.group() == null && !initialized.contains(arg) {
 				if arg.inherited() {
-					tracer.debug("Not applying default value for inherited %s", &crate::picocli::command_line::CommandLine::option_description("", arg, -1));
+					tracer.debug("Not applying default value for inherited %s", &CommandLine::option_description("", arg, -1));
 				} else {
 					if self.apply_default(&command_spec.default_value_provider(), arg) {
 						required.remove(arg);
@@ -16843,13 +16845,13 @@ impl Interpreter {
 		self.parse_result_builder.isInitializingDefaultValues = false;
 	}
 
-	fn apply_group_defaults(&mut self, default_value_provider: &crate::picocli::command_line::IDefaultValueProvider, group: &crate::picocli::command_line::ArgGroupSpec, required: &java::util::List, initialized: &java::util::Set) /* thrown(java.lang.Exception) */ {
+	fn apply_group_defaults(&mut self, default_value_provider: &IDefaultValueProvider, group: &ArgGroupSpec, required: &List, initialized: &Set) /* thrown(java.lang.Exception) */ {
 		let tracer: Tracer = CommandLine::tracer();
 		tracer.debug("Applying default values for group '%s'", &group.synopsis());
 		for arg in group.args() {
 			if arg.scope().get()? != null && !initialized.contains(arg) {
 				if arg.inherited() {
-					tracer.debug("Not applying default value for inherited %s", &crate::picocli::command_line::CommandLine::option_description("", arg, -1));
+					tracer.debug("Not applying default value for inherited %s", &CommandLine::option_description("", arg, -1));
 				} else {
 					if self.apply_default(default_value_provider, arg) {
 						required.remove(arg);
@@ -16862,7 +16864,7 @@ impl Interpreter {
 		}
 	}
 
-	fn apply_default(&mut self, default_value_provider: &crate::picocli::command_line::IDefaultValueProvider, arg: &mut crate::picocli::command_line::ArgSpec) -> bool {
+	fn apply_default(&mut self, default_value_provider: &IDefaultValueProvider, arg: &mut ArgSpec) -> bool {
 		// Default value provider return value is only used if provider exists and if value
 		// is not null otherwise the original default or initial value are used
 		let from_provider: String = if default_value_provider == null { null } else { default_value_provider.default_value(arg)? };
@@ -16887,7 +16889,7 @@ impl Interpreter {
 					if tracer.is_debug() {
 						tracer.debug("Applying Optional.empty() to %s on %s", arg, &arg.scope_string()?);
 					}
-					arg.set_value(&crate::picocli::command_line::CommandLine::get_optional_empty()?)?;
+					arg.set_value(&CommandLine::get_optional_empty()?)?;
 				}
 				arg.valueIsDefaultValue = true;
 			} else if crate::picocli::command_line::ArgSpec::UNSPECIFIED.equals(arg.originalDefaultValue) {
@@ -16909,13 +16911,13 @@ impl Interpreter {
 		return default_value != null;
 	}
 
-	fn stack(&self, value: &java::lang::String) -> java::util::Stack {
+	fn stack(&self, value: &String) -> Stack {
 		let result: Stack = Stack::new();
 		result.push(value);
 		return result;
 	}
 
-	fn process_arguments(&mut self, parsed_commands: &java::util::List, args: &java::util::Stack, required: &java::util::Collection, initialized: &java::util::Set, original_args: &[java::lang::String], now_processing: &java::util::List) /* thrown(java.lang.Exception | picocli.CommandLine.InitializationException | picocli.CommandLine.MissingParameterException | picocli.CommandLine.ParameterException) */ {
+	fn process_arguments(&mut self, parsed_commands: &List, args: &Stack, required: &Collection, initialized: &Set, original_args: &[String], now_processing: &List) /* thrown(java.lang.Exception | picocli.CommandLine.InitializationException | picocli.CommandLine.MissingParameterException | picocli.CommandLine.ParameterException) */ {
 		if self.parse_result_builder.expandedArgList.isEmpty() {
 			// don't add args again if called from do-while in parse()
 			let expanded_args: List = ArrayList::new(args);
@@ -16938,9 +16940,9 @@ impl Interpreter {
 			if tracer.is_debug() {
 				let arg_index: i32 = original_args.length - (args.size() + 1);
 				if actually_unquoted {
-					tracer.debug("[%d] Processing argument '%s' (trimmed from '%s'). Remainder=%s", arg_index, arg, original_arg, &crate::picocli::command_line::CommandLine::reverse(&crate::picocli::command_line::CommandLine::copy(args)));
+					tracer.debug("[%d] Processing argument '%s' (trimmed from '%s'). Remainder=%s", arg_index, arg, original_arg, &CommandLine::reverse(&CommandLine::copy(args)));
 				} else {
-					tracer.debug("[%d] Processing argument '%s'. Remainder=%s", arg_index, arg, &crate::picocli::command_line::CommandLine::reverse(&crate::picocli::command_line::CommandLine::copy(args)));
+					tracer.debug("[%d] Processing argument '%s'. Remainder=%s", arg_index, arg, &CommandLine::reverse(&CommandLine::copy(args)));
 				}
 			}
 			// If found, then interpret the remaining args as positional parameters.
@@ -17041,7 +17043,7 @@ impl Interpreter {
 		}
 	}
 
-	fn process_subcommand(&mut self, subcommand: &crate::picocli::command_line::CommandLine, builder: &crate::picocli::command_line::Builder, parsed_commands: &java::util::List, args: &java::util::Stack, required: &java::util::Collection, initialized: &java::util::Set, original_args: &[java::lang::String], now_processing: &java::util::List, separator: &java::lang::String, arg: &java::lang::String) /* thrown(java.lang.Exception | java.lang.NullPointerException | picocli.CommandLine.InitializationException | picocli.CommandLine.MissingParameterException | picocli.CommandLine.PicocliException) */ {
+	fn process_subcommand(&mut self, subcommand: &CommandLine, builder: &Builder, parsed_commands: &List, args: &Stack, required: &Collection, initialized: &Set, original_args: &[String], now_processing: &List, separator: &String, arg: &String) /* thrown(java.lang.Exception | java.lang.NullPointerException | picocli.CommandLine.InitializationException | picocli.CommandLine.MissingParameterException | picocli.CommandLine.PicocliException) */ {
 		let tracer: Tracer = CommandLine::tracer();
 		if tracer.is_debug() {
 			tracer.debug("Found subcommand '%s' (%s)", arg, &subcommand.commandSpec.to_string());
@@ -17057,7 +17059,7 @@ impl Interpreter {
 			let required_arg: ArgSpec = required_iter.next();
 			if required_arg.scope_type() == crate::picocli::command_line::ScopeType::Inherit || required_arg.inherited() {
 				if tracer.is_debug() {
-					tracer.debug("Postponing validation for required %s: scopeType=%s, inherited=%s", &crate::picocli::command_line::CommandLine::option_description("", required_arg, -1), &required_arg.scope_type(), &required_arg.inherited());
+					tracer.debug("Postponing validation for required %s: scopeType=%s, inherited=%s", &CommandLine::option_description("", required_arg, -1), &required_arg.scope_type(), &required_arg.inherited());
 				}
 				if !inherited_required.contains(required_arg) {
 					inherited_required.add(required_arg);
@@ -17075,11 +17077,11 @@ impl Interpreter {
 		builder.subcommand(&subcommand.interpreter.parseResultBuilder.build());
 	}
 
-	fn is_standalone_option(&self, arg: &java::lang::String) -> bool {
+	fn is_standalone_option(&self, arg: &String) -> bool {
 		return command_spec.options_map().containsKey(arg) || command_spec.negated_options_map().containsKey(arg);
 	}
 
-	fn handle_unmatched_argument(&mut self, args: &java::util::Stack) /* thrown(java.lang.Exception) */ {
+	fn handle_unmatched_argument(&mut self, args: &Stack) /* thrown(java.lang.Exception) */ {
 		if !args.isEmpty() {
 			self.parse_result_builder.add_unmatched(self.parse_result_builder.total_arg_count() - args.size(), &args.pop());
 		}
@@ -17088,13 +17090,13 @@ impl Interpreter {
 		}
 	}
 
-	fn process_remainder_as_positional_parameters(&mut self, required: &java::util::Collection, initialized: &java::util::Set, args: &java::util::Stack) /* thrown(java.lang.Exception) */ {
+	fn process_remainder_as_positional_parameters(&mut self, required: &Collection, initialized: &Set, args: &Stack) /* thrown(java.lang.Exception) */ {
 		while !args.empty() {
 			self.process_positional_parameter(required, initialized, false, args);
 		}
 	}
 
-	fn process_positional_parameter(&mut self, required: &java::util::Collection, initialized: &java::util::Set, already_unquoted: bool, args: &java::util::Stack) /* thrown(java.lang.Exception | java.lang.NullPointerException) */ {
+	fn process_positional_parameter(&mut self, required: &Collection, initialized: &Set, already_unquoted: bool, args: &Stack) /* thrown(java.lang.Exception | java.lang.NullPointerException) */ {
 		/* final */ let tracer: Tracer = CommandLine::tracer();
 		let arg: String = args.peek();
 		if !self.end_of_options && command_spec.resembles_option(arg) {
@@ -17109,7 +17111,7 @@ impl Interpreter {
 		}
 		let arg_index: i32 = self.parse_result_builder.originalArgList.size() - args.size();
 		if tracer.is_debug() {
-			tracer.debug("[%d] Processing next arg as a positional parameter. Command-local position=%d. Remainder=%s", arg_index, self.position, &crate::picocli::command_line::CommandLine::reverse(&crate::picocli::command_line::CommandLine::copy(args)));
+			tracer.debug("[%d] Processing next arg as a positional parameter. Command-local position=%d. Remainder=%s", arg_index, self.position, &CommandLine::reverse(&CommandLine::copy(args)));
 		}
 		if self.config().stop_at_positional() {
 			if !self.end_of_options && tracer.is_debug() {
@@ -17138,7 +17140,7 @@ impl Interpreter {
 					continue;
 				}
 			}
-			let args_copy: Stack = crate::picocli::command_line::CommandLine::copy(args);
+			let args_copy: Stack = CommandLine::copy(args);
 			let arity: Range = positional_param.arity();
 			if tracer.is_debug() {
 				tracer.debug("Position %s is in index range %s. Trying to assign args to %s, arity=%s", &self.position_desc(positional_param), &index_range.internal_to_string(), positional_param, arity);
@@ -17207,7 +17209,7 @@ impl Interpreter {
 		}
 	}
 
-	fn process_standalone_option(&mut self, required: &java::util::Collection, initialized: &java::util::Set, arg: &java::lang::String, already_unquoted: bool, args: &java::util::Stack, look_behind: &crate::picocli::command_line::LookBehind) /* thrown(java.lang.Exception) */ {
+	fn process_standalone_option(&mut self, required: &Collection, initialized: &Set, arg: &String, already_unquoted: bool, args: &Stack, look_behind: &LookBehind) /* thrown(java.lang.Exception) */ {
 		let mut arg_spec: ArgSpec = command_spec.options_map().get(arg);
 		let negated: bool = arg_spec == null;
 		if negated {
@@ -17227,7 +17229,7 @@ impl Interpreter {
 		self.apply_option(arg_spec, negated, look_behind, already_unquoted, arity, args, initialized, "option " + arg);
 	}
 
-	fn process_clustered_short_options(&mut self, required: &java::util::Collection, initialized: &java::util::Set, arg: &java::lang::String, already_unquoted: bool, args: &java::util::Stack) /* thrown(java.lang.Exception | java.lang.NullPointerException) */ {
+	fn process_clustered_short_options(&mut self, required: &Collection, initialized: &Set, arg: &String, already_unquoted: bool, args: &Stack) /* thrown(java.lang.Exception | java.lang.NullPointerException) */ {
 		let prefix: String = arg.substring(0, 1);
 		let mut cluster: String = arg.substring(1);
 		let mut param_attached_to_option: bool = true;
@@ -17252,13 +17254,13 @@ impl Interpreter {
 					// if key=value, minimum arity is at least 1
 					arity = arity.min(&Math::max(1, arity.min));
 				}
-				if arity.min > 0 && !crate::picocli::command_line::CommandLine::empty(cluster) {
+				if arity.min > 0 && !CommandLine::empty(cluster) {
 					if tracer.is_debug() {
 						tracer.debug("Trying to process '%s' as option parameter", cluster);
 					}
 				}
 				// e.g., boolean @Option("-v", arity=0, varargs=true); arg "-rvTRUE", remainder cluster="TRUE"
-				if !crate::picocli::command_line::CommandLine::empty(cluster) {
+				if !CommandLine::empty(cluster) {
 					// interpret remainder as option parameter (CAUTION: may be empty string!)
 					args.push(cluster);
 				}
@@ -17272,7 +17274,7 @@ impl Interpreter {
 				let arg_count: i32 = args.size();
 				let consumed: i32 = self.apply_option(arg_spec, false, look_behind, already_unquoted, arity, args, initialized, arg_description);
 				// if cluster was consumed as a parameter or if this field was the last in the cluster we're done; otherwise continue do-while loop
-				if crate::picocli::command_line::CommandLine::empty(cluster) || args.isEmpty() || args.size() < arg_count {
+				if CommandLine::empty(cluster) || args.isEmpty() || args.size() < arg_count {
 					return;
 				}
 				cluster = args.pop();
@@ -17316,12 +17318,12 @@ impl Interpreter {
 		}
 	}
 
-	fn apply_option(&mut self, arg_spec: &crate::picocli::command_line::ArgSpec, mut negated: bool, look_behind: &mut crate::picocli::command_line::LookBehind, mut already_unquoted: bool, arity: &crate::picocli::command_line::Range, args: &java::util::Stack, initialized: &java::util::Set, arg_description: &java::lang::String) -> i32 {
+	fn apply_option(&mut self, arg_spec: &ArgSpec, mut negated: bool, look_behind: &mut LookBehind, mut already_unquoted: bool, arity: &Range, args: &Stack, initialized: &Set, arg_description: &String) -> i32 {
 		self.update_help_requested(arg_spec);
 		//#1004 ensure groups are initialized before calling parameter consumer
 		self.parse_result_builder.before_matching_group_element(arg_spec)?;
 		let original_size: i32 = args.size();
-		let info: Map = crate::picocli::command_line::CommandLine::map_of("separator", &look_behind.to_string(&command_spec.parser().separator()), "negated", negated, "unquoted", already_unquoted, "versionHelpRequested", self.parse_result_builder.versionHelpRequested, "usageHelpRequested", self.parse_result_builder.usageHelpRequested);
+		let info: Map = CommandLine::map_of("separator", &look_behind.to_string(&command_spec.parser().separator()), "negated", negated, "unquoted", already_unquoted, "versionHelpRequested", self.parse_result_builder.versionHelpRequested, "usageHelpRequested", self.parse_result_builder.usageHelpRequested);
 		let done: bool = arg_spec.preprocessor().preprocess(args, command_spec, arg_spec, info);
 		self.parse_result_builder.versionHelpRequested = info.get("versionHelpRequested") as Boolean;
 		self.parse_result_builder.usageHelpRequested = info.get("usageHelpRequested") as Boolean;
@@ -17363,7 +17365,7 @@ impl Interpreter {
 		return result;
 	}
 
-	fn add_to_initialized(&self, arg_spec: &crate::picocli::command_line::ArgSpec, initialized: &java::util::Set) {
+	fn add_to_initialized(&self, arg_spec: &ArgSpec, initialized: &Set) {
 		initialized.add(arg_spec);
 		let root_arg_spec: ArgSpec = arg_spec.root();
 		if root_arg_spec != null {
@@ -17371,19 +17373,19 @@ impl Interpreter {
 		}
 	}
 
-	fn apply_value_to_single_valued_field(&mut self, arg_spec: &mut crate::picocli::command_line::ArgSpec, negated: bool, look_behind: &crate::picocli::command_line::LookBehind, already_unquoted: bool, derived_arity: &crate::picocli::command_line::Range, args: &java::util::Stack, initialized: &java::util::Set, arg_description: &java::lang::String) -> i32 {
+	fn apply_value_to_single_valued_field(&mut self, arg_spec: &mut ArgSpec, negated: bool, look_behind: &LookBehind, already_unquoted: bool, derived_arity: &Range, args: &Stack, initialized: &Set, arg_description: &String) -> i32 {
 		let tracer: Tracer = CommandLine::tracer();
 		let no_more_values: bool = args.isEmpty();
 		let mut value: String = if no_more_values { null } else { args.pop() };
 		let quoted_value: String = value;
 		if command_spec.parser().trim_quotes() && !already_unquoted {
-			value = crate::picocli::command_line::CommandLine::unquote(value);
+			value = CommandLine::unquote(value);
 		}
 		// #509
 		let arity: Range = if arg_spec.arity().isUnspecified { derived_arity } else { arg_spec.arity() };
 		if arity.max == 0 && !arity.isUnspecified && look_behind == crate::picocli::command_line::LookBehind::AttachedWithSeparator {
 			// #509
-			return Err(MaxValuesExceededException::new(CommandLine, crate::picocli::command_line::CommandLine::option_description("", arg_spec, 0) + " should be specified without '" + value + "' parameter"));
+			return Err(MaxValuesExceededException::new(CommandLine, CommandLine::option_description("", arg_spec, 0) + " should be specified without '" + value + "' parameter"));
 		}
 		if arity.min > 0 {
 			args.push(quoted_value);
@@ -17414,7 +17416,7 @@ impl Interpreter {
 					// if attached, try converting the value to boolean (and fail if invalid value)
 					// #712 flip the default value
 					let mut default_value: bool = self.boolean_value(arg_spec, &arg_spec.calc_default_value(true)?)?;
-					if arg_spec.is_option() && !crate::picocli::command_line::CommandLine::empty(&(arg_spec as OptionSpec).fallback_value()) {
+					if arg_spec.is_option() && !CommandLine::empty(&(arg_spec as OptionSpec).fallback_value()) {
 						// #754 Allow boolean options to get value from fallback instead of defaultProvider
 						default_value = !self.boolean_value(arg_spec, &(arg_spec as OptionSpec).fallback_value())?;
 					}
@@ -17508,13 +17510,13 @@ impl Interpreter {
 		let mut trace_message: String = init_value_message;
 		if arg_spec.group() == null && initialized.contains(arg_spec) {
 			if !self.is_overwritten_options_allowed() {
-				return Err(OverwrittenOptionException::new(CommandLine, arg_spec, crate::picocli::command_line::CommandLine::option_description("", arg_spec, 0) + " should be specified only once"));
+				return Err(OverwrittenOptionException::new(CommandLine, arg_spec, CommandLine::option_description("", arg_spec, 0) + " should be specified only once"));
 			}
 			trace_message = overwrite_value_message;
 		}
 		self.add_to_initialized(arg_spec, initialized);
 		if arg_spec.type_info().is_optional() {
-			new_value = crate::picocli::command_line::CommandLine::get_optional_of_nullable(new_value)?;
+			new_value = CommandLine::get_optional_of_nullable(new_value)?;
 		}
 		let display_val: String = if !arg_spec.interactive() || arg_spec.echo() { String::valueOf(new_value) } else { crate::picocli::command_line::Interpreter::MASKED_VALUE };
 		if tracer.is_info() {
@@ -17534,7 +17536,7 @@ impl Interpreter {
 		return consumed;
 	}
 
-	fn apply_values_to_map_field(&mut self, arg_spec: &mut crate::picocli::command_line::ArgSpec, look_behind: &crate::picocli::command_line::LookBehind, already_unquoted: bool, arity: &crate::picocli::command_line::Range, args: &java::util::Stack, initialized: &java::util::Set, arg_description: &java::lang::String) -> i32 {
+	fn apply_values_to_map_field(&mut self, arg_spec: &mut ArgSpec, look_behind: &LookBehind, already_unquoted: bool, arity: &Range, args: &Stack, initialized: &Set, arg_description: &String) -> i32 {
 		if arg_spec.auxiliary_types().length < 2 {
 			return Err(ParameterException::new(CommandLine, arg_spec.to_string() + " needs two types (one for the map key, one for the value) but only has " + arg_spec.auxiliary_types().length + " types configured.", arg_spec, null));
 		}
@@ -17543,7 +17545,7 @@ impl Interpreter {
 		// #2349 bugfix for ArgGroup / Set / default value
 		let should_reset: bool = arg_spec.group() != null && !self.parse_result_builder.isInitializingDefaultValues && arg_spec.valueIsDefaultValue;
 		if map == null || !initialized.contains(arg_spec) || should_reset {
-			tracer.debug("Initializing binding for %s on %s with empty %s", &crate::picocli::command_line::CommandLine::option_description("", arg_spec, 0), &arg_spec.scope_string()?, &arg_spec.r#type().getSimpleName());
+			tracer.debug("Initializing binding for %s on %s with empty %s", &CommandLine::option_description("", arg_spec, 0), &arg_spec.scope_string()?, &arg_spec.r#type().getSimpleName());
 			// map class
 			map = self.create_map(&arg_spec.r#type());
 			arg_spec.set_value(map)?;
@@ -17558,7 +17560,7 @@ impl Interpreter {
 		return map.size() - original_size;
 	}
 
-	fn consume_map_arguments(&mut self, arg_spec: &crate::picocli::command_line::ArgSpec, look_behind: &mut crate::picocli::command_line::LookBehind, mut already_unquoted: bool, arity: &crate::picocli::command_line::Range, args: &java::util::Stack, result: &java::util::Map, arg_description: &java::lang::String) /* thrown(java.lang.Exception | picocli.CommandLine.PicocliException) */ {
+	fn consume_map_arguments(&mut self, arg_spec: &ArgSpec, look_behind: &mut LookBehind, mut already_unquoted: bool, arity: &Range, args: &Stack, result: &Map, arg_description: &String) /* thrown(java.lang.Exception | picocli.CommandLine.PicocliException) */ {
 		// don't modify Interpreter.position: same position may be consumed by multiple ArgSpec objects
 		let mut current_position: i32 = self.get_position(arg_spec);
 		let classes: [Class; _] = arg_spec.auxiliary_types();
@@ -17613,7 +17615,7 @@ impl Interpreter {
 		}
 	}
 
-	fn consume_one_map_argument(&self, arg_spec: &crate::picocli::command_line::ArgSpec, look_behind: &crate::picocli::command_line::LookBehind, already_unquoted: bool, arity: &crate::picocli::command_line::Range, consumed: i32, arg: &java::lang::String, classes: &[java::lang::Class], key_converter: &crate::picocli::command_line::ITypeConverter, value_converter: &crate::picocli::command_line::ITypeConverter, result: &java::util::Map, index: i32, arg_description: &java::lang::String) /* thrown(java.lang.Exception | picocli.CommandLine.ParameterException) */ {
+	fn consume_one_map_argument(&self, arg_spec: &ArgSpec, look_behind: &LookBehind, already_unquoted: bool, arity: &Range, consumed: i32, arg: &String, classes: &[Class], key_converter: &ITypeConverter, value_converter: &ITypeConverter, result: &Map, index: i32, arg_description: &String) /* thrown(java.lang.Exception | picocli.CommandLine.ParameterException) */ {
 		if !look_behind.is_attached() {
 			self.parse_result_builder.now_processing(arg_spec, arg);
 		}
@@ -17635,14 +17637,14 @@ impl Interpreter {
 		self.parse_result_builder.add_original_string_value(arg_spec, arg);
 	}
 
-	fn unquote_and_split(&self, arg_spec: &crate::picocli::command_line::ArgSpec, look_behind: &crate::picocli::command_line::LookBehind, already_unquoted: bool, arity: &crate::picocli::command_line::Range, consumed: i32, arg: &java::lang::String) -> &[java::lang::String] {
+	fn unquote_and_split(&self, arg_spec: &ArgSpec, look_behind: &LookBehind, already_unquoted: bool, arity: &Range, consumed: i32, arg: &String) -> &[String] {
 		// if attached, we already trimmed quotes once
 		let raw: String = if look_behind.is_attached() && already_unquoted { arg } else { self.smart_unquote_if_enabled(arg) };
 		//            String raw = smartUnquoteIfEnabled(arg);
 		return arg_spec.split_value(raw, &command_spec.parser(), arity, consumed);
 	}
 
-	fn can_consume_one_map_argument(&self, arg_spec: &crate::picocli::command_line::ArgSpec, look_behind: &crate::picocli::command_line::LookBehind, already_unquoted: bool, arity: &crate::picocli::command_line::Range, consumed: i32, arg: &java::lang::String, classes: &[java::lang::Class], key_converter: &crate::picocli::command_line::ITypeConverter, value_converter: &crate::picocli::command_line::ITypeConverter, arg_description: &java::lang::String) -> bool {
+	fn can_consume_one_map_argument(&self, arg_spec: &ArgSpec, look_behind: &LookBehind, already_unquoted: bool, arity: &Range, consumed: i32, arg: &String, classes: &[Class], key_converter: &ITypeConverter, value_converter: &ITypeConverter, arg_description: &String) -> bool {
 		let values: [String; _] = self.unquote_and_split(arg_spec, look_behind, already_unquoted, arity, consumed, arg);
 		let r0 = 'try0: {
 			for value in values {
@@ -17665,7 +17667,7 @@ impl Interpreter {
 		};
 		match r0 {
 			Err(ex) if java::lang::instance_of::<PicocliException>(ex) => {
-				crate::picocli::command_line::CommandLine::tracer().debug("%s cannot be assigned to %s: type conversion fails: %s.", arg, arg_description, &ex.getMessage());
+				CommandLine::tracer().debug("%s cannot be assigned to %s: type conversion fails: %s.", arg, arg_description, &ex.getMessage());
 				return false;
 			},
 			Err(_) => {
@@ -17677,21 +17679,21 @@ impl Interpreter {
 		}
 	}
 
-	fn split_key_value(&self, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) -> &[java::lang::String] {
+	fn split_key_value(&self, arg_spec: &ArgSpec, value: &String) -> &[String] {
 		let key_value: [String; _] = ArgSpec::split_respecting_quoted_strings(value, 2, &self.config(), arg_spec, "=");
 		// validation is disabled if `mapFallbackValue` is specified
 		if key_value.length < 2 && crate::picocli::command_line::ArgSpec::UNSPECIFIED.equals(&arg_spec.map_fallback_value()) {
 			let split_regex: String = arg_spec.split_regex();
 			if split_regex.length() == 0 {
-				return Err(ParameterException::new(CommandLine, "Value for option " + crate::picocli::command_line::CommandLine::option_description("", arg_spec, 0) + " should be in KEY=VALUE format but was " + value, arg_spec, value));
+				return Err(ParameterException::new(CommandLine, "Value for option " + CommandLine::option_description("", arg_spec, 0) + " should be in KEY=VALUE format but was " + value, arg_spec, value));
 			} else {
-				return Err(ParameterException::new(CommandLine, "Value for option " + crate::picocli::command_line::CommandLine::option_description("", arg_spec, 0) + " should be in KEY=VALUE[" + split_regex + "KEY=VALUE]... format but was " + value, arg_spec, value));
+				return Err(ParameterException::new(CommandLine, "Value for option " + CommandLine::option_description("", arg_spec, 0) + " should be in KEY=VALUE[" + split_regex + "KEY=VALUE]... format but was " + value, arg_spec, value));
 			}
 		}
 		return key_value;
 	}
 
-	fn assert_no_missing_mandatory_parameter(&self, arg_spec: &crate::picocli::command_line::ArgSpec, args: &java::util::Stack, i: i32, arity: &crate::picocli::command_line::Range) -> bool {
+	fn assert_no_missing_mandatory_parameter(&self, arg_spec: &ArgSpec, args: &Stack, i: i32, arity: &Range) -> bool {
 		if !self.vararg_can_consume_next_value(arg_spec, &args.peek()) {
 			let msg: String = self.create_missing_parameter_message_found_other_option(arg_spec, args, i, arity);
 			self.maybe_throw(MissingParameterException::new(CommandLine, arg_spec, msg))?;
@@ -17700,12 +17702,12 @@ impl Interpreter {
 		return false;
 	}
 
-	fn create_missing_parameter_message_found_other_option(&self, arg_spec: &crate::picocli::command_line::ArgSpec, args: &java::util::Stack, i: i32, arity: &crate::picocli::command_line::Range) -> java::lang::String {
+	fn create_missing_parameter_message_found_other_option(&self, arg_spec: &ArgSpec, args: &Stack, i: i32, arity: &Range) -> String {
 		let desc: String = if arity.min > 1 { (i + 1) + " (of " + arity.min + " mandatory parameters) " } else { "" };
-		return "Expected parameter " + desc + "for " + crate::picocli::command_line::CommandLine::option_description("", arg_spec, -1) + " but found '" + args.peek() + "'";
+		return "Expected parameter " + desc + "for " + CommandLine::option_description("", arg_spec, -1) + " but found '" + args.peek() + "'";
 	}
 
-	fn is_arg_resembles_option_therefore_discontinue(&mut self, arg_spec: &crate::picocli::command_line::ArgSpec, args: &java::util::Stack, i: i32, arity: &crate::picocli::command_line::Range) -> bool {
+	fn is_arg_resembles_option_therefore_discontinue(&mut self, arg_spec: &ArgSpec, args: &Stack, i: i32, arity: &Range) -> bool {
 		let mut result: bool = false;
 		let arg: String = args.peek();
 		if command_spec.resembles_option(arg) {
@@ -17720,14 +17722,14 @@ impl Interpreter {
 				self.maybe_throw(UnmatchedArgumentException::new(&command_spec.command_line(), msg))?;
 				result = true;
 			}
-			if crate::picocli::command_line::CommandLine::tracer().is_debug() {
-				crate::picocli::command_line::CommandLine::tracer().debug("Parser is configured to allow unmatched option '%s' as option or positional parameter.", arg);
+			if CommandLine::tracer().is_debug() {
+				CommandLine::tracer().debug("Parser is configured to allow unmatched option '%s' as option or positional parameter.", arg);
 			}
 		}
 		return result;
 	}
 
-	fn apply_values_to_array_field(&mut self, arg_spec: &mut crate::picocli::command_line::ArgSpec, negated: bool, look_behind: &crate::picocli::command_line::LookBehind, already_unquoted: bool, arity: &crate::picocli::command_line::Range, args: &java::util::Stack, initialized: &java::util::Set, arg_description: &java::lang::String) -> i32 {
+	fn apply_values_to_array_field(&mut self, arg_spec: &mut ArgSpec, negated: bool, look_behind: &LookBehind, already_unquoted: bool, arity: &Range, args: &Stack, initialized: &Set, arg_description: &String) -> i32 {
 		let existing: Object = arg_spec.get_value()?;
 		let length: i32 = if existing == null { 0 } else { Array::getLength(existing) };
 		let pos: i32 = self.get_position(arg_spec);
@@ -17763,14 +17765,14 @@ impl Interpreter {
 		return converted.size();
 	}
 
-	fn apply_values_to_collection_field(&mut self, arg_spec: &mut crate::picocli::command_line::ArgSpec, negated: bool, look_behind: &crate::picocli::command_line::LookBehind, already_unquoted: bool, arity: &crate::picocli::command_line::Range, args: &java::util::Stack, initialized: &java::util::Set, arg_description: &java::lang::String) -> i32 {
+	fn apply_values_to_collection_field(&mut self, arg_spec: &mut ArgSpec, negated: bool, look_behind: &LookBehind, already_unquoted: bool, arity: &Range, args: &Stack, initialized: &Set, arg_description: &String) -> i32 {
 		let mut collection: Collection = arg_spec.get_value()?;
 		let pos: i32 = self.get_position(arg_spec);
 		let converted: List = self.consume_arguments(arg_spec, negated, look_behind, already_unquoted, already_unquoted, arity, args, arg_description);
 		// #2349 bugfix for ArgGroup / Set / default value
 		let should_reset: bool = arg_spec.group() != null && !self.parse_result_builder.isInitializingDefaultValues && arg_spec.valueIsDefaultValue;
 		if collection == null || !initialized.contains(arg_spec) || should_reset {
-			crate::picocli::command_line::CommandLine::tracer().debug("Initializing binding for %s on %s with empty %s", &crate::picocli::command_line::CommandLine::option_description("", arg_spec, 0), &arg_spec.scope_string()?, &arg_spec.r#type().getSimpleName());
+			CommandLine::tracer().debug("Initializing binding for %s on %s with empty %s", &CommandLine::option_description("", arg_spec, 0), &arg_spec.scope_string()?, &arg_spec.r#type().getSimpleName());
 			// collection type, element type
 			collection = self.create_collection(&arg_spec.r#type(), &arg_spec.auxiliary_types());
 			arg_spec.set_value(collection)?;
@@ -17789,7 +17791,7 @@ impl Interpreter {
 		return converted.size();
 	}
 
-	fn consume_arguments(&mut self, arg_spec: &crate::picocli::command_line::ArgSpec, negated: bool, look_behind: &mut crate::picocli::command_line::LookBehind, mut already_unquoted: bool, unquoted: bool, arity: &crate::picocli::command_line::Range, args: &java::util::Stack, arg_description: &java::lang::String) -> java::util::List {
+	fn consume_arguments(&mut self, arg_spec: &ArgSpec, negated: bool, look_behind: &mut LookBehind, mut already_unquoted: bool, unquoted: bool, arity: &Range, args: &Stack, arg_description: &String) -> List {
 		let result: List = ArrayList::new();
 		// don't modify Interpreter.position: same position may be consumed by multiple ArgSpec objects
 		let mut current_position: i32 = self.get_position(arg_spec);
@@ -17849,7 +17851,7 @@ impl Interpreter {
 				i += 1;
 			}
 		}
-		if result.isEmpty() && arity.min == 0 && arity.max <= 1 && crate::picocli::command_line::CommandLine::is_boolean(&arg_spec.auxiliary_types()) {
+		if result.isEmpty() && arity.min == 0 && arity.max <= 1 && CommandLine::is_boolean(&arg_spec.auxiliary_types()) {
 			if arg_spec.is_option() && (arg_spec as OptionSpec).negatable() {
 				let default_value: Object = arg_spec.calc_default_value(true)?;
 				let mut boolean_default: bool = false;
@@ -17868,20 +17870,20 @@ impl Interpreter {
 		return result;
 	}
 
-	fn consumed_count(&self, i: i32, initial_size: i32, arg: &crate::picocli::command_line::ArgSpec) -> i32 {
+	fn consumed_count(&self, i: i32, initial_size: i32, arg: &ArgSpec) -> i32 {
 		return if command_spec.parser().split_first() { arg.string_values().size() - initial_size } else { i };
 	}
 
-	fn consumed_count_map(&self, i: i32, initial_size: i32, arg: &crate::picocli::command_line::ArgSpec) -> i32 {
+	fn consumed_count_map(&self, i: i32, initial_size: i32, arg: &ArgSpec) -> i32 {
 		return if command_spec.parser().split_first() { (arg.string_values().size() - initial_size) / 2 } else { i };
 	}
 
-	fn add_user_input_to_list(&mut self, arg_spec: &crate::picocli::command_line::ArgSpec, result: &java::util::List, mut consumed: i32, arg_description: &java::lang::String) -> i32 {
+	fn add_user_input_to_list(&mut self, arg_spec: &ArgSpec, result: &List, mut consumed: i32, arg_description: &String) -> i32 {
 		let input: [char; _] = self.read_user_input(arg_spec);
 		let input_string: String = String::new(input);
-		if crate::picocli::command_line::CommandLine::tracer().is_info() {
+		if CommandLine::tracer().is_info() {
 			let value: String = if arg_spec.echo() { input_string + " (interactive value)" } else { "*** (masked interactive value)" };
-			crate::picocli::command_line::CommandLine::tracer().info("Adding %s to %s for %s on %s", value, &arg_spec.to_string(), arg_description, &arg_spec.scope_string()?);
+			CommandLine::tracer().info("Adding %s to %s for %s on %s", value, &arg_spec.to_string(), arg_description, &arg_spec.scope_string()?);
 		}
 		let masked_value: String = self.get_masked_value(arg_spec, input_string);
 		self.parse_result_builder.add_string_value(arg_spec, masked_value);
@@ -17896,11 +17898,11 @@ impl Interpreter {
 		return consumed;
 	}
 
-	fn get_masked_value(&self, arg_spec: &crate::picocli::command_line::ArgSpec, input: &java::lang::String) -> java::lang::String {
+	fn get_masked_value(&self, arg_spec: &ArgSpec, input: &String) -> String {
 		return if arg_spec.echo() { input } else { "***" };
 	}
 
-	fn consume_one_argument(&self, arg_spec: &crate::picocli::command_line::ArgSpec, look_behind: &crate::picocli::command_line::LookBehind, already_unquoted: bool, arity: &crate::picocli::command_line::Range, consumed: i32, arg: &java::lang::String, result: &java::util::List, mut index: i32, arg_description: &java::lang::String) -> i32 {
+	fn consume_one_argument(&self, arg_spec: &ArgSpec, look_behind: &LookBehind, already_unquoted: bool, arity: &Range, consumed: i32, arg: &String, result: &List, mut index: i32, arg_description: &String) -> i32 {
 		if !look_behind.is_attached() {
 			self.parse_result_builder.now_processing(arg_spec, arg);
 		}
@@ -17909,9 +17911,9 @@ impl Interpreter {
 		for value in values {
 			let strongly_typed_value: Object = self.try_convert(arg_spec, index, converter, value, 0)?;
 			result.add(strongly_typed_value);
-			if crate::picocli::command_line::CommandLine::tracer().is_info() {
+			if CommandLine::tracer().is_info() {
 				let display_val: String = if !arg_spec.interactive() || arg_spec.echo() { String::valueOf(strongly_typed_value) } else { crate::picocli::command_line::Interpreter::MASKED_VALUE };
-				crate::picocli::command_line::CommandLine::tracer().info("Adding [%s] to %s for %s on %s", display_val, &arg_spec.to_string(), arg_description, &arg_spec.scope_string()?);
+				CommandLine::tracer().info("Adding [%s] to %s for %s on %s", display_val, &arg_spec.to_string(), arg_description, &arg_spec.scope_string()?);
 			}
 			self.parse_result_builder.add_string_value(arg_spec, value);
 		}
@@ -17919,7 +17921,7 @@ impl Interpreter {
 		return { index += 1; index };
 	}
 
-	fn can_consume_one_argument(&self, arg_spec: &crate::picocli::command_line::ArgSpec, look_behind: &crate::picocli::command_line::LookBehind, already_unquoted: bool, arity: &crate::picocli::command_line::Range, consumed: i32, arg: &java::lang::String, arg_description: &java::lang::String) -> bool {
+	fn can_consume_one_argument(&self, arg_spec: &ArgSpec, look_behind: &LookBehind, already_unquoted: bool, arity: &Range, consumed: i32, arg: &String, arg_description: &String) -> bool {
 		if java::lang::class_of::<[char; _]>().equals(arg_spec.auxiliary_types()[0]) || java::lang::class_of::<[char; _]>().equals(&arg_spec.r#type()) {
 			return true;
 		}
@@ -17939,7 +17941,7 @@ impl Interpreter {
 		match r0 {
 			Err(ex) if java::lang::instance_of::<PicocliException>(ex) => {
 				// Note: we don't mask hidden (echo=false) options to facilitate debugging
-				crate::picocli::command_line::CommandLine::tracer().debug("%s cannot be assigned to %s: type conversion fails: %s.", arg, arg_description, &ex.getMessage());
+				CommandLine::tracer().debug("%s cannot be assigned to %s: type conversion fails: %s.", arg, arg_description, &ex.getMessage());
 				return false;
 			},
 			Err(_) => {
@@ -17955,7 +17957,7 @@ impl Interpreter {
 	/// <p>
 	/// Usually, we stop if we encounter '--', a command, or another option.
 	/// However, if end-of-options has been reached, positional parameters may consume all remaining arguments. </p>
-	fn vararg_can_consume_next_value(&self, arg_spec: &crate::picocli::command_line::ArgSpec, next_value: &java::lang::String) -> bool {
+	fn vararg_can_consume_next_value(&self, arg_spec: &ArgSpec, next_value: &String) -> bool {
 		if self.end_of_options && arg_spec.is_positional() {
 			return true;
 		}
@@ -17976,7 +17978,7 @@ impl Interpreter {
 	/// @return true if it is an option, false otherwise
 	/// @see #isCommand(String)
 	/// @see #isEndOfOptionsDelimiter(String)
-	fn is_option(&self, arg: &java::lang::String) -> bool {
+	fn is_option(&self, arg: &String) -> bool {
 		if arg == null {
 			return false;
 		}
@@ -18002,7 +18004,7 @@ impl Interpreter {
 		return (arg.length() > 2 && arg.startsWith("-") && command_spec.posix_options_map().containsKey(&arg.charAt(1)));
 	}
 
-	fn is_command(&self, arg: &java::lang::String) -> bool {
+	fn is_command(&self, arg: &String) -> bool {
 		// [#828] Subcommands should not be parsed as option values for options with optional parameters.
 		if command_spec.subcommands().containsKey(arg) {
 			return true;
@@ -18012,11 +18014,11 @@ impl Interpreter {
 		return parent != null && parent.subcommands_repeatable() && parent.subcommands().containsKey(arg);
 	}
 
-	fn is_end_of_options_delimiter(&self, arg: &java::lang::String) -> bool {
+	fn is_end_of_options_delimiter(&self, arg: &String) -> bool {
 		return command_spec.parser().end_of_options_delimiter().equals(arg);
 	}
 
-	fn try_convert(&self, arg_spec: &crate::picocli::command_line::ArgSpec, index: i32, converter: &crate::picocli::command_line::ITypeConverter, value: &java::lang::String, type_index: i32) -> java::lang::Object {
+	fn try_convert(&self, arg_spec: &ArgSpec, index: i32, converter: &ITypeConverter, value: &String, type_index: i32) -> Object {
 		let r0 = 'try0: {
 			return match converter.convert(value) {
 				Err(e) => break 'try0 Err(e),
@@ -18026,13 +18028,13 @@ impl Interpreter {
 		};
 		match r0 {
 			Err(ex) if java::lang::instance_of::<TypeConversionException>(ex) => {
-				let msg: String = String::format("Invalid value for %s: %s", &crate::picocli::command_line::CommandLine::option_description("", arg_spec, index), &ex.getMessage());
+				let msg: String = String::format("Invalid value for %s: %s", &CommandLine::option_description("", arg_spec, index), &ex.getMessage());
 				break 'try0 Err(ParameterException::new(CommandLine, msg, ex, arg_spec, value));
 			},
 			Err(other) if java::lang::instance_of::<Exception>(other) => {
-				let desc: String = crate::picocli::command_line::CommandLine::option_description("", arg_spec, index);
+				let desc: String = CommandLine::option_description("", arg_spec, index);
 				let mut type_descr: String = arg_spec.auxiliary_types()[type_index].getSimpleName();
-				if crate::picocli::command_line::CommandLine::is_optional(arg_spec.auxiliary_types()[type_index]) {
+				if CommandLine::is_optional(arg_spec.auxiliary_types()[type_index]) {
 					type_descr += "<" + arg_spec.auxiliary_types()[type_index + 1].getSimpleName() + ">";
 				}
 				let msg: String = String::format("Invalid value for %s: cannot convert '%s' to %s (%s)", desc, value, type_descr, other);
@@ -18049,11 +18051,11 @@ impl Interpreter {
 		return self.is_help_requested || self.parse_result_builder.versionHelpRequested || self.parse_result_builder.usageHelpRequested;
 	}
 
-	fn update_help_requested(&mut self, command: &crate::picocli::command_line::CommandSpec) {
+	fn update_help_requested(&mut self, command: &CommandSpec) {
 		self.is_help_requested |= command.help_command();
 	}
 
-	fn update_help_requested(&mut self, arg_spec: &crate::picocli::command_line::ArgSpec) {
+	fn update_help_requested(&mut self, arg_spec: &ArgSpec) {
 		if !self.parse_result_builder.isInitializingDefaultValues && arg_spec.is_option() {
 			let option: OptionSpec = arg_spec as OptionSpec;
 			self.is_help_requested |= self.is(arg_spec, "help", &option.help());
@@ -18062,16 +18064,16 @@ impl Interpreter {
 		}
 	}
 
-	fn is(&self, p: &crate::picocli::command_line::ArgSpec, attribute: &java::lang::String, value: bool) -> bool {
+	fn is(&self, p: &ArgSpec, attribute: &String, value: bool) -> bool {
 		if value {
-			if crate::picocli::command_line::CommandLine::tracer().is_info() {
-				crate::picocli::command_line::CommandLine::tracer().info("%s has '%s' annotation: not validating required fields", &p.to_string(), attribute);
+			if CommandLine::tracer().is_info() {
+				CommandLine::tracer().info("%s has '%s' annotation: not validating required fields", &p.to_string(), attribute);
 			}
 		}
 		return value;
 	}
 
-	fn create_collection(&self, collection_class: &java::lang::Class, element_type: &[java::lang::Class]) -> java::util::Collection {
+	fn create_collection(&self, collection_class: &Class, element_type: &[Class]) -> Collection {
 		if java::lang::class_of::<EnumSet>().isAssignableFrom(collection_class) && java::lang::class_of::<Enum>().isAssignableFrom(element_type[0]) {
 			let enum_set: Object = EnumSet::noneOf(element_type[0] as Class);
 			return enum_set as Collection;
@@ -18080,30 +18082,30 @@ impl Interpreter {
 		return factory.create(collection_class)? as Collection;
 	}
 
-	fn create_map(&self, map_class: &java::lang::Class) -> java::util::Map {
+	fn create_map(&self, map_class: &Class) -> Map {
 		return factory.create(map_class)? as Map;
 	}
 
-	fn get_type_converter(&self, types: &[java::lang::Class], arg_spec: &crate::picocli::command_line::ArgSpec, index: i32) -> crate::picocli::command_line::ITypeConverter {
+	fn get_type_converter(&self, types: &[Class], arg_spec: &ArgSpec, index: i32) -> ITypeConverter {
 		// use custom converters if defined
 		if arg_spec.converters().length > index && !arg_spec.converters()[index].getClass().equals(java::lang::class_of::<UseDefaultConverter>()) {
 			return arg_spec.converters()[index];
 		}
 		let r#type: Class = types[index];
-		if crate::picocli::command_line::CommandLine::is_optional(r#type) {
+		if CommandLine::is_optional(r#type) {
 			// #1214 #1108
 			if types.length <= index + 1 {
 				return Err(PicocliException::new("Cannot create converter for types " + Arrays::asList(types) + " for " + arg_spec));
 			}
 			/* final */ let converter: ITypeConverter<?> = self.get_actual_type_converter(types[index + 1], arg_spec)?;
 			return |value| {
-				return if value == null { crate::picocli::command_line::CommandLine::get_optional_empty()? } else { crate::picocli::command_line::CommandLine::get_optional_of_nullable(&converter.convert(value)?)? };
+				return if value == null { CommandLine::get_optional_empty()? } else { CommandLine::get_optional_of_nullable(&converter.convert(value)?)? };
 			};
 		}
 		return self.get_actual_type_converter(r#type, arg_spec)?;
 	}
 
-	fn get_actual_type_converter(&self, r#type: &java::lang::Class, arg_spec: &crate::picocli::command_line::ArgSpec) -> crate::picocli::command_line::ITypeConverter {
+	fn get_actual_type_converter(&self, r#type: &Class, arg_spec: &ArgSpec) -> ITypeConverter {
 		// TBD: what to do with multiple values? Append or overwrite?
 		if java::lang::class_of::<[char; _]>().equals(&arg_spec.r#type()) && arg_spec.interactive() {
 			return self.converter_registry.get(java::lang::class_of::<[char; _]>());
@@ -18117,7 +18119,7 @@ impl Interpreter {
 		return Err(MissingTypeConverterException::new(CommandLine, "No TypeConverter registered for " + r#type.getName() + " of " + arg_spec));
 	}
 
-	fn get_enum_type_converter(&self, r#type: &java::lang::Class) -> crate::picocli::command_line::ITypeConverter {
+	fn get_enum_type_converter(&self, r#type: &Class) -> ITypeConverter {
 		return |value| {
 			let r0 = 'try0: {
 				return Enum::valueOf(r#type as Class, value);
@@ -18145,7 +18147,7 @@ impl Interpreter {
 							}
 						}
 					}
-					break 'try0 Err(TypeConversionException::new(&crate::picocli::command_line::CommandLine::format("expected one of %s (%s) but was '%s'", names, sensitivity, value)));
+					break 'try0 Err(TypeConversionException::new(&CommandLine::format("expected one of %s (%s) but was '%s'", names, sensitivity, value)));
 				},
 				Err(_) => (),
 				Ok(_) => {
@@ -18155,11 +18157,11 @@ impl Interpreter {
 		};
 	}
 
-	fn boolean_value(&self, arg_spec: &crate::picocli::command_line::ArgSpec, value: &mut java::lang::Object) -> bool {
+	fn boolean_value(&self, arg_spec: &ArgSpec, value: &mut Object) -> bool {
 		if value == null {
 			return false;
 		}
-		if crate::picocli::command_line::CommandLine::is_optional(&value.getClass()) {
+		if CommandLine::is_optional(&value.getClass()) {
 			let r0 = 'try0: {
 				value = value.getClass().getMethod("orElse", java::lang::class_of::<Object>()).invoke(value, "null");
 				break 'try0 Ok(());
@@ -18173,14 +18175,14 @@ impl Interpreter {
 			}
 		}
 		let string_value: String = String::valueOf(value);
-		if crate::picocli::command_line::CommandLine::empty(string_value) || "null".equals(string_value) || "Optional.empty".equals(value) {
+		if CommandLine::empty(string_value) || "null".equals(string_value) || "Optional.empty".equals(value) {
 			return false;
 		}
 		let converter: ITypeConverter<?> = self.get_type_converter(&arg_spec.auxiliary_types(), arg_spec, 0)?;
 		return self.try_convert(arg_spec, -1, converter, string_value, 0)? as Boolean;
 	}
 
-	fn assert_no_missing_parameters(&self, arg_spec: &crate::picocli::command_line::ArgSpec, arity: &crate::picocli::command_line::Range, args: &java::util::Stack) -> bool {
+	fn assert_no_missing_parameters(&self, arg_spec: &ArgSpec, arity: &Range, args: &Stack) -> bool {
 		if arg_spec.interactive() {
 			return true;
 		}
@@ -18194,20 +18196,20 @@ impl Interpreter {
 			if arg_spec.is_positional() && positionals.contains(arg_spec) {
 				missing_list = positionals.subList(&positionals.indexOf(arg_spec), &positionals.size());
 			}
-			let msg: String = crate::picocli::command_line::CommandLine::create_missing_parameter_message(arg_spec, arity, missing_list, args, available);
+			let msg: String = CommandLine::create_missing_parameter_message(arg_spec, arity, missing_list, args, available);
 			self.maybe_throw(MissingParameterException::new(CommandLine, arg_spec, msg))?;
 			return false;
 		}
 		return true;
 	}
 
-	fn read_user_input(&mut self, arg_spec: &crate::picocli::command_line::ArgSpec) -> &[u16] {
+	fn read_user_input(&mut self, arg_spec: &ArgSpec) -> &[u16] {
 		let name: String = if arg_spec.is_option() { (arg_spec as OptionSpec).longest_name() } else { "position " + self.position };
-		let desc: String = crate::picocli::command_line::CommandLine::str(&arg_spec.description(), 0);
-		let standard_prompt: String = if crate::picocli::command_line::CommandLine::empty(desc) { String::format("Enter value for %s: ", name) } else { String::format("Enter value for %s (%s): ", name, desc) };
-		let prompt: String = if crate::picocli::command_line::CommandLine::empty(&arg_spec.prompt()) { standard_prompt } else { arg_spec.prompt() };
+		let desc: String = CommandLine::str(&arg_spec.description(), 0);
+		let standard_prompt: String = if CommandLine::empty(desc) { String::format("Enter value for %s: ", name) } else { String::format("Enter value for %s (%s): ", name, desc) };
+		let prompt: String = if CommandLine::empty(&arg_spec.prompt()) { standard_prompt } else { arg_spec.prompt() };
 		let r0 = 'try0: {
-			let t: Tracer = crate::picocli::command_line::CommandLine::tracer();
+			let t: Tracer = CommandLine::tracer();
 			if t.is_debug() {
 				t.debug("Reading value for %s from console...", name);
 			}
@@ -18231,11 +18233,11 @@ impl Interpreter {
 
 	}
 
-	fn create_user_input_debug_string(&self, arg_spec: &crate::picocli::command_line::ArgSpec, result: &[u16], name: &java::lang::String) -> java::lang::String {
+	fn create_user_input_debug_string(&self, arg_spec: &ArgSpec, result: &[u16], name: &String) -> String {
 		return if arg_spec.echo() { String::format("User entered %s for %s.%n", String::new(result), name) } else { String::format("User entered %d characters for %s.%n", result.length, name) };
 	}
 
-	fn read_password(&self, prompt: &java::lang::String) -> &[u16] {
+	fn read_password(&self, prompt: &String) -> &[u16] {
 		let r0 = 'try0: {
 			let console: Object = java::lang::class_of::<System>().getDeclaredMethod("console").invoke(null);
 			let method: Method = Class::forName("java.io.Console").getDeclaredMethod("readPassword", java::lang::class_of::<String>(), java::lang::class_of::<[Object; _]>());
@@ -18261,7 +18263,7 @@ impl Interpreter {
 		}
 	}
 
-	fn read_user_input_with_echoing(&self, prompt: &java::lang::String) -> &[u16] {
+	fn read_user_input_with_echoing(&self, prompt: &String) -> &[u16] {
 		System::out.print(prompt);
 		let isr: InputStreamReader = InputStreamReader::new(System::in);
 		let r#in: BufferedReader = BufferedReader::new(isr);
@@ -18281,7 +18283,7 @@ impl Interpreter {
 		}
 	}
 
-	fn get_position(&self, arg: &crate::picocli::command_line::ArgSpec) -> i32 {
+	fn get_position(&self, arg: &ArgSpec) -> i32 {
 		if arg.group() == null {
 			return self.position;
 		}
@@ -18289,7 +18291,7 @@ impl Interpreter {
 		return if container == null { 0 } else { container.last_match().position };
 	}
 
-	fn position_desc(&self, arg: &crate::picocli::command_line::ArgSpec) -> java::lang::String {
+	fn position_desc(&self, arg: &ArgSpec) -> String {
 		let pos: i32 = self.get_position(arg);
 		return if (arg.group() == null) { pos + " (command-local)" } else { pos + " (in group " + arg.group().synopsis() + ")" };
 	}
@@ -18298,33 +18300,33 @@ impl Interpreter {
 struct PositionalParametersSorter;
 
 impl PositionalParametersSorter {
-	pub fn compare(&self, p1: &crate::picocli::command_line::ArgSpec, p2: &crate::picocli::command_line::ArgSpec) -> i32 {
+	pub fn compare(&self, p1: &ArgSpec, p2: &ArgSpec) -> i32 {
 		let result: i32 = self.index(p1).compare_to(&self.index(p2));
 		return if (result == 0) { p1.arity().compare_to(&p2.arity()) } else { result };
 	}
 
-	fn index(&self, arg: &crate::picocli::command_line::ArgSpec) -> crate::picocli::command_line::Range {
+	fn index(&self, arg: &ArgSpec) -> Range {
 		return if arg.is_option() { crate::picocli::command_line::OPTION_INDEX } else { (arg as PositionalParamSpec).index() };
 	}
 }
 
-impl java::util::Comparator for PositionalParametersSorter {}
+impl Comparator for PositionalParametersSorter {}
 
-static OPTION_INDEX: crate::picocli::command_line::Range = Range::new(0, 0, false, true, "0");
+static OPTION_INDEX: Range = Range::new(0, 0, false, true, "0");
 
 /// Inner class to group the built-in {@link ITypeConverter} implementations.
 struct BuiltIn;
 
 impl BuiltIn {
-	fn fail(value: &java::lang::String, c: &java::lang::Class) -> crate::picocli::command_line::TypeConversionException {
-		return crate::picocli::command_line::BuiltIn::fail(value, c, "'%s' is not a %s");
+	fn fail(value: &String, c: &Class) -> TypeConversionException {
+		return BuiltIn::fail(value, c, "'%s' is not a %s");
 	}
 
-	fn fail(value: &java::lang::String, c: &java::lang::Class, template: &java::lang::String) -> crate::picocli::command_line::TypeConversionException {
+	fn fail(value: &String, c: &Class, template: &String) -> TypeConversionException {
 		return TypeConversionException::new(&String::format(template, value, &c.getSimpleName()));
 	}
 
-	fn handle(e: &java::lang::Exception, fqcn: &java::lang::String) {
+	fn handle(e: &Exception, fqcn: &String) {
 		let tracer: Tracer = CommandLine::tracer();
 		if !crate::picocli::command_line::traced.contains(fqcn) {
 			tracer.debug("Could not register converter for %s: %s", fqcn, &e.toString());
@@ -18332,7 +18334,7 @@ impl BuiltIn {
 		crate::picocli::command_line::traced.add(fqcn);
 	}
 
-	fn excluded(fqcn: &java::lang::String) -> bool {
+	fn excluded(fqcn: &String) -> bool {
 		let tracer: Tracer = CommandLine::tracer();
 		let excludes: [String; _] = System::getProperty("picocli.converters.excludes", "").split(",");
 		for regex in excludes {
@@ -18344,58 +18346,58 @@ impl BuiltIn {
 		return false;
 	}
 
-	fn new() -> crate::picocli::command_line::BuiltIn {
+	fn new() -> BuiltIn {
 		BuiltIn
 	}
 }
 
-static traced: java::util::Set = HashSet::new();
+static traced: Set = HashSet::new();
 
 struct CharArrayConverter;
 
 impl CharArrayConverter {
-	pub fn convert(&self, value: &java::lang::String) -> &[u16] {
+	pub fn convert(&self, value: &String) -> &[u16] {
 		return value.toCharArray();
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for CharArrayConverter {}
+impl ITypeConverter for CharArrayConverter {}
 
 struct StringConverter;
 
 impl StringConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::lang::String {
+	pub fn convert(&self, value: &String) -> String {
 		return value;
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for StringConverter {}
+impl ITypeConverter for StringConverter {}
 
 struct StringBuilderConverter;
 
 impl StringBuilderConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::lang::StringBuilder {
+	pub fn convert(&self, value: &String) -> StringBuilder {
 		return StringBuilder::new(value);
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for StringBuilderConverter {}
+impl ITypeConverter for StringBuilderConverter {}
 
 struct CharSequenceConverter;
 
 impl CharSequenceConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::lang::String {
+	pub fn convert(&self, value: &String) -> String {
 		return value;
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for CharSequenceConverter {}
+impl ITypeConverter for CharSequenceConverter {}
 
 /// Converts {@code "true"} or {@code "false"} to a {@code Boolean}. Other values result in a ParameterException.
 struct BooleanConverter;
 
 impl BooleanConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::lang::Boolean {
+	pub fn convert(&self, value: &String) -> Boolean {
 		if "true".equalsIgnoreCase(value) || "false".equalsIgnoreCase(value) {
 			return Boolean::parseBoolean(value);
 		} else {
@@ -18404,12 +18406,12 @@ impl BooleanConverter {
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for BooleanConverter {}
+impl ITypeConverter for BooleanConverter {}
 
 struct CharacterConverter;
 
 impl CharacterConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::lang::Character {
+	pub fn convert(&self, value: &String) -> Character {
 		if value.length() > 1 {
 			return Err(TypeConversionException::new("'" + value + "' is not a single character"));
 		}
@@ -18417,20 +18419,20 @@ impl CharacterConverter {
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for CharacterConverter {}
+impl ITypeConverter for CharacterConverter {}
 
 /// Converts text to a {@code Byte} by delegating to {@link Byte#valueOf(String)}.
 struct ByteConverter;
 
 impl ByteConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::lang::Byte {
+	pub fn convert(&self, value: &String) -> Byte {
 		let r0 = 'try0: {
 			return Byte::valueOf(value);
 			break 'try0 Ok(());
 		};
 		match r0 {
 			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
-				break 'try0 Err(crate::picocli::command_line::BuiltIn::fail(value, Byte::TYPE));
+				break 'try0 Err(BuiltIn::fail(value, Byte::TYPE));
 			},
 			Err(_) => (),
 			Ok(_) => {
@@ -18440,20 +18442,20 @@ impl ByteConverter {
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for ByteConverter {}
+impl ITypeConverter for ByteConverter {}
 
 /// Converts text to a {@code Short} by delegating to {@link Short#valueOf(String)}.
 struct ShortConverter;
 
 impl ShortConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::lang::Short {
+	pub fn convert(&self, value: &String) -> Short {
 		let r0 = 'try0: {
 			return Short::valueOf(value);
 			break 'try0 Ok(());
 		};
 		match r0 {
 			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
-				break 'try0 Err(crate::picocli::command_line::BuiltIn::fail(value, Short::TYPE));
+				break 'try0 Err(BuiltIn::fail(value, Short::TYPE));
 			},
 			Err(_) => (),
 			Ok(_) => {
@@ -18463,20 +18465,20 @@ impl ShortConverter {
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for ShortConverter {}
+impl ITypeConverter for ShortConverter {}
 
 /// Converts text to an {@code Integer} by delegating to {@link Integer#valueOf(String)}.
 struct IntegerConverter;
 
 impl IntegerConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::lang::Integer {
+	pub fn convert(&self, value: &String) -> Integer {
 		let r0 = 'try0: {
 			return Integer::valueOf(value);
 			break 'try0 Ok(());
 		};
 		match r0 {
 			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
-				break 'try0 Err(crate::picocli::command_line::BuiltIn::fail(value, Integer::TYPE, "'%s' is not an %s"));
+				break 'try0 Err(BuiltIn::fail(value, Integer::TYPE, "'%s' is not an %s"));
 			},
 			Err(_) => (),
 			Ok(_) => {
@@ -18486,20 +18488,20 @@ impl IntegerConverter {
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for IntegerConverter {}
+impl ITypeConverter for IntegerConverter {}
 
 /// Converts text to a {@code Long} by delegating to {@link Long#valueOf(String)}.
 struct LongConverter;
 
 impl LongConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::lang::Long {
+	pub fn convert(&self, value: &String) -> Long {
 		let r0 = 'try0: {
 			return Long::valueOf(value);
 			break 'try0 Ok(());
 		};
 		match r0 {
 			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
-				break 'try0 Err(crate::picocli::command_line::BuiltIn::fail(value, Long::TYPE));
+				break 'try0 Err(BuiltIn::fail(value, Long::TYPE));
 			},
 			Err(_) => (),
 			Ok(_) => {
@@ -18509,19 +18511,19 @@ impl LongConverter {
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for LongConverter {}
+impl ITypeConverter for LongConverter {}
 
 struct FloatConverter;
 
 impl FloatConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::lang::Float {
+	pub fn convert(&self, value: &String) -> Float {
 		let r0 = 'try0: {
 			return Float::valueOf(value);
 			break 'try0 Ok(());
 		};
 		match r0 {
 			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
-				break 'try0 Err(crate::picocli::command_line::BuiltIn::fail(value, Float::TYPE));
+				break 'try0 Err(BuiltIn::fail(value, Float::TYPE));
 			},
 			Err(_) => (),
 			Ok(_) => {
@@ -18531,19 +18533,19 @@ impl FloatConverter {
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for FloatConverter {}
+impl ITypeConverter for FloatConverter {}
 
 struct DoubleConverter;
 
 impl DoubleConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::lang::Double {
+	pub fn convert(&self, value: &String) -> Double {
 		let r0 = 'try0: {
 			return Double::valueOf(value);
 			break 'try0 Ok(());
 		};
 		match r0 {
 			Err(ex) if java::lang::instance_of::<Exception>(ex) => {
-				break 'try0 Err(crate::picocli::command_line::BuiltIn::fail(value, Double::TYPE));
+				break 'try0 Err(BuiltIn::fail(value, Double::TYPE));
 			},
 			Err(_) => (),
 			Ok(_) => {
@@ -18553,43 +18555,43 @@ impl DoubleConverter {
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for DoubleConverter {}
+impl ITypeConverter for DoubleConverter {}
 
 struct FileConverter;
 
 impl FileConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::io::File {
+	pub fn convert(&self, value: &String) -> File {
 		return File::new(value);
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for FileConverter {}
+impl ITypeConverter for FileConverter {}
 
 struct URLConverter;
 
 impl URLConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::net::URL {
+	pub fn convert(&self, value: &String) -> URL {
 		return URI::new(value).toURL();
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for URLConverter {}
+impl ITypeConverter for URLConverter {}
 
 struct URIConverter;
 
 impl URIConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::net::URI {
+	pub fn convert(&self, value: &String) -> URI {
 		return URI::new(value);
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for URIConverter {}
+impl ITypeConverter for URIConverter {}
 
 /// Converts text in {@code yyyy-mm-dd} format to a {@code java.util.Date}. ParameterException on failure.
 struct ISO8601DateConverter;
 
 impl ISO8601DateConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::util::Date {
+	pub fn convert(&self, value: &String) -> Date {
 		let r0 = 'try0: {
 			return SimpleDateFormat::new("yyyy-MM-dd").parse(value);
 			break 'try0 Ok(());
@@ -18606,16 +18608,16 @@ impl ISO8601DateConverter {
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for ISO8601DateConverter {}
+impl ITypeConverter for ISO8601DateConverter {}
 
 /// Converts text in any of the following formats to a {@code java.sql.Time}: {@code HH:mm}, {@code HH:mm:ss},
 /// {@code HH:mm:ss.SSS}, {@code HH:mm:ss,SSS}. Other formats result in a ParameterException.
 struct ISO8601TimeConverter {
-	constructor: java::lang::reflect::Constructor,
+	constructor: Constructor,
 }
 
 impl ISO8601TimeConverter {
-	fn new(constructor: &java::lang::reflect::Constructor) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::ISO8601TimeConverter {
+	fn new(constructor: &Constructor) /* thrown(java.lang.NullPointerException) */ -> ISO8601TimeConverter {
 		let mut self_ = ISO8601TimeConverter {
 			constructor: null,
 		};
@@ -18624,7 +18626,7 @@ impl ISO8601TimeConverter {
 		self_
 	}
 
-	pub fn convert(&self, value: &java::lang::String) -> java::lang::Object {
+	pub fn convert(&self, value: &String) -> Object {
 		let r0 = 'try0: {
 			if value.length() <= 5 {
 				return match self.create_time(&SimpleDateFormat::new("HH:mm").parse(value).getTime()) {
@@ -18676,7 +18678,7 @@ impl ISO8601TimeConverter {
 		break 'try1 Err(TypeConversionException::new("'" + value + "' is not a HH:mm[:ss[.SSS]] time"));
 	}
 
-	fn create_time(&self, epoch_millis: i64) -> java::lang::Object {
+	fn create_time(&self, epoch_millis: i64) -> Object {
 		let r0 = 'try0: {
 			return self.constructor.newInstance(epoch_millis);
 			break 'try0 Ok(());
@@ -18693,93 +18695,93 @@ impl ISO8601TimeConverter {
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for ISO8601TimeConverter {}
+impl ITypeConverter for ISO8601TimeConverter {}
 
 struct BigDecimalConverter;
 
 impl BigDecimalConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::math::BigDecimal {
+	pub fn convert(&self, value: &String) -> BigDecimal {
 		return BigDecimal::new(value);
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for BigDecimalConverter {}
+impl ITypeConverter for BigDecimalConverter {}
 
 struct BigIntegerConverter;
 
 impl BigIntegerConverter {
-	pub fn convert(&self, value: &java::lang::String) -> java::math::BigInteger {
+	pub fn convert(&self, value: &String) -> BigInteger {
 		return BigInteger::new(value);
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for BigIntegerConverter {}
+impl ITypeConverter for BigIntegerConverter {}
 
 struct CharsetConverter;
 
 impl CharsetConverter {
-	pub fn convert(&self, s: &java::lang::String) -> java::nio::charset::Charset {
+	pub fn convert(&self, s: &String) -> Charset {
 		return Charset::forName(s);
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for CharsetConverter {}
+impl ITypeConverter for CharsetConverter {}
 
 /// Converts text to a {@code InetAddress} by delegating to {@link InetAddress#getByName(String)}.
 struct InetAddressConverter;
 
 impl InetAddressConverter {
-	pub fn convert(&self, s: &java::lang::String) -> java::net::InetAddress {
+	pub fn convert(&self, s: &String) -> InetAddress {
 		return InetAddress::getByName(s);
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for InetAddressConverter {}
+impl ITypeConverter for InetAddressConverter {}
 
 struct PatternConverter;
 
 impl PatternConverter {
-	pub fn convert(&self, s: &java::lang::String) -> java::util::regex::Pattern {
+	pub fn convert(&self, s: &String) -> Pattern {
 		return Pattern::compile(s);
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for PatternConverter {}
+impl ITypeConverter for PatternConverter {}
 
 struct UUIDConverter;
 
 impl UUIDConverter {
-	pub fn convert(&self, s: &java::lang::String) -> java::util::UUID {
+	pub fn convert(&self, s: &String) -> UUID {
 		return UUID::fromString(s);
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for UUIDConverter {}
+impl ITypeConverter for UUIDConverter {}
 
 struct CurrencyConverter;
 
 impl CurrencyConverter {
-	pub fn convert(&self, s: &java::lang::String) -> java::util::Currency {
+	pub fn convert(&self, s: &String) -> Currency {
 		return Currency::getInstance(s);
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for CurrencyConverter {}
+impl ITypeConverter for CurrencyConverter {}
 
 struct TimeZoneConverter;
 
 impl TimeZoneConverter {
-	pub fn convert(&self, s: &java::lang::String) -> java::util::TimeZone {
+	pub fn convert(&self, s: &String) -> TimeZone {
 		return TimeZone::getTimeZone(s);
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for TimeZoneConverter {}
+impl ITypeConverter for TimeZoneConverter {}
 
 struct ByteOrderConverter;
 
 impl ByteOrderConverter {
-	pub fn convert(&self, s: &java::lang::String) -> java::nio::ByteOrder {
+	pub fn convert(&self, s: &String) -> ByteOrder {
 		if s.equalsIgnoreCase(&ByteOrder::BIG_ENDIAN.toString()) {
 			return ByteOrder::BIG_ENDIAN;
 		}
@@ -18790,22 +18792,22 @@ impl ByteOrderConverter {
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for ByteOrderConverter {}
+impl ITypeConverter for ByteOrderConverter {}
 
 struct ClassConverter;
 
 impl ClassConverter {
-	pub fn convert(&self, s: &java::lang::String) -> java::lang::Class {
+	pub fn convert(&self, s: &String) -> Class {
 		return Class::forName(s);
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for ClassConverter {}
+impl ITypeConverter for ClassConverter {}
 
 struct NetworkInterfaceConverter;
 
 impl NetworkInterfaceConverter {
-	pub fn convert(&self, s: &java::lang::String) -> java::net::NetworkInterface {
+	pub fn convert(&self, s: &String) -> NetworkInterface {
 		let r0 = 'try0: {
 			let addr: InetAddress = match InetAddressConverter::new().convert(s) {
 				Err(e) => break 'try0 Err(e),
@@ -18838,15 +18840,15 @@ impl NetworkInterfaceConverter {
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for NetworkInterfaceConverter {}
+impl ITypeConverter for NetworkInterfaceConverter {}
 
 struct ReflectionConverter {
-	method: java::lang::reflect::Method,
-	param_types: &[java::lang::Class],
+	method: Method,
+	param_types: &[Class],
 }
 
 impl ReflectionConverter {
-	pub fn new(method: &java::lang::reflect::Method, param_types: &[java::lang::Class]) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::ReflectionConverter {
+	pub fn new(method: &Method, param_types: &[Class]) /* thrown(java.lang.NullPointerException) */ -> ReflectionConverter {
 		let mut self_ = ReflectionConverter {
 			method: null,
 			param_types: null,
@@ -18857,7 +18859,7 @@ impl ReflectionConverter {
 		self_
 	}
 
-	pub fn convert(&self, s: &java::lang::String) -> java::lang::Object {
+	pub fn convert(&self, s: &String) -> Object {
 		let r0 = 'try0: {
 			if self.param_types.length > 1 {
 				return self.method.invoke(null, s, &[None; 0]);
@@ -18879,7 +18881,7 @@ impl ReflectionConverter {
 	}
 }
 
-impl crate::picocli::command_line::ITypeConverter for ReflectionConverter {}
+impl ITypeConverter for ReflectionConverter {}
 
 struct AutoHelpMixin {
 	help_requested: bool,
@@ -18887,7 +18889,7 @@ struct AutoHelpMixin {
 }
 
 impl AutoHelpMixin {
-	const KEY: java::lang::String = "mixinStandardHelpOptions";
+	const KEY: String = "mixinStandardHelpOptions";
 }
 
 /// Help command that can be installed as a subcommand on all application commands. When invoked with a subcommand
@@ -18905,14 +18907,14 @@ impl AutoHelpMixin {
 /// @since 3.0
 pub struct HelpCommand {
 	help_requested: bool,
-	commands: java::lang::String,
-	r#self: crate::picocli::command_line::CommandLine,
-	out: java::io::PrintStream,
-	err: java::io::PrintStream,
-	out_writer: java::io::PrintWriter,
-	err_writer: java::io::PrintWriter,
-	ansi: crate::picocli::command_line::Ansi,
-	color_scheme: crate::picocli::command_line::ColorScheme,
+	commands: String,
+	r#self: CommandLine,
+	out: PrintStream,
+	err: PrintStream,
+	out_writer: PrintWriter,
+	err_writer: PrintWriter,
+	ansi: Ansi,
+	color_scheme: ColorScheme,
 }
 
 impl HelpCommand {
@@ -18921,7 +18923,7 @@ impl HelpCommand {
 		self.call()?;
 	}
 
-	pub fn call(&self) -> java::lang::Integer {
+	pub fn call(&self) -> Integer {
 		let parent: CommandLine = if self.r#self == null { null } else { self.r#self.get_parent() };
 		if parent == null {
 			return crate::picocli::command_line::ExitCode::OK;
@@ -18956,7 +18958,7 @@ impl HelpCommand {
 	}
 
 	/// {@inheritDoc}
-	pub fn init(&mut self, help_command_line: &crate::picocli::command_line::CommandLine, ansi: &crate::picocli::command_line::Ansi, out: &java::io::PrintStream, err: &java::io::PrintStream) /* thrown(java.lang.NullPointerException) */ {
+	pub fn init(&mut self, help_command_line: &CommandLine, ansi: &Ansi, out: &PrintStream, err: &PrintStream) /* thrown(java.lang.NullPointerException) */ {
 		self.self = Assert::not_null(help_command_line, "helpCommandLine")?;
 		self.ansi = Assert::not_null(ansi, "ansi")?;
 		self.out = Assert::not_null(out, "out")?;
@@ -18964,7 +18966,7 @@ impl HelpCommand {
 	}
 
 	/// {@inheritDoc}
-	pub fn init(&mut self, help_command_line: &crate::picocli::command_line::CommandLine, color_scheme: &crate::picocli::command_line::ColorScheme, out: &java::io::PrintWriter, err: &java::io::PrintWriter) /* thrown(java.lang.NullPointerException) */ {
+	pub fn init(&mut self, help_command_line: &CommandLine, color_scheme: &ColorScheme, out: &PrintWriter, err: &PrintWriter) /* thrown(java.lang.NullPointerException) */ {
 		self.self = Assert::not_null(help_command_line, "helpCommandLine")?;
 		self.colorScheme = Assert::not_null(color_scheme, "colorScheme")?;
 		self.outWriter = Assert::not_null(out, "outWriter")?;
@@ -18972,13 +18974,13 @@ impl HelpCommand {
 	}
 }
 
-impl crate::picocli::command_line::IHelpCommandInitializable for HelpCommand {}
+impl IHelpCommandInitializable for HelpCommand {}
 
-impl crate::picocli::command_line::IHelpCommandInitializable2 for HelpCommand {}
+impl IHelpCommandInitializable2 for HelpCommand {}
 
-impl java::lang::Runnable for HelpCommand {}
+impl Runnable for HelpCommand {}
 
-impl java::util::concurrent::Callable for HelpCommand {}
+impl Callable for HelpCommand {}
 
 /// Help commands that provide usage help for other commands can implement this interface to be initialized with the information they need.
 /// <p>The {@link #printHelpIfRequested(List, PrintStream, PrintStream, Help.Ansi) CommandLine::printHelpIfRequested} method calls the
@@ -18998,7 +19000,7 @@ pub trait IHelpCommandInitializable {
 	/// @param ansi whether to use Ansi colors or not
 	/// @param out the stream to print the usage help message to
 	/// @param err the error stream to print any diagnostic messages to, in addition to the output from the exception handler
-	fn init(&self, help_command_line: &crate::picocli::command_line::CommandLine, ansi: &crate::picocli::command_line::Ansi, out: &java::io::PrintStream, err: &java::io::PrintStream);
+	fn init(&self, help_command_line: &CommandLine, ansi: &Ansi, out: &PrintStream, err: &PrintStream);
 }
 
 /// Help commands that provide usage help for other commands can implement this interface to be initialized with the information they need.
@@ -19018,7 +19020,7 @@ pub trait IHelpCommandInitializable2 {
 	/// @param colorScheme the color scheme to use when printing help, including whether to use Ansi colors or not
 	/// @param outWriter the output writer to print the usage help message to
 	/// @param errWriter the error writer to print any diagnostic messages to, in addition to the output from the exception handler
-	fn init(&self, help_command_line: &crate::picocli::command_line::CommandLine, color_scheme: &crate::picocli::command_line::ColorScheme, out_writer: &java::io::PrintWriter, err_writer: &java::io::PrintWriter);
+	fn init(&self, help_command_line: &CommandLine, color_scheme: &ColorScheme, out_writer: &PrintWriter, err_writer: &PrintWriter);
 }
 
 /// Renders a section of the usage help message. The usage help message can be customized:
@@ -19037,7 +19039,7 @@ pub trait IHelpSectionRenderer {
 	/// @param help the {@code Help} instance for which to render a section
 	/// @return the text for this section; may contain {@linkplain Help.Ansi ANSI} escape codes
 	/// @since 3.9
-	fn render(&self, help: &crate::picocli::command_line::Help) -> java::lang::String;
+	fn render(&self, help: &Help) -> String;
 }
 
 /// A collection of methods and inner classes that provide fine-grained control over the contents and layout of
@@ -19077,38 +19079,38 @@ pub trait IHelpSectionRenderer {
 /// <p>Encapsulates rich text with styles and colors in a way that other components like {@link TextTable} are
 /// unaware of the embedded ANSI escape codes.</p>
 pub struct Help {
-	a_t__f_i_l_e__p_o_s_i_t_i_o_n_a_l__p_a_r_a_m: crate::picocli::command_line::PositionalParamSpec = PositionalParamSpec::builder().param_label("${picocli.atfile.label:-@<filename>}")?.description("${picocli.atfile.description:-One or more argument files containing options.}")?.arity("0..*").description_key("picocli.atfile").build(),
-	e_n_d__o_f__o_p_t_i_o_n_s__o_p_t_i_o_n: crate::picocli::command_line::OptionSpec = self.create_end_of_options_option(crate::picocli::command_line::ParserSpec::DEFAULT_END_OF_OPTIONS_DELIMITER)?,
-	command_spec: crate::picocli::command_line::CommandSpec,
-	color_scheme: crate::picocli::command_line::ColorScheme,
-	all_commands: java::util::Map = LinkedHashMap::new(),
-	visible_commands: java::util::Map = LinkedHashMap::new(),
-	aliases: java::util::List,
-	parameter_label_renderer: crate::picocli::command_line::IParamLabelRenderer,
+	a_t__f_i_l_e__p_o_s_i_t_i_o_n_a_l__p_a_r_a_m: PositionalParamSpec = PositionalParamSpec::builder().param_label("${picocli.atfile.label:-@<filename>}")?.description("${picocli.atfile.description:-One or more argument files containing options.}")?.arity("0..*").description_key("picocli.atfile").build(),
+	e_n_d__o_f__o_p_t_i_o_n_s__o_p_t_i_o_n: OptionSpec = self.create_end_of_options_option(crate::picocli::command_line::ParserSpec::DEFAULT_END_OF_OPTIONS_DELIMITER)?,
+	command_spec: CommandSpec,
+	color_scheme: ColorScheme,
+	all_commands: Map = LinkedHashMap::new(),
+	visible_commands: Map = LinkedHashMap::new(),
+	aliases: List,
+	parameter_label_renderer: IParamLabelRenderer,
 }
 
 impl Help {
-	const DEFAULT_COMMAND_NAME: java::lang::String = crate::picocli::command_line::CommandSpec::DEFAULT_COMMAND_NAME;
+	const DEFAULT_COMMAND_NAME: String = crate::picocli::command_line::CommandSpec::DEFAULT_COMMAND_NAME;
 
-	const DEFAULT_SEPARATOR: java::lang::String = crate::picocli::command_line::ParserSpec::DEFAULT_SEPARATOR;
+	const DEFAULT_SEPARATOR: String = crate::picocli::command_line::ParserSpec::DEFAULT_SEPARATOR;
 
-	fn create_end_of_options_option(&self, name: &java::lang::String) -> crate::picocli::command_line::OptionSpec {
+	fn create_end_of_options_option(&self, name: &String) -> OptionSpec {
 		return OptionSpec::builder(name).description("${picocli.endofoptions.description:-This option can be used to separate command-line options from the list of positional parameters.}")?.arity("0").description_key("picocli.endofoptions").build();
 	}
 
-	pub fn new(command: &java::lang::Object) -> crate::picocli::command_line::Help {
+	pub fn new(command: &Object) -> Help {
 		Help::new(command, crate::picocli::command_line::Ansi::Auto)
 	}
 
-	pub fn new(command: &java::lang::Object, ansi: &crate::picocli::command_line::Ansi) -> crate::picocli::command_line::Help {
-		Help::new(command, &crate::picocli::command_line::Help::default_color_scheme(ansi))
+	pub fn new(command: &Object, ansi: &Ansi) -> Help {
+		Help::new(command, &Help::default_color_scheme(ansi))
 	}
 
-	pub fn new(command: &java::lang::Object, color_scheme: &crate::picocli::command_line::ColorScheme) -> crate::picocli::command_line::Help {
+	pub fn new(command: &Object, color_scheme: &ColorScheme) -> Help {
 		Help::new(&CommandSpec::for_annotated_object(command, DefaultFactory::new()), color_scheme)
 	}
 
-	pub fn new(command_spec: &crate::picocli::command_line::CommandSpec, color_scheme: &crate::picocli::command_line::ColorScheme) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Help {
+	pub fn new(command_spec: &CommandSpec, color_scheme: &ColorScheme) /* thrown(java.lang.NullPointerException) */ -> Help {
 		let mut self_ = Help {
 			command_spec: null,
 			color_scheme: null,
@@ -19129,46 +19131,46 @@ impl Help {
 		self_
 	}
 
-	fn with_command_names(&mut self, aliases: &java::util::List) -> crate::picocli::command_line::Help {
+	fn with_command_names(&mut self, aliases: &List) -> Help {
 		self.aliases = aliases;
 		return self;
 	}
 
 	/// Returns the {@code CommandSpec} model that this Help was constructed with.
 	/// @since 3.9
-	pub fn command_spec(&self) -> crate::picocli::command_line::CommandSpec {
+	pub fn command_spec(&self) -> CommandSpec {
 		return self.command_spec;
 	}
 
 	/// Returns the {@code ColorScheme} model that this Help was constructed with.
 	/// @since 3.0
-	pub fn color_scheme(&self) -> crate::picocli::command_line::ColorScheme {
+	pub fn color_scheme(&self) -> ColorScheme {
 		return self.color_scheme;
 	}
 
 	/// Returns the {@code IHelpFactory} that this Help was constructed with.
 	/// @since 3.9
-	fn get_help_factory(&self) -> crate::picocli::command_line::IHelpFactory {
+	fn get_help_factory(&self) -> IHelpFactory {
 		return self.command_spec.usage_message().help_factory();
 	}
 
 	/// Returns the map of non-hidden subcommand {@code Help} instances for this command Help.
 	/// @since 3.9
 	/// @see #allSubcommands()
-	pub fn subcommands(&self) -> java::util::Map {
+	pub fn subcommands(&self) -> Map {
 		return Collections::unmodifiableMap(self.visible_commands);
 	}
 
 	/// Returns the map of all subcommand {@code Help} instances (including hidden commands) for this command Help.
 	/// @since 4.4
 	/// @see #subcommands()
-	pub fn all_subcommands(&self) -> java::util::Map {
+	pub fn all_subcommands(&self) -> Map {
 		return Collections::unmodifiableMap(self.all_commands);
 	}
 
 	/// Returns the list of aliases for the command in this Help.
 	/// @since 3.9
-	fn aliases(&self) -> java::util::List {
+	fn aliases(&self) -> List {
 		return Collections::unmodifiableList(self.aliases);
 	}
 
@@ -19176,7 +19178,7 @@ impl Help {
 	/// By default initialized to the result of {@link #createDefaultParamLabelRenderer()}, which takes a snapshot
 	/// of the {@link ParserSpec#separator()} at construction time. If the separator is modified after Help construction, you
 	/// may need to re-initialize this field by calling {@link #createDefaultParamLabelRenderer()} again.
-	pub fn parameter_label_renderer(&self) -> crate::picocli::command_line::IParamLabelRenderer {
+	pub fn parameter_label_renderer(&self) -> IParamLabelRenderer {
 		return self.parameter_label_renderer;
 	}
 
@@ -19185,14 +19187,14 @@ impl Help {
 	/// @return this Help instance (for method chaining)
 	/// @see #subcommands()
 	/// @see #allSubcommands()
-	pub fn add_all_subcommands(&self, subcommands: &java::util::Map) -> crate::picocli::command_line::Help {
+	pub fn add_all_subcommands(&self, subcommands: &Map) -> Help {
 		if subcommands != null {
 			self.register_subcommands(subcommands);
 		}
 		return self;
 	}
 
-	fn register_subcommands(&self, subcommands: &java::util::Map) {
+	fn register_subcommands(&self, subcommands: &Map) {
 		// first collect aliases
 		let done: Map = IdentityHashMap::new();
 		for cmd in subcommands.values() {
@@ -19233,29 +19235,29 @@ impl Help {
 	/// @return this Help instance (for method chaining)
 	/// @see #subcommands()
 	/// @deprecated use {@link #addAllSubcommands(Map)} instead
-	pub fn add_subcommand(&self, command_name: &java::lang::String, command: &java::lang::Object) -> crate::picocli::command_line::Help {
-		let sub: Help = self.get_help_factory().create(&CommandSpec::for_annotated_object(command, self.command_spec.command_line().factory), &crate::picocli::command_line::Help::default_color_scheme(crate::picocli::command_line::Ansi::Auto));
+	pub fn add_subcommand(&self, command_name: &String, command: &Object) -> Help {
+		let sub: Help = self.get_help_factory().create(&CommandSpec::for_annotated_object(command, self.command_spec.command_line().factory), &Help::default_color_scheme(crate::picocli::command_line::Ansi::Auto));
 		self.visible_commands.put(command_name, sub);
 		self.all_commands.put(command_name, sub);
 		return self;
 	}
 
-	fn options(&self) -> java::util::List {
+	fn options(&self) -> List {
 		return self.command_spec.options();
 	}
 
-	fn positional_parameters(&self) -> java::util::List {
+	fn positional_parameters(&self) -> List {
 		return self.command_spec.positional_parameters();
 	}
 
-	fn command_name(&self) -> java::lang::String {
+	fn command_name(&self) -> String {
 		return self.command_spec.name();
 	}
 
 	/// Returns the full usage synopsis of this command. This is equivalent to:
 	/// {@code this.synopsisHeading() + this.synopsis(this.synopsisHeadingLength())}
 	/// @since 4.1
-	pub fn full_synopsis(&mut self) -> java::lang::String {
+	pub fn full_synopsis(&mut self) -> String {
 		return self.synopsis_heading() + self.synopsis(&self.synopsis_heading_length());
 	}
 
@@ -19264,7 +19266,7 @@ impl Help {
 	/// @see #abbreviatedSynopsis()
 	/// @see #detailedSynopsis(Comparator, boolean)
 	/// @deprecated use {@link #synopsis(int)} instead
-	pub fn synopsis(&mut self) -> java::lang::String {
+	pub fn synopsis(&mut self) -> String {
 		return self.synopsis(0);
 	}
 
@@ -19274,13 +19276,13 @@ impl Help {
 	/// @see #abbreviatedSynopsis()
 	/// @see #detailedSynopsis(Comparator, boolean)
 	/// @see #synopsisHeading
-	pub fn synopsis(&mut self, synopsis_heading_length: i32) -> java::lang::String {
-		if !crate::picocli::command_line::CommandLine::empty(&self.command_spec.usage_message().custom_synopsis()) {
+	pub fn synopsis(&mut self, synopsis_heading_length: i32) -> String {
+		if !CommandLine::empty(&self.command_spec.usage_message().custom_synopsis()) {
 			return self.custom_synopsis();
 		}
 		let sort_strategy: Comparator = if self.command_spec.usage_message().sort_synopsis() { // alphabetic sort
-		crate::picocli::command_line::Help::create_short_option_arity_and_name_comparator() } else { // explicit sort
-		crate::picocli::command_line::Help::create_order_comparator_if_necessary(&self.command_spec.options()) };
+		Help::create_short_option_arity_and_name_comparator() } else { // explicit sort
+		Help::create_order_comparator_if_necessary(&self.command_spec.options()) };
 		let cluster_boolean_options: bool = self.command_spec.parser().posix_clustered_short_options_allowed();
 		return if self.command_spec.usage_message().abbreviate_synopsis() { self.abbreviated_synopsis() } else { self.detailed_synopsis(synopsis_heading_length, sort_strategy, cluster_boolean_options) };
 	}
@@ -19288,7 +19290,7 @@ impl Help {
 	/// Generates a generic synopsis like {@code <command name> [OPTIONS] [PARAM1 [PARAM2]...]}, omitting parts
 	/// that don't apply to the command (e.g., does not show [OPTIONS] if the command has no options).
 	/// @return a generic synopsis
-	pub fn abbreviated_synopsis(&self) -> java::lang::String {
+	pub fn abbreviated_synopsis(&self) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		if !self.command_spec.options_map().isEmpty() {
 			// only show if annotated object actually has options
@@ -19313,7 +19315,7 @@ impl Help {
 	/// @param clusterBooleanOptions {@code true} if boolean short options should be clustered into a single string
 	/// @return a detailed synopsis
 	/// @deprecated use {@link #detailedSynopsis(int, Comparator, boolean)} instead.
-	pub fn detailed_synopsis(&mut self, option_sort: &java::util::Comparator, cluster_boolean_options: bool) -> java::lang::String {
+	pub fn detailed_synopsis(&mut self, option_sort: &Comparator, cluster_boolean_options: bool) -> String {
 		return self.detailed_synopsis(0, option_sort, cluster_boolean_options);
 	}
 
@@ -19324,7 +19326,7 @@ impl Help {
 	/// @param clusterBooleanOptions {@code true} if boolean short options should be clustered into a single string
 	/// @return a detailed synopsis
 	/// @since 3.0
-	pub fn detailed_synopsis(&mut self, synopsis_heading_length: i32, option_sort: &java::util::Comparator, cluster_boolean_options: bool) -> java::lang::String {
+	pub fn detailed_synopsis(&mut self, synopsis_heading_length: i32, option_sort: &Comparator, cluster_boolean_options: bool) -> String {
 		let args_in_groups: Set = HashSet::new();
 		let groups_text: Text = self.create_detailed_synopsis_groups_text(args_in_groups);
 		let option_text: Text = self.create_detailed_synopsis_options_text(args_in_groups, option_sort, cluster_boolean_options);
@@ -19344,7 +19346,7 @@ impl Help {
 	/// @param commandText the Ansi.Text object showing the subcommands part of the synopsis
 	/// @return a fully rendered synopsis String
 	/// @since 4.4
-	fn make_synopsis_from_parts(&self, synopsis_heading_length: i32, option_text: &crate::picocli::command_line::Text, groups_text: &crate::picocli::command_line::Text, end_of_options_text: &crate::picocli::command_line::Text, positional_param_text: &crate::picocli::command_line::Text, command_text: &crate::picocli::command_line::Text) -> java::lang::String {
+	fn make_synopsis_from_parts(&self, synopsis_heading_length: i32, option_text: &Text, groups_text: &Text, end_of_options_text: &Text, positional_param_text: &Text, command_text: &Text) -> String {
 		let mut positionals_only: bool = true;
 		for group in self.command_spec().arg_groups() {
 			if group.validate() {
@@ -19368,7 +19370,7 @@ impl Help {
 	/// these options and positional parameters should be excluded from appearing elsewhere in the synopsis
 	/// @return the formatted groups synopsis elements, starting with a {@code " "} space, or an empty Text if this command has no validating groups
 	/// @since 4.0
-	fn create_detailed_synopsis_groups_text(&self, outparam_group_args: &java::util::Set) -> crate::picocli::command_line::Text {
+	fn create_detailed_synopsis_groups_text(&self, outparam_group_args: &Set) -> Text {
 		let mut group_text: Text = self.ansi().Text::new(0);
 		for group in self.command_spec().arg_groups() {
 			if group.validate() {
@@ -19386,7 +19388,7 @@ impl Help {
 	/// @param clusterBooleanOptions {@code true} if boolean short options should be clustered into a single string
 	/// @return the formatted options, starting with a {@code " "} space, or an empty Text if this command has no named options
 	/// @since 3.9
-	fn create_detailed_synopsis_options_text(&self, done: &java::util::Collection, option_sort: &java::util::Comparator, cluster_boolean_options: bool) -> crate::picocli::command_line::Text {
+	fn create_detailed_synopsis_options_text(&self, done: &Collection, option_sort: &Comparator, cluster_boolean_options: bool) -> Text {
 		return self.create_detailed_synopsis_options_text(done, &self.command_spec.options(), option_sort, cluster_boolean_options);
 	}
 
@@ -19398,7 +19400,7 @@ impl Help {
 	/// @param clusterBooleanOptions {@code true} if boolean short options should be clustered into a single string
 	/// @return the formatted options, starting with a {@code " "} space, or an empty Text if this command has no named options
 	/// @since 4.4
-	fn create_detailed_synopsis_options_text(&self, done: &java::util::Collection, option_list: &java::util::List, option_sort: &java::util::Comparator, cluster_boolean_options: bool) -> crate::picocli::command_line::Text {
+	fn create_detailed_synopsis_options_text(&self, done: &Collection, option_list: &List, option_sort: &Comparator, cluster_boolean_options: bool) -> Text {
 		let mut option_text: Text = self.ansi().Text::new(0);
 		// iterate in declaration order
 		let options: List = ArrayList::new(option_list);
@@ -19444,12 +19446,12 @@ impl Help {
 			}
 		}
 		for option in options {
-			option_text = crate::picocli::command_line::Help::concat_option_text(" ", option_text, self.color_scheme, option, &self.parameter_label_renderer());
+			option_text = Help::concat_option_text(" ", option_text, self.color_scheme, option, &self.parameter_label_renderer());
 		}
 		return option_text;
 	}
 
-	fn concat_option_text(prefix: &java::lang::String, text: &mut crate::picocli::command_line::Text, color_scheme: &crate::picocli::command_line::ColorScheme, option: &crate::picocli::command_line::OptionSpec, parameter_label_renderer: &crate::picocli::command_line::IParamLabelRenderer) -> crate::picocli::command_line::Text {
+	fn concat_option_text(prefix: &String, text: &mut Text, color_scheme: &ColorScheme, option: &OptionSpec, parameter_label_renderer: &IParamLabelRenderer) -> Text {
 		if !option.hidden() {
 			let mut name_string: String = option.shortest_name();
 			if option.negatable {
@@ -19481,7 +19483,7 @@ impl Help {
 	/// Follows the unix convention of showing optional options and parameters in square brackets ({@code [ ]}).
 	/// @return the formatted end of options delimiter, starting with a {@code " "} space, or an empty Text if the end of options delimiter should not be shown
 	/// @since 4.3
-	fn create_detailed_synopsis_end_of_options_text(&self) -> crate::picocli::command_line::Text {
+	fn create_detailed_synopsis_end_of_options_text(&self) -> Text {
 		if !self.command_spec.usageMessage.show_end_of_options_delimiter_in_usage_help() {
 			return self.ansi().Text::new(0);
 		}
@@ -19493,7 +19495,7 @@ impl Help {
 	/// @param done the list of options and positional parameters for which a synopsis was already generated. Positional parameters in this set should be excluded.
 	/// @return the formatted positional parameters, starting with a {@code " "} space, or an empty Text if this command has no positional parameters
 	/// @since 3.9
-	fn create_detailed_synopsis_positionals_text(&mut self, done: &java::util::Collection) -> crate::picocli::command_line::Text {
+	fn create_detailed_synopsis_positionals_text(&mut self, done: &Collection) -> Text {
 		let mut positional_param_text: Text = self.ansi().Text::new(0);
 		// iterate in declaration order
 		let positionals: List = ArrayList::new(&self.command_spec.positional_parameters());
@@ -19503,12 +19505,12 @@ impl Help {
 		}
 		positionals.removeAll(done);
 		for positional_param in positionals {
-			positional_param_text = crate::picocli::command_line::Help::concat_positional_text(" ", positional_param_text, self.color_scheme, positional_param, &self.parameter_label_renderer());
+			positional_param_text = Help::concat_positional_text(" ", positional_param_text, self.color_scheme, positional_param, &self.parameter_label_renderer());
 		}
 		return positional_param_text;
 	}
 
-	fn concat_positional_text(prefix: &java::lang::String, text: &mut crate::picocli::command_line::Text, color_scheme: &crate::picocli::command_line::ColorScheme, positional_param: &crate::picocli::command_line::PositionalParamSpec, parameter_label_renderer: &crate::picocli::command_line::IParamLabelRenderer) -> crate::picocli::command_line::Text {
+	fn concat_positional_text(prefix: &String, text: &mut Text, color_scheme: &ColorScheme, positional_param: &PositionalParamSpec, parameter_label_renderer: &IParamLabelRenderer) -> Text {
 		if !positional_param.hidden() {
 			let label: Text = parameter_label_renderer.render_parameter_label(positional_param, &color_scheme.ansi(), color_scheme.parameterStyles);
 			text = text.concat(prefix).concat(label);
@@ -19520,7 +19522,7 @@ impl Help {
 	/// Follows the unix convention of showing optional elements in square brackets ({@code [ ]}).
 	/// @return this implementation returns " " + {@link UsageMessageSpec#synopsisSubcommandLabel()} if this command has subcommands, an empty Text otherwise.
 	/// @since 3.9
-	fn create_detailed_synopsis_command_text(&self) -> crate::picocli::command_line::Text {
+	fn create_detailed_synopsis_command_text(&self) -> Text {
 		let command_text: Text = self.ansi().Text::new(0);
 		if !self.command_spec.subcommands().isEmpty() {
 			return command_text.concat(" ").concat(&self.command_spec.usage_message().synopsis_subcommand_label());
@@ -19534,7 +19536,7 @@ impl Help {
 	/// @param optionsAndPositionalsAndCommandsDetails formatted string with options, positional parameters and subcommands.
 	/// Follows the unix convention of showing optional options and parameters in square brackets ({@code [ ]}).
 	/// @return the detailed synopsis text, in multiple lines if the length exceeds the usage width
-	fn insert_synopsis_command_name(&self, synopsis_heading_length: i32, options_and_positionals_and_commands_details: &crate::picocli::command_line::Text) -> java::lang::String {
+	fn insert_synopsis_command_name(&self, synopsis_heading_length: i32, options_and_positionals_and_commands_details: &Text) -> String {
 		if synopsis_heading_length < 0 {
 			return Err(IllegalArgumentException::new("synopsisHeadingLength must be a positive number but was " + synopsis_heading_length));
 		}
@@ -19551,7 +19553,7 @@ impl Help {
 		text_table.set_adjust_line_breaks_for_wide_c_j_k_characters(&self.command_spec.usage_message().adjust_line_breaks_for_wide_c_j_k_characters());
 		text_table.indentWrappedLines = indent;
 		// right-adjust the command name by length of synopsis heading
-		let PADDING: Text = OFF.Text::new(&crate::picocli::command_line::Help::string_of('X', synopsis_heading_length), options_and_positionals_and_commands_details.colorScheme);
+		let PADDING: Text = OFF.Text::new(&Help::string_of('X', synopsis_heading_length), options_and_positionals_and_commands_details.colorScheme);
 		text_table.add_row_values(&PADDING.concat(&self.color_scheme.command_text(command_name)).concat(options_and_positionals_and_commands_details));
 		// cut off leading synopsis heading spaces
 		return text_table.to_string().substring(synopsis_heading_length);
@@ -19565,7 +19567,7 @@ impl Help {
 		return lines[lines.length - 1].length();
 	}
 
-	fn exclude_hidden_and_group_options(&self, all: &java::util::List) -> java::util::List {
+	fn exclude_hidden_and_group_options(&self, all: &List) -> List {
 		let result: List = ArrayList::new(all);
 		for group in self.option_section_groups() {
 			result.removeAll(&group.all_options_nested());
@@ -19581,7 +19583,7 @@ impl Help {
 		return result;
 	}
 
-	fn exclude_hidden_and_group_params(&self, all: &java::util::List) -> java::util::List {
+	fn exclude_hidden_and_group_params(&self, all: &List) -> List {
 		let result: List = ArrayList::new(all);
 		for group in self.option_section_groups() {
 			result.removeAll(&group.all_positional_parameters_nested());
@@ -19597,10 +19599,10 @@ impl Help {
 		return result;
 	}
 
-	fn create_order_comparator_if_necessary(options: &java::util::List) -> java::util::Comparator {
+	fn create_order_comparator_if_necessary(options: &List) -> Comparator {
 		for option in options {
 			if option.order() != crate::picocli::command_line::OptionSpec::DEFAULT_ORDER {
-				return crate::picocli::command_line::Help::create_order_comparator();
+				return Help::create_order_comparator();
 			}
 		}
 		unimplemented!();
@@ -19613,8 +19615,8 @@ impl Help {
 	/// then return a comparator for sorting options based on the order attribute.
 	/// Otherwise, return {@code null} to indicate that options should not be sorted.
 	/// @since 4.4
-	pub fn create_default_option_sort(&self) -> java::util::Comparator {
-		return if self.command_spec.usage_message().sort_options() { crate::picocli::command_line::Help::create_short_option_name_comparator() } else { crate::picocli::command_line::Help::create_order_comparator_if_necessary(&self.command_spec.options()) };
+	pub fn create_default_option_sort(&self) -> Comparator {
+		return if self.command_spec.usage_message().sort_options() { Help::create_short_option_name_comparator() } else { Help::create_order_comparator_if_necessary(&self.command_spec.options()) };
 	}
 
 	/// <p>Returns a description of {@linkplain #options() all options} in this command, including any argument groups.
@@ -19625,7 +19627,7 @@ impl Help {
 	/// @return the fully formatted option list, including any argument groups
 	/// @see #optionListExcludingGroups(List)
 	/// @see #optionListGroupSections()
-	pub fn option_list(&mut self) -> java::lang::String {
+	pub fn option_list(&mut self) -> String {
 		return self.option_list(&self.create_default_layout(), &self.create_default_option_sort(), &self.parameter_label_renderer());
 	}
 
@@ -19641,7 +19643,7 @@ impl Help {
 	/// @return the fully formatted portion of the option list for the specified options only (argument groups are not included)
 	/// @see #optionListExcludingGroups(List, Layout, Comparator, IParamLabelRenderer)
 	/// @since 4.4
-	pub fn option_list_excluding_groups(&mut self, options: &java::util::List) -> java::lang::String {
+	pub fn option_list_excluding_groups(&mut self, options: &List) -> String {
 		return self.option_list_excluding_groups(options, &self.create_default_layout(), &self.create_default_option_sort(), &self.parameter_label_renderer());
 	}
 
@@ -19654,7 +19656,7 @@ impl Help {
 	/// @see #optionListExcludingGroups(List, Layout, Comparator, IParamLabelRenderer)
 	/// @see #optionListGroupSections()
 	/// @since 3.0
-	pub fn option_list(&mut self, layout: &crate::picocli::command_line::Layout, option_sort: &java::util::Comparator, value_label_renderer: &crate::picocli::command_line::IParamLabelRenderer) -> java::lang::String {
+	pub fn option_list(&mut self, layout: &Layout, option_sort: &Comparator, value_label_renderer: &IParamLabelRenderer) -> String {
 		let visible_options_not_in_groups: List = self.exclude_hidden_and_group_options(&self.options());
 		return self.option_list_excluding_groups(visible_options_not_in_groups, layout, option_sort, value_label_renderer) + self.option_list_group_sections();
 	}
@@ -19669,7 +19671,7 @@ impl Help {
 	/// @param valueLabelRenderer used for options with a parameter
 	/// @return the fully formatted portion of the option list for the specified options only (argument groups are not included)
 	/// @since 4.4
-	pub fn option_list_excluding_groups(&self, option_list: &java::util::List, layout: &crate::picocli::command_line::Layout, option_sort: &java::util::Comparator, value_label_renderer: &crate::picocli::command_line::IParamLabelRenderer) -> java::lang::String {
+	pub fn option_list_excluding_groups(&self, option_list: &List, layout: &Layout, option_sort: &Comparator, value_label_renderer: &IParamLabelRenderer) -> String {
 		// options are stored in order of declaration
 		let options: List = ArrayList::new(option_list);
 		if option_sort != null {
@@ -19687,12 +19689,12 @@ impl Help {
 	/// @see #optionList()
 	/// @see #optionListExcludingGroups(List)
 	/// @see #optionSectionGroups()
-	pub fn option_list_group_sections(&mut self) -> java::lang::String {
+	pub fn option_list_group_sections(&mut self) -> String {
 		return self.option_list_group_sections(&self.option_section_groups(), &self.create_default_option_sort(), &self.parameter_label_renderer());
 	}
 
 	// @since 4.4
-	fn option_list_group_sections(&mut self, group_list: &java::util::List, option_sort: &java::util::Comparator, param_label_renderer: &crate::picocli::command_line::IParamLabelRenderer) -> java::lang::String {
+	fn option_list_group_sections(&mut self, group_list: &List, option_sort: &Comparator, param_label_renderer: &IParamLabelRenderer) -> String {
 		let done: Set = HashSet::new();
 		let groups: List = ArrayList::new(group_list);
 		Collections::sort(groups, SortByOrder<ArgGroupSpec>::new());
@@ -19720,15 +19722,15 @@ impl Help {
 	/// Returns the list of {@code ArgGroupSpec} instances in this command that have a non-{@code null} heading, most deeply nested argument groups first.
 	/// @see #optionListGroupSections()
 	/// @since 4.4
-	pub fn option_section_groups(&self) -> java::util::List {
+	pub fn option_section_groups(&self) -> List {
 		let result: List = ArrayList::new();
-		crate::picocli::command_line::Help::option_section_groups(&self.command_spec.arg_groups(), result);
+		Help::option_section_groups(&self.command_spec.arg_groups(), result);
 		return result;
 	}
 
-	fn option_section_groups(groups: &java::util::List, result: &java::util::List) {
+	fn option_section_groups(groups: &List, result: &List) {
 		for group in groups {
-			crate::picocli::command_line::Help::option_section_groups(&group.subgroups(), result);
+			Help::option_section_groups(&group.subgroups(), result);
 			if group.heading() != null {
 				result.add(group);
 			}
@@ -19738,7 +19740,7 @@ impl Help {
 	/// Returns the rendered positional parameters section of the usage help message for {@linkplain #positionalParameters() all positional parameters} in this command.
 	/// @return the section of the usage help message that lists the parameters
 	/// @see #parameterList(List)
-	pub fn parameter_list(&mut self) -> java::lang::String {
+	pub fn parameter_list(&mut self) -> String {
 		return self.parameter_list(&self.exclude_hidden_and_group_params(&self.positional_parameters()));
 	}
 
@@ -19748,7 +19750,7 @@ impl Help {
 	/// @return the section of the usage help message that lists the parameters
 	/// @see #parameterList(List, Layout, IParamLabelRenderer)
 	/// @since 4.4
-	pub fn parameter_list(&mut self, positional_params: &java::util::List) -> java::lang::String {
+	pub fn parameter_list(&mut self, positional_params: &List) -> String {
 		return self.parameter_list(positional_params, &self.create_default_layout(), &self.parameter_label_renderer());
 	}
 
@@ -19756,7 +19758,7 @@ impl Help {
 	/// @param layout the layout to use
 	/// @param paramLabelRenderer for rendering parameter names
 	/// @return the section of the usage help message that lists the parameters
-	pub fn parameter_list(&self, layout: &crate::picocli::command_line::Layout, param_label_renderer: &crate::picocli::command_line::IParamLabelRenderer) -> java::lang::String {
+	pub fn parameter_list(&self, layout: &Layout, param_label_renderer: &IParamLabelRenderer) -> String {
 		return self.parameter_list(&self.exclude_hidden_and_group_params(&self.positional_parameters()), layout, param_label_renderer);
 	}
 
@@ -19767,7 +19769,7 @@ impl Help {
 	/// @param paramLabelRenderer for rendering parameter names
 	/// @return the section of the usage help message that lists the parameters
 	/// @since 4.4
-	pub fn parameter_list(&self, positional_params: &java::util::List, layout: &crate::picocli::command_line::Layout, param_label_renderer: &crate::picocli::command_line::IParamLabelRenderer) -> java::lang::String {
+	pub fn parameter_list(&self, positional_params: &List, layout: &Layout, param_label_renderer: &IParamLabelRenderer) -> String {
 		layout.add_all_positional_parameters(positional_params, param_label_renderer);
 		return layout.to_string();
 	}
@@ -19781,7 +19783,7 @@ impl Help {
 	/// Returns the section of the usage help message that lists the @-file and its description.
 	/// @return the section of the usage help message that lists the @-file and its description
 	/// @since 4.2
-	pub fn at_file_parameter_list(&mut self) -> java::lang::String {
+	pub fn at_file_parameter_list(&mut self) -> String {
 		if self.has_at_file_parameter() {
 			self.AT_FILE_POSITIONAL_PARAM.messages(&self.command_spec.usage_message().messages());
 			let layout: Layout = self.create_default_layout();
@@ -19794,7 +19796,7 @@ impl Help {
 	/// Returns the section of the usage help message that lists the {@code --} End of Options delimiter and its description.
 	/// @return the section of the usage help message that lists the {@code --} End of Options delimiter and its description.
 	/// @since 4.3
-	pub fn end_of_options_list(&mut self) -> java::lang::String {
+	pub fn end_of_options_list(&mut self) -> String {
 		if !self.command_spec.usageMessage.show_end_of_options_delimiter_in_usage_help() {
 			return "";
 		}
@@ -19818,12 +19820,12 @@ impl Help {
 
 	}
 
-	fn heading(ansi: &crate::picocli::command_line::Ansi, usage_width: i32, adjust_c_j_k: bool, values: &java::lang::String, params: &[java::lang::Object]) -> java::lang::String {
-		let sb: StringBuilder = crate::picocli::command_line::Help::join(ansi, usage_width, adjust_c_j_k, &[values], StringBuilder::new(), params);
-		return crate::picocli::command_line::Help::trim_line_separator(&sb.toString()) + String::new(&crate::picocli::command_line::Help::spaces(&crate::picocli::command_line::Help::count_trailing_spaces(values)));
+	fn heading(ansi: &Ansi, usage_width: i32, adjust_c_j_k: bool, values: &String, params: &[Object]) -> String {
+		let sb: StringBuilder = Help::join(ansi, usage_width, adjust_c_j_k, &[values], StringBuilder::new(), params);
+		return Help::trim_line_separator(&sb.toString()) + String::new(&Help::spaces(&Help::count_trailing_spaces(values)));
 	}
 
-	fn trim_line_separator(result: &java::lang::String) -> java::lang::String {
+	fn trim_line_separator(result: &String) -> String {
 		return if result.endsWith(&System::getProperty("line.separator")) { result.substring(0, result.length() - System::getProperty("line.separator").length()) } else { result };
 	}
 
@@ -19833,7 +19835,7 @@ impl Help {
 		return result;
 	}
 
-	fn count_trailing_spaces(str: &java::lang::String) -> i32 {
+	fn count_trailing_spaces(str: &String) -> i32 {
 		if str == null {
 			return 0;
 		}
@@ -19849,8 +19851,8 @@ impl Help {
 	}
 
 	/// @deprecated Use {@link #join(Ansi, int, boolean, String[], StringBuilder, Object...)}  instead
-	pub fn join(ansi: &crate::picocli::command_line::Ansi, usage_help_width: i32, values: &[java::lang::String], sb: &java::lang::StringBuilder, params: &[java::lang::Object]) -> java::lang::StringBuilder {
-		return crate::picocli::command_line::Help::join(ansi, usage_help_width, crate::picocli::command_line::DEFAULT_ADJUST_CJK, values, sb, params);
+	pub fn join(ansi: &Ansi, usage_help_width: i32, values: &[String], sb: &StringBuilder, params: &[Object]) -> StringBuilder {
+		return Help::join(ansi, usage_help_width, crate::picocli::command_line::DEFAULT_ADJUST_CJK, values, sb, params);
 	}
 
 	/// Formats each of the specified values and appends it to the specified StringBuilder.
@@ -19862,13 +19864,13 @@ impl Help {
 	/// @param params the parameters to pass to the format method when formatting each value
 	/// @return the specified StringBuilder
 	/// @since 4.0
-	pub fn join(ansi: &crate::picocli::command_line::Ansi, usage_help_width: i32, adjust_c_j_k: bool, values: &[java::lang::String], sb: &java::lang::StringBuilder, params: &[java::lang::Object]) -> java::lang::StringBuilder {
+	pub fn join(ansi: &Ansi, usage_help_width: i32, adjust_c_j_k: bool, values: &[String], sb: &StringBuilder, params: &[Object]) -> StringBuilder {
 		if values != null {
 			let table: TextTable = TextTable::for_column_widths(ansi, usage_help_width);
 			table.set_adjust_line_breaks_for_wide_c_j_k_characters(adjust_c_j_k);
 			table.indentWrappedLines = 0;
 			for summary_line in values {
-				table.add_row_values(&crate::picocli::command_line::CommandLine::format(summary_line, params));
+				table.add_row_values(&CommandLine::format(summary_line, params));
 			}
 			table.to_string(sb);
 		}
@@ -19888,8 +19890,8 @@ impl Help {
 	/// by setting the Help instance's {@link Help#customSynopsis} field.
 	/// @param params Arguments referenced by the format specifiers in the synopsis strings
 	/// @return the custom synopsis lines combined into a single String (which may be empty)
-	pub fn custom_synopsis(&self, params: &[java::lang::Object]) -> java::lang::String {
-		return crate::picocli::command_line::Help::join(&self.ansi(), &self.width(), &self.adjust_c_j_k(), &self.command_spec.usage_message().custom_synopsis(), StringBuilder::new(), params).toString();
+	pub fn custom_synopsis(&self, params: &[Object]) -> String {
+		return Help::join(&self.ansi(), &self.width(), &self.adjust_c_j_k(), &self.command_spec.usage_message().custom_synopsis(), StringBuilder::new(), params).toString();
 	}
 
 	/// Returns command description text as a string. Description text can be zero or more lines, and can be specified
@@ -19897,8 +19899,8 @@ impl Help {
 	/// setting the Help instance's {@link Help#description} field.
 	/// @param params Arguments referenced by the format specifiers in the description strings
 	/// @return the description lines combined into a single String (which may be empty)
-	pub fn description(&self, params: &[java::lang::Object]) -> java::lang::String {
-		return crate::picocli::command_line::Help::join(&self.ansi(), &self.width(), &self.adjust_c_j_k(), &self.command_spec.usage_message().description(), StringBuilder::new(), params).toString();
+	pub fn description(&self, params: &[Object]) -> String {
+		return Help::join(&self.ansi(), &self.width(), &self.adjust_c_j_k(), &self.command_spec.usage_message().description(), StringBuilder::new(), params).toString();
 	}
 
 	/// Returns the command header text as a string. Header text can be zero or more lines, and can be specified
@@ -19906,8 +19908,8 @@ impl Help {
 	/// setting the Help instance's {@link Help#header} field.
 	/// @param params Arguments referenced by the format specifiers in the header strings
 	/// @return the header lines combined into a single String (which may be empty)
-	pub fn header(&self, params: &[java::lang::Object]) -> java::lang::String {
-		return crate::picocli::command_line::Help::join(&self.ansi(), &self.width(), &self.adjust_c_j_k(), &self.command_spec.usage_message().header(), StringBuilder::new(), params).toString();
+	pub fn header(&self, params: &[Object]) -> String {
+		return Help::join(&self.ansi(), &self.width(), &self.adjust_c_j_k(), &self.command_spec.usage_message().header(), StringBuilder::new(), params).toString();
 	}
 
 	/// Returns command footer text as a string. Footer text can be zero or more lines, and can be specified
@@ -19915,21 +19917,21 @@ impl Help {
 	/// setting the Help instance's {@link Help#footer} field.
 	/// @param params Arguments referenced by the format specifiers in the footer strings
 	/// @return the footer lines combined into a single String (which may be empty)
-	pub fn footer(&self, params: &[java::lang::Object]) -> java::lang::String {
-		return crate::picocli::command_line::Help::join(&self.ansi(), &self.width(), &self.adjust_c_j_k(), &self.command_spec.usage_message().footer(), StringBuilder::new(), params).toString();
+	pub fn footer(&self, params: &[Object]) -> String {
+		return Help::join(&self.ansi(), &self.width(), &self.adjust_c_j_k(), &self.command_spec.usage_message().footer(), StringBuilder::new(), params).toString();
 	}
 
 	/// Returns the text displayed before the header text; the result of {@code String.format(headerHeading, params)}.
 	/// @param params the parameters to use to format the header heading
 	/// @return the formatted header heading
-	pub fn header_heading(&self, params: &[java::lang::Object]) -> java::lang::String {
+	pub fn header_heading(&self, params: &[Object]) -> String {
 		return self.create_heading(&self.command_spec.usage_message().header_heading(), params);
 	}
 
 	/// Returns the text displayed before the synopsis text; the result of {@code String.format(synopsisHeading, params)}.
 	/// @param params the parameters to use to format the synopsis heading
 	/// @return the formatted synopsis heading
-	pub fn synopsis_heading(&self, params: &[java::lang::Object]) -> java::lang::String {
+	pub fn synopsis_heading(&self, params: &[Object]) -> String {
 		return self.create_heading(&self.command_spec.usage_message().synopsis_heading(), params);
 	}
 
@@ -19937,15 +19939,15 @@ impl Help {
 	/// otherwise the result of {@code String.format(descriptionHeading, params)}.
 	/// @param params the parameters to use to format the description heading
 	/// @return the formatted description heading
-	pub fn description_heading(&self, params: &[java::lang::Object]) -> java::lang::String {
-		return if crate::picocli::command_line::CommandLine::empty(&self.command_spec.usage_message().description_heading()) { "" } else { self.create_heading(&self.command_spec.usage_message().description_heading(), params) };
+	pub fn description_heading(&self, params: &[Object]) -> String {
+		return if CommandLine::empty(&self.command_spec.usage_message().description_heading()) { "" } else { self.create_heading(&self.command_spec.usage_message().description_heading(), params) };
 	}
 
 	/// Returns the text displayed before the positional parameter list; an empty string if there are no positional
 	/// parameters, otherwise the result of {@code String.format(parameterListHeading, params)}.
 	/// @param params the parameters to use to format the parameter list heading
 	/// @return the formatted parameter list heading
-	pub fn parameter_list_heading(&self, params: &[java::lang::Object]) -> java::lang::String {
+	pub fn parameter_list_heading(&self, params: &[Object]) -> String {
 		if self.has_at_file_parameter() || !self.command_spec.positional_parameters().isEmpty() {
 			return self.create_heading(&self.command_spec.usage_message().parameter_list_heading(), params);
 		}
@@ -19956,7 +19958,7 @@ impl Help {
 	/// otherwise the result of {@code String.format(optionListHeading, params)}.
 	/// @param params the parameters to use to format the option list heading
 	/// @return the formatted option list heading
-	pub fn option_list_heading(&self, params: &[java::lang::Object]) -> java::lang::String {
+	pub fn option_list_heading(&self, params: &[Object]) -> String {
 		let mut has_visible_option: bool = false;
 		for option in self.command_spec.options() {
 			has_visible_option |= !option.hidden();
@@ -19971,14 +19973,14 @@ impl Help {
 	/// otherwise the result of {@code String.format(commandListHeading, params)}.
 	/// @param params the parameters to use to format the command list heading
 	/// @return the formatted command list heading
-	pub fn command_list_heading(&self, params: &[java::lang::Object]) -> java::lang::String {
+	pub fn command_list_heading(&self, params: &[Object]) -> String {
 		return if self.visible_commands.isEmpty() { "" } else { self.create_heading(&self.command_spec.usage_message().command_list_heading(), params) };
 	}
 
 	/// Returns the text displayed before the footer text; the result of {@code String.format(footerHeading, params)}.
 	/// @param params the parameters to use to format the footer heading
 	/// @return the formatted footer heading
-	pub fn footer_heading(&self, params: &[java::lang::Object]) -> java::lang::String {
+	pub fn footer_heading(&self, params: &[Object]) -> String {
 		return self.create_heading(&self.command_spec.usage_message().footer_heading(), params);
 	}
 
@@ -19986,14 +19988,14 @@ impl Help {
 	/// @param params the parameters to use to format the exit code heading
 	/// @return the formatted heading of the exit code section of the usage help message
 	/// @since 4.0
-	pub fn exit_code_list_heading(&self, params: &[java::lang::Object]) -> java::lang::String {
+	pub fn exit_code_list_heading(&self, params: &[Object]) -> String {
 		return self.create_heading(&self.command_spec.usage_message().exit_code_list_heading(), params);
 	}
 
 	/// Returns a 2-column list with exit codes and their description. Descriptions containing {@code "%n"} line separators are broken up into multiple lines.
 	/// @return a usage help section describing the exit codes
 	/// @since 4.0
-	pub fn exit_code_list(&self) -> java::lang::String {
+	pub fn exit_code_list(&self) -> String {
 		return self.create_text_table(&self.command_spec.usage_message().exit_code_list()).to_string();
 	}
 
@@ -20006,8 +20008,8 @@ impl Help {
 	/// @param params optional parameters to use when formatting the specified text string
 	/// @return a help section heading String
 	/// @since 4.1
-	pub fn create_heading(&self, text: &java::lang::String, params: &[java::lang::Object]) -> java::lang::String {
-		return crate::picocli::command_line::Help::heading(&self.ansi(), &self.width(), &self.adjust_c_j_k(), text, params);
+	pub fn create_heading(&self, text: &String, params: &[Object]) -> String {
+		return Help::heading(&self.ansi(), &self.width(), &self.adjust_c_j_k(), text, params);
 	}
 
 	/// Returns a 2-column {@code TextTable} containing data from the specified map:
@@ -20022,17 +20024,17 @@ impl Help {
 	/// @param map the map to convert to a {@code TextTable}
 	/// @return a 2-column {@code TextTable} containing data from the specified map
 	/// @since 4.1
-	pub fn create_text_table(&self, map: &java::util::Map) -> crate::picocli::command_line::TextTable {
+	pub fn create_text_table(&self, map: &Map) -> TextTable {
 		if map == null || map.isEmpty() {
 			return TextTable::for_column_widths(self.color_scheme, 10, self.width() - 10);
 		}
 		let spacing: i32 = 3;
 		let indent: i32 = 2;
-		let key_length: i32 = Math::min(self.width() - spacing - 1, &crate::picocli::command_line::Help::max_length(&map.keySet()));
+		let key_length: i32 = Math::min(self.width() - spacing - 1, &Help::max_length(&map.keySet()));
 		let text_table: TextTable = TextTable::for_columns(&self.ansi(), Column::new(key_length + spacing, indent, crate::picocli::command_line::Overflow::Span), Column::new(self.width() - (key_length + spacing), indent, crate::picocli::command_line::Overflow::Wrap));
 		text_table.set_adjust_line_breaks_for_wide_c_j_k_characters(&self.adjust_c_j_k());
 		for entry in map.entrySet() {
-			text_table.add_row_values(&crate::picocli::command_line::CommandLine::format(&String::valueOf(&entry.getKey())), &crate::picocli::command_line::CommandLine::format(&String::valueOf(&entry.getValue())));
+			text_table.add_row_values(&CommandLine::format(&String::valueOf(&entry.getKey())), &CommandLine::format(&String::valueOf(&entry.getValue())));
 		}
 		return text_table;
 	}
@@ -20040,7 +20042,7 @@ impl Help {
 	/// Returns a 2-column list with the command names and first line of their header or (if absent) description of the commands returned by {@link #subcommands()}.
 	/// @return a usage help section describing the added commands
 	/// @see #commandList(Map)
-	pub fn command_list(&self) -> java::lang::String {
+	pub fn command_list(&self) -> String {
 		return self.command_list(&self.subcommands());
 	}
 
@@ -20049,19 +20051,19 @@ impl Help {
 	/// @see #subcommands()
 	/// @see #allSubcommands()
 	/// @since 4.4
-	pub fn command_list(&self, subcommands: &java::util::Map) -> java::lang::String {
+	pub fn command_list(&self, subcommands: &Map) -> String {
 		if subcommands.isEmpty() {
 			return "";
 		}
 		let max_command_length: i32 = self.width() / 2;
-		let command_length: i32 = Math::min(&crate::picocli::command_line::Help::max_length(&subcommands.keySet()), max_command_length);
+		let command_length: i32 = Math::min(&Help::max_length(&subcommands.keySet()), max_command_length);
 		let text_table: TextTable = TextTable::for_columns(&self.color_scheme().ansi(), Column::new(command_length + 2, 2, crate::picocli::command_line::Overflow::Span), Column::new(self.width() - (command_length + 2), 2, crate::picocli::command_line::Overflow::Wrap));
 		text_table.set_adjust_line_breaks_for_wide_c_j_k_characters(&self.adjust_c_j_k());
 		for entry in subcommands.entrySet() {
 			let help: Help = entry.getValue();
 			let usage: UsageMessageSpec = help.command_spec().usage_message();
-			let header: String = if !crate::picocli::command_line::CommandLine::empty(&usage.header()) { usage.header()[0] } else { (if !crate::picocli::command_line::CommandLine::empty(&usage.description()) { usage.description()[0] } else { "" }) };
-			let lines: [Text; _] = self.color_scheme().text(&crate::picocli::command_line::CommandLine::format(header)).split_lines();
+			let header: String = if !CommandLine::empty(&usage.header()) { usage.header()[0] } else { (if !CommandLine::empty(&usage.description()) { usage.description()[0] } else { "" }) };
+			let lines: [Text; _] = self.color_scheme().text(&CommandLine::format(header)).split_lines();
 			for i in 0..lines.length {
 				text_table.add_row_values(if i == 0 { help.command_names_text(", ") } else { crate::picocli::command_line::EMPTY_TEXT }, lines[i])?;
 			}
@@ -20069,7 +20071,7 @@ impl Help {
 		return text_table.to_string();
 	}
 
-	fn max_length(any: &java::util::Collection) -> i32 {
+	fn max_length(any: &Collection) -> i32 {
 		let mut result: i32 = 0;
 		for value in any {
 			result = Math::max(result, &String::valueOf(value).length());
@@ -20080,7 +20082,7 @@ impl Help {
 	/// Returns a {@code Text} object containing the command name and all aliases, separated with the specified separator.
 	/// Command names will use the {@link ColorScheme#commandText(String) command style} for the color scheme of this Help.
 	/// @since 3.9
-	pub fn command_names_text(&self, separator: &java::lang::String) -> crate::picocli::command_line::Text {
+	pub fn command_names_text(&self, separator: &String) -> Text {
 		let mut result: Text = self.color_scheme().command_text(&self.aliases().get(0));
 		for i in 1..self.aliases().size() {
 			result = result.concat(separator).concat(&self.color_scheme().command_text(&self.aliases().get(i)));
@@ -20088,7 +20090,7 @@ impl Help {
 		return result;
 	}
 
-	fn join(names: &[java::lang::String], offset: i32, length: i32, separator: &java::lang::String) -> java::lang::String {
+	fn join(names: &[String], offset: i32, length: i32, separator: &String) -> String {
 		if names == null {
 			return "";
 		}
@@ -20099,7 +20101,7 @@ impl Help {
 		return result.toString();
 	}
 
-	fn string_of(chr: u16, length: i32) -> java::lang::String {
+	fn string_of(chr: u16, length: i32) -> String {
 		let buff: [Option<char>; length] = [None; length];
 		Arrays::fill(buff, chr);
 		return String::new(buff);
@@ -20107,7 +20109,7 @@ impl Help {
 
 	/// Returns a {@code Layout} instance configured with the user preferences captured in this Help instance.
 	/// @return a Layout
-	pub fn create_default_layout(&mut self) -> crate::picocli::command_line::Layout {
+	pub fn create_default_layout(&mut self) -> Layout {
 		return self.create_default_layout(&self.options(), &self.positional_parameters(), &self.color_scheme());
 	}
 
@@ -20117,11 +20119,11 @@ impl Help {
 	/// @param aColorScheme used in the layout to create {@linkplain Text} values
 	/// @return a Layout with the default columns
 	/// @since 4.4
-	pub fn create_default_layout(&mut self, options: &java::util::List, positionals: &java::util::List, a_color_scheme: &crate::picocli::command_line::ColorScheme) -> crate::picocli::command_line::Layout {
+	pub fn create_default_layout(&mut self, options: &List, positionals: &List, a_color_scheme: &ColorScheme) -> Layout {
 		return self.create_layout(&self.calc_long_option_column_width(options, positionals, a_color_scheme), a_color_scheme);
 	}
 
-	fn create_layout(&self, long_options_column_width: i32, a_color_scheme: &crate::picocli::command_line::ColorScheme) -> crate::picocli::command_line::Layout {
+	fn create_layout(&self, long_options_column_width: i32, a_color_scheme: &ColorScheme) -> Layout {
 		let tt: TextTable = TextTable::for_default_columns(a_color_scheme, long_options_column_width, &self.width());
 		tt.set_adjust_line_breaks_for_wide_c_j_k_characters(&self.command_spec.usage_message().adjust_line_breaks_for_wide_c_j_k_characters());
 		return Layout::new(a_color_scheme, tt, &self.create_default_option_renderer(), &self.create_default_parameter_renderer());
@@ -20133,7 +20135,7 @@ impl Help {
 	/// @param aColorScheme the colorscheme used in the layout to create {@linkplain Text} values
 	/// @return the width of the long options column in the layout
 	/// @since 4.6
-	pub fn calc_long_option_column_width(&mut self, options: &java::util::List, positionals: &java::util::List, a_color_scheme: &crate::picocli::command_line::ColorScheme) -> i32 {
+	pub fn calc_long_option_column_width(&mut self, options: &List, positionals: &List, a_color_scheme: &ColorScheme) -> i32 {
 		let mut max: i32 = 0;
 		let option_renderer: IOptionRenderer = self.create_default_option_renderer();
 		let cjk: bool = self.command_spec.usage_message().adjust_line_breaks_for_wide_c_j_k_characters();
@@ -20183,14 +20185,14 @@ impl Help {
 	/// OptionSpec#description()} array, and these rows look like {@code {"", "", "", "", option.description()[i]}}.</p>
 	/// <p>If configured, this option renderer adds an additional row to display the default field value.</p>
 	/// @return a new default OptionRenderer
-	pub fn create_default_option_renderer(&self) -> crate::picocli::command_line::IOptionRenderer {
+	pub fn create_default_option_renderer(&self) -> IOptionRenderer {
 		return DefaultOptionRenderer::new(&self.command_spec.usageMessage.show_default_values(), "" + self.command_spec.usage_message().required_option_marker());
 	}
 
 	/// Returns a new minimal OptionRenderer which converts {@link OptionSpec Options} to a single row with two columns
 	/// of text: an option name and a description. If multiple names or descriptions exist, the first value is used.
 	/// @return a new minimal OptionRenderer
-	pub fn create_minimal_option_renderer() -> crate::picocli::command_line::IOptionRenderer {
+	pub fn create_minimal_option_renderer() -> IOptionRenderer {
 		return MinimalOptionRenderer::new();
 	}
 
@@ -20206,20 +20208,20 @@ impl Help {
 	/// PositionalParamSpec#description()} array, and these rows look like {@code {"", "", "", param.description()[i]}}.</p>
 	/// <p>If configured, this parameter renderer adds an additional row to display the default field value.</p>
 	/// @return a new default ParameterRenderer
-	pub fn create_default_parameter_renderer(&self) -> crate::picocli::command_line::IParameterRenderer {
+	pub fn create_default_parameter_renderer(&self) -> IParameterRenderer {
 		return DefaultParameterRenderer::new(&self.command_spec.usageMessage.show_default_values(), "" + self.command_spec.usage_message().required_option_marker());
 	}
 
 	/// Returns a new minimal ParameterRenderer which converts {@linkplain PositionalParamSpec positional parameters}
 	/// to a single row with two columns of text: an option name and a description. If multiple descriptions exist, the first value is used.
 	/// @return a new minimal ParameterRenderer
-	pub fn create_minimal_parameter_renderer() -> crate::picocli::command_line::IParameterRenderer {
+	pub fn create_minimal_parameter_renderer() -> IParameterRenderer {
 		return MinimalParameterRenderer::new();
 	}
 
 	/// Returns a value renderer that returns the {@code paramLabel} if defined or the field name otherwise.
 	/// @return a new minimal ParamLabelRenderer
-	pub fn create_minimal_param_label_renderer() -> crate::picocli::command_line::IParamLabelRenderer {
+	pub fn create_minimal_param_label_renderer() -> IParamLabelRenderer {
 		return Anon_3::new();
 	}
 
@@ -20228,50 +20230,50 @@ impl Help {
 	/// surrounds optional parameters with {@code '['} and {@code ']'}
 	/// characters and uses ellipses ("...") to indicate that any number of a parameter are allowed.
 	/// @return a new default ParamLabelRenderer
-	pub fn create_default_param_label_renderer(&self) -> crate::picocli::command_line::IParamLabelRenderer {
+	pub fn create_default_param_label_renderer(&self) -> IParamLabelRenderer {
 		return DefaultParamLabelRenderer::new(self.command_spec);
 	}
 
 	/// Sorts {@link OptionSpec OptionSpecs} by their option name in case-insensitive alphabetic order. If an
 	/// option has multiple names, the shortest name is used for the sorting. Help options follow non-help options.
 	/// @return a comparator that sorts OptionSpecs by their option name in case-insensitive alphabetic order
-	pub fn create_short_option_name_comparator() -> java::util::Comparator {
+	pub fn create_short_option_name_comparator() -> Comparator {
 		return SortByShortestOptionNameAlphabetically::new();
 	}
 
 	/// Sorts {@link OptionSpec OptionSpecs} by their option {@linkplain Range#max max arity} first, by
 	/// {@linkplain Range#min min arity} next, and by {@linkplain #createShortOptionNameComparator() option name} last.
 	/// @return a comparator that sorts OptionSpecs by arity first, then their option name
-	pub fn create_short_option_arity_and_name_comparator() -> java::util::Comparator {
+	pub fn create_short_option_arity_and_name_comparator() -> Comparator {
 		return SortByOptionArityAndNameAlphabetically::new();
 	}
 
 	/// Sorts short strings before longer strings.
 	/// @return a comparators that sorts short strings before longer strings
-	pub fn shortest_first() -> java::util::Comparator {
+	pub fn shortest_first() -> Comparator {
 		return ShortestFirst::new();
 	}
 
 	/// Sorts {@link OptionSpec options} by their option {@linkplain IOrdered#order() order}, lowest first, highest last.
 	/// @return a comparator that sorts OptionSpecs by their order
 	/// @since 3.9
-	fn create_order_comparator() -> java::util::Comparator {
+	fn create_order_comparator() -> Comparator {
 		return SortByOrder<OptionSpec>::new();
 	}
 
 	/// Returns whether ANSI escape codes are enabled or not.
 	/// @return whether ANSI escape codes are enabled or not
-	pub fn ansi(&self) -> crate::picocli::command_line::Ansi {
+	pub fn ansi(&self) -> Ansi {
 		return self.color_scheme.ansi;
 	}
 
-	fn add_trailing_default_line(result: &java::util::List, arg: &crate::picocli::command_line::ArgSpec, scheme: &crate::picocli::command_line::ColorScheme) {
+	fn add_trailing_default_line(result: &List, arg: &ArgSpec, scheme: &ColorScheme) {
 		let EMPTY: Text = crate::picocli::command_line::EMPTY_TEXT;
 		result.add(&[EMPTY, EMPTY, EMPTY, EMPTY, scheme.ansi().Text::new("  Default: " + arg.default_value_string(true), scheme)]);
 	}
 
-	fn create_description_first_lines(scheme: &crate::picocli::command_line::ColorScheme, arg: &crate::picocli::command_line::ArgSpec, description: &[java::lang::String], show_default: &mut [bool]) -> &[crate::picocli::command_line::Text] {
-		let mut result: [Text; _] = scheme.ansi().Text::new(&crate::picocli::command_line::CommandLine::str(description, 0), scheme).split_lines();
+	fn create_description_first_lines(scheme: &ColorScheme, arg: &ArgSpec, description: &[String], show_default: &mut [bool]) -> &[Text] {
+		let mut result: [Text; _] = scheme.ansi().Text::new(&CommandLine::str(description, 0), scheme).split_lines();
 		if result.length == 0 || (result.length == 1 && result[0].plain.length() == 0) {
 			if show_default[0] {
 				result = [scheme.ansi().Text::new("  Default: " + arg.default_value_string(true), scheme)];
@@ -20288,7 +20290,7 @@ impl Help {
 	/// options and parameters use a yellow foreground, and option parameters use italic.
 	/// @param ansi whether the usage help message should contain ANSI escape codes or not
 	/// @return a new default color scheme
-	pub fn default_color_scheme(ansi: &crate::picocli::command_line::Ansi) -> crate::picocli::command_line::ColorScheme {
+	pub fn default_color_scheme(ansi: &Ansi) -> ColorScheme {
 		return Builder::new(ansi).commands(crate::picocli::command_line::Style::Bold).options(crate::picocli::command_line::Style::FgYellow).parameters(crate::picocli::command_line::Style::FgYellow).option_params(crate::picocli::command_line::Style::Italic).errors(crate::picocli::command_line::Style::FgRed, crate::picocli::command_line::Style::Bold).stack_traces(crate::picocli::command_line::Style::Italic).build();
 	}
 }
@@ -20296,11 +20298,11 @@ impl Help {
 struct Anon_3;
 
 impl Anon_3 {
-	pub fn render_parameter_label(&self, arg_spec: &crate::picocli::command_line::ArgSpec, ansi: &crate::picocli::command_line::Ansi, styles: &java::util::List) -> crate::picocli::command_line::Text {
+	pub fn render_parameter_label(&self, arg_spec: &ArgSpec, ansi: &Ansi, styles: &List) -> Text {
 		return if arg_spec.command() != null && arg_spec.command().command_line() != null { arg_spec.command().command_line().get_color_scheme().apply(&arg_spec.param_label(), styles) } else { ansi.apply(&arg_spec.param_label(), styles) };
 	}
 
-	pub fn separator(&self) -> java::lang::String {
+	pub fn separator(&self) -> String {
 		return "";
 	}
 }
@@ -20323,7 +20325,7 @@ pub trait IOptionRenderer {
 	/// @param scheme color scheme for applying ansi color styles to options and option parameters
 	/// @return a 2-dimensional array of text values: one or more rows, each containing one or more columns
 	/// @since 3.0
-	fn render(&self, option: &crate::picocli::command_line::OptionSpec, parameter_label_renderer: &crate::picocli::command_line::IParamLabelRenderer, scheme: &crate::picocli::command_line::ColorScheme) -> &[&[crate::picocli::command_line::Text]];
+	fn render(&self, option: &OptionSpec, parameter_label_renderer: &IParamLabelRenderer, scheme: &ColorScheme) -> &[&[Text]];
 }
 
 /// The DefaultOptionRenderer converts {@link OptionSpec Options} to five columns of text to match the default
@@ -20338,13 +20340,13 @@ pub trait IOptionRenderer {
 /// <p>Following this, there will be one row for each of the remaining elements of the {@link
 /// OptionSpec#description()} array, and these rows look like {@code {"", "", "", option.description()[i]}}.</p>
 struct DefaultOptionRenderer {
-	required_marker: java::lang::String,
+	required_marker: String,
 	show_default_values: bool,
-	sep: java::lang::String,
+	sep: String,
 }
 
 impl DefaultOptionRenderer {
-	pub fn new(show_default_values: bool, required_marker: &java::lang::String) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::DefaultOptionRenderer {
+	pub fn new(show_default_values: bool, required_marker: &String) /* thrown(java.lang.NullPointerException) */ -> DefaultOptionRenderer {
 		let mut self_ = DefaultOptionRenderer {
 			required_marker: null,
 			show_default_values: false,
@@ -20356,7 +20358,7 @@ impl DefaultOptionRenderer {
 		self_
 	}
 
-	pub fn render(&mut self, option: &crate::picocli::command_line::OptionSpec, param_label_renderer: &crate::picocli::command_line::IParamLabelRenderer, scheme: &crate::picocli::command_line::ColorScheme) -> &[&[crate::picocli::command_line::Text]] {
+	pub fn render(&mut self, option: &OptionSpec, param_label_renderer: &IParamLabelRenderer, scheme: &ColorScheme) -> &[&[Text]] {
 		let names: [String; _] = ShortestFirst::sort(&option.names());
 		let short_option_count: i32 = if names[0].length() == 2 { 1 } else { 0 };
 		let mut short_option: String = if short_option_count > 0 { names[0] } else { "" };
@@ -20370,13 +20372,13 @@ impl DefaultOptionRenderer {
 				names[i] = transformer.make_synopsis(names[i], option.commandSpec);
 			}
 		}
-		let long_option: String = crate::picocli::command_line::Help::join(names, short_option_count, names.length - short_option_count, ", ");
+		let long_option: String = Help::join(names, short_option_count, names.length - short_option_count, ", ");
 		let long_option_text: Text = self.create_long_option_text(option, param_label_renderer, scheme, long_option);
 		let required_option: String = if !option.originally_required() && option.required() { self.required_marker } else { "" };
 		return self.render_description_lines(option, scheme, required_option, short_option, long_option_text);
 	}
 
-	fn create_long_option_text(&mut self, option: &crate::picocli::command_line::OptionSpec, renderer: &crate::picocli::command_line::IParamLabelRenderer, scheme: &crate::picocli::command_line::ColorScheme, long_option: &java::lang::String) -> crate::picocli::command_line::Text {
+	fn create_long_option_text(&mut self, option: &OptionSpec, renderer: &IParamLabelRenderer, scheme: &ColorScheme, long_option: &String) -> Text {
 		let mut param_label_text: Text = renderer.render_parameter_label(option, &scheme.ansi(), scheme.optionParamStyles);
 		// if no long option, fill in the space between the short option name and the param label value
 		if param_label_text.length > 0 && long_option.length() == 0 {
@@ -20391,12 +20393,12 @@ impl DefaultOptionRenderer {
 		return long_option_text;
 	}
 
-	fn render_description_lines(&self, option: &crate::picocli::command_line::OptionSpec, scheme: &crate::picocli::command_line::ColorScheme, required_option: &java::lang::String, short_option: &java::lang::String, long_option_text: &crate::picocli::command_line::Text) -> &[&[crate::picocli::command_line::Text]] {
+	fn render_description_lines(&self, option: &OptionSpec, scheme: &ColorScheme, required_option: &String, short_option: &String, long_option_text: &Text) -> &[&[Text]] {
 		let EMPTY: Text = crate::picocli::command_line::EMPTY_TEXT;
 		let show_default: [bool; _] = [option.internal_show_default_value(self.show_default_values)?];
 		let result: List = ArrayList::new();
 		let description: [String; _] = option.description();
-		let description_first_lines: [Text; _] = crate::picocli::command_line::Help::create_description_first_lines(scheme, option, description, show_default);
+		let description_first_lines: [Text; _] = Help::create_description_first_lines(scheme, option, description, show_default);
 		result.add(&[scheme.option_text(required_option), scheme.option_text(short_option), scheme.ansi().Text::new(self.sep, scheme), long_option_text, description_first_lines[0]]);
 		for i in 1..description_first_lines.length {
 			result.add(&[EMPTY, EMPTY, EMPTY, EMPTY, description_first_lines[i]]);
@@ -20408,20 +20410,20 @@ impl DefaultOptionRenderer {
 			}
 		}
 		if show_default[0] {
-			crate::picocli::command_line::Help::add_trailing_default_line(result, option, scheme);
+			Help::add_trailing_default_line(result, option, scheme);
 		}
 		return result.toArray(&[[None; _]; result.size()]);
 	}
 }
 
-impl crate::picocli::command_line::IOptionRenderer for DefaultOptionRenderer {}
+impl IOptionRenderer for DefaultOptionRenderer {}
 
 /// The MinimalOptionRenderer converts {@link OptionSpec Options} to a single row with two columns of text: an
 /// option name and a description. If multiple names or description lines exist, the first value is used.
 struct MinimalOptionRenderer;
 
 impl MinimalOptionRenderer {
-	pub fn render(&self, option: &crate::picocli::command_line::OptionSpec, parameter_label_renderer: &crate::picocli::command_line::IParamLabelRenderer, scheme: &crate::picocli::command_line::ColorScheme) -> &[&[crate::picocli::command_line::Text]] {
+	pub fn render(&self, option: &OptionSpec, parameter_label_renderer: &IParamLabelRenderer, scheme: &ColorScheme) -> &[&[Text]] {
 		let mut option_text: Text = if option.negatable() { scheme.option_text(&option.commandSpec.negatable_option_transformer().make_synopsis(option.names()[0], option.commandSpec)) } else { scheme.option_text(option.names()[0]) };
 		let param_label_text: Text = parameter_label_renderer.render_parameter_label(option, &scheme.ansi(), scheme.optionParamStyles);
 		option_text = option_text.concat(param_label_text);
@@ -20429,19 +20431,19 @@ impl MinimalOptionRenderer {
 	}
 }
 
-impl crate::picocli::command_line::IOptionRenderer for MinimalOptionRenderer {}
+impl IOptionRenderer for MinimalOptionRenderer {}
 
 /// The MinimalParameterRenderer converts {@linkplain PositionalParamSpec positional parameters} to a single row with two columns of
 /// text: the parameters label and a description. If multiple description lines exist, the first value is used.
 struct MinimalParameterRenderer;
 
 impl MinimalParameterRenderer {
-	pub fn render(&self, param: &crate::picocli::command_line::PositionalParamSpec, parameter_label_renderer: &crate::picocli::command_line::IParamLabelRenderer, scheme: &crate::picocli::command_line::ColorScheme) -> &[&[crate::picocli::command_line::Text]] {
+	pub fn render(&self, param: &PositionalParamSpec, parameter_label_renderer: &IParamLabelRenderer, scheme: &ColorScheme) -> &[&[Text]] {
 		return &[&[parameter_label_renderer.render_parameter_label(param, &scheme.ansi(), scheme.parameterStyles), scheme.ansi().Text::new(if param.description().length == 0 { "" } else { param.description()[0] }, scheme)]];
 	}
 }
 
-impl crate::picocli::command_line::IParameterRenderer for MinimalParameterRenderer {}
+impl IParameterRenderer for MinimalParameterRenderer {}
 
 /// When customizing online help for {@linkplain PositionalParamSpec positional parameters} details, a custom {@code IParameterRenderer}
 /// can be used to create textual representation of a Parameters field in a tabular format: one or more rows,
@@ -20454,7 +20456,7 @@ pub trait IParameterRenderer {
 	/// @param scheme color scheme for applying ansi color styles to positional parameters
 	/// @return a 2-dimensional array of text values: one or more rows, each containing one or more columns
 	/// @since 3.0
-	fn render(&self, param: &crate::picocli::command_line::PositionalParamSpec, parameter_label_renderer: &crate::picocli::command_line::IParamLabelRenderer, scheme: &crate::picocli::command_line::ColorScheme) -> &[&[crate::picocli::command_line::Text]];
+	fn render(&self, param: &PositionalParamSpec, parameter_label_renderer: &IParamLabelRenderer, scheme: &ColorScheme) -> &[&[Text]];
 }
 
 /// The DefaultParameterRenderer converts {@linkplain PositionalParamSpec positional parameters} to five columns of text to match the
@@ -20469,12 +20471,12 @@ pub trait IParameterRenderer {
 /// <p>Following this, there will be one row for each of the remaining elements of the {@link
 /// PositionalParamSpec#description()} array, and these rows look like {@code {"", "", "", param.description()[i]}}.</p>
 struct DefaultParameterRenderer {
-	required_marker: java::lang::String,
+	required_marker: String,
 	show_default_values: bool,
 }
 
 impl DefaultParameterRenderer {
-	pub fn new(show_default_values: bool, required_marker: &java::lang::String) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::DefaultParameterRenderer {
+	pub fn new(show_default_values: bool, required_marker: &String) /* thrown(java.lang.NullPointerException) */ -> DefaultParameterRenderer {
 		let mut self_ = DefaultParameterRenderer {
 			required_marker: null,
 			show_default_values: false,
@@ -20485,14 +20487,14 @@ impl DefaultParameterRenderer {
 		self_
 	}
 
-	pub fn render(&self, param: &crate::picocli::command_line::PositionalParamSpec, param_label_renderer: &crate::picocli::command_line::IParamLabelRenderer, scheme: &crate::picocli::command_line::ColorScheme) -> &[&[crate::picocli::command_line::Text]] {
+	pub fn render(&self, param: &PositionalParamSpec, param_label_renderer: &IParamLabelRenderer, scheme: &ColorScheme) -> &[&[Text]] {
 		let label: Text = param_label_renderer.render_parameter_label(param, &scheme.ansi(), scheme.parameterStyles);
 		let required_parameter: Text = scheme.parameter_text(if param.arity().min > 0 { self.required_marker } else { "" });
 		let EMPTY: Text = crate::picocli::command_line::EMPTY_TEXT;
 		let show_default: [bool; _] = [param.internal_show_default_value(self.show_default_values)?];
 		let result: List = ArrayList::new();
 		let description: [String; _] = param.description();
-		let description_first_lines: [Text; _] = crate::picocli::command_line::Help::create_description_first_lines(scheme, param, description, show_default);
+		let description_first_lines: [Text; _] = Help::create_description_first_lines(scheme, param, description, show_default);
 		result.add(&[required_parameter, EMPTY, EMPTY, label, description_first_lines[0]]);
 		for i in 1..description_first_lines.length {
 			result.add(&[EMPTY, EMPTY, EMPTY, EMPTY, description_first_lines[i]]);
@@ -20504,13 +20506,13 @@ impl DefaultParameterRenderer {
 			}
 		}
 		if show_default[0] {
-			crate::picocli::command_line::Help::add_trailing_default_line(result, param, scheme);
+			Help::add_trailing_default_line(result, param, scheme);
 		}
 		return result.toArray(&[[None; _]; result.size()]);
 	}
 }
 
-impl crate::picocli::command_line::IParameterRenderer for DefaultParameterRenderer {}
+impl IParameterRenderer for DefaultParameterRenderer {}
 
 /// When customizing online usage help for an option parameter or a positional parameter, a custom
 /// {@code IParamLabelRenderer} can be used to render the parameter name or label to a String.
@@ -20522,11 +20524,11 @@ pub trait IParamLabelRenderer {
 	/// @param styles the styles to apply to the parameter label
 	/// @return a text rendering of the Option parameter or positional parameter
 	/// @since 3.0
-	fn render_parameter_label(&self, arg_spec: &crate::picocli::command_line::ArgSpec, ansi: &crate::picocli::command_line::Ansi, styles: &java::util::List) -> crate::picocli::command_line::Text;
+	fn render_parameter_label(&self, arg_spec: &ArgSpec, ansi: &Ansi, styles: &List) -> Text;
 
 	/// Returns the separator between option name and param label.
 	/// @return the separator between option name and param label
-	fn separator(&self) -> java::lang::String;
+	fn separator(&self) -> String;
 }
 
 /// DefaultParamLabelRenderer separates option parameters from their {@linkplain OptionSpec option names} with a
@@ -20534,11 +20536,11 @@ pub trait IParamLabelRenderer {
 /// {@link ArgSpec#hideParamSyntax()} is true, surrounds optional values with {@code '['} and {@code ']'} characters
 /// and uses ellipses ("...") to indicate that any number of values is allowed for options or parameters with variable arity.
 struct DefaultParamLabelRenderer {
-	command_spec: crate::picocli::command_line::CommandSpec,
+	command_spec: CommandSpec,
 }
 
 impl DefaultParamLabelRenderer {
-	pub fn new(command_spec: &crate::picocli::command_line::CommandSpec) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::DefaultParamLabelRenderer {
+	pub fn new(command_spec: &CommandSpec) /* thrown(java.lang.NullPointerException) */ -> DefaultParamLabelRenderer {
 		let mut self_ = DefaultParamLabelRenderer {
 			command_spec: null,
 		};
@@ -20547,11 +20549,11 @@ impl DefaultParamLabelRenderer {
 		self_
 	}
 
-	pub fn separator(&self) -> java::lang::String {
+	pub fn separator(&self) -> String {
 		return self.command_spec.parser().separator();
 	}
 
-	pub fn render_parameter_label(&self, arg_spec: &crate::picocli::command_line::ArgSpec, ansi: &crate::picocli::command_line::Ansi, styles: &java::util::List) -> crate::picocli::command_line::Text {
+	pub fn render_parameter_label(&self, arg_spec: &ArgSpec, ansi: &Ansi, styles: &List) -> Text {
 		let capacity: Range = if arg_spec.is_option() { arg_spec.arity() } else { (arg_spec as PositionalParamSpec).capacity() };
 		let color_scheme: ColorScheme = if self.command_spec.command_line() == null { Help::default_color_scheme(ansi) } else { self.command_spec.command_line().get_color_scheme() };
 		if capacity.max == 0 {
@@ -20561,14 +20563,14 @@ impl DefaultParamLabelRenderer {
 			return color_scheme.apply((if arg_spec.is_option() { self.separator() } else { "" }) + arg_spec.param_label(), styles);
 		}
 		let mut split: String = arg_spec.split_regex();
-		if !crate::picocli::command_line::CommandLine::empty(split) {
+		if !CommandLine::empty(split) {
 			// #1044 only check splitSynopsisLabel if we have a split regex
-			split = if crate::picocli::command_line::CommandLine::empty(&arg_spec.split_regex_synopsis_label()) { split } else { arg_spec.split_regex_synopsis_label() };
+			split = if CommandLine::empty(&arg_spec.split_regex_synopsis_label()) { split } else { arg_spec.split_regex_synopsis_label() };
 		}
-		let mut mandatory_sep: String = if crate::picocli::command_line::CommandLine::empty(split) { " " } else { split };
-		let mut optional_sep: String = if crate::picocli::command_line::CommandLine::empty(split) { " [" } else { "[" + split };
-		let unlimited_split: bool = !crate::picocli::command_line::CommandLine::empty(split) && !self.command_spec.parser().limit_split();
-		let limited_split: bool = !crate::picocli::command_line::CommandLine::empty(split) && self.command_spec.parser().limit_split();
+		let mut mandatory_sep: String = if CommandLine::empty(split) { " " } else { split };
+		let mut optional_sep: String = if CommandLine::empty(split) { " [" } else { "[" + split };
+		let unlimited_split: bool = !CommandLine::empty(split) && !self.command_spec.parser().limit_split();
+		let limited_split: bool = !CommandLine::empty(split) && self.command_spec.parser().limit_split();
 		let param_name: Text = color_scheme.apply(&arg_spec.param_label(), styles);
 		let mut repeating: Text = param_name;
 		let mut param_count: i32 = 1;
@@ -20615,7 +20617,7 @@ impl DefaultParamLabelRenderer {
 		let option_separator: String = if arg_spec.is_option() { self.separator() } else { "" };
 		if capacity.min == 0 {
 			// optional
-			let sep2: String = if crate::picocli::command_line::CommandLine::empty(&option_separator.trim()) { option_separator + "[" } else { "[" + option_separator };
+			let sep2: String = if CommandLine::empty(&option_separator.trim()) { option_separator + "[" } else { "[" + option_separator };
 			result = ansi.Text::new(sep2, color_scheme).concat(result).concat("]");
 		} else {
 			result = ansi.Text::new(option_separator, color_scheme).concat(result);
@@ -20624,7 +20626,7 @@ impl DefaultParamLabelRenderer {
 	}
 }
 
-impl crate::picocli::command_line::IParamLabelRenderer for DefaultParamLabelRenderer {}
+impl IParamLabelRenderer for DefaultParamLabelRenderer {}
 
 /// Use a Layout to format usage help text for options and parameters in tabular format.
 /// <p>Delegates to the renderers to create {@link Text} values for the annotated fields, and uses a
@@ -20635,22 +20637,22 @@ impl crate::picocli::command_line::IParamLabelRenderer for DefaultParamLabelRend
 /// @see IParameterRenderer rendering parameters to text
 /// @see TextTable showing values in a tabular format
 pub struct Layout {
-	color_scheme: crate::picocli::command_line::ColorScheme,
-	table: crate::picocli::command_line::TextTable,
-	option_renderer: crate::picocli::command_line::IOptionRenderer,
-	parameter_renderer: crate::picocli::command_line::IParameterRenderer,
+	color_scheme: ColorScheme,
+	table: TextTable,
+	option_renderer: IOptionRenderer,
+	parameter_renderer: IParameterRenderer,
 }
 
 impl Layout {
-	pub fn new(color_scheme: &crate::picocli::command_line::ColorScheme, table_width: i32) -> crate::picocli::command_line::Layout {
+	pub fn new(color_scheme: &ColorScheme, table_width: i32) -> Layout {
 		Layout::new(color_scheme, &TextTable::for_default_columns(color_scheme, crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH + 4, table_width))
 	}
 
-	pub fn new(color_scheme: &crate::picocli::command_line::ColorScheme, text_table: &crate::picocli::command_line::TextTable) -> crate::picocli::command_line::Layout {
+	pub fn new(color_scheme: &ColorScheme, text_table: &TextTable) -> Layout {
 		Layout::new(color_scheme, text_table, DefaultOptionRenderer::new(false, " "), DefaultParameterRenderer::new(false, " "))
 	}
 
-	pub fn new(color_scheme: &crate::picocli::command_line::ColorScheme, text_table: &crate::picocli::command_line::TextTable, option_renderer: &crate::picocli::command_line::IOptionRenderer, parameter_renderer: &crate::picocli::command_line::IParameterRenderer) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Layout {
+	pub fn new(color_scheme: &ColorScheme, text_table: &TextTable, option_renderer: &IOptionRenderer, parameter_renderer: &IParameterRenderer) /* thrown(java.lang.NullPointerException) */ -> Layout {
 		let mut self_ = Layout {
 			color_scheme: null,
 			table: null,
@@ -20671,7 +20673,7 @@ impl Layout {
 	/// @param argSpec the Option or Parameters
 	/// @param cellValues the text values representing the Option/Parameters, to be displayed in tabular form
 	/// @since 3.0
-	pub fn layout(&mut self, arg_spec: &crate::picocli::command_line::ArgSpec, cell_values: &[&[crate::picocli::command_line::Text]]) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn layout(&mut self, arg_spec: &ArgSpec, cell_values: &[&[Text]]) /* thrown(java.lang.IllegalArgumentException) */ {
 		for one_row in cell_values {
 			self.table.add_row_values(one_row);
 		}
@@ -20681,7 +20683,7 @@ impl Layout {
 	/// @param options options to add usage descriptions for
 	/// @param paramLabelRenderer object that knows how to render option parameters
 	/// @since 3.0
-	pub fn add_options(&mut self, options: &java::util::List, param_label_renderer: &crate::picocli::command_line::IParamLabelRenderer) {
+	pub fn add_options(&mut self, options: &List, param_label_renderer: &IParamLabelRenderer) {
 		for option in options {
 			if !option.hidden() {
 				self.add_option(option, param_label_renderer);
@@ -20694,7 +20696,7 @@ impl Layout {
 	/// it is the responsibility of the caller to exclude options that should not be shown
 	/// @param paramLabelRenderer object that knows how to render option parameters
 	/// @since 4.4
-	pub fn add_all_options(&mut self, options: &java::util::List, param_label_renderer: &crate::picocli::command_line::IParamLabelRenderer) {
+	pub fn add_all_options(&mut self, options: &List, param_label_renderer: &IParamLabelRenderer) {
 		for option in options {
 			self.add_option(option, param_label_renderer);
 		}
@@ -20706,7 +20708,7 @@ impl Layout {
 	/// @param option the option argument
 	/// @param paramLabelRenderer knows how to render option parameters
 	/// @since 3.0
-	pub fn add_option(&mut self, option: &crate::picocli::command_line::OptionSpec, param_label_renderer: &crate::picocli::command_line::IParamLabelRenderer) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn add_option(&mut self, option: &OptionSpec, param_label_renderer: &IParamLabelRenderer) /* thrown(java.lang.IllegalArgumentException) */ {
 		let values: [[Text; _]; _] = self.option_renderer.render(option, param_label_renderer, self.color_scheme);
 		self.layout(option, values)?;
 	}
@@ -20715,7 +20717,7 @@ impl Layout {
 	/// @param params positional parameters to add usage descriptions for
 	/// @param paramLabelRenderer knows how to render option parameters
 	/// @since 3.0
-	pub fn add_positional_parameters(&mut self, params: &java::util::List, param_label_renderer: &crate::picocli::command_line::IParamLabelRenderer) {
+	pub fn add_positional_parameters(&mut self, params: &List, param_label_renderer: &IParamLabelRenderer) {
 		for param in params {
 			if !param.hidden() {
 				self.add_positional_parameter(param, param_label_renderer);
@@ -20728,7 +20730,7 @@ impl Layout {
 	/// it is the responsibility of the caller to exclude positional parameters that should not be shown
 	/// @param paramLabelRenderer knows how to render option parameters
 	/// @since 4.4
-	pub fn add_all_positional_parameters(&mut self, params: &java::util::List, param_label_renderer: &crate::picocli::command_line::IParamLabelRenderer) {
+	pub fn add_all_positional_parameters(&mut self, params: &List, param_label_renderer: &IParamLabelRenderer) {
 		for param in params {
 			self.add_positional_parameter(param, param_label_renderer);
 		}
@@ -20740,37 +20742,37 @@ impl Layout {
 	/// @param param the positional parameter
 	/// @param paramLabelRenderer knows how to render option parameters
 	/// @since 3.0
-	pub fn add_positional_parameter(&mut self, param: &crate::picocli::command_line::PositionalParamSpec, param_label_renderer: &crate::picocli::command_line::IParamLabelRenderer) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn add_positional_parameter(&mut self, param: &PositionalParamSpec, param_label_renderer: &IParamLabelRenderer) /* thrown(java.lang.IllegalArgumentException) */ {
 		let values: [[Text; _]; _] = self.parameter_renderer.render(param, param_label_renderer, self.color_scheme);
 		self.layout(param, values)?;
 	}
 
 	/// Returns the section of the usage help message accumulated in the TextTable owned by this layout.
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.table.to_string();
 	}
 
 	/// Returns the ColorScheme used to create Text objects in this layout.
 	/// @since 4.6
-	pub fn color_scheme(&self) -> crate::picocli::command_line::ColorScheme {
+	pub fn color_scheme(&self) -> ColorScheme {
 		return self.color_scheme;
 	}
 
 	/// Returns the TextTable used in this layout.
 	/// @since 4.6
-	pub fn text_table(&self) -> crate::picocli::command_line::TextTable {
+	pub fn text_table(&self) -> TextTable {
 		return self.table;
 	}
 
 	/// Returns the IOptionRenderer used to render options to Text before adding this text to the TextTable in this layout.
 	/// @since 4.6
-	pub fn option_renderer(&self) -> crate::picocli::command_line::IOptionRenderer {
+	pub fn option_renderer(&self) -> IOptionRenderer {
 		return self.option_renderer;
 	}
 
 	/// Returns the IParameterRenderer used to render positional params to Text before adding this text to the TextTable in this layout.
 	/// @since 4.6
-	pub fn parameter_renderer(&self) -> crate::picocli::command_line::IParameterRenderer {
+	pub fn parameter_renderer(&self) -> IParameterRenderer {
 		return self.parameter_renderer;
 	}
 }
@@ -20779,31 +20781,31 @@ impl Layout {
 struct ShortestFirst;
 
 impl ShortestFirst {
-	pub fn compare(&self, o1: &java::lang::String, o2: &java::lang::String) -> i32 {
+	pub fn compare(&self, o1: &String, o2: &String) -> i32 {
 		return o1.length() - o2.length();
 	}
 
 	/// Sorts the specified array of Strings shortest-first and returns it.
-	pub fn sort(names: &[java::lang::String]) -> &[java::lang::String] {
+	pub fn sort(names: &[String]) -> &[String] {
 		Arrays::sort(names, ShortestFirst::new());
 		return names;
 	}
 
 	/// Sorts the specified array of Strings longest-first and returns it.
-	pub fn longest_first(names: &[java::lang::String]) -> &[java::lang::String] {
+	pub fn longest_first(names: &[String]) -> &[String] {
 		Arrays::sort(names, &Collections::reverseOrder(ShortestFirst::new()));
 		return names;
 	}
 }
 
-impl java::util::Comparator for ShortestFirst {}
+impl Comparator for ShortestFirst {}
 
 /// Sorts {@code OptionSpec} instances by their name in case-insensitive alphabetic order. If an option has
 /// multiple names, the shortest name is used for the sorting. Help options follow non-help options.
 struct SortByShortestOptionNameAlphabetically;
 
 impl SortByShortestOptionNameAlphabetically {
-	pub fn compare(&self, o1: &crate::picocli::command_line::OptionSpec, o2: &crate::picocli::command_line::OptionSpec) -> i32 {
+	pub fn compare(&self, o1: &OptionSpec, o2: &OptionSpec) -> i32 {
 		// options before params
 		if o1 == null {
 			return 1;
@@ -20823,7 +20825,7 @@ impl SortByShortestOptionNameAlphabetically {
 	}
 }
 
-impl java::util::Comparator for SortByShortestOptionNameAlphabetically {}
+impl Comparator for SortByShortestOptionNameAlphabetically {}
 
 /// Sorts {@code OptionSpec} instances by their max arity first, then their min arity, then delegates to super class.
 struct SortByOptionArityAndNameAlphabetically {
@@ -20831,7 +20833,7 @@ struct SortByOptionArityAndNameAlphabetically {
 }
 
 impl SortByOptionArityAndNameAlphabetically {
-	pub fn compare(&self, o1: &crate::picocli::command_line::OptionSpec, o2: &crate::picocli::command_line::OptionSpec) -> i32 {
+	pub fn compare(&self, o1: &OptionSpec, o2: &OptionSpec) -> i32 {
 		let arity1: Range = o1.arity();
 		let arity2: Range = o2.arity();
 		let mut result: i32 = arity1.max - arity2.max;
@@ -20852,26 +20854,26 @@ impl SortByOptionArityAndNameAlphabetically {
 	}
 }
 
-impl java::util::Comparator for SortByOptionArityAndNameAlphabetically {}
+impl Comparator for SortByOptionArityAndNameAlphabetically {}
 
-struct SortByOrder<T: crate::picocli::command_line::IOrdered>;
+struct SortByOrder<T: IOrdered>;
 
-impl<T: crate::picocli::command_line::IOrdered> SortByOrder {
+impl<T: IOrdered> SortByOrder {
 	pub fn compare(&self, o1: T, o2: T) -> i32 {
 		return Integer::signum(o1.order() - o2.order());
 	}
 }
 
-impl<T: crate::picocli::command_line::IOrdered> java::util::Comparator for SortByOrder<T> {}
+impl<T: IOrdered> Comparator for SortByOrder<T> {}
 
 /// <p>Responsible for spacing out {@link Text} values according to the {@link Column} definitions the table was
 /// created with. Columns have a width, indentation, and an overflow policy that decides what to do if a value is
 /// longer than the column's width.</p>
 pub struct TextTable {
-	columns: &[crate::picocli::command_line::Column],
-	column_values: java::util::List = ArrayList::new(),
+	columns: &[Column],
+	column_values: List = ArrayList::new(),
 	indent_wrapped_lines: i32 = 2,
-	color_scheme: crate::picocli::command_line::ColorScheme,
+	color_scheme: ColorScheme,
 	table_width: i32,
 	adjust_line_breaks_for_wide_c_j_k_characters: bool = true,
 }
@@ -20892,9 +20894,9 @@ impl TextTable {
 	/// @param ansi whether to emit ANSI escape codes or not
 	/// @param usageHelpWidth the total width of the columns combined
 	/// @deprecated use {@link #forDefaultColumns(CommandLine.Help.Ansi, int, int)} instead
-	pub fn for_default_columns(ansi: &crate::picocli::command_line::Ansi, usage_help_width: i32) -> crate::picocli::command_line::TextTable {
+	pub fn for_default_columns(ansi: &Ansi, usage_help_width: i32) -> TextTable {
 		// TODO split out the 1 (for long column indent) and 3 (should be description indent)
-		return crate::picocli::command_line::TextTable::for_default_columns(&Help::default_color_scheme(ansi), crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH + 4, usage_help_width);
+		return TextTable::for_default_columns(&Help::default_color_scheme(ansi), crate::picocli::command_line::UsageMessageSpec::DEFAULT_USAGE_LONG_OPTIONS_WIDTH + 4, usage_help_width);
 	}
 
 	/// Constructs a TextTable with five columns as follows:
@@ -20909,8 +20911,8 @@ impl TextTable {
 	/// @param longOptionsColumnWidth the width of the long options column
 	/// @param usageHelpWidth the total width of the columns combined
 	/// @deprecated use {@link #forDefaultColumns(CommandLine.Help.ColorScheme, int, int)} instead
-	pub fn for_default_columns(ansi: &crate::picocli::command_line::Ansi, long_options_column_width: i32, usage_help_width: i32) -> crate::picocli::command_line::TextTable {
-		return crate::picocli::command_line::TextTable::for_default_columns(&Help::default_color_scheme(ansi), long_options_column_width, usage_help_width);
+	pub fn for_default_columns(ansi: &Ansi, long_options_column_width: i32, usage_help_width: i32) -> TextTable {
+		return TextTable::for_default_columns(&Help::default_color_scheme(ansi), long_options_column_width, usage_help_width);
 	}
 
 	/// Constructs a TextTable with five columns as follows:
@@ -20925,10 +20927,10 @@ impl TextTable {
 	/// @param longOptionsColumnWidth the width of the long options column
 	/// @param usageHelpWidth the total width of the columns combined
 	/// @since 4.2
-	pub fn for_default_columns(color_scheme: &crate::picocli::command_line::ColorScheme, long_options_column_width: i32, usage_help_width: i32) -> crate::picocli::command_line::TextTable {
+	pub fn for_default_columns(color_scheme: &ColorScheme, long_options_column_width: i32, usage_help_width: i32) -> TextTable {
 		// "* -c, --create                Creates a ...."
 		let description_width: i32 = usage_help_width - 5 - long_options_column_width;
-		return crate::picocli::command_line::TextTable::for_columns(color_scheme, // "*"
+		return TextTable::for_columns(color_scheme, // "*"
 		Column::new(2, 0, Overflow::Truncate), // "-c"
 		Column::new(2, 0, Overflow::Span), // ","
 		Column::new(1, 0, Overflow::Truncate), // " --create"
@@ -20941,8 +20943,8 @@ impl TextTable {
 	/// @param ansi whether to emit ANSI escape codes or not
 	/// @param columnWidths the width of each table column (all columns have zero indent)
 	/// @deprecated use {@link #forColumns(CommandLine.Help.ColorScheme, CommandLine.Help.Column...)} instead
-	pub fn for_column_widths(ansi: &crate::picocli::command_line::Ansi, column_widths: &[i32]) -> crate::picocli::command_line::TextTable {
-		return crate::picocli::command_line::TextTable::for_column_widths(&Help::default_color_scheme(ansi), column_widths);
+	pub fn for_column_widths(ansi: &Ansi, column_widths: &[i32]) -> TextTable {
+		return TextTable::for_column_widths(&Help::default_color_scheme(ansi), column_widths);
 	}
 
 	/// Constructs a new TextTable with columns with the specified width, all SPANning  multiple columns on
@@ -20950,7 +20952,7 @@ impl TextTable {
 	/// @param colorScheme the styles and ANSI mode to use for embedded markup
 	/// @param columnWidths the width of each table column (all columns have zero indent)
 	/// @since 4.2
-	pub fn for_column_widths(color_scheme: &crate::picocli::command_line::ColorScheme, column_widths: &[i32]) -> crate::picocli::command_line::TextTable {
+	pub fn for_column_widths(color_scheme: &ColorScheme, column_widths: &[i32]) -> TextTable {
 		let columns: [Option<Column>; column_widths.length] = [None; column_widths.length];
 		for i in 0..column_widths.length {
 			columns[i] = Column::new(column_widths[i], 0, if i == column_widths.length - 1 { Overflow::Wrap } else { Overflow::Span });
@@ -20962,7 +20964,7 @@ impl TextTable {
 	/// @param ansi whether to emit ANSI escape codes or not
 	/// @param columns columns to construct this TextTable with
 	/// @deprecated use {@link #forColumns(CommandLine.Help.ColorScheme, CommandLine.Help.Column...)} instead
-	pub fn for_columns(ansi: &crate::picocli::command_line::Ansi, columns: &[crate::picocli::command_line::Column]) -> crate::picocli::command_line::TextTable {
+	pub fn for_columns(ansi: &Ansi, columns: &[Column]) -> TextTable {
 		return TextTable::new(ansi, columns);
 	}
 
@@ -20970,15 +20972,15 @@ impl TextTable {
 	/// @param colorScheme the styles and ANSI mode to use for embedded markup
 	/// @param columns columns to construct this TextTable with
 	/// @since 4.2
-	pub fn for_columns(color_scheme: &crate::picocli::command_line::ColorScheme, columns: &[crate::picocli::command_line::Column]) -> crate::picocli::command_line::TextTable {
+	pub fn for_columns(color_scheme: &ColorScheme, columns: &[Column]) -> TextTable {
 		return TextTable::new(color_scheme, columns);
 	}
 
-	fn new(ansi: &crate::picocli::command_line::Ansi, columns: &[crate::picocli::command_line::Column]) -> crate::picocli::command_line::TextTable {
+	fn new(ansi: &Ansi, columns: &[Column]) -> TextTable {
 		TextTable::new(&Help::default_color_scheme(ansi), columns)
 	}
 
-	fn new(color_scheme: &crate::picocli::command_line::ColorScheme, columns: &[crate::picocli::command_line::Column]) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::TextTable {
+	fn new(color_scheme: &ColorScheme, columns: &[Column]) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> TextTable {
 		let mut self_ = TextTable {
 			columns: null,
 			color_scheme: null,
@@ -21007,13 +21009,13 @@ impl TextTable {
 
 	/// @see UsageMessageSpec#adjustLineBreaksForWideCJKCharacters(boolean)
 	/// @since 4.0
-	pub fn set_adjust_line_breaks_for_wide_c_j_k_characters(&mut self, adjust_line_breaks_for_wide_c_j_k_characters: bool) -> crate::picocli::command_line::TextTable {
+	pub fn set_adjust_line_breaks_for_wide_c_j_k_characters(&mut self, adjust_line_breaks_for_wide_c_j_k_characters: bool) -> TextTable {
 		self.adjustLineBreaksForWideCJKCharacters = adjust_line_breaks_for_wide_c_j_k_characters;
 		return self;
 	}
 
 	/// The column definitions of this table.
-	pub fn columns(&self) -> &[crate::picocli::command_line::Column] {
+	pub fn columns(&self) -> &[Column] {
 		return self.columns.clone();
 	}
 
@@ -21022,7 +21024,7 @@ impl TextTable {
 	/// @param col the column of the cell whose Text to return
 	/// @return the Text object at the specified row and column
 	/// @since 2.0
-	pub fn text_at(&self, row: i32, col: i32) -> crate::picocli::command_line::Text {
+	pub fn text_at(&self, row: i32, col: i32) -> Text {
 		return self.column_values.get(col + (row * self.columns.length));
 	}
 
@@ -21031,7 +21033,7 @@ impl TextTable {
 	/// @param col the column of the cell whose Text to return
 	/// @return the Text object at the specified row and column
 	/// @deprecated use {@link #textAt(int, int)} instead
-	pub fn cell_at(&self, row: i32, col: i32) -> crate::picocli::command_line::Text {
+	pub fn cell_at(&self, row: i32, col: i32) -> Text {
 		return self.text_at(row, col);
 	}
 
@@ -21051,7 +21053,7 @@ impl TextTable {
 	/// Delegates to {@link #addRowValues(CommandLine.Help.Ansi.Text...)}, after ensuring
 	/// that multi-line values are layed out in the correct row and column.
 	/// @param values the text values to display in each column of the current row
-	pub fn add_row_values(&mut self, values: &[java::lang::String]) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn add_row_values(&mut self, values: &[String]) /* thrown(java.lang.IllegalArgumentException) */ {
 		/* final */ let num_columns: i32 = values.length;
 		// an array of columns
 		let cells: [[Option<Text>; _]; num_columns] = [[None; _]; num_columns];
@@ -21077,7 +21079,7 @@ impl TextTable {
 	/// if the return value indicates that the value spanned multiple columns or was wrapped to multiple rows.
 	/// @param values the values to write into a new row in this TextTable
 	/// @throws IllegalArgumentException if the number of values exceeds the number of Columns in this table
-	pub fn add_row_values(&mut self, values: &[crate::picocli::command_line::Text]) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ {
+	pub fn add_row_values(&mut self, values: &[Text]) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ {
 		if values.length > self.columns.length {
 			return Err(IllegalArgumentException::new(values.length + " values don't fit in " + self.columns.length + " columns"));
 		}
@@ -21095,7 +21097,7 @@ impl TextTable {
 		self.reindent(old_indent);
 	}
 
-	fn unindent(&mut self, values: &[crate::picocli::command_line::Text]) -> i32 {
+	fn unindent(&mut self, values: &[Text]) -> i32 {
 		if self.columns.length <= crate::picocli::command_line::TextTable::LONG_OPTION_COLUMN {
 			return 0;
 		}
@@ -21123,7 +21125,7 @@ impl TextTable {
 	/// @throws IllegalArgumentException if the specified row exceeds the table's {@linkplain
 	/// TextTable#rowCount() row count}
 	/// @since 2.0 (previous versions returned a {@code java.awt.Point} object)
-	pub fn put_value(&self, mut row: i32, mut col: i32, value: &mut crate::picocli::command_line::Text) -> crate::picocli::command_line::Cell {
+	pub fn put_value(&self, mut row: i32, mut col: i32, value: &mut Text) -> Cell {
 		if row > self.row_count() - 1 {
 			return Err(IllegalArgumentException::new("Cannot write to row " + row + ": rowCount=" + self.row_count()));
 		}
@@ -21184,18 +21186,18 @@ impl TextTable {
 		return Err(IllegalStateException::new(&column.overflow.toString()));
 	}
 
-	fn length(&self, str: &crate::picocli::command_line::Text) -> i32 {
+	fn length(&self, str: &Text) -> i32 {
 		return str.get_c_j_k_adjusted_length();
 	}
 
-	fn length(&self, str: &crate::picocli::command_line::Text, from: i32, length: i32) -> i32 {
+	fn length(&self, str: &Text, from: i32, length: i32) -> i32 {
 		if !self.adjust_line_breaks_for_wide_c_j_k_characters {
 			return length - from;
 		}
 		return str.get_c_j_k_adjusted_length(from, length);
 	}
 
-	fn copy(&self, line: &java::text::BreakIterator, text: &crate::picocli::command_line::Text, column_value: &crate::picocli::command_line::Text, offset: i32) -> i32 {
+	fn copy(&self, line: &BreakIterator, text: &Text, column_value: &Text, offset: i32) -> i32 {
 		// Deceive the BreakIterator to ensure no line breaks after '-' character
 		line.setText(&text.plain_string().replace("-", "\u00ff"));
 		let count: Count = Count::new();
@@ -21221,13 +21223,13 @@ impl TextTable {
 		return count.charCount;
 	}
 
-	fn copy(&self, value: &crate::picocli::command_line::Text, destination: &crate::picocli::command_line::Text, offset: i32) -> i32 {
+	fn copy(&self, value: &Text, destination: &Text, offset: i32) -> i32 {
 		let count: Count = Count::new();
 		self.copy(value, destination, offset, count);
 		return count.charCount;
 	}
 
-	fn copy(&self, value: &crate::picocli::command_line::Text, destination: &crate::picocli::command_line::Text, offset: i32, count: &mut crate::picocli::command_line::Count) {
+	fn copy(&self, value: &Text, destination: &Text, offset: i32, count: &mut Count) {
 		let length: i32 = Math::min(value.length, destination.maxLength - offset);
 		value.get_styled_chars(value.from, length, destination, offset);
 		count.columnCount += self.length(value, value.from, length);
@@ -21237,13 +21239,13 @@ impl TextTable {
 	/// Copies the text representation that we built up from the options into the specified StringBuilder.
 	/// @param text the StringBuilder to write into
 	/// @return the specified StringBuilder object (to allow method chaining and a more fluid API)
-	pub fn to_string(&self, text: &java::lang::StringBuilder) -> java::lang::StringBuilder {
+	pub fn to_string(&self, text: &StringBuilder) -> StringBuilder {
 		let column_count: i32 = self.columns.length;
 		let row: StringBuilder = StringBuilder::new(self.table_width);
 		for i in 0..self.column_values.size() {
 			let column: Text = self.column_values.get(i);
 			row.append(&column.to_string());
-			row.append(String::new(&crate::picocli::command_line::Help::spaces(self.columns[i % column_count].width - column.length)));
+			row.append(String::new(&Help::spaces(self.columns[i % column_count].width - column.length)));
 			if i % column_count == column_count - 1 {
 				let mut last_char: i32 = row.length() - 1;
 				// rtrim
@@ -21258,7 +21260,7 @@ impl TextTable {
 		return text;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.to_string(StringBuilder::new()).toString();
 	}
 }
@@ -21271,7 +21273,7 @@ pub struct Cell {
 }
 
 impl Cell {
-	pub fn new(column: i32, row: i32) -> crate::picocli::command_line::Cell {
+	pub fn new(column: i32, row: i32) -> Cell {
 		let mut self_ = Cell {
 			column: 0,
 			row: 0,
@@ -21293,11 +21295,11 @@ struct Count {
 pub struct Column {
 	width: i32,
 	indent: i32,
-	overflow: crate::picocli::command_line::Overflow,
+	overflow: Overflow,
 }
 
 impl Column {
-	pub fn new(width: i32, indent: i32, overflow: &crate::picocli::command_line::Overflow) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Column {
+	pub fn new(width: i32, indent: i32, overflow: &Overflow) /* thrown(java.lang.NullPointerException) */ -> Column {
 		let mut self_ = Column {
 			width: 0,
 			indent: 0,
@@ -21310,7 +21312,7 @@ impl Column {
 		self_
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		return java::lang::instance_of::<Column>(obj) && (obj as Column).width == self.width && (obj as Column).indent == self.indent && (obj as Column).overflow == self.overflow;
 	}
 
@@ -21318,7 +21320,7 @@ impl Column {
 		return 17 * self.width + 37 * self.indent + 37 * self.overflow.hashCode();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::format("Column[width=%d, indent=%d, overflow=%s]", self.width, self.indent, self.overflow);
 	}
 }
@@ -21340,18 +21342,18 @@ pub enum Overflow {
 /// @see Builder
 /// @see Help#defaultColorScheme(Ansi)
 pub struct ColorScheme {
-	command_styles: java::util::List,
-	option_styles: java::util::List,
-	parameter_styles: java::util::List,
-	option_param_styles: java::util::List,
-	error_styles: java::util::List,
-	stack_trace_styles: java::util::List,
-	ansi: crate::picocli::command_line::Ansi,
-	markup_map: java::util::Map,
+	command_styles: List,
+	option_styles: List,
+	parameter_styles: List,
+	option_param_styles: List,
+	error_styles: List,
+	stack_trace_styles: List,
+	ansi: Ansi,
+	markup_map: Map,
 }
 
 impl ColorScheme {
-	fn new(builder: &crate::picocli::command_line::Builder) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::ColorScheme {
+	fn new(builder: &Builder) /* thrown(java.lang.NullPointerException) */ -> ColorScheme {
 		let mut self_ = ColorScheme {
 			command_styles: null,
 			option_styles: null,
@@ -21378,28 +21380,28 @@ impl ColorScheme {
 	/// Returns a Text with all command styles applied to the specified command string.
 	/// @param command the command string to apply the registered command styles to
 	/// @return a Text with all command styles applied to the specified command string
-	pub fn command_text(&self, command: &java::lang::String) -> crate::picocli::command_line::Text {
+	pub fn command_text(&self, command: &String) -> Text {
 		return self.apply(command, self.command_styles);
 	}
 
 	/// Returns a Text with all option styles applied to the specified option string.
 	/// @param option the option string to apply the registered option styles to
 	/// @return a Text with all option styles applied to the specified option string
-	pub fn option_text(&self, option: &java::lang::String) -> crate::picocli::command_line::Text {
+	pub fn option_text(&self, option: &String) -> Text {
 		return self.apply(option, self.option_styles);
 	}
 
 	/// Returns a Text with all parameter styles applied to the specified parameter string.
 	/// @param parameter the parameter string to apply the registered parameter styles to
 	/// @return a Text with all parameter styles applied to the specified parameter string
-	pub fn parameter_text(&self, parameter: &java::lang::String) -> crate::picocli::command_line::Text {
+	pub fn parameter_text(&self, parameter: &String) -> Text {
 		return self.apply(parameter, self.parameter_styles);
 	}
 
 	/// Returns a Text with all optionParam styles applied to the specified optionParam string.
 	/// @param optionParam the option parameter string to apply the registered option parameter styles to
 	/// @return a Text with all option parameter styles applied to the specified option parameter string
-	pub fn option_param_text(&self, option_param: &java::lang::String) -> crate::picocli::command_line::Text {
+	pub fn option_param_text(&self, option_param: &String) -> Text {
 		return self.apply(option_param, self.option_param_styles);
 	}
 
@@ -21407,7 +21409,7 @@ impl ColorScheme {
 	/// @param error the error string to apply the registered error styles to
 	/// @return a Text with all error styles applied to the specified error string
 	/// @since 4.3
-	pub fn error_text(&self, error: &java::lang::String) -> crate::picocli::command_line::Text {
+	pub fn error_text(&self, error: &String) -> Text {
 		return self.apply(error, self.error_styles);
 	}
 
@@ -21415,7 +21417,7 @@ impl ColorScheme {
 	/// @param stackTrace the stack trace string to apply the registered stack trace styles to
 	/// @return a Text with all stack trace styles applied to the specified stack trace string
 	/// @since 4.3
-	pub fn stack_trace_text(&self, stack_trace: &java::lang::String) -> crate::picocli::command_line::Text {
+	pub fn stack_trace_text(&self, stack_trace: &String) -> Text {
 		return self.apply(stack_trace, self.stack_trace_styles);
 	}
 
@@ -21423,7 +21425,7 @@ impl ColorScheme {
 	/// @param t the Throwable whose stack trace string to apply the registered stack trace styles to
 	/// @return a Text with all stack trace styles applied to the stack trace of the specified Throwable
 	/// @since 4.5
-	pub fn stack_trace_text(&self, t: &java::lang::Throwable) -> crate::picocli::command_line::Text {
+	pub fn stack_trace_text(&self, t: &Throwable) -> Text {
 		let sw: StringWriter = StringWriter::new();
 		t.printStackTrace(PrintWriter::new(sw, true));
 		return self.stack_trace_text(&sw.toString());
@@ -21435,55 +21437,55 @@ impl ColorScheme {
 	/// @param t the Throwable whose stack trace string to apply the error and stack trace styles to
 	/// @return a String with error and stack trace styles applied to the stack trace of the specified Throwable
 	/// @since 4.5
-	pub fn rich_stack_trace_string(&self, t: &java::lang::Throwable) -> java::lang::String {
-		return crate::picocli::command_line::CommandLine::throwable_to_color_string(t, self);
+	pub fn rich_stack_trace_string(&self, t: &Throwable) -> String {
+		return CommandLine::throwable_to_color_string(t, self);
 	}
 
 	/// Returns the {@code Ansi} setting of this color scheme.
-	pub fn ansi(&self) -> crate::picocli::command_line::Ansi {
+	pub fn ansi(&self) -> Ansi {
 		return self.ansi;
 	}
 
 	/// Returns the registered styles for commands in this color scheme.
 	/// @since 4.0
-	pub fn command_styles(&self) -> java::util::List {
+	pub fn command_styles(&self) -> List {
 		return self.command_styles;
 	}
 
 	/// Returns the registered styles for options in this color scheme.
 	/// @since 4.0
-	pub fn option_styles(&self) -> java::util::List {
+	pub fn option_styles(&self) -> List {
 		return self.option_styles;
 	}
 
 	/// Returns the registered styles for positional parameters in this color scheme.
 	/// @since 4.0
-	pub fn parameter_styles(&self) -> java::util::List {
+	pub fn parameter_styles(&self) -> List {
 		return self.parameter_styles;
 	}
 
 	/// Returns the registered styles for option parameters in this color scheme.
 	/// @since 4.0
-	pub fn option_param_styles(&self) -> java::util::List {
+	pub fn option_param_styles(&self) -> List {
 		return self.option_param_styles;
 	}
 
 	/// Returns the registered styles for errors in this color scheme.
 	/// @since 4.3
-	pub fn error_styles(&self) -> java::util::List {
+	pub fn error_styles(&self) -> List {
 		return self.error_styles;
 	}
 
 	/// Returns the registered styles for stack traces in this color scheme.
 	/// @since 4.3
-	pub fn stack_trace_styles(&self) -> java::util::List {
+	pub fn stack_trace_styles(&self) -> List {
 		return self.stack_trace_styles;
 	}
 
 	/// Returns the custom mapping from markup names (the names of the {@link Style} enum constants, like bold, italic, fg_blue, bg_green, etc) to {@link IStyle} objects in this color scheme.
 	/// By default this returns an empty map, unless a custom map was configured.
 	/// @since 4.2
-	pub fn custom_markup_map(&self) -> java::util::Map {
+	pub fn custom_markup_map(&self) -> Map {
 		return if self.markup_map == null { Collections<String, IStyle>::emptyMap() } else { self.markup_map };
 	}
 
@@ -21492,7 +21494,7 @@ impl ColorScheme {
 	/// otherwise it returns the styles found in the custom mapping for the specified markup styles.
 	/// @param commaSeparatedCodes a string with a comma-separated list of markup styles (for example, {@code "bold,underline,bg_red"}
 	/// @since 4.2
-	pub fn parse(&self, comma_separated_codes: &java::lang::String) -> &[crate::picocli::command_line::IStyle] {
+	pub fn parse(&self, comma_separated_codes: &String) -> &[IStyle] {
 		if self.markup_map == null {
 			return Style::parse(comma_separated_codes);
 		}
@@ -21511,14 +21513,14 @@ impl ColorScheme {
 	/// Returns the style that "resets" the style state to neutral.
 	/// @return {@link Style#reset} if no {@linkplain #customMarkupMap()} is defined, otherwise either the style registered with the "reset" name or an empty {@code IStyle} if no such style is registered.
 	/// @since 4.2
-	pub fn reset_style(&self) -> crate::picocli::command_line::IStyle {
+	pub fn reset_style(&self) -> IStyle {
 		if self.markup_map == null {
 			return crate::picocli::command_line::Style::Reset;
 		}
 		return if self.markup_map.containsKey("reset") { self.markup_map.get("reset") } else { crate::picocli::command_line::EMPTY_STYLE };
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if self == obj {
 			return true;
 		}
@@ -21542,7 +21544,7 @@ impl ColorScheme {
 		return result;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "ColorScheme[ansi=" + self.ansi + ", commands=" + self.command_styles + ", optionStyles=" + self.option_styles + ", parameterStyles=" + self.parameter_styles + ", optionParamStyles=" + self.option_param_styles + ", errorStyles=" + self.error_styles + ", stackTraceStyles=" + self.stack_trace_styles + ", customMarkupMap=" + self.markup_map + "]";
 	}
 
@@ -21552,14 +21554,14 @@ impl ColorScheme {
 	/// @param styles the styles to apply to the full plain text
 	/// @return a new Text object
 	/// @since 4.2
-	pub fn apply(&self, plain_text: &java::lang::String, styles: &java::util::List) -> crate::picocli::command_line::Text {
+	pub fn apply(&self, plain_text: &String, styles: &List) -> Text {
 		let result: Text = self.ansi().Text::new(&plain_text.length());
 		result.colorScheme = self;
 		if plain_text.length() == 0 {
 			return result;
 		}
 		let all: [IStyle; _] = styles.toArray(&[None; styles.size()]);
-		result.sections.add(StyledSection::new(0, &plain_text.length(), &Style::on(all), Style::off(&crate::picocli::command_line::CommandLine::reverse_array(all)) + self.reset_style().off()));
+		result.sections.add(StyledSection::new(0, &plain_text.length(), &Style::on(all), Style::off(&CommandLine::reverse_array(all)) + self.reset_style().off()));
 		result.plain.append(plain_text);
 		result.length = result.plain.length();
 		return result;
@@ -21575,7 +21577,7 @@ impl ColorScheme {
 	/// Equivalent to {@code this.ansi().new Text(stringWithMarkup, this)}.
 	/// @see Ansi#text(String)
 	/// @since 4.2
-	pub fn text(&self, string_with_markup: &java::lang::String) -> crate::picocli::command_line::Text {
+	pub fn text(&self, string_with_markup: &String) -> Text {
 		return self.ansi().Text::new(string_with_markup, self);
 	}
 
@@ -21586,35 +21588,35 @@ impl ColorScheme {
 	/// Equivalent to {@code this.ansi().new Text(stringWithMarkup, this).toString()}.
 	/// @see Ansi#string(String)
 	/// @since 4.2
-	pub fn string(&self, string_with_markup: &java::lang::String) -> java::lang::String {
+	pub fn string(&self, string_with_markup: &String) -> String {
 		return self.ansi().Text::new(string_with_markup, self).to_string();
 	}
 }
 
-static EMPTY_STYLE: crate::picocli::command_line::IStyle = Anon::new();
+static EMPTY_STYLE: IStyle = Anon::new();
 
 /// Builder class to create {@code ColorScheme} instances.
 /// @since 4.0
 pub struct Builder {
-	command_styles: java::util::List = ArrayList::new(),
-	option_styles: java::util::List = ArrayList::new(),
-	parameter_styles: java::util::List = ArrayList::new(),
-	option_param_styles: java::util::List = ArrayList::new(),
-	error_styles: java::util::List = ArrayList::new(),
-	stack_trace_styles: java::util::List = ArrayList::new(),
-	ansi: crate::picocli::command_line::Ansi = crate::picocli::command_line::Ansi::Auto,
-	markup_map: java::util::Map,
+	command_styles: List = ArrayList::new(),
+	option_styles: List = ArrayList::new(),
+	parameter_styles: List = ArrayList::new(),
+	option_param_styles: List = ArrayList::new(),
+	error_styles: List = ArrayList::new(),
+	stack_trace_styles: List = ArrayList::new(),
+	ansi: Ansi = crate::picocli::command_line::Ansi::Auto,
+	markup_map: Map,
 }
 
 impl Builder {
-	pub fn new() -> crate::picocli::command_line::Builder {
+	pub fn new() -> Builder {
 		Builder {
 			markup_map: null,
 			..
 		}
 	}
 
-	pub fn new(ansi: &crate::picocli::command_line::Ansi) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Builder {
+	pub fn new(ansi: &Ansi) /* thrown(java.lang.NullPointerException) */ -> Builder {
 		let mut self_ = Builder {
 			markup_map: null,
 			..
@@ -21624,7 +21626,7 @@ impl Builder {
 		self_
 	}
 
-	pub fn new(existing: &crate::picocli::command_line::ColorScheme) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::Builder {
+	pub fn new(existing: &ColorScheme) /* thrown(java.lang.NullPointerException) */ -> Builder {
 		let mut self_ = Builder {
 			markup_map: null,
 			..
@@ -21645,59 +21647,59 @@ impl Builder {
 	}
 
 	/// Returns the {@code Ansi} setting of this color scheme builder.
-	pub fn ansi(&self) -> crate::picocli::command_line::Ansi {
+	pub fn ansi(&self) -> Ansi {
 		return self.ansi;
 	}
 
 	/// Set the {@code Ansi} setting of this color scheme builder.
-	pub fn ansi(&mut self, ansi: &crate::picocli::command_line::Ansi) -> crate::picocli::command_line::Builder {
+	pub fn ansi(&mut self, ansi: &Ansi) -> Builder {
 		self.ansi = Assert::not_null(ansi, "ansi")?;
 		return self;
 	}
 
 	/// Returns the registered styles for commands in this color scheme builder.
-	pub fn command_styles(&self) -> java::util::List {
+	pub fn command_styles(&self) -> List {
 		return self.command_styles;
 	}
 
 	/// Returns the registered styles for options in this color scheme builder.
-	pub fn option_styles(&self) -> java::util::List {
+	pub fn option_styles(&self) -> List {
 		return self.option_styles;
 	}
 
 	/// Returns the registered styles for positional parameters in this color scheme builder.
-	pub fn parameter_styles(&self) -> java::util::List {
+	pub fn parameter_styles(&self) -> List {
 		return self.parameter_styles;
 	}
 
 	/// Returns the registered styles for option parameters in this color scheme builder.
-	pub fn option_param_styles(&self) -> java::util::List {
+	pub fn option_param_styles(&self) -> List {
 		return self.option_param_styles;
 	}
 
 	/// Returns the registered styles for errors in this color scheme builder.
 	/// @since 4.3
-	pub fn error_styles(&self) -> java::util::List {
+	pub fn error_styles(&self) -> List {
 		return self.error_styles;
 	}
 
 	/// Returns the registered styles for stack traces in this color scheme builder.
 	/// @since 4.3
-	pub fn stack_trace_styles(&self) -> java::util::List {
+	pub fn stack_trace_styles(&self) -> List {
 		return self.stack_trace_styles;
 	}
 
 	/// Returns the custom mapping from markup names (the names of the {@link Style} enum constants, like bold, italic, fg_blue, bg_green, etc) to {@link IStyle} objects in this color scheme.
 	/// By default this returns {@code null}, unless a custom map was configured.
 	/// @since 4.2
-	pub fn custom_markup_map(&self) -> java::util::Map {
+	pub fn custom_markup_map(&self) -> Map {
 		return self.markup_map;
 	}
 
 	/// Sets the custom mapping from markup names (the names of the {@link Style} enum constants, like bold, italic, fg_blue, bg_green, etc) to {@link IStyle} objects in this color scheme.
 	/// @return this color scheme builder to enable method chaining for a more fluent API
 	/// @since 4.2
-	pub fn custom_markup_map(&mut self, new_value: &java::util::Map) -> crate::picocli::command_line::Builder {
+	pub fn custom_markup_map(&mut self, new_value: &Map) -> Builder {
 		self.markup_map = new_value;
 		return self;
 	}
@@ -21705,28 +21707,28 @@ impl Builder {
 	/// Adds the specified styles to the registered styles for commands in this color scheme builder and returns this builder.
 	/// @param styles the styles to add to the registered styles for commands in this color scheme builder
 	/// @return this color scheme builder to enable method chaining for a more fluent API
-	pub fn commands(&self, styles: &[crate::picocli::command_line::IStyle]) -> crate::picocli::command_line::Builder {
+	pub fn commands(&self, styles: &[IStyle]) -> Builder {
 		return self.add_all(self.command_styles, styles);
 	}
 
 	/// Adds the specified styles to the registered styles for options in this color scheme and returns this color scheme.
 	/// @param styles the styles to add to registered the styles for options in this color scheme builder
 	/// @return this color scheme builder to enable method chaining for a more fluent API
-	pub fn options(&self, styles: &[crate::picocli::command_line::IStyle]) -> crate::picocli::command_line::Builder {
+	pub fn options(&self, styles: &[IStyle]) -> Builder {
 		return self.add_all(self.option_styles, styles);
 	}
 
 	/// Adds the specified styles to the registered styles for positional parameters in this color scheme builder and returns this builder.
 	/// @param styles the styles to add to registered the styles for parameters in this color scheme builder
 	/// @return this color scheme builder to enable method chaining for a more fluent API
-	pub fn parameters(&self, styles: &[crate::picocli::command_line::IStyle]) -> crate::picocli::command_line::Builder {
+	pub fn parameters(&self, styles: &[IStyle]) -> Builder {
 		return self.add_all(self.parameter_styles, styles);
 	}
 
 	/// Adds the specified styles to the registered styles for option parameters in this color scheme builder and returns this builder.
 	/// @param styles the styles to add to the registered styles for option parameters in this color scheme builder
 	/// @return this color scheme builder to enable method chaining for a more fluent API
-	pub fn option_params(&self, styles: &[crate::picocli::command_line::IStyle]) -> crate::picocli::command_line::Builder {
+	pub fn option_params(&self, styles: &[IStyle]) -> Builder {
 		return self.add_all(self.option_param_styles, styles);
 	}
 
@@ -21734,7 +21736,7 @@ impl Builder {
 	/// @param styles the styles to add to the registered styles for errors in this color scheme builder
 	/// @return this color scheme builder to enable method chaining for a more fluent API
 	/// @since 4.3
-	pub fn errors(&self, styles: &[crate::picocli::command_line::IStyle]) -> crate::picocli::command_line::Builder {
+	pub fn errors(&self, styles: &[IStyle]) -> Builder {
 		return self.add_all(self.error_styles, styles);
 	}
 
@@ -21742,7 +21744,7 @@ impl Builder {
 	/// @param styles the styles to add to the registered styles for stack traces in this color scheme builder
 	/// @return this color scheme builder to enable method chaining for a more fluent API
 	/// @since 4.3
-	pub fn stack_traces(&self, styles: &[crate::picocli::command_line::IStyle]) -> crate::picocli::command_line::Builder {
+	pub fn stack_traces(&self, styles: &[IStyle]) -> Builder {
 		return self.add_all(self.stack_trace_styles, styles);
 	}
 
@@ -21756,7 +21758,7 @@ impl Builder {
 	/// <li>{@code picocli.color.stackTraces}</li>
 	/// </ul><p>Property values can be anything that {@link Help.Ansi.Style#parse(String)} can handle.</p>
 	/// @return this ColorScheme builder
-	pub fn apply_system_properties(&self) -> crate::picocli::command_line::Builder {
+	pub fn apply_system_properties(&self) -> Builder {
 		self.replace(self.command_styles, &System::getProperty("picocli.color.commands"));
 		self.replace(self.option_styles, &System::getProperty("picocli.color.options"));
 		self.replace(self.parameter_styles, &System::getProperty("picocli.color.parameters"));
@@ -21766,20 +21768,20 @@ impl Builder {
 		return self;
 	}
 
-	fn replace(&self, styles: &java::util::List, property: &java::lang::String) {
+	fn replace(&self, styles: &List, property: &String) {
 		if property != null {
 			styles.clear();
 			self.add_all(styles, &Style::parse(property));
 		}
 	}
 
-	fn add_all(&self, styles: &java::util::List, add: &[crate::picocli::command_line::IStyle]) -> crate::picocli::command_line::Builder {
+	fn add_all(&self, styles: &List, add: &[IStyle]) -> Builder {
 		styles.addAll(&Arrays::asList(add));
 		return self;
 	}
 
 	/// Creates and returns a new {@code ColorScheme} with the values configured on this builder.
-	pub fn build(&self) -> crate::picocli::command_line::ColorScheme {
+	pub fn build(&self) -> ColorScheme {
 		return ColorScheme::new(self);
 	}
 }
@@ -21795,11 +21797,11 @@ pub enum Ansi {
 pub trait IStyle {
 	/// Returns the ANSI escape code for turning this style on.
 	/// @return the ANSI escape code for turning this style on
-	fn on(&self) -> java::lang::String;
+	fn on(&self) -> String;
 
 	/// Returns the ANSI escape code for turning this style off.
 	/// @return the ANSI escape code for turning this style off
-	fn off(&self) -> java::lang::String;
+	fn off(&self) -> String;
 }
 
 /// A set of pre-defined ANSI escape code styles and colors, and a set of convenience methods for parsing
@@ -21888,18 +21890,18 @@ impl Style {
 		}
 	}
 
-	pub fn on(&self) -> java::lang::String {
+	pub fn on(&self) -> String {
 		return CSI + self.start_code + "m";
 	}
 
-	pub fn off(&self) -> java::lang::String {
+	pub fn off(&self) -> String {
 		return CSI + self.end_code + "m";
 	}
 
 	/// Returns the concatenated ANSI escape codes for turning all specified styles on.
 	/// @param styles the styles to generate ANSI escape codes for
 	/// @return the concatenated ANSI escape codes for turning all specified styles on
-	pub fn on(styles: &[crate::picocli::command_line::IStyle]) -> java::lang::String {
+	pub fn on(styles: &[IStyle]) -> String {
 		let result: StringBuilder = StringBuilder::new();
 		for style in styles {
 			result.append(&style.on());
@@ -21910,7 +21912,7 @@ impl Style {
 	/// Returns the concatenated ANSI escape codes for turning all specified styles off.
 	/// @param styles the styles to generate ANSI escape codes for
 	/// @return the concatenated ANSI escape codes for turning all specified styles off
-	pub fn off(styles: &[crate::picocli::command_line::IStyle]) -> java::lang::String {
+	pub fn off(styles: &[IStyle]) -> String {
 		let result: StringBuilder = StringBuilder::new();
 		for style in styles {
 			result.append(&style.off());
@@ -21924,7 +21926,7 @@ impl Style {
 	/// @param str the case-insensitive style markup to convert, e.g. {@code "blue"} or {@code "fg_blue"},
 	/// or {@code "46"} (indexed color) or {@code "0;5;0"} (RGB components of an indexed color)
 	/// @return the IStyle for the specified converter
-	pub fn fg(str: &java::lang::String) -> crate::picocli::command_line::IStyle {
+	pub fn fg(str: &String) -> IStyle {
 		let r0 = 'try0: {
 			return Style::valueOf(&str.toLowerCase(ENGLISH));
 			break 'try0 Ok(());
@@ -21956,7 +21958,7 @@ impl Style {
 	/// @param str the case-insensitive style markup to convert, e.g. {@code "blue"} or {@code "bg_blue"},
 	/// or {@code "46"} (indexed color) or {@code "0;5;0"} (RGB components of an indexed color)
 	/// @return the IStyle for the specified converter
-	pub fn bg(str: &java::lang::String) -> crate::picocli::command_line::IStyle {
+	pub fn bg(str: &String) -> IStyle {
 		let r0 = 'try0: {
 			return Style::valueOf(&str.toLowerCase(ENGLISH));
 			break 'try0 Ok(());
@@ -21987,7 +21989,7 @@ impl Style {
 	/// {@link #bg(String)}, others are delegated to {@link #fg(String)}.
 	/// @param commaSeparatedCodes one or more descriptors, e.g. {@code "bg(blue),underline,red"}
 	/// @return an array with all styles for the specified descriptors
-	pub fn parse(comma_separated_codes: &java::lang::String) -> &[crate::picocli::command_line::IStyle] {
+	pub fn parse(comma_separated_codes: &String) -> &[IStyle] {
 		let codes: [String; _] = comma_separated_codes.split(",");
 		let styles: [Option<IStyle>; codes.length] = [None; codes.length];
 		for i in 0..codes.length {
@@ -22013,7 +22015,7 @@ struct Palette256Color {
 }
 
 impl Palette256Color {
-	fn new(foreground: bool, color: &java::lang::String) -> crate::picocli::command_line::Palette256Color {
+	fn new(foreground: bool, color: &String) -> Palette256Color {
 		let mut self_ = Palette256Color {
 			fgbg: 0,
 			color: 0,
@@ -22029,15 +22031,15 @@ impl Palette256Color {
 		self_
 	}
 
-	pub fn on(&self) -> java::lang::String {
+	pub fn on(&self) -> String {
 		return String::format(CSI + "%d;5;%dm", self.fgbg, self.color);
 	}
 
-	pub fn off(&self) -> java::lang::String {
+	pub fn off(&self) -> String {
 		return CSI + (self.fgbg + 1) + "m";
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -22053,17 +22055,17 @@ impl Palette256Color {
 	}
 }
 
-impl crate::picocli::command_line::IStyle for Palette256Color {}
+impl IStyle for Palette256Color {}
 
 struct StyledSection {
 	start_index: i32,
 	length: i32,
-	start_styles: java::lang::String,
-	end_styles: java::lang::String,
+	start_styles: String,
+	end_styles: String,
 }
 
 impl StyledSection {
-	fn new(start: i32, len: i32, style1: &java::lang::String, style2: &java::lang::String) -> crate::picocli::command_line::StyledSection {
+	fn new(start: i32, len: i32, style1: &String, style2: &String) -> StyledSection {
 		let mut self_ = StyledSection {
 			start_index: 0,
 			length: 0,
@@ -22078,7 +22080,7 @@ impl StyledSection {
 		self_
 	}
 
-	fn with_start_index(&self, new_start: i32) -> crate::picocli::command_line::StyledSection {
+	fn with_start_index(&self, new_start: i32) -> StyledSection {
 		return StyledSection::new(new_start, self.length, self.start_styles, self.end_styles);
 	}
 }
@@ -22093,17 +22095,17 @@ pub struct Text {
 	max_length: i32,
 	from: i32,
 	length: i32,
-	plain: java::lang::StringBuilder = StringBuilder::new(),
-	sections: java::util::List = ArrayList::new(),
-	color_scheme: crate::picocli::command_line::ColorScheme,
+	plain: StringBuilder = StringBuilder::new(),
+	sections: List = ArrayList::new(),
+	color_scheme: ColorScheme,
 }
 
 impl Text {
-	pub fn new(max_length: i32) -> crate::picocli::command_line::Text {
+	pub fn new(max_length: i32) -> Text {
 		Text::new(max_length, &Help::default_color_scheme(Ansi))
 	}
 
-	pub fn new(max_length: i32, color_scheme: &crate::picocli::command_line::ColorScheme) -> crate::picocli::command_line::Text {
+	pub fn new(max_length: i32, color_scheme: &ColorScheme) -> Text {
 		let mut self_ = Text {
 			max_length: 0,
 			from: 0,
@@ -22117,7 +22119,7 @@ impl Text {
 		self_
 	}
 
-	pub fn new(other: &crate::picocli::command_line::Text) -> crate::picocli::command_line::Text {
+	pub fn new(other: &Text) -> Text {
 		let mut self_ = Text {
 			max_length: 0,
 			from: 0,
@@ -22135,11 +22137,11 @@ impl Text {
 		self_
 	}
 
-	pub fn new(input: &java::lang::String) -> crate::picocli::command_line::Text {
+	pub fn new(input: &String) -> Text {
 		Text::new(input, &Help::default_color_scheme(Ansi))
 	}
 
-	pub fn new(input: &java::lang::String, color_scheme: &crate::picocli::command_line::ColorScheme) -> crate::picocli::command_line::Text {
+	pub fn new(input: &String, color_scheme: &ColorScheme) -> Text {
 		let mut self_ = Text {
 			max_length: 0,
 			from: 0,
@@ -22180,22 +22182,22 @@ impl Text {
 				return self_;
 			}
 			let styles: [IStyle; _] = color_scheme.parse(items[0]);
-			self_.add_styled_section(&self_.plain.length(), &items[1].length(), &Style::on(styles), Style::off(&crate::picocli::command_line::CommandLine::reverse_array(styles)) + color_scheme.reset_style().off());
+			self_.add_styled_section(&self_.plain.length(), &items[1].length(), &Style::on(styles), Style::off(&CommandLine::reverse_array(styles)) + color_scheme.reset_style().off());
 			self_.plain.append(items[1]);
 			i = k + 2;
 		}
 		self_
 	}
 
-	fn add_styled_section(&self, start: i32, length: i32, start_style: &java::lang::String, end_style: &java::lang::String) {
+	fn add_styled_section(&self, start: i32, length: i32, start_style: &String, end_style: &String) {
 		self.sections.add(StyledSection::new(start, length, start_style, end_style));
 	}
 
-	pub fn clone(&self) -> java::lang::Object {
+	pub fn clone(&self) -> Object {
 		return Text::new(self);
 	}
 
-	pub fn split_lines(&self) -> &[crate::picocli::command_line::Text] {
+	pub fn split_lines(&self) -> &[Text] {
 		let result: List = ArrayList::new();
 		let mut start: i32 = 0;
 		let mut end: i32 = 0;
@@ -22226,7 +22228,7 @@ impl Text {
 	/// Returns a new {@code Text} instance that is a substring of this Text. Does not modify this instance!
 	/// @param start index in the plain text where to start the substring
 	/// @return a new Text instance that is a substring of this Text
-	pub fn substring(&self, start: i32) -> crate::picocli::command_line::Text {
+	pub fn substring(&self, start: i32) -> Text {
 		return self.substring(start, self.length);
 	}
 
@@ -22234,7 +22236,7 @@ impl Text {
 	/// @param start index in the plain text where to start the substring
 	/// @param end index in the plain text where to end the substring
 	/// @return a new Text instance that is a substring of this Text
-	pub fn substring(&self, start: i32, end: i32) -> crate::picocli::command_line::Text {
+	pub fn substring(&self, start: i32, end: i32) -> Text {
 		let result: Text = self.clone() as Text;
 		result.from = self.from + start;
 		result.length = end - start;
@@ -22252,12 +22254,12 @@ impl Text {
 	}
 
 	/// @deprecated use {@link #concat(String)} instead
-	pub fn append(&self, string: &java::lang::String) -> crate::picocli::command_line::Text {
+	pub fn append(&self, string: &String) -> Text {
 		return self.concat(string);
 	}
 
 	/// @deprecated use {@link #concat(CommandLine.Help.Ansi.Text)} instead
-	pub fn append(&self, text: &crate::picocli::command_line::Text) -> crate::picocli::command_line::Text {
+	pub fn append(&self, text: &Text) -> Text {
 		return self.concat(text);
 	}
 
@@ -22265,7 +22267,7 @@ impl Text {
 	/// @param string the text to concatenate to the end of this Text
 	/// @return a new Text instance
 	/// @since 3.0
-	pub fn concat(&self, string: &java::lang::String) -> crate::picocli::command_line::Text {
+	pub fn concat(&self, string: &String) -> Text {
 		return self.concat(Text::new(string, self.color_scheme));
 	}
 
@@ -22273,7 +22275,7 @@ impl Text {
 	/// @param other the text to concatenate to the end of this Text
 	/// @return a new Text instance
 	/// @since 3.0
-	pub fn concat(&self, other: &crate::picocli::command_line::Text) -> crate::picocli::command_line::Text {
+	pub fn concat(&self, other: &Text) -> Text {
 		let result: Text = self.clone() as Text;
 		result.plain = StringBuilder::new(&self.plain.toString().substring(self.from, self.from + self.length));
 		result.from = 0;
@@ -22295,7 +22297,7 @@ impl Text {
 	/// @param length length of the substring
 	/// @param destination destination Text to modify
 	/// @param offset indentation (padding)
-	pub fn get_styled_chars(&self, from: i32, length: i32, destination: &mut crate::picocli::command_line::Text, offset: i32) {
+	pub fn get_styled_chars(&self, from: i32, length: i32, destination: &mut Text, offset: i32) {
 		if destination.length < offset {
 			for i in destination.length..offset {
 				destination.plain.append(' ');
@@ -22313,11 +22315,11 @@ impl Text {
 
 	/// Returns the plain text without any formatting.
 	/// @return the plain text without any formatting
-	pub fn plain_string(&self) -> java::lang::String {
+	pub fn plain_string(&self) -> String {
 		return self.plain.toString().substring(self.from, self.from + self.length);
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		return self.to_string().equals(&String::valueOf(obj));
 	}
 
@@ -22328,7 +22330,7 @@ impl Text {
 	/// Returns a String representation of the text with ANSI escape codes embedded, unless ANSI is
 	/// {@linkplain Ansi#enabled()} not enabled}, in which case the plain text is returned.
 	/// @return a String representation of the text with ANSI escape codes embedded (if enabled)
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		if !Ansi.enabled() {
 			return self.plain.toString().substring(self.from, self.from + self.length);
 		}
@@ -22357,7 +22359,7 @@ impl Text {
 		return sb.toString();
 	}
 
-	fn find_section_containing(&self, index: i32) -> crate::picocli::command_line::StyledSection {
+	fn find_section_containing(&self, index: i32) -> StyledSection {
 		for section in self.sections {
 			if index >= section.startIndex && index < section.startIndex + section.length {
 				return section;
@@ -22402,7 +22404,7 @@ impl Text {
 	}
 }
 
-impl java::lang::Cloneable for Text {}
+impl Cloneable for Text {}
 
 /// Utility class providing some defensive coding convenience methods.
 struct Assert;
@@ -22413,18 +22415,18 @@ impl Assert {
 	/// @param description error message
 	/// @param <T> type of the object to check
 	/// @return the verified object
-	fn not_null<T>(object: T, description: &java::lang::String) -> T {
+	fn not_null<T>(object: T, description: &String) -> T {
 		if object == null {
 			return Err(NullPointerException::new(description));
 		}
 		return object;
 	}
 
-	fn equals(obj1: &java::lang::Object, obj2: &java::lang::Object) -> bool {
+	fn equals(obj1: &Object, obj2: &Object) -> bool {
 		return if obj1 == null { obj2 == null } else { obj1.equals(obj2) };
 	}
 
-	fn hash_code(obj: &java::lang::Object) -> i32 {
+	fn hash_code(obj: &Object) -> i32 {
 		return if obj == null { 0 } else { obj.hashCode() };
 	}
 
@@ -22432,19 +22434,19 @@ impl Assert {
 		return if bool { 1 } else { 0 };
 	}
 
-	fn assert_true(condition: bool, message: &java::lang::String) /* thrown(java.lang.IllegalStateException) */ {
+	fn assert_true(condition: bool, message: &String) /* thrown(java.lang.IllegalStateException) */ {
 		if !condition {
 			return Err(IllegalStateException::new(message));
 		}
 	}
 
-	fn assert_true(condition: bool, producer: &crate::picocli::command_line::IHelpSectionRenderer) /* thrown(java.lang.IllegalStateException) */ {
+	fn assert_true(condition: bool, producer: &IHelpSectionRenderer) /* thrown(java.lang.IllegalStateException) */ {
 		if !condition {
 			return Err(IllegalStateException::new(&producer.render(null)));
 		}
 	}
 
-	fn new() -> crate::picocli::command_line::Assert {
+	fn new() -> Assert {
 		Assert
 	}
 }
@@ -22462,13 +22464,13 @@ pub enum TraceLevel {
 /// @see CommandLine#tracer()
 /// @since 4.7.7
 pub struct Tracer {
-	stream: java::io::PrintStream = System::err,
-	level: crate::picocli::command_line::TraceLevel = TraceLevel::lookup(&System::getProperty("picocli.trace")),
+	stream: PrintStream = System::err,
+	level: TraceLevel = TraceLevel::lookup(&System::getProperty("picocli.trace")),
 	modified: bool,
 }
 
 impl Tracer {
-	fn new() -> crate::picocli::command_line::Tracer {
+	fn new() -> Tracer {
 		Tracer {
 			modified: false,
 			..
@@ -22478,14 +22480,14 @@ impl Tracer {
 	/// Returns the trace level that needs to be matched or exceeded for internal tracing statements to be printed.
 	/// The initial trace level is WARN, unless system property {@code "picocli.trace"} is set to another valid {@code TraceLevel} value.
 	/// @return the trace level that needs to be matched or exceeded for tracing statements to be printed
-	pub fn get_level(&self) -> crate::picocli::command_line::TraceLevel {
+	pub fn get_level(&self) -> TraceLevel {
 		return self.level;
 	}
 
 	/// Sets the trace level that needs to be matched or exceeded for internal tracing statements to be printed.
 	/// The initial trace level is WARN, unless system property {@code "picocli.trace"} is set to another valid {@code TraceLevel} value.
 	/// @param level the trace level that needs to be matched or exceeded for tracing statements to be printed
-	pub fn set_level(&mut self, level: &crate::picocli::command_line::TraceLevel) /* thrown(java.lang.NullPointerException) */ {
+	pub fn set_level(&mut self, level: &TraceLevel) /* thrown(java.lang.NullPointerException) */ {
 		self.level = Assert::not_null(level, "level")?;
 		self.modified = true;
 	}
@@ -22514,7 +22516,7 @@ impl Tracer {
 	/// @param msg the message to print; may use {@link String#format(String, Object...)} syntax
 	/// @param params Arguments referenced by the format specifiers in the format string. If there are more arguments than format specifiers, the extra arguments are ignored. The number of arguments is variable and may be zero.
 	/// @see Formatter
-	pub fn warn(&self, msg: &java::lang::String, params: &[java::lang::Object]) {
+	pub fn warn(&self, msg: &String, params: &[Object]) {
 		crate::picocli::command_line::TraceLevel::Warn.print(self, msg, params);
 	}
 
@@ -22522,7 +22524,7 @@ impl Tracer {
 	/// @param msg the message to print; may use {@link String#format(String, Object...)} syntax
 	/// @param params Arguments referenced by the format specifiers in the format string. If there are more arguments than format specifiers, the extra arguments are ignored. The number of arguments is variable and may be zero.
 	/// @see Formatter
-	pub fn info(&self, msg: &java::lang::String, params: &[java::lang::Object]) {
+	pub fn info(&self, msg: &String, params: &[Object]) {
 		crate::picocli::command_line::TraceLevel::Info.print(self, msg, params);
 	}
 
@@ -22530,11 +22532,11 @@ impl Tracer {
 	/// @param msg the message to print; may use {@link String#format(String, Object...)} syntax
 	/// @param params Arguments referenced by the format specifiers in the format string. If there are more arguments than format specifiers, the extra arguments are ignored. The number of arguments is variable and may be zero.
 	/// @see Formatter
-	pub fn debug(&self, msg: &java::lang::String, params: &[java::lang::Object]) {
+	pub fn debug(&self, msg: &String, params: &[Object]) {
 		crate::picocli::command_line::TraceLevel::Debug.print(self, msg, params);
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "Tracer[" + self.level + "]";
 	}
 }
@@ -22545,29 +22547,29 @@ impl Tracer {
 struct CosineSimilarity;
 
 impl CosineSimilarity {
-	fn most_similar(pattern: &java::lang::String, candidates: &java::lang::Iterable) -> java::util::List {
-		return crate::picocli::command_line::CosineSimilarity::most_similar(pattern, candidates, 0);
+	fn most_similar(pattern: &String, candidates: &Iterable) -> List {
+		return CosineSimilarity::most_similar(pattern, candidates, 0);
 	}
 
-	fn most_similar(pattern: &mut java::lang::String, candidates: &java::lang::Iterable, threshold: f64) -> java::util::List {
+	fn most_similar(pattern: &mut String, candidates: &Iterable, threshold: f64) -> List {
 		pattern = pattern.toLowerCase();
 		let sorted: SortedMap = TreeMap::new();
 		for candidate in candidates {
-			let score: f64 = crate::picocli::command_line::CosineSimilarity::similarity(pattern, &candidate.toLowerCase(), 2);
+			let score: f64 = CosineSimilarity::similarity(pattern, &candidate.toLowerCase(), 2);
 			if score > threshold {
 				sorted.put(score, candidate);
 			}
 		}
-		return crate::picocli::command_line::CommandLine::reverse_list(ArrayList::new(&sorted.values()));
+		return CommandLine::reverse_list(ArrayList::new(&sorted.values()));
 	}
 
-	fn similarity(sequence1: &java::lang::String, sequence2: &java::lang::String, degree: i32) -> f64 {
-		let m1: Map = crate::picocli::command_line::CosineSimilarity::count_ngram_frequency(sequence1, degree);
-		let m2: Map = crate::picocli::command_line::CosineSimilarity::count_ngram_frequency(sequence2, degree);
-		return crate::picocli::command_line::CosineSimilarity::dot_product(m1, m2) / Math::sqrt(crate::picocli::command_line::CosineSimilarity::dot_product(m1, m1) * crate::picocli::command_line::CosineSimilarity::dot_product(m2, m2));
+	fn similarity(sequence1: &String, sequence2: &String, degree: i32) -> f64 {
+		let m1: Map = CosineSimilarity::count_ngram_frequency(sequence1, degree);
+		let m2: Map = CosineSimilarity::count_ngram_frequency(sequence2, degree);
+		return CosineSimilarity::dot_product(m1, m2) / Math::sqrt(CosineSimilarity::dot_product(m1, m1) * CosineSimilarity::dot_product(m2, m2));
 	}
 
-	fn count_ngram_frequency(sequence: &java::lang::String, degree: i32) -> java::util::Map {
+	fn count_ngram_frequency(sequence: &String, degree: i32) -> Map {
 		let m: Map = HashMap::new();
 		{
 			let mut i: i32 = 0;
@@ -22580,7 +22582,7 @@ impl CosineSimilarity {
 		return m;
 	}
 
-	fn dot_product(m1: &java::util::Map, m2: &java::util::Map) -> f64 {
+	fn dot_product(m1: &Map, m2: &Map) -> f64 {
 		let mut result: f64 = 0;
 		for key in m1.keySet() {
 			result += m1.get(key) * (if m2.containsKey(key) { m2.get(key) } else { 0 });
@@ -22596,64 +22598,64 @@ impl CosineSimilarity {
 /// </p>
 /// @since 2.0
 pub struct PicocliException {
-	base: java::lang::RuntimeException,
+	base: RuntimeException,
 }
 
 impl PicocliException {
 	const serialVersionUID: i64 = -2574128880125050818;
 
-	pub fn new(msg: &java::lang::String) -> crate::picocli::command_line::PicocliException {
+	pub fn new(msg: &String) -> PicocliException {
 		PicocliException {
 			base: RuntimeException::new(msg),
 		}
 	}
 
-	pub fn new(msg: &java::lang::String, t: &java::lang::Throwable) -> crate::picocli::command_line::PicocliException {
+	pub fn new(msg: &String, t: &Throwable) -> PicocliException {
 		PicocliException {
 			base: RuntimeException::new(msg, t),
 		}
 	}
 }
 
-impl java::io::Serializable for PicocliException {}
+impl Serializable for PicocliException {}
 
 /// Exception indicating a problem during {@code CommandLine} initialization.
 /// @since 2.0
 pub struct InitializationException {
-	base: crate::picocli::command_line::PicocliException,
+	base: PicocliException,
 }
 
 impl InitializationException {
 	const serialVersionUID: i64 = 8423014001666638895;
 
-	pub fn new(msg: &java::lang::String) -> crate::picocli::command_line::InitializationException {
+	pub fn new(msg: &String) -> InitializationException {
 		InitializationException {
 			base: PicocliException::new(msg),
 		}
 	}
 
-	pub fn new(msg: &java::lang::String, ex: &java::lang::Exception) -> crate::picocli::command_line::InitializationException {
+	pub fn new(msg: &String, ex: &Exception) -> InitializationException {
 		InitializationException {
 			base: PicocliException::new(msg, ex),
 		}
 	}
 }
 
-impl java::io::Serializable for InitializationException {}
+impl Serializable for InitializationException {}
 
 /// Exception indicating a problem while invoking a command or subcommand.
 /// Keeps a reference to the {@code CommandLine} object where the cause exception occurred,
 /// so that client code can tailor their handling for the specific command (print the command's usage help message, for example).
 /// @since 2.0
 pub struct ExecutionException {
-	base: crate::picocli::command_line::PicocliException,
-	command_line: crate::picocli::command_line::CommandLine,
+	base: PicocliException,
+	command_line: CommandLine,
 }
 
 impl ExecutionException {
 	const serialVersionUID: i64 = 7764539594267007998;
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::ExecutionException {
+	pub fn new(command_line: &CommandLine, msg: &String) /* thrown(java.lang.NullPointerException) */ -> ExecutionException {
 		let mut self_ = ExecutionException {
 			base: PicocliException::new(msg),
 			command_line: null,
@@ -22663,7 +22665,7 @@ impl ExecutionException {
 		self_
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, t: &java::lang::Throwable) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::ExecutionException {
+	pub fn new(command_line: &CommandLine, msg: &String, t: &Throwable) /* thrown(java.lang.NullPointerException) */ -> ExecutionException {
 		let mut self_ = ExecutionException {
 			base: PicocliException::new(msg, t),
 			command_line: null,
@@ -22675,42 +22677,42 @@ impl ExecutionException {
 
 	/// Returns the {@code CommandLine} object for the (sub)command that could not be invoked.
 	/// @return the {@code CommandLine} object for the (sub)command where invocation failed.
-	pub fn get_command_line(&self) -> crate::picocli::command_line::CommandLine {
+	pub fn get_command_line(&self) -> CommandLine {
 		return self.command_line;
 	}
 }
 
-impl java::io::Serializable for ExecutionException {}
+impl Serializable for ExecutionException {}
 
 /// Exception thrown by {@link ITypeConverter} implementations to indicate a String could not be converted.
 pub struct TypeConversionException {
-	base: crate::picocli::command_line::PicocliException,
+	base: PicocliException,
 }
 
 impl TypeConversionException {
 	const serialVersionUID: i64 = 4251973913816346114;
 
-	pub fn new(msg: &java::lang::String) -> crate::picocli::command_line::TypeConversionException {
+	pub fn new(msg: &String) -> TypeConversionException {
 		TypeConversionException {
 			base: PicocliException::new(msg),
 		}
 	}
 }
 
-impl java::io::Serializable for TypeConversionException {}
+impl Serializable for TypeConversionException {}
 
 /// Exception indicating something went wrong while parsing command line options.
 pub struct ParameterException {
-	base: crate::picocli::command_line::PicocliException,
-	command_line: crate::picocli::command_line::CommandLine,
-	arg_spec: crate::picocli::command_line::ArgSpec = null,
-	value: java::lang::String = null,
+	base: PicocliException,
+	command_line: CommandLine,
+	arg_spec: ArgSpec = null,
+	value: String = null,
 }
 
 impl ParameterException {
 	const serialVersionUID: i64 = 1477112829129763139;
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::ParameterException {
+	pub fn new(command_line: &CommandLine, msg: &String) /* thrown(java.lang.NullPointerException) */ -> ParameterException {
 		let mut self_ = ParameterException {
 			base: PicocliException::new(msg),
 			command_line: null,
@@ -22721,7 +22723,7 @@ impl ParameterException {
 		self_
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, t: &java::lang::Throwable) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::ParameterException {
+	pub fn new(command_line: &CommandLine, msg: &String, t: &Throwable) /* thrown(java.lang.NullPointerException) */ -> ParameterException {
 		let mut self_ = ParameterException {
 			base: PicocliException::new(msg, t),
 			command_line: null,
@@ -22732,7 +22734,7 @@ impl ParameterException {
 		self_
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, t: &java::lang::Throwable, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::ParameterException {
+	pub fn new(command_line: &CommandLine, msg: &String, t: &Throwable, arg_spec: &ArgSpec, value: &String) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> ParameterException {
 		let mut self_ = ParameterException {
 			base: PicocliException::new(msg, t),
 			command_line: null,
@@ -22748,7 +22750,7 @@ impl ParameterException {
 		self_
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String, arg_spec: &crate::picocli::command_line::ArgSpec, value: &java::lang::String) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> crate::picocli::command_line::ParameterException {
+	pub fn new(command_line: &CommandLine, msg: &String, arg_spec: &ArgSpec, value: &String) /* thrown(java.lang.IllegalArgumentException | java.lang.NullPointerException) */ -> ParameterException {
 		let mut self_ = ParameterException {
 			base: PicocliException::new(msg),
 			command_line: null,
@@ -22767,46 +22769,46 @@ impl ParameterException {
 	/// Returns the {@code CommandLine} object for the (sub)command whose input could not be parsed.
 	/// @return the {@code CommandLine} object for the (sub)command where parsing failed.
 	/// @since 2.0
-	pub fn get_command_line(&self) -> crate::picocli::command_line::CommandLine {
+	pub fn get_command_line(&self) -> CommandLine {
 		return self.command_line;
 	}
 
 	/// Returns the {@code ArgSpec} object for the (sub)command whose input could not be parsed.
 	/// @return the {@code ArgSpec} object for the (sub)command where parsing failed.
 	/// @since 3.2
-	pub fn get_arg_spec(&self) -> crate::picocli::command_line::ArgSpec {
+	pub fn get_arg_spec(&self) -> ArgSpec {
 		return self.arg_spec;
 	}
 
 	/// Returns the {@code String} value for the (sub)command whose input could not be parsed.
 	/// @return the {@code String} value for the (sub)command where parsing failed.
 	/// @since 3.2
-	pub fn get_value(&self) -> java::lang::String {
+	pub fn get_value(&self) -> String {
 		return self.value;
 	}
 
-	fn create(cmd: &crate::picocli::command_line::CommandLine, ex: &java::lang::Exception, arg: &java::lang::String, i: i32, args: &[java::lang::String]) -> crate::picocli::command_line::ParameterException {
+	fn create(cmd: &CommandLine, ex: &Exception, arg: &String, i: i32, args: &[String]) -> ParameterException {
 		let msg: String = ex.getClass().getSimpleName() + ": " + ex.getLocalizedMessage() + " while processing argument at or before arg[" + i + "] '" + arg + "' in " + Arrays::toString(args) + ": " + ex.toString();
 		return ParameterException::new(cmd, msg, ex, null, arg);
 	}
 }
 
-impl java::io::Serializable for ParameterException {}
+impl Serializable for ParameterException {}
 
 /// Exception indicating that a required parameter was not specified.
 pub struct MissingParameterException {
-	base: crate::picocli::command_line::ParameterException,
-	missing: java::util::List,
+	base: ParameterException,
+	missing: List,
 }
 
 impl MissingParameterException {
 	const serialVersionUID: i64 = 5075678535706338753;
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, missing: &crate::picocli::command_line::ArgSpec, msg: &java::lang::String) -> crate::picocli::command_line::MissingParameterException {
+	pub fn new(command_line: &CommandLine, missing: &ArgSpec, msg: &String) -> MissingParameterException {
 		MissingParameterException::new(command_line, &Collections::singletonList(missing), msg)
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, missing: &java::util::Collection, msg: &java::lang::String) -> crate::picocli::command_line::MissingParameterException {
+	pub fn new(command_line: &CommandLine, missing: &Collection, msg: &String) -> MissingParameterException {
 		let mut self_ = MissingParameterException {
 			base: ParameterException::new(command_line, msg),
 			missing: null,
@@ -22816,120 +22818,120 @@ impl MissingParameterException {
 		self_
 	}
 
-	pub fn get_missing(&self) -> java::util::List {
+	pub fn get_missing(&self) -> List {
 		return self.missing;
 	}
 
-	fn create(cmd: &crate::picocli::command_line::CommandLine, missing: &java::util::Collection, separator: &java::lang::String) -> crate::picocli::command_line::MissingParameterException {
+	fn create(cmd: &CommandLine, missing: &Collection, separator: &String) -> MissingParameterException {
 		let missing_args: String = ArgSpec::describe(missing, ", ", separator, "'", "'");
 		let types: String = ArgSpec::describe_types(missing);
 		return MissingParameterException::new(cmd, missing, "Missing required " + types + ": " + missing_args);
 	}
 }
 
-impl java::io::Serializable for MissingParameterException {}
+impl Serializable for MissingParameterException {}
 
 /// Exception indicating that the user input included multiple arguments from a mutually exclusive group.
 /// @since 4.0
 pub struct MutuallyExclusiveArgsException {
-	base: crate::picocli::command_line::ParameterException,
+	base: ParameterException,
 }
 
 impl MutuallyExclusiveArgsException {
 	const serialVersionUID: i64 = -5557715106221420986;
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String) -> crate::picocli::command_line::MutuallyExclusiveArgsException {
+	pub fn new(command_line: &CommandLine, msg: &String) -> MutuallyExclusiveArgsException {
 		MutuallyExclusiveArgsException {
 			base: ParameterException::new(command_line, msg),
 		}
 	}
 }
 
-impl java::io::Serializable for MutuallyExclusiveArgsException {}
+impl Serializable for MutuallyExclusiveArgsException {}
 
 /// Exception indicating that multiple named elements have incorrectly used the same name.
 /// @since 4.0
 pub struct DuplicateNameException {
-	base: crate::picocli::command_line::InitializationException,
+	base: InitializationException,
 }
 
 impl DuplicateNameException {
 	const serialVersionUID: i64 = -4126747467955626054;
 
-	pub fn new(msg: &java::lang::String) -> crate::picocli::command_line::DuplicateNameException {
+	pub fn new(msg: &String) -> DuplicateNameException {
 		DuplicateNameException {
 			base: InitializationException::new(msg),
 		}
 	}
 }
 
-impl java::io::Serializable for DuplicateNameException {}
+impl Serializable for DuplicateNameException {}
 
 /// Exception indicating that multiple fields have been annotated with the same Option name.
 pub struct DuplicateOptionAnnotationsException {
-	base: crate::picocli::command_line::DuplicateNameException,
+	base: DuplicateNameException,
 }
 
 impl DuplicateOptionAnnotationsException {
 	const serialVersionUID: i64 = -3355128012575075641;
 
-	pub fn new(msg: &java::lang::String) -> crate::picocli::command_line::DuplicateOptionAnnotationsException {
+	pub fn new(msg: &String) -> DuplicateOptionAnnotationsException {
 		DuplicateOptionAnnotationsException {
 			base: DuplicateNameException::new(msg),
 		}
 	}
 
-	fn create(name: &java::lang::String, arg_spec1: &crate::picocli::command_line::ArgSpec, arg_spec2: &crate::picocli::command_line::ArgSpec) -> crate::picocli::command_line::DuplicateOptionAnnotationsException {
+	fn create(name: &String, arg_spec1: &ArgSpec, arg_spec2: &ArgSpec) -> DuplicateOptionAnnotationsException {
 		return DuplicateOptionAnnotationsException::new("Option name '" + name + "' is used by both " + arg_spec1.to_string() + " and " + arg_spec2.to_string());
 	}
 }
 
-impl java::io::Serializable for DuplicateOptionAnnotationsException {}
+impl Serializable for DuplicateOptionAnnotationsException {}
 
 /// Exception indicating that there was a gap in the indices of the fields annotated with {@link Parameters}.
 pub struct ParameterIndexGapException {
-	base: crate::picocli::command_line::InitializationException,
+	base: InitializationException,
 }
 
 impl ParameterIndexGapException {
 	const serialVersionUID: i64 = -1520981133257618319;
 
-	pub fn new(msg: &java::lang::String) -> crate::picocli::command_line::ParameterIndexGapException {
+	pub fn new(msg: &String) -> ParameterIndexGapException {
 		ParameterIndexGapException {
 			base: InitializationException::new(msg),
 		}
 	}
 }
 
-impl java::io::Serializable for ParameterIndexGapException {}
+impl Serializable for ParameterIndexGapException {}
 
 /// Exception indicating that a command line argument could not be mapped to any of the fields annotated with
 /// {@link Option} or {@link Parameters}.
 pub struct UnmatchedArgumentException {
-	base: crate::picocli::command_line::ParameterException,
-	unmatched: java::util::List = Collections::emptyList(),
+	base: ParameterException,
+	unmatched: List = Collections::emptyList(),
 }
 
 impl UnmatchedArgumentException {
 	const serialVersionUID: i64 = -8700426380701452440;
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String) -> crate::picocli::command_line::UnmatchedArgumentException {
+	pub fn new(command_line: &CommandLine, msg: &String) -> UnmatchedArgumentException {
 		UnmatchedArgumentException {
 			base: ParameterException::new(command_line, msg),
 			..
 		}
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, args: &java::util::Stack) -> crate::picocli::command_line::UnmatchedArgumentException {
-		UnmatchedArgumentException::new(command_line, ArrayList::new(&crate::picocli::command_line::CommandLine::reverse(args)))
+	pub fn new(command_line: &CommandLine, args: &Stack) -> UnmatchedArgumentException {
+		UnmatchedArgumentException::new(command_line, ArrayList::new(&CommandLine::reverse(args)))
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, args: &java::util::List) -> crate::picocli::command_line::UnmatchedArgumentException {
+	pub fn new(command_line: &CommandLine, args: &List) -> UnmatchedArgumentException {
 		UnmatchedArgumentException::new(command_line, args, "")
 	}
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, args: &java::util::List, extra_msg: &java::lang::String) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::UnmatchedArgumentException {
-		let mut self_ = UnmatchedArgumentException::new(command_line, crate::picocli::command_line::UnmatchedArgumentException::describe(&Assert::not_null(args, "unmatched list")?, command_line) + ": " + crate::picocli::command_line::UnmatchedArgumentException::quote_elements(args) + extra_msg);
+	pub fn new(command_line: &CommandLine, args: &List, extra_msg: &String) /* thrown(java.lang.NullPointerException) */ -> UnmatchedArgumentException {
+		let mut self_ = UnmatchedArgumentException::new(command_line, UnmatchedArgumentException::describe(&Assert::not_null(args, "unmatched list")?, command_line) + ": " + UnmatchedArgumentException::quote_elements(args) + extra_msg);
 
 		self_.unmatched = ArrayList::new(args);
 		self_
@@ -22937,23 +22939,23 @@ impl UnmatchedArgumentException {
 
 	/// Returns {@code true} and prints suggested solutions to the specified stream if such solutions exist, otherwise returns {@code false}.
 	/// @since 3.3.0
-	pub fn print_suggestions(ex: &crate::picocli::command_line::ParameterException, out: &java::io::PrintStream) -> bool {
+	pub fn print_suggestions(ex: &ParameterException, out: &PrintStream) -> bool {
 		return java::lang::instance_of::<UnmatchedArgumentException>(ex) && (ex as UnmatchedArgumentException).print_suggestions(out);
 	}
 
 	/// Returns {@code true} and prints suggested solutions to the specified writer if such solutions exist, otherwise returns {@code false}.
 	/// @since 4.0
-	pub fn print_suggestions(ex: &crate::picocli::command_line::ParameterException, writer: &java::io::PrintWriter) -> bool {
+	pub fn print_suggestions(ex: &ParameterException, writer: &PrintWriter) -> bool {
 		return java::lang::instance_of::<UnmatchedArgumentException>(ex) && (ex as UnmatchedArgumentException).print_suggestions(writer);
 	}
 
 	/// Returns the unmatched command line arguments.
 	/// @since 3.3.0
-	pub fn get_unmatched(&self) -> java::util::List {
-		return crate::picocli::command_line::UnmatchedArgumentException::strip_error_message(self.unmatched);
+	pub fn get_unmatched(&self) -> List {
+		return UnmatchedArgumentException::strip_error_message(self.unmatched);
 	}
 
-	fn strip_error_message(unmatched: &java::util::List) -> java::util::List {
+	fn strip_error_message(unmatched: &List) -> List {
 		let result: List = ArrayList::new();
 		for s in unmatched {
 			if s == null {
@@ -22969,32 +22971,32 @@ impl UnmatchedArgumentException {
 	/// Returns {@code true} if the first unmatched command line arguments resembles an option, {@code false} otherwise.
 	/// @since 3.3.0
 	pub fn is_unknown_option(&self) -> bool {
-		return crate::picocli::command_line::UnmatchedArgumentException::is_unknown_option(self.unmatched, &self.get_command_line());
+		return UnmatchedArgumentException::is_unknown_option(self.unmatched, &self.get_command_line());
 	}
 
 	/// Returns {@code true} and prints suggested solutions to the specified stream if such solutions exist, otherwise returns {@code false}.
 	/// @since 3.3.0
-	pub fn print_suggestions(&self, out: &java::io::PrintStream) -> bool {
-		return self.print_suggestions(&crate::picocli::command_line::CommandLine::new_print_writer(out, &crate::picocli::command_line::CommandLine::get_stdout_encoding()));
+	pub fn print_suggestions(&self, out: &PrintStream) -> bool {
+		return self.print_suggestions(&CommandLine::new_print_writer(out, &CommandLine::get_stdout_encoding()));
 	}
 
 	/// Returns {@code true} and prints suggested solutions to the specified stream if such solutions exist, otherwise returns {@code false}.
 	/// @since 4.0
-	pub fn print_suggestions(&self, writer: &java::io::PrintWriter) -> bool {
+	pub fn print_suggestions(&self, writer: &PrintWriter) -> bool {
 		let suggestions: List = self.get_suggestions();
 		if !suggestions.isEmpty() {
-			writer.println(if self.is_unknown_option() { "Possible solutions: " + crate::picocli::command_line::UnmatchedArgumentException::str(suggestions) } else { "Did you mean: " + crate::picocli::command_line::UnmatchedArgumentException::str(&self.prefix_command_name(suggestions)).replace(", ", " or ") + "?" });
+			writer.println(if self.is_unknown_option() { "Possible solutions: " + UnmatchedArgumentException::str(suggestions) } else { "Did you mean: " + UnmatchedArgumentException::str(&self.prefix_command_name(suggestions)).replace(", ", " or ") + "?" });
 			writer.flush();
 		}
 		return !suggestions.isEmpty();
 	}
 
-	fn str(list: &java::util::List) -> java::lang::String {
+	fn str(list: &List) -> String {
 		let s: String = list.toString();
 		return s.substring(0, s.length() - 1).substring(1);
 	}
 
-	fn prefix_command_name(&self, suggestions: &java::util::List) -> java::util::List {
+	fn prefix_command_name(&self, suggestions: &List) -> List {
 		let command_name: String = self.base.commandLine.commandSpec.name;
 		if command_name == null || command_name.trim().length() == 0 {
 			return suggestions;
@@ -23008,7 +23010,7 @@ impl UnmatchedArgumentException {
 
 	/// Returns suggested solutions if such solutions exist, otherwise returns an empty list.
 	/// @since 3.3.0
-	pub fn get_suggestions(&self) -> java::util::List {
+	pub fn get_suggestions(&self) -> List {
 		if self.unmatched.isEmpty() {
 			return Collections::emptyList();
 		}
@@ -23030,13 +23032,13 @@ impl UnmatchedArgumentException {
 		return Collections::emptyList();
 	}
 
-	fn is_unknown_option(unmatch: &java::util::List, cmd: &crate::picocli::command_line::CommandLine) -> bool {
+	fn is_unknown_option(unmatch: &List, cmd: &CommandLine) -> bool {
 		return unmatch != null && !unmatch.isEmpty() && cmd.get_command_spec().resembles_option(&unmatch.get(0));
 	}
 
-	fn describe(unmatch: &java::util::List, cmd: &crate::picocli::command_line::CommandLine) -> java::lang::String {
+	fn describe(unmatch: &List, cmd: &CommandLine) -> String {
 		let plural: String = if unmatch.size() == 1 { "" } else { "s" };
-		if crate::picocli::command_line::UnmatchedArgumentException::is_unknown_option(unmatch, cmd) {
+		if UnmatchedArgumentException::is_unknown_option(unmatch, cmd) {
 			return "Unknown option" + plural;
 		}
 		let at: String = if unmatch.size() == 1 { " at" } else { " from" };
@@ -23044,7 +23046,7 @@ impl UnmatchedArgumentException {
 		return "Unmatched argument" + plural + at + " index " + index;
 	}
 
-	fn quote_elements(list: &java::util::List) -> java::lang::String {
+	fn quote_elements(list: &List) -> String {
 		let mut result: String = "";
 		let mut suffix: String = "";
 		let mut pos: i32;
@@ -23063,35 +23065,35 @@ impl UnmatchedArgumentException {
 	}
 }
 
-impl java::io::Serializable for UnmatchedArgumentException {}
+impl Serializable for UnmatchedArgumentException {}
 
 /// Exception indicating that more values were specified for an option or parameter than its {@link Option#arity() arity} allows.
 pub struct MaxValuesExceededException {
-	base: crate::picocli::command_line::ParameterException,
+	base: ParameterException,
 }
 
 impl MaxValuesExceededException {
 	const serialVersionUID: i64 = 6536145439570100641;
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String) -> crate::picocli::command_line::MaxValuesExceededException {
+	pub fn new(command_line: &CommandLine, msg: &String) -> MaxValuesExceededException {
 		MaxValuesExceededException {
 			base: ParameterException::new(command_line, msg),
 		}
 	}
 }
 
-impl java::io::Serializable for MaxValuesExceededException {}
+impl Serializable for MaxValuesExceededException {}
 
 /// Exception indicating that an option for a single-value option field has been specified multiple times on the command line.
 pub struct OverwrittenOptionException {
-	base: crate::picocli::command_line::ParameterException,
-	overwritten_arg: crate::picocli::command_line::ArgSpec,
+	base: ParameterException,
+	overwritten_arg: ArgSpec,
 }
 
 impl OverwrittenOptionException {
 	const serialVersionUID: i64 = 1338029208271055776;
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, overwritten: &crate::picocli::command_line::ArgSpec, msg: &java::lang::String) -> crate::picocli::command_line::OverwrittenOptionException {
+	pub fn new(command_line: &CommandLine, overwritten: &ArgSpec, msg: &String) -> OverwrittenOptionException {
 		let mut self_ = OverwrittenOptionException {
 			base: ParameterException::new(command_line, msg),
 			overwritten_arg: null,
@@ -23103,30 +23105,30 @@ impl OverwrittenOptionException {
 
 	/// Returns the {@link ArgSpec} for the option which was being overwritten.
 	/// @since 3.8
-	pub fn get_overwritten(&self) -> crate::picocli::command_line::ArgSpec {
+	pub fn get_overwritten(&self) -> ArgSpec {
 		return self.overwritten_arg;
 	}
 }
 
-impl java::io::Serializable for OverwrittenOptionException {}
+impl Serializable for OverwrittenOptionException {}
 
 /// Exception indicating that an annotated field had a type for which no {@link ITypeConverter} was
 /// {@linkplain #registerConverter(Class, ITypeConverter) registered}.
 pub struct MissingTypeConverterException {
-	base: crate::picocli::command_line::ParameterException,
+	base: ParameterException,
 }
 
 impl MissingTypeConverterException {
 	const serialVersionUID: i64 = -6050931703233083760;
 
-	pub fn new(command_line: &crate::picocli::command_line::CommandLine, msg: &java::lang::String) -> crate::picocli::command_line::MissingTypeConverterException {
+	pub fn new(command_line: &CommandLine, msg: &String) -> MissingTypeConverterException {
 		MissingTypeConverterException {
 			base: ParameterException::new(command_line, msg),
 		}
 	}
 }
 
-impl java::io::Serializable for MissingTypeConverterException {}
+impl Serializable for MissingTypeConverterException {}
 
 /// {@link IDefaultValueProvider IDefaultValueProvider} implementation that loads default values for command line
 /// options and positional parameters from a properties file or {@code Properties} object.
@@ -23180,19 +23182,19 @@ impl java::io::Serializable for MissingTypeConverterException {}
 /// </pre>
 /// @since 4.1
 pub struct PropertiesDefaultProvider {
-	properties: java::util::Properties,
-	location: java::lang::String,
+	properties: Properties,
+	location: String,
 }
 
 impl PropertiesDefaultProvider {
-	pub fn new() -> crate::picocli::command_line::PropertiesDefaultProvider {
+	pub fn new() -> PropertiesDefaultProvider {
 		PropertiesDefaultProvider {
 			properties: null,
 			location: null,
 		}
 	}
 
-	pub fn new(properties: &java::util::Properties) -> crate::picocli::command_line::PropertiesDefaultProvider {
+	pub fn new(properties: &Properties) -> PropertiesDefaultProvider {
 		let mut self_ = PropertiesDefaultProvider {
 			properties: null,
 			location: null,
@@ -23202,21 +23204,21 @@ impl PropertiesDefaultProvider {
 		self_
 	}
 
-	pub fn new(file: &java::io::File) /* thrown(java.lang.NullPointerException) */ -> crate::picocli::command_line::PropertiesDefaultProvider {
-		let mut self_ = PropertiesDefaultProvider::new(&crate::picocli::command_line::PropertiesDefaultProvider::create_properties(file, null)?);
+	pub fn new(file: &File) /* thrown(java.lang.NullPointerException) */ -> PropertiesDefaultProvider {
+		let mut self_ = PropertiesDefaultProvider::new(&PropertiesDefaultProvider::create_properties(file, null)?);
 
 		self_.properties.remove("__picocli_internal_location");
 		self_.location = file.getAbsolutePath();
 		self_
 	}
 
-	fn create_properties(file: &java::io::File, command_spec: &crate::picocli::command_line::CommandSpec) -> java::util::Properties {
+	fn create_properties(file: &File, command_spec: &CommandSpec) -> Properties {
 		if file == null {
 			return Err(NullPointerException::new("file is null"));
 		}
 		if file.exists() && file.canRead() {
 			let r0 = 'try0: {
-				return match crate::picocli::command_line::PropertiesDefaultProvider::create_properties(FileInputStream::new(file), &file.getAbsolutePath(), command_spec) {
+				return match PropertiesDefaultProvider::create_properties(FileInputStream::new(file), &file.getAbsolutePath(), command_spec) {
 					Err(e) => break 'try0 Err(e),
 					Ok(s) => s,
 				};
@@ -23224,47 +23226,47 @@ impl PropertiesDefaultProvider {
 			};
 			match r0 {
 				Err(ex) if java::lang::instance_of::<Exception>(ex) => {
-					crate::picocli::command_line::CommandLine::tracer().warn("PropertiesDefaultProvider could not read defaults from %s: %s", &file.getAbsolutePath(), ex);
+					CommandLine::tracer().warn("PropertiesDefaultProvider could not read defaults from %s: %s", &file.getAbsolutePath(), ex);
 				},
 				Err(_) => (),
 				Ok(_) => {
-					return match crate::picocli::command_line::PropertiesDefaultProvider::create_properties(FileInputStream::new(file), &file.getAbsolutePath(), command_spec) {
+					return match PropertiesDefaultProvider::create_properties(FileInputStream::new(file), &file.getAbsolutePath(), command_spec) {
 						Err(e) => break 'try0 Err(e),
 						Ok(s) => s,
 					};
 				}
 			}
 		} else {
-			crate::picocli::command_line::CommandLine::tracer().warn("PropertiesDefaultProvider: defaults configuration file %s does not exist or is not readable", &file.getAbsolutePath());
+			CommandLine::tracer().warn("PropertiesDefaultProvider: defaults configuration file %s does not exist or is not readable", &file.getAbsolutePath());
 		}
 		return Properties::new();
 	}
 
-	fn create_properties(r#in: &java::io::InputStream, location_description: &java::lang::String, command_spec: &crate::picocli::command_line::CommandSpec) -> java::util::Properties {
+	fn create_properties(r#in: &InputStream, location_description: &String, command_spec: &CommandSpec) -> Properties {
 		if r#in == null {
 			return Err(NullPointerException::new("InputStream is null"));
 		}
 		let result: Properties = Properties::new();
 		let r0 = 'try0: {
 			let command: String = if command_spec == null { "unknown command" } else { command_spec.qualified_name() };
-			crate::picocli::command_line::CommandLine::tracer().debug("PropertiesDefaultProvider reading defaults from %s for %s", location_description, command);
+			CommandLine::tracer().debug("PropertiesDefaultProvider reading defaults from %s for %s", location_description, command);
 			result.load(r#in);
 			result.put("__picocli_internal_location", location_description);
 			break 'try0 Ok(());
 		};
 		match r0 {
 			Err(ioe) if java::lang::instance_of::<IOException>(ioe) => {
-				crate::picocli::command_line::CommandLine::tracer().warn("PropertiesDefaultProvider could not read defaults from %s: %s", location_description, ioe);
+				CommandLine::tracer().warn("PropertiesDefaultProvider could not read defaults from %s: %s", location_description, ioe);
 			},
 			Err(_) => (),
 			Ok(_) => (),
 		}
-		crate::picocli::command_line::CommandLine::close(r#in);
+		CommandLine::close(r#in);
 
 		return result;
 	}
 
-	fn load_properties(command_spec: &crate::picocli::command_line::CommandSpec) -> java::util::Properties {
+	fn load_properties(command_spec: &CommandSpec) -> Properties {
 		if command_spec == null {
 			unimplemented!();
 		}
@@ -23275,10 +23277,10 @@ impl PropertiesDefaultProvider {
 			let default_path: File = File::new(&p.getProperty("user.home"), properties_file_name);
 			let file: File = if path == null { default_path } else { File::new(path) };
 			if path != null {
-				crate::picocli::command_line::CommandLine::tracer().debug("PropertiesDefaultProvider using path from system property %s: %s", "picocli.defaults." + name + ".path", path);
+				CommandLine::tracer().debug("PropertiesDefaultProvider using path from system property %s: %s", "picocli.defaults." + name + ".path", path);
 			}
 			if file.canRead() {
-				return crate::picocli::command_line::PropertiesDefaultProvider::create_properties(file, command_spec)?;
+				return PropertiesDefaultProvider::create_properties(file, command_spec)?;
 			} else {
 				let mut user_object: Object = command_spec.user_object()?;
 				if user_object == null {
@@ -23286,12 +23288,12 @@ impl PropertiesDefaultProvider {
 				}
 				let cl: ClassLoader = user_object.getClass().getClassLoader();
 				if cl == null {
-					crate::picocli::command_line::CommandLine::tracer().debug("No class loader for %s; PropertiesDefaultProvider defaults configuration file %s cannot be found on classpath or user home or specified location", &user_object.getClass().getName(), properties_file_name);
+					CommandLine::tracer().debug("No class loader for %s; PropertiesDefaultProvider defaults configuration file %s cannot be found on classpath or user home or specified location", &user_object.getClass().getName(), properties_file_name);
 				} else {
 					let resource: URL = cl.getResource(properties_file_name);
 					if resource != null {
 						let r0 = 'try0: {
-							return match crate::picocli::command_line::PropertiesDefaultProvider::create_properties(&resource.openStream(), &resource.toString(), command_spec) {
+							return match PropertiesDefaultProvider::create_properties(&resource.openStream(), &resource.toString(), command_spec) {
 								Err(e) => break 'try0 Err(e),
 								Ok(s) => s,
 							};
@@ -23299,31 +23301,31 @@ impl PropertiesDefaultProvider {
 						};
 						match r0 {
 							Err(ex) if java::lang::instance_of::<Exception>(ex) => {
-								crate::picocli::command_line::CommandLine::tracer().warn("PropertiesDefaultProvider could not read defaults from %s: %s", resource, ex);
+								CommandLine::tracer().warn("PropertiesDefaultProvider could not read defaults from %s: %s", resource, ex);
 							},
 							Err(_) => (),
 							Ok(_) => {
-								return match crate::picocli::command_line::PropertiesDefaultProvider::create_properties(&resource.openStream(), &resource.toString(), command_spec) {
+								return match PropertiesDefaultProvider::create_properties(&resource.openStream(), &resource.toString(), command_spec) {
 									Err(e) => break 'try0 Err(e),
 									Ok(s) => s,
 								};
 							}
 						}
 					} else {
-						crate::picocli::command_line::CommandLine::tracer().debug("PropertiesDefaultProvider defaults configuration file %s does not exist on classpath or user home or specified location", properties_file_name);
+						CommandLine::tracer().debug("PropertiesDefaultProvider defaults configuration file %s does not exist on classpath or user home or specified location", properties_file_name);
 					}
 				}
 			}
 		}
-		return match crate::picocli::command_line::PropertiesDefaultProvider::load_properties(&command_spec.parent()) {
+		return match PropertiesDefaultProvider::load_properties(&command_spec.parent()) {
 			Err(e) => break 'try0 Err(e),
 			Ok(s) => s,
 		};
 	}
 
-	pub fn default_value(&mut self, arg_spec: &crate::picocli::command_line::ArgSpec) -> java::lang::String {
+	pub fn default_value(&mut self, arg_spec: &ArgSpec) -> String {
 		if self.properties == null {
-			self.properties = crate::picocli::command_line::PropertiesDefaultProvider::load_properties(&arg_spec.command())?;
+			self.properties = PropertiesDefaultProvider::load_properties(&arg_spec.command())?;
 			self.location = if self.properties == null { null } else { self.properties.remove("__picocli_internal_location") as String };
 		}
 		if self.properties == null || self.properties.isEmpty() {
@@ -23332,13 +23334,13 @@ impl PropertiesDefaultProvider {
 		return if arg_spec.is_option() { self.option_default_value(arg_spec as OptionSpec) } else { self.positional_default_value(arg_spec as PositionalParamSpec) };
 	}
 
-	fn option_default_value(&self, option: &crate::picocli::command_line::OptionSpec) -> java::lang::String {
+	fn option_default_value(&self, option: &OptionSpec) -> String {
 		let mut result: String = self.get_value(&option.description_key(), &option.command());
-		result = if result != null { result } else { self.get_value(&crate::picocli::command_line::PropertiesDefaultProvider::strip_prefix(&option.longest_name()), &option.command()) };
+		result = if result != null { result } else { self.get_value(&PropertiesDefaultProvider::strip_prefix(&option.longest_name()), &option.command()) };
 		return result;
 	}
 
-	fn strip_prefix(prefixed: &java::lang::String) -> java::lang::String {
+	fn strip_prefix(prefixed: &String) -> String {
 		for i in 0..prefixed.length() {
 			if Character::isJavaIdentifierPart(&prefixed.charAt(i)) {
 				return prefixed.substring(i);
@@ -23347,13 +23349,13 @@ impl PropertiesDefaultProvider {
 		return prefixed;
 	}
 
-	fn positional_default_value(&self, positional: &crate::picocli::command_line::PositionalParamSpec) -> java::lang::String {
+	fn positional_default_value(&self, positional: &PositionalParamSpec) -> String {
 		let mut result: String = self.get_value(&positional.description_key(), &positional.command());
 		result = if result != null { result } else { self.get_value(&positional.param_label(), &positional.command()) };
 		return result;
 	}
 
-	fn get_value(&self, key: &java::lang::String, spec: &crate::picocli::command_line::CommandSpec) -> java::lang::String {
+	fn get_value(&self, key: &String, spec: &CommandSpec) -> String {
 		let mut result: String = null;
 		if spec != null {
 			let cmd: String = spec.qualified_name(".");
@@ -23365,17 +23367,17 @@ impl PropertiesDefaultProvider {
 		return if key == null { null } else { self.properties.getProperty(key) };
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.getClass().getSimpleName() + "[" + self.location + "]";
 	}
 }
 
-impl crate::picocli::command_line::IDefaultValueProvider for PropertiesDefaultProvider {}
+impl IDefaultValueProvider for PropertiesDefaultProvider {}
 
 struct AbbreviationMatcher;
 
 impl AbbreviationMatcher {
-	pub fn split_into_chunks(command: &java::lang::String, case_insensitive: bool) -> java::util::List {
+	pub fn split_into_chunks(command: &String, case_insensitive: bool) -> List {
 		let result: List = ArrayList::new();
 		let mut start: i32 = 0;
 		let mut codepoint: i32;
@@ -23399,7 +23401,7 @@ impl AbbreviationMatcher {
 			while i < command.length() {
 				codepoint = command.codePointAt(i);
 				if (!case_insensitive && Character::isUpperCase(codepoint)) || '-' == codepoint {
-					let chunk: String = crate::picocli::command_line::AbbreviationMatcher::make_canonical(&command.substring(start, i));
+					let chunk: String = AbbreviationMatcher::make_canonical(&command.substring(start, i));
 					if chunk.length() > 0 {
 						result.add(chunk);
 					}
@@ -23409,7 +23411,7 @@ impl AbbreviationMatcher {
 			}
 		}
 		if start < command.length() {
-			let chunk: String = crate::picocli::command_line::AbbreviationMatcher::make_canonical(&command.substring(start));
+			let chunk: String = AbbreviationMatcher::make_canonical(&command.substring(start));
 			if chunk.length() > 0 {
 				result.add(chunk);
 			}
@@ -23417,7 +23419,7 @@ impl AbbreviationMatcher {
 		return result;
 	}
 
-	fn make_canonical(str: &java::lang::String) -> java::lang::String {
+	fn make_canonical(str: &String) -> String {
 		if "-".equals(str) {
 			return "";
 		}
@@ -23429,23 +23431,23 @@ impl AbbreviationMatcher {
 	}
 
 	/// Returns the non-abbreviated name if found, otherwise returns the specified original abbreviation name.
-	pub fn r#match<T>(map: &java::util::Map, abbreviation: &java::lang::String, case_insensitive: bool, source: &crate::picocli::command_line::CommandLine) -> crate::picocli::command_line::MatchResult {
+	pub fn r#match<T>(map: &Map, abbreviation: &String, case_insensitive: bool, source: &CommandLine) -> MatchResult {
 		let mut result: MatchResult<T> = MatchResult<T>::new(abbreviation, &map.get(abbreviation));
 		if result.has_value() || map.isEmpty() {
 			return result;
 		}
-		let abbreviated_key_chunks: List = crate::picocli::command_line::AbbreviationMatcher::split_into_chunks(abbreviation, case_insensitive);
+		let abbreviated_key_chunks: List = AbbreviationMatcher::split_into_chunks(abbreviation, case_insensitive);
 		let candidates: Map = LinkedHashMap::new();
 		for entry in map.entrySet() {
-			let key_chunks: List = crate::picocli::command_line::AbbreviationMatcher::split_into_chunks(&entry.getKey(), case_insensitive);
-			if crate::picocli::command_line::AbbreviationMatcher::match_key_chunks(abbreviated_key_chunks, key_chunks, case_insensitive) {
+			let key_chunks: List = AbbreviationMatcher::split_into_chunks(&entry.getKey(), case_insensitive);
+			if AbbreviationMatcher::match_key_chunks(abbreviated_key_chunks, key_chunks, case_insensitive) {
 				if !result.has_value() {
 					result = MatchResult<T>::new(&entry.getKey(), &entry.getValue());
 				}
 				candidates.put(&entry.getKey(), &entry.getValue());
 			}
 		}
-		if !crate::picocli::command_line::AbbreviationMatcher::is_all_candidates_same(&candidates.values()) {
+		if !AbbreviationMatcher::is_all_candidates_same(&candidates.values()) {
 			let str: String = candidates.keySet().toString();
 			return Err(ParameterException::new(source, "Error: '" + abbreviation + "' is not unique: it matches '" + str.substring(1, str.length() - 1).replace(", ", "', '") + "'"));
 		}
@@ -23453,19 +23455,19 @@ impl AbbreviationMatcher {
 		return result;
 	}
 
-	fn match_key_chunks(abbreviated_key_chunks: &java::util::List, key_chunks: &java::util::List, case_insensitive: bool) -> bool {
+	fn match_key_chunks(abbreviated_key_chunks: &List, key_chunks: &List, case_insensitive: bool) -> bool {
 		if abbreviated_key_chunks.size() > key_chunks.size() {
 			return false;
 		}
 		let mut match_count: i32 = 0;
-		if crate::picocli::command_line::AbbreviationMatcher::is_non_alphabetic(&key_chunks.get(0)) {
+		if AbbreviationMatcher::is_non_alphabetic(&key_chunks.get(0)) {
 			// non-alphabetic prefix must be exactly the same
 			if !key_chunks.get(0).equals(&abbreviated_key_chunks.get(0)) {
 				return false;
 			}
 			match_count += 1;
 		}
-		if !crate::picocli::command_line::AbbreviationMatcher::starts_with(&key_chunks.get(match_count), &abbreviated_key_chunks.get(match_count), case_insensitive) {
+		if !AbbreviationMatcher::starts_with(&key_chunks.get(match_count), &abbreviated_key_chunks.get(match_count), case_insensitive) {
 			// first alphabetic chunk must match
 			return false;
 		}
@@ -23476,7 +23478,7 @@ impl AbbreviationMatcher {
 			while i < abbreviated_key_chunks.size() {
 				let mut found: bool = false;
 				for j in last_match_chunk..key_chunks.size() {
-					if (found = crate::picocli::command_line::AbbreviationMatcher::starts_with(&key_chunks.get(j), &abbreviated_key_chunks.get(i), case_insensitive)) {
+					if (found = AbbreviationMatcher::starts_with(&key_chunks.get(j), &abbreviated_key_chunks.get(i), case_insensitive)) {
 						last_match_chunk = j + 1;
 						break;
 					}
@@ -23492,7 +23494,7 @@ impl AbbreviationMatcher {
 		return match_count == abbreviated_key_chunks.size();
 	}
 
-	fn starts_with(str: &java::lang::String, prefix: &java::lang::String, case_insensitive: bool) -> bool {
+	fn starts_with(str: &String, prefix: &String, case_insensitive: bool) -> bool {
 		if prefix.length() > str.length() {
 			return false;
 		}
@@ -23500,7 +23502,7 @@ impl AbbreviationMatcher {
 		return if case_insensitive { str_prefix.equalsIgnoreCase(prefix) } else { str_prefix.equals(prefix) };
 	}
 
-	fn is_non_alphabetic(str: &java::lang::String) -> bool {
+	fn is_non_alphabetic(str: &String) -> bool {
 		{
 			let mut i: i32 = 0;
 			let mut codepoint: i32;
@@ -23515,7 +23517,7 @@ impl AbbreviationMatcher {
 		return true;
 	}
 
-	fn is_all_candidates_same<T>(candidates: &java::util::Collection) -> bool {
+	fn is_all_candidates_same<T>(candidates: &Collection) -> bool {
 		if candidates.isEmpty() {
 			return true;
 		}
@@ -23532,12 +23534,12 @@ impl AbbreviationMatcher {
 }
 
 struct MatchResult<V> {
-	full_name: java::lang::String,
+	full_name: String,
 	value: V,
 }
 
 impl<V> MatchResult {
-	fn new(full_name: &java::lang::String, value: V) -> crate::picocli::command_line::MatchResult {
+	fn new(full_name: &String, value: V) -> MatchResult {
 		let mut self_ = MatchResult {
 			full_name: null,
 			value: null,
@@ -23548,7 +23550,7 @@ impl<V> MatchResult {
 		self_
 	}
 
-	fn get_full_name(&self) -> java::lang::String {
+	fn get_full_name(&self) -> String {
 		return self.full_name;
 	}
 
@@ -23560,7 +23562,7 @@ impl<V> MatchResult {
 		return self.value;
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if !(java::lang::instance_of::<MatchResult>(o)) {
 			return false;
 		}

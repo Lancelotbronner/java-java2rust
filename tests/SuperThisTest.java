@@ -71,26 +71,27 @@ public class SuperThisTest {
 					x: i32,
 				}
 				
-				impl B for B {
+				impl crate::B for B {
 					fn m(&self) -> i32 { 1 }
 				}
 				
-				trait A: B {
+				trait A: crate::B {
 					fn m2(&self) -> i32;
 				}
 				
 				struct A {
-					base: B,
+					base: crate::B,
 					y: i32,
 				}
 				
-				impl B for A {
+				impl crate::B for A {
 					fn m(&self) -> i32 { 1 }
 				}
 				
-				impl A for A {
+				impl crate::A for A {
 					fn m2(&self) -> i32 { self.base.m() + self.base.x + self.y }
-				}""");
+				}
+				""");
 	}
 
 	// D-MUT: a call on `super` is a call on the instance (its composed `base` half), so a superclass
@@ -117,30 +118,31 @@ public class SuperThisTest {
 					x: i32,
 				}
 				
-				impl B for B {
+				impl crate::B for B {
 					fn bump(&mut self) { self.x = self.x + 1 }
 				}
 				
-				trait A: B {
+				trait A: crate::B {
 					fn n(&mut self);
 					fn q(&mut self) -> i32;
 				}
 				
 				struct A {
-					base: B,
+					base: crate::B,
 				}
 				
-				impl B for A {
+				impl crate::B for A {
 					fn bump(&mut self) { self.base.x = self.base.x + 1 }
 				}
 				
-				impl A for A {
+				impl crate::A for A {
 					fn n(&mut self) { self.base.bump() }
 					fn q(&mut self) -> i32 {
 						self.base.bump();
 						return self.base.x;
 					}
-				}""");
+				}
+				""");
 	}
 
 	// The optional type name of `<Type>.super.<member>` — an outer instance or an interface hop — is
@@ -189,12 +191,14 @@ public class SuperThisTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct Blown {
-					base: java::lang::RuntimeException,
+					base: RuntimeException,
 				}
 				
 				impl Blown {
-					fn new(message: &java::lang::String) -> crate::Blown {
+					fn new(message: &String) -> crate::Blown {
 						let mut self_ = Blown {
 							base: RuntimeException::new(message),
 						};
@@ -204,7 +208,8 @@ public class SuperThisTest {
 					}
 				}
 				
-				impl java::io::Serializable for Blown {}""");
+				impl java::io::Serializable for Blown {}
+				""");
 	}
 
 }

@@ -1,3 +1,4 @@
+use crate::org::apache::commons::lang3::concurrent::*;
 use java::util::concurrent::Callable;
 use java::util::concurrent::FutureTask;
 
@@ -10,13 +11,13 @@ impl FutureTasks {
 	/// @param <V> The result type returned by this FutureTask's {@code get} methods.
 	/// @param callable the Callable task.
 	/// @return a new FutureTask.
-	pub fn run<V>(callable: &java::util::concurrent::Callable) -> java::util::concurrent::FutureTask {
+	pub fn run<V>(callable: &Callable) -> FutureTask {
 		/* final */ let future_task: FutureTask = FutureTask::new(callable);
 		future_task.run();
 		return future_task;
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::concurrent::future_tasks::FutureTasks {
+	fn new() -> FutureTasks {
 	// No instances needed.
 		FutureTasks
 	}

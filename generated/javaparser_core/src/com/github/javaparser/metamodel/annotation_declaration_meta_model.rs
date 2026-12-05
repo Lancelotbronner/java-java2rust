@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration;
 use java::util::Optional;
@@ -9,11 +10,11 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct AnnotationDeclarationMetaModel {
-	base: crate::com::github::javaparser::metamodel::type_declaration_meta_model::TypeDeclarationMetaModel,
+	base: TypeDeclarationMetaModel,
 }
 
 impl AnnotationDeclarationMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::annotation_declaration_meta_model::AnnotationDeclarationMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> AnnotationDeclarationMetaModel {
 		AnnotationDeclarationMetaModel {
 			base: TypeDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<AnnotationDeclaration>(), "AnnotationDeclaration", "com.github.javaparser.ast.body", false, false),
 		}

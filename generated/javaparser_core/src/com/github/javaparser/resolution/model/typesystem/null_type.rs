@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::resolution::model::typesystem::*;
+use java::lang::*;
 use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
 /// This is a virtual type used to represent null values.
@@ -5,7 +7,7 @@ use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedTy
 pub struct NullType;
 
 impl NullType {
-	fn new() -> crate::com::github::javaparser::resolution::model::typesystem::null_type::NullType {
+	fn new() -> NullType {
 	// prevent instantiation
 		NullType
 	}
@@ -22,7 +24,7 @@ impl NullType {
 		return false;
 	}
 
-	pub fn describe(&self) -> java::lang::String {
+	pub fn describe(&self) -> String {
 		return "null";
 	}
 
@@ -30,11 +32,11 @@ impl NullType {
 		return false;
 	}
 
-	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &ResolvedType) -> bool {
 		return Err(UnsupportedOperationException::new("It does not make sense to assign a value to null, it can only be assigned"));
 	}
 }
 
-impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for NullType {}
+impl ResolvedType for NullType {}
 
-pub static INSTANCE: crate::com::github::javaparser::resolution::model::typesystem::null_type::NullType = NullType::new();
+pub static INSTANCE: NullType = NullType::new();

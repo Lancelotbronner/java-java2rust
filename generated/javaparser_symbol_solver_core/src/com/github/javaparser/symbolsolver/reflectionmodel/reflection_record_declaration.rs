@@ -1,9 +1,11 @@
+use crate::com::github::javaparser::symbolsolver::reflectionmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::resolution::context::Context;
 use javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations;
+use javaparser_core::com::github::javaparser::resolution::declarations::*;
 use javaparser_core::com::github::javaparser::resolution::logic::method_resolution_capability::MethodResolutionCapability;
 use javaparser_core::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic;
 use javaparser_core::com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder;
@@ -18,12 +20,12 @@ use crate::com::github::javaparser::symbolsolver::reflectionmodel::comparators::
 use java::lang::reflect::Field;
 use java::lang::reflect::Method;
 use java::lang::reflect::Modifier;
-use java::util;
+use java::util::*;
 use java::util::function::Predicate;
 use java::util::stream::Collectors;
 
 /// @author Federico Tomassetti
-pub trait ReflectionRecordDeclaration: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration {
+pub trait ReflectionRecordDeclaration: AbstractTypeDeclaration {
 	/// ///
 	/// /// Fields
 	/// ///
@@ -33,64 +35,64 @@ pub trait ReflectionRecordDeclaration: crate::com::github::javaparser::symbolsol
 	/// ///
 	/// /// Public methods
 	/// ///
-	fn get_declared_methods(&self) -> java::util::Set;
-	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List;
-	fn equals(&self, o: &java::lang::Object) -> bool;
+	fn get_declared_methods(&self) -> Set;
+	fn get_ancestors(&self, accept_incomplete_list: bool) -> List;
+	fn equals(&self, o: &Object) -> bool;
 	fn hash_code(&self) -> i32;
-	fn get_package_name(&self) -> java::lang::String;
-	fn get_class_name(&self) -> java::lang::String;
-	fn get_qualified_name(&self) -> java::lang::String;
-	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
-	fn to_string(&self) -> java::lang::String;
-	fn get_usage(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
-	fn solve_method_as_usage(&self, name: &java::lang::String, arguments_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameter_values: &java::util::List) -> java::util::Optional;
-	fn can_be_assigned_to(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool;
-	fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool;
+	fn get_package_name(&self) -> String;
+	fn get_class_name(&self) -> String;
+	fn get_qualified_name(&self) -> String;
+	fn solve_method(&self, name: &String, arguments_types: &List, static_only: bool) -> SymbolReference;
+	fn to_string(&self) -> String;
+	fn get_usage(&self, node: &Node) -> ResolvedType;
+	fn solve_method_as_usage(&self, name: &String, arguments_types: &List, invokation_context: &Context, type_parameter_values: &List) -> Optional;
+	fn can_be_assigned_to(&self, other: &ResolvedReferenceTypeDeclaration) -> bool;
+	fn is_assignable_by(&self, r#type: &ResolvedType) -> bool;
 	fn is_type_parameter(&self) -> bool;
-	fn get_field(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration;
-	fn get_all_fields(&self) -> java::util::List;
-	fn solve_symbol(&self, name: &java::lang::String, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
-	fn has_directly_annotation(&self, canonical_name: &java::lang::String) -> bool;
-	fn has_field(&self, name: &java::lang::String) -> bool;
-	fn is_assignable_by(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool;
-	fn get_name(&self) -> java::lang::String;
+	fn get_field(&self, name: &String) -> ResolvedFieldDeclaration;
+	fn get_all_fields(&self) -> List;
+	fn solve_symbol(&self, name: &String, type_solver: &TypeSolver) -> SymbolReference;
+	fn has_directly_annotation(&self, canonical_name: &String) -> bool;
+	fn has_field(&self, name: &String) -> bool;
+	fn is_assignable_by(&self, other: &ResolvedReferenceTypeDeclaration) -> bool;
+	fn get_name(&self) -> String;
 	fn is_field(&self) -> bool;
 	fn is_parameter(&self) -> bool;
 	fn is_type(&self) -> bool;
 	fn is_record(&self) -> bool;
-	fn get_super_class(&self) -> java::util::Optional;
-	fn get_all_super_classes(&self) -> java::util::List;
-	fn get_interfaces(&self) -> java::util::List;
-	fn get_all_interfaces(&self) -> java::util::List;
+	fn get_super_class(&self) -> Optional;
+	fn get_all_super_classes(&self) -> List;
+	fn get_interfaces(&self) -> List;
+	fn get_all_interfaces(&self) -> List;
 	fn is_interface(&self) -> bool;
-	fn get_type_parameters(&self) -> java::util::List;
-	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
-	fn get_constructors(&self) -> java::util::List;
-	fn container_type(&self) -> java::util::Optional;
-	fn internal_types(&self) -> java::util::Set;
-	fn to_ast(&self) -> java::util::Optional;
+	fn get_type_parameters(&self) -> List;
+	fn access_specifier(&self) -> AccessSpecifier;
+	fn get_constructors(&self) -> List;
+	fn container_type(&self) -> Optional;
+	fn internal_types(&self) -> Set;
+	fn to_ast(&self) -> Optional;
 	/// ///
 	/// /// Protected methods
 	/// ///
-	fn record(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
-	fn object(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
+	fn record(&self) -> ResolvedReferenceType;
+	fn object(&self) -> ResolvedReferenceType;
 }
 
 pub struct ReflectionRecordDeclaration {
-	base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration,
-	clazz: java::lang::Class,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	reflection_class_adapter: crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_class_adapter::ReflectionClassAdapter,
+	base: AbstractTypeDeclaration,
+	clazz: Class,
+	type_solver: TypeSolver,
+	reflection_class_adapter: ReflectionClassAdapter,
 }
 
-impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration for ReflectionRecordDeclaration {
+impl AbstractTypeDeclaration for ReflectionRecordDeclaration {
 	/*
 	     * Returns all methods which have distinct "enhanced" signature declared in this type and all members.
 	     * An "enhanced" signature include the return type which is used sometimes to identify functional interfaces.
 	     * This is a different implementation from the previous one which returned all methods which have a distinct
 	     * signature (based on method name and qualified parameter types)
 	     */
-	fn get_all_methods(&self) -> java::util::Set {
+	fn get_all_methods(&self) -> Set {
 		let methods: Set = HashSet::new();
 		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
@@ -123,7 +125,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	fn is_functional_interface(&self) -> bool { FunctionalInterfaceLogic::get_functional_method(self).isPresent() }
 }
 
-impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_record_declaration::ReflectionRecordDeclaration for ReflectionRecordDeclaration {
+impl ReflectionRecordDeclaration for ReflectionRecordDeclaration {
 	/// ///
 	/// /// Fields
 	/// ///
@@ -133,9 +135,9 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 	/// ///
 	/// /// Public methods
 	/// ///
-	fn get_declared_methods(&self) -> java::util::Set { self.reflection_class_adapter.get_declared_methods() }
-	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List { self.reflection_class_adapter.get_ancestors()? }
-	fn equals(&self, o: &java::lang::Object) -> bool {
+	fn get_declared_methods(&self) -> Set { self.reflection_class_adapter.get_declared_methods() }
+	fn get_ancestors(&self, accept_incomplete_list: bool) -> List { self.reflection_class_adapter.get_ancestors()? }
+	fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -149,21 +151,21 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 		return true;
 	}
 	fn hash_code(&self) -> i32 { self.clazz.hashCode() }
-	fn get_package_name(&self) -> java::lang::String {
+	fn get_package_name(&self) -> String {
 		if self.clazz.getPackage() != null {
 			return self.clazz.getPackage().getName();
 		}
 		unimplemented!();
 	}
-	fn get_class_name(&self) -> java::lang::String {
+	fn get_class_name(&self) -> String {
 		let canonical_name: String = self.clazz.getCanonicalName();
 		if canonical_name != null && self.get_package_name() != null {
 			return canonical_name.substring(self.get_package_name().length() + 1, &canonical_name.length());
 		}
 		unimplemented!();
 	}
-	fn get_qualified_name(&self) -> java::lang::String { self.clazz.getCanonicalName() }
-	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn get_qualified_name(&self) -> String { self.clazz.getCanonicalName() }
+	fn solve_method(&self, name: &String, arguments_types: &List, static_only: bool) -> SymbolReference {
 		let static_filter: Predicate = |m| !static_only || (static_only && Modifier::isStatic(&m.getModifiers()));
 		let candidate_solved_methods: List = ArrayList::new();
 		// First consider the directly-declared methods.
@@ -199,9 +201,9 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 		}
 		return MethodResolutionLogic::find_most_applicable(candidate_solved_methods, name, arguments_types, self.type_solver)?;
 	}
-	fn to_string(&self) -> java::lang::String { self.getClass().getSimpleName() + "{" + "clazz=" + self.get_id() + '}' }
-	fn get_usage(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType { ReferenceTypeImpl::new(self) }
-	fn solve_method_as_usage(&self, name: &java::lang::String, arguments_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameter_values: &java::util::List) -> java::util::Optional {
+	fn to_string(&self) -> String { self.getClass().getSimpleName() + "{" + "clazz=" + self.get_id() + '}' }
+	fn get_usage(&self, node: &Node) -> ResolvedType { ReferenceTypeImpl::new(self) }
+	fn solve_method_as_usage(&self, name: &String, arguments_types: &List, invokation_context: &Context, type_parameter_values: &List) -> Optional {
 		let method_usages: List = ArrayList::new();
 		let all_methods: List = Arrays::stream(&self.clazz.getDeclaredMethods()).filter(|m| m.getName().equals(name)).sorted(MethodComparator::new()).collect(&Collectors::toList());
 		for method in all_methods {
@@ -236,7 +238,7 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 		let r#ref: Optional = MethodResolutionLogic::find_most_applicable_usage(method_usages, name, arguments_types, self.type_solver)?;
 		return r#ref;
 	}
-	fn can_be_assigned_to(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool {
+	fn can_be_assigned_to(&self, other: &ResolvedReferenceTypeDeclaration) -> bool {
 		if java::lang::instance_of::<LambdaArgumentTypePlaceholder>(other) {
 			return self.is_functional_interface();
 		}
@@ -253,11 +255,11 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 		}
 		return false;
 	}
-	fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool { self.reflection_class_adapter.is_assignable_by(r#type) }
+	fn is_assignable_by(&self, r#type: &ResolvedType) -> bool { self.reflection_class_adapter.is_assignable_by(r#type) }
 	fn is_type_parameter(&self) -> bool { false }
-	fn get_field(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration { self.reflection_class_adapter.get_field(name)? }
-	fn get_all_fields(&self) -> java::util::List { self.reflection_class_adapter.get_all_fields() }
-	fn solve_symbol(&self, name: &java::lang::String, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn get_field(&self, name: &String) -> ResolvedFieldDeclaration { self.reflection_class_adapter.get_field(name)? }
+	fn get_all_fields(&self) -> List { self.reflection_class_adapter.get_all_fields() }
+	fn solve_symbol(&self, name: &String, type_solver: &TypeSolver) -> SymbolReference {
 		for field in self.clazz.getFields() {
 			if field.getName().equals(name) {
 				return SymbolReference::solved(ReflectionFieldDeclaration::new(field, type_solver));
@@ -265,21 +267,21 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 		}
 		return SymbolReference::unsolved(java::lang::class_of::<ResolvedValueDeclaration>());
 	}
-	fn has_directly_annotation(&self, canonical_name: &java::lang::String) -> bool { self.reflection_class_adapter.has_directly_annotation(canonical_name) }
-	fn has_field(&self, name: &java::lang::String) -> bool { self.reflection_class_adapter.has_field(name) }
-	fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool { self.reflection_class_adapter.is_assignable_by(r#type) }
-	fn get_name(&self) -> java::lang::String { self.clazz.getSimpleName() }
+	fn has_directly_annotation(&self, canonical_name: &String) -> bool { self.reflection_class_adapter.has_directly_annotation(canonical_name) }
+	fn has_field(&self, name: &String) -> bool { self.reflection_class_adapter.has_field(name) }
+	fn is_assignable_by(&self, r#type: &ResolvedType) -> bool { self.reflection_class_adapter.is_assignable_by(r#type) }
+	fn get_name(&self) -> String { self.clazz.getSimpleName() }
 	fn is_field(&self) -> bool { false }
 	fn is_parameter(&self) -> bool { false }
 	fn is_type(&self) -> bool { true }
 	fn is_record(&self) -> bool { true }
-	fn get_super_class(&self) -> java::util::Optional {
+	fn get_super_class(&self) -> Optional {
 		if !self.reflection_class_adapter.get_super_class()?.isPresent() {
 			return Optional::empty();
 		}
 		return Optional::of(&self.reflection_class_adapter.get_super_class()?.get());
 	}
-	fn get_all_super_classes(&self) -> java::util::List {
+	fn get_all_super_classes(&self) -> List {
 		let superclasses: List = ArrayList::new();
 		self.get_super_class()?.ifPresent(|super_class| {
 			superclasses.add(super_class);
@@ -290,8 +292,8 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 		}
 		return superclasses;
 	}
-	fn get_interfaces(&self) -> java::util::List { self.reflection_class_adapter.get_interfaces()? }
-	fn get_all_interfaces(&self) -> java::util::List {
+	fn get_interfaces(&self) -> List { self.reflection_class_adapter.get_interfaces()? }
+	fn get_all_interfaces(&self) -> List {
 		let interfaces: List = ArrayList::new();
 		for interface_declaration in self.get_interfaces()? {
 			interfaces.add(interface_declaration);
@@ -303,23 +305,23 @@ impl crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_r
 		return interfaces;
 	}
 	fn is_interface(&self) -> bool { self.clazz.isInterface() }
-	fn get_type_parameters(&self) -> java::util::List { self.reflection_class_adapter.get_type_parameters() }
-	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier { ReflectionFactory::modifiers_to_access_level(&self.clazz.getModifiers()) }
-	fn get_constructors(&self) -> java::util::List { self.reflection_class_adapter.get_constructors() }
-	fn container_type(&self) -> java::util::Optional { self.reflection_class_adapter.container_type()? }
-	fn internal_types(&self) -> java::util::Set { Arrays::stream(&self.clazz.getDeclaredClasses()).map(|ic| ReflectionFactory::type_declaration_for(ic, self.type_solver)?).collect(&Collectors::toSet()) }
-	fn to_ast(&self) -> java::util::Optional { Optional::empty() }
+	fn get_type_parameters(&self) -> List { self.reflection_class_adapter.get_type_parameters() }
+	fn access_specifier(&self) -> AccessSpecifier { ReflectionFactory::modifiers_to_access_level(&self.clazz.getModifiers()) }
+	fn get_constructors(&self) -> List { self.reflection_class_adapter.get_constructors() }
+	fn container_type(&self) -> Optional { self.reflection_class_adapter.container_type()? }
+	fn internal_types(&self) -> Set { Arrays::stream(&self.clazz.getDeclaredClasses()).map(|ic| ReflectionFactory::type_declaration_for(ic, self.type_solver)?).collect(&Collectors::toSet()) }
+	fn to_ast(&self) -> Optional { Optional::empty() }
 	/// ///
 	/// /// Protected methods
 	/// ///
-	fn record(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType { ReferenceTypeImpl::new(&self.type_solver.get_solved_java_lang_record()?) }
-	fn object(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType { ReferenceTypeImpl::new(&self.type_solver.get_solved_java_lang_object()?) }
+	fn record(&self) -> ResolvedReferenceType { ReferenceTypeImpl::new(&self.type_solver.get_solved_java_lang_record()?) }
+	fn object(&self) -> ResolvedReferenceType { ReferenceTypeImpl::new(&self.type_solver.get_solved_java_lang_object()?) }
 }
 
 impl ReflectionRecordDeclaration {
-	pub fn new(clazz: &java::lang::Class, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_record_declaration::ReflectionRecordDeclaration {
+	pub fn new(clazz: &Class, type_solver: &TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> ReflectionRecordDeclaration {
 		let mut self_ = ReflectionRecordDeclaration {
-			base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration::new(),
+			base: AbstractTypeDeclaration::new(),
 			clazz: null,
 			type_solver: null,
 			reflection_class_adapter: null,
@@ -343,7 +345,7 @@ impl ReflectionRecordDeclaration {
 		if clazz.isEnum() {
 			return Err(IllegalArgumentException::new("Class should not be an enum"));
 		}
-		if !crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration::is_record_type(clazz) {
+		if !AbstractTypeDeclaration::is_record_type(clazz) {
 			return Err(IllegalArgumentException::new("Class should be a record"));
 		}
 		self_.clazz = clazz;
@@ -353,32 +355,32 @@ impl ReflectionRecordDeclaration {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration for ReflectionRecordDeclaration {}
+impl ResolvedRecordDeclaration for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration for ReflectionRecordDeclaration {}
+impl ResolvedReferenceTypeDeclaration for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for ReflectionRecordDeclaration {}
+impl ResolvedTypeDeclaration for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionRecordDeclaration {}
+impl ResolvedDeclaration for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionRecordDeclaration {}
+impl AssociableToAST for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for ReflectionRecordDeclaration {}
+impl ResolvedTypeParametrizable for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for ReflectionRecordDeclaration {}
+impl ResolvedTypeParametrizable for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for ReflectionRecordDeclaration {}
+impl HasAccessSpecifier for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::resolution::logic::method_resolution_capability::MethodResolutionCapability for ReflectionRecordDeclaration {}
+impl MethodResolutionCapability for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::symbolsolver::core::resolution::method_usage_resolution_capability::MethodUsageResolutionCapability for ReflectionRecordDeclaration {}
+impl MethodUsageResolutionCapability for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration for ReflectionRecordDeclaration {}
+impl ResolvedReferenceTypeDeclaration for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for ReflectionRecordDeclaration {}
+impl ResolvedTypeDeclaration for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionRecordDeclaration {}
+impl ResolvedDeclaration for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionRecordDeclaration {}
+impl AssociableToAST for ReflectionRecordDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for ReflectionRecordDeclaration {}
+impl ResolvedTypeParametrizable for ReflectionRecordDeclaration {}

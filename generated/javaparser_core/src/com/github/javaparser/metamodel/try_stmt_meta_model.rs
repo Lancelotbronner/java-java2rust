@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt;
 use java::util::Optional;
@@ -9,15 +10,15 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct TryStmtMetaModel {
-	base: crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel,
-	catch_clauses_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	finally_block_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	resources_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	try_block_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: StatementMetaModel,
+	catch_clauses_property_meta_model: PropertyMetaModel,
+	finally_block_property_meta_model: PropertyMetaModel,
+	resources_property_meta_model: PropertyMetaModel,
+	try_block_property_meta_model: PropertyMetaModel,
 }
 
 impl TryStmtMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::try_stmt_meta_model::TryStmtMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> TryStmtMetaModel {
 		TryStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<TryStmt>(), "TryStmt", "com.github.javaparser.ast.stmt", false, false),
 			catch_clauses_property_meta_model: null,

@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::util::Arrays;
 use java::util::function::IntFunction;
 use crate::org::apache::commons::lang3::function::failable_int_function::FailableIntFunction;
@@ -118,7 +120,7 @@ impl ArrayFill {
 	/// @throws E Thrown by the given {@code generator}.
 	/// @see Arrays#setAll(Object[], IntFunction)
 	/// @since 3.18.0
-	pub fn fill<T, E: java::lang::Throwable>(array: &mut [T], generator: &crate::org::apache::commons::lang3::function::failable_int_function::FailableIntFunction) -> &[T] {
+	pub fn fill<T, E: Throwable>(array: &mut [T], generator: &FailableIntFunction) -> &[T] {
 		if array != null && generator != null {
 			for i in 0..array.length {
 				array[i] = generator.apply(i);
@@ -140,7 +142,7 @@ impl ArrayFill {
 		return a;
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::array_fill::ArrayFill {
+	fn new() -> ArrayFill {
 	// no instances
 		ArrayFill
 	}

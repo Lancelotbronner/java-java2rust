@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::changes::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional;
@@ -5,7 +7,7 @@ use crate::com::github::javaparser::utils::utils::Utils;
 
 /// This represents a change that has happened to a specific Node.
 pub trait Change {
-	fn evaluate(&self, csm_conditional: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn evaluate(&self, csm_conditional: &CsmConditional, node: &Node) -> bool {
 		match csm_conditional.get_condition() {
 			Condition::Flag => csm_conditional.get_properties().stream().anyMatch(|p| self.get_value(p, node) as Boolean),
 			Condition::IsNotEmpty => !Utils::value_is_null_or_empty(&self.get_value(&csm_conditional.get_property()?, node)),
@@ -58,7 +60,7 @@ pub trait Change {
 	     * could deduce that EXPRESSION_BODY and BODY actually represent the same field
 	     * but the validation condition must not be checked.
 	     */
-	fn is_evaluated_on_derived_property(&self, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty) -> bool {
+	fn is_evaluated_on_derived_property(&self, property: &ObservableProperty) -> bool {
 		let current_property: ObservableProperty = self.get_property();
 		/* 
 	         * By convention we admit that the derived property is suffixed with the name of
@@ -67,7 +69,7 @@ pub trait Change {
 	         * could deduce that EXPRESSION_BODY and BODY actually represent the same
 	         * field but the validation condition must not be checked.
 	         * Be careful because NoChange property must not affect this evaluation.
-	         */ 
+	         */
 		return current_property != null && (property.is_derived() && property.name().endsWith(&current_property.name()));
 	}
 
@@ -78,7 +80,7 @@ pub trait Change {
 	     * could deduce that EXPRESSION_BODY and BODY actually represent the same
 	     * property but the validation condition is not checked.
 	     */
-	fn get_property(&self) -> crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
+	fn get_property(&self) -> ObservableProperty;
 
-	fn get_value(&self, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object;
+	fn get_value(&self, property: &ObservableProperty, node: &Node) -> Object;
 }

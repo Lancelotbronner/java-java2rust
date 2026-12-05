@@ -1,10 +1,12 @@
+use crate::com::github::javaparser::symbolsolver::reflectionmodel::comparators::*;
+use java::lang::*;
 use java::util::Comparator;
 
 /// @author Federico Tomassetti
 pub struct ClassComparator;
 
 impl ClassComparator {
-	pub fn compare(&self, o1: &java::lang::Class, o2: &java::lang::Class) -> i32 {
+	pub fn compare(&self, o1: &Class, o2: &Class) -> i32 {
 		let mut sub_compare: i32;
 		sub_compare = o1.getCanonicalName().compareTo(&o2.getCanonicalName());
 		if sub_compare != 0 {
@@ -30,4 +32,4 @@ impl ClassComparator {
 	}
 }
 
-impl java::util::Comparator for ClassComparator {}
+impl Comparator for ClassComparator {}

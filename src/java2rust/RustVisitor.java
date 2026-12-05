@@ -349,13 +349,16 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 	public void visit(final ClassOrInterfaceType n, final Object arg) {
 		printJavaComment(n.getComment().orElse(null), arg);
 
-		// D1: resolvable types print as their bare simple name, and their type arguments
-		// as well — except for a JDK type, whose list is dropped (see
-		// printTypeArgsUnlessJdk).
+		// Source-written type names stay simple when unqualified or visible through the
+		// unit's package/imports; other qualified names keep their registered or D-JDK path.
+		// JDK type arguments are dropped (see {@link printTypeArgsUnlessJdk}).
 		try {
 			ResolvedType ty = n.resolve();
 			if (ty != null && ty.isReferenceType()) {
-				printer.print(this.transpiler.typeMapper.typeName(ty.asReferenceType()));
+				printer.print(this.transpiler.typeMapper.typeName(
+					ty.asReferenceType(),
+					n,
+					RustData.unitModule(n)));
 				printTypeArgsUnlessJdk(n, ty.asReferenceType().getQualifiedName(), arg);
 				return;
 			}
@@ -393,8 +396,8 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 
 	/// The type arguments of a type printed from source syntax: none for a JDK type — the
 	/// assumed `java` crate mirrors JDK classes without Rust generic parameters, so
-	/// `List<String>` there reads as a comparison (a declared position already prints
-	/// `l: java::util::List` for the same reason) — and the source list for a class from
+	/// `List<String>` there reads as a comparison (a declared position follows the same
+	/// import-aware name rule) — and the source list for a class from
 	/// the sources being transpiled, which really does declare a parameter (`pub struct
     /// Box<T>`). The qualified name decides: the resolved one when the solver answered,
 	/// the written one ({@link ClassOrInterfaceType.getNameWithScope}) when it did not.
@@ -936,7 +939,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 				isMutating = method.params().isMutSelf();
 
 			if (n.getScope().isEmpty())
-				scope = resolved.isStatic() ? transpiler.typeMapper.describe(resolved.declaringType()) : receiver();
+				scope = resolved.isStatic() ? transpiler.typeMapper.describe(
+					resolved.declaringType(),
+					RustData.unitModule(n)) : receiver();
 		} catch (RuntimeException | StackOverflowError e) {
 			// D-DET: report the resolution failure only when this run has no registered
 			// candidates for the call (see {@link candidates}).
@@ -1635,7 +1640,9 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 			try {
 				final ResolvedType ty = v.getInitializer().get().calculateResolvedType();
 				if (ty.isReferenceType())
-					printer.print(this.transpiler.typeMapper.typeName(ty.asReferenceType()));
+					printer.print(this.transpiler.typeMapper.typeName(
+						ty.asReferenceType(),
+						RustData.unitModule(v)));
 			} catch (RuntimeException | StackOverflowError e) {
 				transpiler.diagnostics.error(
 					"Cannot resolve this resource's type: %s".formatted(Diagnostics.reason(e)), v);
@@ -2353,15 +2360,17 @@ public final class RustVisitor extends VoidVisitorAdapter<Object> {
 		}
 	}
 
-	/// How an item prints as a static call receiver: its D-PATH type path (`crate::p::A`),
-	/// the same description a resolved static call gets from
+	/// How an item prints as a static call receiver: its imported simple name when visible,
+	/// otherwise its D-PATH type path (`crate::p::A`), just like a resolved static call's
 	/// {@link TypeMapper.describe} of `resolved.declaringType()`. Null when the owner has
 	/// nothing registered to describe (an anonymous class with no id).
 	private @Nullable String typeReceiver(@Nullable RustItem owner) {
 		if (owner == null)
 			return null;
 		if (owner.resolved != null)
-			return transpiler.typeMapper.describe(owner.resolved);
+			return transpiler.typeMapper.describe(
+				owner.resolved,
+				item == null ? owner.module : item.module);
 		return transpiler.registry.nameOf(owner.id());
 	}
 

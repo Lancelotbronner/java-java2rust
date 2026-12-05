@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::expr::normal_annotation_expr::NormalAnnotationExpr;
 use java::util::Optional;
@@ -9,12 +10,12 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct NormalAnnotationExprMetaModel {
-	base: crate::com::github::javaparser::metamodel::annotation_expr_meta_model::AnnotationExprMetaModel,
-	pairs_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: AnnotationExprMetaModel,
+	pairs_property_meta_model: PropertyMetaModel,
 }
 
 impl NormalAnnotationExprMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::normal_annotation_expr_meta_model::NormalAnnotationExprMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> NormalAnnotationExprMetaModel {
 		NormalAnnotationExprMetaModel {
 			base: AnnotationExprMetaModel::new(super_base_node_meta_model, java::lang::class_of::<NormalAnnotationExpr>(), "NormalAnnotationExpr", "com.github.javaparser.ast.expr", false, false),
 			pairs_property_meta_model: null,

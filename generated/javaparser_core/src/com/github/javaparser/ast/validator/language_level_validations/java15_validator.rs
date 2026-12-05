@@ -1,11 +1,13 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
+
 /// This validator validates according to Java 15 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/15/">https://openjdk.java.net/projects/jdk/15/</a>
 pub struct Java15Validator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java14_validator::Java14Validator,
+	base: Java14Validator,
 }
 
 impl Java15Validator {
-	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java15_validator::Java15Validator {
+	pub fn new() /* thrown(java.lang.AssertionError) */ -> Java15Validator {
 		let mut self_ = Java15Validator {
 			base: Java14Validator::new(),
 		};

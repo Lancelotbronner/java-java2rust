@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor;
 use crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration;
@@ -9,20 +11,20 @@ use java::util::function::Function;
 /// <p> Use {@link Printer interface or DefaultPrettyPrinter default implementation } instead.
 /// @deprecated This class could be removed in a future version. Use default DefaultPrettyPrinter.
 pub struct PrettyPrinter {
-	configuration: crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration,
-	visitor_factory: java::util::function::Function,
+	configuration: PrinterConfiguration,
+	visitor_factory: Function,
 }
 
 impl PrettyPrinter {
-	pub fn new() -> crate::com::github::javaparser::printer::pretty_printer::PrettyPrinter {
+	pub fn new() -> PrettyPrinter {
 		PrettyPrinter::new(PrettyPrinterConfiguration::new())
 	}
 
-	pub fn new(configuration: &crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration) -> crate::com::github::javaparser::printer::pretty_printer::PrettyPrinter {
+	pub fn new(configuration: &PrettyPrinterConfiguration) -> PrettyPrinter {
 		PrettyPrinter::new(configuration, PrettyPrintVisitor::new)
 	}
 
-	pub fn new(configuration: &crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration, visitor_factory: &java::util::function::Function) -> crate::com::github::javaparser::printer::pretty_printer::PrettyPrinter {
+	pub fn new(configuration: &PrettyPrinterConfiguration, visitor_factory: &Function) -> PrettyPrinter {
 		let mut self_ = PrettyPrinter {
 			configuration: null,
 			visitor_factory: null,
@@ -36,14 +38,14 @@ impl PrettyPrinter {
 	/*
 	     * Returns the PrettyPrinter configuration
 	     */
-	pub fn get_configuration(&self) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
+	pub fn get_configuration(&self) -> PrinterConfiguration {
 		return self.configuration;
 	}
 
 	/*
 	     * set or update the PrettyPrinter configuration
 	     */
-	pub fn set_configuration(&mut self, configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::printer::Printer {
+	pub fn set_configuration(&mut self, configuration: &PrinterConfiguration) -> Printer {
 		if !(java::lang::instance_of::<PrettyPrinterConfiguration>(configuration)) {
 			return Err(IllegalArgumentException::new("PrettyPrinter must be configured with a PrettyPrinterConfiguration class"));
 		}
@@ -51,13 +53,13 @@ impl PrettyPrinter {
 		return self;
 	}
 
-	pub fn print(&self, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::String {
+	pub fn print(&self, node: &Node) -> String {
 		/* final */ let visitor: VoidVisitor<Void> = self.visitor_factory.apply(self.configuration as PrettyPrinterConfiguration);
 		node.accept(visitor, null);
 		return visitor.toString();
 	}
 }
 
-impl crate::com::github::javaparser::printer::configurable_printer::ConfigurablePrinter for PrettyPrinter {}
+impl ConfigurablePrinter for PrettyPrinter {}
 
-impl crate::com::github::javaparser::printer::printer::Printer for PrettyPrinter {}
+impl Printer for PrettyPrinter {}

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::utils::*;
+use java::lang::*;
 use java::io::IOException;
 use java::io::StringWriter;
 use java::io::Writer;
@@ -10,7 +12,7 @@ use java::util::HashSet;
 pub struct StringEscapeUtils;
 
 impl StringEscapeUtils {
-	fn new() -> crate::com::github::javaparser::utils::string_escape_utils::StringEscapeUtils {
+	fn new() -> StringEscapeUtils {
 		StringEscapeUtils
 	}
 
@@ -31,7 +33,7 @@ impl StringEscapeUtils {
 	/// </pre>
 	/// @param input String to escape values in, may be null
 	/// @return String with escaped values, {@code null} if null string input
-	pub fn escape_java(input: &java::lang::String) -> java::lang::String {
+	pub fn escape_java(input: &String) -> String {
 		return crate::com::github::javaparser::utils::string_escape_utils::ESCAPE_JAVA.translate(input)?;
 	}
 
@@ -43,24 +45,24 @@ impl StringEscapeUtils {
 	/// This can be replaced by String::translateEscapes in JDK 13
 	/// @param input the {@code String} to unescape, may be null
 	/// @return a new unescaped {@code String}, {@code null} if null string input
-	pub fn unescape_java(input: &java::lang::String) -> java::lang::String {
+	pub fn unescape_java(input: &String) -> String {
 		return crate::com::github::javaparser::utils::string_escape_utils::UNESCAPE_JAVA.translate(input)?;
 	}
 
-	pub fn unescape_java_text_block(input: &java::lang::String) -> java::lang::String {
+	pub fn unescape_java_text_block(input: &String) -> String {
 		return crate::com::github::javaparser::utils::string_escape_utils::UNESCAPE_JAVA_TEXT_BLOCK.translate(input)?;
 	}
 }
 
-static JAVA_CTRL_CHARS_UNESCAPE: crate::com::github::javaparser::utils::string_escape_utils::LookupTranslator = LookupTranslator::new(&[&["\\b", "\b"], &["\\n", "\n"], &["\\t", "\t"], &["\\f", "\f"], &["\\r", "\r"]]);
+static JAVA_CTRL_CHARS_UNESCAPE: LookupTranslator = LookupTranslator::new(&[&["\\b", "\b"], &["\\n", "\n"], &["\\t", "\t"], &["\\f", "\f"], &["\\r", "\r"]]);
 
-static JAVA_CTRL_CHARS_ESCAPE: crate::com::github::javaparser::utils::string_escape_utils::LookupTranslator = LookupTranslator::new(&[&["\b", "\\b"], &["\n", "\\n"], &["\t", "\\t"], &["\f", "\\f"], &["\r", "\\r"]]);
+static JAVA_CTRL_CHARS_ESCAPE: LookupTranslator = LookupTranslator::new(&[&["\b", "\\b"], &["\n", "\\n"], &["\t", "\\t"], &["\f", "\\f"], &["\r", "\\r"]]);
 
-static ESCAPE_JAVA: crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&[&["\"", "\\\""], &["\\", "\\\\"]]), crate::com::github::javaparser::utils::string_escape_utils::JAVA_CTRL_CHARS_ESCAPE);
+static ESCAPE_JAVA: CharSequenceTranslator = AggregateTranslator::new(LookupTranslator::new(&[&["\"", "\\\""], &["\\", "\\\\"]]), crate::com::github::javaparser::utils::string_escape_utils::JAVA_CTRL_CHARS_ESCAPE);
 
-static UNESCAPE_JAVA: crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(OctalUnescaper::new(), UnicodeUnescaper::new(), crate::com::github::javaparser::utils::string_escape_utils::JAVA_CTRL_CHARS_UNESCAPE, LookupTranslator::new(&[&["\\\\", "\\"], &["\\\"", "\""], &["\\'", "'"], &["\\", ""]]));
+static UNESCAPE_JAVA: CharSequenceTranslator = AggregateTranslator::new(OctalUnescaper::new(), UnicodeUnescaper::new(), crate::com::github::javaparser::utils::string_escape_utils::JAVA_CTRL_CHARS_UNESCAPE, LookupTranslator::new(&[&["\\\\", "\\"], &["\\\"", "\""], &["\\'", "'"], &["\\", ""]]));
 
-static UNESCAPE_JAVA_TEXT_BLOCK: crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator = AggregateTranslator::new(OctalUnescaper::new(), UnicodeUnescaper::new(), crate::com::github::javaparser::utils::string_escape_utils::JAVA_CTRL_CHARS_UNESCAPE, LookupTranslator::new(&[&["\\\\", "\\"], &["\\\"", "\""], &["\\'", "'"], &["\\", ""], &["\\s", " "], &["\\\n", ""]]));
+static UNESCAPE_JAVA_TEXT_BLOCK: CharSequenceTranslator = AggregateTranslator::new(OctalUnescaper::new(), UnicodeUnescaper::new(), crate::com::github::javaparser::utils::string_escape_utils::JAVA_CTRL_CHARS_UNESCAPE, LookupTranslator::new(&[&["\\\\", "\\"], &["\\\"", "\""], &["\\'", "'"], &["\\", ""], &["\\s", " "], &["\\\n", ""]]));
 
 /// Adapted from apache commons-lang3 project.
 /// <p>
@@ -80,12 +82,12 @@ impl CharSequenceTranslator {
 	/// @param out Writer to translate the text to
 	/// @return int count of codepoints consumed
 	/// @throws IOException if and only if the Writer produces an IOException
-	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {}
+	fn translate(&self, input: &CharSequence, index: i32, out: &Writer) -> i32 {}
 
 	/// Helper for non-Writer usage.
 	/// @param input CharSequence to be translated
 	/// @return String output of translation
-	fn translate(&self, input: &java::lang::CharSequence) -> java::lang::String {
+	fn translate(&self, input: &CharSequence) -> String {
 		if input == null {
 			unimplemented!();
 		}
@@ -114,7 +116,7 @@ impl CharSequenceTranslator {
 	/// @param input CharSequence that is being translated
 	/// @param out Writer to translate the text to
 	/// @throws IOException if and only if the Writer produces an IOException
-	fn translate(&self, input: &java::lang::CharSequence, out: &java::io::Writer) /* thrown(java.io.IOException | java.lang.IllegalArgumentException) */ {
+	fn translate(&self, input: &CharSequence, out: &Writer) /* thrown(java.io.IOException | java.lang.IllegalArgumentException) */ {
 		if out == null {
 			return Err(IllegalArgumentException::new("The Writer must not be null"));
 		}
@@ -154,14 +156,14 @@ impl CharSequenceTranslator {
 /// @since 3.0
 struct LookupTranslator {
 	base: CharSequenceTranslator,
-	lookup_map: java::util::HashMap,
-	prefix_set: java::util::HashSet,
+	lookup_map: HashMap,
+	prefix_set: HashSet,
 	shortest: i32,
 	longest: i32,
 }
 
 impl LookupTranslator {
-	fn new(lookup: &[&[java::lang::CharSequence]]) -> crate::com::github::javaparser::utils::string_escape_utils::LookupTranslator {
+	fn new(lookup: &[&[CharSequence]]) -> LookupTranslator {
 		let mut self_ = LookupTranslator {
 			base: CharSequenceTranslator::new(),
 			lookup_map: null,
@@ -193,7 +195,7 @@ impl LookupTranslator {
 	}
 
 	/// {@inheritDoc}
-	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
+	fn translate(&self, input: &CharSequence, index: i32, out: &Writer) -> i32 {
 		// check if translation exists for the input at position index
 		if self.prefix_set.contains(&input.charAt(index)) {
 			let mut max: i32 = self.longest;
@@ -225,11 +227,11 @@ impl LookupTranslator {
 /// @since 3.0
 struct AggregateTranslator {
 	base: CharSequenceTranslator,
-	translators: &[crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator],
+	translators: &[CharSequenceTranslator],
 }
 
 impl AggregateTranslator {
-	fn new(translators: &[crate::com::github::javaparser::utils::string_escape_utils::CharSequenceTranslator]) -> crate::com::github::javaparser::utils::string_escape_utils::AggregateTranslator {
+	fn new(translators: &[CharSequenceTranslator]) -> AggregateTranslator {
 		let mut self_ = AggregateTranslator {
 			base: CharSequenceTranslator::new(),
 			translators: null,
@@ -242,7 +244,7 @@ impl AggregateTranslator {
 	/// The first translator to consume codepoints from the input is the 'winner'.
 	/// Execution stops with the number of consumed codepoints being returned.
 	/// {@inheritDoc}
-	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
+	fn translate(&self, input: &CharSequence, index: i32, out: &Writer) -> i32 {
 		for /* final */ translator in self.translators {
 			/* final */ let consumed: i32 = translator.translate(input, index, out)?;
 			if consumed != 0 {
@@ -268,7 +270,7 @@ struct OctalUnescaper {
 
 impl OctalUnescaper {
 	/// {@inheritDoc}
-	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
+	fn translate(&self, input: &CharSequence, index: i32, out: &Writer) -> i32 {
 		// how many characters left, ignoring the first \
 		/* final */ let remaining: i32 = input.length() - index - 1;
 		/* final */ let builder: StringBuilder = StringBuilder::new();
@@ -318,7 +320,7 @@ struct UnicodeUnescaper {
 
 impl UnicodeUnescaper {
 	/// {@inheritDoc}
-	fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {
+	fn translate(&self, input: &CharSequence, index: i32, out: &Writer) -> i32 {
 		if input.charAt(index) == '\\' && index + 1 < input.length() && input.charAt(index + 1) == 'u' {
 			// consume optional additional 'u' chars
 			let mut i: i32 = 2;

@@ -1,25 +1,26 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use java::util::LinkedList;
 use java::util::List;
 
 /// @author Federico Tomassetti
 pub struct ConstraintFormulaSet {
-	constraint_formulas: java::util::List,
+	constraint_formulas: List,
 }
 
 impl ConstraintFormulaSet {
-	pub fn with_constraint(&self, constraint_formula: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula_set::ConstraintFormulaSet {
+	pub fn with_constraint(&self, constraint_formula: &ConstraintFormula) -> ConstraintFormulaSet {
 		let new_instance: ConstraintFormulaSet = ConstraintFormulaSet::new();
 		new_instance.constraintFormulas.addAll(self.constraintFormulas);
 		new_instance.constraintFormulas.add(constraint_formula);
 		return new_instance;
 	}
 
-	pub fn empty() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula_set::ConstraintFormulaSet {
+	pub fn empty() -> ConstraintFormulaSet {
 		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula_set::EMPTY;
 	}
 
-	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula_set::ConstraintFormulaSet {
+	fn new() -> ConstraintFormulaSet {
 		let mut self_ = ConstraintFormulaSet {
 			constraint_formulas: null,
 		};
@@ -33,7 +34,7 @@ impl ConstraintFormulaSet {
 	/// which must be recursively reduced. A procedure is followed to identify these additional constraint formulas and,
 	/// ultimately, to express via a bound set the conditions under which the choices for inferred types would render
 	/// each constraint formula true.
-	pub fn reduce(&self, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet {
+	pub fn reduce(&self, type_solver: &TypeSolver) -> BoundSet {
 		let constraints: List = LinkedList::new(self.constraint_formulas);
 		let bound_set: BoundSet = BoundSet::empty();
 		while constraints.size() > 0 {
@@ -50,4 +51,4 @@ impl ConstraintFormulaSet {
 	}
 }
 
-static EMPTY: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula_set::ConstraintFormulaSet = ConstraintFormulaSet::new();
+static EMPTY: ConstraintFormulaSet = ConstraintFormulaSet::new();

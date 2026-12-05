@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
 use crate::com::github::javaparser::ast::expr::expression::Expression;
 use crate::com::github::javaparser::ast::stmt::try_stmt::TryStmt;
 use crate::com::github::javaparser::ast::r#type::union_type::UnionType;
@@ -5,8 +6,8 @@ use crate::com::github::javaparser::ast::validator::single_node_type_validator::
 
 /// This validator validates according to Java 7 syntax rules.
 pub struct Java7Validator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java6_validator::Java6Validator,
-	try_with_limited_resources: crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator = SingleNodeTypeValidator::new(java::lang::class_of::<TryStmt>(), |n, reporter| {
+	base: Java6Validator,
+	try_with_limited_resources: SingleNodeTypeValidator = SingleNodeTypeValidator::new(java::lang::class_of::<TryStmt>(), |n, reporter| {
 	if n.get_catch_clauses().is_empty() && n.get_resources().is_empty() && !n.get_finally_block().is_present() {
 		reporter.report(n, "Try has no finally, no catch, and no resources.");
 	}
@@ -16,7 +17,7 @@ pub struct Java7Validator {
 		}
 	}
 }),
-	multi_catch: crate::com::github::javaparser::ast::validator::single_node_type_validator::SingleNodeTypeValidator = SingleNodeTypeValidator::new(java::lang::class_of::<UnionType>(), |n, reporter| {
+	multi_catch: SingleNodeTypeValidator = SingleNodeTypeValidator::new(java::lang::class_of::<UnionType>(), |n, reporter| {
 	// Case "0 elements" is caught elsewhere.
 	if n.get_elements().size() == 1 {
 		reporter.report(n, "Union type (multi catch) must have at least two elements.");
@@ -25,7 +26,7 @@ pub struct Java7Validator {
 }
 
 impl Java7Validator {
-	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java7_validator::Java7Validator {
+	pub fn new() /* thrown(java.lang.AssertionError) */ -> Java7Validator {
 		let mut self_ = Java7Validator {
 			base: Java6Validator::new(),
 			..

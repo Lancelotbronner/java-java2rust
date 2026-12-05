@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::*;
+use java::lang::*;
 use crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::isProperType;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet;
@@ -7,20 +9,20 @@ use java::util::List;
 
 /// A type S is the same as a type T (§4.3.4), or a type argument S is the same as type argument T
 /// @author Federico Tomassetti
-pub trait TypeSameAsType: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula {
-	fn equals(&self, o: &java::lang::Object) -> bool;
+pub trait TypeSameAsType: ConstraintFormula {
+	fn equals(&self, o: &Object) -> bool;
 	fn hash_code(&self) -> i32;
-	fn to_string(&self) -> java::lang::String;
+	fn to_string(&self) -> String;
 }
 
 pub struct TypeSameAsType {
-	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula,
-	s: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
-	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	base: ConstraintFormula,
+	s: ResolvedType,
+	t: ResolvedType,
 }
 
-impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula for TypeSameAsType {
-	fn reduce(&self, current_bound_set: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
+impl ConstraintFormula for TypeSameAsType {
+	fn reduce(&self, current_bound_set: &BoundSet) -> ReductionResult {
 		if !self.S.is_wildcard() && !self.T.is_wildcard() {
 			if crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(self.S)? && crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(self.T)? {
 				if self.S.equals(self.T) {
@@ -55,8 +57,8 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 	}
 }
 
-impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::type_same_as_type::TypeSameAsType for TypeSameAsType {
-	fn equals(&self, o: &java::lang::Object) -> bool {
+impl TypeSameAsType for TypeSameAsType {
+	fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -74,13 +76,13 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 		result = 31 * result + self.T.hashCode();
 		return result;
 	}
-	fn to_string(&self) -> java::lang::String { "TypeSameAsType{" + "S=" + self.S + ", T=" + self.T + '}' }
+	fn to_string(&self) -> String { "TypeSameAsType{" + "S=" + self.S + ", T=" + self.T + '}' }
 }
 
 impl TypeSameAsType {
-	pub fn new(s: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, t: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::type_same_as_type::TypeSameAsType {
+	pub fn new(s: &ResolvedType, t: &ResolvedType) -> TypeSameAsType {
 		let mut self_ = TypeSameAsType {
-			base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula::new(),
+			base: ConstraintFormula::new(),
 			s: null,
 			t: null,
 		};

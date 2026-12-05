@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::modules::module_declaration::ModuleDeclaration;
 use java::util::Optional;
@@ -9,15 +10,15 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ModuleDeclarationMetaModel {
-	base: crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel,
-	annotations_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	directives_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	is_open_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	name_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: NodeMetaModel,
+	annotations_property_meta_model: PropertyMetaModel,
+	directives_property_meta_model: PropertyMetaModel,
+	is_open_property_meta_model: PropertyMetaModel,
+	name_property_meta_model: PropertyMetaModel,
 }
 
 impl ModuleDeclarationMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::module_declaration_meta_model::ModuleDeclarationMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ModuleDeclarationMetaModel {
 		ModuleDeclarationMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ModuleDeclaration>(), "ModuleDeclaration", "com.github.javaparser.ast.modules", false, false),
 			annotations_property_meta_model: null,

@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::reflect::*;
+use java::lang::*;
 use java::lang::annotation::Annotation;
 use java::lang::reflect::Array;
 use java::lang::reflect::Executable;
@@ -49,7 +51,7 @@ impl MethodUtils {
 	/// @param fromClassArray the Class array to calculate the distance from.
 	/// @param toClassArray the Class array to calculate the distance to.
 	/// @return the aggregate number of inheritance hops between assignable argument class types.
-	fn distance(from_class_array: &[java::lang::Class], to_class_array: &[java::lang::Class]) -> i32 {
+	fn distance(from_class_array: &[Class], to_class_array: &[Class]) -> i32 {
 		let mut answer: i32 = 0;
 		if !ClassUtils::is_assignable(from_class_array, to_class_array, true) {
 			return -1;
@@ -76,7 +78,7 @@ impl MethodUtils {
 	/// @param method The method that we wish to call, may be null.
 	/// @return The accessible method or null.
 	/// @since 3.19.0
-	pub fn get_accessible_method(cls: &java::lang::Class, method: &java::lang::reflect::Method) -> java::lang::reflect::Method {
+	pub fn get_accessible_method(cls: &Class, method: &Method) -> Method {
 		if !MemberUtils::is_public(method) {
 			unimplemented!();
 		}
@@ -87,9 +89,9 @@ impl MethodUtils {
 		/* final */ let method_name: String = method.getName();
 		/* final */ let parameter_types: [Class; _] = method.getParameterTypes();
 		// Check the implemented interfaces and subinterfaces
-		/* final */ let method2: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_accessible_method_from_interface_nest(cls, method_name, parameter_types);
+		/* final */ let method2: Method = MethodUtils::get_accessible_method_from_interface_nest(cls, method_name, parameter_types);
 		// Check the superclass chain
-		return if method2 != null { method2 } else { crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_accessible_method_from_superclass(cls, method_name, parameter_types) };
+		return if method2 != null { method2 } else { MethodUtils::get_accessible_method_from_superclass(cls, method_name, parameter_types) };
 	}
 
 	/// Gets an accessible method (that is, one that can be invoked via reflection) with given name and parameters. If no such method can be found, return
@@ -98,16 +100,16 @@ impl MethodUtils {
 	/// @param methodName     get method with this name.
 	/// @param parameterTypes with these parameters types.
 	/// @return The accessible method.
-	pub fn get_accessible_method(cls: &java::lang::Class, method_name: &java::lang::String, parameter_types: &[java::lang::Class]) -> java::lang::reflect::Method {
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_accessible_method(&crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_method_object(cls, method_name, parameter_types));
+	pub fn get_accessible_method(cls: &Class, method_name: &String, parameter_types: &[Class]) -> Method {
+		return MethodUtils::get_accessible_method(&MethodUtils::get_method_object(cls, method_name, parameter_types));
 	}
 
 	/// Gets an accessible method (that is, one that can be invoked via reflection) that implements the specified Method. If no such method can be found, return
 	/// {@code null}.
 	/// @param method The method that we wish to call, may be null.
 	/// @return The accessible method
-	pub fn get_accessible_method(method: &java::lang::reflect::Method) -> java::lang::reflect::Method {
-		return if method != null { crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_accessible_method(&method.getDeclaringClass(), method) } else { null };
+	pub fn get_accessible_method(method: &Method) -> Method {
+		return if method != null { MethodUtils::get_accessible_method(&method.getDeclaringClass(), method) } else { null };
 	}
 
 	/// Gets an accessible method (that is, one that can be invoked via
@@ -123,7 +125,7 @@ impl MethodUtils {
 	/// @param methodName Method name of the method we wish to call.
 	/// @param parameterTypes The parameter type signatures.
 	/// @return the accessible method or {@code null} if not found.
-	fn get_accessible_method_from_interface_nest(cls: &mut java::lang::Class, method_name: &java::lang::String, parameter_types: &[java::lang::Class]) -> java::lang::reflect::Method {
+	fn get_accessible_method_from_interface_nest(cls: &mut Class, method_name: &String, parameter_types: &[Class]) -> Method {
 		// Search up the superclass chain
 		{
 			while cls != null {
@@ -142,7 +144,7 @@ impl MethodUtils {
 					match r0 {
 						Err(ignored) if java::lang::instance_of::<NoSuchMethodException>(ignored) => {/* 
 	                     * Swallow, if no method is found after the loop then this method returns null.
-	                     */ 
+	                     */
 						},
 						Err(_) => (),
 						Ok(_) => {
@@ -150,7 +152,7 @@ impl MethodUtils {
 						}
 					}
 					// Recursively check our parent interfaces
-					/* final */ let method: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_accessible_method_from_interface_nest(an_interface, method_name, parameter_types);
+					/* final */ let method: Method = MethodUtils::get_accessible_method_from_interface_nest(an_interface, method_name, parameter_types);
 					if method != null {
 						return method;
 					}
@@ -168,11 +170,11 @@ impl MethodUtils {
 	/// @param methodName Method name of the method we wish to call.
 	/// @param parameterTypes The parameter type signatures.
 	/// @return the accessible method or {@code null} if not found.
-	fn get_accessible_method_from_superclass(cls: &java::lang::Class, method_name: &java::lang::String, parameter_types: &[java::lang::Class]) -> java::lang::reflect::Method {
+	fn get_accessible_method_from_superclass(cls: &Class, method_name: &String, parameter_types: &[Class]) -> Method {
 		let mut parent_class: Class = cls.getSuperclass();
 		while parent_class != null {
 			if ClassUtils::is_public(parent_class) {
-				return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_method_object(parent_class, method_name, parameter_types);
+				return MethodUtils::get_method_object(parent_class, method_name, parameter_types);
 			}
 			parent_class = parent_class.getSuperclass();
 		}
@@ -183,7 +185,7 @@ impl MethodUtils {
 	/// interfaces, and so on in a breadth first way.
 	/// @param cls the class to look up, may be {@code null}.
 	/// @return the combined {@link List} of superclasses and interfaces in order going up from this one {@code null} if null input.
-	fn get_all_superclasses_and_interfaces(cls: &java::lang::Class) -> java::util::List {
+	fn get_all_superclasses_and_interfaces(cls: &Class) -> List {
 		if cls == null {
 			unimplemented!();
 		}
@@ -221,7 +223,7 @@ impl MethodUtils {
 	/// @throws SecurityException    if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
 	/// @since 3.6
-	pub fn get_annotation<A: java::lang::annotation::Annotation>(method: &java::lang::reflect::Method, annotation_cls: &java::lang::Class, search_supers: bool, ignore_access: bool) -> A {
+	pub fn get_annotation<A: Annotation>(method: &Method, annotation_cls: &Class, search_supers: bool, ignore_access: bool) -> A {
 		Objects::requireNonNull(method, "method");
 		Objects::requireNonNull(annotation_cls, "annotationCls");
 		if !ignore_access && !MemberUtils::is_accessible(method) {
@@ -230,9 +232,9 @@ impl MethodUtils {
 		let mut annotation: A = method.getAnnotation(annotation_cls);
 		if annotation == null && search_supers {
 			/* final */ let mcls: Class = method.getDeclaringClass();
-			/* final */ let classes: List = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_all_superclasses_and_interfaces(mcls);
+			/* final */ let classes: List = MethodUtils::get_all_superclasses_and_interfaces(mcls);
 			for /* final */ acls in classes {
-				/* final */ let equivalent_method: Method = if ignore_access { crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_matching_method(acls, &method.getName(), &method.getParameterTypes())? } else { crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_matching_accessible_method(acls, &method.getName(), &method.getParameterTypes()) };
+				/* final */ let equivalent_method: Method = if ignore_access { MethodUtils::get_matching_method(acls, &method.getName(), &method.getParameterTypes())? } else { MethodUtils::get_matching_accessible_method(acls, &method.getName(), &method.getParameterTypes()) };
 				if equivalent_method != null {
 					annotation = equivalent_method.getAnnotation(annotation_cls);
 					if annotation != null {
@@ -244,13 +246,13 @@ impl MethodUtils {
 		return annotation;
 	}
 
-	fn get_invoke_method(force_access: bool, method_name: &java::lang::String, parameter_types: &[java::lang::Class], cls: &java::lang::Class) -> java::lang::reflect::Method {
+	fn get_invoke_method(force_access: bool, method_name: &String, parameter_types: &[Class], cls: &Class) -> Method {
 		/* final */ let mut method: Method;
 		if force_access {
-			method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_matching_method(cls, method_name, parameter_types)?;
+			method = MethodUtils::get_matching_method(cls, method_name, parameter_types)?;
 			AccessibleObjects::set_accessible(method);
 		} else {
-			method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_matching_accessible_method(cls, method_name, parameter_types);
+			method = MethodUtils::get_matching_accessible_method(cls, method_name, parameter_types);
 		}
 		return method;
 	}
@@ -269,8 +271,8 @@ impl MethodUtils {
 	/// @return The accessible method or null.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn get_matching_accessible_method(cls: &java::lang::Class, method_name: &java::lang::String, request_types: &[java::lang::Class]) -> java::lang::reflect::Method {
-		/* final */ let candidate: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_method_object(cls, method_name, request_types);
+	pub fn get_matching_accessible_method(cls: &Class, method_name: &String, request_types: &[Class]) -> Method {
+		/* final */ let candidate: Method = MethodUtils::get_method_object(cls, method_name, request_types);
 		if candidate != null {
 			return MemberUtils::set_accessible_workaround(candidate);
 		}
@@ -282,7 +284,7 @@ impl MethodUtils {
 		let mut best_match: Method = null;
 		for /* final */ method in matching_methods {
 			// get accessible version of method
-			/* final */ let accessible_method: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_accessible_method(method);
+			/* final */ let accessible_method: Method = MethodUtils::get_accessible_method(method);
 			if accessible_method != null && (best_match == null || MemberUtils::compare_method_fit(accessible_method, best_match, request_types) < 0) {
 				best_match = accessible_method;
 			}
@@ -311,11 +313,11 @@ impl MethodUtils {
 	/// @throws NullPointerException  if the class is {@code null}.
 	/// @return The method.
 	/// @since 3.5
-	pub fn get_matching_method(cls: &java::lang::Class, method_name: &java::lang::String, parameter_types: &[java::lang::Class]) -> java::lang::reflect::Method {
+	pub fn get_matching_method(cls: &Class, method_name: &String, parameter_types: &[Class]) -> Method {
 		Objects::requireNonNull(cls, "cls");
 		Validate::not_empty(method_name, "methodName")?;
 		/* final */ let methods: List = Stream::of(&cls.getDeclaredMethods()).filter(|method| method.getName().equals(method_name)).collect(&Collectors::toList());
-		/* final */ let all_superclasses_and_interfaces: List = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_all_superclasses_and_interfaces(cls);
+		/* final */ let all_superclasses_and_interfaces: List = MethodUtils::get_all_superclasses_and_interfaces(cls);
 		Collections::reverse(all_superclasses_and_interfaces);
 		all_superclasses_and_interfaces.stream().map(Class::getDeclaredMethods).flatMap(Stream::of).filter(|method| method.get_name().equals(method_name)).for_each(methods::add);
 		for /* final */ method in methods {
@@ -325,7 +327,7 @@ impl MethodUtils {
 		}
 		/* final */ let candidates: TreeMap = TreeMap::new();
 		methods.stream().filter(|method| ClassUtils::is_assignable(parameter_types, &method.getParameterTypes(), true)).forEach(|method| {
-			/* final */ let distance: i32 = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::distance(parameter_types, &method.getParameterTypes());
+			/* final */ let distance: i32 = MethodUtils::distance(parameter_types, &method.getParameterTypes());
 			/* final */ let candidates_at_distance: List = candidates.computeIfAbsent(distance, |k| ArrayList::new());
 			candidates_at_distance.add(method);
 		});
@@ -347,7 +349,7 @@ impl MethodUtils {
 	/// @see SecurityManager#checkPermission
 	/// @see Class#getMethod(String, Class...)
 	/// @since 3.15.0
-	pub fn get_method_object(cls: &java::lang::Class, name: &java::lang::String, parameter_types: &[java::lang::Class]) -> java::lang::reflect::Method {
+	pub fn get_method_object(cls: &Class, name: &String, parameter_types: &[Class]) -> Method {
 		let r0 = 'try0: {
 			return if name != null && cls != null { cls.getMethod(name, parameter_types) } else { null };
 			break 'try0 Ok(());
@@ -371,8 +373,8 @@ impl MethodUtils {
 	/// @return a list of Methods (possibly empty).
 	/// @throws NullPointerException if the class or annotation are {@code null}.
 	/// @since 3.4
-	pub fn get_methods_list_with_annotation(cls: &java::lang::Class, annotation_cls: &java::lang::Class) -> java::util::List {
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_methods_list_with_annotation(cls, annotation_cls, false, false);
+	pub fn get_methods_list_with_annotation(cls: &Class, annotation_cls: &Class) -> List {
+		return MethodUtils::get_methods_list_with_annotation(cls, annotation_cls, false, false);
 	}
 
 	/// Gets all methods of the given class that are annotated with the given annotation.
@@ -383,10 +385,10 @@ impl MethodUtils {
 	/// @return a list of Methods (possibly empty).
 	/// @throws NullPointerException if either the class or annotation class is {@code null}.
 	/// @since 3.6
-	pub fn get_methods_list_with_annotation(cls: &java::lang::Class, annotation_cls: &java::lang::Class, search_supers: bool, ignore_access: bool) -> java::util::List {
+	pub fn get_methods_list_with_annotation(cls: &Class, annotation_cls: &Class, search_supers: bool, ignore_access: bool) -> List {
 		Objects::requireNonNull(cls, "cls");
 		Objects::requireNonNull(annotation_cls, "annotationCls");
-		/* final */ let classes: List = if search_supers { crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_all_superclasses_and_interfaces(cls) } else { ArrayList::new() };
+		/* final */ let classes: List = if search_supers { MethodUtils::get_all_superclasses_and_interfaces(cls) } else { ArrayList::new() };
 		classes.add(0, cls);
 		/* final */ let annotated_methods: List = ArrayList::new();
 		classes.forEach(|acls| {
@@ -402,8 +404,8 @@ impl MethodUtils {
 	/// @return an array of Methods (possibly empty).
 	/// @throws NullPointerException if the class or annotation are {@code null}
 	/// @since 3.4
-	pub fn get_methods_with_annotation(cls: &java::lang::Class, annotation_cls: &java::lang::Class) -> &[java::lang::reflect::Method] {
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_methods_with_annotation(cls, annotation_cls, false, false);
+	pub fn get_methods_with_annotation(cls: &Class, annotation_cls: &Class) -> &[Method] {
+		return MethodUtils::get_methods_with_annotation(cls, annotation_cls, false, false);
 	}
 
 	/// Gets all methods of the given class that are annotated with the given annotation.
@@ -414,8 +416,8 @@ impl MethodUtils {
 	/// @return an array of Methods (possibly empty).
 	/// @throws NullPointerException if the class or annotation are {@code null}.
 	/// @since 3.6
-	pub fn get_methods_with_annotation(cls: &java::lang::Class, annotation_cls: &java::lang::Class, search_supers: bool, ignore_access: bool) -> &[java::lang::reflect::Method] {
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_methods_list_with_annotation(cls, annotation_cls, search_supers, ignore_access).toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_METHOD_ARRAY);
+	pub fn get_methods_with_annotation(cls: &Class, annotation_cls: &Class, search_supers: bool, ignore_access: bool) -> &[Method] {
+		return MethodUtils::get_methods_list_with_annotation(cls, annotation_cls, search_supers, ignore_access).toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_METHOD_ARRAY);
 	}
 
 	/// Gets the hierarchy of overridden methods down to {@code result} respecting generics.
@@ -426,7 +428,7 @@ impl MethodUtils {
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
 	/// @since 3.2
-	pub fn get_override_hierarchy(method: &java::lang::reflect::Method, interfaces_behavior: &crate::org::apache::commons::lang3::class_utils::Interfaces) -> java::util::Set {
+	pub fn get_override_hierarchy(method: &Method, interfaces_behavior: &Interfaces) -> Set {
 		Objects::requireNonNull(method, "method");
 		/* final */ let result: Set = LinkedHashSet::new();
 		result.add(method);
@@ -437,7 +439,7 @@ impl MethodUtils {
 		hierarchy.next();
 		'hierarchyTraversal: while hierarchy.hasNext() {
 			/* final */ let c: Class = hierarchy.next();
-			/* final */ let m: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_matching_accessible_method(c, &method.getName(), parameter_types);
+			/* final */ let m: Method = MethodUtils::get_matching_accessible_method(c, &method.getName(), parameter_types);
 			if m == null {
 				continue;
 			}
@@ -480,8 +482,8 @@ impl MethodUtils {
 	/// @throws NullPointerException        Thrown if the specified {@code object} is null.
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
 	/// @since 3.4
-	pub fn invoke_exact_method(object: &java::lang::Object, method_name: &java::lang::String) -> java::lang::Object {
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_exact_method(object, method_name, crate::org::apache::commons::lang3::array_utils::EMPTY_OBJECT_ARRAY, null);
+	pub fn invoke_exact_method(object: &Object, method_name: &String) -> Object {
+		return MethodUtils::invoke_exact_method(object, method_name, crate::org::apache::commons::lang3::array_utils::EMPTY_OBJECT_ARRAY, null);
 	}
 
 	/// Invokes a method whose parameter types match exactly the object types.
@@ -507,9 +509,9 @@ impl MethodUtils {
 	/// @throws InvocationTargetException   Thrown if the underlying method throws an exception.
 	/// @throws NullPointerException        Thrown if the specified {@code object} is null.
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
-	pub fn invoke_exact_method(object: &java::lang::Object, method_name: &java::lang::String, args: &[java::lang::Object]) -> java::lang::Object {
+	pub fn invoke_exact_method(object: &Object, method_name: &String, args: &[Object]) -> Object {
 		/* final */ let actuals: [Object; _] = ArrayUtils::null_to_empty(args);
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_exact_method(object, method_name, actuals, &ClassUtils::to_class(actuals));
+		return MethodUtils::invoke_exact_method(object, method_name, actuals, &ClassUtils::to_class(actuals));
 	}
 
 	/// Invokes a method whose parameter types match exactly the parameter types given.
@@ -536,11 +538,11 @@ impl MethodUtils {
 	/// @throws InvocationTargetException   Thrown if the underlying method throws an exception.
 	/// @throws NullPointerException        Thrown if the specified {@code object} is null.
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
-	pub fn invoke_exact_method(object: &java::lang::Object, method_name: &java::lang::String, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> java::lang::Object {
+	pub fn invoke_exact_method(object: &Object, method_name: &String, args: &[Object], parameter_types: &[Class]) -> Object {
 		/* final */ let cls: Class = Objects::requireNonNull(object, "object").getClass();
 		/* final */ let param_types: [Class; _] = ArrayUtils::null_to_empty(parameter_types);
-		/* final */ let method: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_accessible_method(cls, method_name, param_types);
-		crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::require_non_null(method, cls, method_name, param_types)?;
+		/* final */ let method: Method = MethodUtils::get_accessible_method(cls, method_name, param_types);
+		MethodUtils::require_non_null(method, cls, method_name, param_types)?;
 		return method.invoke(object, &ArrayUtils::null_to_empty(args));
 	}
 
@@ -566,9 +568,9 @@ impl MethodUtils {
 	/// </ul>
 	/// @throws InvocationTargetException   Thrown if the underlying method throws an exception.
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
-	pub fn invoke_exact_static_method(cls: &java::lang::Class, method_name: &java::lang::String, args: &[java::lang::Object]) -> java::lang::Object {
+	pub fn invoke_exact_static_method(cls: &Class, method_name: &String, args: &[Object]) -> Object {
 		/* final */ let actuals: [Object; _] = ArrayUtils::null_to_empty(args);
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_exact_static_method(cls, method_name, actuals, &ClassUtils::to_class(actuals));
+		return MethodUtils::invoke_exact_static_method(cls, method_name, actuals, &ClassUtils::to_class(actuals));
 	}
 
 	/// Invokes a {@code static} method whose parameter types match exactly the parameter types given.
@@ -594,10 +596,10 @@ impl MethodUtils {
 	/// </ul>
 	/// @throws InvocationTargetException   Thrown if the underlying method throws an exception.
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
-	pub fn invoke_exact_static_method(cls: &java::lang::Class, method_name: &java::lang::String, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> java::lang::Object {
+	pub fn invoke_exact_static_method(cls: &Class, method_name: &String, args: &[Object], parameter_types: &[Class]) -> Object {
 		/* final */ let param_types: [Class; _] = ArrayUtils::null_to_empty(parameter_types);
-		/* final */ let method: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_accessible_method(cls, method_name, &ArrayUtils::null_to_empty(param_types));
-		crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::require_non_null(method, cls, method_name, param_types)?;
+		/* final */ let method: Method = MethodUtils::get_accessible_method(cls, method_name, &ArrayUtils::null_to_empty(param_types));
+		MethodUtils::require_non_null(method, cls, method_name, param_types)?;
 		return method.invoke(null, &ArrayUtils::null_to_empty(args));
 	}
 
@@ -627,8 +629,8 @@ impl MethodUtils {
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
 	/// @see SecurityManager#checkPermission
 	/// @since 3.5
-	pub fn invoke_method(object: &java::lang::Object, force_access: bool, method_name: &java::lang::String) -> java::lang::Object {
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_method(object, force_access, method_name, crate::org::apache::commons::lang3::array_utils::EMPTY_OBJECT_ARRAY, null);
+	pub fn invoke_method(object: &Object, force_access: bool, method_name: &String) -> Object {
+		return MethodUtils::invoke_method(object, force_access, method_name, crate::org::apache::commons::lang3::array_utils::EMPTY_OBJECT_ARRAY, null);
 	}
 
 	/// Invokes a named method whose parameter type matches the object type.
@@ -663,9 +665,9 @@ impl MethodUtils {
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
 	/// @see SecurityManager#checkPermission
 	/// @since 3.5
-	pub fn invoke_method(object: &java::lang::Object, force_access: bool, method_name: &java::lang::String, args: &[java::lang::Object]) -> java::lang::Object {
+	pub fn invoke_method(object: &Object, force_access: bool, method_name: &String, args: &[Object]) -> Object {
 		/* final */ let actuals: [Object; _] = ArrayUtils::null_to_empty(args);
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_method(object, force_access, method_name, actuals, &ClassUtils::to_class(actuals));
+		return MethodUtils::invoke_method(object, force_access, method_name, actuals, &ClassUtils::to_class(actuals));
 	}
 
 	/// Invokes a named method whose parameter type matches the object type.
@@ -697,12 +699,12 @@ impl MethodUtils {
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
 	/// @see SecurityManager#checkPermission
 	/// @since 3.5
-	pub fn invoke_method(object: &java::lang::Object, force_access: bool, method_name: &java::lang::String, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> java::lang::Object {
+	pub fn invoke_method(object: &Object, force_access: bool, method_name: &String, args: &[Object], parameter_types: &[Class]) -> Object {
 		/* final */ let cls: Class = Objects::requireNonNull(object, "object").getClass();
 		/* final */ let param_types: [Class; _] = ArrayUtils::null_to_empty(parameter_types);
-		/* final */ let method: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_invoke_method(force_access, method_name, param_types, cls)?;
-		crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::require_non_null(method, cls, method_name, param_types)?;
-		return method.invoke(object, &crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::to_var_args(method, &ArrayUtils::null_to_empty(args)));
+		/* final */ let method: Method = MethodUtils::get_invoke_method(force_access, method_name, param_types, cls)?;
+		MethodUtils::require_non_null(method, cls, method_name, param_types)?;
+		return method.invoke(object, &MethodUtils::to_var_args(method, &ArrayUtils::null_to_empty(args)));
 	}
 
 	/// Invokes a named method without parameters.
@@ -722,8 +724,8 @@ impl MethodUtils {
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
 	/// @since 3.4
-	pub fn invoke_method(object: &java::lang::Object, method_name: &java::lang::String) -> java::lang::Object {
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_method(object, method_name, crate::org::apache::commons::lang3::array_utils::EMPTY_OBJECT_ARRAY, null);
+	pub fn invoke_method(object: &Object, method_name: &String) -> Object {
+		return MethodUtils::invoke_method(object, method_name, crate::org::apache::commons::lang3::array_utils::EMPTY_OBJECT_ARRAY, null);
 	}
 
 	/// Invokes a named method whose parameter type matches the object type.
@@ -749,9 +751,9 @@ impl MethodUtils {
 	/// @throws NullPointerException if the object or method name are {@code null}.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn invoke_method(object: &java::lang::Object, method_name: &java::lang::String, args: &[java::lang::Object]) -> java::lang::Object {
+	pub fn invoke_method(object: &Object, method_name: &String, args: &[Object]) -> Object {
 		/* final */ let actuals: [Object; _] = ArrayUtils::null_to_empty(args);
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_method(object, method_name, actuals, &ClassUtils::to_class(actuals));
+		return MethodUtils::invoke_method(object, method_name, actuals, &ClassUtils::to_class(actuals));
 	}
 
 	/// Invokes a named method whose parameter type matches the object type.
@@ -784,8 +786,8 @@ impl MethodUtils {
 	/// @throws NullPointerException        Thrown if the specified {@code object} is null.
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
 	/// @see SecurityManager#checkPermission
-	pub fn invoke_method(object: &java::lang::Object, method_name: &java::lang::String, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> java::lang::Object {
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_method(object, false, method_name, args, parameter_types)?;
+	pub fn invoke_method(object: &Object, method_name: &String, args: &[Object], parameter_types: &[Class]) -> Object {
+		return MethodUtils::invoke_method(object, false, method_name, args, parameter_types)?;
 	}
 
 	/// Invokes a named {@code static} method whose parameter type matches the object type.
@@ -820,9 +822,9 @@ impl MethodUtils {
 	/// @throws InvocationTargetException   Thrown if the underlying method throws an exception.
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
 	/// @see SecurityManager#checkPermission
-	pub fn invoke_static_method(cls: &java::lang::Class, method_name: &java::lang::String, args: &[java::lang::Object]) -> java::lang::Object {
+	pub fn invoke_static_method(cls: &Class, method_name: &String, args: &[Object]) -> Object {
 		/* final */ let actuals: [Object; _] = ArrayUtils::null_to_empty(args);
-		return crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::invoke_static_method(cls, method_name, actuals, &ClassUtils::to_class(actuals));
+		return MethodUtils::invoke_static_method(cls, method_name, actuals, &ClassUtils::to_class(actuals));
 	}
 
 	/// Invokes a named {@code static} method whose parameter type matches the object type.
@@ -854,22 +856,22 @@ impl MethodUtils {
 	/// @throws InvocationTargetException   Thrown if the underlying method throws an exception.
 	/// @throws ExceptionInInitializerError Thrown if the initialization provoked by this method fails.
 	/// @see SecurityManager#checkPermission
-	pub fn invoke_static_method(cls: &java::lang::Class, method_name: &java::lang::String, args: &[java::lang::Object], parameter_types: &[java::lang::Class]) -> java::lang::Object {
+	pub fn invoke_static_method(cls: &Class, method_name: &String, args: &[Object], parameter_types: &[Class]) -> Object {
 		/* final */ let param_types: [Class; _] = ArrayUtils::null_to_empty(parameter_types);
-		/* final */ let method: Method = crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::get_matching_accessible_method(cls, method_name, param_types);
-		crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::require_non_null(method, cls, method_name, param_types)?;
-		return method.invoke(null, &crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::to_var_args(method, &ArrayUtils::null_to_empty(args)));
+		/* final */ let method: Method = MethodUtils::get_matching_accessible_method(cls, method_name, param_types);
+		MethodUtils::require_non_null(method, cls, method_name, param_types)?;
+		return method.invoke(null, &MethodUtils::to_var_args(method, &ArrayUtils::null_to_empty(args)));
 	}
 
-	fn require_non_null(method: &java::lang::reflect::Method, cls: &java::lang::Class, method_name: &java::lang::String, parameter_types: &[java::lang::Class]) -> java::lang::reflect::Method {
+	fn require_non_null(method: &Method, cls: &Class, method_name: &String, parameter_types: &[Class]) -> Method {
 		if method == null {
 			return Err(NoSuchMethodException::new(&String::format("No method: %s.%s(%s)", &ClassUtils::get_name(cls), method_name, &Streams::of(parameter_types).map(ClassUtils::getName).collect(&LangCollectors::joining(", ")))));
 		}
 		return method;
 	}
 
-	fn to_var_args(executable: &java::lang::reflect::Executable, args: &[java::lang::Object]) -> &[java::lang::Object] {
-		return if executable.isVarArgs() { crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils::to_var_args(args, &executable.getParameterTypes())? } else { args };
+	fn to_var_args(executable: &Executable, args: &[Object]) -> &[Object] {
+		return if executable.isVarArgs() { MethodUtils::to_var_args(args, &executable.getParameterTypes())? } else { args };
 	}
 
 	/// Gets an array of arguments in the canonical form, given an arguments array passed to a varargs method, for example an array with the declared number of
@@ -890,7 +892,7 @@ impl MethodUtils {
 	/// @throws InvocationTargetException   Thrown if an underlying constructor throws an exception.
 	/// @throws ExceptionInInitializerError Thrown if an initialization provoked by this method fails.
 	/// @see <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.1.2">JLS 5.1.2. Widening Primitive Conversion</a>
-	fn to_var_args(args: &[java::lang::Object], method_parameter_types: &[java::lang::Class]) -> &[java::lang::Object] {
+	fn to_var_args(args: &[Object], method_parameter_types: &[Class]) -> &[Object] {
 		/* final */ let mpt_length: i32 = method_parameter_types.length;
 		if args.length == mpt_length {
 			/* final */ let last_arg: Object = args[args.length - 1];
@@ -933,10 +935,10 @@ impl MethodUtils {
 		return new_args;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::reflect::method_utils::MethodUtils {
+	pub fn new() -> MethodUtils {
 	// empty
 		MethodUtils
 	}
 }
 
-static METHOD_BY_SIGNATURE: java::util::Comparator = Comparator::comparing(Method::toString);
+static METHOD_BY_SIGNATURE: Comparator = Comparator::comparing(Method::toString);

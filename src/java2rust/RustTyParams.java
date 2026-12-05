@@ -19,12 +19,21 @@ public class RustTyParams {
 	public RustTyParams() {}
 
 	public void analyze(ResolvedTypeParametrizable decl, JavaTranspiler transpiler) {
-		analyze(decl.getTypeParameters(), transpiler);
+		analyze(decl, transpiler, null);
+	}
+
+	public void analyze(
+		ResolvedTypeParametrizable decl,
+		JavaTranspiler transpiler,
+		RustPackage module
+	) {
+		analyze(decl.getTypeParameters(), transpiler, module);
 	}
 
 	private void analyze(
 		List<ResolvedTypeParameterDeclaration> typarams,
-		JavaTranspiler transpiler
+		JavaTranspiler transpiler,
+		RustPackage module
 	) {
 		for (ResolvedTypeParameterDeclaration param : typarams) {
 			try {
@@ -43,7 +52,7 @@ public class RustTyParams {
 						if (!isTrait && transpiler.registry.nameOf(ref.getId()) != null)
 							continue;
 					}
-					bounds.add(transpiler.typeMapper.describe(bt));
+					bounds.add(transpiler.typeMapper.describe(bt, module));
 				}
 				params.add(new Pair<>(param.getName(), bounds.toString()));
 			} catch (RuntimeException | StackOverflowError e) {

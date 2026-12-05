@@ -1,22 +1,24 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::LinkedList;
 use java::util::List;
 
 /// @author Federico Tomassetti
 pub struct InstantiationSet {
-	instantiations: java::util::List,
+	instantiations: List,
 }
 
 impl InstantiationSet {
-	pub fn all_inference_variables_are_resolved(&self, bound_set: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet) -> bool {
+	pub fn all_inference_variables_are_resolved(&self, bound_set: &BoundSet) -> bool {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	pub fn empty() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation_set::InstantiationSet {
+	pub fn empty() -> InstantiationSet {
 		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation_set::EMPTY;
 	}
 
-	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation_set::InstantiationSet {
+	fn new() -> InstantiationSet {
 		let mut self_ = InstantiationSet {
 			instantiations: null,
 		};
@@ -25,7 +27,7 @@ impl InstantiationSet {
 		self_
 	}
 
-	pub fn with_instantiation(&self, instantiation: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation::Instantiation) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation_set::InstantiationSet {
+	pub fn with_instantiation(&self, instantiation: &Instantiation) -> InstantiationSet {
 		let new_instance: InstantiationSet = InstantiationSet::new();
 		new_instance.instantiations.addAll(self.instantiations);
 		new_instance.instantiations.add(instantiation);
@@ -36,7 +38,7 @@ impl InstantiationSet {
 		return self.instantiations.isEmpty();
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -51,11 +53,11 @@ impl InstantiationSet {
 		return self.instantiations.hashCode();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "InstantiationSet{" + "instantiations=" + self.instantiations + '}';
 	}
 
-	pub fn apply(&self, r#type: &mut javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn apply(&self, r#type: &mut ResolvedType) -> ResolvedType {
 		for instantiation in self.instantiations {
 			r#type = r#type.replace_type_variables(&instantiation.get_inference_variable().get_type_parameter_declaration()?, &instantiation.get_proper_type());
 		}
@@ -63,4 +65,4 @@ impl InstantiationSet {
 	}
 }
 
-static EMPTY: crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation_set::InstantiationSet = InstantiationSet::new();
+static EMPTY: InstantiationSet = InstantiationSet::new();

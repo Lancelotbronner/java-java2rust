@@ -1,3 +1,4 @@
+use crate::org::apache::commons::lang3::concurrent::*;
 use java::util::Objects;
 use java::util::concurrent::ExecutionException;
 use java::util::concurrent::Future;
@@ -8,11 +9,11 @@ use java::util::concurrent::TimeoutException;
 /// @param <V> The result type returned by this Future's {@link #get()} and {@link #get(long, TimeUnit)} methods.
 /// @since 3.13.0
 pub struct AbstractFutureProxy<V> {
-	future: java::util::concurrent::Future,
+	future: Future,
 }
 
 impl<V> AbstractFutureProxy {
-	pub fn new(future: &java::util::concurrent::Future) -> crate::org::apache::commons::lang3::concurrent::abstract_future_proxy::AbstractFutureProxy {
+	pub fn new(future: &Future) -> AbstractFutureProxy {
 		let mut self_ = AbstractFutureProxy {
 			future: null,
 		};
@@ -29,13 +30,13 @@ impl<V> AbstractFutureProxy {
 		return self.future.get();
 	}
 
-	pub fn get(&self, timeout: i64, unit: &java::util::concurrent::TimeUnit) -> V {
+	pub fn get(&self, timeout: i64, unit: &TimeUnit) -> V {
 		return self.future.get(timeout, unit);
 	}
 
 	/// Gets the delegate.
 	/// @return the delegate.
-	pub fn get_future(&self) -> java::util::concurrent::Future {
+	pub fn get_future(&self) -> Future {
 		return self.future;
 	}
 
@@ -48,4 +49,4 @@ impl<V> AbstractFutureProxy {
 	}
 }
 
-impl<V> java::util::concurrent::Future for AbstractFutureProxy<V> {}
+impl<V> Future for AbstractFutureProxy<V> {}

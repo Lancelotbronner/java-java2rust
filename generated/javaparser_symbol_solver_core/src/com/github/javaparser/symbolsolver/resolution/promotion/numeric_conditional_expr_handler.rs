@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::promotion::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::promotion::conditional_expr_handler::ConditionalExprHandler;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
@@ -17,8 +19,8 @@ use java::util::Map;
  * Otherwise, binary numeric promotion (§5.6.2) is applied to the operand types, and the type of the conditional expression is the promoted type of the second and third operands.
  */
 pub struct NumericConditionalExprHandler {
-	then_expr: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
-	else_expr: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	then_expr: ResolvedType,
+	else_expr: ResolvedType,
 }
 
 impl NumericConditionalExprHandler {
@@ -29,7 +31,7 @@ impl NumericConditionalExprHandler {
 	// 	crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::NumericConverter.put(javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Short, &Arrays::asList(javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Short, javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Byte));
 	// }
 
-	pub fn new(then_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, else_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::NumericConditionalExprHandler {
+	pub fn new(then_expr: &ResolvedType, else_expr: &ResolvedType) -> NumericConditionalExprHandler {
 		let mut self_ = NumericConditionalExprHandler {
 			then_expr: null,
 			else_expr: null,
@@ -40,7 +42,7 @@ impl NumericConditionalExprHandler {
 		self_
 	}
 
-	pub fn resolve_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn resolve_type(&self) -> ResolvedType {
 		let qname_type_then_expr: String = if self.then_expr.is_primitive() { self.then_expr.as_primitive()?.describe() } else { self.then_expr.as_reference_type()?.describe() };
 		let qname_type_else_expr: String = if self.else_expr.is_primitive() { self.else_expr.as_primitive()?.describe() } else { self.else_expr.as_reference_type()?.describe() };
 		if qname_type_then_expr.equals(qname_type_else_expr) {
@@ -49,7 +51,7 @@ impl NumericConditionalExprHandler {
 		/* 
 	         * If one of the second and third operands is of primitive type T, and the type of the other is the result of
 	         * applying boxing conversion (§5.1.7) to T, then the type of the conditional expression is T.
-	         */ 
+	         */
 		if self.then_expr.is_primitive() && self.else_expr.is_reference_type() && self.else_expr.as_reference_type()?.is_unboxable_to(ResolvedPrimitiveType::by_name(qname_type_then_expr)? as ResolvedPrimitiveType) {
 			return self.then_expr;
 		}
@@ -84,29 +86,29 @@ impl NumericConditionalExprHandler {
 	/*
 	     * Verify if the {code ResolvedType} is equals to one of the specified primitive types
 	     */
-	fn exact_match(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, types: &[javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType]) -> bool {
+	fn exact_match(&self, r#type: &ResolvedType, types: &[ResolvedPrimitiveType]) -> bool {
 		return r#type.is_primitive() && r#type.as_primitive()?.r#in(types);
 	}
 
-	fn relax_match(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, types: &[javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType]) -> bool {
+	fn relax_match(&self, r#type: &ResolvedType, types: &[ResolvedPrimitiveType]) -> bool {
 		return self.exact_match(r#type, types)? || (r#type.is_reference_type() && Arrays::stream(types).anyMatch(|t| r#type.as_reference_type()?.get_qualified_name().equals(&t.get_box_type_q_name())));
 	}
 
 	/*
 	     * Verify if the {code ResolvedType} can be resolve to the specified primitive type
 	     */
-	fn is_resolvable_to(&self, to_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType, resolved_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	fn is_resolvable_to(&self, to_type: &ResolvedPrimitiveType, resolved_type: &ResolvedType) -> bool {
 		// force to verify boxed type
 		return self.is_resolvable_to(to_type, resolved_type, true);
 	}
 
-	fn is_resolvable_to(&self, to_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType, resolved_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, verify_boxed_type: bool) -> bool {
+	fn is_resolvable_to(&self, to_type: &ResolvedPrimitiveType, resolved_type: &ResolvedType, verify_boxed_type: bool) -> bool {
 		return crate::com::github::javaparser::symbolsolver::resolution::promotion::numeric_conditional_expr_handler::NumericConverter.entrySet().stream().filter(|e| e.getKey() == to_type).flatMap(|entry| entry.getValue().stream()).anyMatch(|rt| rt == resolved_type || (verify_boxed_type && resolved_type.is_reference_type() && resolved_type.as_reference_type()?.to_unboxed_type().get() == to_type));
 	}
 }
 
-impl crate::com::github::javaparser::resolution::promotion::conditional_expr_handler::ConditionalExprHandler for NumericConditionalExprHandler {}
+impl ConditionalExprHandler for NumericConditionalExprHandler {}
 
-static NumericConverter: java::util::Map = HashMap::new();
+static NumericConverter: Map = HashMap::new();
 
-static resolvedPrimitiveTypeSubList: &[javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType] = &[javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Byte, javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Short, javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Char];
+static resolvedPrimitiveTypeSubList: &[ResolvedPrimitiveType] = &[javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Byte, javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Short, javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Char];

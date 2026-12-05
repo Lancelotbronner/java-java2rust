@@ -1,22 +1,24 @@
+use crate::com::github::javaparser::resolution::logic::*;
+use java::lang::*;
 use crate::com::github::javaparser::resolution::type_solver::TypeSolver;
 use crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 use crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
 use crate::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
-use crate::com::github::javaparser::resolution::types;
-use java::util;
+use crate::com::github::javaparser::resolution::types::*;
+use java::util::*;
 use java::util::stream::Collectors;
 use java::util::stream::Stream;
 
 /// @author Federico Tomassetti
 pub struct InferenceContext {
 	next_inference_variable_id: i32 = 0,
-	type_solver: crate::com::github::javaparser::resolution::type_solver::TypeSolver,
-	inference_variable_types: java::util::List = ArrayList::new(),
-	inference_variable_type_map: java::util::Map = HashMap::new(),
+	type_solver: TypeSolver,
+	inference_variable_types: List = ArrayList::new(),
+	inference_variable_type_map: Map = HashMap::new(),
 }
 
 impl InferenceContext {
-	pub fn new(type_solver: &crate::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::resolution::logic::inference_context::InferenceContext {
+	pub fn new(type_solver: &TypeSolver) -> InferenceContext {
 		let mut self_ = InferenceContext {
 			type_solver: null,
 			..
@@ -26,7 +28,7 @@ impl InferenceContext {
 		self_
 	}
 
-	fn inference_variable_type_for_tp(&mut self, tp: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> crate::com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType {
+	fn inference_variable_type_for_tp(&mut self, tp: &ResolvedTypeParameterDeclaration) -> InferenceVariableType {
 		if !self.inference_variable_type_map.containsKey(&tp.get_name()) {
 			let inference_variable_type: InferenceVariableType = InferenceVariableType::new({ let next_inference_variable_id_ = self.next_inference_variable_id; self.next_inference_variable_id += 1; next_inference_variable_id_ }, self.type_solver);
 			self.inference_variable_types.add(inference_variable_type);
@@ -37,18 +39,18 @@ impl InferenceContext {
 	}
 
 	/// @return the actual with the inference variable inserted
-	pub fn add_pair(&mut self, target: &mut crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, actual: &mut crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn add_pair(&mut self, target: &mut ResolvedType, actual: &mut ResolvedType) -> ResolvedType {
 		target = self.place_inference_variables(target)?;
 		actual = self.place_inference_variables(actual)?;
 		self.register_correspondance(target, actual)?;
 		return target;
 	}
 
-	pub fn add_single(&mut self, actual: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn add_single(&mut self, actual: &ResolvedType) -> ResolvedType {
 		return self.place_inference_variables(actual)?;
 	}
 
-	fn register_correspondance(&self, formal_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType, actual_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) /* thrown(com.github.javaparser.resolution.UnsolvedSymbolException | com.github.javaparser.resolution.logic.ConflictingGenericTypesException | java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
+	fn register_correspondance(&self, formal_type: &ResolvedType, actual_type: &ResolvedType) /* thrown(com.github.javaparser.resolution.UnsolvedSymbolException | com.github.javaparser.resolution.logic.ConflictingGenericTypesException | java.lang.IllegalStateException | java.lang.UnsupportedOperationException) */ {
 		if formal_type.is_reference_type() && actual_type.is_reference_type() {
 			let formal_type_as_reference: ResolvedReferenceType = formal_type.as_reference_type()?;
 			let mut actual_type_as_reference: ResolvedReferenceType = actual_type.as_reference_type()?;
@@ -152,7 +154,7 @@ impl InferenceContext {
 		}
 	}
 
-	fn place_inference_variables(&mut self, r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn place_inference_variables(&mut self, r#type: &ResolvedType) -> ResolvedType {
 		if r#type.is_wildcard() {
 			if r#type.as_wildcard()?.is_extends() {
 				return ResolvedWildcard::extends_bound(&self.place_inference_variables(&r#type.as_wildcard()?.get_bounded_type()?)?);
@@ -183,7 +185,7 @@ impl InferenceContext {
 		return Err(UnsupportedOperationException::new(&r#type.describe()));
 	}
 
-	pub fn resolve(&self, r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn resolve(&self, r#type: &ResolvedType) -> ResolvedType {
 		if java::lang::instance_of::<InferenceVariableType>(r#type) {
 			let inference_variable_type: InferenceVariableType = r#type as InferenceVariableType;
 			return inference_variable_type.equivalent_type()?;

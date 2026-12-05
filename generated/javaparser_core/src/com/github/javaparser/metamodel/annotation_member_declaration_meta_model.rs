@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::body::annotation_member_declaration::AnnotationMemberDeclaration;
 use java::util::Optional;
@@ -9,15 +10,15 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct AnnotationMemberDeclarationMetaModel {
-	base: crate::com::github::javaparser::metamodel::body_declaration_meta_model::BodyDeclarationMetaModel,
-	default_value_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	modifiers_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	name_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: BodyDeclarationMetaModel,
+	default_value_property_meta_model: PropertyMetaModel,
+	modifiers_property_meta_model: PropertyMetaModel,
+	name_property_meta_model: PropertyMetaModel,
+	type_property_meta_model: PropertyMetaModel,
 }
 
 impl AnnotationMemberDeclarationMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::annotation_member_declaration_meta_model::AnnotationMemberDeclarationMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> AnnotationMemberDeclarationMetaModel {
 		AnnotationMemberDeclarationMetaModel {
 			base: BodyDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<AnnotationMemberDeclaration>(), "AnnotationMemberDeclaration", "com.github.javaparser.ast.body", false, false),
 			default_value_property_meta_model: null,

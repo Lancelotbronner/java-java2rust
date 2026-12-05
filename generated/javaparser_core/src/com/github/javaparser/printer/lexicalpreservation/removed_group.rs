@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
+use java::lang::*;
 use crate::com::github::javaparser::java_token::JavaToken;
 use crate::com::github::javaparser::token_range::TokenRange;
 use crate::com::github::javaparser::token_types::TokenTypes;
@@ -17,17 +19,17 @@ use java::util::stream::IntStream;
 /// @see Iterable
 /// @author ThLeu
 struct RemovedGroup {
-	first_element_index: java::lang::Integer,
-	removed_list: java::util::List,
+	first_element_index: Integer,
+	removed_list: List,
 	is_processed: bool = false,
-	has_only_whitespace_java_token_in_front_function: java::util::function::Function = |begin| self.has_only_white_space_for_token_function(begin, |token| token.get_previous_token()),
-	has_only_whitespace_java_token_behind_function: java::util::function::Function = |end| self.has_only_white_space_for_token_function(end, |token| token.get_next_token()),
-	has_only_whitespace_in_front_function: java::util::function::Function = |token_range| has_only_whitespace_java_token_in_front_function.apply(&token_range.get_begin()),
-	has_only_whitespace_behind_function: java::util::function::Function = |token_range| has_only_whitespace_java_token_behind_function.apply(&token_range.get_end()),
+	has_only_whitespace_java_token_in_front_function: Function = |begin| self.has_only_white_space_for_token_function(begin, |token| token.get_previous_token()),
+	has_only_whitespace_java_token_behind_function: Function = |end| self.has_only_white_space_for_token_function(end, |token| token.get_next_token()),
+	has_only_whitespace_in_front_function: Function = |token_range| has_only_whitespace_java_token_in_front_function.apply(&token_range.get_begin()),
+	has_only_whitespace_behind_function: Function = |token_range| has_only_whitespace_java_token_behind_function.apply(&token_range.get_end()),
 }
 
 impl RemovedGroup {
-	fn new(first_element_index: &java::lang::Integer, removed_list: &java::util::List) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup {
+	fn new(first_element_index: &Integer, removed_list: &List) /* thrown(java.lang.IllegalArgumentException) */ -> RemovedGroup {
 		let mut self_ = RemovedGroup {
 			first_element_index: null,
 			removed_list: null,
@@ -50,7 +52,7 @@ impl RemovedGroup {
 	/// @param removedList list of the consecutive Removed elements
 	/// @return a RemovedGroup object
 	/// @throws IllegalArgumentException if the firstElementIndex is null or the removedList is empty or null
-	pub fn of(first_element_index: &java::lang::Integer, removed_list: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::removed_group::RemovedGroup {
+	pub fn of(first_element_index: &Integer, removed_list: &List) -> RemovedGroup {
 		return RemovedGroup::new(first_element_index, removed_list);
 	}
 
@@ -65,31 +67,31 @@ impl RemovedGroup {
 		return self.is_processed;
 	}
 
-	fn get_indices_being_removed(&self) -> java::util::List {
+	fn get_indices_being_removed(&self) -> List {
 		return IntStream::range(self.first_element_index, self.first_element_index + self.removed_list.size()).boxed().collect(&Collectors::toList());
 	}
 
 	/// Returns the difference index of the last element being removed with this RemovedGroup
 	/// @return the last difference incex of this RemovedGroup
-	fn get_last_element_index(&self) -> java::lang::Integer {
+	fn get_last_element_index(&self) -> Integer {
 		let indices_being_removed: List = self.get_indices_being_removed();
 		return indices_being_removed.get(indices_being_removed.size() - 1);
 	}
 
 	/// Returns the first element of this RemovedGroup
 	/// @return the first element of this RemovedGroup
-	fn get_first_element(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed {
+	fn get_first_element(&self) -> Removed {
 		return self.removed_list.get(0);
 	}
 
 	/// Returns the last element of this RemovedGroup
 	/// @return the last element of this RemovedGroup
-	fn get_last_element(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed {
+	fn get_last_element(&self) -> Removed {
 		return self.removed_list.get(self.removed_list.size() - 1);
 	}
 
 	/// Returns true if the specified element is the last element of this RemovedGroup
-	fn is_last_element(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed) -> bool {
+	fn is_last_element(&self, element: &Removed) -> bool {
 		return self.get_last_element().equals(element);
 	}
 
@@ -107,7 +109,7 @@ impl RemovedGroup {
 		return self.has_only_whitespace(&self.get_first_element(), self.has_only_whitespace_in_front_function) && self.has_only_whitespace(&self.get_last_element(), self.has_only_whitespace_behind_function);
 	}
 
-	fn has_only_whitespace(&self, start_element: &crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed, has_only_whitespace_function: &java::util::function::Function) -> bool {
+	fn has_only_whitespace(&self, start_element: &Removed, has_only_whitespace_function: &Function) -> bool {
 		let mut has_only_whitespace: bool = false;
 		if start_element.is_child() {
 			let csm_child: CsmChild = start_element.get_element() as CsmChild;
@@ -125,7 +127,7 @@ impl RemovedGroup {
 		return has_only_whitespace;
 	}
 
-	fn has_only_white_space_for_token_function(&self, token: &crate::com::github::javaparser::java_token::JavaToken, token_function: &java::util::function::Function) -> bool {
+	fn has_only_white_space_for_token_function(&self, token: &JavaToken, token_function: &Function) -> bool {
 		let token_result: Optional = token_function.apply(token);
 		if token_result.isPresent() {
 			if TokenTypes::is_whitespace_but_not_end_of_line(&token_result.get().get_kind()) {
@@ -149,7 +151,7 @@ impl RemovedGroup {
 	/// }
 	/// If there is something else than whitespace in front this element, Optional.empty() is returned.
 	/// @return the indentation in front of this RemovedGroup or Optional.empty()
-	fn get_indentation(&self) -> java::util::Optional {
+	fn get_indentation(&self) -> Optional {
 		let mut first_element: Removed = null;
 		let mut indentation: i32 = 0;
 		// search for the first element which is not a new line
@@ -186,12 +188,12 @@ impl RemovedGroup {
 		return Optional::empty();
 	}
 
-	pub fn iterator(&self) -> java::util::Iterator {
+	pub fn iterator(&self) -> Iterator {
 		return Anon::new();
 	}
 }
 
-impl java::lang::Iterable for RemovedGroup {}
+impl Iterable for RemovedGroup {}
 
 struct Anon;
 
@@ -200,7 +202,7 @@ impl Anon {
 		return current_index < removed_list.size() && removed_list.get(current_index) != null;
 	}
 
-	pub fn next(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed {
+	pub fn next(&self) -> Removed {
 		return removed_list.get({ let current_index_ = current_index; current_index += 1; current_index_ });
 	}
 }

@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::*;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
@@ -6,23 +7,23 @@ use java::util::List;
 
 /// @author Federico Tomassetti
 pub trait NoSymbolDeclarator {
-	fn get_symbol_declarations(&self) -> java::util::List;
+	fn get_symbol_declarations(&self) -> List;
 }
 
 pub struct NoSymbolDeclarator<N> {
-	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::abstract_symbol_declarator::AbstractSymbolDeclarator,
+	base: AbstractSymbolDeclarator,
 }
 
-impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::no_symbol_declarator::NoSymbolDeclarator for NoSymbolDeclarator {
-	fn get_symbol_declarations(&self) -> java::util::List { Collections::emptyList() }
+impl NoSymbolDeclarator for NoSymbolDeclarator {
+	fn get_symbol_declarations(&self) -> List { Collections::emptyList() }
 }
 
 impl<N> NoSymbolDeclarator {
-	pub fn new(wrapped_node: N, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::no_symbol_declarator::NoSymbolDeclarator {
+	pub fn new(wrapped_node: N, type_solver: &TypeSolver) -> NoSymbolDeclarator {
 		NoSymbolDeclarator {
 			base: AbstractSymbolDeclarator::new(wrapped_node, type_solver),
 		}
 	}
 }
 
-impl<N> crate::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator for NoSymbolDeclarator<N> {}
+impl<N> javaparser_core::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator for NoSymbolDeclarator<N> {}

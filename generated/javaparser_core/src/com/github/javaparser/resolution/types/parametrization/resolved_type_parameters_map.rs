@@ -1,17 +1,19 @@
+use crate::com::github::javaparser::resolution::types::parametrization::*;
+use java::lang::*;
 use crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
 use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use crate::com::github::javaparser::resolution::types::resolved_type_variable::ResolvedTypeVariable;
-use java::util;
+use java::util::*;
 
 /// A map of values associated to TypeParameters.
 /// @author Federico Tomassetti
 pub struct ResolvedTypeParametersMap {
-	name_to_value: java::util::Map,
-	name_to_declaration: java::util::Map,
+	name_to_value: Map,
+	name_to_declaration: Map,
 }
 
 impl ResolvedTypeParametersMap {
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -26,15 +28,15 @@ impl ResolvedTypeParametersMap {
 		return self.name_to_value.hashCode();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "TypeParametersMap{" + "nameToValue=" + self.name_to_value + '}';
 	}
 
-	pub fn empty() -> crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap {
+	pub fn empty() -> ResolvedTypeParametersMap {
 		return Builder::new().build();
 	}
 
-	fn new(name_to_value: &java::util::Map, name_to_declaration: &java::util::Map) -> crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap {
+	fn new(name_to_value: &Map, name_to_declaration: &Map) -> ResolvedTypeParametersMap {
 		let mut self_ = ResolvedTypeParametersMap {
 			name_to_value: null,
 			name_to_declaration: null,
@@ -47,7 +49,7 @@ impl ResolvedTypeParametersMap {
 		self_
 	}
 
-	pub fn get_value(&self, type_parameter: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_value(&self, type_parameter: &ResolvedTypeParameterDeclaration) -> ResolvedType {
 		let qualified_name: String = type_parameter.get_qualified_name();
 		if self.name_to_value.containsKey(qualified_name) {
 			return self.name_to_value.get(qualified_name);
@@ -55,22 +57,22 @@ impl ResolvedTypeParametersMap {
 		return ResolvedTypeVariable::new(type_parameter);
 	}
 
-	pub fn get_value_by_signature(&self, signature: &java::lang::String) -> java::util::Optional {
+	pub fn get_value_by_signature(&self, signature: &String) -> Optional {
 		if self.name_to_value.containsKey(signature) {
 			return Optional::of(&self.name_to_value.get(signature));
 		}
 		return Optional::empty();
 	}
 
-	pub fn get_names(&self) -> java::util::List {
+	pub fn get_names(&self) -> List {
 		return ArrayList::new(&self.name_to_value.keySet());
 	}
 
-	pub fn get_types(&self) -> java::util::List {
+	pub fn get_types(&self) -> List {
 		return ArrayList::new(&self.name_to_value.values());
 	}
 
-	pub fn to_builder(&self) -> crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::Builder {
+	pub fn to_builder(&self) -> Builder {
 		return Builder::new(self.name_to_value, self.name_to_declaration);
 	}
 
@@ -78,7 +80,7 @@ impl ResolvedTypeParametersMap {
 		return self.name_to_value.isEmpty();
 	}
 
-	pub fn replace_all(&self, r#type: &mut crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn replace_all(&self, r#type: &mut ResolvedType) -> ResolvedType {
 		let inferred_types: Map = HashMap::new();
 		for type_parameter_declaration in self.nameToDeclaration.values() {
 			r#type = r#type.replace_type_variables(type_parameter_declaration, &self.get_value(type_parameter_declaration), inferred_types);
@@ -88,12 +90,12 @@ impl ResolvedTypeParametersMap {
 }
 
 pub struct Builder {
-	name_to_value: java::util::Map,
-	name_to_declaration: java::util::Map,
+	name_to_value: Map,
+	name_to_declaration: Map,
 }
 
 impl Builder {
-	pub fn new() -> crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::Builder {
+	pub fn new() -> Builder {
 		let mut self_ = Builder {
 			name_to_value: null,
 			name_to_declaration: null,
@@ -104,7 +106,7 @@ impl Builder {
 		self_
 	}
 
-	fn new(name_to_value: &java::util::Map, name_to_declaration: &java::util::Map) -> crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::Builder {
+	fn new(name_to_value: &Map, name_to_declaration: &Map) -> Builder {
 		let mut self_ = Builder {
 			name_to_value: null,
 			name_to_declaration: null,
@@ -117,11 +119,11 @@ impl Builder {
 		self_
 	}
 
-	pub fn build(&self) -> crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::ResolvedTypeParametersMap {
+	pub fn build(&self) -> ResolvedTypeParametersMap {
 		return ResolvedTypeParametersMap::new(self.name_to_value, self.name_to_declaration);
 	}
 
-	pub fn set_value(&self, type_parameter: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, value: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::Builder {
+	pub fn set_value(&self, type_parameter: &ResolvedTypeParameterDeclaration, value: &ResolvedType) -> Builder {
 		// TODO: we shouldn't just silently overwrite existing types!
 		let qualified_name: String = type_parameter.get_qualified_name();
 		self.name_to_value.put(qualified_name, value);

@@ -1,3 +1,4 @@
+use crate::org::apache::commons::lang3::function::*;
 use java::util::Objects;
 use java::util::function::Consumer;
 
@@ -28,7 +29,7 @@ pub trait TriConsumer<T, U, V> {
 	/// @return a composed {@link TriConsumer} that performs in sequence this operation followed by the {@code after}
 	/// operation.
 	/// @throws NullPointerException if {@code after} is null.
-	fn and_then(&self, after: &crate::org::apache::commons::lang3::function::tri_consumer::TriConsumer) -> crate::org::apache::commons::lang3::function::tri_consumer::TriConsumer {
+	fn and_then(&self, after: &TriConsumer) -> TriConsumer {
 		Objects::requireNonNull(after);
 		return |t, u, v| {
 			self.accept(t, u, v);

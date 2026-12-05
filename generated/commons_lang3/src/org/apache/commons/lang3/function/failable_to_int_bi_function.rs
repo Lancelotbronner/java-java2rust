@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::function::*;
+use java::lang::*;
 use java::util::function::ToIntBiFunction;
 
 /// A functional interface like {@link ToIntBiFunction} that declares a {@link Throwable}.
@@ -5,13 +7,13 @@ use java::util::function::ToIntBiFunction;
 /// @param <U> the type of the second argument to the function
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableToIntBiFunction<T, U, E: java::lang::Throwable> {
+pub trait FailableToIntBiFunction<T, U, E: Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <T> the type of the first argument to the function
 	/// @param <U> the type of the second argument to the function
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, U, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_to_int_bi_function::FailableToIntBiFunction {
+	fn nop<T, U, E: Throwable>() -> FailableToIntBiFunction {
 		return self.NOP;
 	}
 

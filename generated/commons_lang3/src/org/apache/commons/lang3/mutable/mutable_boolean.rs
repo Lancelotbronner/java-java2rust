@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::mutable::*;
+use java::lang::*;
 use java::io::Serializable;
 use java::util::concurrent::atomic::AtomicBoolean;
 use crate::org::apache::commons::lang3::boolean_utils::BooleanUtils;
@@ -19,13 +21,13 @@ pub struct MutableBoolean {
 impl MutableBoolean {
 	const serialVersionUID: i64 = -4830728138360036487;
 
-	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {
+	pub fn new() -> MutableBoolean {
 		MutableBoolean {
 			value: false,
 		}
 	}
 
-	pub fn new(value: bool) -> crate::org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {
+	pub fn new(value: bool) -> MutableBoolean {
 		let mut self_ = MutableBoolean {
 			value: false,
 		};
@@ -34,7 +36,7 @@ impl MutableBoolean {
 		self_
 	}
 
-	pub fn new(value: &java::lang::Boolean) -> crate::org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean {
+	pub fn new(value: &Boolean) -> MutableBoolean {
 		let mut self_ = MutableBoolean {
 			value: false,
 		};
@@ -53,7 +55,7 @@ impl MutableBoolean {
 	/// @param other  the other mutable to compare to, not null
 	/// @return negative if this is less, zero if equal, positive if greater
 	/// where false is less than true
-	pub fn compare_to(&self, other: &crate::org::apache::commons::lang3::mutable::mutable_boolean::MutableBoolean) -> i32 {
+	pub fn compare_to(&self, other: &MutableBoolean) -> i32 {
 		return BooleanUtils::compare(self.value, other.value);
 	}
 
@@ -62,7 +64,7 @@ impl MutableBoolean {
 	/// {@code boolean} value as this object.
 	/// @param obj  the object to compare with, null returns false
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if java::lang::instance_of::<MutableBoolean>(obj) {
 			return self.value == (obj as MutableBoolean).boolean_value();
 		}
@@ -72,7 +74,7 @@ impl MutableBoolean {
 	/// Gets the value as a Boolean instance.
 	/// @return the value as a Boolean, never null.
 	/// @deprecated Use {@link #get()}.
-	pub fn get_value(&self) -> java::lang::Boolean {
+	pub fn get_value(&self) -> Boolean {
 		return Boolean::valueOf(self.value);
 	}
 
@@ -117,28 +119,28 @@ impl MutableBoolean {
 	/// Sets the value from any Boolean instance.
 	/// @param value  the value to set, not null
 	/// @throws NullPointerException if the object is null
-	pub fn set_value(&mut self, value: &java::lang::Boolean) {
+	pub fn set_value(&mut self, value: &Boolean) {
 		self.value = value.booleanValue();
 	}
 
 	/// Gets this mutable as an instance of Boolean.
 	/// @return a Boolean instance containing the value from this mutable, never null
 	/// @since 2.5
-	pub fn to_boolean(&self) -> java::lang::Boolean {
+	pub fn to_boolean(&self) -> Boolean {
 		return Boolean::valueOf(&self.boolean_value());
 	}
 
 	/// Returns the String value of this mutable.
 	/// @return the mutable value as a string
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::valueOf(self.value);
 	}
 }
 
-impl crate::org::apache::commons::lang3::mutable::mutable::Mutable for MutableBoolean {}
+impl Mutable for MutableBoolean {}
 
 impl java::util::function::Supplier for MutableBoolean {}
 
-impl java::io::Serializable for MutableBoolean {}
+impl Serializable for MutableBoolean {}
 
-impl java::lang::Comparable for MutableBoolean {}
+impl Comparable for MutableBoolean {}

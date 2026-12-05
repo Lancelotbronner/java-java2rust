@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::reflect::*;
+use java::lang::*;
 use java::lang::annotation::Annotation;
 use java::lang::reflect::AccessibleObject;
 use java::lang::reflect::Field;
@@ -31,8 +33,8 @@ impl FieldUtils {
 	/// @throws NullPointerException
 	/// if the class is {@code null}.
 	/// @since 3.2
-	pub fn get_all_fields(cls: &java::lang::Class) -> &[java::lang::reflect::Field] {
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_all_fields_list(cls).toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_FIELD_ARRAY);
+	pub fn get_all_fields(cls: &Class) -> &[Field] {
+		return FieldUtils::get_all_fields_list(cls).toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_FIELD_ARRAY);
 	}
 
 	/// Gets all fields of the given class and its parents (if any).
@@ -42,7 +44,7 @@ impl FieldUtils {
 	/// @throws NullPointerException
 	/// if the class is {@code null}.
 	/// @since 3.2
-	pub fn get_all_fields_list(cls: &java::lang::Class) -> java::util::List {
+	pub fn get_all_fields_list(cls: &Class) -> List {
 		Objects::requireNonNull(cls, "cls");
 		/* final */ let all_fields: List = ArrayList::new();
 		let mut current_class: Class = cls;
@@ -65,8 +67,8 @@ impl FieldUtils {
 	/// if the field name is {@code null}, blank, or empty.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn get_declared_field(cls: &java::lang::Class, field_name: &java::lang::String) -> java::lang::reflect::Field {
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_declared_field(cls, field_name, false);
+	pub fn get_declared_field(cls: &Class, field_name: &String) -> Field {
+		return FieldUtils::get_declared_field(cls, field_name, false);
 	}
 
 	/// Gets an accessible {@link Field} by name, breaking scope if requested. Only the specified class will be
@@ -86,7 +88,7 @@ impl FieldUtils {
 	/// if the field name is {@code null}, blank, or empty.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn get_declared_field(cls: &java::lang::Class, field_name: &java::lang::String, force_access: bool) -> java::lang::reflect::Field {
+	pub fn get_declared_field(cls: &Class, field_name: &String, force_access: bool) -> Field {
 		Objects::requireNonNull(cls, "cls");
 		Validate::is_true(&StringUtils::is_not_blank(field_name), "The field name must not be blank/empty")?;
 		let r0 = 'try0: {
@@ -124,8 +126,8 @@ impl FieldUtils {
 	/// if the field name is {@code null}, blank, or empty
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn get_field(cls: &java::lang::Class, field_name: &java::lang::String) -> java::lang::reflect::Field {
-		return MemberUtils::set_accessible_workaround(&crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_field(cls, field_name, false));
+	pub fn get_field(cls: &Class, field_name: &String) -> Field {
+		return MemberUtils::set_accessible_workaround(&FieldUtils::get_field(cls, field_name, false));
 	}
 
 	/// Gets an accessible {@link Field} by name, breaking scope if requested. Superclasses/interfaces will be
@@ -144,7 +146,7 @@ impl FieldUtils {
 	/// in the inheritance hierarchy.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn get_field(cls: &java::lang::Class, field_name: &java::lang::String, force_access: bool) -> java::lang::reflect::Field {
+	pub fn get_field(cls: &Class, field_name: &String, force_access: bool) -> Field {
 		Objects::requireNonNull(cls, "cls");
 		Validate::is_true(&StringUtils::is_not_blank(field_name), "The field name must not be blank/empty")?;
 		// check up the superclass hierarchy
@@ -206,9 +208,9 @@ impl FieldUtils {
 	/// @throws NullPointerException
 	/// if the class or annotation are {@code null}.
 	/// @since 3.4
-	pub fn get_fields_list_with_annotation(cls: &java::lang::Class, annotation_cls: &java::lang::Class) -> java::util::List {
+	pub fn get_fields_list_with_annotation(cls: &Class, annotation_cls: &Class) -> List {
 		Objects::requireNonNull(annotation_cls, "annotationCls");
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_all_fields_list(cls).stream().filter(|field| field.getAnnotation(annotation_cls) != null).collect(&Collectors::toList());
+		return FieldUtils::get_all_fields_list(cls).stream().filter(|field| field.getAnnotation(annotation_cls) != null).collect(&Collectors::toList());
 	}
 
 	/// Gets all fields of the given class and its parents (if any) that are annotated with the given annotation.
@@ -220,8 +222,8 @@ impl FieldUtils {
 	/// @throws NullPointerException
 	/// if the class or annotation are {@code null}.
 	/// @since 3.4
-	pub fn get_fields_with_annotation(cls: &java::lang::Class, annotation_cls: &java::lang::Class) -> &[java::lang::reflect::Field] {
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_fields_list_with_annotation(cls, annotation_cls).toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_FIELD_ARRAY);
+	pub fn get_fields_with_annotation(cls: &Class, annotation_cls: &Class) -> &[Field] {
+		return FieldUtils::get_fields_list_with_annotation(cls, annotation_cls).toArray(crate::org::apache::commons::lang3::array_utils::EMPTY_FIELD_ARRAY);
 	}
 
 	/// Reads the named {@code public} {@link Field}. Only the class of the specified object will be considered.
@@ -238,8 +240,8 @@ impl FieldUtils {
 	/// if the named field is not {@code public}
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn read_declared_field(target: &java::lang::Object, field_name: &java::lang::String) -> java::lang::Object {
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_declared_field(target, field_name, false);
+	pub fn read_declared_field(target: &Object, field_name: &String) -> Object {
+		return FieldUtils::read_declared_field(target, field_name, false);
 	}
 
 	/// Gets a {@link Field} value by name. Only the class of the specified object will be considered.
@@ -260,13 +262,13 @@ impl FieldUtils {
 	/// if the field is not made accessible.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn read_declared_field(target: &java::lang::Object, field_name: &java::lang::String, force_access: bool) -> java::lang::Object {
+	pub fn read_declared_field(target: &Object, field_name: &String, force_access: bool) -> Object {
 		Objects::requireNonNull(target, "target");
 		/* final */ let cls: Class = target.getClass();
-		/* final */ let field: Field = crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_declared_field(cls, field_name, force_access)?;
+		/* final */ let field: Field = FieldUtils::get_declared_field(cls, field_name, force_access)?;
 		Validate::is_true(field != null, "Cannot locate declared field %s.%s", cls, field_name)?;
 		// already forced access above, don't repeat it here:
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_field(field, target, false);
+		return FieldUtils::read_field(field, target, false);
 	}
 
 	/// Gets the value of a {@code static} {@link Field} by name. The field must be {@code public}. Only the specified
@@ -284,8 +286,8 @@ impl FieldUtils {
 	/// if the field is not accessible
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn read_declared_static_field(cls: &java::lang::Class, field_name: &java::lang::String) -> java::lang::Object {
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_declared_static_field(cls, field_name, false);
+	pub fn read_declared_static_field(cls: &Class, field_name: &String) -> Object {
+		return FieldUtils::read_declared_static_field(cls, field_name, false);
 	}
 
 	/// Gets the value of a {@code static} {@link Field} by name. Only the specified class will be considered.
@@ -306,11 +308,11 @@ impl FieldUtils {
 	/// if the field is not made accessible
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn read_declared_static_field(cls: &java::lang::Class, field_name: &java::lang::String, force_access: bool) -> java::lang::Object {
-		/* final */ let field: Field = crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_declared_field(cls, field_name, force_access)?;
+	pub fn read_declared_static_field(cls: &Class, field_name: &String, force_access: bool) -> Object {
+		/* final */ let field: Field = FieldUtils::get_declared_field(cls, field_name, force_access)?;
 		Validate::not_null(field, "Cannot locate declared field %s.%s", &cls.getName(), field_name);
 		// already forced access above, don't repeat it here:
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_static_field(field, false);
+		return FieldUtils::read_static_field(field, false);
 	}
 
 	/// Reads an accessible {@link Field}.
@@ -325,8 +327,8 @@ impl FieldUtils {
 	/// if the field is not accessible.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn read_field(field: &java::lang::reflect::Field, target: &java::lang::Object) -> java::lang::Object {
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_field(field, target, false);
+	pub fn read_field(field: &Field, target: &Object) -> Object {
+		return FieldUtils::read_field(field, target, false);
 	}
 
 	/// Reads a {@link Field}.
@@ -346,9 +348,9 @@ impl FieldUtils {
 	/// @see SecurityManager#checkPermission
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn read_field(field: &java::lang::reflect::Field, target: &java::lang::Object, force_access: bool) -> java::lang::Object {
+	pub fn read_field(field: &Field, target: &Object, force_access: bool) -> Object {
 		Objects::requireNonNull(field, "field");
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::set_accessible(field, force_access).get(target);
+		return FieldUtils::set_accessible(field, force_access).get(target);
 	}
 
 	/// Reads the named {@code public} {@link Field}. Superclasses will be considered.
@@ -365,8 +367,8 @@ impl FieldUtils {
 	/// if the named field is not {@code public}.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn read_field(target: &java::lang::Object, field_name: &java::lang::String) -> java::lang::Object {
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_field(target, field_name, false);
+	pub fn read_field(target: &Object, field_name: &String) -> Object {
+		return FieldUtils::read_field(target, field_name, false);
 	}
 
 	/// Reads the named {@link Field}. Superclasses will be considered.
@@ -387,13 +389,13 @@ impl FieldUtils {
 	/// if the named field is not made accessible.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn read_field(target: &java::lang::Object, field_name: &java::lang::String, force_access: bool) -> java::lang::Object {
+	pub fn read_field(target: &Object, field_name: &String, force_access: bool) -> Object {
 		Objects::requireNonNull(target, "target");
 		/* final */ let cls: Class = target.getClass();
-		/* final */ let field: Field = crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_field(cls, field_name, force_access)?;
+		/* final */ let field: Field = FieldUtils::get_field(cls, field_name, force_access)?;
 		Validate::is_true(field != null, "Cannot locate field %s on %s", field_name, cls)?;
 		// already forced access above, don't repeat it here:
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_field(field, target, false)?;
+		return FieldUtils::read_field(field, target, false)?;
 	}
 
 	/// Reads the named {@code public static} {@link Field}. Superclasses will be considered.
@@ -410,8 +412,8 @@ impl FieldUtils {
 	/// if the field is not accessible.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn read_static_field(cls: &java::lang::Class, field_name: &java::lang::String) -> java::lang::Object {
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_static_field(cls, field_name, false);
+	pub fn read_static_field(cls: &Class, field_name: &String) -> Object {
+		return FieldUtils::read_static_field(cls, field_name, false);
 	}
 
 	/// Reads the named {@code static} {@link Field}. Superclasses will be considered.
@@ -432,11 +434,11 @@ impl FieldUtils {
 	/// if the field is not made accessible.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn read_static_field(cls: &java::lang::Class, field_name: &java::lang::String, force_access: bool) -> java::lang::Object {
-		/* final */ let field: Field = crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_field(cls, field_name, force_access)?;
+	pub fn read_static_field(cls: &Class, field_name: &String, force_access: bool) -> Object {
+		/* final */ let field: Field = FieldUtils::get_field(cls, field_name, force_access)?;
 		Validate::not_null(field, "Cannot locate field '%s' on %s", field_name, cls);
 		// already forced access above, don't repeat it here:
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_static_field(field, false);
+		return FieldUtils::read_static_field(field, false);
 	}
 
 	/// Reads an accessible {@code static} {@link Field}.
@@ -451,8 +453,8 @@ impl FieldUtils {
 	/// if the field is not accessible
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn read_static_field(field: &java::lang::reflect::Field) -> java::lang::Object {
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_static_field(field, false);
+	pub fn read_static_field(field: &Field) -> Object {
+		return FieldUtils::read_static_field(field, false);
 	}
 
 	/// Reads a static {@link Field}.
@@ -470,10 +472,10 @@ impl FieldUtils {
 	/// if the field is not made accessible.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn read_static_field(field: &java::lang::reflect::Field, force_access: bool) -> java::lang::Object {
+	pub fn read_static_field(field: &Field, force_access: bool) -> Object {
 		Objects::requireNonNull(field, "field");
 		Validate::is_true(&MemberUtils::is_static(field), "The field '%s' is not static", &field.getName())?;
-		return crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::read_field(field, null as Object, force_access)?;
+		return FieldUtils::read_field(field, null as Object, force_access)?;
 	}
 
 	/// Removes the final modifier from a {@link Field}.
@@ -484,8 +486,8 @@ impl FieldUtils {
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
 	/// @since 3.2
-	pub fn remove_final_modifier(field: &java::lang::reflect::Field) /* thrown(java.lang.UnsupportedOperationException) */ {
-		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::remove_final_modifier(field, true)?;
+	pub fn remove_final_modifier(field: &Field) /* thrown(java.lang.UnsupportedOperationException) */ {
+		FieldUtils::remove_final_modifier(field, true)?;
 	}
 
 	/// Removes the final modifier from a {@link Field}.
@@ -503,7 +505,7 @@ impl FieldUtils {
 	/// rendering this method obsolete. The JDK discussion about this change can be found
 	/// here: https://mail.openjdk.java.net/pipermail/core-libs-dev/2018-November/056486.html
 	/// @since 3.3
-	pub fn remove_final_modifier(field: &java::lang::reflect::Field, force_access: bool) /* thrown(java.lang.UnsupportedOperationException) */ {
+	pub fn remove_final_modifier(field: &Field, force_access: bool) /* thrown(java.lang.UnsupportedOperationException) */ {
 		Objects::requireNonNull(field, "field");
 		let r0 = 'try0: {
 			if Modifier::isFinal(&field.getModifiers()) {
@@ -540,7 +542,7 @@ impl FieldUtils {
 		}
 	}
 
-	fn set_accessible(field: &java::lang::reflect::Field, force_access: bool) -> java::lang::reflect::Field {
+	fn set_accessible(field: &Field, force_access: bool) -> Field {
 		if force_access && !field.isAccessible() {
 			field.setAccessible(true);
 		} else {
@@ -565,8 +567,8 @@ impl FieldUtils {
 	/// if the field is not made accessible
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn write_declared_field(target: &java::lang::Object, field_name: &java::lang::String, value: &java::lang::Object) /* thrown(java.lang.IllegalAccessException) */ {
-		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_declared_field(target, field_name, value, false);
+	pub fn write_declared_field(target: &Object, field_name: &String, value: &Object) /* thrown(java.lang.IllegalAccessException) */ {
+		FieldUtils::write_declared_field(target, field_name, value, false);
 	}
 
 	/// Writes a {@code public} {@link Field}. Only the specified class will be considered.
@@ -587,13 +589,13 @@ impl FieldUtils {
 	/// if the field is not made accessible
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn write_declared_field(target: &java::lang::Object, field_name: &java::lang::String, value: &java::lang::Object, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
+	pub fn write_declared_field(target: &Object, field_name: &String, value: &Object, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
 		Objects::requireNonNull(target, "target");
 		/* final */ let cls: Class = target.getClass();
-		/* final */ let field: Field = crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_declared_field(cls, field_name, force_access)?;
+		/* final */ let field: Field = FieldUtils::get_declared_field(cls, field_name, force_access)?;
 		Validate::is_true(field != null, "Cannot locate declared field %s.%s", &cls.getName(), field_name)?;
 		// already forced access above, don't repeat it here:
-		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(field, target, value, false);
+		FieldUtils::write_field(field, target, value, false);
 	}
 
 	/// Writes a named {@code public static} {@link Field}. Only the specified class will be considered.
@@ -611,8 +613,8 @@ impl FieldUtils {
 	/// if the field is not {@code public} or is {@code final}
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn write_declared_static_field(cls: &java::lang::Class, field_name: &java::lang::String, value: &java::lang::Object) /* thrown(java.lang.IllegalAccessException) */ {
-		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_declared_static_field(cls, field_name, value, false);
+	pub fn write_declared_static_field(cls: &Class, field_name: &String, value: &Object) /* thrown(java.lang.IllegalAccessException) */ {
+		FieldUtils::write_declared_static_field(cls, field_name, value, false);
 	}
 
 	/// Writes a named {@code static} {@link Field}. Only the specified class will be considered.
@@ -633,11 +635,11 @@ impl FieldUtils {
 	/// if the field is not made accessible or is {@code final}
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn write_declared_static_field(cls: &java::lang::Class, field_name: &java::lang::String, value: &java::lang::Object, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
-		/* final */ let field: Field = crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_declared_field(cls, field_name, force_access)?;
+	pub fn write_declared_static_field(cls: &Class, field_name: &String, value: &Object, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
+		/* final */ let field: Field = FieldUtils::get_declared_field(cls, field_name, force_access)?;
 		Validate::not_null(field, "Cannot locate declared field %s.%s", &cls.getName(), field_name);
 		// already forced access above, don't repeat it here:
-		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(field, null as Object, value, false);
+		FieldUtils::write_field(field, null as Object, value, false);
 	}
 
 	/// Writes an accessible {@link Field}.
@@ -655,8 +657,8 @@ impl FieldUtils {
 	/// if the field is not accessible or is {@code final}.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn write_field(field: &java::lang::reflect::Field, target: &java::lang::Object, value: &java::lang::Object) /* thrown(java.lang.IllegalAccessException) */ {
-		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(field, target, value, false);
+	pub fn write_field(field: &Field, target: &Object, value: &Object) /* thrown(java.lang.IllegalAccessException) */ {
+		FieldUtils::write_field(field, target, value, false);
 	}
 
 	/// Writes a {@link Field}.
@@ -678,9 +680,9 @@ impl FieldUtils {
 	/// if the field is not made accessible or is {@code final}
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn write_field(field: &java::lang::reflect::Field, target: &java::lang::Object, value: &java::lang::Object, force_access: bool) /* thrown(java.lang.IllegalAccessException) */ {
+	pub fn write_field(field: &Field, target: &Object, value: &Object, force_access: bool) /* thrown(java.lang.IllegalAccessException) */ {
 		Objects::requireNonNull(field, "field");
-		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::set_accessible(field, force_access).set(target, value);
+		FieldUtils::set_accessible(field, force_access).set(target, value);
 	}
 
 	/// Writes a {@code public} {@link Field}. Superclasses will be considered.
@@ -699,8 +701,8 @@ impl FieldUtils {
 	/// if the field is not accessible.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn write_field(target: &java::lang::Object, field_name: &java::lang::String, value: &java::lang::Object) /* thrown(java.lang.IllegalAccessException) */ {
-		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(target, field_name, value, false);
+	pub fn write_field(target: &Object, field_name: &String, value: &Object) /* thrown(java.lang.IllegalAccessException) */ {
+		FieldUtils::write_field(target, field_name, value, false);
 	}
 
 	/// Writes a {@link Field}. Superclasses will be considered.
@@ -723,13 +725,13 @@ impl FieldUtils {
 	/// if the field is not made accessible.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn write_field(target: &java::lang::Object, field_name: &java::lang::String, value: &java::lang::Object, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
+	pub fn write_field(target: &Object, field_name: &String, value: &Object, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
 		Objects::requireNonNull(target, "target");
 		/* final */ let cls: Class = target.getClass();
-		/* final */ let field: Field = crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_field(cls, field_name, force_access)?;
+		/* final */ let field: Field = FieldUtils::get_field(cls, field_name, force_access)?;
 		Validate::is_true(field != null, "Cannot locate declared field %s.%s", &cls.getName(), field_name)?;
 		// already forced access above, don't repeat it here:
-		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(field, target, value, false)?;
+		FieldUtils::write_field(field, target, value, false)?;
 	}
 
 	/// Writes a named {@code public static} {@link Field}. Superclasses will be considered.
@@ -748,8 +750,8 @@ impl FieldUtils {
 	/// if the field is not {@code public} or is {@code final}
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn write_static_field(cls: &java::lang::Class, field_name: &java::lang::String, value: &java::lang::Object) /* thrown(java.lang.IllegalAccessException) */ {
-		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_static_field(cls, field_name, value, false);
+	pub fn write_static_field(cls: &Class, field_name: &String, value: &Object) /* thrown(java.lang.IllegalAccessException) */ {
+		FieldUtils::write_static_field(cls, field_name, value, false);
 	}
 
 	/// Writes a named {@code static} {@link Field}. Superclasses will be considered.
@@ -771,11 +773,11 @@ impl FieldUtils {
 	/// if the field is not made accessible or is {@code final}.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn write_static_field(cls: &java::lang::Class, field_name: &java::lang::String, value: &java::lang::Object, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
-		/* final */ let field: Field = crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::get_field(cls, field_name, force_access)?;
+	pub fn write_static_field(cls: &Class, field_name: &String, value: &Object, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
+		/* final */ let field: Field = FieldUtils::get_field(cls, field_name, force_access)?;
 		Validate::not_null(field, "Cannot locate field %s on %s", field_name, cls);
 		// already forced access above, don't repeat it here:
-		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_static_field(field, value, false);
+		FieldUtils::write_static_field(field, value, false);
 	}
 
 	/// Writes a {@code public static} {@link Field}.
@@ -791,8 +793,8 @@ impl FieldUtils {
 	/// if the field is not {@code public} or is {@code final}.
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn write_static_field(field: &java::lang::reflect::Field, value: &java::lang::Object) /* thrown(java.lang.IllegalAccessException) */ {
-		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_static_field(field, value, false);
+	pub fn write_static_field(field: &Field, value: &Object) /* thrown(java.lang.IllegalAccessException) */ {
+		FieldUtils::write_static_field(field, value, false);
 	}
 
 	/// Writes a static {@link Field}.
@@ -812,13 +814,13 @@ impl FieldUtils {
 	/// if the field is not made accessible or is {@code final}
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
-	pub fn write_static_field(field: &java::lang::reflect::Field, value: &java::lang::Object, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
+	pub fn write_static_field(field: &Field, value: &Object, force_access: bool) /* thrown(java.lang.IllegalAccessException | java.lang.IllegalArgumentException) */ {
 		Objects::requireNonNull(field, "field");
 		Validate::is_true(&MemberUtils::is_static(field), "The field %s.%s is not static", &field.getDeclaringClass().getName(), &field.getName())?;
-		crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils::write_field(field, null as Object, value, force_access)?;
+		FieldUtils::write_field(field, null as Object, value, force_access)?;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::reflect::field_utils::FieldUtils {
+	pub fn new() -> FieldUtils {
 	// empty
 		FieldUtils
 	}

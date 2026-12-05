@@ -1,3 +1,4 @@
+use crate::org::apache::commons::lang3::function::*;
 use java::util::function::Consumer;
 use java::util::function::Function;
 
@@ -11,7 +12,7 @@ impl Consumers {
 	/// @param object   the object to be consumed.
 	/// @param <T>      the type of the argument the consumer accepts.
 	/// @since 3.15.0
-	pub fn accept<T>(consumer: &java::util::function::Consumer, object: T) {
+	pub fn accept<T>(consumer: &Consumer, object: T) {
 		if consumer != null {
 			consumer.accept(object);
 		}
@@ -20,14 +21,14 @@ impl Consumers {
 	/// Gets the NOP Consumer singleton.
 	/// @param <T> type type to consume.
 	/// @return the NOP Consumer singleton.
-	pub fn nop<T>() -> java::util::function::Consumer {
+	pub fn nop<T>() -> Consumer {
 		return crate::org::apache::commons::lang3::function::consumers::NOP;
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::function::consumers::Consumers {
+	fn new() -> Consumers {
 	// No instances.
 		Consumers
 	}
 }
 
-static NOP: java::util::function::Consumer = Function::identity()::apply;
+static NOP: Consumer = Function::identity()::apply;

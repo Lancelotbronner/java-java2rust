@@ -29,6 +29,8 @@ public final class RustPackage extends RustItem {
 	private final List<RustPackage> subpackages = new ArrayList<>();
 	private final List<RustItem> items = new ArrayList<>();
 	private String packageComment;
+	private @Nullable String javaPackage;
+	private boolean javaLangUsed;
 
 	RustPackage(String name, RustPackage module, RustVisibility visibility, RustJar crate) {
 		super(name, module, visibility, null, null, null);
@@ -113,6 +115,24 @@ public final class RustPackage extends RustItem {
 		}
 		if (!sb.isEmpty())
 			packageComment = sb.toString();
+	}
+
+	public void setJavaPackage(String javaPackage) {
+		this.javaPackage = javaPackage;
+	}
+
+	/// Whether this source unit's package and imports make a Java type available by its simple name.
+	public boolean importsType(String id, String qualifiedName, String packageName) {
+		if ("java.lang".equals(packageName)) {
+			javaLangUsed = true;
+			return true;
+		}
+		if (Objects.equals(javaPackage, packageName))
+			return true;
+		for (RustImport imp : imports)
+			if (imp.importsType(id, qualifiedName, packageName))
+				return true;
+		return false;
 	}
 
 	public @Nullable RustPackage locate(@NonNull String path) {
@@ -291,9 +311,20 @@ public final class RustPackage extends RustItem {
 					Java2Rust.escapeKeyword(submodule.name)));
 		}
 
-		if (!imports.isEmpty()) {
-			for (RustImport imp : imports)
-				sb.append("%s\n".formatted(imp.toString(crate)));
+		List<String> uses = new ArrayList<>();
+		if (javaPackage != null && !javaPackage.isBlank()) {
+			List<String> segments = new ArrayList<>();
+			segments.add("crate");
+			segments.addAll(List.of(Java2Rust.packageId(javaPackage).split("\\.")));
+			uses.add("use %s::*;".formatted(RustPath.rooted(segments)));
+		}
+		if (javaLangUsed)
+			uses.add("use java::lang::*;");
+		for (RustImport imp : imports)
+			uses.add(imp.toString(crate));
+		if (!uses.isEmpty()) {
+			for (String use : new LinkedHashSet<>(uses))
+				sb.append("%s\n".formatted(use));
 			sb.append("\n");
 		}
 

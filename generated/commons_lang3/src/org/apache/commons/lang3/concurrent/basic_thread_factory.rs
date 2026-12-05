@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::concurrent::*;
+use java::lang::*;
 use java::lang::Thread::UncaughtExceptionHandler;
 use java::util::Objects;
 use java::util::concurrent::ExecutorService;
@@ -66,23 +68,23 @@ use java::util::concurrent::atomic::AtomicLong;
 /// </pre>
 /// @since 3.0
 pub struct BasicThreadFactory {
-	thread_counter: java::util::concurrent::atomic::AtomicLong,
-	wrapped_factory: java::util::concurrent::ThreadFactory,
-	uncaught_exception_handler: java::lang::Thread::UncaughtExceptionHandler,
-	naming_pattern: java::lang::String,
-	priority: java::lang::Integer,
-	daemon: java::lang::Boolean,
+	thread_counter: AtomicLong,
+	wrapped_factory: ThreadFactory,
+	uncaught_exception_handler: UncaughtExceptionHandler,
+	naming_pattern: String,
+	priority: Integer,
+	daemon: Boolean,
 }
 
 impl BasicThreadFactory {
 	/// Creates a new builder.
 	/// @return a new builder.
 	/// @since 3.18.0
-	pub fn builder() -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::Builder {
+	pub fn builder() -> Builder {
 		return Builder::new();
 	}
 
-	fn new(builder: &crate::org::apache::commons::lang3::concurrent::basic_thread_factory::Builder) -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::BasicThreadFactory {
+	fn new(builder: &Builder) -> BasicThreadFactory {
 		let mut self_ = BasicThreadFactory {
 			thread_counter: null,
 			wrapped_factory: null,
@@ -106,21 +108,21 @@ impl BasicThreadFactory {
 	/// calls {@code setDaemon(true)} on the newly created threads. Result can be
 	/// <strong>null</strong> if no daemon flag was provided at creation time.
 	/// @return the daemon flag
-	pub fn get_daemon_flag(&self) -> java::lang::Boolean {
+	pub fn get_daemon_flag(&self) -> Boolean {
 		return self.daemon;
 	}
 
 	/// Gets the naming pattern for naming newly created threads. Result can
 	/// be <strong>null</strong> if no naming pattern was provided.
 	/// @return the naming pattern
-	pub fn get_naming_pattern(&self) -> java::lang::String {
+	pub fn get_naming_pattern(&self) -> String {
 		return self.naming_pattern;
 	}
 
 	/// Gets the priority of the threads created by this factory. Result can
 	/// be <strong>null</strong> if no priority was specified.
 	/// @return the priority for newly created threads
-	pub fn get_priority(&self) -> java::lang::Integer {
+	pub fn get_priority(&self) -> Integer {
 		return self.priority;
 	}
 
@@ -135,7 +137,7 @@ impl BasicThreadFactory {
 	/// Gets the {@link UncaughtExceptionHandler} for the threads created by
 	/// this factory. Result can be <strong>null</strong> if no handler was provided.
 	/// @return the {@link UncaughtExceptionHandler}
-	pub fn get_uncaught_exception_handler(&self) -> java::lang::Thread::UncaughtExceptionHandler {
+	pub fn get_uncaught_exception_handler(&self) -> UncaughtExceptionHandler {
 		return self.uncaught_exception_handler;
 	}
 
@@ -144,7 +146,7 @@ impl BasicThreadFactory {
 	/// {@link ThreadFactory} was passed when this object was created, a default
 	/// thread factory is returned.
 	/// @return the wrapped {@link ThreadFactory}
-	pub fn get_wrapped_factory(&self) -> java::util::concurrent::ThreadFactory {
+	pub fn get_wrapped_factory(&self) -> ThreadFactory {
 		return self.wrapped_factory;
 	}
 
@@ -153,7 +155,7 @@ impl BasicThreadFactory {
 	/// the wrapped thread factory. It initializes the thread according to the
 	/// options set for this factory.
 	/// @param thread the thread to be initialized
-	fn initialize_thread(&self, thread: &java::lang::Thread) {
+	fn initialize_thread(&self, thread: &Thread) {
 		if self.get_naming_pattern() != null {
 			/* final */ let count: Long = Long::valueOf(&self.thread_counter.incrementAndGet());
 			thread.setName(&String::format(&self.get_naming_pattern(), count));
@@ -174,14 +176,14 @@ impl BasicThreadFactory {
 	/// corresponding configuration options are set.
 	/// @param runnable the {@link Runnable} to be executed by the new thread
 	/// @return the newly created thread
-	pub fn new_thread(&self, runnable: &java::lang::Runnable) -> java::lang::Thread {
+	pub fn new_thread(&self, runnable: &Runnable) -> Thread {
 		/* final */ let thread: Thread = self.get_wrapped_factory().newThread(runnable);
 		self.initialize_thread(thread);
 		return thread;
 	}
 }
 
-impl java::util::concurrent::ThreadFactory for BasicThreadFactory {}
+impl ThreadFactory for BasicThreadFactory {}
 
 /// A <em>builder</em> class for creating instances of {@code
 /// BasicThreadFactory}.
@@ -193,15 +195,15 @@ impl java::util::concurrent::ThreadFactory for BasicThreadFactory {}
 /// BasicThreadFactory} for a usage example.
 /// </p>
 pub struct Builder {
-	factory: java::util::concurrent::ThreadFactory,
-	exception_handler: java::lang::Thread::UncaughtExceptionHandler,
-	naming_pattern: java::lang::String,
-	priority: java::lang::Integer,
-	daemon: java::lang::Boolean,
+	factory: ThreadFactory,
+	exception_handler: UncaughtExceptionHandler,
+	naming_pattern: String,
+	priority: Integer,
+	daemon: Boolean,
 }
 
 impl Builder {
-	pub fn new() -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::Builder {
+	pub fn new() -> Builder {
 	// empty
 		Builder {
 			factory: null,
@@ -216,7 +218,7 @@ impl Builder {
 	/// options that have been specified by calling methods on this builder.
 	/// After creating the factory {@link #reset()} is called.
 	/// @return the new {@link BasicThreadFactory}
-	pub fn build(&mut self) -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::BasicThreadFactory {
+	pub fn build(&mut self) -> BasicThreadFactory {
 		/* final */ let factory: BasicThreadFactory = BasicThreadFactory::new(self);
 		self.reset();
 		return factory;
@@ -225,7 +227,7 @@ impl Builder {
 	/// Sets the daemon flag for the new {@link BasicThreadFactory} to {@code true} causing a new thread factory to create daemon threads.
 	/// @return a reference to this {@link Builder}
 	/// @since 3.18.0
-	pub fn daemon(&mut self) -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::Builder {
+	pub fn daemon(&mut self) -> Builder {
 		return self.daemon(true);
 	}
 
@@ -234,7 +236,7 @@ impl Builder {
 	/// threads.
 	/// @param daemon the value of the daemon flag
 	/// @return a reference to this {@link Builder}
-	pub fn daemon(&mut self, daemon: bool) -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::Builder {
+	pub fn daemon(&mut self, daemon: bool) -> Builder {
 		self.daemon = Boolean::valueOf(daemon);
 		return self;
 	}
@@ -244,7 +246,7 @@ impl Builder {
 	/// @param namingPattern the naming pattern (must not be <strong>null</strong>)
 	/// @return a reference to this {@link Builder}
 	/// @throws NullPointerException if the naming pattern is <strong>null</strong>
-	pub fn naming_pattern(&mut self, naming_pattern: &java::lang::String) -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::Builder {
+	pub fn naming_pattern(&mut self, naming_pattern: &String) -> Builder {
 		self.namingPattern = Objects::requireNonNull(naming_pattern, "pattern");
 		return self;
 	}
@@ -253,7 +255,7 @@ impl Builder {
 	/// BasicThreadFactory}.
 	/// @param priority the priority
 	/// @return a reference to this {@link Builder}
-	pub fn priority(&mut self, priority: i32) -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::Builder {
+	pub fn priority(&mut self, priority: i32) -> Builder {
 		self.priority = Integer::valueOf(priority);
 		return self;
 	}
@@ -276,7 +278,7 @@ impl Builder {
 	/// <strong>null</strong>)
 	/// @return a reference to this {@link Builder}
 	/// @throws NullPointerException if the exception handler is <strong>null</strong>
-	pub fn uncaught_exception_handler(&mut self, exception_handler: &java::lang::Thread::UncaughtExceptionHandler) -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::Builder {
+	pub fn uncaught_exception_handler(&mut self, exception_handler: &UncaughtExceptionHandler) -> Builder {
 		self.exceptionHandler = Objects::requireNonNull(exception_handler, "handler");
 		return self;
 	}
@@ -288,7 +290,7 @@ impl Builder {
 	/// @return a reference to this {@link Builder}
 	/// @throws NullPointerException if the passed in {@link ThreadFactory}
 	/// is <strong>null</strong>
-	pub fn wrapped_factory(&mut self, factory: &java::util::concurrent::ThreadFactory) -> crate::org::apache::commons::lang3::concurrent::basic_thread_factory::Builder {
+	pub fn wrapped_factory(&mut self, factory: &ThreadFactory) -> Builder {
 		self.factory = Objects::requireNonNull(factory, "factory");
 		return self;
 	}

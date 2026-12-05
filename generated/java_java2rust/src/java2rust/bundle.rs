@@ -1,3 +1,5 @@
+use crate::java2rust::*;
+use java::lang::*;
 use java::io::IOException;
 use java::nio::file::Files;
 use java::nio::file::Path;
@@ -5,17 +7,17 @@ use java::util::HashMap;
 use java::util::Map;
 
 pub struct Bundle {
-	files: java::util::Map = HashMap::new(),
+	files: Map = HashMap::new(),
 }
 
 impl Bundle {
-	pub fn new() -> crate::java2rust::bundle::Bundle {
+	pub fn new() -> Bundle {
 		Bundle {
 			..
 		}
 	}
 
-	pub fn add(&self, path: &java::nio::file::Path, contents: &java::lang::String) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ {
+	pub fn add(&self, path: &Path, contents: &String) /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ {
 		let normalized: Path = path.normalize();
 		if normalized.isAbsolute() || normalized.startsWith("..") {
 			return Err(IllegalArgumentException::new("Output path escapes crate: " + path));
@@ -25,7 +27,7 @@ impl Bundle {
 		}
 	}
 
-	pub fn write(&self, output: &java::nio::file::Path) /* thrown(java.io.IOException) */ {
+	pub fn write(&self, output: &Path) /* thrown(java.io.IOException) */ {
 		for file in self.files.entrySet() {
 			let destination: Path = output.resolve(&file.getKey());
 			Files::createDirectories(&destination.getParent());

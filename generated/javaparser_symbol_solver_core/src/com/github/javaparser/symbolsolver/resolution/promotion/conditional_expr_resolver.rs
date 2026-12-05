@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::symbolsolver::resolution::promotion::*;
 use javaparser_core::com::github::javaparser::resolution::promotion::conditional_expr_handler::ConditionalExprHandler;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
@@ -15,7 +16,7 @@ use javaparser_core::com::github::javaparser::resolution::types::resolved_type::
 pub struct ConditionalExprResolver;
 
 impl ConditionalExprResolver {
-	pub fn get_condition_expr_handler(then_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, else_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::promotion::conditional_expr_handler::ConditionalExprHandler {
+	pub fn get_condition_expr_handler(then_expr: &ResolvedType, else_expr: &ResolvedType) -> ConditionalExprHandler {
 		// boolean conditional expressions
 		if !then_expr.is_null() && !else_expr.is_null() && then_expr.is_assignable_by(crate::com::github::javaparser::symbolsolver::resolution::promotion::conditional_expr_resolver::TYPE_BOOLEAN) && else_expr.is_assignable_by(crate::com::github::javaparser::symbolsolver::resolution::promotion::conditional_expr_resolver::TYPE_BOOLEAN) {
 			return BooleanConditionalExprHandler::new(then_expr, else_expr);
@@ -29,4 +30,4 @@ impl ConditionalExprResolver {
 	}
 }
 
-static TYPE_BOOLEAN: javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType = javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Boolean;
+static TYPE_BOOLEAN: ResolvedPrimitiveType = javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Boolean;

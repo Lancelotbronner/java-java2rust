@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::builder::*;
+use java::lang::*;
 use java::lang::reflect::AccessibleObject;
 use java::lang::reflect::Field;
 use java::lang::reflect::Modifier;
@@ -61,9 +63,9 @@ pub struct EqualsBuilder {
 	is_equals: bool = true,
 	test_transients: bool,
 	test_recursive: bool,
-	bypass_reflection_classes: java::util::List,
-	reflect_up_to_class: java::lang::Class,
-	exclude_fields: &[java::lang::String],
+	bypass_reflection_classes: List,
+	reflect_up_to_class: Class,
+	exclude_fields: &[String],
 }
 
 impl EqualsBuilder {
@@ -87,7 +89,7 @@ impl EqualsBuilder {
 	/// @param lhs {@code this} object
 	/// @param rhs the other object
 	/// @return the pair
-	fn get_register_pair(lhs: &java::lang::Object, rhs: &java::lang::Object) -> crate::org::apache::commons::lang3::tuple::pair::Pair {
+	fn get_register_pair(lhs: &Object, rhs: &Object) -> Pair {
 		return Pair::of(IDKey::new(lhs), IDKey::new(rhs));
 	}
 
@@ -95,7 +97,7 @@ impl EqualsBuilder {
 	/// methods in the current thread.
 	/// @return Set the registry of objects being traversed
 	/// @since 3.0
-	fn get_registry() -> java::util::Set {
+	fn get_registry() -> Set {
 		return crate::org::apache::commons::lang3::builder::equals_builder::REGISTRY.get();
 	}
 
@@ -109,9 +111,9 @@ impl EqualsBuilder {
 	/// @param rhs the other object to lookup on registry
 	/// @return boolean {@code true} if the registry contains the given object.
 	/// @since 3.0
-	fn is_registered(lhs: &java::lang::Object, rhs: &java::lang::Object) -> bool {
-		/* final */ let registry: Set = crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
-		/* final */ let pair: Pair<IDKey, IDKey> = crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_register_pair(lhs, rhs);
+	fn is_registered(lhs: &Object, rhs: &Object) -> bool {
+		/* final */ let registry: Set = EqualsBuilder::get_registry();
+		/* final */ let pair: Pair<IDKey, IDKey> = EqualsBuilder::get_register_pair(lhs, rhs);
 		/* final */ let swapped_pair: Pair<IDKey, IDKey> = Pair::of(&pair.get_right(), &pair.get_left());
 		return registry != null && (registry.contains(pair) || registry.contains(swapped_pair));
 	}
@@ -132,8 +134,8 @@ impl EqualsBuilder {
 	/// @param testTransients  whether to include transient fields
 	/// @return {@code true} if the two Objects have tested equals.
 	/// @see EqualsExclude
-	pub fn reflection_equals(lhs: &java::lang::Object, rhs: &java::lang::Object, test_transients: bool) -> bool {
-		return crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::reflection_equals(lhs, rhs, test_transients, null);
+	pub fn reflection_equals(lhs: &Object, rhs: &Object, test_transients: bool) -> bool {
+		return EqualsBuilder::reflection_equals(lhs, rhs, test_transients, null);
 	}
 
 	/// This method uses reflection to determine if the two {@link Object}s
@@ -164,7 +166,7 @@ impl EqualsBuilder {
 	/// @return {@code true} if the two Objects have tested equals.
 	/// @see EqualsExclude
 	/// @since 3.6
-	pub fn reflection_equals(lhs: &java::lang::Object, rhs: &java::lang::Object, test_transients: bool, reflect_up_to_class: &java::lang::Class, test_recursive: bool, exclude_fields: &[java::lang::String]) -> bool {
+	pub fn reflection_equals(lhs: &Object, rhs: &Object, test_transients: bool, reflect_up_to_class: &Class, test_recursive: bool, exclude_fields: &[String]) -> bool {
 		if lhs == rhs {
 			return true;
 		}
@@ -198,8 +200,8 @@ impl EqualsBuilder {
 	/// @return {@code true} if the two Objects have tested equals.
 	/// @see EqualsExclude
 	/// @since 2.0
-	pub fn reflection_equals(lhs: &java::lang::Object, rhs: &java::lang::Object, test_transients: bool, reflect_up_to_class: &java::lang::Class, exclude_fields: &[java::lang::String]) -> bool {
-		return crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::reflection_equals(lhs, rhs, test_transients, reflect_up_to_class, false, exclude_fields);
+	pub fn reflection_equals(lhs: &Object, rhs: &Object, test_transients: bool, reflect_up_to_class: &Class, exclude_fields: &[String]) -> bool {
+		return EqualsBuilder::reflection_equals(lhs, rhs, test_transients, reflect_up_to_class, false, exclude_fields);
 	}
 
 	/// This method uses reflection to determine if the two {@link Object}s
@@ -217,8 +219,8 @@ impl EqualsBuilder {
 	/// @param excludeFields  Collection of String field names to exclude from testing
 	/// @return {@code true} if the two Objects have tested equals.
 	/// @see EqualsExclude
-	pub fn reflection_equals(lhs: &java::lang::Object, rhs: &java::lang::Object, exclude_fields: &java::util::Collection) -> bool {
-		return crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::reflection_equals(lhs, rhs, &ReflectionToStringBuilder::to_no_null_string_array(exclude_fields));
+	pub fn reflection_equals(lhs: &Object, rhs: &Object, exclude_fields: &Collection) -> bool {
+		return EqualsBuilder::reflection_equals(lhs, rhs, &ReflectionToStringBuilder::to_no_null_string_array(exclude_fields));
 	}
 
 	/// This method uses reflection to determine if the two {@link Object}s
@@ -236,16 +238,16 @@ impl EqualsBuilder {
 	/// @param excludeFields  array of field names to exclude from testing
 	/// @return {@code true} if the two Objects have tested equals.
 	/// @see EqualsExclude
-	pub fn reflection_equals(lhs: &java::lang::Object, rhs: &java::lang::Object, exclude_fields: &[java::lang::String]) -> bool {
-		return crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::reflection_equals(lhs, rhs, false, null, exclude_fields);
+	pub fn reflection_equals(lhs: &Object, rhs: &Object, exclude_fields: &[String]) -> bool {
+		return EqualsBuilder::reflection_equals(lhs, rhs, false, null, exclude_fields);
 	}
 
 	/// Registers the given object pair.
 	/// Used by the reflection methods to avoid infinite loops.
 	/// @param lhs {@code this} object to register
 	/// @param rhs the other object to register
-	fn register(lhs: &java::lang::Object, rhs: &java::lang::Object) {
-		crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry().add(&crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_register_pair(lhs, rhs));
+	fn register(lhs: &Object, rhs: &Object) {
+		EqualsBuilder::get_registry().add(&EqualsBuilder::get_register_pair(lhs, rhs));
 	}
 
 	/// Unregisters the given object pair.
@@ -255,15 +257,15 @@ impl EqualsBuilder {
 	/// @param lhs {@code this} object to unregister
 	/// @param rhs the other object to unregister
 	/// @since 3.0
-	fn unregister(lhs: &java::lang::Object, rhs: &java::lang::Object) {
-		/* final */ let registry: Set = crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_registry();
-		registry.remove(&crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::get_register_pair(lhs, rhs));
+	fn unregister(lhs: &Object, rhs: &Object) {
+		/* final */ let registry: Set = EqualsBuilder::get_registry();
+		registry.remove(&EqualsBuilder::get_register_pair(lhs, rhs));
 		if registry.isEmpty() {
 			crate::org::apache::commons::lang3::builder::equals_builder::REGISTRY.remove();
 		}
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn new() -> EqualsBuilder {
 		let mut self_ = EqualsBuilder {
 			test_transients: false,
 			test_recursive: false,
@@ -284,7 +286,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code boolean}
 	/// @param rhs  the right-hand side {@code boolean}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: bool, rhs: bool) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: bool, rhs: bool) -> EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -298,7 +300,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code boolean[]}
 	/// @param rhs  the right-hand side {@code boolean[]}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[bool], rhs: &[bool]) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[bool], rhs: &[bool]) -> EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -327,7 +329,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code byte}
 	/// @param rhs  the right-hand side {@code byte}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: i8, rhs: i8) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: i8, rhs: i8) -> EqualsBuilder {
 		if self.is_equals {
 			self.is_equals = lhs == rhs;
 		}
@@ -340,7 +342,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code byte[]}
 	/// @param rhs  the right-hand side {@code byte[]}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[i8], rhs: &[i8]) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[i8], rhs: &[i8]) -> EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -369,7 +371,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code char}
 	/// @param rhs  the right-hand side {@code char}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: u16, rhs: u16) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: u16, rhs: u16) -> EqualsBuilder {
 		if self.is_equals {
 			self.is_equals = lhs == rhs;
 		}
@@ -382,7 +384,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code char[]}
 	/// @param rhs  the right-hand side {@code char[]}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[u16], rhs: &[u16]) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[u16], rhs: &[u16]) -> EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -415,7 +417,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code double}
 	/// @param rhs  the right-hand side {@code double}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: f64, rhs: f64) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: f64, rhs: f64) -> EqualsBuilder {
 		if self.is_equals {
 			return self.append(&Double::doubleToLongBits(lhs), &Double::doubleToLongBits(rhs));
 		}
@@ -428,7 +430,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code double[]}
 	/// @param rhs  the right-hand side {@code double[]}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[f64], rhs: &[f64]) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[f64], rhs: &[f64]) -> EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -461,7 +463,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code float}
 	/// @param rhs  the right-hand side {@code float}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: f32, rhs: f32) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: f32, rhs: f32) -> EqualsBuilder {
 		if self.is_equals {
 			return self.append(&Float::floatToIntBits(lhs), &Float::floatToIntBits(rhs));
 		}
@@ -474,7 +476,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code float[]}
 	/// @param rhs  the right-hand side {@code float[]}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[f32], rhs: &[f32]) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[f32], rhs: &[f32]) -> EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -503,7 +505,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code int}
 	/// @param rhs  the right-hand side {@code int}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: i32, rhs: i32) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: i32, rhs: i32) -> EqualsBuilder {
 		if self.is_equals {
 			self.is_equals = lhs == rhs;
 		}
@@ -516,7 +518,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code int[]}
 	/// @param rhs  the right-hand side {@code int[]}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[i32], rhs: &[i32]) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[i32], rhs: &[i32]) -> EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -547,7 +549,7 @@ impl EqualsBuilder {
 	/// @param rhs
 	/// the right-hand side {@code long}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: i64, rhs: i64) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: i64, rhs: i64) -> EqualsBuilder {
 		if self.is_equals {
 			self.is_equals = lhs == rhs;
 		}
@@ -560,7 +562,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code long[]}
 	/// @param rhs  the right-hand side {@code long[]}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[i64], rhs: &[i64]) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[i64], rhs: &[i64]) -> EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -593,7 +595,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side object
 	/// @param rhs  the right-hand side object
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &Object, rhs: &Object) -> EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -626,7 +628,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code Object[]}
 	/// @param rhs  the right-hand side {@code Object[]}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[java::lang::Object], rhs: &[java::lang::Object]) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[Object], rhs: &[Object]) -> EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -655,7 +657,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code short}
 	/// @param rhs  the right-hand side {@code short}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: i16, rhs: i16) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: i16, rhs: i16) -> EqualsBuilder {
 		if self.is_equals {
 			self.is_equals = lhs == rhs;
 		}
@@ -668,7 +670,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side {@code short[]}
 	/// @param rhs  the right-hand side {@code short[]}
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[i16], rhs: &[i16]) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append(&mut self, lhs: &[i16], rhs: &[i16]) -> EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -696,7 +698,7 @@ impl EqualsBuilder {
 	/// Test if an {@link Object} is equal to an array.
 	/// @param lhs  the left-hand side object, an array
 	/// @param rhs  the right-hand side object
-	fn append_array(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object) {
+	fn append_array(&mut self, lhs: &Object, rhs: &Object) {
 		// This handles multidimensional arrays of the same depth
 		if lhs.getClass() != rhs.getClass() {
 			self.set_equals(false);
@@ -726,7 +728,7 @@ impl EqualsBuilder {
 	/// @param superEquals  the result of calling {@code super.equals()}
 	/// @return {@code this} instance.
 	/// @since 2.0
-	pub fn append_super(&mut self, super_equals: bool) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn append_super(&mut self, super_equals: bool) -> EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -739,7 +741,7 @@ impl EqualsBuilder {
 	/// @return {@code true} if all of the fields that have been checked
 	/// are equal, {@code false} otherwise.
 	/// @since 3.0
-	pub fn build(&self) -> java::lang::Boolean {
+	pub fn build(&self) -> Boolean {
 		return Boolean::valueOf(&self.is_equals());
 	}
 
@@ -769,7 +771,7 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side object
 	/// @param rhs  the right-hand side object
 	/// @return {@code this} instance.
-	pub fn reflection_append(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn reflection_append(&mut self, lhs: &Object, rhs: &Object) -> EqualsBuilder {
 		if !self.is_equals {
 			return self;
 		}
@@ -839,12 +841,12 @@ impl EqualsBuilder {
 	/// @param lhs  the left-hand side object
 	/// @param rhs  the right-hand side object
 	/// @param clazz  the class to append details of
-	fn reflection_append(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object, clazz: &java::lang::Class) /* thrown(java.lang.IllegalArgumentException) */ {
-		if crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::is_registered(lhs, rhs) {
+	fn reflection_append(&mut self, lhs: &Object, rhs: &Object, clazz: &Class) /* thrown(java.lang.IllegalArgumentException) */ {
+		if EqualsBuilder::is_registered(lhs, rhs) {
 			return;
 		}
 		let r0 = 'try0: {
-			crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::register(lhs, rhs);
+			EqualsBuilder::register(lhs, rhs);
 			/* final */ let fields: [Field; _] = clazz.getDeclaredFields();
 			AccessibleObject::setAccessible(fields, true);
 			{
@@ -869,7 +871,7 @@ impl EqualsBuilder {
 			Err(_) => (),
 			Ok(_) => (),
 		}
-		crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder::unregister(lhs, rhs);
+		EqualsBuilder::unregister(lhs, rhs);
 
 	}
 
@@ -889,7 +891,7 @@ impl EqualsBuilder {
 	/// @return {@code this} instance.
 	/// @see #setTestRecursive(boolean)
 	/// @since 3.8
-	pub fn set_bypass_reflection_classes(&mut self, bypass_reflection_classes: &java::util::List) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn set_bypass_reflection_classes(&mut self, bypass_reflection_classes: &List) -> EqualsBuilder {
 		self.bypassReflectionClasses = bypass_reflection_classes;
 		return self;
 	}
@@ -905,7 +907,7 @@ impl EqualsBuilder {
 	/// @param excludeFields the fields to exclude
 	/// @return {@code this} instance.
 	/// @since 3.6
-	pub fn set_exclude_fields(&mut self, exclude_fields: &[java::lang::String]) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn set_exclude_fields(&mut self, exclude_fields: &[String]) -> EqualsBuilder {
 		self.excludeFields = exclude_fields;
 		return self;
 	}
@@ -914,7 +916,7 @@ impl EqualsBuilder {
 	/// @param reflectUpToClass the super class to reflect up to
 	/// @return {@code this} instance.
 	/// @since 3.6
-	pub fn set_reflect_up_to_class(&mut self, reflect_up_to_class: &java::lang::Class) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn set_reflect_up_to_class(&mut self, reflect_up_to_class: &Class) -> EqualsBuilder {
 		self.reflectUpToClass = reflect_up_to_class;
 		return self;
 	}
@@ -926,7 +928,7 @@ impl EqualsBuilder {
 	/// @return {@code this} instance.
 	/// @see #setBypassReflectionClasses(List)
 	/// @since 3.6
-	pub fn set_test_recursive(&mut self, test_recursive: bool) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn set_test_recursive(&mut self, test_recursive: bool) -> EqualsBuilder {
 		self.testRecursive = test_recursive;
 		return self;
 	}
@@ -935,12 +937,12 @@ impl EqualsBuilder {
 	/// @param testTransients whether to test transient fields
 	/// @return {@code this} instance.
 	/// @since 3.6
-	pub fn set_test_transients(&mut self, test_transients: bool) -> crate::org::apache::commons::lang3::builder::equals_builder::EqualsBuilder {
+	pub fn set_test_transients(&mut self, test_transients: bool) -> EqualsBuilder {
 		self.testTransients = test_transients;
 		return self;
 	}
 }
 
-impl crate::org::apache::commons::lang3::builder::builder::Builder for EqualsBuilder {}
+impl Builder for EqualsBuilder {}
 
-static REGISTRY: java::lang::ThreadLocal = ThreadLocal::withInitial(HashSet::new);
+static REGISTRY: ThreadLocal = ThreadLocal::withInitial(HashSet::new);

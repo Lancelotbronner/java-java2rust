@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt;
 use java::util::Optional;
@@ -9,12 +10,12 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ThrowStmtMetaModel {
-	base: crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel,
-	expression_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: StatementMetaModel,
+	expression_property_meta_model: PropertyMetaModel,
 }
 
 impl ThrowStmtMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::throw_stmt_meta_model::ThrowStmtMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ThrowStmtMetaModel {
 		ThrowStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ThrowStmt>(), "ThrowStmt", "com.github.javaparser.ast.stmt", false, false),
 			expression_property_meta_model: null,

@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::ast::comments::*;
 use crate::com::github::javaparser::ast::node::Node::NODE_BY_BEGIN_POSITION;
 use crate::com::github::javaparser::range::Range;
 use java::util::Collection;
@@ -7,17 +8,17 @@ use java::util::stream::Collectors;
 
 /// The comments contained in a certain parsed piece of source code.
 pub struct CommentsCollection {
-	comments: java::util::TreeSet = TreeSet::new(crate::com::github::javaparser::ast::node::NODE_BY_BEGIN_POSITION),
+	comments: TreeSet = TreeSet::new(crate::com::github::javaparser::ast::node::NODE_BY_BEGIN_POSITION),
 }
 
 impl CommentsCollection {
-	pub fn new() -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
+	pub fn new() -> CommentsCollection {
 		CommentsCollection {
 			..
 		}
 	}
 
-	pub fn new(comments_to_copy: &java::util::Collection) -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
+	pub fn new(comments_to_copy: &Collection) -> CommentsCollection {
 		let mut self_ = CommentsCollection {
 			..
 		};
@@ -26,23 +27,23 @@ impl CommentsCollection {
 		self_
 	}
 
-	pub fn get_line_comments(&self) -> java::util::Set {
+	pub fn get_line_comments(&self) -> Set {
 		return self.comments.stream().filter(|comment| java::lang::instance_of::<LineComment>(comment)).map(|comment| comment as LineComment).collect(&Collectors::toCollection(|| TreeSet::new(crate::com::github::javaparser::ast::node::NODE_BY_BEGIN_POSITION)));
 	}
 
-	pub fn get_block_comments(&self) -> java::util::Set {
+	pub fn get_block_comments(&self) -> Set {
 		return self.comments.stream().filter(|comment| java::lang::instance_of::<BlockComment>(comment)).map(|comment| comment as BlockComment).collect(&Collectors::toCollection(|| TreeSet::new(crate::com::github::javaparser::ast::node::NODE_BY_BEGIN_POSITION)));
 	}
 
-	pub fn get_javadoc_comments(&self) -> java::util::Set {
+	pub fn get_javadoc_comments(&self) -> Set {
 		return self.comments.stream().filter(|comment| java::lang::instance_of::<JavadocComment>(comment)).map(|comment| comment as JavadocComment).collect(&Collectors::toCollection(|| TreeSet::new(crate::com::github::javaparser::ast::node::NODE_BY_BEGIN_POSITION)));
 	}
 
-	pub fn add_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
+	pub fn add_comment(&self, comment: &Comment) {
 		self.comments.add(comment);
 	}
 
-	pub fn contains(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
+	pub fn contains(&self, comment: &Comment) -> bool {
 		if !comment.has_range() {
 			return false;
 		}
@@ -60,7 +61,7 @@ impl CommentsCollection {
 		return false;
 	}
 
-	pub fn get_comments(&self) -> java::util::TreeSet {
+	pub fn get_comments(&self) -> TreeSet {
 		return self.comments;
 	}
 
@@ -68,13 +69,13 @@ impl CommentsCollection {
 		return self.comments.size();
 	}
 
-	pub fn minus(&self, other: &crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection) -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
+	pub fn minus(&self, other: &CommentsCollection) -> CommentsCollection {
 		let result: CommentsCollection = CommentsCollection::new();
 		result.comments.addAll(&self.comments.stream().filter(|comment| !other.contains(comment)).collect(&Collectors::toList()));
 		return result;
 	}
 
-	pub fn copy(&self) -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
+	pub fn copy(&self) -> CommentsCollection {
 		return CommentsCollection::new(self.comments);
 	}
 }

@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::io::IOException;
 use java::io::Serializable;
 use java::lang::reflect::Array;
@@ -47,7 +49,7 @@ impl ObjectUtils {
 	/// @return {@code false} if there is at least one {@code null} value in the array or the array is {@code null}, {@code true} if all values in the array are
 	/// not {@code null}s or array contains no elements.
 	/// @since 3.5
-	pub fn all_not_null(values: &[java::lang::Object]) -> bool {
+	pub fn all_not_null(values: &[Object]) -> bool {
 		return values != null && Stream::of(values).noneMatch(Objects::isNull);
 	}
 
@@ -66,8 +68,8 @@ impl ObjectUtils {
 	/// @param values the values to test, may be {@code null} or empty.
 	/// @return {@code true} if all values in the array are {@code null}s, {@code false} if there is at least one non-null value in the array.
 	/// @since 3.11
-	pub fn all_null(values: &[java::lang::Object]) -> bool {
-		return !crate::org::apache::commons::lang3::object_utils::ObjectUtils::any_not_null(values);
+	pub fn all_null(values: &[Object]) -> bool {
+		return !ObjectUtils::any_not_null(values);
 	}
 
 	/// Tests if any value in the given array is not {@code null}.
@@ -86,8 +88,8 @@ impl ObjectUtils {
 	/// @return {@code true} if there is at least one non-null value in the array, {@code false} if all values in the array are {@code null}s. If the array is
 	/// {@code null} or empty {@code false} is also returned.
 	/// @since 3.5
-	pub fn any_not_null(values: &[java::lang::Object]) -> bool {
-		return crate::org::apache::commons::lang3::object_utils::ObjectUtils::first_non_null(values) != null;
+	pub fn any_not_null(values: &[Object]) -> bool {
+		return ObjectUtils::first_non_null(values) != null;
 	}
 
 	/// Tests if any value in the given array is {@code null}.
@@ -107,8 +109,8 @@ impl ObjectUtils {
 	/// @return {@code true} if there is at least one {@code null} value in the array, {@code false} if all the values are non-null. If the array is {@code null}
 	/// or empty, {@code true} is also returned.
 	/// @since 3.11
-	pub fn any_null(values: &[java::lang::Object]) -> bool {
-		return !crate::org::apache::commons::lang3::object_utils::ObjectUtils::all_not_null(values);
+	pub fn any_null(values: &[Object]) -> bool {
+		return !ObjectUtils::all_not_null(values);
 	}
 
 	/// Clones an object.
@@ -121,7 +123,7 @@ impl ObjectUtils {
 		if java::lang::instance_of::<Cloneable>(obj) {
 			/* final */ let mut result: Object;
 			/* final */ let obj_class: Class = obj.getClass();
-			if crate::org::apache::commons::lang3::object_utils::ObjectUtils::is_array(obj) {
+			if ObjectUtils::is_array(obj) {
 				/* final */ let component_type: Class = obj_class.getComponentType();
 				if component_type.isPrimitive() {
 					let mut length: i32 = Array::getLength(obj);
@@ -163,7 +165,7 @@ impl ObjectUtils {
 	/// @throws CloneFailedException if the object is cloneable and the clone operation fails.
 	/// @since 3.0
 	pub fn clone_if_possible<T>(obj: T) -> T {
-		/* final */ let clone: T = crate::org::apache::commons::lang3::object_utils::ObjectUtils::clone(obj)?;
+		/* final */ let clone: T = ObjectUtils::clone(obj)?;
 		return if clone == null { obj } else { clone };
 	}
 
@@ -175,8 +177,8 @@ impl ObjectUtils {
 	/// @param c1  the first comparable, may be null.
 	/// @param c2  the second comparable, may be null.
 	/// @return a negative value if c1 &lt; c2, zero if c1 = c2 and a positive value if c1 &gt; c2.
-	pub fn compare<T: java::lang::Comparable>(c1: T, c2: T) -> i32 {
-		return crate::org::apache::commons::lang3::object_utils::ObjectUtils::compare(c1, c2, false);
+	pub fn compare<T: Comparable>(c1: T, c2: T) -> i32 {
+		return ObjectUtils::compare(c1, c2, false);
 	}
 
 	/// Null safe comparison of Comparables.
@@ -190,7 +192,7 @@ impl ObjectUtils {
 	/// Non-{@code null} value.
 	/// @return a negative value if c1 &lt; c2, zero if c1 = c2 and a positive value if c1 &gt; c2.
 	/// @see java.util.Comparator#compare(Object, Object)
-	pub fn compare<T: java::lang::Comparable>(c1: T, c2: T, null_greater: bool) -> i32 {
+	pub fn compare<T: Comparable>(c1: T, c2: T, null_greater: bool) -> i32 {
 		if c1 == c2 {
 			return 0;
 		}
@@ -360,7 +362,7 @@ impl ObjectUtils {
 	/// @see #getIfNull(Object, Supplier)
 	/// @deprecated Use {@link #getIfNull(Object, Object)}.
 	pub fn default_if_null<T>(object: T, default_value: T) -> T {
-		return crate::org::apache::commons::lang3::object_utils::ObjectUtils::get_if_null(object, default_value);
+		return ObjectUtils::get_if_null(object, default_value);
 	}
 
 	// Null-safe equals/hashCode
@@ -381,7 +383,7 @@ impl ObjectUtils {
 	/// @return {@code true} if the values of both objects are the same.
 	/// @deprecated this method has been replaced by {@code java.util.Objects.equals(Object, Object)} in Java 7 and will
 	/// be removed from future releases.
-	pub fn equals(object1: &java::lang::Object, object2: &java::lang::Object) -> bool {
+	pub fn equals(object1: &Object, object2: &Object) -> bool {
 		return Objects::equals(object1, object2);
 	}
 
@@ -412,7 +414,7 @@ impl ObjectUtils {
 	/// @param object The argument.
 	/// @return The argument's Class or null.
 	/// @since 3.13.0
-	pub fn get_class<T>(object: T) -> java::lang::Class {
+	pub fn get_class<T>(object: T) -> Class {
 		return if object == null { null } else { object.getClass() as Class };
 	}
 
@@ -436,7 +438,7 @@ impl ObjectUtils {
 	/// @see Consumers#accept(Consumer, Object)
 	/// @see Suppliers#get(Supplier)
 	/// @since 3.10
-	pub fn get_first_non_null<T>(suppliers: &[java::util::function::Supplier]) -> T {
+	pub fn get_first_non_null<T>(suppliers: &[Supplier]) -> T {
 		return Streams::of(suppliers).filter(Objects::nonNull).map(Supplier::get).filter(Objects::nonNull).find_first().or_else(null);
 	}
 
@@ -464,7 +466,7 @@ impl ObjectUtils {
 	/// @see Consumers#accept(Consumer, Object)
 	/// @see Suppliers#get(Supplier)
 	/// @since 3.10
-	pub fn get_if_null<T>(object: T, default_supplier: &java::util::function::Supplier) -> T {
+	pub fn get_if_null<T>(object: T, default_supplier: &Supplier) -> T {
 		return if object != null { object } else { Suppliers::get(default_supplier) };
 	}
 
@@ -500,7 +502,7 @@ impl ObjectUtils {
 	/// @return the hash code of the object, or zero if null.
 	/// @since 2.1
 	/// @deprecated this method has been replaced by {@code java.util.Objects.hashCode(Object)} in Java 7 and will be removed in future releases.
-	pub fn hash_code(obj: &java::lang::Object) -> i32 {
+	pub fn hash_code(obj: &Object) -> i32 {
 		// hashCode(Object) for performance vs. hashCodeMulti(Object[]), as hash code is often critical
 		return Objects::hashCode(obj);
 	}
@@ -512,7 +514,7 @@ impl ObjectUtils {
 	/// @param object object for which the hashCode is to be calculated.
 	/// @return Hash code in hexadecimal format.
 	/// @since 3.13.0
-	pub fn hash_code_hex(object: &java::lang::Object) -> java::lang::String {
+	pub fn hash_code_hex(object: &Object) -> String {
 		return Integer::toHexString(&Objects::hashCode(object));
 	}
 
@@ -532,7 +534,7 @@ impl ObjectUtils {
 	/// @return the hash code of the objects, or zero if null.
 	/// @since 3.0
 	/// @deprecated this method has been replaced by {@code java.util.Objects.hash(Object...)} in Java 7 and will be removed in future releases.
-	pub fn hash_code_multi(objects: &[java::lang::Object]) -> i32 {
+	pub fn hash_code_multi(objects: &[Object]) -> i32 {
 		let mut hash: i32 = 1;
 		if objects != null {
 			for /* final */ object in objects {
@@ -550,7 +552,7 @@ impl ObjectUtils {
 	/// @param object object for which the hashCode is to be calculated.
 	/// @return Hash code in hexadecimal format.
 	/// @since 3.13.0
-	pub fn identity_hash_code_hex(object: &java::lang::Object) -> java::lang::String {
+	pub fn identity_hash_code_hex(object: &Object) -> String {
 		return Integer::toHexString(&System::identityHashCode(object));
 	}
 
@@ -566,9 +568,9 @@ impl ObjectUtils {
 	/// @param object  the object to create a toString for.
 	/// @throws IOException if an I/O error occurs.
 	/// @since 3.2
-	pub fn identity_to_string(appendable: &java::lang::Appendable, object: &java::lang::Object) /* thrown(java.io.IOException) */ {
+	pub fn identity_to_string(appendable: &Appendable, object: &Object) /* thrown(java.io.IOException) */ {
 		Objects::requireNonNull(object, "object");
-		appendable.append(&object.getClass().getName()).append(crate::org::apache::commons::lang3::object_utils::ObjectUtils::AT_SIGN).append(&crate::org::apache::commons::lang3::object_utils::ObjectUtils::identity_hash_code_hex(object));
+		appendable.append(&object.getClass().getName()).append(crate::org::apache::commons::lang3::object_utils::ObjectUtils::AT_SIGN).append(&ObjectUtils::identity_hash_code_hex(object));
 	}
 
 	/// Gets the toString that would be produced by {@link Object} if a class did not override toString itself. {@code null} will return {@code null}.
@@ -579,12 +581,12 @@ impl ObjectUtils {
 	/// </pre>
 	/// @param object the object to create a toString for, may be {@code null}.
 	/// @return the default toString text, or {@code null} if {@code null} passed in.
-	pub fn identity_to_string(object: &java::lang::Object) -> java::lang::String {
+	pub fn identity_to_string(object: &Object) -> String {
 		if object == null {
 			unimplemented!();
 		}
 		/* final */ let name: String = object.getClass().getName();
-		/* final */ let hex_string: String = crate::org::apache::commons::lang3::object_utils::ObjectUtils::identity_hash_code_hex(object);
+		/* final */ let hex_string: String = ObjectUtils::identity_hash_code_hex(object);
 		/* final */ let builder: StringBuilder = StringBuilder::new(name.length() + 1 + hex_string.length());
 		// @formatter:off
 		builder.append(name).append(crate::org::apache::commons::lang3::object_utils::ObjectUtils::AT_SIGN).append(hex_string);
@@ -605,10 +607,10 @@ impl ObjectUtils {
 	/// @since 3.2
 	/// @deprecated as of 3.6, because StrBuilder was moved to commons-text,
 	/// use one of the other {@code identityToString} methods instead.
-	pub fn identity_to_string(builder: &crate::org::apache::commons::lang3::text::str_builder::StrBuilder, object: &java::lang::Object) {
+	pub fn identity_to_string(builder: &StrBuilder, object: &Object) {
 		Objects::requireNonNull(object, "object");
 		/* final */ let name: String = object.getClass().getName();
-		/* final */ let hex_string: String = crate::org::apache::commons::lang3::object_utils::ObjectUtils::identity_hash_code_hex(object);
+		/* final */ let hex_string: String = ObjectUtils::identity_hash_code_hex(object);
 		builder.ensure_capacity(builder.length() + name.length() + 1 + hex_string.length());
 		builder.append(name).append(crate::org::apache::commons::lang3::object_utils::ObjectUtils::AT_SIGN).append(hex_string);
 	}
@@ -624,10 +626,10 @@ impl ObjectUtils {
 	/// @param buffer  the buffer to append to.
 	/// @param object  the object to create a toString for.
 	/// @since 2.4
-	pub fn identity_to_string(buffer: &java::lang::StringBuffer, object: &java::lang::Object) {
+	pub fn identity_to_string(buffer: &StringBuffer, object: &Object) {
 		Objects::requireNonNull(object, "object");
 		/* final */ let name: String = object.getClass().getName();
-		/* final */ let hex_string: String = crate::org::apache::commons::lang3::object_utils::ObjectUtils::identity_hash_code_hex(object);
+		/* final */ let hex_string: String = ObjectUtils::identity_hash_code_hex(object);
 		buffer.ensureCapacity(buffer.length() + name.length() + 1 + hex_string.length());
 		buffer.append(name).append(crate::org::apache::commons::lang3::object_utils::ObjectUtils::AT_SIGN).append(hex_string);
 	}
@@ -643,10 +645,10 @@ impl ObjectUtils {
 	/// @param builder  the builder to append to.
 	/// @param object  the object to create a toString for.
 	/// @since 3.2
-	pub fn identity_to_string(builder: &java::lang::StringBuilder, object: &java::lang::Object) {
+	pub fn identity_to_string(builder: &StringBuilder, object: &Object) {
 		Objects::requireNonNull(object, "object");
 		/* final */ let name: String = object.getClass().getName();
-		/* final */ let hex_string: String = crate::org::apache::commons::lang3::object_utils::ObjectUtils::identity_hash_code_hex(object);
+		/* final */ let hex_string: String = ObjectUtils::identity_hash_code_hex(object);
 		builder.ensureCapacity(builder.length() + name.length() + 1 + hex_string.length());
 		builder.append(name).append(crate::org::apache::commons::lang3::object_utils::ObjectUtils::AT_SIGN).append(hex_string);
 	}
@@ -666,7 +668,7 @@ impl ObjectUtils {
 	/// @param object the object to check, may be {@code null}.
 	/// @return {@code true} if the object is an {@code array}, {@code false} otherwise.
 	/// @since 3.13.0
-	pub fn is_array(object: &java::lang::Object) -> bool {
+	pub fn is_array(object: &Object) -> bool {
 		return object != null && object.getClass().isArray();
 	}
 
@@ -695,14 +697,14 @@ impl ObjectUtils {
 	/// @param object the {@link Object} to test, may be {@code null}.
 	/// @return {@code true} if the object has a supported type and is empty or null, {@code false} otherwise.
 	/// @since 3.9
-	pub fn is_empty(object: &java::lang::Object) -> bool {
+	pub fn is_empty(object: &Object) -> bool {
 		if object == null {
 			return true;
 		}
 		if java::lang::instance_of::<CharSequence>(object) {
 			return (object as CharSequence).length() == 0;
 		}
-		if crate::org::apache::commons::lang3::object_utils::ObjectUtils::is_array(object) {
+		if ObjectUtils::is_array(object) {
 			return Array::getLength(object) == 0;
 		}
 		if java::lang::instance_of::<Collection>(object) {
@@ -743,8 +745,8 @@ impl ObjectUtils {
 	/// @return {@code true} if the object has an unsupported type or is not empty.
 	/// and not null, {@code false} otherwise.
 	/// @since 3.9
-	pub fn is_not_empty(object: &java::lang::Object) -> bool {
-		return !crate::org::apache::commons::lang3::object_utils::ObjectUtils::is_empty(object);
+	pub fn is_not_empty(object: &Object) -> bool {
+		return !ObjectUtils::is_empty(object);
 	}
 
 	/// Null safe comparison of Comparables.
@@ -760,11 +762,11 @@ impl ObjectUtils {
 	/// <li>If any of the comparables are null, the greater of the non-null objects.
 	/// <li>If all the comparables are null, null is returned.
 	/// </ul>
-	pub fn max<T: java::lang::Comparable>(values: &[T]) -> T {
+	pub fn max<T: Comparable>(values: &[T]) -> T {
 		let mut result: T = null;
 		if values != null {
 			for /* final */ value in values {
-				if crate::org::apache::commons::lang3::object_utils::ObjectUtils::compare(value, result, false) > 0 {
+				if ObjectUtils::compare(value, result, false) > 0 {
 					result = value;
 				}
 			}
@@ -781,7 +783,7 @@ impl ObjectUtils {
 	/// @throws NullPointerException if items or comparator is {@code null}.
 	/// @throws IllegalArgumentException if items is empty or contains {@code null} values.
 	/// @since 3.0.1
-	pub fn median<T>(comparator: &java::util::Comparator, items: &[T]) -> T {
+	pub fn median<T>(comparator: &Comparator, items: &[T]) -> T {
 		Validate::not_empty(items, "null/empty items")?;
 		Validate::no_null_elements(items);
 		Objects::requireNonNull(comparator, "comparator");
@@ -797,7 +799,7 @@ impl ObjectUtils {
 	/// @throws NullPointerException     if items is {@code null}.
 	/// @throws IllegalArgumentException if items is empty or contains {@code null} values.
 	/// @since 3.0.1
-	pub fn median<T: java::lang::Comparable>(items: &[T]) -> T {
+	pub fn median<T: Comparable>(items: &[T]) -> T {
 		Validate::not_empty(items);
 		Validate::no_null_elements(items);
 		/* final */ let sort: TreeSet = TreeSet::new();
@@ -818,11 +820,11 @@ impl ObjectUtils {
 	/// <li>If any of the comparables are null, the lesser of the non-null objects.
 	/// <li>If all the comparables are null, null is returned.
 	/// </ul>
-	pub fn min<T: java::lang::Comparable>(values: &[T]) -> T {
+	pub fn min<T: Comparable>(values: &[T]) -> T {
 		let mut result: T = null;
 		if values != null {
 			for /* final */ value in values {
-				if crate::org::apache::commons::lang3::object_utils::ObjectUtils::compare(value, result, true) < 0 {
+				if ObjectUtils::compare(value, result, true) < 0 {
 					result = value;
 				}
 			}
@@ -872,7 +874,7 @@ impl ObjectUtils {
 	/// @param object1  the first object, may be {@code null}.
 	/// @param object2  the second object, may be {@code null}.
 	/// @return {@code false} if the values of both objects are the same.
-	pub fn not_equal(object1: &java::lang::Object, object2: &java::lang::Object) -> bool {
+	pub fn not_equal(object1: &Object, object2: &Object) -> bool {
 		return !Objects::equals(object1, object2);
 	}
 
@@ -891,7 +893,7 @@ impl ObjectUtils {
 	/// @see #isEmpty(Object)
 	/// @since 3.12.0
 	pub fn require_non_empty<T>(obj: T) -> T {
-		return crate::org::apache::commons::lang3::object_utils::ObjectUtils::require_non_empty(obj, "object")?;
+		return ObjectUtils::require_non_empty(obj, "object")?;
 	}
 
 	/// Checks that the specified object reference is not {@code null} or empty per {@link #isEmpty(Object)}. Use this
@@ -909,10 +911,10 @@ impl ObjectUtils {
 	/// @throws IllegalArgumentException if {@code obj} is empty per {@link #isEmpty(Object)}.
 	/// @see #isEmpty(Object)
 	/// @since 3.12.0
-	pub fn require_non_empty<T>(obj: T, message: &java::lang::String) -> T {
+	pub fn require_non_empty<T>(obj: T, message: &String) -> T {
 		// check for null first to give the most precise exception.
 		Objects::requireNonNull(obj, message);
-		if crate::org::apache::commons::lang3::object_utils::ObjectUtils::is_empty(obj) {
+		if ObjectUtils::is_empty(obj) {
 			return Err(IllegalArgumentException::new(message));
 		}
 		return obj;
@@ -932,7 +934,7 @@ impl ObjectUtils {
 	/// @see StringUtils#defaultString(String)
 	/// @see String#valueOf(Object)
 	/// @since 2.0
-	pub fn to_string(obj: &java::lang::Object) -> java::lang::String {
+	pub fn to_string(obj: &Object) -> String {
 		return Objects::toString(obj, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY);
 	}
 
@@ -955,7 +957,7 @@ impl ObjectUtils {
 	/// @since 2.0
 	/// @deprecated this method has been replaced by {@code java.util.Objects.toString(Object, String)} in Java 7 and
 	/// will be removed in future releases.
-	pub fn to_string(obj: &java::lang::Object, null_str: &java::lang::String) -> java::lang::String {
+	pub fn to_string(obj: &Object, null_str: &String) -> String {
 		return Objects::toString(obj, null_str);
 	}
 
@@ -975,8 +977,8 @@ impl ObjectUtils {
 	/// @param supplier  the Supplier of String used on {@code null} input, may be null.
 	/// @return the passed in Object's toString, or {@code nullStr} if {@code null} input.
 	/// @since 3.14.0
-	pub fn to_string(obj: &java::util::function::Supplier, supplier: &java::util::function::Supplier) -> java::lang::String {
-		return if obj == null { Suppliers::get(supplier) } else { crate::org::apache::commons::lang3::object_utils::ObjectUtils::to_string(&obj.get(), supplier) };
+	pub fn to_string(obj: &Supplier, supplier: &Supplier) -> String {
+		return if obj == null { Suppliers::get(supplier) } else { ObjectUtils::to_string(&obj.get(), supplier) };
 	}
 
 	/// Gets the {@code toString} of an {@link Object} returning
@@ -996,7 +998,7 @@ impl ObjectUtils {
 	/// @param supplier  the Supplier of String used on {@code null} input, may be null.
 	/// @return the passed in Object's toString, or {@code nullStr} if {@code null} input.
 	/// @since 3.11
-	pub fn to_string<T>(obj: T, supplier: &java::util::function::Supplier) -> java::lang::String {
+	pub fn to_string<T>(obj: T, supplier: &Supplier) -> String {
 		return if obj == null { Suppliers::get(supplier) } else { obj.toString() };
 	}
 
@@ -1010,17 +1012,17 @@ impl ObjectUtils {
 	/// exception is thrown.
 	/// @see Object#wait(long, int)
 	/// @since 3.12.0
-	pub fn wait(obj: &java::lang::Object, duration: &java::time::Duration) /* thrown(java.lang.InterruptedException) */ {
+	pub fn wait(obj: &Object, duration: &Duration) /* thrown(java.lang.InterruptedException) */ {
 		DurationUtils::accept(obj::wait, &DurationUtils::zero_if_null(duration));
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::object_utils::ObjectUtils {
+	pub fn new() -> ObjectUtils {
 	// empty
 		ObjectUtils
 	}
 }
 
-pub static NULL: crate::org::apache::commons::lang3::object_utils::Null = Null::new();
+pub static NULL: Null = Null::new();
 
 /// Class used as a null placeholder where {@code null} has another meaning.
 /// <p>
@@ -1035,15 +1037,15 @@ pub struct Null;
 impl Null {
 	const serialVersionUID: i64 = 7092611880189329093;
 
-	fn new() -> crate::org::apache::commons::lang3::object_utils::Null {
+	fn new() -> Null {
 		Null
 	}
 
 	/// Ensures singleton after serialization.
 	/// @return the singleton value.
-	fn read_resolve(&self) -> java::lang::Object {
+	fn read_resolve(&self) -> Object {
 		return crate::org::apache::commons::lang3::object_utils::NULL;
 	}
 }
 
-impl java::io::Serializable for Null {}
+impl Serializable for Null {}

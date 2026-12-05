@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::function::*;
+use java::lang::*;
 use java::lang::invoke::MethodHandle;
 use java::lang::invoke::MethodHandleProxies;
 use java::lang::invoke::MethodHandles;
@@ -52,8 +54,8 @@ impl MethodInvokers {
 	/// @param <U> the type of the second argument to the operation: The type of the method argument.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_bi_consumer<T, U>(method: &java::lang::reflect::Method) -> java::util::function::BiConsumer {
-		return crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(java::lang::class_of::<BiConsumer>(), method);
+	pub fn as_bi_consumer<T, U>(method: &Method) -> BiConsumer {
+		return MethodInvokers::as_interface_instance(java::lang::class_of::<BiConsumer>(), method);
 	}
 
 	/// Produces a {@link BiFunction} for a given a <em>function</em> Method. You call the BiFunction with two arguments: (1)
@@ -72,8 +74,8 @@ impl MethodInvokers {
 	/// @param <R> the type of the result of the function: The method return type.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_bi_function<T, U, R>(method: &java::lang::reflect::Method) -> java::util::function::BiFunction {
-		return crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(java::lang::class_of::<BiFunction>(), method);
+	pub fn as_bi_function<T, U, R>(method: &Method) -> BiFunction {
+		return MethodInvokers::as_interface_instance(java::lang::class_of::<BiFunction>(), method);
 	}
 
 	/// Produces a {@link FailableBiConsumer} for a given <em>consumer</em> Method. For example, a classic setter method (as
@@ -83,8 +85,8 @@ impl MethodInvokers {
 	/// @param <U> the type of the second argument to the operation: The type of the method argument.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_failable_bi_consumer<T, U>(method: &java::lang::reflect::Method) -> crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer {
-		return crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(java::lang::class_of::<FailableBiConsumer>(), method);
+	pub fn as_failable_bi_consumer<T, U>(method: &Method) -> FailableBiConsumer {
+		return MethodInvokers::as_interface_instance(java::lang::class_of::<FailableBiConsumer>(), method);
 	}
 
 	/// Produces a {@link FailableBiFunction} for a given a <em>function</em> Method. You call the FailableBiFunction with
@@ -95,8 +97,8 @@ impl MethodInvokers {
 	/// @param <R> the type of the result of the function: The method return type.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_failable_bi_function<T, U, R>(method: &java::lang::reflect::Method) -> crate::org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction {
-		return crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(java::lang::class_of::<FailableBiFunction>(), method);
+	pub fn as_failable_bi_function<T, U, R>(method: &Method) -> FailableBiFunction {
+		return MethodInvokers::as_interface_instance(java::lang::class_of::<FailableBiFunction>(), method);
 	}
 
 	/// Produces a {@link FailableFunction} for a given a <em>supplier</em> Method. You call the Function with one argument:
@@ -105,8 +107,8 @@ impl MethodInvokers {
 	/// @param <R> the type of the result of the function: The method return type.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_failable_function<T, R>(method: &java::lang::reflect::Method) -> crate::org::apache::commons::lang3::function::failable_function::FailableFunction {
-		return crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(java::lang::class_of::<FailableFunction>(), method);
+	pub fn as_failable_function<T, R>(method: &Method) -> FailableFunction {
+		return MethodInvokers::as_interface_instance(java::lang::class_of::<FailableFunction>(), method);
 	}
 
 	/// Produces a {@link FailableSupplier} for a given a <em>supplier</em> Method. The FailableSupplier return type must
@@ -117,8 +119,8 @@ impl MethodInvokers {
 	/// @param <R> The Method return type.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_failable_supplier<R>(method: &java::lang::reflect::Method) -> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier {
-		return crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(java::lang::class_of::<FailableSupplier>(), method);
+	pub fn as_failable_supplier<R>(method: &Method) -> FailableSupplier {
+		return MethodInvokers::as_interface_instance(java::lang::class_of::<FailableSupplier>(), method);
 	}
 
 	/// Produces a {@link Function} for a given a <em>supplier</em> Method. You call the Function with one argument: the
@@ -135,8 +137,8 @@ impl MethodInvokers {
 	/// @param <R> the type of the result of the function: The method return type.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_function<T, R>(method: &java::lang::reflect::Method) -> java::util::function::Function {
-		return crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(java::lang::class_of::<Function>(), method);
+	pub fn as_function<T, R>(method: &Method) -> Function {
+		return MethodInvokers::as_interface_instance(java::lang::class_of::<Function>(), method);
 	}
 
 	/// Produces an instance of the given single-method interface which redirects its calls to the given method.
@@ -148,8 +150,8 @@ impl MethodInvokers {
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
 	/// @see MethodHandleProxies#asInterfaceInstance(Class, MethodHandle)
-	pub fn as_interface_instance<T>(interface_class: &java::lang::Class, method: &java::lang::reflect::Method) -> T {
-		return MethodHandleProxies::asInterfaceInstance(&Objects::requireNonNull(interface_class, "interfaceClass"), &crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers::unreflect_unchecked(method)?);
+	pub fn as_interface_instance<T>(interface_class: &Class, method: &Method) -> T {
+		return MethodHandleProxies::asInterfaceInstance(&Objects::requireNonNull(interface_class, "interfaceClass"), &MethodInvokers::unreflect_unchecked(method)?);
 	}
 
 	/// Produces a {@link Supplier} for a given a <em>supplier</em> Method. The Supplier return type must match the method's
@@ -160,25 +162,25 @@ impl MethodInvokers {
 	/// @param <R> The Method return type.
 	/// @param method the method to invoke.
 	/// @return a correctly-typed wrapper for the given target.
-	pub fn as_supplier<R>(method: &java::lang::reflect::Method) -> java::util::function::Supplier {
-		return crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers::as_interface_instance(java::lang::class_of::<Supplier>(), method)?;
+	pub fn as_supplier<R>(method: &Method) -> Supplier {
+		return MethodInvokers::as_interface_instance(java::lang::class_of::<Supplier>(), method)?;
 	}
 
 	/// Throws NullPointerException if {@code method} is {@code null}.
 	/// @param method The method to test.
 	/// @return The given method.
 	/// @throws NullPointerException if {@code method} is {@code null}.
-	fn require_method(method: &java::lang::reflect::Method) -> java::lang::reflect::Method {
+	fn require_method(method: &Method) -> Method {
 		return Objects::requireNonNull(method, "method");
 	}
 
-	fn unreflect(method: &java::lang::reflect::Method) -> java::lang::invoke::MethodHandle {
-		return MethodHandles::lookup().unreflect(&crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers::require_method(method));
+	fn unreflect(method: &Method) -> MethodHandle {
+		return MethodHandles::lookup().unreflect(&MethodInvokers::require_method(method));
 	}
 
-	fn unreflect_unchecked(method: &java::lang::reflect::Method) -> java::lang::invoke::MethodHandle {
+	fn unreflect_unchecked(method: &Method) -> MethodHandle {
 		let r0 = 'try0: {
-			return match crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers::unreflect(method) {
+			return match MethodInvokers::unreflect(method) {
 				Err(e) => break 'try0 Err(e),
 				Ok(s) => s,
 			};
@@ -190,12 +192,12 @@ impl MethodInvokers {
 			},
 			Err(_) => (),
 			Ok(_) => {
-				return crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers::unreflect(method)?;
+				return MethodInvokers::unreflect(method)?;
 			}
 		}
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::function::method_invokers::MethodInvokers {
+	fn new() -> MethodInvokers {
 	// noop
 		MethodInvokers
 	}

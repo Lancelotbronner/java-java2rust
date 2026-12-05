@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::time::*;
+use java::lang::*;
 use java::text::SimpleDateFormat;
 use java::util::ArrayList;
 use java::util::Calendar;
@@ -64,21 +66,21 @@ impl DurationFormatUtils {
 
 	const HOURS_PER_DAY: i32 = 24;
 
-	pub const ISO_EXTENDED_FORMAT_PATTERN: java::lang::String = "'P'yyyy'Y'M'M'd'DT'H'H'm'M's.SSS'S'";
+	pub const ISO_EXTENDED_FORMAT_PATTERN: String = "'P'yyyy'Y'M'M'd'DT'H'H'm'M's.SSS'S'";
 
-	const y: java::lang::String = "y";
+	const y: String = "y";
 
-	const M: java::lang::String = "M";
+	const M: String = "M";
 
-	const d: java::lang::String = "d";
+	const d: String = "d";
 
-	const H: java::lang::String = "H";
+	const H: String = "H";
 
-	const m: java::lang::String = "m";
+	const m: String = "m";
 
-	const s: java::lang::String = "s";
+	const s: String = "s";
 
-	const S: java::lang::String = "S";
+	const S: String = "S";
 
 	/// The internal method to do the formatting.
 	/// @param tokens  the tokens
@@ -91,7 +93,7 @@ impl DurationFormatUtils {
 	/// @param milliseconds  the number of millis
 	/// @param padWithZeros  whether to pad
 	/// @return the formatted string
-	fn format(tokens: &[crate::org::apache::commons::lang3::time::duration_format_utils::Token], years: i64, months: i64, days: i64, hours: i64, minutes: i64, seconds: i64, milliseconds: i64, pad_with_zeros: bool) -> java::lang::String {
+	fn format(tokens: &[Token], years: i64, months: i64, days: i64, hours: i64, minutes: i64, seconds: i64, milliseconds: i64, pad_with_zeros: bool) -> String {
 		/* final */ let buffer: StringBuilder = StringBuilder::new();
 		let mut last_output_seconds: bool = false;
 		let mut last_output_zero: bool = false;
@@ -124,37 +126,37 @@ impl DurationFormatUtils {
 				last_output_seconds = false;
 				last_output_zero = years == 0;
 				if !in_optional || !last_output_zero {
-					buffer.append(&crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::padded_value(years, pad_with_zeros, count));
+					buffer.append(&DurationFormatUtils::padded_value(years, pad_with_zeros, count));
 				}
 			} else if value.equals(crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::M) {
 				last_output_seconds = false;
 				last_output_zero = months == 0;
 				if !in_optional || !last_output_zero {
-					buffer.append(&crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::padded_value(months, pad_with_zeros, count));
+					buffer.append(&DurationFormatUtils::padded_value(months, pad_with_zeros, count));
 				}
 			} else if value.equals(crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::d) {
 				last_output_seconds = false;
 				last_output_zero = days == 0;
 				if !in_optional || !last_output_zero {
-					buffer.append(&crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::padded_value(days, pad_with_zeros, count));
+					buffer.append(&DurationFormatUtils::padded_value(days, pad_with_zeros, count));
 				}
 			} else if value.equals(crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::H) {
 				last_output_seconds = false;
 				last_output_zero = hours == 0;
 				if !in_optional || !last_output_zero {
-					buffer.append(&crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::padded_value(hours, pad_with_zeros, count));
+					buffer.append(&DurationFormatUtils::padded_value(hours, pad_with_zeros, count));
 				}
 			} else if value.equals(crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::m) {
 				last_output_seconds = false;
 				last_output_zero = minutes == 0;
 				if !in_optional || !last_output_zero {
-					buffer.append(&crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::padded_value(minutes, pad_with_zeros, count));
+					buffer.append(&DurationFormatUtils::padded_value(minutes, pad_with_zeros, count));
 				}
 			} else if value.equals(crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::s) {
 				last_output_seconds = true;
 				last_output_zero = seconds == 0;
 				if !in_optional || !last_output_zero {
-					buffer.append(&crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::padded_value(seconds, pad_with_zeros, count));
+					buffer.append(&DurationFormatUtils::padded_value(seconds, pad_with_zeros, count));
 				}
 			} else if value.equals(crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::S) {
 				last_output_zero = milliseconds == 0;
@@ -162,9 +164,9 @@ impl DurationFormatUtils {
 					if last_output_seconds {
 						// ensure at least 3 digits are displayed even if padding is not selected
 						/* final */ let width: i32 = if pad_with_zeros { Math::max(3, count) } else { 3 };
-						buffer.append(&crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::padded_value(milliseconds, true, width));
+						buffer.append(&DurationFormatUtils::padded_value(milliseconds, true, width));
 					} else {
-						buffer.append(&crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::padded_value(milliseconds, pad_with_zeros, count));
+						buffer.append(&DurationFormatUtils::padded_value(milliseconds, pad_with_zeros, count));
 					}
 				}
 				last_output_seconds = false;
@@ -187,8 +189,8 @@ impl DurationFormatUtils {
 	/// @param format  the way in which to format the duration, not null
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if durationMillis is negative
-	pub fn format_duration(duration_millis: i64, format: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format_duration(duration_millis, format, true);
+	pub fn format_duration(duration_millis: i64, format: &String) -> String {
+		return DurationFormatUtils::format_duration(duration_millis, format, true);
 	}
 
 	/// Formats the time gap as a string, using the specified format.
@@ -200,9 +202,9 @@ impl DurationFormatUtils {
 	/// @param padWithZeros  whether to pad the left-hand side side of numbers with 0's
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if durationMillis is negative
-	pub fn format_duration(duration_millis: i64, format: &java::lang::String, pad_with_zeros: bool) -> java::lang::String {
+	pub fn format_duration(duration_millis: i64, format: &String, pad_with_zeros: bool) -> String {
 		Validate::inclusive_between(0, Long::MAX_VALUE, duration_millis, "durationMillis must not be negative")?;
-		/* final */ let tokens: [Token; _] = crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::lexx(format)?;
+		/* final */ let tokens: [Token; _] = DurationFormatUtils::lexx(format)?;
 		let mut days: i64 = 0;
 		let mut hours: i64 = 0;
 		let mut minutes: i64 = 0;
@@ -224,7 +226,7 @@ impl DurationFormatUtils {
 			seconds = milliseconds / crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_SECOND;
 			milliseconds -= seconds * crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_SECOND;
 		}
-		return crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format(tokens, 0, 0, days, hours, minutes, seconds, milliseconds, pad_with_zeros);
+		return DurationFormatUtils::format(tokens, 0, 0, days, hours, minutes, seconds, milliseconds, pad_with_zeros);
 	}
 
 	/// Formats the time gap as a string.
@@ -232,8 +234,8 @@ impl DurationFormatUtils {
 	/// @param durationMillis  the duration to format
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if durationMillis is negative
-	pub fn format_duration_h_m_s(duration_millis: i64) -> java::lang::String {
-		return crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format_duration(duration_millis, "HH:mm:ss.SSS");
+	pub fn format_duration_h_m_s(duration_millis: i64) -> String {
+		return DurationFormatUtils::format_duration(duration_millis, "HH:mm:ss.SSS");
 	}
 
 	/// Formats the time gap as a string.
@@ -243,8 +245,8 @@ impl DurationFormatUtils {
 	/// @param durationMillis  the duration to format
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if durationMillis is negative
-	pub fn format_duration_i_s_o(duration_millis: i64) -> java::lang::String {
-		return crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format_duration(duration_millis, crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::ISO_EXTENDED_FORMAT_PATTERN, false)?;
+	pub fn format_duration_i_s_o(duration_millis: i64) -> String {
+		return DurationFormatUtils::format_duration(duration_millis, crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::ISO_EXTENDED_FORMAT_PATTERN, false)?;
 	}
 
 	/// Formats an elapsed time into a pluralization correct string.
@@ -255,11 +257,11 @@ impl DurationFormatUtils {
 	/// @param suppressTrailingZeroElements  suppresses trailing 0 elements
 	/// @return the formatted text in days/hours/minutes/seconds, not null
 	/// @throws IllegalArgumentException if durationMillis is negative
-	pub fn format_duration_words(duration_millis: i64, suppress_leading_zero_elements: bool, suppress_trailing_zero_elements: bool) -> java::lang::String {
+	pub fn format_duration_words(duration_millis: i64, suppress_leading_zero_elements: bool, suppress_trailing_zero_elements: bool) -> String {
 		// This method is generally replaceable by the format method, but
 		// there are a series of tweaks and special cases that require
 		// trickery to replicate.
-		let mut duration: String = crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format_duration(duration_millis, "d' days 'H' hours 'm' minutes 's' seconds'");
+		let mut duration: String = DurationFormatUtils::format_duration(duration_millis, "d' days 'H' hours 'm' minutes 's' seconds'");
 		if suppress_leading_zero_elements {
 			// this is a temporary marker on the front. Like ^ in regexp.
 			duration = " " + duration;
@@ -319,8 +321,8 @@ impl DurationFormatUtils {
 	/// @param format  the way in which to format the duration, not null
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if startMillis is greater than endMillis
-	pub fn format_period(start_millis: i64, end_millis: i64, format: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format_period(start_millis, end_millis, format, true, &TimeZone::getDefault());
+	pub fn format_period(start_millis: i64, end_millis: i64, format: &String) -> String {
+		return DurationFormatUtils::format_period(start_millis, end_millis, format, true, &TimeZone::getDefault());
 	}
 
 	/// <p>Formats the time gap as a string, using the specified format.
@@ -342,14 +344,14 @@ impl DurationFormatUtils {
 	/// @param timezone  the millis are defined in
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if startMillis is greater than endMillis
-	pub fn format_period(start_millis: i64, end_millis: i64, format: &java::lang::String, pad_with_zeros: bool, timezone: &java::util::TimeZone) -> java::lang::String {
+	pub fn format_period(start_millis: i64, end_millis: i64, format: &String, pad_with_zeros: bool, timezone: &TimeZone) -> String {
 		Validate::is_true(start_millis <= end_millis, "startMillis must not be greater than endMillis")?;
 		// Used to optimize for differences under 28 days and
 		// called formatDuration(millis, format); however this did not work
 		// over leap years.
 		// TODO: Compare performance to see if anything was lost by
 		// losing this optimization.
-		/* final */ let tokens: [Token; _] = crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::lexx(format)?;
+		/* final */ let tokens: [Token; _] = DurationFormatUtils::lexx(format)?;
 		// time zones get funky around 0, so normalizing everything to GMT
 		// stops the hours being off
 		/* final */ let start: Calendar = Calendar::getInstance(timezone);
@@ -442,7 +444,7 @@ impl DurationFormatUtils {
 			milliseconds += crate::org::apache::commons::lang3::time::date_utils::DateUtils::MILLIS_PER_SECOND * seconds;
 			seconds = 0;
 		}
-		return crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format(tokens, years, months, days, hours, minutes, seconds, milliseconds, pad_with_zeros);
+		return DurationFormatUtils::format(tokens, years, months, days, hours, minutes, seconds, milliseconds, pad_with_zeros);
 	}
 
 	/// Formats the time gap as a string.
@@ -451,14 +453,14 @@ impl DurationFormatUtils {
 	/// @param endMillis  the end of the duration to format
 	/// @return the formatted duration, not null
 	/// @throws IllegalArgumentException if startMillis is greater than endMillis
-	pub fn format_period_i_s_o(start_millis: i64, end_millis: i64) -> java::lang::String {
-		return crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::format_period(start_millis, end_millis, crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::ISO_EXTENDED_FORMAT_PATTERN, false, &TimeZone::getDefault())?;
+	pub fn format_period_i_s_o(start_millis: i64, end_millis: i64) -> String {
+		return DurationFormatUtils::format_period(start_millis, end_millis, crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils::ISO_EXTENDED_FORMAT_PATTERN, false, &TimeZone::getDefault())?;
 	}
 
 	/// Parses a classic date format string into Tokens
 	/// @param format  the format to parse, not null
 	/// @return array of Token[]
-	fn lexx(format: &java::lang::String) -> &[crate::org::apache::commons::lang3::time::duration_format_utils::Token] {
+	fn lexx(format: &String) -> &[Token] {
 		/* final */ let list: ArrayList = ArrayList::new(&format.length());
 		let mut in_literal: bool = false;
 		// Although the buffer is stored in a Token, the Tokens are only
@@ -557,12 +559,12 @@ impl DurationFormatUtils {
 	/// @param padWithZeros whether to pad with zeroes
 	/// @param count the size to pad to (ignored if {@code padWithZeros} is false)
 	/// @return the string result
-	fn padded_value(value: i64, pad_with_zeros: bool, count: i32) -> java::lang::String {
+	fn padded_value(value: i64, pad_with_zeros: bool, count: i32) -> String {
 		/* final */ let long_string: String = Long::toString(value);
 		return if pad_with_zeros { StringUtils::left_pad(long_string, count, '0') } else { long_string };
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::time::duration_format_utils::DurationFormatUtils {
+	pub fn new() -> DurationFormatUtils {
 	// empty
 		DurationFormatUtils
 	}
@@ -570,7 +572,7 @@ impl DurationFormatUtils {
 
 /// Element that is parsed from the format pattern.
 struct Token {
-	value: java::lang::CharSequence,
+	value: CharSequence,
 	count: i32,
 	optional_index: i32 = -1,
 }
@@ -580,11 +582,11 @@ impl Token {
 	/// @param tokens set to look in
 	/// @param value to look for
 	/// @return boolean {@code true} if contained
-	fn contains_token_with_value(tokens: &[crate::org::apache::commons::lang3::time::duration_format_utils::Token], value: &java::lang::Object) -> bool {
+	fn contains_token_with_value(tokens: &[Token], value: &Object) -> bool {
 		return Stream::of(tokens).anyMatch(|token| token.get_value() == value);
 	}
 
-	fn new(value: &java::lang::CharSequence, optional: bool, optional_index: i32) -> crate::org::apache::commons::lang3::time::duration_format_utils::Token {
+	fn new(value: &CharSequence, optional: bool, optional_index: i32) -> Token {
 		let mut self_ = Token {
 			value: null,
 			count: 0,
@@ -602,7 +604,7 @@ impl Token {
 	/// Supports equality of this Token to another Token.
 	/// @param obj2 Object to consider equality of
 	/// @return boolean {@code true} if equal
-	pub fn equals(&self, obj2: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj2: &Object) -> bool {
 		if java::lang::instance_of::<Token>(obj2) {
 			/* final */ let tok2: Token = obj2 as Token;
 			if self.value.getClass() != tok2.value.getClass() {
@@ -630,7 +632,7 @@ impl Token {
 
 	/// Gets the particular value this token represents.
 	/// @return Object value, non-null.
-	fn get_value(&self) -> java::lang::Object {
+	fn get_value(&self) -> Object {
 		return self.value;
 	}
 
@@ -649,9 +651,9 @@ impl Token {
 
 	/// Represents this token as a String.
 	/// @return String representation of the token
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return StringUtils::repeat(&self.value.toString(), self.count);
 	}
 }
 
-static EMPTY_ARRAY: &[crate::org::apache::commons::lang3::time::duration_format_utils::Token] = ;
+static EMPTY_ARRAY: &[Token] = ;

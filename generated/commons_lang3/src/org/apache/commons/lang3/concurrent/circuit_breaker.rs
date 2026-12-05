@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::concurrent::*;
+
 /// An interface describing a <a
 /// href="https://martinfowler.com/bliki/CircuitBreaker.html">Circuit Breaker</a> component.
 /// <p>

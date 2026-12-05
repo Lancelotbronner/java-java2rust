@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::resolution::logic::*;
+use java::lang::*;
 use crate::com::github::javaparser::resolution::type_solver::TypeSolver;
 use crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
 use crate::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
@@ -13,26 +15,26 @@ use java::util::stream::Collectors;
 /// @author Federico Tomassetti
 pub struct InferenceVariableType {
 	id: i32,
-	corresponding_tp: crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration,
-	equivalent_types: java::util::Set = HashSet::new(),
-	type_solver: crate::com::github::javaparser::resolution::type_solver::TypeSolver,
-	super_types: java::util::Set = HashSet::new(),
+	corresponding_tp: ResolvedTypeParameterDeclaration,
+	equivalent_types: Set = HashSet::new(),
+	type_solver: TypeSolver,
+	super_types: Set = HashSet::new(),
 }
 
 impl InferenceVariableType {
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "InferenceVariableType{" + "id=" + self.id + '}';
 	}
 
-	pub fn set_corresponding_tp(&mut self, corresponding_tp: &crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) {
+	pub fn set_corresponding_tp(&mut self, corresponding_tp: &ResolvedTypeParameterDeclaration) {
 		self.correspondingTp = corresponding_tp;
 	}
 
-	pub fn register_equivalent_type(&self, r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) {
+	pub fn register_equivalent_type(&self, r#type: &ResolvedType) {
 		self.equivalentTypes.add(r#type);
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -47,7 +49,7 @@ impl InferenceVariableType {
 		return self.id;
 	}
 
-	pub fn new(id: i32, type_solver: &crate::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType {
+	pub fn new(id: i32, type_solver: &TypeSolver) -> InferenceVariableType {
 		let mut self_ = InferenceVariableType {
 			id: 0,
 			corresponding_tp: null,
@@ -60,15 +62,15 @@ impl InferenceVariableType {
 		self_
 	}
 
-	pub fn describe(&self) -> java::lang::String {
+	pub fn describe(&self) -> String {
 		return "InferenceVariable_" + self.id;
 	}
 
-	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &ResolvedType) -> bool {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	fn concrete_equivalent_types_also_indirectly(&self, considered: &java::util::Set, inference_variable_type: &crate::com::github::javaparser::resolution::logic::inference_variable_type::InferenceVariableType) -> java::util::Set {
+	fn concrete_equivalent_types_also_indirectly(&self, considered: &Set, inference_variable_type: &InferenceVariableType) -> Set {
 		considered.add(inference_variable_type);
 		let result: Set = HashSet::new();
 		result.addAll(&inference_variable_type.equivalentTypes.stream().filter(|t| !t.is_type_variable() && !(java::lang::instance_of::<InferenceVariableType>(t))).collect(&Collectors::toSet()));
@@ -81,7 +83,7 @@ impl InferenceVariableType {
 		return result;
 	}
 
-	pub fn equivalent_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn equivalent_type(&self) -> ResolvedType {
 		let concrete_equivalent: Set = self.concrete_equivalent_types_also_indirectly(HashSet::new(), self);
 		if concrete_equivalent.isEmpty() {
 			if self.corresponding_tp == null {
@@ -105,7 +107,7 @@ impl InferenceVariableType {
 		return Err(IllegalStateException::new("Equivalent types are: " + self.equivalent_types));
 	}
 
-	fn has_inference_variables(&self, r#type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	fn has_inference_variables(&self, r#type: &ResolvedType) -> bool {
 		if java::lang::instance_of::<InferenceVariableType>(r#type) {
 			return true;
 		}
@@ -126,4 +128,4 @@ impl InferenceVariableType {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for InferenceVariableType {}
+impl ResolvedType for InferenceVariableType {}

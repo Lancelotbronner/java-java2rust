@@ -19,6 +19,8 @@
  * GNU Lesser General Public License for more details.
  */
 
+use crate::com::github::javaparser::*;
+use java::lang::*;
 use java::io::BufferedReader;
 use java::io::IOException;
 use java::io::InputStream;
@@ -27,19 +29,19 @@ use java::io::Reader;
 
 /// NOTE : This generated class can be safely deleted if installing in a GWT installation (use StringProvider instead)
 pub struct StreamProvider {
-	m_a_reader: java::io::Reader,
+	m_a_reader: Reader,
 }
 
 impl StreamProvider {
-	pub fn new(stream: &java::io::InputStream, charset_name: &java::lang::String) /* thrown(java.io.IOException) */ -> crate::com::github::javaparser::stream_provider::StreamProvider {
+	pub fn new(stream: &InputStream, charset_name: &String) /* thrown(java.io.IOException) */ -> StreamProvider {
 		StreamProvider::new(BufferedReader::new(InputStreamReader::new(stream, charset_name)))
 	}
 
-	pub fn new(stream: &java::io::InputStream, charset: &java::nio::charset::Charset) -> crate::com::github::javaparser::stream_provider::StreamProvider {
+	pub fn new(stream: &InputStream, charset: &java::nio::charset::Charset) -> StreamProvider {
 		StreamProvider::new(BufferedReader::new(InputStreamReader::new(stream, charset)))
 	}
 
-	pub fn new(reader: &java::io::Reader) -> crate::com::github::javaparser::stream_provider::StreamProvider {
+	pub fn new(reader: &Reader) -> StreamProvider {
 		let mut self_ = StreamProvider {
 			m_a_reader: null,
 		};
@@ -55,7 +57,7 @@ impl StreamProvider {
 	       as in C# 0 represents end of file, and in Java, -1 represents end of file
 	       See : http://msdn.microsoft.com/en-us/library/9kstw824(v=vs.110).aspx
 	       ** Technically, this is not required for java but the overhead is extremely low compared to the code generation benefits.
-		   */ 
+		   */
 		if result == 0 {
 			if n_ofs < a_dest.length && n_len > 0 {
 				result = -1;
@@ -71,8 +73,8 @@ impl StreamProvider {
 	}
 }
 
-impl crate::com::github::javaparser::provider::Provider for StreamProvider {}
+impl Provider for StreamProvider {}
 
 impl java::io::Closeable for StreamProvider {}
 
-impl java::lang::AutoCloseable for StreamProvider {}
+impl AutoCloseable for StreamProvider {}

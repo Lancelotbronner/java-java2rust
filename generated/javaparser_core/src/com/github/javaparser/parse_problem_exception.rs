@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use java::util::Collections::singletonList;
 use crate::com::github::javaparser::utils::line_separator::LineSeparator;
@@ -5,14 +7,14 @@ use java::util::List;
 
 /// Thrown when parsing problems occur during parsing with the static methods on JavaParser.
 pub struct ParseProblemException {
-	base: java::lang::RuntimeException,
-	problems: java::util::List,
+	base: RuntimeException,
+	problems: List,
 }
 
 impl ParseProblemException {
-	pub fn new(problems: &java::util::List) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::parse_problem_exception::ParseProblemException {
+	pub fn new(problems: &List) /* thrown(java.lang.AssertionError) */ -> ParseProblemException {
 		let mut self_ = ParseProblemException {
-			base: RuntimeException::new(&crate::com::github::javaparser::parse_problem_exception::ParseProblemException::create_message(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(problems)?)),
+			base: RuntimeException::new(&ParseProblemException::create_message(&crate::com::github::javaparser::utils::utils::Utils::assert_not_null(problems)?)),
 			problems: null,
 		};
 
@@ -20,11 +22,11 @@ impl ParseProblemException {
 		self_
 	}
 
-	pub fn new(throwable: &java::lang::Throwable) -> crate::com::github::javaparser::parse_problem_exception::ParseProblemException {
+	pub fn new(throwable: &Throwable) -> ParseProblemException {
 		ParseProblemException::new(&java::util::Collections::singletonList(Problem::new(&throwable.getMessage(), null, throwable)))
 	}
 
-	fn create_message(problems: &java::util::List) -> java::lang::String {
+	fn create_message(problems: &List) -> String {
 		let message: StringBuilder = StringBuilder::new();
 		for problem in problems {
 			message.append(&problem.to_string()).append(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
@@ -32,7 +34,7 @@ impl ParseProblemException {
 		return message.toString();
 	}
 
-	pub fn get_problems(&self) -> java::util::List {
+	pub fn get_problems(&self) -> List {
 		return self.problems;
 	}
 }

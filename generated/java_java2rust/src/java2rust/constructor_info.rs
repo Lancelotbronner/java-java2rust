@@ -1,3 +1,5 @@
+use crate::java2rust::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
@@ -11,8 +13,8 @@ use javaparser_core::com::github::javaparser::resolution::types::resolved_type::
 use java::util::stream::Collectors;
 
 /// /// Info for a `ConstructorDeclaration`, stored on the node (see {@link RustData}).
-pub trait ConstructorInfo: crate::java2rust::function_info::FunctionInfo {
-	fn to_string(&self) -> java::lang::String;
+pub trait ConstructorInfo: FunctionInfo {
+	fn to_string(&self) -> String;
 	/// /// Whether this constructor builds a struct the model renders field by field: a class
 	/// /// or a record (its components are the fields). An interface prints no constructor; an
 	/// /// anonymous class ({@link RustItem.anon}) and an enum keep the body as it prints - the
@@ -23,33 +25,33 @@ pub trait ConstructorInfo: crate::java2rust::function_info::FunctionInfo {
 	/// /// delegates to, or this item's struct literal - one entry per field from
 	/// /// {@link FieldInfo.defaultValue}, with the {@link BaseFieldInfo} entry taken from a
 	/// /// `super(…)` call instead of the implicit no-argument one Java supplies.
-	fn binding(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::lang::String;
+	fn binding(&mut self, transpiler: &JavaTranspiler) -> String;
 	/// /// The body with the value spliced in. A body that refers to {@link RECEIVER} binds it
 	/// /// before its statements and yields it at the end; otherwise the value itself is the
 	/// /// body's final expression, after any statements that do not use the instance.
-	fn assemble(&self, block: &java::lang::String, binding: &java::lang::String) -> java::lang::String;
+	fn assemble(&self, block: &String, binding: &String) -> String;
 	/// /// The delegation call that starts this constructor's body, if any - Java allows only
 	/// /// one of the two forms, and only as the first statement.
-	fn delegated(&self) -> javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
+	fn delegated(&self) -> ExplicitConstructorInvocationStmt;
 	/// /// The struct literal of this item. Fields with Java initializers use the struct's field
 	/// /// defaults; the remaining fields get Java's default value. `call` replaces the `base`
 	/// /// entry with the superclass constructor Java would have called with these arguments.
 	/// /// A unit struct (no fields) is its own value.
-	fn literal(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, call: &java::lang::String) -> java::lang::String;
+	fn literal(&self, transpiler: &JavaTranspiler, call: &String) -> String;
 	/// /// Whether this class composes its superclass at all - only then does a `super(…)`
 	/// /// call have a field to land in.
 	fn composes_base(&self) -> bool;
 }
 
 pub struct ConstructorInfo {
-	base: crate::java2rust::function_info::FunctionInfo,
-	java: javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration,
-	resolved: javaparser_core::com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration,
-	consumed: javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt,
+	base: FunctionInfo,
+	java: ConstructorDeclaration,
+	resolved: ResolvedConstructorDeclaration,
+	consumed: ExplicitConstructorInvocationStmt,
 }
 
-impl crate::java2rust::function_info::FunctionInfo for ConstructorInfo {
-	fn analyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+impl FunctionInfo for ConstructorInfo {
+	fn analyze(&self, transpiler: &JavaTranspiler) {
 		self.prepare(transpiler);
 		self.base.calls.analyze(transpiler);
 		// Assign all thrown errors
@@ -59,22 +61,22 @@ impl crate::java2rust::function_info::FunctionInfo for ConstructorInfo {
 		self.thrown(transpiler);
 		self.render(transpiler);
 	}
-	fn prepare(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
-		self.base.typarams.analyze(self.resolved, transpiler);
+	fn prepare(&mut self, transpiler: &JavaTranspiler) {
+		self.base.typarams.analyze(self.resolved, transpiler, if self.base.item == null { null } else { self.base.item.module });
 		self.base.params.analyze(transpiler);
 	}
-	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+	fn thrown(&self, transpiler: &JavaTranspiler) {
 		for ty in self.java.get_thrown_exceptions() {
 			self.base.thrown.add(&ty.resolve());
 		}
 	}
-	fn thrown(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+	fn thrown(&self, transpiler: &JavaTranspiler) {
 		for ty in self.java.get_thrown_exceptions() {
 			self.base.thrown.add(&ty.resolve());
 		}
 	}
-	fn render(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
-		let success_type: String = transpiler.typeMapper.describe(&self.resolved.declaring_type());
+	fn render(&mut self, transpiler: &JavaTranspiler) {
+		let success_type: String = transpiler.typeMapper.describe(&self.resolved.declaring_type(), if self.base.item == null { null } else { self.base.item.module });
 		self.base.return_type = " -> %s ".formatted(success_type);
 		// The literal comes first: describing the delegation call it may fold in needs this
 		// constructor as the visitor's member, which is how {@link consumed} gets recorded
@@ -94,13 +96,13 @@ impl crate::java2rust::function_info::FunctionInfo for ConstructorInfo {
 	/// /// through `self`). Constructors are never static; methods and initializer blocks ask
 	/// /// their declaration.
 	fn is_static(&self) -> bool { false }
-	fn item(&self) -> crate::java2rust::rust_item::RustItem { self.base.item }
-	fn params(&self) -> crate::java2rust::rust_params::RustParams { self.base.params }
-	fn calls(&self) -> crate::java2rust::rust_calls::RustCalls { self.base.calls }
+	fn item(&self) -> RustItem { self.base.item }
+	fn params(&self) -> RustParams { self.base.params }
+	fn calls(&self) -> RustCalls { self.base.calls }
 }
 
-impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
-	fn to_string(&self) -> java::lang::String { self.base.visibility + "fn " + self.base.name + self.base.typarams + self.base.params + self.base.return_type + self.base.body }
+impl ConstructorInfo for ConstructorInfo {
+	fn to_string(&self) -> String { self.base.visibility + "fn " + self.base.name + self.base.typarams + self.base.params + self.base.return_type + self.base.body }
 	/// /// Whether this constructor builds a struct the model renders field by field: a class
 	/// /// or a record (its components are the fields). An interface prints no constructor; an
 	/// /// anonymous class ({@link RustItem.anon}) and an enum keep the body as it prints - the
@@ -119,7 +121,7 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 	/// /// delegates to, or this item's struct literal - one entry per field from
 	/// /// {@link FieldInfo.defaultValue}, with the {@link BaseFieldInfo} entry taken from a
 	/// /// `super(…)` call instead of the implicit no-argument one Java supplies.
-	fn binding(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::lang::String {
+	fn binding(&mut self, transpiler: &JavaTranspiler) -> String {
 		/* final */ let inv: ExplicitConstructorInvocationStmt = self.delegated();
 		if inv == null {
 			return self.literal(transpiler, null);
@@ -142,7 +144,7 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 	/// /// The body with the value spliced in. A body that refers to {@link RECEIVER} binds it
 	/// /// before its statements and yields it at the end; otherwise the value itself is the
 	/// /// body's final expression, after any statements that do not use the instance.
-	fn assemble(&self, block: &java::lang::String, binding: &java::lang::String) -> java::lang::String {
+	fn assemble(&self, block: &String, binding: &String) -> String {
 		/* final */ let open: i32 = block.indexOf("{");
 		/* final */ let close: i32 = block.lastIndexOf("}");
 		if open < 0 || close <= open {
@@ -160,7 +162,7 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 	}
 	/// /// The delegation call that starts this constructor's body, if any - Java allows only
 	/// /// one of the two forms, and only as the first statement.
-	fn delegated(&self) -> javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt {
+	fn delegated(&self) -> ExplicitConstructorInvocationStmt {
 		/* final */ let block: BlockStmt = self.java.get_body();
 		if block == null || block.get_statements().is_empty() {
 			unimplemented!();
@@ -172,7 +174,7 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 	/// /// defaults; the remaining fields get Java's default value. `call` replaces the `base`
 	/// /// entry with the superclass constructor Java would have called with these arguments.
 	/// /// A unit struct (no fields) is its own value.
-	fn literal(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, call: &java::lang::String) -> java::lang::String {
+	fn literal(&self, transpiler: &JavaTranspiler, call: &String) -> String {
 		if self.base.item.fields.isEmpty() {
 			return self.base.item.name;
 		}
@@ -198,9 +200,9 @@ impl crate::java2rust::constructor_info::ConstructorInfo for ConstructorInfo {
 }
 
 impl ConstructorInfo {
-	pub const RECEIVER: java::lang::String = "self_";
+	pub const RECEIVER: String = "self_";
 
-	pub fn new(item: &crate::java2rust::rust_item::RustItem, java: &javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration) -> crate::java2rust::constructor_info::ConstructorInfo {
+	pub fn new(item: &RustItem, java: &ConstructorDeclaration, resolved: &ResolvedConstructorDeclaration) -> ConstructorInfo {
 		let mut self_ = ConstructorInfo {
 			base: FunctionInfo::new(item, &(if resolved == null { java.resolve() } else { resolved }).get_qualified_signature(), "new", &RustVisibility::r#pub(&java.is_public()), RustParams::new(null, &java.get_parameters())),
 			java: null,

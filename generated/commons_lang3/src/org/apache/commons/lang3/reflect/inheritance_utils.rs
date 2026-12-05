@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::reflect::*;
+use java::lang::*;
 use crate::org::apache::commons::lang3::boolean_utils::BooleanUtils;
 
 /// Utility methods focusing on inheritance.
@@ -11,7 +13,7 @@ impl InheritanceUtils {
 	/// @return the number of generations between the child and parent; 0 if the same class;
 	/// -1 if the classes are not related as child and parent (includes where either class is null)
 	/// @since 3.2
-	pub fn distance(child: &java::lang::Class, parent: &java::lang::Class) -> i32 {
+	pub fn distance(child: &Class, parent: &Class) -> i32 {
 		if child == null || parent == null {
 			return -1;
 		}
@@ -23,11 +25,11 @@ impl InheritanceUtils {
 		if d == 1 {
 			return d;
 		}
-		d += crate::org::apache::commons::lang3::reflect::inheritance_utils::InheritanceUtils::distance(c_parent, parent);
+		d += InheritanceUtils::distance(c_parent, parent);
 		return if d > 0 { d + 1 } else { -1 };
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::reflect::inheritance_utils::InheritanceUtils {
+	pub fn new() -> InheritanceUtils {
 	// empty
 		InheritanceUtils
 	}

@@ -1,8 +1,10 @@
+use crate::com::github::javaparser::symbolsolver::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demandParentNode;
 use javaparser_core::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 use javaparser_core::com::github::javaparser::ast::node::Node;
-use javaparser_core::com::github::javaparser::ast::body;
-use javaparser_core::com::github::javaparser::ast::expr;
+use javaparser_core::com::github::javaparser::ast::body::*;
+use javaparser_core::com::github::javaparser::ast::expr::*;
 use javaparser_core::com::github::javaparser::ast::stmt::catch_clause::CatchClause;
 use javaparser_core::com::github::javaparser::ast::stmt::explicit_constructor_invocation_stmt::ExplicitConstructorInvocationStmt;
 use javaparser_core::com::github::javaparser::ast::r#type::r#type::Type;
@@ -11,14 +13,14 @@ use javaparser_core::com::github::javaparser::quality::not_null::NotNull;
 use javaparser_core::com::github::javaparser::resolution::symbol_resolver::SymbolResolver;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
-use javaparser_core::com::github::javaparser::resolution::declarations;
+use javaparser_core::com::github::javaparser::resolution::declarations::*;
 use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
 use javaparser_core::com::github::javaparser::resolution::model::value::Value;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade;
 use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_factory::JavaParserFactory;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::*;
 use java::util::Optional;
 
 /// This implementation of the SymbolResolver wraps the functionality of the library to make them easily usable
@@ -30,11 +32,11 @@ use java::util::Optional;
 /// injection for you.
 /// @author Federico Tomassetti
 pub struct JavaSymbolSolver {
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	type_solver: TypeSolver,
 }
 
 impl JavaSymbolSolver {
-	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::java_symbol_solver::JavaSymbolSolver {
+	pub fn new(type_solver: &TypeSolver) -> JavaSymbolSolver {
 		let mut self_ = JavaSymbolSolver {
 			type_solver: null,
 		};
@@ -45,11 +47,11 @@ impl JavaSymbolSolver {
 
 	/// Register this SymbolResolver into a CompilationUnit, so that symbol resolution becomes available to
 	/// all nodes part of the CompilationUnit.
-	pub fn inject(&self, destination: &javaparser_core::com::github::javaparser::ast::compilation_unit::CompilationUnit) {
+	pub fn inject(&self, destination: &CompilationUnit) {
 		destination.set_data(javaparser_core::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY, self);
 	}
 
-	pub fn resolve_declaration<T>(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, result_class: &java::lang::Class) -> T {
+	pub fn resolve_declaration<T>(&self, node: &Node, result_class: &Class) -> T {
 		if java::lang::instance_of::<MethodDeclaration>(node) {
 			return result_class.cast(JavaParserMethodDeclaration::new(node as MethodDeclaration, self.type_solver));
 		}
@@ -255,7 +257,7 @@ impl JavaSymbolSolver {
 	/*
 	     * Resolves constructor or method parameter
 	     */
-	fn resolve_parameter_declaration(&self, resolved_method_like_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration, parameter: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter) -> java::util::Optional {
+	fn resolve_parameter_declaration(&self, resolved_method_like_declaration: &ResolvedMethodLikeDeclaration, parameter: &Parameter) -> Optional {
 		for i in 0..resolved_method_like_declaration.get_number_of_params() {
 			if resolved_method_like_declaration.get_param(i).get_name().equals(&parameter.get_name_as_string()) {
 				return Optional::of(&resolved_method_like_declaration.get_param(i));
@@ -267,7 +269,7 @@ impl JavaSymbolSolver {
 	/*
 	     * Resolves record parameter
 	     */
-	fn resolve_parameter_declaration(&self, resolved_reference_type_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, parameter: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter) -> java::util::Optional {
+	fn resolve_parameter_declaration(&self, resolved_reference_type_declaration: &ResolvedReferenceTypeDeclaration, parameter: &Parameter) -> Optional {
 		let rfd: ResolvedFieldDeclaration = resolved_reference_type_declaration.get_field(&parameter.get_name_as_string())?;
 		if rfd == null {
 			return Optional::empty();
@@ -281,7 +283,7 @@ impl JavaSymbolSolver {
 	/*
 	     * Resolves lambda expression parameters and catch clause parameters
 	     */
-	fn resolve_parameter_declaration(&self, parameter: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter) -> java::util::Optional {
+	fn resolve_parameter_declaration(&self, parameter: &Parameter) -> Optional {
 		let resolved_parameter_declaration: ResolvedParameterDeclaration = || {
 			let parent_node: Node = parameter.get_parent_node().get();
 			if parameter.get_type().is_unknown_type() && java::lang::instance_of::<LambdaExpr>(parent_node) {
@@ -293,7 +295,7 @@ impl JavaSymbolSolver {
 		return Optional::of(resolved_parameter_declaration);
 	}
 
-	pub fn to_resolved_type<T>(&self, javaparser_type: &javaparser_core::com::github::javaparser::ast::r#type::r#type::Type, result_class: &java::lang::Class) -> T {
+	pub fn to_resolved_type<T>(&self, javaparser_type: &Type, result_class: &Class) -> T {
 		let resolved_type: ResolvedType = JavaParserFacade::get(self.type_solver).convert_to_usage(javaparser_type)?;
 		if result_class.isInstance(resolved_type) {
 			return result_class.cast(resolved_type);
@@ -301,11 +303,11 @@ impl JavaSymbolSolver {
 		return Err(UnsupportedOperationException::new("Unable to get the resolved type of class " + result_class.getSimpleName() + " from " + javaparser_type));
 	}
 
-	pub fn calculate_type(&self, expression: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn calculate_type(&self, expression: &Expression) -> ResolvedType {
 		return JavaParserFacade::get(self.type_solver).get_type(expression)?;
 	}
 
-	pub fn to_type_declaration(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	pub fn to_type_declaration(&self, node: &Node) -> ResolvedReferenceTypeDeclaration {
 		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(node) {
 			if (node as ClassOrInterfaceDeclaration).is_interface() {
 				return JavaParserInterfaceDeclaration::new(node as ClassOrInterfaceDeclaration, self.type_solver);
@@ -331,7 +333,7 @@ impl JavaSymbolSolver {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver for JavaSymbolSolver {}
+impl SymbolResolver for JavaSymbolSolver {}
 
 /*
      * add possibility to resolve array.length #1695
@@ -339,15 +341,15 @@ impl crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver
 struct ArrayLengthValueDeclaration;
 
 impl ArrayLengthValueDeclaration {
-	fn new() -> crate::com::github::javaparser::symbolsolver::java_symbol_solver::ArrayLengthValueDeclaration {
+	fn new() -> ArrayLengthValueDeclaration {
 		ArrayLengthValueDeclaration
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return "length";
 	}
 
-	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type(&self) -> ResolvedType {
 		return javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType::Int;
 	}
 
@@ -356,10 +358,10 @@ impl ArrayLengthValueDeclaration {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for ArrayLengthValueDeclaration {}
+impl ResolvedValueDeclaration for ArrayLengthValueDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ArrayLengthValueDeclaration {}
+impl ResolvedDeclaration for ArrayLengthValueDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ArrayLengthValueDeclaration {}
+impl AssociableToAST for ArrayLengthValueDeclaration {}
 
-static INSTANCE: crate::com::github::javaparser::symbolsolver::java_symbol_solver::ArrayLengthValueDeclaration = ArrayLengthValueDeclaration::new();
+static INSTANCE: ArrayLengthValueDeclaration = ArrayLengthValueDeclaration::new();

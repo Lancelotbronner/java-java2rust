@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::body::parameter::Parameter;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
@@ -12,12 +14,12 @@ use java::util::Optional;
 
 /// @author Federico Tomassetti
 pub struct JavaParserParameterDeclaration {
-	wrapped_node: javaparser_core::com::github::javaparser::ast::body::parameter::Parameter,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	wrapped_node: Parameter,
+	type_solver: TypeSolver,
 }
 
 impl JavaParserParameterDeclaration {
-	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_parameter_declaration::JavaParserParameterDeclaration {
+	pub fn new(wrapped_node: &Parameter, type_solver: &TypeSolver) -> JavaParserParameterDeclaration {
 		let mut self_ = JavaParserParameterDeclaration {
 			wrapped_node: null,
 			type_solver: null,
@@ -28,7 +30,7 @@ impl JavaParserParameterDeclaration {
 		self_
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.wrapped_node.get_name().get_id();
 	}
 
@@ -36,7 +38,7 @@ impl JavaParserParameterDeclaration {
 		return self.wrapped_node.is_var_args();
 	}
 
-	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type(&self) -> ResolvedType {
 		if self.wrapped_node.get_type().is_unknown_type() && java::lang::instance_of::<LambdaExprContext>(JavaParserFactory::get_context(self.wrapped_node, self.type_solver)?) {
 			let value: Optional = JavaParserFactory::get_context(self.wrapped_node, self.type_solver)?.solve_symbol_as_value(&self.wrapped_node.get_name_as_string());
 			if value.isPresent() {
@@ -52,19 +54,19 @@ impl JavaParserParameterDeclaration {
 
 	/// Returns the JavaParser node associated with this JavaParserParameterDeclaration.
 	/// @return A visitable JavaParser node wrapped by this object.
-	pub fn get_wrapped_node(&self) -> javaparser_core::com::github::javaparser::ast::body::parameter::Parameter {
+	pub fn get_wrapped_node(&self) -> Parameter {
 		return self.wrapped_node;
 	}
 
-	pub fn to_ast(&self) -> java::util::Optional {
+	pub fn to_ast(&self) -> Optional {
 		return Optional::of(self.wrapped_node);
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration for JavaParserParameterDeclaration {}
+impl ResolvedParameterDeclaration for JavaParserParameterDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for JavaParserParameterDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for JavaParserParameterDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavaParserParameterDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavaParserParameterDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavaParserParameterDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavaParserParameterDeclaration {}

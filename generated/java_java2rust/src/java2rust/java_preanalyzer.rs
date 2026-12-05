@@ -1,12 +1,14 @@
+use crate::java2rust::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::position::Position;
 use javaparser_core::com::github::javaparser::range::Range;
 use javaparser_core::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 use javaparser_core::com::github::javaparser::ast::import_declaration::ImportDeclaration;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::package_declaration::PackageDeclaration;
-use javaparser_core::com::github::javaparser::ast::body;
+use javaparser_core::com::github::javaparser::ast::body::*;
 use javaparser_core::com::github::javaparser::ast::comments::comment::Comment;
-use javaparser_core::com::github::javaparser::ast::expr;
+use javaparser_core::com::github::javaparser::ast::expr::*;
 use javaparser_core::com::github::javaparser::ast::stmt::throw_stmt::ThrowStmt;
 use javaparser_core::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter;
 use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
@@ -15,50 +17,50 @@ use javaparser_core::com::github::javaparser::resolution::declarations::resolved
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 // use org::jspecify::annotations::NonNull;  // no such package in this run
 // use org::jspecify::annotations::Nullable;  // no such package in this run
-use java::util;
+use java::util::*;
 
-pub trait JavaPreanalyzer: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter {
+pub trait JavaPreanalyzer: VoidVisitorAdapter {
 	/// /// The JavaParser AST drops the `;` that separates an enum's constants
 	/// /// from its members; recover it from the source text (a `;` before the
 	/// /// next `}` after the last constant).
 	//TODO: This is probably not useful?
-	fn enum_semicolon(&self, n: &javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration) -> bool;
+	fn enum_semicolon(&self, n: &EnumDeclaration) -> bool;
 	/// /// The method a call or a `this`-based write belongs to: the innermost
 	/// /// method frame, looking through lambda frames — a closure captures the
 	/// /// enclosing `this`, so writing through it mutates that instance.
-	fn owner(&self) -> crate::java2rust::function_info::FunctionInfo;
+	fn owner(&self) -> FunctionInfo;
 	/// /// D-MUT: whether a method call's receiver is this instance: an implied `this`,
 	/// /// an explicit `this`, or a field owned by the enclosing class — a Rust field is
 	/// /// stored by value, so mutating through it mutates `self`. A bare name that
 	/// /// resolves to a local or a parameter is not `self`.
-	fn on_self(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> bool;
+	fn on_self(&self, n: &MethodCallExpr) -> bool;
 	/// /// Whether a bare name resolves to a field of the enclosing class.
-	fn instance_field(&self, n: &javaparser_core::com::github::javaparser::ast::expr::name_expr::NameExpr) -> bool;
+	fn instance_field(&self, n: &NameExpr) -> bool;
 	/// /// Whether a resolved field is reachable through `self`: declared by the
 	/// /// enclosing class or held by one of its composed superclasses (a `base` hop
 	/// /// per step up the chain) — writing through either mutates the instance.
-	fn reachable_field(&self, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) -> bool;
-	fn get_parent_orphans(&self, item: &crate::java2rust::rust_item::RustItem) -> java::util::List;
+	fn reachable_field(&self, resolved: &ResolvedValueDeclaration) -> bool;
+	fn get_parent_orphans(&self, item: &RustItem) -> List;
 	/// /// Marks the enclosing instance mutated (`&self` → `&mut self`).
 	fn mutate_instance(&self);
-	fn anon_name(&mut self) -> java::lang::String;
+	fn anon_name(&mut self) -> String;
 }
 
 pub struct JavaPreanalyzer {
-	base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter,
-	transpiler: crate::java2rust::java_transpiler::JavaTranspiler,
-	modules: java::util::Stack = Stack::new(),
-	items: java::util::Stack = Stack::new(),
-	fields: java::util::Stack = Stack::new(),
-	functions: java::util::Stack = Stack::new(),
-	orphan_cursors: java::util::Map = HashMap::new(),
-	source: java::lang::String,
+	base: VoidVisitorAdapter,
+	transpiler: JavaTranspiler,
+	modules: Stack = Stack::new(),
+	items: Stack = Stack::new(),
+	fields: Stack = Stack::new(),
+	functions: Stack = Stack::new(),
+	orphan_cursors: Map = HashMap::new(),
+	source: String,
 	is_mutable_scope: bool,
 	anon_count: i32,
 }
 
-impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter for JavaPreanalyzer {
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+impl VoidVisitorAdapter for JavaPreanalyzer {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -73,7 +75,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -88,7 +90,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -103,7 +105,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -118,7 +120,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -133,7 +135,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -148,7 +150,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -163,7 +165,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -178,7 +180,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -193,7 +195,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -208,7 +210,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -223,7 +225,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -238,7 +240,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -253,7 +255,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -268,7 +270,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -283,7 +285,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -298,7 +300,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -313,7 +315,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -328,7 +330,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -343,7 +345,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -358,7 +360,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -373,7 +375,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -388,7 +390,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -403,7 +405,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -418,7 +420,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -433,7 +435,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -448,7 +450,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -463,7 +465,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -478,7 +480,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -493,7 +495,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -508,7 +510,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -523,7 +525,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -538,7 +540,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -553,7 +555,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -568,7 +570,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -583,7 +585,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -598,7 +600,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -613,7 +615,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -628,7 +630,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -643,7 +645,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -658,7 +660,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -673,7 +675,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -688,7 +690,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -703,7 +705,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -718,7 +720,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -733,7 +735,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -748,7 +750,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -763,7 +765,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -778,7 +780,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -793,7 +795,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -808,7 +810,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -823,7 +825,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -838,7 +840,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -853,7 +855,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -868,7 +870,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -883,7 +885,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -898,7 +900,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -913,7 +915,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -928,7 +930,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -943,7 +945,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -958,7 +960,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -973,7 +975,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -988,7 +990,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1003,7 +1005,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1018,7 +1020,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1033,7 +1035,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1048,7 +1050,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1063,7 +1065,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1078,7 +1080,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1093,7 +1095,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1108,7 +1110,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1123,7 +1125,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1138,7 +1140,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1153,7 +1155,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1168,7 +1170,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1183,7 +1185,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1198,7 +1200,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1213,7 +1215,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1228,7 +1230,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1243,7 +1245,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1258,7 +1260,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1273,7 +1275,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1288,7 +1290,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1303,7 +1305,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1318,7 +1320,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1333,7 +1335,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1348,7 +1350,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1363,7 +1365,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1378,7 +1380,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1393,7 +1395,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1408,7 +1410,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1423,7 +1425,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1438,7 +1440,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1453,7 +1455,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1468,7 +1470,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1483,7 +1485,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1498,7 +1500,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1513,7 +1515,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1528,7 +1530,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1543,7 +1545,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1558,7 +1560,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1573,7 +1575,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1588,7 +1590,7 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 		self.base.visit(n, arg);
 		self.items.pop();
 	}
-	fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::body::annotation_declaration::AnnotationDeclaration, arg: &java::lang::Object) {
+	fn visit(&self, n: &AnnotationDeclaration, arg: &Object) {
 		let item: RustItem = self.modules.peek().annotation(&n.get_name_as_string(), n, &n.resolve(), &RustVisibility::r#pub(&n.is_public()));
 		// Without a registered id every use of the type prints the unknown-type marker
 		// ({@link TypeMapper.describeViaId}), and the declaration itself printed nothing at all.
@@ -1605,21 +1607,21 @@ impl crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVis
 	}
 }
 
-impl crate::java2rust::java_preanalyzer::JavaPreanalyzer for JavaPreanalyzer {
+impl JavaPreanalyzer for JavaPreanalyzer {
 	/// /// The JavaParser AST drops the `;` that separates an enum's constants
 	/// /// from its members; recover it from the source text (a `;` before the
 	/// /// next `}` after the last constant).
 	//TODO: This is probably not useful?
-	fn enum_semicolon(&self, n: &javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration) -> bool {
+	fn enum_semicolon(&self, n: &EnumDeclaration) -> bool {
 		if self.source == null || n.get_entries().is_empty() || !n.get_range().isPresent() {
 			return false;
 		}
 		let range: Range = n.get_range().get();
-		let to: i32 = Math::min(&crate::java2rust::java_preanalyzer::JavaPreanalyzer::offset(self.source, range.end), &self.source.length());
+		let to: i32 = Math::min(&JavaPreanalyzer::offset(self.source, range.end), &self.source.length());
 		let mut from: i32 = 0;
 		let entry: Range = n.get_entries().get_last().get().get_range().orElse(null);
 		if entry != null {
-			from = Math::min(&crate::java2rust::java_preanalyzer::JavaPreanalyzer::offset(self.source, entry.end), to);
+			from = Math::min(&JavaPreanalyzer::offset(self.source, entry.end), to);
 		}
 		for i in from..to {
 			let c: char = self.source.charAt(i);
@@ -1635,7 +1637,7 @@ impl crate::java2rust::java_preanalyzer::JavaPreanalyzer for JavaPreanalyzer {
 	/// /// The method a call or a `this`-based write belongs to: the innermost
 	/// /// method frame, looking through lambda frames — a closure captures the
 	/// /// enclosing `this`, so writing through it mutates that instance.
-	fn owner(&self) -> crate::java2rust::function_info::FunctionInfo {
+	fn owner(&self) -> FunctionInfo {
 		let frames: ListIterator = self.functions.listIterator(&self.functions.size());
 		while frames.hasPrevious() {
 			let info: FunctionInfo = frames.previous();
@@ -1649,7 +1651,7 @@ impl crate::java2rust::java_preanalyzer::JavaPreanalyzer for JavaPreanalyzer {
 	/// /// an explicit `this`, or a field owned by the enclosing class — a Rust field is
 	/// /// stored by value, so mutating through it mutates `self`. A bare name that
 	/// /// resolves to a local or a parameter is not `self`.
-	fn on_self(&self, n: &javaparser_core::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr) -> bool {
+	fn on_self(&self, n: &MethodCallExpr) -> bool {
 		let mut scope: Expression = n.get_scope().orElse(null);
 		if scope == null {
 			// an implied `this`
@@ -1674,7 +1676,7 @@ impl crate::java2rust::java_preanalyzer::JavaPreanalyzer for JavaPreanalyzer {
 		return false;
 	}
 	/// /// Whether a bare name resolves to a field of the enclosing class.
-	fn instance_field(&self, n: &javaparser_core::com::github::javaparser::ast::expr::name_expr::NameExpr) -> bool {
+	fn instance_field(&self, n: &NameExpr) -> bool {
 		let r0 = 'try0: {
 			return self.reachable_field(&n.resolve());
 			break 'try0 Ok(());
@@ -1694,7 +1696,7 @@ impl crate::java2rust::java_preanalyzer::JavaPreanalyzer for JavaPreanalyzer {
 	/// /// Whether a resolved field is reachable through `self`: declared by the
 	/// /// enclosing class or held by one of its composed superclasses (a `base` hop
 	/// /// per step up the chain) — writing through either mutates the instance.
-	fn reachable_field(&self, resolved: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration) -> bool {
+	fn reachable_field(&self, resolved: &ResolvedValueDeclaration) -> bool {
 		let r0 = 'try0: {
 			if !resolved.is_field() {
 				return false;
@@ -1737,7 +1739,7 @@ impl crate::java2rust::java_preanalyzer::JavaPreanalyzer for JavaPreanalyzer {
 			}
 		}
 	}
-	fn get_parent_orphans(&self, item: &crate::java2rust::rust_item::RustItem) -> java::util::List {
+	fn get_parent_orphans(&self, item: &RustItem) -> List {
 		// orphans (parity with the old per-class rendering).
 		if java::lang::instance_of::<ClassOrInterfaceDeclaration>(item.java) {
 			return d.get_orphan_comments();
@@ -1755,16 +1757,16 @@ impl crate::java2rust::java_preanalyzer::JavaPreanalyzer for JavaPreanalyzer {
 		}
 		info.params().mutate_self();
 	}
-	fn anon_name(&mut self) -> java::lang::String {
+	fn anon_name(&mut self) -> String {
 		self.anon_count += 1;
 		return if self.anon_count == 1 { "Anon" } else { "Anon_%d".formatted(self.anon_count) };
 	}
 }
 
 impl JavaPreanalyzer {
-	pub fn new(transpiler: &crate::java2rust::java_transpiler::JavaTranspiler, module: &crate::java2rust::rust_package::RustPackage, source: &java::lang::String) -> crate::java2rust::java_preanalyzer::JavaPreanalyzer {
+	pub fn new(transpiler: &JavaTranspiler, module: &RustPackage, source: &String) -> JavaPreanalyzer {
 		let mut self_ = JavaPreanalyzer {
-			base: crate::com::github::javaparser::ast::visitor::void_visitor_adapter::VoidVisitorAdapter::new(),
+			base: VoidVisitorAdapter::new(),
 			transpiler: null,
 			source: null,
 			is_mutable_scope: false,
@@ -1778,7 +1780,7 @@ impl JavaPreanalyzer {
 		self_
 	}
 
-	fn offset(source: &java::lang::String, p: &javaparser_core::com::github::javaparser::position::Position) -> i32 {
+	fn offset(source: &String, p: &Position) -> i32 {
 		let mut off: i32 = 0;
 		let mut line: i32 = 1;
 		{
@@ -1795,4 +1797,4 @@ impl JavaPreanalyzer {
 	}
 }
 
-impl crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor for JavaPreanalyzer {}
+impl javaparser_core::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor for JavaPreanalyzer {}

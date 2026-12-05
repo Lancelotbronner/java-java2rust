@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::util::Comparator;
 
 /// Specializes {@link Range} for {@link Number}s.
@@ -6,18 +8,18 @@ use java::util::Comparator;
 /// </p>
 /// @param <N> The Number class.
 /// @since 3.13.0
-pub struct NumberRange<N: java::lang::Number> {
-	base: crate::org::apache::commons::lang3::range::Range,
+pub struct NumberRange<N: Number> {
+	base: Range,
 }
 
-impl<N: java::lang::Number> NumberRange {
+impl<N: Number> NumberRange {
 	const serialVersionUID: i64 = 1;
 
-	pub fn new(number1: N, number2: N, comp: &java::util::Comparator) -> crate::org::apache::commons::lang3::number_range::NumberRange {
+	pub fn new(number1: N, number2: N, comp: &Comparator) -> NumberRange {
 		NumberRange {
 			base: Range::new(number1, number2, comp),
 		}
 	}
 }
 
-impl<N: java::lang::Number> java::io::Serializable for NumberRange<N> {}
+impl<N: Number> java::io::Serializable for NumberRange<N> {}

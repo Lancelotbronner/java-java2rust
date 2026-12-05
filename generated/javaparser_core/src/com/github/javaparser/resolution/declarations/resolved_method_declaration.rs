@@ -1,11 +1,13 @@
+use crate::com::github::javaparser::resolution::declarations::*;
+use java::lang::*;
 use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
 /// A declaration of a method (either in an interface, a class, an enum or an annotation).
 /// @author Federico Tomassetti
-pub trait ResolvedMethodDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration {
+pub trait ResolvedMethodDeclaration: ResolvedMethodLikeDeclaration {
 	/// The type of the value returned by the current method. This method can also be invoked
 	/// for methods returning void.
-	fn get_return_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+	fn get_return_type(&self) -> ResolvedType;
 
 	/// Is the method abstract? All interface methods not marked as default are abstract.
 	fn is_abstract(&self) -> bool;
@@ -24,7 +26,7 @@ pub trait ResolvedMethodDeclaration: crate::com::github::javaparser::resolution:
 	     * is {@code (IDLjava/lang/Thread;)Ljava/lang/Object;}
 	     * Note that the internal forms of the binary names of Thread and Object are used.
 	     */
-	fn to_descriptor(&self) -> java::lang::String;
+	fn to_descriptor(&self) -> String;
 
 	/*
 	     * A method declaration d1 with return type R1 is return-type-substitutable
@@ -37,7 +39,7 @@ pub trait ResolvedMethodDeclaration: crate::com::github::javaparser::resolution:
 	     * d1 does not have the same signature as d2 (§8.4.2), and R1 = |R2|.
 	     * TODO: Probably this method needs to refer to a method "isTypeSubstituable" implemented in ResolvedType
 	     */
-	fn is_return_type_substituable(&self, other_resolved_type: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	fn is_return_type_substituable(&self, other_resolved_type: &ResolvedType) -> bool {
 		let return_type: ResolvedType = self.get_return_type();
 		if return_type.is_void() {
 			return other_resolved_type.is_void();

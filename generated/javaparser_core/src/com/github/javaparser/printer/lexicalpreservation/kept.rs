@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
+use java::lang::*;
 use crate::com::github::javaparser::token_types::TokenTypes;
 use crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement;
@@ -6,11 +8,11 @@ use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_token::Csm
 use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_unindent::CsmUnindent;
 
 pub struct Kept {
-	element: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
+	element: CsmElement,
 }
 
 impl Kept {
-	fn new(element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::kept::Kept {
+	fn new(element: &CsmElement) -> Kept {
 		let mut self_ = Kept {
 			element: null,
 		};
@@ -19,11 +21,11 @@ impl Kept {
 		self_
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "Kept{" + self.element + '}';
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -38,7 +40,7 @@ impl Kept {
 		return self.element.hashCode();
 	}
 
-	pub fn get_element(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	pub fn get_element(&self) -> CsmElement {
 		return self.element;
 	}
 
@@ -107,4 +109,4 @@ impl Kept {
 	}
 }
 
-impl crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement for Kept {}
+impl DifferenceElement for Kept {}

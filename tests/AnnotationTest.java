@@ -31,20 +31,20 @@ public class AnnotationTest {
 	public void testTestAnnotation() {
 		String java = "class A { @Test void testMethod() { int i; } }";
 		String expected = """
-			struct A;
-			
-			impl A {
-				#[test]
-				fn test_method() {
-					let i: i32;
-				}
+		struct A;
+
+		impl A {
+			#[test]
+			fn test_method() {
+				let i: i32;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
 	// An annotation type declaration is a type like any other nested one: it becomes an item,
-	// so its uses print the registered path (`crate::Command`) instead of the unknown-type marker,
+	// so its uses print the resolved simple name (`Command`) instead of the unknown-type marker,
 	// and the declaration prints as a trait. Its members are javaparser's own
 	// AnnotationMemberDeclaration — never a MethodDeclaration — so they need their own info to
 	// give the trait its required methods.
@@ -62,18 +62,20 @@ public class AnnotationTest {
 			}
 			""";
 		String expected = """
-			struct A {
-				cmd: crate::Command,
-			}
-			
-			impl A {
-				fn m(&self, c: &crate::Command) {}
-			}
-			
-			trait Command {
-				fn value(&self) -> java::lang::String;
-			}
-			""";
+		use java::lang::*;
+
+		struct A {
+			cmd: Command,
+		}
+
+		impl A {
+			fn m(&self, c: &Command) {}
+		}
+
+		trait Command {
+			fn value(&self) -> String;
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -90,12 +92,14 @@ public class AnnotationTest {
 			}
 			""";
 		String expected = """
-			trait Top {
-				fn name(&self) -> java::lang::String;
-			
-				fn counts(&self) -> &[i32];
-			}
-			""";
+		use java::lang::*;
+
+		trait Top {
+			fn name(&self) -> String;
+
+			fn counts(&self) -> &[i32];
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

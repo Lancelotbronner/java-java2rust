@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::*;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::expr::expression::Expression;
 use javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
@@ -11,14 +12,14 @@ use java::util::Collections;
 use java::util::LinkedList;
 use java::util::List;
 
-pub trait IfStatementContext: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::statement_context::StatementContext {
+pub trait IfStatementContext: StatementContext {
 	/// The following rules apply to a statement if (e) S:
 	/// - A pattern variable introduced by e when true is definitely matched at S.
 	/// The following rules apply to a statement if (e) S else T:
 	/// - A pattern variable introduced by e when true is definitely matched at S.
 	/// - A pattern variable introduced by e when false is definitely matched at T.
 	/// https://docs.oracle.com/javase/specs/jls/se22/html/jls-6.html#jls-6.3.2.2
-	fn type_pattern_exprs_exposed_to_child(&self, child: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::util::List;
+	fn type_pattern_exprs_exposed_to_child(&self, child: &Node) -> List;
 	/// <pre>{@code
 	/// if() {
 	/// // Does not match here (doesn't need to, as stuff inside of the if() is likely in context..)
@@ -29,7 +30,7 @@ pub trait IfStatementContext: crate::com::github::javaparser::symbolsolver::java
 	/// }
 	/// }</pre>
 	/// @return true, If this is an if inside of an if...
-	fn node_context_is_chained_if_else_if(&self, parent_context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> bool;
+	fn node_context_is_chained_if_else_if(&self, parent_context: &Context) -> bool;
 	/// <pre>{@code
 	/// if() {
 	/// // Does not match here (doesn't need to, as stuff inside of the if() is likely in context..)
@@ -38,7 +39,7 @@ pub trait IfStatementContext: crate::com::github::javaparser::symbolsolver::java
 	/// }
 	/// }</pre>
 	/// @return true, If this is an else inside of an if...
-	fn node_context_is_immediate_child_else(&self, parent_context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> bool;
+	fn node_context_is_immediate_child_else(&self, parent_context: &Context) -> bool;
 	/// <pre>{@code
 	/// if() {
 	/// // Does not match here (doesn't need to, as stuff inside of the if() is likely in context..)
@@ -47,22 +48,22 @@ pub trait IfStatementContext: crate::com::github::javaparser::symbolsolver::java
 	/// }
 	/// }</pre>
 	/// @return true, If this is an else inside of an if...
-	fn node_context_is_then_of_if_stmt(&self, parent_context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> bool;
-	fn node_context_is_condition_of_if_stmt(&self, parent_context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> bool;
+	fn node_context_is_then_of_if_stmt(&self, parent_context: &Context) -> bool;
+	fn node_context_is_condition_of_if_stmt(&self, parent_context: &Context) -> bool;
 }
 
 pub struct IfStatementContext {
-	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::statement_context::StatementContext,
+	base: StatementContext,
 }
 
-impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::abstract_java_parser_context::AbstractJavaParserContext for IfStatementContext {
+impl AbstractJavaParserContext for IfStatementContext {
 	/// ///
 	/// /// Constructors
 	/// ///
 	/// ///
 	/// /// Public methods
 	/// ///
-	fn equals(&self, o: &java::lang::Object) -> bool {
+	fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -73,7 +74,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		return if self.base.base.wrapped_node != null { self.base.base.wrapped_node.equals(that.wrappedNode) } else { that.wrappedNode == null };
 	}
 	fn hash_code(&self) -> i32 { if self.base.base.wrapped_node == null { 0 } else { self.base.base.wrapped_node.hash_code() } }
-	fn get_parent(&self) -> java::util::Optional {
+	fn get_parent(&self) -> Optional {
 		let parent_node: Node = self.base.base.wrapped_node.get_parent_node().orElse(null);
 		// context.
 		if java::lang::instance_of::<MethodCallExpr>(parent_node) {
@@ -82,7 +83,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 			if found {
 				let mut not_method: Node = parent_node;
 				while java::lang::instance_of::<MethodCallExpr>(not_method) {
-					not_method = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(not_method);
+					not_method = Navigator::demand_parent_node(not_method);
 				}
 				return Optional::of(&JavaParserFactory::get_context(not_method, self.base.base.type_solver)?);
 			}
@@ -99,8 +100,8 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		return Optional::of(parent_context);
 	}
 	// before to call this method verify the node has a scope
-	fn get_scope(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::ast::node::Node { (node as NodeWithOptionalScope).get_scope().get() as Node }
-	fn solve_symbol_in_parent_context(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn get_scope(&self, node: &Node) -> Node { (node as NodeWithOptionalScope).get_scope().get() as Node }
+	fn solve_symbol_in_parent_context(&self, name: &String) -> SymbolReference {
 		let optional_parent_context: Optional = self.get_parent()?;
 		if !optional_parent_context.isPresent() {
 			return SymbolReference::unsolved();
@@ -124,8 +125,8 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		}
 		return parent_context.solve_symbol(name);
 	}
-	fn solve_with_as_value(&self, symbol_declarator: &javaparser_core::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator, name: &java::lang::String) -> java::util::Optional { self.base.solve_with_as_value(symbol_declarator, name) }
-	fn find_type_declarations(&self, opt_scope: &java::util::Optional) -> java::util::Collection {
+	fn solve_with_as_value(&self, symbol_declarator: &SymbolDeclarator, name: &String) -> Optional { self.base.solve_with_as_value(symbol_declarator, name) }
+	fn find_type_declarations(&self, opt_scope: &Optional) -> Collection {
 		if opt_scope.isPresent() {
 			let scope: Expression = opt_scope.get();
 			let mut type_of_scope: ResolvedType;
@@ -156,13 +157,13 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 			if type_of_scope.is_wildcard() {
 				if type_of_scope.as_wildcard()?.is_extends() || type_of_scope.as_wildcard()?.is_super() {
 					// TODO: Figure out if it is appropriate to remove the orElseThrow() -- if so, how...
-					return java::util::Collections::singletonList(&type_of_scope.as_wildcard()?.get_bounded_type()?.as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
+					return Collections::singletonList(&type_of_scope.as_wildcard()?.get_bounded_type()?.as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
 				}
-				return java::util::Collections::singletonList(&self.base.base.type_solver.get_solved_java_lang_object()?);
+				return Collections::singletonList(&self.base.base.type_solver.get_solved_java_lang_object()?);
 			}
 			if type_of_scope.is_array() {
 				// method call on array are Object methods
-				return java::util::Collections::singletonList(&self.base.base.type_solver.get_solved_java_lang_object()?);
+				return Collections::singletonList(&self.base.base.type_solver.get_solved_java_lang_object()?);
 			}
 			if type_of_scope.is_type_variable() {
 				let result: Collection = ArrayList::new();
@@ -181,7 +182,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 				let r#type: ResolvedType = type_of_scope.as_constraint_type()?.get_bound();
 				if r#type.is_reference_type() {
 					// Common case: the bound is a fully-resolved reference type, e.g. `A`.
-					return java::util::Collections::singletonList(&r#type.as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
+					return Collections::singletonList(&r#type.as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
 				}
 				if r#type.is_type_variable() {
 					// The bound is still an unresolved type variable (e.g. `T` in
@@ -211,7 +212,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 					let bounded: ResolvedType = r#type.as_wildcard()?.get_bounded_type()?;
 					if bounded.is_reference_type() {
 						// Normal case: `? super A` where A is a concrete reference type.
-						return java::util::Collections::singletonList(&bounded.as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
+						return Collections::singletonList(&bounded.as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
 					}
 					if bounded.is_type_variable() {
 						// Edge case: `? super T` where T is itself still an unresolved type
@@ -234,15 +235,15 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 				return type_of_scope.as_union_type()?.get_common_ancestor().flatMap(ResolvedReferenceType::getTypeDeclaration).map(Collections::singletonList).orElseThrow(|| UnsolvedSymbolException::new("No common ancestor available for UnionType" + type_of_scope.describe()));
 			}
 			// TODO: Figure out if it is appropriate to remove the orElseThrow() -- if so, how...
-			return java::util::Collections::singletonList(&type_of_scope.as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
+			return Collections::singletonList(&type_of_scope.as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
 		}
 		let mut type_of_scope: ResolvedType = JavaParserFacade::get(self.base.base.type_solver).get_type_of_this_in(self.base.base.wrapped_node);
 		// TODO: Figure out if it is appropriate to remove the orElseThrow() -- if so, how...
-		return java::util::Collections::singletonList(&type_of_scope.as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
+		return Collections::singletonList(&type_of_scope.as_reference_type()?.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")));
 	}
 	/// Similar to solveMethod but we return a MethodUsage.
 	/// A MethodUsage corresponds to a MethodDeclaration plus the resolved type variables.
-	fn solve_method_as_usage(&self, name: &java::lang::String, arguments_types: &java::util::List) -> java::util::Optional {
+	fn solve_method_as_usage(&self, name: &String, arguments_types: &List) -> Optional {
 		let method_solved: SymbolReference<ResolvedMethodDeclaration> = self.solve_method(name, arguments_types, false);
 		if method_solved.is_solved() {
 			let method_declaration: ResolvedMethodDeclaration = method_solved.get_corresponding_declaration();
@@ -265,7 +266,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 	/// of the pattern tree to find all type pattern expressions contained in it.
 	/// @param patternExpr the root of the pattern tree to traverse
 	/// @return all type pattern expressions discovered in the tree
-	fn type_pattern_exprs_discovered_in_pattern(&self, pattern_expr: &javaparser_core::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr) -> java::util::List {
+	fn type_pattern_exprs_discovered_in_pattern(&self, pattern_expr: &ComponentPatternExpr) -> List {
 		let discovered_type_patterns: List = ArrayList::new();
 		let patterns_to_check: Queue = ArrayDeque::new();
 		patterns_to_check.add(pattern_expr);
@@ -283,7 +284,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		}
 		return discovered_type_patterns;
 	}
-	fn find_exposed_pattern_in_parent_context(&self, parent: &javaparser_core::com::github::javaparser::ast::node::Node, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn find_exposed_pattern_in_parent_context(&self, parent: &Node, name: &String) -> SymbolReference {
 		let context: Context = JavaParserFactory::get_context(parent, self.base.base.type_solver)?;
 		let pattern_variables_exposed_to_wrapped_node: List = context.type_pattern_exprs_exposed_to_child(self.base.base.wrapped_node);
 		for type_pattern_expr in pattern_variables_exposed_to_wrapped_node {
@@ -293,18 +294,18 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::ab
 		}
 		return SymbolReference::unsolved();
 	}
-	fn type_pattern_exprs_exposed_from_children(&self) -> java::util::List {
+	fn type_pattern_exprs_exposed_from_children(&self) -> List {
 		let variable_visitor: PatternVariableVisitor = PatternVariableVisitor::new();
 		return self.base.base.wrapped_node.accept(variable_visitor, null).get_variables_introduced_if_true();
 	}
-	fn negated_type_pattern_exprs_exposed_from_children(&self) -> java::util::List {
+	fn negated_type_pattern_exprs_exposed_from_children(&self) -> List {
 		let variable_visitor: PatternVariableVisitor = PatternVariableVisitor::new();
 		return self.base.base.wrapped_node.accept(variable_visitor, null).get_variables_introduced_if_false();
 	}
 }
 
-impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::statement_context::StatementContext for IfStatementContext {
-	fn solve_symbol_as_value(&self, name: &java::lang::String) -> java::util::Optional {
+impl StatementContext for IfStatementContext {
+	fn solve_symbol_as_value(&self, name: &String) -> Optional {
 		// if we're in a multiple Variable declaration line (for ex: double a=0, b=a;)
 		let mut symbol_declarator: SymbolDeclarator = JavaParserFactory::get_symbol_declarator(self.base.base.wrapped_node, self.base.base.type_solver)?;
 		let mut symbol_reference: Optional = self.solve_with_as_value(symbol_declarator, name);
@@ -357,9 +358,9 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::st
 		// If nothing is found we should ask the grand parent context.
 		return parent_context.get_parent().map(|context| context.solve_symbol_as_value(name)).orElse(&Optional::empty());
 	}
-	fn solve_symbol(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { self.solve_symbol(name, true)? }
-	fn solve_symbol(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { self.solve_symbol(name, true)? }
-	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { self.solve_method_in_parent_context(name, arguments_types, false) }
+	fn solve_symbol(&self, name: &String) -> SymbolReference { self.solve_symbol(name, true)? }
+	fn solve_symbol(&self, name: &String) -> SymbolReference { self.solve_symbol(name, true)? }
+	fn solve_method(&self, name: &String, arguments_types: &List, static_only: bool) -> SymbolReference { self.solve_method_in_parent_context(name, arguments_types, false) }
 	/// The following rules apply to a statement if (e) S:
 	/// - A pattern variable is introduced by if (e) S iff
 	/// (i) it is introduced by e when false and
@@ -368,7 +369,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::st
 	/// - A pattern variable is introduced by if (e) S else T iff either:
 	/// - It is introduced by e when true, and S can complete normally, and T cannot complete normally; or
 	/// - It is introduced by e when false, and S cannot complete normally, and T can complete normally.
-	fn get_introduced_type_patterns(&self) -> java::util::List {
+	fn get_introduced_type_patterns(&self) -> List {
 		let variable_visitor: PatternVariableVisitor = PatternVariableVisitor::new();
 		let condition: Expression = self.base.base.wrapped_node.get_condition();
 		let patterns_in_scope: PatternVariableResult = condition.accept(variable_visitor, null);
@@ -386,14 +387,14 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::st
 	}
 }
 
-impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::if_statement_context::IfStatementContext for IfStatementContext {
+impl IfStatementContext for IfStatementContext {
 	/// The following rules apply to a statement if (e) S:
 	/// - A pattern variable introduced by e when true is definitely matched at S.
 	/// The following rules apply to a statement if (e) S else T:
 	/// - A pattern variable introduced by e when true is definitely matched at S.
 	/// - A pattern variable introduced by e when false is definitely matched at T.
 	/// https://docs.oracle.com/javase/specs/jls/se22/html/jls-6.html#jls-6.3.2.2
-	fn type_pattern_exprs_exposed_to_child(&self, child: &javaparser_core::com::github::javaparser::ast::node::Node) -> java::util::List {
+	fn type_pattern_exprs_exposed_to_child(&self, child: &Node) -> List {
 		let variable_visitor: PatternVariableVisitor = PatternVariableVisitor::new();
 		let results: List = LinkedList::new();
 		let condition: Expression = self.base.base.wrapped_node.get_condition();
@@ -420,7 +421,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::if
 	/// }
 	/// }</pre>
 	/// @return true, If this is an if inside of an if...
-	fn node_context_is_chained_if_else_if(&self, parent_context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> bool { java::lang::instance_of::<AbstractJavaParserContext>(parent_context) && java::lang::instance_of::<IfStmt>((self as AbstractJavaParserContext<?>).get_wrapped_node()) && java::lang::instance_of::<IfStmt>((parent_context as AbstractJavaParserContext<?>).get_wrapped_node()) }
+	fn node_context_is_chained_if_else_if(&self, parent_context: &Context) -> bool { java::lang::instance_of::<AbstractJavaParserContext>(parent_context) && java::lang::instance_of::<IfStmt>((self as AbstractJavaParserContext<?>).get_wrapped_node()) && java::lang::instance_of::<IfStmt>((parent_context as AbstractJavaParserContext<?>).get_wrapped_node()) }
 	/// <pre>{@code
 	/// if() {
 	/// // Does not match here (doesn't need to, as stuff inside of the if() is likely in context..)
@@ -429,7 +430,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::if
 	/// }
 	/// }</pre>
 	/// @return true, If this is an else inside of an if...
-	fn node_context_is_immediate_child_else(&self, parent_context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> bool {
+	fn node_context_is_immediate_child_else(&self, parent_context: &Context) -> bool {
 		if !(java::lang::instance_of::<AbstractJavaParserContext>(parent_context)) {
 			return false;
 		}
@@ -459,7 +460,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::if
 	/// }
 	/// }</pre>
 	/// @return true, If this is an else inside of an if...
-	fn node_context_is_then_of_if_stmt(&self, parent_context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> bool {
+	fn node_context_is_then_of_if_stmt(&self, parent_context: &Context) -> bool {
 		if !(java::lang::instance_of::<AbstractJavaParserContext>(parent_context)) {
 			return false;
 		}
@@ -479,7 +480,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::if
 		}
 		return false;
 	}
-	fn node_context_is_condition_of_if_stmt(&self, parent_context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> bool {
+	fn node_context_is_condition_of_if_stmt(&self, parent_context: &Context) -> bool {
 		if !(java::lang::instance_of::<AbstractJavaParserContext>(parent_context)) {
 			return false;
 		}
@@ -502,11 +503,11 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::if
 }
 
 impl IfStatementContext {
-	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::stmt::if_stmt::IfStmt, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::if_statement_context::IfStatementContext {
+	pub fn new(wrapped_node: &IfStmt, type_solver: &TypeSolver) -> IfStatementContext {
 		IfStatementContext {
 			base: StatementContext::new(wrapped_node, type_solver),
 		}
 	}
 }
 
-impl crate::com::github::javaparser::resolution::context::Context for IfStatementContext {}
+impl Context for IfStatementContext {}

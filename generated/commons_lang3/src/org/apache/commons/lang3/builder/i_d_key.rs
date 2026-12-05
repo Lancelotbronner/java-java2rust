@@ -1,12 +1,15 @@
+use crate::org::apache::commons::lang3::builder::*;
+use java::lang::*;
+
 /// Wrap an identity key (System.identityHashCode()) so that an object can only be equal() to itself.
 /// This is necessary to disambiguate the occasional duplicate identityHashCodes that can occur.
 struct IDKey {
-	value: java::lang::Object,
+	value: Object,
 	id: i32,
 }
 
 impl IDKey {
-	fn new(value: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::i_d_key::IDKey {
+	fn new(value: &Object) -> IDKey {
 		let mut self_ = IDKey {
 			value: null,
 			id: 0,
@@ -24,7 +27,7 @@ impl IDKey {
 	/// Tests if instances are equal.
 	/// @param other The other object to compare to
 	/// @return if the instances are for the same object
-	pub fn equals(&self, other: &java::lang::Object) -> bool {
+	pub fn equals(&self, other: &Object) -> bool {
 		if !(java::lang::instance_of::<IDKey>(other)) {
 			return false;
 		}

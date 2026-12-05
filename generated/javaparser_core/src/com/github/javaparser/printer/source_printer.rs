@@ -1,5 +1,7 @@
+use crate::com::github::javaparser::printer::*;
+use java::lang::*;
 use crate::com::github::javaparser::position::Position;
-use crate::com::github::javaparser::printer::configuration;
+use crate::com::github::javaparser::printer::configuration::*;
 use crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption;
 use crate::com::github::javaparser::printer::configuration::indentation::IndentType;
 use crate::com::github::javaparser::utils::utils::Utils;
@@ -8,30 +10,30 @@ use java::util::LinkedList;
 
 /// A support class for code that outputs formatted source code.
 pub struct SourcePrinter {
-	end_of_line_character: java::lang::String,
-	indentation: crate::com::github::javaparser::printer::configuration::indentation::Indentation,
-	indents: java::util::Deque = LinkedList::new(),
-	reindented_indents: java::util::Deque = LinkedList::new(),
-	last_printed_indent: java::lang::String = "",
-	buf: java::lang::StringBuilder = StringBuilder::new(),
-	cursor: crate::com::github::javaparser::position::Position = Position::new(crate::com::github::javaparser::position::Position::FIRST_LINE, crate::com::github::javaparser::position::Position::FIRST_COLUMN - 1),
+	end_of_line_character: String,
+	indentation: Indentation,
+	indents: Deque = LinkedList::new(),
+	reindented_indents: Deque = LinkedList::new(),
+	last_printed_indent: String = "",
+	buf: StringBuilder = StringBuilder::new(),
+	cursor: Position = Position::new(crate::com::github::javaparser::position::Position::FIRST_LINE, crate::com::github::javaparser::position::Position::FIRST_COLUMN - 1),
 	indented: bool = false,
 }
 
 impl SourcePrinter {
-	fn new() -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
+	fn new() -> SourcePrinter {
 		SourcePrinter::new(DefaultPrinterConfiguration::new())
 	}
 
-	fn new(configuration: &crate::com::github::javaparser::printer::configuration::pretty_printer_configuration::PrettyPrinterConfiguration) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
+	fn new(configuration: &PrettyPrinterConfiguration) -> SourcePrinter {
 		SourcePrinter::new(&configuration.get_indentation(), &configuration.get_end_of_line_character())
 	}
 
-	fn new(configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
+	fn new(configuration: &PrinterConfiguration) -> SourcePrinter {
 		SourcePrinter::new(&configuration.get(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::Indentation)).get().as_value(), &configuration.get(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::EndOfLineCharacter)).get().as_string())
 	}
 
-	fn new(indentation: &crate::com::github::javaparser::printer::configuration::indentation::Indentation, eol: &java::lang::String) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
+	fn new(indentation: &Indentation, eol: &String) -> SourcePrinter {
 		let mut self_ = SourcePrinter {
 			end_of_line_character: null,
 			indentation: null,
@@ -46,7 +48,7 @@ impl SourcePrinter {
 
 	/// Add the default indentation to the current indentation and push it on the indentation stack.
 	/// Does not actually output anything.
-	pub fn indent(&self) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn indent(&self) -> SourcePrinter {
 		let current_indent: String = self.indents.peek();
 		match self.indentation.get_type() {
 			IndentType::Spaces => {
@@ -66,12 +68,12 @@ impl SourcePrinter {
 
 	/// Add to the current indentation until it is reaches "column" and push it on the indentation stack.
 	/// Does not actually output anything.
-	pub fn indent_with_align_to(&self, column: i32) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn indent_with_align_to(&self, column: i32) -> SourcePrinter {
 		self.indents.push(&self.calculate_indent_with_align_to(column)?);
 		return self;
 	}
 
-	fn calculate_indent_with_align_to(&self, column: i32) -> java::lang::String {
+	fn calculate_indent_with_align_to(&self, column: i32) -> String {
 		if column < self.last_printed_indent.length() {
 			return Err(IllegalStateException::new("Attempt to indent less than the previous indent."));
 		}
@@ -114,7 +116,7 @@ impl SourcePrinter {
 
 	/// Pop the last indentation of the indentation stack.
 	/// Does not actually output anything.
-	pub fn unindent(&self) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn unindent(&self) -> SourcePrinter {
 		if self.indents.isEmpty() {
 			// the second time we over-unindent.
 			return Err(IllegalStateException::new("Indent/unindent calls are not well-balanced."));
@@ -123,7 +125,7 @@ impl SourcePrinter {
 		return self;
 	}
 
-	fn append(&mut self, arg: &java::lang::String) {
+	fn append(&mut self, arg: &String) {
 		self.buf.append(arg);
 		self.cursor = self.cursor.with_column(self.cursor.column + arg.length());
 	}
@@ -138,7 +140,7 @@ impl SourcePrinter {
 	/// @param arg source line to be printed (should not contain newline/carriage-return characters)
 	/// @return this instance, for nesting calls to method as fluent interface
 	/// @see SourcePrinter#println(String)
-	pub fn print(&mut self, arg: &java::lang::String) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn print(&mut self, arg: &String) -> SourcePrinter {
 		if !self.indented {
 			self.last_printed_indent = self.indents.peek();
 			self.append(self.last_printed_indent);
@@ -156,7 +158,7 @@ impl SourcePrinter {
 	/// impredictably affect a correct computation of the current {@link #getCursor()} position.
 	/// @param arg source line to be printed (should not contain newline/carriage-return characters)
 	/// @return this instance, for nesting calls to method as fluent interface
-	pub fn println(&mut self, arg: &java::lang::String) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn println(&mut self, arg: &String) -> SourcePrinter {
 		self.print(arg);
 		self.println();
 		return self;
@@ -164,7 +166,7 @@ impl SourcePrinter {
 
 	/// Append a newline to the buffer.
 	/// @return this instance, for nesting calls to method as fluent interface
-	pub fn println(&mut self) -> crate::com::github::javaparser::printer::source_printer::SourcePrinter {
+	pub fn println(&mut self) -> SourcePrinter {
 		self.buf.append(self.end_of_line_character);
 		// Start before the first column
 		self.cursor = Position::new(self.cursor.line + 1, crate::com::github::javaparser::position::Position::FIRST_COLUMN - 1);
@@ -179,23 +181,23 @@ impl SourcePrinter {
 	/// has been respected through all method calls, meaning the source string passed as argument to those method
 	/// calls did not contain newline/carriage-return characters.
 	/// @return the current cursor position (line, column).
-	pub fn get_cursor(&self) -> crate::com::github::javaparser::position::Position {
+	pub fn get_cursor(&self) -> Position {
 		return self.cursor;
 	}
 
 	/// @return the currently printed source code.
 	/// @deprecated use toString()
-	pub fn get_source(&self) -> java::lang::String {
+	pub fn get_source(&self) -> String {
 		return self.to_string();
 	}
 
 	/// @return the currently printed source code.
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.buf.toString();
 	}
 
 	/// Changes all EOL characters in "content" to the EOL character this SourcePrinter is using.
-	pub fn normalize_eol_in_text_block(&self, content: &java::lang::String) -> java::lang::String {
+	pub fn normalize_eol_in_text_block(&self, content: &String) -> String {
 		return Utils::normalize_eol_in_text_block(content, self.end_of_line_character);
 	}
 

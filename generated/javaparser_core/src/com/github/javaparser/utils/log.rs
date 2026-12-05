@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::utils::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f;
 use java::io::IOException;
 use java::io::PrintWriter;
@@ -11,61 +13,61 @@ pub struct Log;
 
 impl Log {
 	/// Change how logging is handled. You can set your own implementation that forwards to your logging library.
-	pub fn set_adapter(adapter: &crate::com::github::javaparser::utils::log::Adapter) {
+	pub fn set_adapter(adapter: &Adapter) {
 		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER = adapter;
 	}
 
 	/// For logging information that may help solving a problem.
-	pub fn trace(format: &java::lang::String, args: &[java::util::function::Supplier]) {
-		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.trace(&crate::com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
+	pub fn trace(format: &String, args: &[Supplier]) {
+		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.trace(&Log::make_formatting_supplier(format, args));
 	}
 
-	fn make_formatting_supplier(format: &java::lang::String, args: &[java::util::function::Supplier]) -> java::util::function::Supplier {
+	fn make_formatting_supplier(format: &String, args: &[Supplier]) -> Supplier {
 		return || {
 			let objects: [Option<Object>; args.length] = [None; args.length];
 			for i in 0..args.length {
 				objects[i] = args[i].get();
 			}
-			return crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f(format, objects);
+			return CodeGenerationUtils::f(format, objects);
 		};
 	}
 
 	/// For logging things that are nice to see scrolling by.
-	pub fn info(format: &java::lang::String, args: &[java::util::function::Supplier]) {
-		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.info(&crate::com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
+	pub fn info(format: &String, args: &[Supplier]) {
+		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.info(&Log::make_formatting_supplier(format, args));
 	}
 
 	/// For drawing attention to an error.
-	pub fn error(throwable: &java::lang::Throwable) {
+	pub fn error(throwable: &Throwable) {
 		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.error(|| throwable, || null);
 	}
 
 	/// For drawing attention to an error that you don't have an exception for.
-	pub fn error(throwable: &java::lang::Throwable, format: &java::lang::String, args: &[java::util::function::Supplier]) {
-		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.error(|| throwable, &crate::com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
+	pub fn error(throwable: &Throwable, format: &String, args: &[Supplier]) {
+		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.error(|| throwable, &Log::make_formatting_supplier(format, args));
 	}
 
 	/// For drawing attention to an error that you don't have an exception for.
-	pub fn error(format: &java::lang::String, args: &[java::util::function::Supplier]) {
-		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.error(|| null, &crate::com::github::javaparser::utils::log::Log::make_formatting_supplier(format, args));
+	pub fn error(format: &String, args: &[Supplier]) {
+		crate::com::github::javaparser::utils::log::CURRENT_ADAPTER.error(|| null, &Log::make_formatting_supplier(format, args));
 	}
 }
 
-static CURRENT_ADAPTER: crate::com::github::javaparser::utils::log::Adapter = SilentAdapter::new();
+static CURRENT_ADAPTER: Adapter = SilentAdapter::new();
 
 /// This adapter logs to standard out and standard error.
 pub struct StandardOutStandardErrorAdapter;
 
 impl StandardOutStandardErrorAdapter {
-	pub fn info(&self, message_supplier: &java::util::function::Supplier) {
+	pub fn info(&self, message_supplier: &Supplier) {
 		System::out.println(&message_supplier.get());
 	}
 
-	pub fn trace(&self, message_supplier: &java::util::function::Supplier) {
+	pub fn trace(&self, message_supplier: &Supplier) {
 		System::out.println(&message_supplier.get());
 	}
 
-	pub fn error(&self, throwable_supplier: &java::util::function::Supplier, message_supplier: &java::util::function::Supplier) /* thrown(java.lang.AssertionError) */ {
+	pub fn error(&self, throwable_supplier: &Supplier, message_supplier: &Supplier) /* thrown(java.lang.AssertionError) */ {
 		let throwable: Throwable = throwable_supplier.get();
 		let message: String = message_supplier.get();
 		if message == null {
@@ -79,7 +81,7 @@ impl StandardOutStandardErrorAdapter {
 		}
 	}
 
-	fn print_stack_trace(&self, throwable: &java::lang::Throwable) /* thrown(java.lang.AssertionError) */ {
+	fn print_stack_trace(&self, throwable: &Throwable) /* thrown(java.lang.AssertionError) */ {
 		let r0 = 'try0: {
 			{ let sw: StringWriter = StringWriter::new();
 			let pw: PrintWriter = PrintWriter::new(sw); throwable.printStackTrace(pw);
@@ -96,26 +98,26 @@ impl StandardOutStandardErrorAdapter {
 	}
 }
 
-impl crate::com::github::javaparser::utils::log::Adapter for StandardOutStandardErrorAdapter {}
+impl Adapter for StandardOutStandardErrorAdapter {}
 
 /// This adapter logs nothing.
 pub struct SilentAdapter;
 
 impl SilentAdapter {
-	pub fn info(&self, message_supplier: &java::util::function::Supplier) {}
+	pub fn info(&self, message_supplier: &Supplier) {}
 
-	pub fn trace(&self, message_supplier: &java::util::function::Supplier) {}
+	pub fn trace(&self, message_supplier: &Supplier) {}
 
-	pub fn error(&self, throwable_supplier: &java::util::function::Supplier, message_supplier: &java::util::function::Supplier) {}
+	pub fn error(&self, throwable_supplier: &Supplier, message_supplier: &Supplier) {}
 }
 
-impl crate::com::github::javaparser::utils::log::Adapter for SilentAdapter {}
+impl Adapter for SilentAdapter {}
 
 pub trait Adapter {
-	fn info(&self, message: &java::util::function::Supplier);
+	fn info(&self, message: &Supplier);
 
-	fn trace(&self, message: &java::util::function::Supplier);
+	fn trace(&self, message: &Supplier);
 
 	/// Both can supply a null.
-	fn error(&self, throwable_supplier: &java::util::function::Supplier, message_supplier: &java::util::function::Supplier);
+	fn error(&self, throwable_supplier: &Supplier, message_supplier: &Supplier);
 }

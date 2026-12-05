@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::utils::*;
+use java::lang::*;
 use java::util::Optional;
 use java::util::function::Supplier;
 
@@ -10,7 +12,7 @@ use java::util::function::Supplier;
 pub struct Optionals;
 
 impl Optionals {
-	fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::utils::optionals::Optionals {
+	fn new() /* thrown(java.lang.AssertionError) */ -> Optionals {
 		return Err(AssertionError::new("Optionals is a utility class and should not be instantiated"));
 		Optionals
 	}
@@ -27,7 +29,7 @@ impl Optionals {
 	/// @param <T> the type of the value
 	/// @param suppliers suppliers of Optionals to evaluate in order
 	/// @return the first present Optional, or empty if all are empty
-	pub fn or<T>(suppliers: &[java::util::function::Supplier]) -> java::util::Optional {
+	pub fn or<T>(suppliers: &[Supplier]) -> Optional {
 		for supplier in suppliers {
 			let result: Optional = supplier.get();
 			if result.isPresent() {

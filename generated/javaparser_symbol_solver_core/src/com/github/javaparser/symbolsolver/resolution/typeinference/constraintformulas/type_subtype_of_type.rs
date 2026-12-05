@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::*;
+use java::lang::*;
 use crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::isProperType;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::model::typesystem::null_type::NullType;
@@ -9,21 +11,21 @@ use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bou
 
 /// A reference type S is a subtype of a reference type T
 /// @author Federico Tomassetti
-pub trait TypeSubtypeOfType: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula {
-	fn equals(&self, o: &java::lang::Object) -> bool;
+pub trait TypeSubtypeOfType: ConstraintFormula {
+	fn equals(&self, o: &Object) -> bool;
 	fn hash_code(&self) -> i32;
-	fn to_string(&self) -> java::lang::String;
+	fn to_string(&self) -> String;
 }
 
 pub struct TypeSubtypeOfType {
-	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula,
-	s: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
-	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	base: ConstraintFormula,
+	s: ResolvedType,
+	t: ResolvedType,
+	type_solver: TypeSolver,
 }
 
-impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula for TypeSubtypeOfType {
-	fn reduce(&self, current_bound_set: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
+impl ConstraintFormula for TypeSubtypeOfType {
+	fn reduce(&self, current_bound_set: &BoundSet) -> ReductionResult {
 		if crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(self.S)? && crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(self.T)? {
 			if self.T.is_assignable_by(self.S) {
 				return ReductionResult::true_result();
@@ -55,8 +57,8 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 	}
 }
 
-impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::type_subtype_of_type::TypeSubtypeOfType for TypeSubtypeOfType {
-	fn equals(&self, o: &java::lang::Object) -> bool {
+impl TypeSubtypeOfType for TypeSubtypeOfType {
+	fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -74,13 +76,13 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 		result = 31 * result + self.T.hashCode();
 		return result;
 	}
-	fn to_string(&self) -> java::lang::String { "TypeSubtypeOfType{" + "S=" + self.S + ", T=" + self.T + '}' }
+	fn to_string(&self) -> String { "TypeSubtypeOfType{" + "S=" + self.S + ", T=" + self.T + '}' }
 }
 
 impl TypeSubtypeOfType {
-	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, s: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, t: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::type_subtype_of_type::TypeSubtypeOfType {
+	pub fn new(type_solver: &TypeSolver, s: &ResolvedType, t: &ResolvedType) -> TypeSubtypeOfType {
 		let mut self_ = TypeSubtypeOfType {
-			base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula::new(),
+			base: ConstraintFormula::new(),
 			s: null,
 			t: null,
 			type_solver: null,

@@ -1,10 +1,12 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
+
 /// This validator validates according to Java 6 syntax rules.
 pub struct Java6Validator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java5_validator::Java5Validator,
+	base: Java5Validator,
 }
 
 impl Java6Validator {
-	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java6_validator::Java6Validator {
+	pub fn new() -> Java6Validator {
 		Java6Validator {
 			base: Java5Validator::new(),
 		}

@@ -1,3 +1,6 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
+
 /// Specializes {@link NumberRange} for {@link Double}s.
 /// <p>
 /// This class is not designed to interoperate with other NumberRanges
@@ -6,10 +9,10 @@
 pub trait DoubleRange {}
 
 pub struct DoubleRange {
-	base: crate::org::apache::commons::lang3::number_range::NumberRange,
+	base: NumberRange,
 }
 
-impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
+impl Range for DoubleRange {
 	/// Checks whether the specified element occurs within this range.
 	/// @param element  the element to check for, null returns false.
 	/// @return true if the specified element occurs within this range.
@@ -24,7 +27,7 @@ impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
 	/// @param otherRange  the range to check, null returns false.
 	/// @return true if this range contains the specified range.
 	/// @throws RuntimeException if ranges cannot be compared.
-	fn contains_range(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
+	fn contains_range(&self, other_range: &Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -53,7 +56,7 @@ impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
 	/// ignores any differences in the comparator.</p>
 	/// @param obj the reference object with which to compare.
 	/// @return true if this object is equal.
-	fn equals(&self, obj: &java::lang::Object) -> bool {
+	fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -85,7 +88,7 @@ impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
 	/// <p>Natural ordering uses an internal comparator implementation, thus this
 	/// method never returns null. See {@link #isNaturalOrdering()}.</p>
 	/// @return the comparator being used, not null.
-	fn get_comparator(&self) -> java::util::Comparator { self.base.base.comparator }
+	fn get_comparator(&self) -> Comparator { self.base.base.comparator }
 	/// Gets the maximum value in this range.
 	/// @return the maximum value in this range, not null.
 	fn get_maximum(&self) -> T { self.base.base.maximum }
@@ -110,7 +113,7 @@ impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
 	/// @return range representing the intersection of {@code this} and {@code other} ({@code this} if equal).
 	/// @throws IllegalArgumentException if {@code other} does not overlap {@code this}.
 	/// @since 3.0.1
-	fn intersection_with(&self, other: &crate::org::apache::commons::lang3::range::Range) -> crate::org::apache::commons::lang3::range::Range {
+	fn intersection_with(&self, other: &Range) -> Range {
 		if !self.is_overlapped_by(other) {
 			return Err(IllegalArgumentException::new(&String::format("Cannot calculate intersection with non-overlapping range %s", other)));
 		}
@@ -119,7 +122,7 @@ impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
 		}
 		/* final */ let min: T = if self.get_comparator().compare(self.base.base.minimum, other.minimum) < 0 { other.minimum } else { self.base.base.minimum };
 		/* final */ let max: T = if self.get_comparator().compare(self.base.base.maximum, other.maximum) < 0 { self.base.base.maximum } else { other.maximum };
-		return crate::org::apache::commons::lang3::range::Range::of(min, max, &self.get_comparator());
+		return Range::of(min, max, &self.get_comparator());
 	}
 	/// Checks whether this range is after the specified element.
 	/// @param element  the element to check for, null returns false.
@@ -135,7 +138,7 @@ impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
 	/// @param otherRange  the range to check, null returns false.
 	/// @return true if this range is completely after the specified range.
 	/// @throws RuntimeException if ranges cannot be compared.
-	fn is_after_range(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
+	fn is_after_range(&self, other_range: &Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -155,7 +158,7 @@ impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
 	/// @param otherRange  the range to check, null returns false.
 	/// @return true if this range is completely before the specified range.
 	/// @throws RuntimeException if ranges cannot be compared.
-	fn is_before_range(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
+	fn is_before_range(&self, other_range: &Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -182,7 +185,7 @@ impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
 	/// @return true if the specified range overlaps with this
 	/// range; otherwise, {@code false}.
 	/// @throws RuntimeException if ranges cannot be compared.
-	fn is_overlapped_by(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
+	fn is_overlapped_by(&self, other_range: &Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -200,7 +203,7 @@ impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
 	/// Gets the range as a {@link String}.
 	/// <p>The format of the String is '[<em>min</em>..<em>max</em>]'.</p>
 	/// @return the {@link String} representation of this range.
-	fn to_string(&mut self) -> java::lang::String {
+	fn to_string(&mut self) -> String {
 		if self.base.base.to_string == null {
 			self.base.base.to_string = "[" + self.base.base.minimum + ".." + self.base.base.maximum + "]";
 		}
@@ -209,7 +212,7 @@ impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
 	/// Gets the range as a {@link String}.
 	/// <p>The format of the String is '[<em>min</em>..<em>max</em>]'.</p>
 	/// @return the {@link String} representation of this range.
-	fn to_string(&mut self) -> java::lang::String {
+	fn to_string(&mut self) -> String {
 		if self.base.base.to_string == null {
 			self.base.base.to_string = "[" + self.base.base.minimum + ".." + self.base.base.maximum + "]";
 		}
@@ -217,7 +220,7 @@ impl crate::org::apache::commons::lang3::range::Range for DoubleRange {
 	}
 }
 
-impl crate::org::apache::commons::lang3::double_range::DoubleRange for DoubleRange {
+impl DoubleRange for DoubleRange {
 
 }
 
@@ -234,8 +237,8 @@ impl DoubleRange {
 	/// @param fromInclusive the first value that defines the edge of the range, inclusive.
 	/// @param toInclusive the second value that defines the edge of the range, inclusive.
 	/// @return the range object, not null.
-	pub fn of(from_inclusive: f64, to_inclusive: f64) -> crate::org::apache::commons::lang3::double_range::DoubleRange {
-		return crate::org::apache::commons::lang3::double_range::DoubleRange::of(&Double::valueOf(from_inclusive), &Double::valueOf(to_inclusive));
+	pub fn of(from_inclusive: f64, to_inclusive: f64) -> DoubleRange {
+		return DoubleRange::of(&Double::valueOf(from_inclusive), &Double::valueOf(to_inclusive));
 	}
 
 	/// Creates a range with the specified minimum and maximum values (both inclusive).
@@ -249,11 +252,11 @@ impl DoubleRange {
 	/// @param toInclusive the second value that defines the edge of the range, inclusive.
 	/// @return the range object, not null.
 	/// @throws IllegalArgumentException if either element is null.
-	pub fn of(from_inclusive: &java::lang::Double, to_inclusive: &java::lang::Double) -> crate::org::apache::commons::lang3::double_range::DoubleRange {
+	pub fn of(from_inclusive: &Double, to_inclusive: &Double) -> DoubleRange {
 		return DoubleRange::new(from_inclusive, to_inclusive);
 	}
 
-	fn new(number1: &java::lang::Double, number2: &java::lang::Double) -> crate::org::apache::commons::lang3::double_range::DoubleRange {
+	fn new(number1: &Double, number2: &Double) -> DoubleRange {
 		DoubleRange {
 			base: NumberRange::new(number1, number2, null),
 		}

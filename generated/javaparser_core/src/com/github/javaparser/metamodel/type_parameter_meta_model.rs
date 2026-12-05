@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::r#type::type_parameter::TypeParameter;
 use java::util::Optional;
@@ -9,13 +10,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct TypeParameterMetaModel {
-	base: crate::com::github::javaparser::metamodel::reference_type_meta_model::ReferenceTypeMetaModel,
-	name_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_bound_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: ReferenceTypeMetaModel,
+	name_property_meta_model: PropertyMetaModel,
+	type_bound_property_meta_model: PropertyMetaModel,
 }
 
 impl TypeParameterMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::type_parameter_meta_model::TypeParameterMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> TypeParameterMetaModel {
 		TypeParameterMetaModel {
 			base: ReferenceTypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<TypeParameter>(), "TypeParameter", "com.github.javaparser.ast.type", false, false),
 			name_property_meta_model: null,

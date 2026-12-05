@@ -1,11 +1,13 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
+
 /// This validator validates according to Java 18 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/18/">https://openjdk.java.net/projects/jdk/18/</a>
 pub struct Java18Validator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java17_validator::Java17Validator,
+	base: Java17Validator,
 }
 
 impl Java18Validator {
-	pub fn new() -> crate::com::github::javaparser::ast::validator::language_level_validations::java18_validator::Java18Validator {
+	pub fn new() -> Java18Validator {
 		Java18Validator {
 			base: Java17Validator::new(),
 		}

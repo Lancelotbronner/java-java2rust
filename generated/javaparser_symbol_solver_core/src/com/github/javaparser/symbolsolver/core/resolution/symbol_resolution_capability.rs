@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::core::resolution::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
 use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
@@ -7,5 +9,5 @@ pub trait SymbolResolutionCapability {
 	/// @param name Field / symbol name.
 	/// @param typeSolver Symbol solver to resolve type usage.
 	/// @return Symbol reference of the resolved value.
-	fn solve_symbol(&self, name: &java::lang::String, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
+	fn solve_symbol(&self, name: &String, type_solver: &TypeSolver) -> SymbolReference;
 }

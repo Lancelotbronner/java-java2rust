@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::builder::*;
+use java::lang::*;
 use java::lang::reflect::AccessibleObject;
 use java::lang::reflect::Field;
 use java::lang::reflect::Modifier;
@@ -73,7 +75,7 @@ impl CompareToBuilder {
 	/// @param builder  {@link CompareToBuilder} to append to
 	/// @param useTransients  whether to compare transient fields
 	/// @param excludeFields  fields to exclude
-	fn reflection_append(lhs: &java::lang::Object, rhs: &java::lang::Object, clazz: &java::lang::Class, builder: &crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder, use_transients: bool, exclude_fields: &[java::lang::String]) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn reflection_append(lhs: &Object, rhs: &Object, clazz: &Class, builder: &CompareToBuilder, use_transients: bool, exclude_fields: &[String]) /* thrown(java.lang.IllegalArgumentException) */ {
 		/* final */ let fields: [Field; _] = clazz.getDeclaredFields();
 		AccessibleObject::setAccessible(fields, true);
 		{
@@ -110,8 +112,8 @@ impl CompareToBuilder {
 	/// {@code null}
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
-	pub fn reflection_compare(lhs: &java::lang::Object, rhs: &java::lang::Object) -> i32 {
-		return crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder::reflection_compare(lhs, rhs, false, null)?;
+	pub fn reflection_compare(lhs: &Object, rhs: &Object) -> i32 {
+		return CompareToBuilder::reflection_compare(lhs, rhs, false, null)?;
 	}
 
 	/// Compares two {@link Object}s via reflection.
@@ -136,8 +138,8 @@ impl CompareToBuilder {
 	/// (but not both) is {@code null}
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
-	pub fn reflection_compare(lhs: &java::lang::Object, rhs: &java::lang::Object, compare_transients: bool) -> i32 {
-		return crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder::reflection_compare(lhs, rhs, compare_transients, null)?;
+	pub fn reflection_compare(lhs: &Object, rhs: &Object, compare_transients: bool) -> i32 {
+		return CompareToBuilder::reflection_compare(lhs, rhs, compare_transients, null)?;
 	}
 
 	/// Compares two {@link Object}s via reflection.
@@ -166,7 +168,7 @@ impl CompareToBuilder {
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
 	/// @since 2.2 (2.0 as {@code reflectionCompare(Object, Object, boolean, Class)})
-	pub fn reflection_compare(lhs: &java::lang::Object, rhs: &java::lang::Object, compare_transients: bool, reflect_up_to_class: &java::lang::Class, exclude_fields: &[java::lang::String]) -> i32 {
+	pub fn reflection_compare(lhs: &Object, rhs: &Object, compare_transients: bool, reflect_up_to_class: &Class, exclude_fields: &[String]) -> i32 {
 		if lhs == rhs {
 			return 0;
 		}
@@ -177,10 +179,10 @@ impl CompareToBuilder {
 			return Err(ClassCastException::new());
 		}
 		/* final */ let compare_to_builder: CompareToBuilder = CompareToBuilder::new();
-		crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder::reflection_append(lhs, rhs, lhs_clazz, compare_to_builder, compare_transients, exclude_fields)?;
+		CompareToBuilder::reflection_append(lhs, rhs, lhs_clazz, compare_to_builder, compare_transients, exclude_fields)?;
 		while lhs_clazz.getSuperclass() != null && lhs_clazz != reflect_up_to_class {
 			lhs_clazz = lhs_clazz.getSuperclass();
-			crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder::reflection_append(lhs, rhs, lhs_clazz, compare_to_builder, compare_transients, exclude_fields)?;
+			CompareToBuilder::reflection_append(lhs, rhs, lhs_clazz, compare_to_builder, compare_transients, exclude_fields)?;
 		}
 		return compare_to_builder.to_comparison();
 	}
@@ -208,8 +210,8 @@ impl CompareToBuilder {
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
 	/// @since 2.2
-	pub fn reflection_compare(lhs: &java::lang::Object, rhs: &java::lang::Object, exclude_fields: &java::util::Collection) -> i32 {
-		return crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder::reflection_compare(lhs, rhs, &ReflectionToStringBuilder::to_no_null_string_array(exclude_fields));
+	pub fn reflection_compare(lhs: &Object, rhs: &Object, exclude_fields: &Collection) -> i32 {
+		return CompareToBuilder::reflection_compare(lhs, rhs, &ReflectionToStringBuilder::to_no_null_string_array(exclude_fields));
 	}
 
 	/// Compares two {@link Object}s via reflection.
@@ -235,11 +237,11 @@ impl CompareToBuilder {
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
 	/// @since 2.2
-	pub fn reflection_compare(lhs: &java::lang::Object, rhs: &java::lang::Object, exclude_fields: &[java::lang::String]) -> i32 {
-		return crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder::reflection_compare(lhs, rhs, false, null, exclude_fields)?;
+	pub fn reflection_compare(lhs: &Object, rhs: &Object, exclude_fields: &[String]) -> i32 {
+		return CompareToBuilder::reflection_compare(lhs, rhs, false, null, exclude_fields)?;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn new() -> CompareToBuilder {
 		let mut self_ = CompareToBuilder {
 			comparison: 0,
 		};
@@ -253,7 +255,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side value
 	/// @param rhs  right-hand side value
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: bool, rhs: bool) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: bool, rhs: bool) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -279,7 +281,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side array
 	/// @param rhs  right-hand side array
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[bool], rhs: &[bool]) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &[bool], rhs: &[bool]) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -313,7 +315,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side value
 	/// @param rhs  right-hand side value
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: i8, rhs: i8) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: i8, rhs: i8) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -332,7 +334,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side array
 	/// @param rhs  right-hand side array
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[i8], rhs: &[i8]) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &[i8], rhs: &[i8]) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -366,7 +368,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side value
 	/// @param rhs  right-hand side value
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: u16, rhs: u16) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: u16, rhs: u16) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -385,7 +387,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side array
 	/// @param rhs  right-hand side array
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[u16], rhs: &[u16]) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &[u16], rhs: &[u16]) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -422,7 +424,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side value
 	/// @param rhs  right-hand side value
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: f64, rhs: f64) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: f64, rhs: f64) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -441,7 +443,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side array
 	/// @param rhs  right-hand side array
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[f64], rhs: &[f64]) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &[f64], rhs: &[f64]) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -478,7 +480,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side value
 	/// @param rhs  right-hand side value
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: f32, rhs: f32) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: f32, rhs: f32) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -497,7 +499,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side array
 	/// @param rhs  right-hand side array
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[f32], rhs: &[f32]) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &[f32], rhs: &[f32]) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -531,7 +533,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side value
 	/// @param rhs  right-hand side value
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: i32, rhs: i32) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: i32, rhs: i32) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -550,7 +552,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side array
 	/// @param rhs  right-hand side array
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[i32], rhs: &[i32]) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &[i32], rhs: &[i32]) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -584,7 +586,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side value
 	/// @param rhs  right-hand side value
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: i64, rhs: i64) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: i64, rhs: i64) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -603,7 +605,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side array
 	/// @param rhs  right-hand side array
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[i64], rhs: &[i64]) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &[i64], rhs: &[i64]) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -646,7 +648,7 @@ impl CompareToBuilder {
 	/// @return {@code this} instance.
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
-	pub fn append(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &Object, rhs: &Object) -> CompareToBuilder {
 		return self.append(lhs, rhs, null);
 	}
 
@@ -670,7 +672,7 @@ impl CompareToBuilder {
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
 	/// @since 2.0
-	pub fn append(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object, comparator: &java::util::Comparator) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &Object, rhs: &Object, comparator: &Comparator) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -714,7 +716,7 @@ impl CompareToBuilder {
 	/// @return {@code this} instance.
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
-	pub fn append(&mut self, lhs: &[java::lang::Object], rhs: &[java::lang::Object]) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &[Object], rhs: &[Object]) -> CompareToBuilder {
 		return self.append(lhs, rhs, null);
 	}
 
@@ -736,7 +738,7 @@ impl CompareToBuilder {
 	/// @throws ClassCastException  if {@code rhs} is not assignment-compatible
 	/// with {@code lhs}
 	/// @since 2.0
-	pub fn append(&mut self, lhs: &[java::lang::Object], rhs: &[java::lang::Object], comparator: &java::util::Comparator) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &[Object], rhs: &[Object], comparator: &Comparator) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -770,7 +772,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side value
 	/// @param rhs  right-hand side value
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: i16, rhs: i16) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: i16, rhs: i16) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -789,7 +791,7 @@ impl CompareToBuilder {
 	/// @param lhs  left-hand side array
 	/// @param rhs  right-hand side array
 	/// @return {@code this} instance.
-	pub fn append(&mut self, lhs: &[i16], rhs: &[i16]) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append(&mut self, lhs: &[i16], rhs: &[i16]) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -818,7 +820,7 @@ impl CompareToBuilder {
 		return self;
 	}
 
-	fn append_array(&mut self, lhs: &java::lang::Object, rhs: &java::lang::Object, comparator: &java::util::Comparator) {
+	fn append_array(&mut self, lhs: &Object, rhs: &Object, comparator: &Comparator) {
 		// throws a ClassCastException if rhs is not the correct array type
 		if java::lang::instance_of::<[i64; _]>(lhs) {
 			self.append(lhs as [i64; _], rhs as [i64; _]);
@@ -848,7 +850,7 @@ impl CompareToBuilder {
 	/// @param superCompareTo  result of calling {@code super.compareTo(Object)}
 	/// @return {@code this} instance.
 	/// @since 2.0
-	pub fn append_super(&mut self, super_compare_to: i32) -> crate::org::apache::commons::lang3::builder::compare_to_builder::CompareToBuilder {
+	pub fn append_super(&mut self, super_compare_to: i32) -> CompareToBuilder {
 		if self.comparison != 0 {
 			return self;
 		}
@@ -863,7 +865,7 @@ impl CompareToBuilder {
 	/// @return final comparison result as an Integer
 	/// @see #toComparison()
 	/// @since 3.0
-	pub fn build(&self) -> java::lang::Integer {
+	pub fn build(&self) -> Integer {
 		return Integer::valueOf(&self.to_comparison());
 	}
 
@@ -878,4 +880,4 @@ impl CompareToBuilder {
 	}
 }
 
-impl crate::org::apache::commons::lang3::builder::builder::Builder for CompareToBuilder {}
+impl Builder for CompareToBuilder {}

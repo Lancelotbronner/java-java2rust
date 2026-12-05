@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::stmt::unparsable_stmt::UnparsableStmt;
 use java::util::Optional;
@@ -9,11 +10,11 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct UnparsableStmtMetaModel {
-	base: crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel,
+	base: StatementMetaModel,
 }
 
 impl UnparsableStmtMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::unparsable_stmt_meta_model::UnparsableStmtMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> UnparsableStmtMetaModel {
 		UnparsableStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<UnparsableStmt>(), "UnparsableStmt", "com.github.javaparser.ast.stmt", false, false),
 		}

@@ -1,15 +1,17 @@
+use crate::org::apache::commons::lang3::function::*;
+use java::lang::*;
 use java::util::function::ObjDoubleConsumer;
 
 /// A functional interface like {@link ObjDoubleConsumer} that declares a {@link Throwable}.
 /// @param <T> the type of the object argument to the operation.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableObjDoubleConsumer<T, E: java::lang::Throwable> {
+pub trait FailableObjDoubleConsumer<T, E: Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <T> the type of the object argument to the operation.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_obj_double_consumer::FailableObjDoubleConsumer {
+	fn nop<T, E: Throwable>() -> FailableObjDoubleConsumer {
 		return self.NOP;
 	}
 

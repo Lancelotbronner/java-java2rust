@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::symbolsolver::cache::*;
 use javaparser_core::com::github::javaparser::resolution::cache::cache::Cache;
 use javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats;
 use java::util::Optional;
@@ -12,14 +13,14 @@ impl<K, V> NoCache {
 	/// @param <expectedK> The expected type for the key.
 	/// @param <expectedV> The expected type for the value.
 	/// @return A newly created instance of {@link NoCache}.
-	pub fn create<expectedK, expectedV>() -> crate::com::github::javaparser::symbolsolver::cache::no_cache::NoCache {
+	pub fn create<expectedK, expectedV>() -> NoCache {
 		return NoCache::new();
 	}
 
 	pub fn put(&self, key: K, value: V) {// Nothing to do here.
 	}
 
-	pub fn get(&self, key: K) -> java::util::Optional {
+	pub fn get(&self, key: K) -> Optional {
 		return Optional::empty();
 	}
 
@@ -41,9 +42,9 @@ impl<K, V> NoCache {
 		return true;
 	}
 
-	pub fn stats(&self) -> javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats {
+	pub fn stats(&self) -> CacheStats {
 		return DefaultCacheStats::new();
 	}
 }
 
-impl<K, V> crate::com::github::javaparser::resolution::cache::cache::Cache for NoCache<K, V> {}
+impl<K, V> Cache for NoCache<K, V> {}

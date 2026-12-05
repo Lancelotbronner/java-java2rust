@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::io::Serializable;
 use java::util::Collections;
 use java::util::HashMap;
@@ -11,7 +13,7 @@ use java::util::stream::Stream;
 /// <p>#ThreadSafe#</p>
 /// @since 1.0
 pub struct CharSet {
-	set: java::util::Set = Collections::synchronizedSet(HashSet::new()),
+	set: Set = Collections::synchronizedSet(HashSet::new()),
 }
 
 impl CharSet {
@@ -76,7 +78,7 @@ impl CharSet {
 	/// @param setStrs  Strings to merge into the set, may be null
 	/// @return a CharSet instance
 	/// @since 2.4
-	pub fn get_instance(set_strs: &[java::lang::String]) -> crate::org::apache::commons::lang3::char_set::CharSet {
+	pub fn get_instance(set_strs: &[String]) -> CharSet {
 		if set_strs == null {
 			unimplemented!();
 		}
@@ -89,7 +91,7 @@ impl CharSet {
 		return CharSet::new(set_strs);
 	}
 
-	fn new(set: &[java::lang::String]) -> crate::org::apache::commons::lang3::char_set::CharSet {
+	fn new(set: &[String]) -> CharSet {
 		let mut self_ = CharSet {
 			..
 		};
@@ -100,7 +102,7 @@ impl CharSet {
 
 	/// Add a set definition string to the {@link CharSet}.
 	/// @param str  set definition string
-	fn add(&self, str: &java::lang::String) {
+	fn add(&self, str: &String) {
 		if str == null {
 			return;
 		}
@@ -146,7 +148,7 @@ impl CharSet {
 	/// @param obj  the object to compare to
 	/// @return true if equal
 	/// @since 2.0
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -163,7 +165,7 @@ impl CharSet {
 	// NOTE: This is no longer public as CharRange is no longer a public class.
 	//       It may be replaced when CharSet moves to Range.
 	/*public*/
-	fn get_char_ranges(&self) -> &[crate::org::apache::commons::lang3::char_range::CharRange] {
+	fn get_char_ranges(&self) -> &[CharRange] {
 		return self.set.toArray(crate::org::apache::commons::lang3::char_range::EMPTY_ARRAY);
 	}
 
@@ -176,21 +178,21 @@ impl CharSet {
 
 	/// Gets a string representation of the set.
 	/// @return string representation of the set
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.set.toString();
 	}
 }
 
-impl java::io::Serializable for CharSet {}
+impl Serializable for CharSet {}
 
-pub static EMPTY: crate::org::apache::commons::lang3::char_set::CharSet = CharSet::new(null as String);
+pub static EMPTY: CharSet = CharSet::new(null as String);
 
-pub static ASCII_ALPHA: crate::org::apache::commons::lang3::char_set::CharSet = CharSet::new("a-zA-Z");
+pub static ASCII_ALPHA: CharSet = CharSet::new("a-zA-Z");
 
-pub static ASCII_ALPHA_LOWER: crate::org::apache::commons::lang3::char_set::CharSet = CharSet::new("a-z");
+pub static ASCII_ALPHA_LOWER: CharSet = CharSet::new("a-z");
 
-pub static ASCII_ALPHA_UPPER: crate::org::apache::commons::lang3::char_set::CharSet = CharSet::new("A-Z");
+pub static ASCII_ALPHA_UPPER: CharSet = CharSet::new("A-Z");
 
-pub static ASCII_NUMERIC: crate::org::apache::commons::lang3::char_set::CharSet = CharSet::new("0-9");
+pub static ASCII_NUMERIC: CharSet = CharSet::new("0-9");
 
-static COMMON: java::util::Map = Collections::synchronizedMap(HashMap::new());
+static COMMON: Map = Collections::synchronizedMap(HashMap::new());

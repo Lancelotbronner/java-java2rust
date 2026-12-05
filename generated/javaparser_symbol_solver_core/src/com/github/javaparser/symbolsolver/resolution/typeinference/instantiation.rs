@@ -1,13 +1,15 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
 /// @author Federico Tomassetti
 pub struct Instantiation {
-	inference_variable: crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable,
-	proper_type: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	inference_variable: InferenceVariable,
+	proper_type: ResolvedType,
 }
 
 impl Instantiation {
-	pub fn new(inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable, proper_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::instantiation::Instantiation {
+	pub fn new(inference_variable: &InferenceVariable, proper_type: &ResolvedType) -> Instantiation {
 		let mut self_ = Instantiation {
 			inference_variable: null,
 			proper_type: null,
@@ -18,15 +20,15 @@ impl Instantiation {
 		self_
 	}
 
-	pub fn get_inference_variable(&self) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable {
+	pub fn get_inference_variable(&self) -> InferenceVariable {
 		return self.inference_variable;
 	}
 
-	pub fn get_proper_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_proper_type(&self) -> ResolvedType {
 		return self.proper_type;
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -46,7 +48,7 @@ impl Instantiation {
 		return result;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "Instantiation{" + "inferenceVariable=" + self.inference_variable + ", properType=" + self.proper_type + '}';
 	}
 }

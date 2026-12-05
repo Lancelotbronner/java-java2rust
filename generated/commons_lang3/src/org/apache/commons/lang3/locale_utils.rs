@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::util::ArrayList;
 use java::util::Arrays;
 use java::util::Collections;
@@ -23,7 +25,7 @@ pub struct LocaleUtils;
 impl LocaleUtils {
 	const UNDERSCORE: u16 = '_';
 
-	const UNDETERMINED: java::lang::String = "und";
+	const UNDETERMINED: String = "und";
 
 	const DASH: u16 = '-';
 
@@ -33,12 +35,12 @@ impl LocaleUtils {
 	/// called.
 	/// </p>
 	/// @return the unmodifiable and sorted list of available locales.
-	pub fn available_locale_list() -> java::util::List {
+	pub fn available_locale_list() -> List {
 		return crate::org::apache::commons::lang3::locale_utils::AVAILABLE_LOCALE_ULIST;
 	}
 
-	fn available_locale_list(predicate: &java::util::function::Predicate) -> java::util::List {
-		return crate::org::apache::commons::lang3::locale_utils::LocaleUtils::available_locale_list().stream().filter(predicate).collect(&Collectors::toList());
+	fn available_locale_list(predicate: &Predicate) -> List {
+		return LocaleUtils::available_locale_list().stream().filter(predicate).collect(&Collectors::toList());
 	}
 
 	/// Obtains an unmodifiable set of installed locales.
@@ -47,7 +49,7 @@ impl LocaleUtils {
 	/// called.
 	/// </p>
 	/// @return the unmodifiable set of available locales.
-	pub fn available_locale_set() -> java::util::Set {
+	pub fn available_locale_set() -> Set {
 		return crate::org::apache::commons::lang3::locale_utils::AVAILABLE_LOCALE_USET;
 	}
 
@@ -57,60 +59,60 @@ impl LocaleUtils {
 	/// </p>
 	/// @param languageCode the 2 letter language code, null returns empty.
 	/// @return an unmodifiable List of Locale objects, not null.
-	pub fn countries_by_language(language_code: &java::lang::String) -> java::util::List {
+	pub fn countries_by_language(language_code: &String) -> List {
 		if language_code == null {
 			return Collections::emptyList();
 		}
-		return crate::org::apache::commons::lang3::locale_utils::cCountriesByLanguage.computeIfAbsent(language_code, |lc| Collections::unmodifiableList(&crate::org::apache::commons::lang3::locale_utils::LocaleUtils::available_locale_list(|locale| language_code.equals(&locale.getLanguage()) && !crate::org::apache::commons::lang3::locale_utils::LocaleUtils::has_country(locale) && crate::org::apache::commons::lang3::locale_utils::LocaleUtils::has_variant(locale))));
+		return crate::org::apache::commons::lang3::locale_utils::cCountriesByLanguage.computeIfAbsent(language_code, |lc| Collections::unmodifiableList(&LocaleUtils::available_locale_list(|locale| language_code.equals(&locale.getLanguage()) && !LocaleUtils::has_country(locale) && LocaleUtils::has_variant(locale))));
 	}
 
 	/// Tests whether the given Locale defines a variant.
 	/// @param locale The Locale to test.
 	/// @return whether the given Locale defines a variant.
-	fn has_country(locale: &java::util::Locale) -> bool {
+	fn has_country(locale: &Locale) -> bool {
 		return locale.getCountry().isEmpty();
 	}
 
 	/// Tests whether the given Locale defines a country.
 	/// @param locale The Locale to test.
 	/// @return whether the given Locale defines a country.
-	fn has_variant(locale: &java::util::Locale) -> bool {
+	fn has_variant(locale: &Locale) -> bool {
 		return locale.getVariant().isEmpty();
 	}
 
 	/// Tests whether the given string is the length of an <a href="https://www.iso.org/iso-3166-country-codes.html">ISO 3166</a> alpha-2 country code.
 	/// @param str The string to test.
 	/// @return whether the given string is the length of an <a href="https://www.iso.org/iso-3166-country-codes.html">ISO 3166</a> alpha-2 country code.
-	fn is_alpha2_len(str: &java::lang::String) -> bool {
+	fn is_alpha2_len(str: &String) -> bool {
 		return str.length() == 2;
 	}
 
 	/// Tests whether the given string is the length of an <a href="https://www.iso.org/iso-3166-country-codes.html">ISO 3166</a> alpha-3 country code.
 	/// @param str The string to test.
 	/// @return whether the given string is the length of an <a href="https://www.iso.org/iso-3166-country-codes.html">ISO 3166</a> alpha-3 country code.
-	fn is_alpha3_len(str: &java::lang::String) -> bool {
+	fn is_alpha3_len(str: &String) -> bool {
 		return str.length() == 3;
 	}
 
 	/// Checks if the locale specified is in the set of available locales.
 	/// @param locale the Locale object to check if it is available.
 	/// @return true if the locale is a known locale.
-	pub fn is_available_locale(locale: &java::util::Locale) -> bool {
-		return crate::org::apache::commons::lang3::locale_utils::LocaleUtils::available_locale_set().contains(locale);
+	pub fn is_available_locale(locale: &Locale) -> bool {
+		return LocaleUtils::available_locale_set().contains(locale);
 	}
 
 	/// Tests whether the given String is a <a href="https://www.iso.org/iso-3166-country-codes.html">ISO 3166</a> alpha-2 country code.
 	/// @param str the String to check.
 	/// @return true, is the given String is a <a href="https://www.iso.org/iso-3166-country-codes.html">ISO 3166</a> compliant country code.
-	fn is_i_s_o3166_country_code(str: &java::lang::String) -> bool {
-		return StringUtils::is_all_upper_case(str) && crate::org::apache::commons::lang3::locale_utils::LocaleUtils::is_alpha2_len(str);
+	fn is_i_s_o3166_country_code(str: &String) -> bool {
+		return StringUtils::is_all_upper_case(str) && LocaleUtils::is_alpha2_len(str);
 	}
 
 	/// Tests whether the given String is a <a href="https://www.iso.org/iso-639-language-code">ISO 639</a> compliant language code.
 	/// @param str the String to check.
 	/// @return true, if the given String is a <a href="https://www.iso.org/iso-639-language-code">ISO 639</a> compliant language code.
-	fn is_i_s_o639_language_code(str: &java::lang::String) -> bool {
-		return StringUtils::is_all_lower_case(str) && (crate::org::apache::commons::lang3::locale_utils::LocaleUtils::is_alpha2_len(str) || crate::org::apache::commons::lang3::locale_utils::LocaleUtils::is_alpha3_len(str));
+	fn is_i_s_o639_language_code(str: &String) -> bool {
+		return StringUtils::is_all_lower_case(str) && (LocaleUtils::is_alpha2_len(str) || LocaleUtils::is_alpha3_len(str));
 	}
 
 	/// Tests whether a Locale's language is undetermined.
@@ -122,15 +124,15 @@ impl LocaleUtils {
 	/// @return whether a Locale's language is undetermined.
 	/// @see Locale#toLanguageTag()
 	/// @since 3.14.0
-	pub fn is_language_undetermined(locale: &java::util::Locale) -> bool {
+	pub fn is_language_undetermined(locale: &Locale) -> bool {
 		return locale == null || crate::org::apache::commons::lang3::locale_utils::LocaleUtils::UNDETERMINED.equals(&locale.toLanguageTag());
 	}
 
 	/// TestsNo whether the given String is a UN M.49 numeric area code.
 	/// @param str the String to check.
 	/// @return true, is the given String is a UN M.49 numeric area code.
-	fn is_numeric_area_code(str: &java::lang::String) -> bool {
-		return StringUtils::is_numeric(str) && crate::org::apache::commons::lang3::locale_utils::LocaleUtils::is_alpha3_len(str);
+	fn is_numeric_area_code(str: &String) -> bool {
+		return StringUtils::is_numeric(str) && LocaleUtils::is_alpha3_len(str);
 	}
 
 	/// Obtains the list of languages supported for a given country.
@@ -139,11 +141,11 @@ impl LocaleUtils {
 	/// </p>
 	/// @param countryCode the 2-letter country code, null returns empty.
 	/// @return an unmodifiable List of Locale objects, not null.
-	pub fn languages_by_country(country_code: &java::lang::String) -> java::util::List {
+	pub fn languages_by_country(country_code: &String) -> List {
 		if country_code == null {
 			return Collections::emptyList();
 		}
-		return crate::org::apache::commons::lang3::locale_utils::cLanguagesByCountry.computeIfAbsent(country_code, |k| Collections::unmodifiableList(&crate::org::apache::commons::lang3::locale_utils::LocaleUtils::available_locale_list(|locale| country_code.equals(&locale.getCountry()) && crate::org::apache::commons::lang3::locale_utils::LocaleUtils::has_variant(locale))));
+		return crate::org::apache::commons::lang3::locale_utils::cLanguagesByCountry.computeIfAbsent(country_code, |k| Collections::unmodifiableList(&LocaleUtils::available_locale_list(|locale| country_code.equals(&locale.getCountry()) && LocaleUtils::has_variant(locale))));
 	}
 
 	/// Obtains the list of locales to search through when performing a locale search.
@@ -153,8 +155,8 @@ impl LocaleUtils {
 	/// </pre>
 	/// @param locale the locale to start from.
 	/// @return the unmodifiable list of Locale objects, 0 being locale, not null.
-	pub fn locale_lookup_list(locale: &java::util::Locale) -> java::util::List {
-		return crate::org::apache::commons::lang3::locale_utils::LocaleUtils::locale_lookup_list(locale, locale);
+	pub fn locale_lookup_list(locale: &Locale) -> List {
+		return LocaleUtils::locale_lookup_list(locale, locale);
 	}
 
 	/// Obtains the list of locales to search through when performing a locale search.
@@ -169,14 +171,14 @@ impl LocaleUtils {
 	/// @param locale        the locale to start from, null returns empty list.
 	/// @param defaultLocale the default locale to use if no other is found.
 	/// @return the unmodifiable list of Locale objects, 0 being locale, not null.
-	pub fn locale_lookup_list(locale: &java::util::Locale, default_locale: &java::util::Locale) -> java::util::List {
+	pub fn locale_lookup_list(locale: &Locale, default_locale: &Locale) -> List {
 		/* final */ let list: List = ArrayList::new(4);
 		if locale != null {
 			list.add(locale);
-			if !crate::org::apache::commons::lang3::locale_utils::LocaleUtils::has_variant(locale) {
+			if !LocaleUtils::has_variant(locale) {
 				list.add(Locale::new(&locale.getLanguage(), &locale.getCountry()));
 			}
-			if !crate::org::apache::commons::lang3::locale_utils::LocaleUtils::has_country(locale) {
+			if !LocaleUtils::has_country(locale) {
 				list.add(Locale::new(&locale.getLanguage(), crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY));
 			}
 			if !list.contains(default_locale) {
@@ -192,7 +194,7 @@ impl LocaleUtils {
 	/// @throws NullPointerException thrown if either argument is null.
 	/// @return a new new Locale for the given country.
 	/// @see Locale#Locale(String, String)
-	fn of_country(country: &java::lang::String) -> java::util::Locale {
+	fn of_country(country: &String) -> Locale {
 		return Locale::new(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, country);
 	}
 
@@ -204,8 +206,8 @@ impl LocaleUtils {
 	/// @return a Locale parsed from the given String.
 	/// @throws IllegalArgumentException if the given String cannot be parsed.
 	/// @see Locale
-	fn parse_locale(str: &java::lang::String) -> java::util::Locale {
-		if crate::org::apache::commons::lang3::locale_utils::LocaleUtils::is_i_s_o639_language_code(str) {
+	fn parse_locale(str: &String) -> Locale {
+		if LocaleUtils::is_i_s_o639_language_code(str) {
 			return Locale::new(str);
 		}
 		/* final */ let limit: i32 = 3;
@@ -214,13 +216,13 @@ impl LocaleUtils {
 		/* final */ let language: String = segments[0];
 		if segments.length == 2 {
 			/* final */ let country: String = segments[1];
-			if crate::org::apache::commons::lang3::locale_utils::LocaleUtils::is_i_s_o639_language_code(language) && crate::org::apache::commons::lang3::locale_utils::LocaleUtils::is_i_s_o3166_country_code(country) || crate::org::apache::commons::lang3::locale_utils::LocaleUtils::is_numeric_area_code(country) {
+			if LocaleUtils::is_i_s_o639_language_code(language) && LocaleUtils::is_i_s_o3166_country_code(country) || LocaleUtils::is_numeric_area_code(country) {
 				return Locale::new(language, country);
 			}
 		} else if segments.length == limit {
 			/* final */ let country: String = segments[1];
 			/* final */ let variant: String = segments[2];
-			if crate::org::apache::commons::lang3::locale_utils::LocaleUtils::is_i_s_o639_language_code(language) && (country.isEmpty() || crate::org::apache::commons::lang3::locale_utils::LocaleUtils::is_i_s_o3166_country_code(country) || crate::org::apache::commons::lang3::locale_utils::LocaleUtils::is_numeric_area_code(country)) && !variant.isEmpty() {
+			if LocaleUtils::is_i_s_o639_language_code(language) && (country.isEmpty() || LocaleUtils::is_i_s_o3166_country_code(country) || LocaleUtils::is_numeric_area_code(country)) && !variant.isEmpty() {
 				return Locale::new(language, country, variant);
 			}
 		}
@@ -234,7 +236,7 @@ impl LocaleUtils {
 	/// @param locale a locale or {@code null}.
 	/// @return the given locale if non-{@code null}, otherwise {@link Locale#getDefault()}.
 	/// @since 3.12.0
-	pub fn to_locale(locale: &java::util::Locale) -> java::util::Locale {
+	pub fn to_locale(locale: &Locale) -> Locale {
 		return if locale != null { locale } else { Locale::getDefault() };
 	}
 
@@ -264,7 +266,7 @@ impl LocaleUtils {
 	/// @throws IllegalArgumentException if the string is an invalid format.
 	/// @see Locale#forLanguageTag(String)
 	/// @see Locale#getISOCountries()
-	pub fn to_locale(str: &java::lang::String) -> java::util::Locale {
+	pub fn to_locale(str: &String) -> Locale {
 		if str == null {
 			// TODO Should this return the default locale?
 			unimplemented!();
@@ -302,18 +304,18 @@ impl LocaleUtils {
 			}
 			return Locale::new(crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, &str.substring(1, 3), &str.substring(4));
 		}
-		return crate::org::apache::commons::lang3::locale_utils::LocaleUtils::parse_locale(str)?;
+		return LocaleUtils::parse_locale(str)?;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::locale_utils::LocaleUtils {
+	pub fn new() -> LocaleUtils {
 	// empty
 		LocaleUtils
 	}
 }
 
-static cLanguagesByCountry: java::util::concurrent::ConcurrentMap = ConcurrentHashMap::new();
+static cLanguagesByCountry: ConcurrentMap = ConcurrentHashMap::new();
 
-static cCountriesByLanguage: java::util::concurrent::ConcurrentMap = ConcurrentHashMap::new();
+static cCountriesByLanguage: ConcurrentMap = ConcurrentHashMap::new();
 
 /// Avoids synchronization, initializes on demand.
 struct SyncAvoid;
@@ -325,6 +327,6 @@ impl SyncAvoid {
 	// }
 }
 
-static AVAILABLE_LOCALE_ULIST: java::util::List;
+static AVAILABLE_LOCALE_ULIST: List;
 
-static AVAILABLE_LOCALE_USET: java::util::Set;
+static AVAILABLE_LOCALE_USET: Set;

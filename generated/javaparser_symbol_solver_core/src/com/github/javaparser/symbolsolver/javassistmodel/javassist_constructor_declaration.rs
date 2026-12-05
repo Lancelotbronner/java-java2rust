@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javassistmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration;
@@ -11,16 +13,16 @@ use java::util::List;
 /// @author Fred Lefévère-Laoide
 pub struct JavassistConstructorDeclaration {
 	ct_constructor: /* Java */ CtConstructor,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	method_like_adaper: crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_method_like_declaration_adapter::JavassistMethodLikeDeclarationAdapter,
+	type_solver: TypeSolver,
+	method_like_adaper: JavassistMethodLikeDeclarationAdapter,
 }
 
 impl JavassistConstructorDeclaration {
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.getClass().getSimpleName() + "{" + "ctConstructor=" + self.ct_constructor.get_name() + ", typeSolver=" + self.type_solver + '}';
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.ct_constructor.get_name();
 	}
 
@@ -36,7 +38,7 @@ impl JavassistConstructorDeclaration {
 		return false;
 	}
 
-	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	pub fn declaring_type(&self) -> ResolvedReferenceTypeDeclaration {
 		return JavassistFactory::to_type_declaration(&self.ct_constructor.get_declaring_class(), self.type_solver);
 	}
 
@@ -44,15 +46,15 @@ impl JavassistConstructorDeclaration {
 		return self.method_like_adaper.get_number_of_params();
 	}
 
-	pub fn get_param(&self, i: i32) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration {
+	pub fn get_param(&self, i: i32) -> ResolvedParameterDeclaration {
 		return self.method_like_adaper.get_param(i);
 	}
 
-	pub fn get_type_parameters(&self) -> java::util::List {
+	pub fn get_type_parameters(&self) -> List {
 		return self.method_like_adaper.get_type_parameters();
 	}
 
-	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
+	pub fn access_specifier(&self) -> AccessSpecifier {
 		return JavassistFactory::modifiers_to_access_level(&self.ct_constructor.get_modifiers());
 	}
 
@@ -60,19 +62,19 @@ impl JavassistConstructorDeclaration {
 		return self.method_like_adaper.get_number_of_specified_exceptions();
 	}
 
-	pub fn get_specified_exception(&self, index: i32) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_specified_exception(&self, index: i32) -> ResolvedType {
 		return self.method_like_adaper.get_specified_exception(index)?;
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_constructor_declaration::ResolvedConstructorDeclaration for JavassistConstructorDeclaration {}
+impl ResolvedConstructorDeclaration for JavassistConstructorDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration for JavassistConstructorDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration for JavassistConstructorDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavassistConstructorDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavassistConstructorDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavassistConstructorDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavassistConstructorDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for JavassistConstructorDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for JavassistConstructorDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for JavassistConstructorDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for JavassistConstructorDeclaration {}

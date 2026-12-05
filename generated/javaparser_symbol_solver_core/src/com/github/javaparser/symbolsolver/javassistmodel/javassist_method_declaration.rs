@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javassistmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::resolution::context::Context;
@@ -17,8 +19,8 @@ use java::util::List;
 /// @author Federico Tomassetti
 pub struct JavassistMethodDeclaration {
 	ct_method: /* Java */ CtMethod,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	method_like_adaper: crate::com::github::javaparser::symbolsolver::javassistmodel::javassist_method_like_declaration_adapter::JavassistMethodLikeDeclarationAdapter,
+	type_solver: TypeSolver,
+	method_like_adaper: JavassistMethodLikeDeclarationAdapter,
 }
 
 impl JavassistMethodDeclaration {
@@ -30,11 +32,11 @@ impl JavassistMethodDeclaration {
 		return Modifier::is_static(&self.ct_method.get_modifiers());
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "JavassistMethodDeclaration{" + "ctMethod=" + self.ct_method + '}';
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.ct_method.get_name();
 	}
 
@@ -50,11 +52,11 @@ impl JavassistMethodDeclaration {
 		return false;
 	}
 
-	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	pub fn declaring_type(&self) -> ResolvedReferenceTypeDeclaration {
 		return JavassistFactory::to_type_declaration(&self.ct_method.get_declaring_class(), self.type_solver);
 	}
 
-	pub fn get_return_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_return_type(&self) -> ResolvedType {
 		return self.method_like_adaper.get_return_type();
 	}
 
@@ -62,15 +64,15 @@ impl JavassistMethodDeclaration {
 		return self.method_like_adaper.get_number_of_params();
 	}
 
-	pub fn get_param(&self, i: i32) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration {
+	pub fn get_param(&self, i: i32) -> ResolvedParameterDeclaration {
 		return self.method_like_adaper.get_param(i);
 	}
 
-	pub fn get_usage(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn get_usage(&self, node: &Node) -> MethodUsage {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	pub fn resolve_type_variables(&self, context: &javaparser_core::com::github::javaparser::resolution::context::Context, parameter_types: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn resolve_type_variables(&self, context: &Context, parameter_types: &List) -> MethodUsage {
 		return MethodDeclarationCommonLogic::new(self, self.type_solver).resolve_type_variables(context, parameter_types)?;
 	}
 
@@ -78,11 +80,11 @@ impl JavassistMethodDeclaration {
 		return Modifier::is_abstract(&self.ct_method.get_modifiers());
 	}
 
-	pub fn get_type_parameters(&self) -> java::util::List {
+	pub fn get_type_parameters(&self) -> List {
 		return self.method_like_adaper.get_type_parameters();
 	}
 
-	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
+	pub fn access_specifier(&self) -> AccessSpecifier {
 		return JavassistFactory::modifiers_to_access_level(&self.ct_method.get_modifiers());
 	}
 
@@ -90,25 +92,25 @@ impl JavassistMethodDeclaration {
 		return self.method_like_adaper.get_number_of_specified_exceptions();
 	}
 
-	pub fn get_specified_exception(&self, index: i32) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_specified_exception(&self, index: i32) -> ResolvedType {
 		return self.method_like_adaper.get_specified_exception(index)?;
 	}
 
-	pub fn to_descriptor(&self) -> java::lang::String {
+	pub fn to_descriptor(&self) -> String {
 		return self.ct_method.get_method_info().get_descriptor();
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration for JavassistMethodDeclaration {}
+impl ResolvedMethodDeclaration for JavassistMethodDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration for JavassistMethodDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration for JavassistMethodDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavassistMethodDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavassistMethodDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavassistMethodDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavassistMethodDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for JavassistMethodDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for JavassistMethodDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for JavassistMethodDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for JavassistMethodDeclaration {}
 
-impl crate::com::github::javaparser::symbolsolver::core::resolution::type_variable_resolution_capability::TypeVariableResolutionCapability for JavassistMethodDeclaration {}
+impl TypeVariableResolutionCapability for JavassistMethodDeclaration {}

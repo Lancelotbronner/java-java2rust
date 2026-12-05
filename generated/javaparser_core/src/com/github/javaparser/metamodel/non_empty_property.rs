@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use java::lang::annotation::ElementType::FIELD;
 use java::lang::annotation::ElementType::METHOD;
 use java::lang::annotation::RetentionPolicy::RUNTIME;

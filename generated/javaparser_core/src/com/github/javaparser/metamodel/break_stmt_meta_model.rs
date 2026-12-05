@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::stmt::break_stmt::BreakStmt;
 use java::util::Optional;
@@ -9,12 +10,12 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct BreakStmtMetaModel {
-	base: crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel,
-	label_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: StatementMetaModel,
+	label_property_meta_model: PropertyMetaModel,
 }
 
 impl BreakStmtMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::break_stmt_meta_model::BreakStmtMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> BreakStmtMetaModel {
 		BreakStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<BreakStmt>(), "BreakStmt", "com.github.javaparser.ast.stmt", false, false),
 			label_property_meta_model: null,

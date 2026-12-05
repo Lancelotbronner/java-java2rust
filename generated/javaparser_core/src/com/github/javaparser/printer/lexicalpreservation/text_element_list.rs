@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
+use java::lang::*;
 use java::util::ArrayList;
 use java::util::Arrays;
 use java::util::Collections;
@@ -12,11 +14,11 @@ use java::util::function::Predicate;
 /// for index-based manipulations required by lexical preservation operations.
 /// @since 3.28.0
 pub struct TextElementList {
-	elements: java::util::List,
+	elements: List,
 }
 
 impl TextElementList {
-	pub fn new(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
+	pub fn new(elements: &List) -> TextElementList {
 		let mut self_ = TextElementList {
 			elements: null,
 		};
@@ -28,7 +30,7 @@ impl TextElementList {
 	/// Creates a new TextElementList containing the given elements.
 	/// @param elements varargs of elements
 	/// @return a new list
-	pub fn of(elements: &[crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement]) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
+	pub fn of(elements: &[TextElement]) -> TextElementList {
 		return TextElementList::new(ArrayList::new(&Arrays::asList(elements)));
 	}
 
@@ -44,13 +46,13 @@ impl TextElementList {
 	/// @param elements the list to wrap (not copied)
 	/// @return a new TextElementList wrapping the given list
 	/// @throws NullPointerException if elements is null
-	pub fn of(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
+	pub fn of(elements: &List) -> TextElementList {
 		return TextElementList::new(elements);
 	}
 
 	/// Creates an empty mutable TextElementList.
 	/// @return an empty list
-	pub fn empty() -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
+	pub fn empty() -> TextElementList {
 		return TextElementList::new(ArrayList::new());
 	}
 
@@ -58,12 +60,12 @@ impl TextElementList {
 	/// @param elements the list to copy
 	/// @return a new list with copied elements
 	/// @throws NullPointerException if elements is null
-	pub fn copy_of(elements: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_list::TextElementList {
+	pub fn copy_of(elements: &List) -> TextElementList {
 		return TextElementList::new(ArrayList::new(elements));
 	}
 
 	// === SEARCH BY PREDICATE ===
-	pub fn find_first(&self, predicate: &java::util::function::Predicate) -> i32 {
+	pub fn find_first(&self, predicate: &Predicate) -> i32 {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		for i in 0..self.elements.size() {
 			if predicate.test(&self.elements.get(i)) {
@@ -73,7 +75,7 @@ impl TextElementList {
 		return -1;
 	}
 
-	pub fn find_last(&self, predicate: &java::util::function::Predicate) -> i32 {
+	pub fn find_last(&self, predicate: &Predicate) -> i32 {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		{
 			let mut i: i32 = self.elements.size() - 1;
@@ -87,7 +89,7 @@ impl TextElementList {
 		return -1;
 	}
 
-	pub fn find_next(&self, from_index: i32, predicate: &java::util::function::Predicate) -> i32 {
+	pub fn find_next(&self, from_index: i32, predicate: &Predicate) -> i32 {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		if !self.is_valid_index(from_index) {
 			return -1;
@@ -100,7 +102,7 @@ impl TextElementList {
 		return -1;
 	}
 
-	pub fn find_previous(&self, from_index: i32, predicate: &java::util::function::Predicate) -> i32 {
+	pub fn find_previous(&self, from_index: i32, predicate: &Predicate) -> i32 {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		if from_index < 0 || from_index >= self.elements.size() {
 			return -1;
@@ -118,7 +120,7 @@ impl TextElementList {
 	}
 
 	// === FILTERING ===
-	pub fn take_while(&self, predicate: &java::util::function::Predicate) -> java::util::List {
+	pub fn take_while(&self, predicate: &Predicate) -> List {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		let result: List = ArrayList::new();
 		for element in self.elements {
@@ -130,17 +132,17 @@ impl TextElementList {
 		return result;
 	}
 
-	pub fn sub_list(&self, from_index: i32, to_index: i32) -> java::util::List {
+	pub fn sub_list(&self, from_index: i32, to_index: i32) -> List {
 		return self.elements.subList(from_index, to_index);
 	}
 
 	// === MUTATION ===
-	pub fn insert(&self, index: i32, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) {
+	pub fn insert(&self, index: i32, element: &TextElement) {
 		Objects::requireNonNull(element, "element cannot be null");
 		self.elements.add(index, element);
 	}
 
-	pub fn insert_all(&self, index: i32, elements_to_insert: &java::util::List) {
+	pub fn insert_all(&self, index: i32, elements_to_insert: &List) {
 		Objects::requireNonNull(elements_to_insert, "elements cannot be null");
 		self.elements.addAll(index, elements_to_insert);
 	}
@@ -158,7 +160,7 @@ impl TextElementList {
 	}
 
 	// === ACCESS ===
-	pub fn get(&self, index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement {
+	pub fn get(&self, index: i32) -> TextElement {
 		return self.elements.get(index);
 	}
 
@@ -174,16 +176,16 @@ impl TextElementList {
 		return self.elements.isEmpty();
 	}
 
-	pub fn to_list(&self) -> java::util::List {
+	pub fn to_list(&self) -> List {
 		return Collections::unmodifiableList(self.elements);
 	}
 
-	pub fn to_mutable_list(&self) -> java::util::List {
+	pub fn to_mutable_list(&self) -> List {
 		return self.elements;
 	}
 
 	// === MATCHING (TERMINAL OPERATIONS) ===
-	pub fn any_match(&self, predicate: &java::util::function::Predicate) -> bool {
+	pub fn any_match(&self, predicate: &Predicate) -> bool {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		for element in self.elements {
 			if predicate.test(element) {
@@ -193,7 +195,7 @@ impl TextElementList {
 		return false;
 	}
 
-	pub fn all_match(&self, predicate: &java::util::function::Predicate) -> bool {
+	pub fn all_match(&self, predicate: &Predicate) -> bool {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		for element in self.elements {
 			if !predicate.test(element) {
@@ -203,21 +205,21 @@ impl TextElementList {
 		return true;
 	}
 
-	pub fn none_match(&self, predicate: &java::util::function::Predicate) -> bool {
+	pub fn none_match(&self, predicate: &Predicate) -> bool {
 		Objects::requireNonNull(predicate, "predicate cannot be null");
 		return !self.any_match(predicate);
 	}
 
 	// === ITERATION ===
-	pub fn iterator(&self, from_index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator {
+	pub fn iterator(&self, from_index: i32) -> TextElementIterator {
 		return TextElementIterator::new(self.elements, from_index);
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "TextElementList{size=" + self.elements.size() + "}";
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if self == obj {
 			return true;
 		}
@@ -233,4 +235,4 @@ impl TextElementList {
 	}
 }
 
-impl crate::com::github::javaparser::printer::lexicalpreservation::text_element_sequence::TextElementSequence for TextElementList {}
+impl TextElementSequence for TextElementList {}

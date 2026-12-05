@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::utils::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::r#type::primitive_type::Primitive;
 use crate::com::github::javaparser::ast::r#type::void_type::VoidType;
 use java::lang::reflect::Method;
@@ -12,32 +14,32 @@ impl TypeUtils {
 	     * is {@code (IDLjava/lang/Thread;)Ljava/lang/Object;}
 	     * Note that the internal forms of the binary names of Thread and Object are used.
 	     */
-	pub fn get_method_descriptor(method: &java::lang::reflect::Method) -> java::lang::String {
+	pub fn get_method_descriptor(method: &Method) -> String {
 		let string_builder: StringBuilder = StringBuilder::new();
 		string_builder.append("(");
 		for parameter in method.getParameterTypes() {
-			crate::com::github::javaparser::utils::type_utils::TypeUtils::append_descriptor(parameter, string_builder);
+			TypeUtils::append_descriptor(parameter, string_builder);
 		}
 		string_builder.append(")");
-		crate::com::github::javaparser::utils::type_utils::TypeUtils::append_descriptor(&method.getReturnType(), string_builder);
+		TypeUtils::append_descriptor(&method.getReturnType(), string_builder);
 		return string_builder.toString();
 	}
 
-	fn append_descriptor(clazz: &java::lang::Class, string_builder: &java::lang::StringBuilder) {
+	fn append_descriptor(clazz: &Class, string_builder: &StringBuilder) {
 		let mut current_class: Class = clazz;
 		while current_class.isArray() {
 			string_builder.append("[");
 			current_class = current_class.getComponentType();
 		}
 		if current_class.isPrimitive() {
-			let descriptor: String = crate::com::github::javaparser::utils::type_utils::TypeUtils::get_primitive_type_descriptor(current_class);
+			let descriptor: String = TypeUtils::get_primitive_type_descriptor(current_class);
 			string_builder.append(descriptor);
 		} else {
 			string_builder.append("L").append(&current_class.getName().replace(".", "/")).append(";");
 		}
 	}
 
-	pub fn get_primitive_type_descriptor(clazz: &java::lang::Class) -> java::lang::String {
+	pub fn get_primitive_type_descriptor(clazz: &Class) -> String {
 		if clazz == Void::TYPE || clazz == java::lang::class_of::<Void>() {
 			return VoidType::new().to_descriptor();
 		}

@@ -19,19 +19,19 @@ public class ForTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn main(&self) {
-					for i in 10..100 {
-						System::out.println("i: " + i);
-					}
-					for i in 10..100 {
-						System::out.println("i: " + i);
-					}
+		struct A;
+
+		impl A {
+			fn main(&self) {
+				for i in 10..100 {
+					System::out.println("i: " + i);
+				}
+				for i in 10..100 {
+					System::out.println("i: " + i);
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -47,16 +47,16 @@ public class ForTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn count_down(&self) {
-					for i in ((0 + 1)..(10 + 1)).rev() {
-						System::out.println(i);
-					}
+		struct A;
+
+		impl A {
+			fn count_down(&self) {
+				for i in ((0 + 1)..(10 + 1)).rev() {
+					System::out.println(i);
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -72,16 +72,16 @@ public class ForTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn iterate(&self, arr: &[i32]) {
-					for x in arr {
-						System::out.println(x);
-					}
+		struct A;
+
+		impl A {
+			fn iterate(&self, arr: &[i32]) {
+				for x in arr {
+					System::out.println(x);
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -98,17 +98,17 @@ public class ForTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn loop_while(&self) {
-					let mut i: i32 = 0;
-					while i < 10 {
-						i += 1;
-					}
+		struct A;
+
+		impl A {
+			fn loop_while(&self) {
+				let mut i: i32 = 0;
+				while i < 10 {
+					i += 1;
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -125,20 +125,20 @@ public class ForTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn loop_do_while(&self) {
-					let mut i: i32 = 0;
-					loop {
-						i += 1;
-						if !(i < 10) {
-							break;
-						}
+		struct A;
+
+		impl A {
+			fn loop_do_while(&self) {
+				let mut i: i32 = 0;
+				loop {
+					i += 1;
+					if !(i < 10) {
+						break;
 					}
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -154,16 +154,16 @@ public class ForTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn infinite_loop(&self) {
-					loop {
-						break;
-					}
+		struct A;
+
+		impl A {
+			fn infinite_loop(&self) {
+				loop {
+					break;
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -181,22 +181,22 @@ public class ForTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn multi_init(&self) {
-					{
-						let mut i: i32 = 0;
-						let mut j: i32 = 10;
-						while i < j {
-							System::out.println(i + " " + j);
-							i += 1;
-							j -= 1;
-						}
+		struct A;
+
+		impl A {
+			fn multi_init(&self) {
+				{
+					let mut i: i32 = 0;
+					let mut j: i32 = 10;
+					while i < j {
+						System::out.println(i + " " + j);
+						i += 1;
+						j -= 1;
 					}
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -214,20 +214,20 @@ public class ForTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn labeled_break(&self) {
-					'outer: for i in 0..5 {
-						for j in 0..5 {
-							if j == 3 {
-								break 'outer;
-							}
+		struct A;
+
+		impl A {
+			fn labeled_break(&self) {
+				'outer: for i in 0..5 {
+					for j in 0..5 {
+						if j == 3 {
+							break 'outer;
 						}
 					}
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -244,19 +244,19 @@ public class ForTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn skip_even(&self) {
-					for i in 0..10 {
-						if i % 2 == 0 {
-							continue;
-						}
-						System::out.println(i);
+		struct A;
+
+		impl A {
+			fn skip_even(&self) {
+				for i in 0..10 {
+					if i % 2 == 0 {
+						continue;
 					}
+					System::out.println(i);
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -276,20 +276,20 @@ public class ForTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn r#loop(&self) {
-					let mut i: i32 = 0;
-					while i < 10 {
-						i += 1;
-						if i == 7 {
-							break;
-						}
+		struct A;
+
+		impl A {
+			fn r#loop(&self) {
+				let mut i: i32 = 0;
+				while i < 10 {
+					i += 1;
+					if i == 7 {
+						break;
 					}
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -307,20 +307,20 @@ public class ForTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				fn m(&self) {
-					'outer: for i in 0..10 {
-						for j in 0..10 {
-							if j == 5 {
-								continue 'outer;
-							}
+		pub struct A;
+
+		impl A {
+			fn m(&self) {
+				'outer: for i in 0..10 {
+					for j in 0..10 {
+						if j == 5 {
+							continue 'outer;
 						}
 					}
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -339,22 +339,22 @@ public class ForTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				fn m(&self, mut x: i32) {
-					loop {
-						if x < 0 {
-							break;
-						}
-						x += 1;
-						if !(x < 10) {
-							break;
-						}
+		pub struct A;
+
+		impl A {
+			fn m(&self, mut x: i32) {
+				loop {
+					if x < 0 {
+						break;
+					}
+					x += 1;
+					if !(x < 10) {
+						break;
 					}
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

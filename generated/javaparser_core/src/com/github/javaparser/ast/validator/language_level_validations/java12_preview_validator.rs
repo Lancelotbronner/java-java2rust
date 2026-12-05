@@ -1,11 +1,13 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
+
 /// This validator validates according to Java 12 syntax rules -- including incubator/preview/second preview features.
 /// @see <a href="https://openjdk.java.net/projects/jdk/12/">https://openjdk.java.net/projects/jdk/12/</a>
 pub struct Java12PreviewValidator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java12_validator::Java12Validator,
+	base: Java12Validator,
 }
 
 impl Java12PreviewValidator {
-	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java12_preview_validator::Java12PreviewValidator {
+	pub fn new() /* thrown(java.lang.AssertionError) */ -> Java12PreviewValidator {
 		let mut self_ = Java12PreviewValidator {
 			base: Java12Validator::new(),
 		};
@@ -21,7 +23,7 @@ impl Java12PreviewValidator {
 	             *     <li>Multiple labels is NOT YET PERMITTED -- introduced within Java 14 release.</li>
 	             *     <li>Yield keyword is NOT YET PERMITTED -- introduced within Java 13 preview.</li>
 	             * </ul>
-	             */ 
+	             */
 			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.no_switch_expressions)?;
 			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.only_one_label_in_switch_case)?;
 		}

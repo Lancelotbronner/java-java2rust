@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::io::Serializable;
 use java::util::Iterator;
 use java::util::NoSuchElementException;
@@ -8,7 +10,7 @@ struct CharRange {
 	start: u16,
 	end: u16,
 	negated: bool,
-	i_to_string: java::lang::String,
+	i_to_string: String,
 }
 
 impl CharRange {
@@ -18,7 +20,7 @@ impl CharRange {
 	/// @param ch  only character in this range
 	/// @return the new CharRange object
 	/// @since 2.5
-	pub fn is(ch: u16) -> crate::org::apache::commons::lang3::char_range::CharRange {
+	pub fn is(ch: u16) -> CharRange {
 		return CharRange::new(ch, ch, false);
 	}
 
@@ -29,7 +31,7 @@ impl CharRange {
 	/// @param end  last character, inclusive, in this range
 	/// @return the new CharRange object
 	/// @since 2.5
-	pub fn is_in(start: u16, end: u16) -> crate::org::apache::commons::lang3::char_range::CharRange {
+	pub fn is_in(start: u16, end: u16) -> CharRange {
 		return CharRange::new(start, end, false);
 	}
 
@@ -39,7 +41,7 @@ impl CharRange {
 	/// @param ch  only character in this range
 	/// @return the new CharRange object
 	/// @since 2.5
-	pub fn is_not(ch: u16) -> crate::org::apache::commons::lang3::char_range::CharRange {
+	pub fn is_not(ch: u16) -> CharRange {
 		return CharRange::new(ch, ch, true);
 	}
 
@@ -52,11 +54,11 @@ impl CharRange {
 	/// @param end  last character, inclusive, in this range
 	/// @return the new CharRange object
 	/// @since 2.5
-	pub fn is_not_in(start: u16, end: u16) -> crate::org::apache::commons::lang3::char_range::CharRange {
+	pub fn is_not_in(start: u16, end: u16) -> CharRange {
 		return CharRange::new(start, end, true);
 	}
 
-	fn new(mut start: u16, mut end: u16, negated: bool) -> crate::org::apache::commons::lang3::char_range::CharRange {
+	fn new(mut start: u16, mut end: u16, negated: bool) -> CharRange {
 		let mut self_ = CharRange {
 			start: 0,
 			end: 0,
@@ -88,7 +90,7 @@ impl CharRange {
 	/// @param range  the range to check against
 	/// @return {@code true} if this range entirely contains the input range
 	/// @throws NullPointerException if {@code null} input
-	pub fn contains(&self, range: &crate::org::apache::commons::lang3::char_range::CharRange) -> bool {
+	pub fn contains(&self, range: &CharRange) -> bool {
 		Objects::requireNonNull(range, "range");
 		if self.negated {
 			if range.negated {
@@ -107,7 +109,7 @@ impl CharRange {
 	/// exactly the same range of characters defined in the same way.
 	/// @param obj  the object to compare to
 	/// @return true if equal
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -149,13 +151,13 @@ impl CharRange {
 	/// <p>#NotThreadSafe# the iterator is not thread-safe</p>
 	/// @return an iterator to the chars represented by this range
 	/// @since 2.5
-	pub fn iterator(&self) -> java::util::Iterator {
+	pub fn iterator(&self) -> Iterator {
 		return CharacterIterator::new(self);
 	}
 
 	/// Gets a string representation of the character range.
 	/// @return string representation of this range
-	pub fn to_string(&mut self) -> java::lang::String {
+	pub fn to_string(&mut self) -> String {
 		if self.i_to_string == null {
 			/* final */ let buf: StringBuilder = StringBuilder::new(4);
 			if self.is_negated() {
@@ -172,22 +174,22 @@ impl CharRange {
 	}
 }
 
-impl java::lang::Iterable for CharRange {}
+impl Iterable for CharRange {}
 
-impl java::io::Serializable for CharRange {}
+impl Serializable for CharRange {}
 
-static EMPTY_ARRAY: &[crate::org::apache::commons::lang3::char_range::CharRange] = ;
+static EMPTY_ARRAY: &[CharRange] = ;
 
 /// Character {@link Iterator}.
 /// <p>#NotThreadSafe#</p>
 struct CharacterIterator {
 	current: u16,
-	range: crate::org::apache::commons::lang3::char_range::CharRange,
+	range: CharRange,
 	has_next: bool,
 }
 
 impl CharacterIterator {
-	fn new(r: &crate::org::apache::commons::lang3::char_range::CharRange) -> crate::org::apache::commons::lang3::char_range::CharacterIterator {
+	fn new(r: &CharRange) -> CharacterIterator {
 		let mut self_ = CharacterIterator {
 			current: 0,
 			range: null,
@@ -221,7 +223,7 @@ impl CharacterIterator {
 
 	/// Returns the next character in the iteration
 	/// @return {@link Character} for the next character
-	pub fn next(&mut self) -> java::lang::Character {
+	pub fn next(&mut self) -> Character {
 		if !self.has_next {
 			return Err(NoSuchElementException::new());
 		}
@@ -259,4 +261,4 @@ impl CharacterIterator {
 	}
 }
 
-impl java::util::Iterator for CharacterIterator {}
+impl Iterator for CharacterIterator {}

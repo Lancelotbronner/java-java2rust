@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::resolution::declarations::*;
+use java::lang::*;
 use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::ArrayList;
 use java::util::Collections;
@@ -6,25 +8,25 @@ use java::util::Optional;
 
 /// This is a common interface for MethodDeclaration and ConstructorDeclaration.
 /// @author Federico Tomassetti
-pub trait ResolvedMethodLikeDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration, crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier {
+pub trait ResolvedMethodLikeDeclaration: ResolvedDeclaration, ResolvedTypeParametrizable, HasAccessSpecifier {
 	/// The package name of the declaring type.
-	fn get_package_name(&self) -> java::lang::String {
+	fn get_package_name(&self) -> String {
 		return self.declaring_type().get_package_name();
 	}
 
 	/// The class(es) wrapping the declaring type.
-	fn get_class_name(&self) -> java::lang::String {
+	fn get_class_name(&self) -> String {
 		return self.declaring_type().get_class_name();
 	}
 
 	/// The qualified name of the method composed by the qualfied name of the declaring type
 	/// followed by a dot and the name of the method.
-	fn get_qualified_name(&self) -> java::lang::String {
+	fn get_qualified_name(&self) -> String {
 		return self.declaring_type().get_qualified_name() + "." + self.get_name();
 	}
 
 	/// The signature of the method.
-	fn get_signature(&self) -> java::lang::String {
+	fn get_signature(&self) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		sb.append(&self.get_name());
 		sb.append("(");
@@ -40,23 +42,23 @@ pub trait ResolvedMethodLikeDeclaration: crate::com::github::javaparser::resolut
 
 	/// The qualified signature of the method. It is composed by the qualified name of the declaring type
 	/// followed by the signature of the method.
-	fn get_qualified_signature(&self) -> java::lang::String {
+	fn get_qualified_signature(&self) -> String {
 		return self.declaring_type().get_id() + "." + self.get_signature();
 	}
 
 	/// The type in which the method is declared.
-	fn declaring_type(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
+	fn declaring_type(&self) -> ResolvedReferenceTypeDeclaration;
 
 	/// Number of params.
 	fn get_number_of_params(&self) -> i32;
 
 	/// Get the ParameterDeclaration at the corresponding position or throw IllegalArgumentException.
-	fn get_param(&self, i: i32) -> crate::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration;
+	fn get_param(&self, i: i32) -> ResolvedParameterDeclaration;
 
 	/// Utility method to get the last ParameterDeclaration. It throws UnsupportedOperationException if the method
 	/// has no parameters.
 	/// The last parameter can be variadic and sometimes it needs to be handled in a special way.
-	fn get_last_param(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration {
+	fn get_last_param(&self) -> ResolvedParameterDeclaration {
 		if self.get_number_of_params() == 0 {
 			return Err(UnsupportedOperationException::new("This method has no typeParametersValues, therefore it has no a last parameter"));
 		}
@@ -66,7 +68,7 @@ pub trait ResolvedMethodLikeDeclaration: crate::com::github::javaparser::resolut
 	/*
 	     * Returns the list of formal parameter types
 	     */
-	fn formal_parameter_types(&self) -> java::util::List {
+	fn formal_parameter_types(&self) -> List {
 		if self.get_number_of_params() == 0 {
 			return Collections::emptyList();
 		}
@@ -86,7 +88,7 @@ pub trait ResolvedMethodLikeDeclaration: crate::com::github::javaparser::resolut
 		return self.get_param(self.get_number_of_params() - 1).is_variadic();
 	}
 
-	fn find_type_parameter(&self, name: &java::lang::String) -> java::util::Optional {
+	fn find_type_parameter(&self, name: &String) -> Optional {
 		for tp in self.get_type_parameters() {
 			if tp.get_name().equals(name) {
 				return Optional::of(tp);
@@ -102,9 +104,9 @@ pub trait ResolvedMethodLikeDeclaration: crate::com::github::javaparser::resolut
 	/// @throws IllegalArgumentException if the index is negative or it is equal or greater than the value returned by
 	/// getNumberOfSpecifiedExceptions
 	/// @throws UnsupportedOperationException for those types of methods of constructor that do not declare exceptions
-	fn get_specified_exception(&self, index: i32) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+	fn get_specified_exception(&self, index: i32) -> ResolvedType;
 
-	fn get_specified_exceptions(&self) -> java::util::List {
+	fn get_specified_exceptions(&self) -> List {
 		if self.get_number_of_specified_exceptions() == 0 {
 			return Collections::emptyList();
 		}

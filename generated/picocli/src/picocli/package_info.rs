@@ -23,3 +23,5 @@
 ///! <img src="doc-files/class-diagram-help-api.png" alt="Class Diagram of the CommandLine.Help API">
 ///! </p>
 
+use crate::picocli::*;
+

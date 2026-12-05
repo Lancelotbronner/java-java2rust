@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::time::Duration;
 use java::util::Collection;
 use java::util::Collections;
@@ -25,11 +27,11 @@ impl ThreadUtils {
 	/// @throws IllegalArgumentException if the specified id is zero or negative.
 	/// @throws SecurityException        if the current thread cannot access the system thread group.
 	/// @throws SecurityException        if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
-	pub fn find_thread_by_id(thread_id: i64) -> java::lang::Thread {
+	pub fn find_thread_by_id(thread_id: i64) -> Thread {
 		if thread_id <= 0 {
 			return Err(IllegalArgumentException::new("The thread id must be greater than zero"));
 		}
-		/* final */ let result: Collection = crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_threads(|t| t != null && t.getId() == thread_id as Predicate);
+		/* final */ let result: Collection = ThreadUtils::find_threads(|t| t != null && t.getId() == thread_id as Predicate);
 		return if result.isEmpty() { null } else { result.iterator().next() };
 	}
 
@@ -42,9 +44,9 @@ impl ThreadUtils {
 	/// @throws IllegalArgumentException if the specified id is zero or negative.
 	/// @throws SecurityException        if the current thread cannot access the system thread group.
 	/// @throws SecurityException        if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
-	pub fn find_thread_by_id(thread_id: i64, thread_group_name: &java::lang::String) -> java::lang::Thread {
+	pub fn find_thread_by_id(thread_id: i64, thread_group_name: &String) -> Thread {
 		Objects::requireNonNull(thread_group_name, "threadGroupName");
-		/* final */ let thread: Thread = crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_thread_by_id(thread_id)?;
+		/* final */ let thread: Thread = ThreadUtils::find_thread_by_id(thread_id)?;
 		if thread != null && thread.getThreadGroup() != null && thread.getThreadGroup().getName().equals(thread_group_name) {
 			return thread;
 		}
@@ -60,9 +62,9 @@ impl ThreadUtils {
 	/// @throws IllegalArgumentException if the specified id is zero or negative.
 	/// @throws SecurityException        if the current thread cannot access the system thread group.
 	/// @throws SecurityException        if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
-	pub fn find_thread_by_id(thread_id: i64, thread_group: &java::lang::ThreadGroup) -> java::lang::Thread {
+	pub fn find_thread_by_id(thread_id: i64, thread_group: &ThreadGroup) -> Thread {
 		Objects::requireNonNull(thread_group, "threadGroup");
-		/* final */ let thread: Thread = crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_thread_by_id(thread_id)?;
+		/* final */ let thread: Thread = ThreadUtils::find_thread_by_id(thread_id)?;
 		if thread != null && thread_group.equals(&thread.getThreadGroup()) {
 			return thread;
 		}
@@ -76,8 +78,8 @@ impl ThreadUtils {
 	/// @throws SecurityException    if the current thread cannot access the system thread group.
 	/// @throws SecurityException    if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
 	/// @since 3.13.0
-	pub fn find_thread_groups(predicate: &java::util::function::Predicate) -> java::util::Collection {
-		return crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_thread_groups(&crate::org::apache::commons::lang3::thread_utils::ThreadUtils::get_system_thread_group(), true, predicate);
+	pub fn find_thread_groups(predicate: &Predicate) -> Collection {
+		return ThreadUtils::find_thread_groups(&ThreadUtils::get_system_thread_group(), true, predicate);
 	}
 
 	/// Finds all active thread groups which match the given predicate and which is a subgroup of the given thread group (or one of its subgroups).
@@ -88,7 +90,7 @@ impl ThreadUtils {
 	/// @throws NullPointerException if the given group or predicate is null.
 	/// @throws SecurityException    if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
 	/// @since 3.13.0
-	pub fn find_thread_groups(thread_group: &java::lang::ThreadGroup, recurse: bool, predicate: &java::util::function::Predicate) -> java::util::Collection {
+	pub fn find_thread_groups(thread_group: &ThreadGroup, recurse: bool, predicate: &Predicate) -> Collection {
 		Objects::requireNonNull(thread_group, "threadGroup");
 		Objects::requireNonNull(predicate, "predicate");
 		let mut count: i32 = thread_group.activeGroupCount();
@@ -112,8 +114,8 @@ impl ThreadUtils {
 	/// @throws NullPointerException if the given group or predicate is null.
 	/// @throws SecurityException    if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
 	/// @deprecated Use {@link #findThreadGroups(ThreadGroup, boolean, Predicate)}.
-	pub fn find_thread_groups(thread_group: &java::lang::ThreadGroup, recurse: bool, predicate: &crate::org::apache::commons::lang3::thread_utils::ThreadGroupPredicate) -> java::util::Collection {
-		return crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_thread_groups(thread_group, recurse, predicate::test as Predicate);
+	pub fn find_thread_groups(thread_group: &ThreadGroup, recurse: bool, predicate: &ThreadGroupPredicate) -> Collection {
+		return ThreadUtils::find_thread_groups(thread_group, recurse, predicate::test as Predicate);
 	}
 
 	/// Finds all active thread groups which match the given predicate.
@@ -123,8 +125,8 @@ impl ThreadUtils {
 	/// @throws SecurityException    if the current thread cannot access the system thread group.
 	/// @throws SecurityException    if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
 	/// @deprecated Use {@link #findThreadGroups(Predicate)}.
-	pub fn find_thread_groups(predicate: &crate::org::apache::commons::lang3::thread_utils::ThreadGroupPredicate) -> java::util::Collection {
-		return crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_thread_groups(&crate::org::apache::commons::lang3::thread_utils::ThreadUtils::get_system_thread_group(), true, predicate);
+	pub fn find_thread_groups(predicate: &ThreadGroupPredicate) -> Collection {
+		return ThreadUtils::find_thread_groups(&ThreadUtils::get_system_thread_group(), true, predicate);
 	}
 
 	/// Finds active thread groups with the specified group name.
@@ -134,8 +136,8 @@ impl ThreadUtils {
 	/// @throws NullPointerException if group name is null.
 	/// @throws SecurityException    if the current thread cannot access the system thread group.
 	/// @throws SecurityException    if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
-	pub fn find_thread_groups_by_name(thread_group_name: &java::lang::String) -> java::util::Collection {
-		return crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_thread_groups(&crate::org::apache::commons::lang3::thread_utils::ThreadUtils::predicate_thread_group(thread_group_name));
+	pub fn find_thread_groups_by_name(thread_group_name: &String) -> Collection {
+		return ThreadUtils::find_thread_groups(&ThreadUtils::predicate_thread_group(thread_group_name));
 	}
 
 	/// Finds all active threads which match the given predicate.
@@ -145,8 +147,8 @@ impl ThreadUtils {
 	/// @throws SecurityException    if the current thread cannot access the system thread group.
 	/// @throws SecurityException    if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
 	/// @since 3.13.0
-	pub fn find_threads(predicate: &java::util::function::Predicate) -> java::util::Collection {
-		return crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_threads(&crate::org::apache::commons::lang3::thread_utils::ThreadUtils::get_system_thread_group(), true, predicate);
+	pub fn find_threads(predicate: &Predicate) -> Collection {
+		return ThreadUtils::find_threads(&ThreadUtils::get_system_thread_group(), true, predicate);
 	}
 
 	/// Finds all active threads which match the given predicate and which belongs to the given thread group (or one of its subgroups).
@@ -157,7 +159,7 @@ impl ThreadUtils {
 	/// @throws NullPointerException if the given group or predicate is null.
 	/// @throws SecurityException    if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
 	/// @since 3.13.0
-	pub fn find_threads(thread_group: &java::lang::ThreadGroup, recurse: bool, predicate: &java::util::function::Predicate) -> java::util::Collection {
+	pub fn find_threads(thread_group: &ThreadGroup, recurse: bool, predicate: &Predicate) -> Collection {
 		Objects::requireNonNull(thread_group, "The group must not be null");
 		Objects::requireNonNull(predicate, "The predicate must not be null");
 		let mut count: i32 = thread_group.activeCount();
@@ -181,8 +183,8 @@ impl ThreadUtils {
 	/// @throws NullPointerException if the given group or predicate is null.
 	/// @throws SecurityException    if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
 	/// @deprecated Use {@link #findThreads(ThreadGroup, boolean, Predicate)}.
-	pub fn find_threads(thread_group: &java::lang::ThreadGroup, recurse: bool, predicate: &crate::org::apache::commons::lang3::thread_utils::ThreadPredicate) -> java::util::Collection {
-		return crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_threads(thread_group, recurse, predicate::test as Predicate);
+	pub fn find_threads(thread_group: &ThreadGroup, recurse: bool, predicate: &ThreadPredicate) -> Collection {
+		return ThreadUtils::find_threads(thread_group, recurse, predicate::test as Predicate);
 	}
 
 	/// Finds all active threads which match the given predicate.
@@ -192,8 +194,8 @@ impl ThreadUtils {
 	/// @throws SecurityException    if the current thread cannot access the system thread group.
 	/// @throws SecurityException    if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
 	/// @deprecated Use {@link #findThreads(Predicate)}.
-	pub fn find_threads(predicate: &crate::org::apache::commons::lang3::thread_utils::ThreadPredicate) -> java::util::Collection {
-		return crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_threads(&crate::org::apache::commons::lang3::thread_utils::ThreadUtils::get_system_thread_group(), true, predicate);
+	pub fn find_threads(predicate: &ThreadPredicate) -> Collection {
+		return ThreadUtils::find_threads(&ThreadUtils::get_system_thread_group(), true, predicate);
 	}
 
 	/// Finds active threads with the specified name.
@@ -202,8 +204,8 @@ impl ThreadUtils {
 	/// @throws NullPointerException if the specified name is null.
 	/// @throws SecurityException    if the current thread cannot access the system thread group.
 	/// @throws SecurityException    if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
-	pub fn find_threads_by_name(thread_name: &java::lang::String) -> java::util::Collection {
-		return crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_threads(&crate::org::apache::commons::lang3::thread_utils::ThreadUtils::predicate_thread(thread_name));
+	pub fn find_threads_by_name(thread_name: &String) -> Collection {
+		return ThreadUtils::find_threads(&ThreadUtils::predicate_thread(thread_name));
 	}
 
 	/// Finds active threads with the specified name if they belong to a thread group with the specified group name.
@@ -214,10 +216,10 @@ impl ThreadUtils {
 	/// @throws NullPointerException if the specified thread name or group name is null.
 	/// @throws SecurityException    if the current thread cannot access the system thread group.
 	/// @throws SecurityException    if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
-	pub fn find_threads_by_name(thread_name: &java::lang::String, thread_group_name: &java::lang::String) -> java::util::Collection {
+	pub fn find_threads_by_name(thread_name: &String, thread_group_name: &String) -> Collection {
 		Objects::requireNonNull(thread_name, "threadName");
 		Objects::requireNonNull(thread_group_name, "threadGroupName");
-		return Collections::unmodifiableCollection(&crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_thread_groups(&crate::org::apache::commons::lang3::thread_utils::ThreadUtils::predicate_thread_group(thread_group_name)).stream().flatMap(|group| crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_threads(group, false, &crate::org::apache::commons::lang3::thread_utils::ThreadUtils::predicate_thread(thread_name)).stream()).collect(&Collectors::toList()));
+		return Collections::unmodifiableCollection(&ThreadUtils::find_thread_groups(&ThreadUtils::predicate_thread_group(thread_group_name)).stream().flatMap(|group| ThreadUtils::find_threads(group, false, &ThreadUtils::predicate_thread(thread_name)).stream()).collect(&Collectors::toList()));
 	}
 
 	/// Finds active threads with the specified name if they belong to a specified thread group.
@@ -228,24 +230,24 @@ impl ThreadUtils {
 	/// @throws NullPointerException if the specified thread name or group is null.
 	/// @throws SecurityException    if the current thread cannot access the system thread group.
 	/// @throws SecurityException    if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
-	pub fn find_threads_by_name(thread_name: &java::lang::String, thread_group: &java::lang::ThreadGroup) -> java::util::Collection {
-		return crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_threads(thread_group, false, &crate::org::apache::commons::lang3::thread_utils::ThreadUtils::predicate_thread(thread_name));
+	pub fn find_threads_by_name(thread_name: &String, thread_group: &ThreadGroup) -> Collection {
+		return ThreadUtils::find_threads(thread_group, false, &ThreadUtils::predicate_thread(thread_name));
 	}
 
 	/// Gets all active thread groups excluding the system thread group (A thread group is active if it has been not destroyed).
 	/// @return all thread groups excluding the system thread group. The collection returned is always unmodifiable.
 	/// @throws SecurityException if the current thread cannot access the system thread group.
 	/// @throws SecurityException if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
-	pub fn get_all_thread_groups() -> java::util::Collection {
-		return crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_thread_groups(&Predicates::true_predicate());
+	pub fn get_all_thread_groups() -> Collection {
+		return ThreadUtils::find_thread_groups(&Predicates::true_predicate());
 	}
 
 	/// Gets all active threads (A thread is active if it has been started and has not yet died).
 	/// @return all active threads. The collection returned is always unmodifiable.
 	/// @throws SecurityException if the current thread cannot access the system thread group.
 	/// @throws SecurityException if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
-	pub fn get_all_threads() -> java::util::Collection {
-		return crate::org::apache::commons::lang3::thread_utils::ThreadUtils::find_threads(&Predicates::true_predicate());
+	pub fn get_all_threads() -> Collection {
+		return ThreadUtils::find_threads(&Predicates::true_predicate());
 	}
 
 	/// Gets the system thread group (sometimes also referred as "root thread group").
@@ -254,7 +256,7 @@ impl ThreadUtils {
 	/// </p>
 	/// @return the system thread group.
 	/// @throws SecurityException if the current thread cannot modify thread groups from this thread's thread group up to the system thread group.
-	pub fn get_system_thread_group() -> java::lang::ThreadGroup {
+	pub fn get_system_thread_group() -> ThreadGroup {
 		let mut thread_group: ThreadGroup = Thread::currentThread().getThreadGroup();
 		while thread_group != null && thread_group.getParent() != null {
 			thread_group = thread_group.getParent();
@@ -268,20 +270,20 @@ impl ThreadUtils {
 	/// @throws InterruptedException if any thread has interrupted the current thread.
 	/// @see Thread#join(long, int)
 	/// @since 3.12.0
-	pub fn join(thread: &java::lang::Thread, duration: &java::time::Duration) /* thrown(java.lang.InterruptedException) */ {
+	pub fn join(thread: &Thread, duration: &Duration) /* thrown(java.lang.InterruptedException) */ {
 		DurationUtils::accept(thread::join, duration);
 	}
 
-	fn name_predicate<T>(name: &java::lang::String, name_getter: &java::util::function::Function) -> java::util::function::Predicate {
+	fn name_predicate<T>(name: &String, name_getter: &Function) -> Predicate {
 		return |t| t != null && Objects::equals(&name_getter.apply(t), &Objects::requireNonNull(name)) as Predicate;
 	}
 
-	fn predicate_thread(thread_name: &java::lang::String) -> java::util::function::Predicate {
-		return crate::org::apache::commons::lang3::thread_utils::ThreadUtils::name_predicate(thread_name, Thread::getName);
+	fn predicate_thread(thread_name: &String) -> Predicate {
+		return ThreadUtils::name_predicate(thread_name, Thread::getName);
 	}
 
-	fn predicate_thread_group(thread_group_name: &java::lang::String) -> java::util::function::Predicate {
-		return crate::org::apache::commons::lang3::thread_utils::ThreadUtils::name_predicate(thread_group_name, ThreadGroup::getName);
+	fn predicate_thread_group(thread_group_name: &String) -> Predicate {
+		return ThreadUtils::name_predicate(thread_group_name, ThreadGroup::getName);
 	}
 
 	/// Sleeps the current thread for the given duration. Implemented using {@link Thread#sleep(long, int)}.
@@ -289,7 +291,7 @@ impl ThreadUtils {
 	/// @throws InterruptedException if any thread has interrupted the current thread.
 	/// @see Thread#sleep(long, int)
 	/// @since 3.12.0
-	pub fn sleep(duration: &java::time::Duration) /* thrown(java.lang.InterruptedException) */ {
+	pub fn sleep(duration: &Duration) /* thrown(java.lang.InterruptedException) */ {
 		DurationUtils::accept(Thread::sleep, duration);
 	}
 
@@ -299,9 +301,9 @@ impl ThreadUtils {
 	/// </p>
 	/// @param duration the length of time to sleep.
 	/// @since 3.13.0
-	pub fn sleep_quietly(duration: &java::time::Duration) /* thrown(java.lang.InterruptedException) */ {
+	pub fn sleep_quietly(duration: &Duration) /* thrown(java.lang.InterruptedException) */ {
 		let r0 = 'try0: {
-			if let Err(e) = crate::org::apache::commons::lang3::thread_utils::ThreadUtils::sleep(duration) {
+			if let Err(e) = ThreadUtils::sleep(duration) {
 				return Err(e);
 			};
 			break 'try0 Ok(());
@@ -314,35 +316,35 @@ impl ThreadUtils {
 		}
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::thread_utils::ThreadUtils {
+	pub fn new() -> ThreadUtils {
 	// empty
 		ThreadUtils
 	}
 }
 
-pub static ALWAYS_TRUE_PREDICATE: crate::org::apache::commons::lang3::thread_utils::AlwaysTruePredicate = AlwaysTruePredicate::new();
+pub static ALWAYS_TRUE_PREDICATE: AlwaysTruePredicate = AlwaysTruePredicate::new();
 
 /// A predicate implementation which always returns true.
 /// @deprecated Use a {@link Predicate}.
 struct AlwaysTruePredicate;
 
 impl AlwaysTruePredicate {
-	fn new() -> crate::org::apache::commons::lang3::thread_utils::AlwaysTruePredicate {
+	fn new() -> AlwaysTruePredicate {
 		AlwaysTruePredicate
 	}
 
-	pub fn test(&self, thread: &java::lang::Thread) -> bool {
+	pub fn test(&self, thread: &Thread) -> bool {
 		return true;
 	}
 
-	pub fn test(&self, thread_group: &java::lang::ThreadGroup) -> bool {
+	pub fn test(&self, thread_group: &ThreadGroup) -> bool {
 		return true;
 	}
 }
 
-impl crate::org::apache::commons::lang3::thread_utils::ThreadPredicate for AlwaysTruePredicate {}
+impl ThreadPredicate for AlwaysTruePredicate {}
 
-impl crate::org::apache::commons::lang3::thread_utils::ThreadGroupPredicate for AlwaysTruePredicate {}
+impl ThreadGroupPredicate for AlwaysTruePredicate {}
 
 /// Used internally, consider private.
 /// <p>
@@ -350,11 +352,11 @@ impl crate::org::apache::commons::lang3::thread_utils::ThreadGroupPredicate for 
 /// </p>
 /// @deprecated Use a {@link Predicate}.
 pub struct NamePredicate {
-	name: java::lang::String,
+	name: String,
 }
 
 impl NamePredicate {
-	pub fn new(name: &java::lang::String) -> crate::org::apache::commons::lang3::thread_utils::NamePredicate {
+	pub fn new(name: &String) -> NamePredicate {
 		let mut self_ = NamePredicate {
 			name: null,
 		};
@@ -364,18 +366,18 @@ impl NamePredicate {
 		self_
 	}
 
-	pub fn test(&self, thread: &java::lang::Thread) -> bool {
+	pub fn test(&self, thread: &Thread) -> bool {
 		return thread != null && thread.getName().equals(self.name);
 	}
 
-	pub fn test(&self, thread_group: &java::lang::ThreadGroup) -> bool {
+	pub fn test(&self, thread_group: &ThreadGroup) -> bool {
 		return thread_group != null && thread_group.getName().equals(self.name);
 	}
 }
 
-impl crate::org::apache::commons::lang3::thread_utils::ThreadPredicate for NamePredicate {}
+impl ThreadPredicate for NamePredicate {}
 
-impl crate::org::apache::commons::lang3::thread_utils::ThreadGroupPredicate for NamePredicate {}
+impl ThreadGroupPredicate for NamePredicate {}
 
 /// A predicate for selecting thread groups.
 /// @deprecated Use a {@link Predicate}.
@@ -383,7 +385,7 @@ pub trait ThreadGroupPredicate {
 	/// Evaluates this predicate on the given thread group.
 	/// @param threadGroup the thread group
 	/// @return {@code true} if the threadGroup matches the predicate, otherwise {@code false}
-	fn test(&self, thread_group: &java::lang::ThreadGroup) -> bool;
+	fn test(&self, thread_group: &ThreadGroup) -> bool;
 }
 
 /// A predicate implementation which matches a thread id.
@@ -393,7 +395,7 @@ pub struct ThreadIdPredicate {
 }
 
 impl ThreadIdPredicate {
-	pub fn new(thread_id: i64) /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::thread_utils::ThreadIdPredicate {
+	pub fn new(thread_id: i64) /* thrown(java.lang.IllegalArgumentException) */ -> ThreadIdPredicate {
 		let mut self_ = ThreadIdPredicate {
 			thread_id: 0,
 		};
@@ -405,12 +407,12 @@ impl ThreadIdPredicate {
 		self_
 	}
 
-	pub fn test(&self, thread: &java::lang::Thread) -> bool {
+	pub fn test(&self, thread: &Thread) -> bool {
 		return thread != null && thread.getId() == self.thread_id;
 	}
 }
 
-impl crate::org::apache::commons::lang3::thread_utils::ThreadPredicate for ThreadIdPredicate {}
+impl ThreadPredicate for ThreadIdPredicate {}
 
 /// A predicate for selecting threads.
 /// @deprecated Use a {@link Predicate}.
@@ -418,5 +420,5 @@ pub trait ThreadPredicate {
 	/// Evaluates this predicate on the given thread.
 	/// @param thread the thread
 	/// @return {@code true} if the thread matches the predicate, otherwise {@code false}
-	fn test(&self, thread: &java::lang::Thread) -> bool;
+	fn test(&self, thread: &Thread) -> bool;
 }

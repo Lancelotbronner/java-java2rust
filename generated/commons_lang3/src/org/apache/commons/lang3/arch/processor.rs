@@ -1,13 +1,16 @@
+use crate::org::apache::commons::lang3::arch::*;
+use java::lang::*;
+
 /// The {@link Processor} represents a microprocessor and defines
 /// some properties like architecture and type of the microprocessor.
 /// @since 3.6
 pub struct Processor {
-	arch: crate::org::apache::commons::lang3::arch::processor::Arch,
-	r#type: crate::org::apache::commons::lang3::arch::processor::Type,
+	arch: Arch,
+	r#type: Type,
 }
 
 impl Processor {
-	pub fn new(arch: &crate::org::apache::commons::lang3::arch::processor::Arch, r#type: &crate::org::apache::commons::lang3::arch::processor::Type) -> crate::org::apache::commons::lang3::arch::processor::Processor {
+	pub fn new(arch: &Arch, r#type: &Type) -> Processor {
 		let mut self_ = Processor {
 			arch: null,
 			r#type: null,
@@ -22,7 +25,7 @@ impl Processor {
 	/// The processor architecture defines, if the processor has
 	/// a 32 or 64 bit architecture.
 	/// @return A {@link Arch} enum.
-	pub fn get_arch(&self) -> crate::org::apache::commons::lang3::arch::processor::Arch {
+	pub fn get_arch(&self) -> Arch {
 		return self.arch;
 	}
 
@@ -30,7 +33,7 @@ impl Processor {
 	/// The processor type defines, if the processor is for example
 	/// an x86 or PPA.
 	/// @return A {@link Type} enum.
-	pub fn get_type(&self) -> crate::org::apache::commons::lang3::arch::processor::Type {
+	pub fn get_type(&self) -> Type {
 		return self.r#type;
 	}
 
@@ -78,7 +81,7 @@ impl Processor {
 		return crate::org::apache::commons::lang3::arch::processor::Type::X86 == self.r#type;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		/* final */ let builder: StringBuilder = StringBuilder::new();
 		builder.append(&self.r#type.get_label()).append(' ').append(&self.arch.get_label());
 		return builder.toString();
@@ -101,7 +104,7 @@ pub enum Arch {
 }
 
 impl Arch {
-	pub fn label(self) -> java::lang::String {
+	pub fn label(self) -> String {
 		match self {
 			Arch::Bit32 => "32-bit",
 			Arch::Bit64 => "64-bit",
@@ -111,7 +114,7 @@ impl Arch {
 
 	/// Gets the label suitable for display.
 	/// @return the label.
-	pub fn get_label(&self) -> java::lang::String {
+	pub fn get_label(&self) -> String {
 		return self.label;
 	}
 }
@@ -136,7 +139,7 @@ pub enum Type {
 }
 
 impl Type {
-	pub fn label(self) -> java::lang::String {
+	pub fn label(self) -> String {
 		match self {
 			Type::Aarch64 => "AArch64",
 			Type::X86 => "x86",
@@ -150,7 +153,7 @@ impl Type {
 	/// Gets the label suitable for display.
 	/// @return the label.
 	/// @since 3.13.0
-	pub fn get_label(&self) -> java::lang::String {
+	pub fn get_label(&self) -> String {
 		return self.label;
 	}
 }

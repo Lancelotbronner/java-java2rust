@@ -15,6 +15,8 @@ public class OptionalTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {

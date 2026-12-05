@@ -1,15 +1,17 @@
+use crate::org::apache::commons::lang3::function::*;
+use java::lang::*;
 use java::util::function::ToLongFunction;
 
 /// A functional interface like {@link ToLongFunction} that declares a {@link Throwable}.
 /// @param <T> the type of the first argument to the function
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableToLongFunction<T, E: java::lang::Throwable> {
+pub trait FailableToLongFunction<T, E: Throwable> {
 	/// Gets the NOP singleton.
 	/// @param <T> the type of the argument to the function
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<T, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_to_long_function::FailableToLongFunction {
+	fn nop<T, E: Throwable>() -> FailableToLongFunction {
 		return self.NOP;
 	}
 

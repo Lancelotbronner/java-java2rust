@@ -1,3 +1,5 @@
+use crate::java2rust::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::java_parser::JavaParser;
 use javaparser_core::com::github::javaparser::parse_result::ParseResult;
 use javaparser_core::com::github::javaparser::problem::Problem;
@@ -11,19 +13,19 @@ use java::nio::file::Path;
 use java::util::StringJoiner;
 
 pub struct RustUnit {
-	jar: crate::java2rust::rust_jar::RustJar,
-	path: java::nio::file::Path,
-	pkg: crate::java2rust::rust_package::RustPackage,
-	java: javaparser_core::com::github::javaparser::parse_result::ParseResult,
-	source: java::lang::String,
+	jar: RustJar,
+	path: Path,
+	pkg: RustPackage,
+	java: ParseResult,
+	source: String,
 }
 
 impl RustUnit {
-	pub fn new(jar: &crate::java2rust::rust_jar::RustJar, pkg: &crate::java2rust::rust_package::RustPackage, path: &java::nio::file::Path) /* thrown(java.io.IOException | java.lang.AssertionError) */ -> crate::java2rust::rust_unit::RustUnit {
+	pub fn new(jar: &RustJar, pkg: &RustPackage, path: &Path) /* thrown(java.io.IOException | java.lang.AssertionError) */ -> RustUnit {
 		RustUnit::new(jar, path, pkg, &JavaParser::new(jar.parserConfiguration).parse(path)?)
 	}
 
-	pub fn new(jar: &crate::java2rust::rust_jar::RustJar, path: &java::nio::file::Path, pkg: &crate::java2rust::rust_package::RustPackage, java: &javaparser_core::com::github::javaparser::parse_result::ParseResult) -> crate::java2rust::rust_unit::RustUnit {
+	pub fn new(jar: &RustJar, path: &Path, pkg: &RustPackage, java: &ParseResult) -> RustUnit {
 		let mut self_ = RustUnit {
 			jar: null,
 			path: null,
@@ -40,6 +42,7 @@ impl RustUnit {
 		// can name the source the node was printed from.
 		java.get_result().ifPresent(|unit: &CompilationUnit| {
 			unit.set_data(crate::java2rust::rust_data::UNIT_PATH, path);
+			unit.set_data(crate::java2rust::rust_data::UNIT_MODULE, pkg);
 			// file still transpiles and its problems print as "// FIXME:" from {@link toString}.
 			if !java.is_successful() {
 				jar.parserConfiguration.get_symbol_resolver().ifPresent(|solver: &SymbolResolver| unit.set_data(javaparser_core::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY, solver));
@@ -52,7 +55,7 @@ impl RustUnit {
 		self_
 	}
 
-	pub fn preanalyze(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+	pub fn preanalyze(&self, transpiler: &JavaTranspiler) {
 		if self.java.get_result().isEmpty() {
 			return;
 		}
@@ -81,7 +84,7 @@ impl RustUnit {
 		return !self.java.is_successful();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		let problems: StringJoiner = StringJoiner::new("\n");
 		for problem in self.java.get_problems() {
 			problems.add(&"// FIXME: %s".formatted(&problem.get_verbose_message()));

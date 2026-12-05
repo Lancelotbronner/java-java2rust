@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use crate::org::apache::commons::lang3::stream::streams::Streams;
 
 /// Operations on {@link CharSet} instances.
@@ -25,8 +27,8 @@ impl CharSetUtils {
 	/// @param set  String[] set of characters to identify, may be null
 	/// @return whether or not the characters in the set are in the primary string
 	/// @since 3.2
-	pub fn contains_any(str: &java::lang::String, set: &[java::lang::String]) -> bool {
-		if StringUtils::is_empty(str) || crate::org::apache::commons::lang3::char_set_utils::CharSetUtils::deep_empty(set) {
+	pub fn contains_any(str: &String, set: &[String]) -> bool {
+		if StringUtils::is_empty(str) || CharSetUtils::deep_empty(set) {
 			return false;
 		}
 		/* final */ let chars: CharSet = CharSet::get_instance(set);
@@ -52,8 +54,8 @@ impl CharSetUtils {
 	/// @param str  String to count characters in, may be null
 	/// @param set  String[] set of characters to count, may be null
 	/// @return the character count, zero if null string input
-	pub fn count(str: &java::lang::String, set: &[java::lang::String]) -> i32 {
-		if StringUtils::is_empty(str) || crate::org::apache::commons::lang3::char_set_utils::CharSetUtils::deep_empty(set) {
+	pub fn count(str: &String, set: &[String]) -> i32 {
+		if StringUtils::is_empty(str) || CharSetUtils::deep_empty(set) {
 			return 0;
 		}
 		/* final */ let chars: CharSet = CharSet::get_instance(set);
@@ -70,7 +72,7 @@ impl CharSetUtils {
 	/// empty or not.
 	/// @param strings String[] whose elements are being checked for emptiness
 	/// @return whether or not the String is empty
-	fn deep_empty(strings: &[java::lang::String]) -> bool {
+	fn deep_empty(strings: &[String]) -> bool {
 		return Streams::of(strings).allMatch(StringUtils::isEmpty);
 	}
 
@@ -88,11 +90,11 @@ impl CharSetUtils {
 	/// @param str  String to delete characters from, may be null
 	/// @param set  String[] set of characters to delete, may be null
 	/// @return the modified String, {@code null} if null string input
-	pub fn delete(str: &java::lang::String, set: &[java::lang::String]) -> java::lang::String {
-		if StringUtils::is_empty(str) || crate::org::apache::commons::lang3::char_set_utils::CharSetUtils::deep_empty(set) {
+	pub fn delete(str: &String, set: &[String]) -> String {
+		if StringUtils::is_empty(str) || CharSetUtils::deep_empty(set) {
 			return str;
 		}
-		return crate::org::apache::commons::lang3::char_set_utils::CharSetUtils::modify(str, set, false);
+		return CharSetUtils::modify(str, set, false);
 	}
 
 	/// Takes an argument in set-syntax, see evaluateSet,
@@ -110,14 +112,14 @@ impl CharSetUtils {
 	/// @param set  String[] set of characters to keep, may be null
 	/// @return the modified String, {@code null} if null string input
 	/// @since 2.0
-	pub fn keep(str: &java::lang::String, set: &[java::lang::String]) -> java::lang::String {
+	pub fn keep(str: &String, set: &[String]) -> String {
 		if str == null {
 			unimplemented!();
 		}
-		if str.isEmpty() || crate::org::apache::commons::lang3::char_set_utils::CharSetUtils::deep_empty(set) {
+		if str.isEmpty() || CharSetUtils::deep_empty(set) {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 		}
-		return crate::org::apache::commons::lang3::char_set_utils::CharSetUtils::modify(str, set, true);
+		return CharSetUtils::modify(str, set, true);
 	}
 
 	/// Implements delete and keep.
@@ -125,7 +127,7 @@ impl CharSetUtils {
 	/// @param set String[] set of characters to modify
 	/// @param expect whether to evaluate on match, or non-match
 	/// @return the modified String, not null
-	fn modify(str: &java::lang::String, set: &[java::lang::String], expect: bool) -> java::lang::String {
+	fn modify(str: &String, set: &[String], expect: bool) -> String {
 		/* final */ let chars: CharSet = CharSet::get_instance(set);
 		/* final */ let buffer: StringBuilder = StringBuilder::new(&str.length());
 		/* final */ let chrs: [char; _] = str.toCharArray();
@@ -151,8 +153,8 @@ impl CharSetUtils {
 	/// @param str  the string to squeeze, may be null
 	/// @param set  the character set to use for manipulation, may be null
 	/// @return the modified String, {@code null} if null string input
-	pub fn squeeze(str: &java::lang::String, set: &[java::lang::String]) -> java::lang::String {
-		if StringUtils::is_empty(str) || crate::org::apache::commons::lang3::char_set_utils::CharSetUtils::deep_empty(set) {
+	pub fn squeeze(str: &String, set: &[String]) -> String {
+		if StringUtils::is_empty(str) || CharSetUtils::deep_empty(set) {
 			return str;
 		}
 		/* final */ let chars: CharSet = CharSet::get_instance(set);
@@ -184,7 +186,7 @@ impl CharSetUtils {
 		return buffer.toString();
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::char_set_utils::CharSetUtils {
+	pub fn new() -> CharSetUtils {
 		CharSetUtils
 	}
 }

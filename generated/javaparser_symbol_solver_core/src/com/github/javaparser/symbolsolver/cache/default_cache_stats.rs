@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::cache::*;
+use java::lang::*;
 // use com::google::common::math::LongMath::saturatedAdd;  // no such package in this run
 // use com::google::common::math::LongMath::saturatedSubtract;  // no such package in this run
 use javaparser_core::com::github::javaparser::resolution::cache::cache::Cache;
@@ -35,7 +37,7 @@ pub struct DefaultCacheStats {
 }
 
 impl DefaultCacheStats {
-	pub fn new() -> crate::com::github::javaparser::symbolsolver::cache::default_cache_stats::DefaultCacheStats {
+	pub fn new() -> DefaultCacheStats {
 		let mut self_ = DefaultCacheStats {
 			hit_count: 0,
 			miss_count: 0,
@@ -54,7 +56,7 @@ impl DefaultCacheStats {
 		self_
 	}
 
-	pub fn new(hit_count: i64, miss_count: i64, load_success_count: i64, load_exception_count: i64, total_load_time: i64, eviction_count: i64) -> crate::com::github::javaparser::symbolsolver::cache::default_cache_stats::DefaultCacheStats {
+	pub fn new(hit_count: i64, miss_count: i64, load_success_count: i64, load_exception_count: i64, total_load_time: i64, eviction_count: i64) -> DefaultCacheStats {
 		let mut self_ = DefaultCacheStats {
 			hit_count: 0,
 			miss_count: 0,
@@ -186,7 +188,7 @@ impl DefaultCacheStats {
 	/// Returns a new {@code ICacheStats} representing the difference between this {@code ICacheStats}
 	/// and {@code other}. Negative values, which aren't supported by {@code ICacheStats} will be
 	/// rounded up to zero.
-	pub fn minus(&self, other: &javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats) -> javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats {
+	pub fn minus(&self, other: &CacheStats) -> CacheStats {
 		return DefaultCacheStats::new(&Math::max(0, &self.saturated_subtract(self.hit_count, &other.hit_count())), &Math::max(0, &self.saturated_subtract(self.miss_count, &other.miss_count())), &Math::max(0, &self.saturated_subtract(self.load_success_count, &other.load_success_count())), &Math::max(0, &self.saturated_subtract(self.load_exception_count, &other.load_exception_count())), &Math::max(0, &self.saturated_subtract(self.total_load_time, &other.total_load_time())), &Math::max(0, &self.saturated_subtract(self.eviction_count, &other.eviction_count())));
 	}
 
@@ -196,7 +198,7 @@ impl DefaultCacheStats {
 	/// guaranteed not to throw an exception). If you require specific handling, we recommend
 	/// implementing your own stats collector.
 	/// @since 11.0
-	pub fn plus(&self, other: &javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats) -> javaparser_core::com::github::javaparser::resolution::cache::cache_stats::CacheStats {
+	pub fn plus(&self, other: &CacheStats) -> CacheStats {
 		return DefaultCacheStats::new(&self.saturated_add(self.hit_count, &other.hit_count()), &self.saturated_add(self.miss_count, &other.miss_count()), &self.saturated_add(self.load_success_count, &other.load_success_count()), &self.saturated_add(self.load_exception_count, &other.load_exception_count()), &self.saturated_add(self.total_load_time, &other.total_load_time()), &self.saturated_add(self.eviction_count, &other.eviction_count()));
 	}
 
@@ -204,7 +206,7 @@ impl DefaultCacheStats {
 		return Arrays::hashCode(&[self.hit_count, self.miss_count, self.load_success_count, self.load_exception_count, self.total_load_time, self.eviction_count]);
 	}
 
-	pub fn equals(&self, object: &java::lang::Object) -> bool {
+	pub fn equals(&self, object: &Object) -> bool {
 		if java::lang::instance_of::<CacheStats>(object) {
 			let other: CacheStats = object as CacheStats;
 			return self.hit_count == other.hit_count() && self.miss_count == other.miss_count() && self.load_success_count == other.load_success_count() && self.load_exception_count == other.load_exception_count() && self.total_load_time == other.total_load_time() && self.eviction_count == other.eviction_count();
@@ -212,10 +214,10 @@ impl DefaultCacheStats {
 		return false;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		let sb: StringBuilder = StringBuilder::new(&self.getClass().getSimpleName()).append(": ");
 		return sb.append("hitCount").append(self.hit_count).append(",").append("missCount").append(self.miss_count).append(",").append("loadSuccessCount").append(self.load_success_count).append(",").append("loadExceptionCount").append(self.load_exception_count).append(",").append("totalLoadTime").append(self.total_load_time).append(",").append("evictionCount").append(self.eviction_count).append(",").toString();
 	}
 }
 
-impl crate::com::github::javaparser::resolution::cache::cache_stats::CacheStats for DefaultCacheStats {}
+impl CacheStats for DefaultCacheStats {}

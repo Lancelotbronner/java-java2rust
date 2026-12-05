@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
+use java::lang::*;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken;
@@ -7,12 +9,12 @@ use java::util::stream::Collectors;
 /// Elements in a CsmMix have been reshuffled. It could also mean that
 /// some new elements have been added or removed to the mix.
 pub struct Reshuffled {
-	previous_order: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix,
-	next_order: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix,
+	previous_order: CsmMix,
+	next_order: CsmMix,
 }
 
 impl Reshuffled {
-	fn new(previous_order: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix, next_order: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix) -> crate::com::github::javaparser::printer::lexicalpreservation::reshuffled::Reshuffled {
+	fn new(previous_order: &CsmMix, next_order: &CsmMix) -> Reshuffled {
 		let mut self_ = Reshuffled {
 			previous_order: null,
 			next_order: null,
@@ -23,11 +25,11 @@ impl Reshuffled {
 		self_
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "Reshuffled{" + self.next_order + ", previous=" + self.previous_order + '}';
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -47,15 +49,15 @@ impl Reshuffled {
 		return result;
 	}
 
-	pub fn get_element(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix {
+	pub fn get_element(&self) -> CsmMix {
 		return self.next_order;
 	}
 
-	pub fn get_previous_order(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix {
+	pub fn get_previous_order(&self) -> CsmMix {
 		return self.previous_order;
 	}
 
-	pub fn get_next_order(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_mix::CsmMix {
+	pub fn get_next_order(&self) -> CsmMix {
 		return self.next_order;
 	}
 
@@ -75,7 +77,7 @@ impl Reshuffled {
 	     * If the {@code DifferenceElement} wraps an EOL token then this method returns a new {@code DifferenceElement}
 	     * with all eof token replaced by the specified line separator. The line separator parameter must be a CsmToken with a valid line separator.
 	     */
-	pub fn replace_eol_tokens(&self, line_separator: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement {
+	pub fn replace_eol_tokens(&self, line_separator: &CsmElement) -> DifferenceElement {
 		let modified_next_order: CsmMix = CsmMix::new(&self.replace_tokens(&self.next_order.get_elements(), line_separator));
 		let modified_previous_order: CsmMix = CsmMix::new(&self.replace_tokens(&self.previous_order.get_elements(), line_separator));
 		return Reshuffled::new(modified_previous_order, modified_next_order);
@@ -84,20 +86,20 @@ impl Reshuffled {
 	/*
 	     * Replaces all eol tokens in the list by the specified line separator token
 	     */
-	fn replace_tokens(&self, elements: &java::util::List, line_separator: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> java::util::List {
+	fn replace_tokens(&self, elements: &List, line_separator: &CsmElement) -> List {
 		return elements.stream().map(|element| if self.is_new_line_token(element) { line_separator } else { element }).collect(&Collectors::toList());
 	}
 
 	/*
 	     * Return true if the wrapped {@code CsmElement} is a new line token
 	     */
-	fn is_new_line_token(&self, element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> bool {
+	fn is_new_line_token(&self, element: &CsmElement) -> bool {
 		return self.is_token(element) && (element as CsmToken).is_new_line();
 	}
 
-	fn is_token(&self, element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> bool {
+	fn is_token(&self, element: &CsmElement) -> bool {
 		return java::lang::instance_of::<CsmToken>(element);
 	}
 }
 
-impl crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement for Reshuffled {}
+impl DifferenceElement for Reshuffled {}

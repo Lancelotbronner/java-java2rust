@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::package_declaration::PackageDeclaration;
 use java::util::Optional;
@@ -9,13 +10,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct PackageDeclarationMetaModel {
-	base: crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel,
-	annotations_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	name_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: NodeMetaModel,
+	annotations_property_meta_model: PropertyMetaModel,
+	name_property_meta_model: PropertyMetaModel,
 }
 
 impl PackageDeclarationMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::package_declaration_meta_model::PackageDeclarationMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> PackageDeclarationMetaModel {
 		PackageDeclarationMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<PackageDeclaration>(), "PackageDeclaration", "com.github.javaparser.ast", false, false),
 			annotations_property_meta_model: null,

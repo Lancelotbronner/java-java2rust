@@ -1,18 +1,20 @@
+use crate::java2rust::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::body::parameter::Parameter;
 
 pub struct RustParam {
-	java: javaparser_core::com::github::javaparser::ast::body::parameter::Parameter,
-	name: java::lang::String,
+	java: Parameter,
+	name: String,
 	is_var_args: bool,
 	is_mutable: bool,
-	r#type: java::lang::String,
+	r#type: String,
 	needs_ref: bool,
 	is_array: bool,
-	cache: java::lang::String,
+	cache: String,
 }
 
 impl RustParam {
-	pub fn new(java: &javaparser_core::com::github::javaparser::ast::body::parameter::Parameter) -> crate::java2rust::rust_param::RustParam {
+	pub fn new(java: &Parameter) -> RustParam {
 		let mut self_ = RustParam {
 			java: null,
 			name: null,
@@ -30,7 +32,7 @@ impl RustParam {
 		self_
 	}
 
-	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze(&mut self, transpiler: &JavaTranspiler) {
 		if self.is_var_args {
 			// A varargs parameter `T... xs` is a slice of the component type.
 			self.r#type = "&[" + transpiler.typeMapper.describe(&self.java.get_type()) + "]";
@@ -42,7 +44,7 @@ impl RustParam {
 		self.cache = self.to_rust();
 	}
 
-	fn to_rust(&self) -> java::lang::String {
+	fn to_rust(&self) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		if self.is_array {
 			// describe(int[]) returns &[T]; for mutable, transform to &mut [T]
@@ -66,7 +68,7 @@ impl RustParam {
 		return sb.toString();
 	}
 
-	pub fn to_string(&mut self) -> java::lang::String {
+	pub fn to_string(&mut self) -> String {
 		if self.cache == null {
 			self.cache = self.to_rust();
 		}

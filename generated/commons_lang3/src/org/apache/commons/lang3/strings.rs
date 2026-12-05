@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 use crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier;
 use crate::org::apache::commons::lang3::function::to_boolean_bi_function::ToBooleanBiFunction;
@@ -14,7 +16,7 @@ pub struct Strings {
 impl Strings {
 	/// Constructs a new {@link Builder} instance.
 	/// @return a new {@link Builder} instance.
-	pub fn builder() -> crate::org::apache::commons::lang3::strings::Builder {
+	pub fn builder() -> Builder {
 		return Builder::new();
 	}
 
@@ -25,7 +27,7 @@ impl Strings {
 	/// @param cs                  The CharSequence to check, may be null
 	/// @param searchCharSequences The array of CharSequences to search for, may be null. Individual CharSequences may be null as well.
 	/// @return {@code true} if any of the search CharSequences are found, {@code false} otherwise
-	fn contains_any(test: &crate::org::apache::commons::lang3::function::to_boolean_bi_function::ToBooleanBiFunction, cs: &java::lang::CharSequence, search_char_sequences: &[java::lang::CharSequence]) -> bool {
+	fn contains_any(test: &ToBooleanBiFunction, cs: &CharSequence, search_char_sequences: &[CharSequence]) -> bool {
 		if StringUtils::is_empty(cs) || ArrayUtils::is_empty(search_char_sequences) {
 			return false;
 		}
@@ -39,11 +41,11 @@ impl Strings {
 
 	/// Tests for equality in a null-safe manner.
 	/// See JDK-8015417.
-	fn eq(o1: &java::lang::Object, o2: &java::lang::Object) -> bool {
+	fn eq(o1: &Object, o2: &Object) -> bool {
 		return if o1 == null { o2 == null } else { o1.equals(o2) };
 	}
 
-	fn new(ignore_case: bool, null_is_less: bool) -> crate::org::apache::commons::lang3::strings::Strings {
+	fn new(ignore_case: bool, null_is_less: bool) -> Strings {
 		let mut self_ = Strings {
 			ignore_case: false,
 			null_is_less: false,
@@ -111,7 +113,7 @@ impl Strings {
 	/// @param suffix   The suffix to append to the end of the string.
 	/// @param suffixes Additional suffixes that are valid terminators (optional).
 	/// @return A new String if suffix was appended, the same string otherwise.
-	pub fn append_if_missing(&self, str: &java::lang::String, suffix: &java::lang::CharSequence, suffixes: &[java::lang::CharSequence]) -> java::lang::String {
+	pub fn append_if_missing(&self, str: &String, suffix: &CharSequence, suffixes: &[CharSequence]) -> String {
 		if str == null || StringUtils::is_empty(suffix) || self.ends_with(str, suffix) {
 			return str;
 		}
@@ -175,7 +177,7 @@ impl Strings {
 	/// @param str1 the String to compare from
 	/// @param str2 the String to compare to
 	/// @return &lt; 0, 0, &gt; 0, if {@code str1} is respectively less, equal or greater than {@code str2}
-	pub fn compare(&self, str1: &java::lang::String, str2: &java::lang::String) -> i32 {}
+	pub fn compare(&self, str1: &String, str2: &String) -> i32 {}
 
 	/// Tests if CharSequence contains a search CharSequence, handling {@code null}. This method uses {@link String#indexOf(String)} if possible.
 	/// <p>
@@ -208,7 +210,7 @@ impl Strings {
 	/// @param seq       the CharSequence to check, may be null
 	/// @param searchSeq the CharSequence to find, may be null
 	/// @return true if the CharSequence contains the search CharSequence, false if not or {@code null} string input
-	pub fn contains(&self, seq: &java::lang::CharSequence, search_seq: &java::lang::CharSequence) -> bool {}
+	pub fn contains(&self, seq: &CharSequence, search_seq: &CharSequence) -> bool {}
 
 	/// Tests if the CharSequence contains any of the CharSequences in the given array.
 	/// <p>
@@ -243,8 +245,8 @@ impl Strings {
 	/// @param cs                  The CharSequence to check, may be null
 	/// @param searchCharSequences The array of CharSequences to search for, may be null. Individual CharSequences may be null as well.
 	/// @return {@code true} if any of the search CharSequences are found, {@code false} otherwise
-	pub fn contains_any(&self, cs: &java::lang::CharSequence, search_char_sequences: &[java::lang::CharSequence]) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::contains_any(self::contains, cs, search_char_sequences);
+	pub fn contains_any(&self, cs: &CharSequence, search_char_sequences: &[CharSequence]) -> bool {
+		return Strings::contains_any(self::contains, cs, search_char_sequences);
 	}
 
 	/// Tests if a CharSequence ends with a specified suffix.
@@ -275,7 +277,7 @@ impl Strings {
 	/// @param suffix the suffix to find, may be null.
 	/// @return {@code true} if the CharSequence starts with the prefix or both {@code null}.
 	/// @see String#endsWith(String)
-	pub fn ends_with(&self, str: &java::lang::CharSequence, suffix: &java::lang::CharSequence) -> bool {
+	pub fn ends_with(&self, str: &CharSequence, suffix: &CharSequence) -> bool {
 		if str == null || suffix == null {
 			return str == suffix;
 		}
@@ -305,7 +307,7 @@ impl Strings {
 	/// @see Strings#endsWith(CharSequence, CharSequence)
 	/// @return {@code true} if the input {@code sequence} is {@code null} AND no {@code searchStrings} are provided, or the input {@code sequence} ends in any
 	/// of the provided {@code searchStrings}.
-	pub fn ends_with_any(&self, sequence: &java::lang::CharSequence, search_strings: &[java::lang::CharSequence]) -> bool {
+	pub fn ends_with_any(&self, sequence: &CharSequence, search_strings: &[CharSequence]) -> bool {
 		if StringUtils::is_empty(sequence) || ArrayUtils::is_empty(search_strings) {
 			return false;
 		}
@@ -347,7 +349,7 @@ impl Strings {
 	/// @see Object#equals(Object)
 	/// @see String#compareTo(String)
 	/// @see String#equalsIgnoreCase(String)
-	pub fn equals(&self, cs1: &java::lang::CharSequence, cs2: &java::lang::CharSequence) -> bool {}
+	pub fn equals(&self, cs1: &CharSequence, cs2: &CharSequence) -> bool {}
 
 	/// Compares two CharSequences, returning {@code true} if they represent equal sequences of characters.
 	/// <p>
@@ -379,7 +381,7 @@ impl Strings {
 	/// @see Object#equals(Object)
 	/// @see String#compareTo(String)
 	/// @see String#equalsIgnoreCase(String)
-	pub fn equals(&self, str1: &java::lang::String, str2: &java::lang::String) -> bool {}
+	pub fn equals(&self, str1: &String, str2: &String) -> bool {}
 
 	/// Compares given {@code string} to a CharSequences vararg of {@code searchStrings}, returning {@code true} if the {@code string} is equal to any of the
 	/// {@code searchStrings}.
@@ -409,7 +411,7 @@ impl Strings {
 	/// @param searchStrings a vararg of strings, may be {@code null}.
 	/// @return {@code true} if the string is equal (case-sensitive) to any other element of {@code searchStrings}; {@code false} if {@code searchStrings} is
 	/// null or contains no matches.
-	pub fn equals_any(&self, string: &java::lang::CharSequence, search_strings: &[java::lang::CharSequence]) -> bool {
+	pub fn equals_any(&self, string: &CharSequence, search_strings: &[CharSequence]) -> bool {
 		if ArrayUtils::is_not_empty(search_strings) {
 			for /* final */ next in search_strings {
 				if self.equals(string, next) {
@@ -452,7 +454,7 @@ impl Strings {
 	/// @param seq       the CharSequence to check, may be null
 	/// @param searchSeq the CharSequence to find, may be null
 	/// @return the first index of the search CharSequence, -1 if no match or {@code null} string input
-	pub fn index_of(&self, seq: &java::lang::CharSequence, search_seq: &java::lang::CharSequence) -> i32 {
+	pub fn index_of(&self, seq: &CharSequence, search_seq: &CharSequence) -> i32 {
 		return self.index_of(seq, search_seq, 0);
 	}
 
@@ -498,7 +500,7 @@ impl Strings {
 	/// @param searchSeq the CharSequence to find, may be null
 	/// @param startPos  the start position, negative treated as zero
 	/// @return the first index of the search CharSequence (always &ge; startPos), -1 if no match or {@code null} string input
-	pub fn index_of(&self, seq: &java::lang::CharSequence, search_seq: &java::lang::CharSequence, start_pos: i32) -> i32 {}
+	pub fn index_of(&self, seq: &CharSequence, search_seq: &CharSequence, start_pos: i32) -> i32 {}
 
 	/// Tests whether to ignore case.
 	/// @return whether to ignore case.
@@ -541,7 +543,7 @@ impl Strings {
 	/// @param str       the CharSequence to check, may be null
 	/// @param searchStr the CharSequence to find, may be null
 	/// @return the last index of the search String, -1 if no match or {@code null} string input
-	pub fn last_index_of(&self, str: &java::lang::CharSequence, search_str: &java::lang::CharSequence) -> i32 {
+	pub fn last_index_of(&self, str: &CharSequence, search_str: &CharSequence) -> i32 {
 		if str == null {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
@@ -589,7 +591,7 @@ impl Strings {
 	/// @param searchSeq the CharSequence to find, may be null
 	/// @param startPos  the start position, negative treated as zero
 	/// @return the last index of the search CharSequence (always &le; startPos), -1 if no match or {@code null} string input
-	pub fn last_index_of(&self, seq: &java::lang::CharSequence, search_seq: &java::lang::CharSequence, start_pos: i32) -> i32 {}
+	pub fn last_index_of(&self, seq: &CharSequence, search_seq: &CharSequence, start_pos: i32) -> i32 {}
 
 	/// Prepends the prefix to the start of the string if the string does not already start with any of the prefixes.
 	/// <p>
@@ -648,7 +650,7 @@ impl Strings {
 	/// @param prefix   The prefix to prepend to the start of the string.
 	/// @param prefixes Additional prefixes that are valid.
 	/// @return A new String if prefix was prepended, the same string otherwise.
-	pub fn prepend_if_missing(&self, str: &java::lang::String, prefix: &java::lang::CharSequence, prefixes: &[java::lang::CharSequence]) -> java::lang::String {
+	pub fn prepend_if_missing(&self, str: &String, prefix: &CharSequence, prefixes: &[CharSequence]) -> String {
 		if str == null || StringUtils::is_empty(prefix) || self.starts_with(str, prefix) {
 			return str;
 		}
@@ -694,7 +696,7 @@ impl Strings {
 	/// @param str    the source String to search, may be null
 	/// @param remove the String to search for and remove, may be null
 	/// @return the substring with the string removed if found, {@code null} if null String input
-	pub fn remove(&self, str: &java::lang::String, remove: &java::lang::String) -> java::lang::String {
+	pub fn remove(&self, str: &String, remove: &String) -> String {
 		return self.replace(str, remove, crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY, -1);
 	}
 
@@ -732,7 +734,7 @@ impl Strings {
 	/// @param str    the source String to search, may be null
 	/// @param remove the String to search for (case-insensitive) and remove, may be null
 	/// @return the substring with the string removed if found, {@code null} if null String input
-	pub fn remove_end(&self, str: &java::lang::String, remove: &java::lang::CharSequence) -> java::lang::String {
+	pub fn remove_end(&self, str: &String, remove: &CharSequence) -> String {
 		if StringUtils::is_empty(str) || StringUtils::is_empty(remove) {
 			return str;
 		}
@@ -775,7 +777,7 @@ impl Strings {
 	/// @param str    the source String to search, may be null
 	/// @param remove the String to search for (case-insensitive) and remove, may be null
 	/// @return the substring with the string removed if found, {@code null} if null String input
-	pub fn remove_start(&self, str: &java::lang::String, remove: &java::lang::CharSequence) -> java::lang::String {
+	pub fn remove_start(&self, str: &String, remove: &CharSequence) -> String {
 		if str != null && self.starts_with(str, remove) {
 			return str.substring(&StringUtils::length(remove));
 		}
@@ -817,7 +819,7 @@ impl Strings {
 	/// @param searchString the String to search for (case-insensitive), may be null
 	/// @param replacement  the String to replace it with, may be null
 	/// @return the text with any replacements processed, {@code null} if null String input
-	pub fn replace(&self, text: &java::lang::String, search_string: &java::lang::String, replacement: &java::lang::String) -> java::lang::String {
+	pub fn replace(&self, text: &String, search_string: &String, replacement: &String) -> String {
 		return self.replace(text, search_string, replacement, -1);
 	}
 
@@ -864,7 +866,7 @@ impl Strings {
 	/// @param replacement  the String to replace it with, may be null
 	/// @param max          maximum number of values to replace, or {@code -1} if no maximum
 	/// @return the text with any replacements processed, {@code null} if null String input
-	pub fn replace(&self, text: &java::lang::String, search_string: &mut java::lang::String, replacement: &java::lang::String, mut max: i32) -> java::lang::String {
+	pub fn replace(&self, text: &String, search_string: &mut String, replacement: &String, mut max: i32) -> String {
 		if StringUtils::is_empty(text) || StringUtils::is_empty(search_string) || replacement == null || max == 0 {
 			return text;
 		}
@@ -928,7 +930,7 @@ impl Strings {
 	/// @param searchString the String to search for, may be null
 	/// @param replacement  the String to replace with, may be null
 	/// @return the text with any replacements processed, {@code null} if null String input
-	pub fn replace_once(&self, text: &java::lang::String, search_string: &java::lang::String, replacement: &java::lang::String) -> java::lang::String {
+	pub fn replace_once(&self, text: &String, search_string: &String, replacement: &String) -> String {
 		return self.replace(text, search_string, replacement, 1);
 	}
 
@@ -960,7 +962,7 @@ impl Strings {
 	/// @param str    the CharSequence to check, may be null
 	/// @param prefix the prefix to find, may be null
 	/// @return {@code true} if the CharSequence starts with the prefix, case-sensitive, or both {@code null}
-	pub fn starts_with(&self, str: &java::lang::CharSequence, prefix: &java::lang::CharSequence) -> bool {
+	pub fn starts_with(&self, str: &CharSequence, prefix: &CharSequence) -> bool {
 		if str == null || prefix == null {
 			return str == prefix;
 		}
@@ -1003,7 +1005,7 @@ impl Strings {
 	/// @see Strings#startsWith(CharSequence, CharSequence)
 	/// @return {@code true} if the input {@code sequence} is {@code null} AND no {@code searchStrings} are provided, or the input {@code sequence} begins with
 	/// any of the provided {@code searchStrings}.
-	pub fn starts_with_any(&self, sequence: &java::lang::CharSequence, search_strings: &[java::lang::CharSequence]) -> bool {
+	pub fn starts_with_any(&self, sequence: &CharSequence, search_strings: &[CharSequence]) -> bool {
 		if StringUtils::is_empty(sequence) || ArrayUtils::is_empty(search_strings) {
 			return false;
 		}
@@ -1016,36 +1018,36 @@ impl Strings {
 	}
 }
 
-pub static CI: crate::org::apache::commons::lang3::strings::Strings = CiStrings::new(true);
+pub static CI: Strings = CiStrings::new(true);
 
-pub static CS: crate::org::apache::commons::lang3::strings::Strings = CsStrings::new(true);
+pub static CS: Strings = CsStrings::new(true);
 
 /// Builds {@link Strings} instances.
 pub struct Builder {
-	base: crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier,
+	base: AbstractSupplier,
 	ignore_case: bool,
 	null_is_less: bool,
 }
 
 impl Builder {
-	fn new() -> crate::org::apache::commons::lang3::strings::Builder {
+	fn new() -> Builder {
 	// empty
 		Builder {
-			base: crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier::new(),
+			base: AbstractSupplier::new(),
 			ignore_case: false,
 			null_is_less: false,
 		}
 	}
 
 	/// Gets a new {@link Strings} instance.
-	pub fn get(&self) -> crate::org::apache::commons::lang3::strings::Strings {
+	pub fn get(&self) -> Strings {
 		return if self.ignore_case { CiStrings::new(self.null_is_less) } else { CsStrings::new(self.null_is_less) };
 	}
 
 	/// Sets the ignoreCase property for new Strings instances.
 	/// @param ignoreCase the ignoreCase property for new Strings instances.
 	/// @return {@code this} instance.
-	pub fn set_ignore_case(&mut self, ignore_case: bool) -> crate::org::apache::commons::lang3::strings::Builder {
+	pub fn set_ignore_case(&mut self, ignore_case: bool) -> Builder {
 		self.ignoreCase = ignore_case;
 		return self.as_this();
 	}
@@ -1053,7 +1055,7 @@ impl Builder {
 	/// Sets the nullIsLess property for new Strings instances.
 	/// @param nullIsLess the nullIsLess property for new Strings instances.
 	/// @return {@code this} instance.
-	pub fn set_null_is_less(&mut self, null_is_less: bool) -> crate::org::apache::commons::lang3::strings::Builder {
+	pub fn set_null_is_less(&mut self, null_is_less: bool) -> Builder {
 		self.nullIsLess = null_is_less;
 		return self.as_this();
 	}
@@ -1063,17 +1065,17 @@ impl crate::org::apache::commons::lang3::function::failable_supplier::FailableSu
 
 /// Case-insensitive extension.
 struct CiStrings {
-	base: crate::org::apache::commons::lang3::strings::Strings,
+	base: Strings,
 }
 
 impl CiStrings {
-	fn new(null_is_less: bool) -> crate::org::apache::commons::lang3::strings::CiStrings {
+	fn new(null_is_less: bool) -> CiStrings {
 		CiStrings {
 			base: Strings::new(true, null_is_less),
 		}
 	}
 
-	pub fn compare(&self, s1: &java::lang::String, s2: &java::lang::String) -> i32 {
+	pub fn compare(&self, s1: &String, s2: &String) -> i32 {
 		if s1 == s2 {
 			// Both null or same object
 			return 0;
@@ -1087,7 +1089,7 @@ impl CiStrings {
 		return s1.compareToIgnoreCase(s2);
 	}
 
-	pub fn contains(&self, str: &java::lang::CharSequence, search_str: &java::lang::CharSequence) -> bool {
+	pub fn contains(&self, str: &CharSequence, search_str: &CharSequence) -> bool {
 		if str == null || search_str == null {
 			return false;
 		}
@@ -1105,7 +1107,7 @@ impl CiStrings {
 		return false;
 	}
 
-	pub fn equals(&self, cs1: &java::lang::CharSequence, cs2: &java::lang::CharSequence) -> bool {
+	pub fn equals(&self, cs1: &CharSequence, cs2: &CharSequence) -> bool {
 		if cs1 == cs2 {
 			return true;
 		}
@@ -1118,11 +1120,11 @@ impl CiStrings {
 		return CharSequenceUtils::region_matches(cs1, true, 0, cs2, 0, &cs1.length());
 	}
 
-	pub fn equals(&self, s1: &java::lang::String, s2: &java::lang::String) -> bool {
+	pub fn equals(&self, s1: &String, s2: &String) -> bool {
 		return if s1 == null { s2 == null } else { s1.equalsIgnoreCase(s2) };
 	}
 
-	pub fn index_of(&self, str: &java::lang::CharSequence, search_str: &java::lang::CharSequence, mut start_pos: i32) -> i32 {
+	pub fn index_of(&self, str: &CharSequence, search_str: &CharSequence, mut start_pos: i32) -> i32 {
 		if str == null || search_str == null {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
@@ -1144,7 +1146,7 @@ impl CiStrings {
 		return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 	}
 
-	pub fn last_index_of(&self, str: &java::lang::CharSequence, search_str: &java::lang::CharSequence, mut start_pos: i32) -> i32 {
+	pub fn last_index_of(&self, str: &CharSequence, search_str: &CharSequence, mut start_pos: i32) -> i32 {
 		if str == null || search_str == null {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
@@ -1174,17 +1176,17 @@ impl CiStrings {
 
 /// Case-sentive extension.
 struct CsStrings {
-	base: crate::org::apache::commons::lang3::strings::Strings,
+	base: Strings,
 }
 
 impl CsStrings {
-	fn new(null_is_less: bool) -> crate::org::apache::commons::lang3::strings::CsStrings {
+	fn new(null_is_less: bool) -> CsStrings {
 		CsStrings {
 			base: Strings::new(false, null_is_less),
 		}
 	}
 
-	pub fn compare(&self, s1: &java::lang::String, s2: &java::lang::String) -> i32 {
+	pub fn compare(&self, s1: &String, s2: &String) -> i32 {
 		if s1 == s2 {
 			// Both null or same object
 			return 0;
@@ -1198,11 +1200,11 @@ impl CsStrings {
 		return s1.compareTo(s2);
 	}
 
-	pub fn contains(&self, seq: &java::lang::CharSequence, search_seq: &java::lang::CharSequence) -> bool {
+	pub fn contains(&self, seq: &CharSequence, search_seq: &CharSequence) -> bool {
 		return CharSequenceUtils::index_of(seq, search_seq, 0) >= 0;
 	}
 
-	pub fn equals(&self, cs1: &java::lang::CharSequence, cs2: &java::lang::CharSequence) -> bool {
+	pub fn equals(&self, cs1: &CharSequence, cs2: &CharSequence) -> bool {
 		if cs1 == cs2 {
 			return true;
 		}
@@ -1225,15 +1227,15 @@ impl CsStrings {
 		return true;
 	}
 
-	pub fn equals(&self, s1: &java::lang::String, s2: &java::lang::String) -> bool {
-		return crate::org::apache::commons::lang3::strings::Strings::eq(s1, s2);
+	pub fn equals(&self, s1: &String, s2: &String) -> bool {
+		return Strings::eq(s1, s2);
 	}
 
-	pub fn index_of(&self, seq: &java::lang::CharSequence, search_seq: &java::lang::CharSequence, start_pos: i32) -> i32 {
+	pub fn index_of(&self, seq: &CharSequence, search_seq: &CharSequence, start_pos: i32) -> i32 {
 		return CharSequenceUtils::index_of(seq, search_seq, start_pos);
 	}
 
-	pub fn last_index_of(&self, seq: &java::lang::CharSequence, search_seq: &java::lang::CharSequence, start_pos: i32) -> i32 {
+	pub fn last_index_of(&self, seq: &CharSequence, search_seq: &CharSequence, start_pos: i32) -> i32 {
 		return CharSequenceUtils::last_index_of(seq, search_seq, start_pos);
 	}
 }

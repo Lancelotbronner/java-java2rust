@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::ast::expr::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use crate::com::github::javaparser::token_range::TokenRange;
 use crate::com::github::javaparser::ast::all_fields_constructor::AllFieldsConstructor;
@@ -18,22 +20,22 @@ use java::util::function::Consumer;
 
 /// A typecast. The (long) in {@code (long)15}
 /// @author Julio Vilmar Gesser
-pub trait CastExpr: crate::com::github::javaparser::ast::expr::expression::Expression {
-	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R;
-	fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A);
-	fn get_expression(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression;
-	fn get_type(&self) -> crate::com::github::javaparser::ast::r#type::r#type::Type;
-	fn set_expression(&mut self, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr;
-	fn set_type(&mut self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr;
+pub trait CastExpr: Expression {
+	fn accept<R, A>(&self, v: &GenericVisitor, arg: A) -> R;
+	fn accept<A>(&self, v: &VoidVisitor, arg: A);
+	fn get_expression(&self) -> Expression;
+	fn get_type(&self) -> Type;
+	fn set_expression(&mut self, expression: &Expression) -> CastExpr;
+	fn set_type(&mut self, r#type: &Type) -> CastExpr;
 }
 
 pub struct CastExpr {
-	base: crate::com::github::javaparser::ast::expr::expression::Expression,
-	r#type: crate::com::github::javaparser::ast::r#type::r#type::Type,
-	expression: crate::com::github::javaparser::ast::expr::expression::Expression,
+	base: Expression,
+	r#type: Type,
+	expression: Expression,
 }
 
-impl crate::com::github::javaparser::ast::node::Node for CastExpr {
+impl Node for CastExpr {
 	/// Called in every constructor for node specific code.
 	/// It can't be written in the constructor itself because it will
 	/// be overwritten during code generation.
@@ -42,26 +44,26 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	     * If there is a printer defined in CompilationUnit, returns it
 	     * else create a new DefaultPrettyPrinter with default parameters
 	     */
-	fn get_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
+	fn get_printer(&self) -> Printer { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
 	/*
 	     * If there is a printer defined in CompilationUnit, returns it
 	     * else create a new DefaultPrettyPrinter with default parameters
 	     */
-	fn get_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
-	fn create_default_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
-	fn create_default_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
+	fn get_printer(&self) -> Printer { self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer()) }
+	fn create_default_printer(&self) -> Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
+	fn create_default_printer(&self) -> Printer { self.create_default_printer(&self.get_default_printer_configuration()) }
 	/*
 	     * returns a default printer configuration
 	     */
-	fn get_default_printer_configuration(&self) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration { DefaultPrinterConfiguration::new() }
+	fn get_default_printer_configuration(&self) -> PrinterConfiguration { DefaultPrinterConfiguration::new() }
 	/// This is a comment associated with this node.
 	/// @return comment property
-	fn get_comment(&self) -> java::util::Optional { Optional::ofNullable(self.base.base.comment) }
+	fn get_comment(&self) -> Optional { Optional::ofNullable(self.base.base.comment) }
 	/// @return the range of characters in the source code that this node covers.
-	fn get_range(&self) -> java::util::Optional { Optional::ofNullable(self.base.base.range) }
+	fn get_range(&self) -> Optional { Optional::ofNullable(self.base.base.range) }
 	/// @return the range of tokens that this node covers.
-	fn get_token_range(&self) -> java::util::Optional { Optional::ofNullable(self.base.base.token_range) }
-	fn set_token_range(&mut self, token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::node::Node {
+	fn get_token_range(&self) -> Optional { Optional::ofNullable(self.base.base.token_range) }
+	fn set_token_range(&mut self, token_range: &TokenRange) -> Node {
 		self.base.base.tokenRange = token_range;
 		if token_range == null || !(token_range.get_begin().has_range() && token_range.get_end().has_range()) {
 			self.base.base.range = null;
@@ -72,7 +74,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	}
 	/// @param range the range of characters in the source code that this node covers. null can be used to indicate that
 	/// no range information is known, or that it is not of interest.
-	fn set_range(&mut self, range: &crate::com::github::javaparser::range::Range) -> crate::com::github::javaparser::ast::node::Node {
+	fn set_range(&mut self, range: &Range) -> Node {
 		if self.base.base.range == range {
 			return self;
 		}
@@ -82,7 +84,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	}
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_comment(&mut self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> crate::com::github::javaparser::ast::node::Node {
+	fn set_comment(&mut self, comment: &Comment) -> Node {
 		if self.base.base.comment == comment {
 			return self;
 		}
@@ -98,12 +100,12 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	}
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_line_comment(&mut self, comment: &java::lang::String) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(LineComment::new(comment))? }
+	fn set_line_comment(&mut self, comment: &String) -> Node { self.set_comment(LineComment::new(comment))? }
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	fn set_block_comment(&mut self, comment: &java::lang::String) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(BlockComment::new(comment))? }
+	fn set_block_comment(&mut self, comment: &String) -> Node { self.set_comment(BlockComment::new(comment))? }
 	/// @return pretty printed source code for this node and its children.
-	fn to_string(&self) -> java::lang::String {
+	fn to_string(&self) -> String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
@@ -119,7 +121,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 		return printer.print(self);
 	}
 	/// @return pretty printed source code for this node and its children.
-	fn to_string(&self) -> java::lang::String {
+	fn to_string(&self) -> String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
@@ -135,23 +137,23 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 		return printer.print(self);
 	}
 	fn hash_code(&self) -> i32 { HashCodeVisitor::hash_code(self) }
-	fn equals(&self, obj: &java::lang::Object) -> bool {
+	fn equals(&self, obj: &Object) -> bool {
 		if !(java::lang::instance_of::<Node>(obj)) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
 	}
-	fn get_parent_node(&self) -> java::util::Optional { Optional::ofNullable(self.base.base.parent_node) }
+	fn get_parent_node(&self) -> Optional { Optional::ofNullable(self.base.base.parent_node) }
 	/// Contains all nodes that have this node set as their parent.
 	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
 	/// @return all nodes that have this node as their parent.
-	fn get_child_nodes(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.base.child_nodes) }
-	fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
+	fn get_child_nodes(&self) -> List { Collections::unmodifiableList(self.base.base.child_nodes) }
+	fn add_orphan_comment(&self, comment: &Comment) {
 		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment, null, comment);
 		self.base.base.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
-	fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
+	fn remove_orphan_comment(&self, comment: &Comment) -> bool {
 		let removed: bool = self.base.base.orphan_comments.remove(comment);
 		if removed {
 			self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment, comment, null);
@@ -171,12 +173,12 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	/// <p>
 	/// Changes to this list are not persisted.
 	/// @return all comments that cannot be attributed to a concept
-	fn get_orphan_comments(&self) -> java::util::List { java::util::Collections::unmodifiableList(self.base.base.orphan_comments) }
+	fn get_orphan_comments(&self) -> List { Collections::unmodifiableList(self.base.base.orphan_comments) }
 	/// This is the list of Comment which are contained in the Node either because
 	/// they are properly associated to one of its children or because they are floating
 	/// around inside the Node
 	/// @return all Comments within the node as a list
-	fn get_all_contained_comments(&self) -> java::util::List {
+	fn get_all_contained_comments(&self) -> List {
 		let comments: List = LinkedList::new(self.base.base.orphan_comments);
 		for child in self.get_child_nodes() {
 			child.get_comment().ifPresent(comments::add);
@@ -187,7 +189,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	/// Assign a new parent to this node, removing it
 	/// from the list of children of the previous parent, if any.
 	/// @param newParentNode node to be set as parent
-	fn set_parent_node(&mut self, new_parent_node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::Node {
+	fn set_parent_node(&mut self, new_parent_node: &Node) -> Node {
 		if new_parent_node == self.base.base.parent_node {
 			return self;
 		}
@@ -209,16 +211,16 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 		}
 		return self;
 	}
-	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) { self.find_ancestor(java::lang::class_of::<CompilationUnit>()).if_present(|p| p.add_import(clazz)) }
+	fn try_add_import_to_parent_compilation_unit(&self, clazz: &Class) { self.find_ancestor(java::lang::class_of::<CompilationUnit>()).if_present(|p| p.add_import(clazz)) }
 	/// Recursively finds all nodes of a certain type.
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
-	fn get_child_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List {
+	fn get_child_nodes_by_type<N>(&self, clazz: &Class) -> List {
 		let nodes: List = ArrayList::new();
 		for child in self.get_child_nodes() {
 			if clazz.isInstance(child) {
@@ -229,7 +231,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 		return nodes;
 	}
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
-	fn get_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List { self.get_child_nodes_by_type(clazz) }
+	fn get_nodes_by_type<N>(&self, clazz: &Class) -> List { self.get_child_nodes_by_type(clazz) }
 	/// Gets data for this node using the given key.
 	/// @param <M> The type of the data.
 	/// @param key The key for the data
@@ -237,7 +239,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	/// @throws IllegalStateException if the key was not set in this node.
 	/// @see Node#containsData(DataKey)
 	/// @see DataKey
-	fn get_data<M>(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> M {
+	fn get_data<M>(&self, key: &DataKey) -> M {
 		if self.base.base.data == null {
 			return Err(IllegalStateException::new("No data of this type found. Use containsData to check for this first."));
 		}
@@ -252,7 +254,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	/// @param key The key for the data
 	/// @return The data.
 	/// @see DataKey
-	fn find_data<M>(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> java::util::Optional {
+	fn find_data<M>(&self, key: &DataKey) -> Optional {
 		if self.contains_data(key) {
 			return Optional::of(&self.get_data(key)?);
 		}
@@ -260,9 +262,9 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	}
 	/// This method was added to support the clone method.
 	/// @return all known data keys.
-	fn get_data_keys(&self) -> java::util::Set {
+	fn get_data_keys(&self) -> Set {
 		if self.base.base.data == null {
-			return java::util::Collections::emptySet();
+			return Collections::emptySet();
 		}
 		return self.base.base.data.keySet();
 	}
@@ -272,7 +274,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	/// @param key    The singleton key for the data
 	/// @param object The data object
 	/// @see DataKey
-	fn set_data<M>(&mut self, key: &crate::com::github::javaparser::ast::data_key::DataKey, object: M) {
+	fn set_data<M>(&mut self, key: &DataKey, object: M) {
 		if self.base.base.data == null {
 			self.base.base.data = IdentityHashMap::new();
 		}
@@ -280,7 +282,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	}
 	/// @return does this node have data for this key?
 	/// @see DataKey
-	fn contains_data(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> bool {
+	fn contains_data(&self, key: &DataKey) -> bool {
 		if self.base.base.data == null {
 			return false;
 		}
@@ -288,7 +290,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	}
 	/// Remove data by key.
 	/// @see DataKey
-	fn remove_data(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) {
+	fn remove_data(&self, key: &DataKey) {
 		if self.base.base.data != null {
 			self.base.base.data.remove(key);
 		}
@@ -302,7 +304,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 		}
 		return self.base.base.parent_node.remove(self);
 	}
-	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &Node, replacement_node: &Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -329,31 +331,31 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 			self.get_parent_node().ifPresent(Node::remove);
 		}
 	}
-	fn get_parent_node_for_children(&self) -> crate::com::github::javaparser::ast::node::Node { self }
-	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
+	fn get_parent_node_for_children(&self) -> Node { self }
+	fn set_as_parent_node_of(&self, child_node: &Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
-	fn notify_property_change<P>(&self, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, old_value: P, new_value: P) { self.base.base.observers.forEach(|o| o.property_change(self, property, old_value, new_value)) }
-	fn unregister(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
+	fn notify_property_change<P>(&self, property: &ObservableProperty, old_value: P, new_value: P) { self.base.base.observers.forEach(|o| o.property_change(self, property, old_value, new_value)) }
+	fn unregister(&self, observer: &AstObserver) {
 		self.base.base.observers.remove(observer);
 		self.base.base.observers.trimToSize();
 	}
-	fn register(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
+	fn register(&self, observer: &AstObserver) {
 		// In this case we use a List instead of Set to save on memory space.
 		if !self.base.base.observers.contains(observer) {
 			self.base.base.observers.add(observer);
 		}
 	}
-	fn register(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
+	fn register(&self, observer: &AstObserver) {
 		// In this case we use a List instead of Set to save on memory space.
 		if !self.base.base.observers.contains(observer) {
 			self.base.base.observers.add(observer);
 		}
 	}
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
-	fn register_for_subtree(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) /* thrown(java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
+	fn register_for_subtree(&self, observer: &AstObserver) /* thrown(java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
 		self.register(observer);
 		self.get_child_nodes().forEach(|c| c.register_for_subtree(observer)?);
 		for property in self.get_meta_model().get_all_property_meta_models() {
@@ -365,7 +367,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 			}
 		}
 	}
-	fn is_registered(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool { self.base.base.observers.contains(observer) }
+	fn is_registered(&self, observer: &AstObserver) -> bool { self.base.base.observers.contains(observer) }
 	/// Try to remove this node from the parent
 	/// @return true if removed, false if it is a required property of the parent, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
@@ -375,18 +377,18 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 		}
 		return self.base.base.parent_node.remove(self);
 	}
-	fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node { self.set_comment(null as Comment)? }
-	fn clone(&self) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr { self.accept(CloneVisitor::new(), null) as CastExpr }
-	fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::cast_expr_meta_model::CastExprMetaModel { crate::com::github::javaparser::metamodel::java_parser_meta_model::castExprMetaModel }
+	fn remove_comment(&mut self) -> Node { self.set_comment(null as Comment)? }
+	fn clone(&self) -> CastExpr { self.accept(CloneVisitor::new(), null) as CastExpr }
+	fn get_meta_model(&self) -> CastExprMetaModel { crate::com::github::javaparser::metamodel::java_parser_meta_model::castExprMetaModel }
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
-	fn get_parsed(&self) -> crate::com::github::javaparser::ast::node::Parsedness { self.base.base.parsed }
+	fn get_parsed(&self) -> Parsedness { self.base.base.parsed }
 	/// Used by the parser to flag unparsable nodes.
-	fn set_parsed(&mut self, parsed: &crate::com::github::javaparser::ast::node::Parsedness) -> crate::com::github::javaparser::ast::node::Node {
+	fn set_parsed(&mut self, parsed: &Parsedness) -> Node {
 		self.base.base.parsed = parsed;
 		return self;
 	}
-	fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn replace(&mut self, node: &Node, replacement_node: &Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -401,7 +403,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 		return self.base.replace(node, replacement_node);
 	}
 	/// Finds the root node of this AST by finding the topmost parent.
-	fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
+	fn find_root_node(&self) -> Node {
 		let mut n: Node = self;
 		while n.get_parent_node().isPresent() {
 			n = n.get_parent_node().get();
@@ -409,20 +411,20 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 		return n;
 	}
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
-	fn find_compilation_unit(&self) -> java::util::Optional {
+	fn find_compilation_unit(&self) -> Optional {
 		let root_node: Node = self.find_root_node();
 		if java::lang::instance_of::<CompilationUnit>(root_node) {
 			return Optional::of(root_node as CompilationUnit);
 		}
 		return Optional::empty();
 	}
-	fn get_line_ending_style_or_default(&self, default_line_separator: &crate::com::github::javaparser::utils::line_separator::LineSeparator) -> crate::com::github::javaparser::utils::line_separator::LineSeparator {
+	fn get_line_ending_style_or_default(&self, default_line_separator: &LineSeparator) -> LineSeparator {
 		if self.get_line_ending_style()?.is_standard_eol() {
 			return self.get_line_ending_style()?;
 		}
 		return default_line_separator;
 	}
-	fn get_line_ending_style(&self) -> crate::com::github::javaparser::utils::line_separator::LineSeparator {
+	fn get_line_ending_style(&self) -> LineSeparator {
 		let mut current: Node = self;
 		// First check this node
 		if current.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
@@ -439,13 +441,13 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 		// Default to the system line separator if it's not already set within the parsed node/code.
 		return crate::com::github::javaparser::utils::line_separator::LineSeparator::System;
 	}
-	fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver { self.find_compilation_unit().map(|cu| {
+	fn get_symbol_resolver(&self) -> SymbolResolver { self.find_compilation_unit().map(|cu| {
 		if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
 			return cu.get_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY)?;
 		}
 		return Err(IllegalStateException::new("Symbol resolution not configured: to configure consider setting a SymbolResolver in the ParserConfiguration"));
 	}).orElseThrow(|| IllegalStateException::new("The node is not inserted in a CompilationUnit")) }
-	fn tree_iterator(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::Iterator {
+	fn tree_iterator(&self, traversal: &TreeTraversal) -> Iterator {
 		match traversal {
 			TreeTraversal::Breadthfirst => BreadthFirstIterator::new(self),
 			TreeTraversal::Postorder => PostOrderIterator::new(self),
@@ -457,14 +459,14 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 			}
 		}
 	}
-	fn tree_iterable(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::lang::Iterable { || self.tree_iterator(traversal)? }
+	fn tree_iterable(&self, traversal: &TreeTraversal) -> Iterable { || self.tree_iterator(traversal)? }
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	fn stream(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
+	fn stream(&self, traversal: &TreeTraversal) -> Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	fn stream(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::stream::Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
+	fn stream(&self, traversal: &TreeTraversal) -> Stream { StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false) }
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn walk(&self, traversal: &TreeTraversal, consumer: &Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
 		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
@@ -472,7 +474,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	}
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn walk(&self, traversal: &TreeTraversal, consumer: &Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
 		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
@@ -480,26 +482,26 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	}
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	fn walk(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn walk(&self, traversal: &TreeTraversal, consumer: &Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
 		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
 		}
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
+	fn find_all<T>(&self, node_type: &Class) -> List {
 		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
+	fn find_all<T>(&self, node_type: &Class) -> List {
 		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
 	}
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
+	fn find_all<T>(&self, node_type: &Class) -> List {
 		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
@@ -507,7 +509,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &Function) -> Optional {
 		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
@@ -519,7 +521,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &Function) -> Optional {
 		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
@@ -531,7 +533,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	fn find_first<T>(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+	fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &Function) -> Optional {
 		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
@@ -543,7 +545,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	/*
 	     * Find a node by a range. The search is performed on the current node and its children.
 	     */
-	fn find_by_range(&self, range: &crate::com::github::javaparser::range::Range) -> java::util::Optional {
+	fn find_by_range(&self, range: &Range) -> Optional {
 		if self.is_phantom() {
 			return Optional::empty();
 		}
@@ -565,7 +567,7 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	/// @param descendant the node for which to determine whether it has this node as an ancestor.
 	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
 	/// @see HasParentNode#isDescendantOf(Node)
-	fn is_ancestor_of(&self, descendant: &crate::com::github::javaparser::ast::node::Node) -> bool { self != descendant && self.find_first(java::lang::class_of::<Node>(), |n| n == descendant)?.isPresent() }
+	fn is_ancestor_of(&self, descendant: &Node) -> bool { self != descendant && self.find_first(java::lang::class_of::<Node>(), |n| n == descendant)?.isPresent() }
 	/*
 	     * Returns true if the node has an (optional) scope expression eg. method calls (object.method())
 	     */
@@ -579,226 +581,226 @@ impl crate::com::github::javaparser::ast::node::Node for CastExpr {
 	     */
 	fn is_phantom(&self) -> bool { self.is_phantom(self)? }
 	/// A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.
-	fn in_phantom_node(&self, node: &crate::com::github::javaparser::ast::node::Node, levels: i32) -> bool { node.get_parent_node().isPresent() && (self.is_phantom(&node.get_parent_node().get())? || self.in_phantom_node(&node.get_parent_node().get(), levels - 1)?) }
+	fn in_phantom_node(&self, node: &Node, levels: i32) -> bool { node.get_parent_node().isPresent() && (self.is_phantom(&node.get_parent_node().get())? || self.in_phantom_node(&node.get_parent_node().get(), levels - 1)?) }
 }
 
-impl crate::com::github::javaparser::ast::expr::expression::Expression for CastExpr {
+impl Expression for CastExpr {
 	fn is_annotation_expr(&self) -> bool { false }
-	fn as_annotation_expr(&self) -> crate::com::github::javaparser::ast::expr::annotation_expr::AnnotationExpr {
+	fn as_annotation_expr(&self) -> AnnotationExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AnnotationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_array_access_expr(&self) -> bool { false }
-	fn as_array_access_expr(&self) -> crate::com::github::javaparser::ast::expr::array_access_expr::ArrayAccessExpr {
+	fn as_array_access_expr(&self) -> ArrayAccessExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ArrayAccessExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_array_creation_expr(&self) -> bool { false }
-	fn as_array_creation_expr(&self) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+	fn as_array_creation_expr(&self) -> ArrayCreationExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ArrayCreationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_array_initializer_expr(&self) -> bool { false }
-	fn as_array_initializer_expr(&self) -> crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr {
+	fn as_array_initializer_expr(&self) -> ArrayInitializerExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ArrayInitializerExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_assign_expr(&self) -> bool { false }
-	fn as_assign_expr(&self) -> crate::com::github::javaparser::ast::expr::assign_expr::AssignExpr {
+	fn as_assign_expr(&self) -> AssignExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not AssignExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_binary_expr(&self) -> bool { false }
-	fn as_binary_expr(&self) -> crate::com::github::javaparser::ast::expr::binary_expr::BinaryExpr {
+	fn as_binary_expr(&self) -> BinaryExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not BinaryExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_boolean_literal_expr(&self) -> bool { false }
-	fn as_boolean_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::boolean_literal_expr::BooleanLiteralExpr {
+	fn as_boolean_literal_expr(&self) -> BooleanLiteralExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not BooleanLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_cast_expr(&self) -> bool { true }
-	fn as_cast_expr(&self) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr { self }
+	fn as_cast_expr(&self) -> CastExpr { self }
 	fn is_char_literal_expr(&self) -> bool { false }
-	fn as_char_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::char_literal_expr::CharLiteralExpr {
+	fn as_char_literal_expr(&self) -> CharLiteralExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not CharLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_class_expr(&self) -> bool { false }
-	fn as_class_expr(&self) -> crate::com::github::javaparser::ast::expr::class_expr::ClassExpr {
+	fn as_class_expr(&self) -> ClassExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ClassExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_conditional_expr(&self) -> bool { false }
-	fn as_conditional_expr(&self) -> crate::com::github::javaparser::ast::expr::conditional_expr::ConditionalExpr {
+	fn as_conditional_expr(&self) -> ConditionalExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ConditionalExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_double_literal_expr(&self) -> bool { false }
-	fn as_double_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::double_literal_expr::DoubleLiteralExpr {
+	fn as_double_literal_expr(&self) -> DoubleLiteralExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not DoubleLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_enclosed_expr(&self) -> bool { false }
-	fn as_enclosed_expr(&self) -> crate::com::github::javaparser::ast::expr::enclosed_expr::EnclosedExpr {
+	fn as_enclosed_expr(&self) -> EnclosedExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not EnclosedExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_field_access_expr(&self) -> bool { false }
-	fn as_field_access_expr(&self) -> crate::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr {
+	fn as_field_access_expr(&self) -> FieldAccessExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not FieldAccessExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_instance_of_expr(&self) -> bool { false }
-	fn as_instance_of_expr(&self) -> crate::com::github::javaparser::ast::expr::instance_of_expr::InstanceOfExpr {
+	fn as_instance_of_expr(&self) -> InstanceOfExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not InstanceOfExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_integer_literal_expr(&self) -> bool { false }
-	fn as_integer_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::integer_literal_expr::IntegerLiteralExpr {
+	fn as_integer_literal_expr(&self) -> IntegerLiteralExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not IntegerLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_lambda_expr(&self) -> bool { false }
-	fn as_lambda_expr(&self) -> crate::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr {
+	fn as_lambda_expr(&self) -> LambdaExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LambdaExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_literal_expr(&self) -> bool { false }
-	fn as_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::literal_expr::LiteralExpr {
+	fn as_literal_expr(&self) -> LiteralExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_literal_string_value_expr(&self) -> bool { false }
-	fn as_literal_string_value_expr(&self) -> crate::com::github::javaparser::ast::expr::literal_string_value_expr::LiteralStringValueExpr {
+	fn as_literal_string_value_expr(&self) -> LiteralStringValueExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LiteralStringValueExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_long_literal_expr(&self) -> bool { false }
-	fn as_long_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::long_literal_expr::LongLiteralExpr {
+	fn as_long_literal_expr(&self) -> LongLiteralExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not LongLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_marker_annotation_expr(&self) -> bool { false }
-	fn as_marker_annotation_expr(&self) -> crate::com::github::javaparser::ast::expr::marker_annotation_expr::MarkerAnnotationExpr {
+	fn as_marker_annotation_expr(&self) -> MarkerAnnotationExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MarkerAnnotationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_method_call_expr(&self) -> bool { false }
-	fn as_method_call_expr(&self) -> crate::com::github::javaparser::ast::expr::method_call_expr::MethodCallExpr {
+	fn as_method_call_expr(&self) -> MethodCallExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodCallExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_method_reference_expr(&self) -> bool { false }
-	fn as_method_reference_expr(&self) -> crate::com::github::javaparser::ast::expr::method_reference_expr::MethodReferenceExpr {
+	fn as_method_reference_expr(&self) -> MethodReferenceExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MethodReferenceExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_name_expr(&self) -> bool { false }
-	fn as_name_expr(&self) -> crate::com::github::javaparser::ast::expr::name_expr::NameExpr {
+	fn as_name_expr(&self) -> NameExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not NameExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_normal_annotation_expr(&self) -> bool { false }
-	fn as_normal_annotation_expr(&self) -> crate::com::github::javaparser::ast::expr::normal_annotation_expr::NormalAnnotationExpr {
+	fn as_normal_annotation_expr(&self) -> NormalAnnotationExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not NormalAnnotationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_null_literal_expr(&self) -> bool { false }
-	fn as_null_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::null_literal_expr::NullLiteralExpr {
+	fn as_null_literal_expr(&self) -> NullLiteralExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not NullLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_object_creation_expr(&self) -> bool { false }
-	fn as_object_creation_expr(&self) -> crate::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr {
+	fn as_object_creation_expr(&self) -> ObjectCreationExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ObjectCreationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_single_member_annotation_expr(&self) -> bool { false }
-	fn as_single_member_annotation_expr(&self) -> crate::com::github::javaparser::ast::expr::single_member_annotation_expr::SingleMemberAnnotationExpr {
+	fn as_single_member_annotation_expr(&self) -> SingleMemberAnnotationExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not SingleMemberAnnotationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_string_literal_expr(&self) -> bool { false }
-	fn as_string_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::string_literal_expr::StringLiteralExpr {
+	fn as_string_literal_expr(&self) -> StringLiteralExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not StringLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_super_expr(&self) -> bool { false }
-	fn as_super_expr(&self) -> crate::com::github::javaparser::ast::expr::super_expr::SuperExpr {
+	fn as_super_expr(&self) -> SuperExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not SuperExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_this_expr(&self) -> bool { false }
-	fn as_this_expr(&self) -> crate::com::github::javaparser::ast::expr::this_expr::ThisExpr {
+	fn as_this_expr(&self) -> ThisExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ThisExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_type_expr(&self) -> bool { false }
-	fn as_type_expr(&self) -> crate::com::github::javaparser::ast::expr::type_expr::TypeExpr {
+	fn as_type_expr(&self) -> TypeExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypeExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_unary_expr(&self) -> bool { false }
-	fn as_unary_expr(&self) -> crate::com::github::javaparser::ast::expr::unary_expr::UnaryExpr {
+	fn as_unary_expr(&self) -> UnaryExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not UnaryExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
 	fn is_variable_declaration_expr(&self) -> bool { false }
-	fn as_variable_declaration_expr(&self) -> crate::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr {
+	fn as_variable_declaration_expr(&self) -> VariableDeclarationExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not VariableDeclarationExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn if_annotation_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_array_access_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_array_creation_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_array_initializer_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_assign_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_binary_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_boolean_literal_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_cast_expr(&self, action: &java::util::function::Consumer) { action.accept(self) }
-	fn if_char_literal_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_class_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_conditional_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_double_literal_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_enclosed_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_field_access_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_instance_of_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_integer_literal_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_lambda_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_literal_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_literal_string_value_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_long_literal_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_marker_annotation_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_method_call_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_method_reference_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_name_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_normal_annotation_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_null_literal_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_object_creation_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_single_member_annotation_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_string_literal_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_super_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_this_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_type_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_unary_expr(&self, action: &java::util::function::Consumer) {}
-	fn if_variable_declaration_expr(&self, action: &java::util::function::Consumer) {}
+	fn if_annotation_expr(&self, action: &Consumer) {}
+	fn if_array_access_expr(&self, action: &Consumer) {}
+	fn if_array_creation_expr(&self, action: &Consumer) {}
+	fn if_array_initializer_expr(&self, action: &Consumer) {}
+	fn if_assign_expr(&self, action: &Consumer) {}
+	fn if_binary_expr(&self, action: &Consumer) {}
+	fn if_boolean_literal_expr(&self, action: &Consumer) {}
+	fn if_cast_expr(&self, action: &Consumer) { action.accept(self) }
+	fn if_char_literal_expr(&self, action: &Consumer) {}
+	fn if_class_expr(&self, action: &Consumer) {}
+	fn if_conditional_expr(&self, action: &Consumer) {}
+	fn if_double_literal_expr(&self, action: &Consumer) {}
+	fn if_enclosed_expr(&self, action: &Consumer) {}
+	fn if_field_access_expr(&self, action: &Consumer) {}
+	fn if_instance_of_expr(&self, action: &Consumer) {}
+	fn if_integer_literal_expr(&self, action: &Consumer) {}
+	fn if_lambda_expr(&self, action: &Consumer) {}
+	fn if_literal_expr(&self, action: &Consumer) {}
+	fn if_literal_string_value_expr(&self, action: &Consumer) {}
+	fn if_long_literal_expr(&self, action: &Consumer) {}
+	fn if_marker_annotation_expr(&self, action: &Consumer) {}
+	fn if_method_call_expr(&self, action: &Consumer) {}
+	fn if_method_reference_expr(&self, action: &Consumer) {}
+	fn if_name_expr(&self, action: &Consumer) {}
+	fn if_normal_annotation_expr(&self, action: &Consumer) {}
+	fn if_null_literal_expr(&self, action: &Consumer) {}
+	fn if_object_creation_expr(&self, action: &Consumer) {}
+	fn if_single_member_annotation_expr(&self, action: &Consumer) {}
+	fn if_string_literal_expr(&self, action: &Consumer) {}
+	fn if_super_expr(&self, action: &Consumer) {}
+	fn if_this_expr(&self, action: &Consumer) {}
+	fn if_type_expr(&self, action: &Consumer) {}
+	fn if_unary_expr(&self, action: &Consumer) {}
+	fn if_variable_declaration_expr(&self, action: &Consumer) {}
 	/// returns the type associated with the node.
-	fn calculate_resolved_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType { self.get_symbol_resolver()?.calculate_type(self) }
-	fn to_annotation_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_array_access_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_array_creation_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_array_initializer_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_assign_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_binary_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_boolean_literal_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_cast_expr(&self) -> java::util::Optional { Optional::of(self) }
-	fn to_char_literal_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_class_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_conditional_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_double_literal_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_enclosed_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_field_access_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_instance_of_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_integer_literal_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_lambda_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_literal_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_literal_string_value_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_long_literal_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_marker_annotation_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_method_call_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_method_reference_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_name_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_normal_annotation_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_null_literal_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_object_creation_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_single_member_annotation_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_string_literal_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_super_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_this_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_type_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_unary_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn to_variable_declaration_expr(&self) -> java::util::Optional { Optional::empty() }
+	fn calculate_resolved_type(&self) -> ResolvedType { self.get_symbol_resolver()?.calculate_type(self) }
+	fn to_annotation_expr(&self) -> Optional { Optional::empty() }
+	fn to_array_access_expr(&self) -> Optional { Optional::empty() }
+	fn to_array_creation_expr(&self) -> Optional { Optional::empty() }
+	fn to_array_initializer_expr(&self) -> Optional { Optional::empty() }
+	fn to_assign_expr(&self) -> Optional { Optional::empty() }
+	fn to_binary_expr(&self) -> Optional { Optional::empty() }
+	fn to_boolean_literal_expr(&self) -> Optional { Optional::empty() }
+	fn to_cast_expr(&self) -> Optional { Optional::of(self) }
+	fn to_char_literal_expr(&self) -> Optional { Optional::empty() }
+	fn to_class_expr(&self) -> Optional { Optional::empty() }
+	fn to_conditional_expr(&self) -> Optional { Optional::empty() }
+	fn to_double_literal_expr(&self) -> Optional { Optional::empty() }
+	fn to_enclosed_expr(&self) -> Optional { Optional::empty() }
+	fn to_field_access_expr(&self) -> Optional { Optional::empty() }
+	fn to_instance_of_expr(&self) -> Optional { Optional::empty() }
+	fn to_integer_literal_expr(&self) -> Optional { Optional::empty() }
+	fn to_lambda_expr(&self) -> Optional { Optional::empty() }
+	fn to_literal_expr(&self) -> Optional { Optional::empty() }
+	fn to_literal_string_value_expr(&self) -> Optional { Optional::empty() }
+	fn to_long_literal_expr(&self) -> Optional { Optional::empty() }
+	fn to_marker_annotation_expr(&self) -> Optional { Optional::empty() }
+	fn to_method_call_expr(&self) -> Optional { Optional::empty() }
+	fn to_method_reference_expr(&self) -> Optional { Optional::empty() }
+	fn to_name_expr(&self) -> Optional { Optional::empty() }
+	fn to_normal_annotation_expr(&self) -> Optional { Optional::empty() }
+	fn to_null_literal_expr(&self) -> Optional { Optional::empty() }
+	fn to_object_creation_expr(&self) -> Optional { Optional::empty() }
+	fn to_single_member_annotation_expr(&self) -> Optional { Optional::empty() }
+	fn to_string_literal_expr(&self) -> Optional { Optional::empty() }
+	fn to_super_expr(&self) -> Optional { Optional::empty() }
+	fn to_this_expr(&self) -> Optional { Optional::empty() }
+	fn to_type_expr(&self) -> Optional { Optional::empty() }
+	fn to_unary_expr(&self) -> Optional { Optional::empty() }
+	fn to_variable_declaration_expr(&self) -> Optional { Optional::empty() }
 	fn is_switch_expr(&self) -> bool { false }
-	fn as_switch_expr(&self) -> crate::com::github::javaparser::ast::expr::switch_expr::SwitchExpr {
+	fn as_switch_expr(&self) -> SwitchExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not SwitchExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_switch_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn if_switch_expr(&self, action: &java::util::function::Consumer) {}
+	fn to_switch_expr(&self) -> Optional { Optional::empty() }
+	fn if_switch_expr(&self, action: &Consumer) {}
 	fn is_text_block_literal_expr(&self) -> bool { false }
-	fn as_text_block_literal_expr(&self) -> crate::com::github::javaparser::ast::expr::text_block_literal_expr::TextBlockLiteralExpr {
+	fn as_text_block_literal_expr(&self) -> TextBlockLiteralExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TextBlockLiteralExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_text_block_literal_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn if_text_block_literal_expr(&self, action: &java::util::function::Consumer) {}
+	fn to_text_block_literal_expr(&self) -> Optional { Optional::empty() }
+	fn if_text_block_literal_expr(&self, action: &Consumer) {}
 	/// See https://docs.oracle.com/javase/specs/jls/se8/html/jls-15.html#jls-15.2
 	/// @return true if the expression is a standalone expression
 	fn is_standalone_expression(&self) -> bool { !self.is_poly_expression() }
@@ -858,43 +860,43 @@ impl crate::com::github::javaparser::ast::expr::expression::Expression for CastE
 		return scope.elides_type_arguments() && (!nwta.get_type_arguments().isPresent() || nwta.is_using_diamond_operator());
 	}
 	fn is_type_pattern_expr(&self) -> bool { false }
-	fn as_type_pattern_expr(&self) -> crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
+	fn as_type_pattern_expr(&self) -> TypePatternExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not TypePatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_type_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn if_type_pattern_expr(&self, action: &java::util::function::Consumer) {}
+	fn to_type_pattern_expr(&self) -> Optional { Optional::empty() }
+	fn if_type_pattern_expr(&self, action: &Consumer) {}
 	fn is_component_pattern_expr(&self) -> bool { false }
-	fn as_component_pattern_expr(&self) -> crate::com::github::javaparser::ast::expr::component_pattern_expr::ComponentPatternExpr {
+	fn as_component_pattern_expr(&self) -> ComponentPatternExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not ComponentPatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_component_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn if_component_pattern_expr(&self, action: &java::util::function::Consumer) {}
+	fn to_component_pattern_expr(&self) -> Optional { Optional::empty() }
+	fn if_component_pattern_expr(&self, action: &Consumer) {}
 	fn is_record_pattern_expr(&self) -> bool { false }
-	fn as_record_pattern_expr(&self) -> crate::com::github::javaparser::ast::expr::record_pattern_expr::RecordPatternExpr {
+	fn as_record_pattern_expr(&self) -> RecordPatternExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not RecordPatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_record_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn if_record_pattern_expr(&self, action: &java::util::function::Consumer) {}
+	fn to_record_pattern_expr(&self) -> Optional { Optional::empty() }
+	fn if_record_pattern_expr(&self, action: &Consumer) {}
 	fn is_match_all_pattern_expr(&self) -> bool { false }
-	fn as_match_all_pattern_expr(&self) -> crate::com::github::javaparser::ast::expr::match_all_pattern_expr::MatchAllPatternExpr {
+	fn as_match_all_pattern_expr(&self) -> MatchAllPatternExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not MatchAllPatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_match_all_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn if_match_all_pattern_expr(&self, action: &java::util::function::Consumer) {}
+	fn to_match_all_pattern_expr(&self) -> Optional { Optional::empty() }
+	fn if_match_all_pattern_expr(&self, action: &Consumer) {}
 	fn is_pattern_expr(&self) -> bool { false }
-	fn as_pattern_expr(&self) -> crate::com::github::javaparser::ast::expr::pattern_expr::PatternExpr {
+	fn as_pattern_expr(&self) -> PatternExpr {
 		return Err(IllegalStateException::new(&crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f("%s is not PatternExpr, it is %s", self, &self.getClass().getSimpleName())));
 	}
-	fn to_pattern_expr(&self) -> java::util::Optional { Optional::empty() }
-	fn if_pattern_expr(&self, action: &java::util::function::Consumer) {}
+	fn to_pattern_expr(&self) -> Optional { Optional::empty() }
+	fn if_pattern_expr(&self, action: &Consumer) {}
 }
 
-impl crate::com::github::javaparser::ast::expr::cast_expr::CastExpr for CastExpr {
-	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R { v.visit(self, arg) }
-	fn get_expression(&self) -> crate::com::github::javaparser::ast::expr::expression::Expression { self.expression }
-	fn get_type(&self) -> crate::com::github::javaparser::ast::r#type::r#type::Type { self.r#type }
-	fn set_expression(&mut self, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
+impl CastExpr for CastExpr {
+	fn accept<R, A>(&self, v: &GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn accept<R, A>(&self, v: &GenericVisitor, arg: A) -> R { v.visit(self, arg) }
+	fn get_expression(&self) -> Expression { self.expression }
+	fn get_type(&self) -> Type { self.r#type }
+	fn set_expression(&mut self, expression: &Expression) -> CastExpr {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(expression)?;
 		if expression == self.expression {
 			return self;
@@ -907,7 +909,7 @@ impl crate::com::github::javaparser::ast::expr::cast_expr::CastExpr for CastExpr
 		self.set_as_parent_node_of(expression);
 		return self;
 	}
-	fn set_type(&mut self, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
+	fn set_type(&mut self, r#type: &Type) -> CastExpr {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(r#type)?;
 		if r#type == self.type {
 			return self;
@@ -923,15 +925,15 @@ impl crate::com::github::javaparser::ast::expr::cast_expr::CastExpr for CastExpr
 }
 
 impl CastExpr {
-	pub fn new() -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
+	pub fn new() -> CastExpr {
 		CastExpr::new(null, ClassOrInterfaceType::new(), NameExpr::new())
 	}
 
-	pub fn new(r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
+	pub fn new(r#type: &Type, expression: &Expression) -> CastExpr {
 		CastExpr::new(null, r#type, expression)
 	}
 
-	pub fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, expression: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::cast_expr::CastExpr {
+	pub fn new(token_range: &TokenRange, r#type: &Type, expression: &Expression) -> CastExpr {
 		let mut self_ = CastExpr {
 			base: Expression::new(token_range),
 			r#type: null,
@@ -945,11 +947,11 @@ impl CastExpr {
 	}
 }
 
-impl crate::com::github::javaparser::ast::node_types::node_with_type::NodeWithType for CastExpr {}
+impl NodeWithType for CastExpr {}
 
-impl crate::com::github::javaparser::ast::node_types::node_with_expression::NodeWithExpression for CastExpr {}
+impl NodeWithExpression for CastExpr {}
 
-impl java::lang::Cloneable for CastExpr {}
+impl Cloneable for CastExpr {}
 
 impl crate::com::github::javaparser::has_parent_node::HasParentNode for CastExpr {}
 

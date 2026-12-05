@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::*;
 use javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
@@ -7,15 +8,15 @@ use java::util::List;
 
 /// @author Roger Howell
 pub trait TypePatternSymbolDeclarator {
-	fn get_symbol_declarations(&self) -> java::util::List;
+	fn get_symbol_declarations(&self) -> List;
 }
 
 pub struct TypePatternSymbolDeclarator {
-	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::abstract_symbol_declarator::AbstractSymbolDeclarator,
+	base: AbstractSymbolDeclarator,
 }
 
-impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::type_pattern_symbol_declarator::TypePatternSymbolDeclarator for TypePatternSymbolDeclarator {
-	fn get_symbol_declarations(&self) -> java::util::List {
+impl TypePatternSymbolDeclarator for TypePatternSymbolDeclarator {
+	fn get_symbol_declarations(&self) -> List {
 		let symbols: List = LinkedList::new();
 		symbols.add(&JavaParserSymbolDeclaration::pattern_var(self.base.wrapped_node, self.base.type_solver));
 		return symbols;
@@ -23,11 +24,11 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators:
 }
 
 impl TypePatternSymbolDeclarator {
-	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::type_pattern_symbol_declarator::TypePatternSymbolDeclarator {
+	pub fn new(wrapped_node: &TypePatternExpr, type_solver: &TypeSolver) -> TypePatternSymbolDeclarator {
 		TypePatternSymbolDeclarator {
 			base: AbstractSymbolDeclarator::new(wrapped_node, type_solver),
 		}
 	}
 }
 
-impl crate::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator for TypePatternSymbolDeclarator {}
+impl javaparser_core::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator for TypePatternSymbolDeclarator {}

@@ -33,14 +33,14 @@ public class AssertTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				fn m(&self, x: i32) {
-					assert!(x > 0, "x must be positive");
-				}
+		pub struct A;
+
+		impl A {
+			fn m(&self, x: i32) {
+				assert!(x > 0, "x must be positive");
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

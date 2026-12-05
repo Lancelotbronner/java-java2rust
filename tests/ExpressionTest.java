@@ -15,17 +15,17 @@ public class ExpressionTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn calc(&self, a: i32, b: i32) {
-					let x: i32 = a + b;
-					let y: i32 = a - b;
-					let z: i32 = a * b;
-					let w: i32 = a / b;
-				}
+		struct A;
+
+		impl A {
+			fn calc(&self, a: i32, b: i32) {
+				let x: i32 = a + b;
+				let y: i32 = a - b;
+				let z: i32 = a * b;
+				let w: i32 = a / b;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -44,19 +44,19 @@ public class ExpressionTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn compare(&self, a: i32, b: i32) {
-					let eq: bool = a == b;
-					let ne: bool = a != b;
-					let lt: bool = a < b;
-					let gt: bool = a > b;
-					let le: bool = a <= b;
-					let ge: bool = a >= b;
-				}
+		struct A;
+
+		impl A {
+			fn compare(&self, a: i32, b: i32) {
+				let eq: bool = a == b;
+				let ne: bool = a != b;
+				let lt: bool = a < b;
+				let gt: bool = a > b;
+				let le: bool = a <= b;
+				let ge: bool = a >= b;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -72,16 +72,16 @@ public class ExpressionTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn logic(&self, a: i32, b: i32) {
-					let x: bool = a > 0 && b > 0;
-					let y: bool = a > 0 || b > 0;
-					let z: bool = !(a > 0);
-				}
+		struct A;
+
+		impl A {
+			fn logic(&self, a: i32, b: i32) {
+				let x: bool = a > 0 && b > 0;
+				let y: bool = a > 0 || b > 0;
+				let z: bool = !(a > 0);
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -97,14 +97,16 @@ public class ExpressionTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn greet(&self, name: &java::lang::String) {
-					System::out.println("Hello, " + name + "!");
-				}
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn greet(&self, name: &String) {
+				System::out.println("Hello, " + name + "!");
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -121,15 +123,15 @@ public class ExpressionTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn increment(&self, mut x: i32) {
-					x += 1;
-					x -= 1;
-				}
+		struct A;
+
+		impl A {
+			fn increment(&self, mut x: i32) {
+				x += 1;
+				x -= 1;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -145,16 +147,16 @@ public class ExpressionTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn assign(&self) {
-					let mut a: i32 = 0;
-					a += 1;
-					a -= 2;
-				}
+		struct A;
+
+		impl A {
+			fn assign(&self) {
+				let mut a: i32 = 0;
+				a += 1;
+				a -= 2;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -206,16 +208,16 @@ public class ExpressionTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				fn m(&self, a: bool, b: bool, c: bool) -> bool {
-					let mut x: bool = a && b || c;
-					x = x && (a || c);
-					return x;
-				}
+		pub struct A;
+
+		impl A {
+			fn m(&self, a: bool, b: bool, c: bool) -> bool {
+				let mut x: bool = a && b || c;
+				x = x && (a || c);
+				return x;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -234,19 +236,19 @@ public class ExpressionTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m(&self) {
-					let mut length: i32 = 3;
-					while { let length_ = length; length -= 1; length_ } > 0 {
-						self.f(length);
-					}
+		struct A;
+
+		impl A {
+			fn m(&self) {
+				let mut length: i32 = 3;
+				while { let length_ = length; length -= 1; length_ } > 0 {
+					self.f(length);
 				}
-			
-				fn f(&self, x: i32) {}
 			}
-			""";
+
+			fn f(&self, x: i32) {}
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -263,18 +265,18 @@ public class ExpressionTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m(&self) {
-					let mut i: i32 = 0;
-					self.f({ let i_ = i; i += 1; i_ });
-					self.f({ i += 1; i });
-				}
-			
-				fn f(&self, x: i32) {}
+		struct A;
+
+		impl A {
+			fn m(&self) {
+				let mut i: i32 = 0;
+				self.f({ let i_ = i; i += 1; i_ });
+				self.f({ i += 1; i });
 			}
-			""";
+
+			fn f(&self, x: i32) {}
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -296,23 +298,23 @@ public class ExpressionTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m(&self) {
-					let mut i: i32 = 0;
-					let arr: [i32; 2] = [0; 2];
-					arr[{ let i_ = i; i += 1; i_ }] = 1;
-					i += 1;
-					i -= 1;
-					for j in 0..3 {
-						self.f(j);
-					}
+		struct A;
+
+		impl A {
+			fn m(&self) {
+				let mut i: i32 = 0;
+				let arr: [i32; 2] = [0; 2];
+				arr[{ let i_ = i; i += 1; i_ }] = 1;
+				i += 1;
+				i -= 1;
+				for j in 0..3 {
+					self.f(j);
 				}
-			
-				fn f(&self, x: i32) {}
 			}
-			""";
+
+			fn f(&self, x: i32) {}
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::array_creation_level::ArrayCreationLevel;
 use crate::com::github::javaparser::ast::generated::Generated;
 use java::util::Optional;
@@ -9,13 +10,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ArrayCreationLevelMetaModel {
-	base: crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel,
-	annotations_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	dimension_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: NodeMetaModel,
+	annotations_property_meta_model: PropertyMetaModel,
+	dimension_property_meta_model: PropertyMetaModel,
 }
 
 impl ArrayCreationLevelMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::array_creation_level_meta_model::ArrayCreationLevelMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ArrayCreationLevelMetaModel {
 		ArrayCreationLevelMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ArrayCreationLevel>(), "ArrayCreationLevel", "com.github.javaparser.ast", false, false),
 			annotations_property_meta_model: null,

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet;
@@ -6,27 +8,27 @@ use crate::com::github::javaparser::symbolsolver::resolution::typeinference::con
 /// The checked exceptions thrown by the body of the LambdaExpression are declared by the throws clause of the
 /// function type derived from T.
 /// @author Federico Tomassetti
-pub trait LambdaThrowsCompatibleWithType: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula {
-	fn equals(&self, o: &java::lang::Object) -> bool;
+pub trait LambdaThrowsCompatibleWithType: ConstraintFormula {
+	fn equals(&self, o: &Object) -> bool;
 	fn hash_code(&self) -> i32;
-	fn to_string(&self) -> java::lang::String;
+	fn to_string(&self) -> String;
 }
 
 pub struct LambdaThrowsCompatibleWithType {
-	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula,
-	lambda_expression: javaparser_core::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr,
-	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	base: ConstraintFormula,
+	lambda_expression: LambdaExpr,
+	t: ResolvedType,
 }
 
-impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ConstraintFormula for LambdaThrowsCompatibleWithType {
-	fn reduce(&self, current_bound_set: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound_set::BoundSet) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraint_formula::ReductionResult {
+impl ConstraintFormula for LambdaThrowsCompatibleWithType {
+	fn reduce(&self, current_bound_set: &BoundSet) -> ReductionResult {
 		// Ej›. In addition, for all j (1 ≤ j ≤ n), the constraint reduces to the bound throws Ej.
 		return Err(UnsupportedOperationException::new());
 	}
 }
 
-impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::constraintformulas::lambda_throws_compatible_with_type::LambdaThrowsCompatibleWithType for LambdaThrowsCompatibleWithType {
-	fn equals(&self, o: &java::lang::Object) -> bool {
+impl LambdaThrowsCompatibleWithType for LambdaThrowsCompatibleWithType {
+	fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -44,5 +46,5 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::co
 		result = 31 * result + self.T.hashCode();
 		return result;
 	}
-	fn to_string(&self) -> java::lang::String { "LambdaThrowsCompatibleWithType{" + "lambdaExpression=" + self.lambda_expression + ", T=" + self.T + '}' }
+	fn to_string(&self) -> String { "LambdaThrowsCompatibleWithType{" + "lambdaExpression=" + self.lambda_expression + ", T=" + self.T + '}' }
 }

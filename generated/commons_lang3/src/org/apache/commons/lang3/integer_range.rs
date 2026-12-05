@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::util::stream::IntStream;
 
 /// Specializes {@link NumberRange} for {@link Integer}s.
@@ -10,14 +12,14 @@ pub trait IntegerRange {
 	/// {@code 1}.
 	/// @return a sequential {@code IntStream} for the range of {@code int} elements
 	/// @since 3.18.0
-	fn to_int_stream(&self) -> java::util::stream::IntStream;
+	fn to_int_stream(&self) -> IntStream;
 }
 
 pub struct IntegerRange {
-	base: crate::org::apache::commons::lang3::number_range::NumberRange,
+	base: NumberRange,
 }
 
-impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
+impl Range for IntegerRange {
 	/// Checks whether the specified element occurs within this range.
 	/// @param element  the element to check for, null returns false.
 	/// @return true if the specified element occurs within this range.
@@ -32,7 +34,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// @param otherRange  the range to check, null returns false.
 	/// @return true if this range contains the specified range.
 	/// @throws RuntimeException if ranges cannot be compared.
-	fn contains_range(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
+	fn contains_range(&self, other_range: &Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -61,7 +63,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// ignores any differences in the comparator.</p>
 	/// @param obj the reference object with which to compare.
 	/// @return true if this object is equal.
-	fn equals(&self, obj: &java::lang::Object) -> bool {
+	fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -93,7 +95,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// <p>Natural ordering uses an internal comparator implementation, thus this
 	/// method never returns null. See {@link #isNaturalOrdering()}.</p>
 	/// @return the comparator being used, not null.
-	fn get_comparator(&self) -> java::util::Comparator { self.base.base.comparator }
+	fn get_comparator(&self) -> Comparator { self.base.base.comparator }
 	/// Gets the maximum value in this range.
 	/// @return the maximum value in this range, not null.
 	fn get_maximum(&self) -> T { self.base.base.maximum }
@@ -118,7 +120,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// @return range representing the intersection of {@code this} and {@code other} ({@code this} if equal).
 	/// @throws IllegalArgumentException if {@code other} does not overlap {@code this}.
 	/// @since 3.0.1
-	fn intersection_with(&self, other: &crate::org::apache::commons::lang3::range::Range) -> crate::org::apache::commons::lang3::range::Range {
+	fn intersection_with(&self, other: &Range) -> Range {
 		if !self.is_overlapped_by(other) {
 			return Err(IllegalArgumentException::new(&String::format("Cannot calculate intersection with non-overlapping range %s", other)));
 		}
@@ -127,7 +129,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 		}
 		/* final */ let min: T = if self.get_comparator().compare(self.base.base.minimum, other.minimum) < 0 { other.minimum } else { self.base.base.minimum };
 		/* final */ let max: T = if self.get_comparator().compare(self.base.base.maximum, other.maximum) < 0 { self.base.base.maximum } else { other.maximum };
-		return crate::org::apache::commons::lang3::range::Range::of(min, max, &self.get_comparator());
+		return Range::of(min, max, &self.get_comparator());
 	}
 	/// Checks whether this range is after the specified element.
 	/// @param element  the element to check for, null returns false.
@@ -143,7 +145,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// @param otherRange  the range to check, null returns false.
 	/// @return true if this range is completely after the specified range.
 	/// @throws RuntimeException if ranges cannot be compared.
-	fn is_after_range(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
+	fn is_after_range(&self, other_range: &Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -163,7 +165,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// @param otherRange  the range to check, null returns false.
 	/// @return true if this range is completely before the specified range.
 	/// @throws RuntimeException if ranges cannot be compared.
-	fn is_before_range(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
+	fn is_before_range(&self, other_range: &Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -190,7 +192,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// @return true if the specified range overlaps with this
 	/// range; otherwise, {@code false}.
 	/// @throws RuntimeException if ranges cannot be compared.
-	fn is_overlapped_by(&self, other_range: &crate::org::apache::commons::lang3::range::Range) -> bool {
+	fn is_overlapped_by(&self, other_range: &Range) -> bool {
 		if other_range == null {
 			return false;
 		}
@@ -208,7 +210,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// Gets the range as a {@link String}.
 	/// <p>The format of the String is '[<em>min</em>..<em>max</em>]'.</p>
 	/// @return the {@link String} representation of this range.
-	fn to_string(&mut self) -> java::lang::String {
+	fn to_string(&mut self) -> String {
 		if self.base.base.to_string == null {
 			self.base.base.to_string = "[" + self.base.base.minimum + ".." + self.base.base.maximum + "]";
 		}
@@ -217,7 +219,7 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	/// Gets the range as a {@link String}.
 	/// <p>The format of the String is '[<em>min</em>..<em>max</em>]'.</p>
 	/// @return the {@link String} representation of this range.
-	fn to_string(&mut self) -> java::lang::String {
+	fn to_string(&mut self) -> String {
 		if self.base.base.to_string == null {
 			self.base.base.to_string = "[" + self.base.base.minimum + ".." + self.base.base.maximum + "]";
 		}
@@ -225,12 +227,12 @@ impl crate::org::apache::commons::lang3::range::Range for IntegerRange {
 	}
 }
 
-impl crate::org::apache::commons::lang3::integer_range::IntegerRange for IntegerRange {
+impl IntegerRange for IntegerRange {
 	/// Returns a sequential ordered {@code IntStream} from {@link #getMinimum()} (inclusive) to {@link #getMaximum()} (inclusive) by an incremental step of
 	/// {@code 1}.
 	/// @return a sequential {@code IntStream} for the range of {@code int} elements
 	/// @since 3.18.0
-	fn to_int_stream(&self) -> java::util::stream::IntStream { IntStream::rangeClosed(&self.get_minimum(), &self.get_maximum()) }
+	fn to_int_stream(&self) -> IntStream { IntStream::rangeClosed(&self.get_minimum(), &self.get_maximum()) }
 }
 
 impl IntegerRange {
@@ -246,8 +248,8 @@ impl IntegerRange {
 	/// @param fromInclusive the first value that defines the edge of the range, inclusive.
 	/// @param toInclusive the second value that defines the edge of the range, inclusive.
 	/// @return the range object, not null.
-	pub fn of(from_inclusive: i32, to_inclusive: i32) -> crate::org::apache::commons::lang3::integer_range::IntegerRange {
-		return crate::org::apache::commons::lang3::integer_range::IntegerRange::of(&Integer::valueOf(from_inclusive), &Integer::valueOf(to_inclusive));
+	pub fn of(from_inclusive: i32, to_inclusive: i32) -> IntegerRange {
+		return IntegerRange::of(&Integer::valueOf(from_inclusive), &Integer::valueOf(to_inclusive));
 	}
 
 	/// Creates a closed range with the specified minimum and maximum values (both inclusive).
@@ -261,11 +263,11 @@ impl IntegerRange {
 	/// @param toInclusive the second value that defines the edge of the range, inclusive.
 	/// @return the range object, not null.
 	/// @throws IllegalArgumentException if either element is null.
-	pub fn of(from_inclusive: &java::lang::Integer, to_inclusive: &java::lang::Integer) -> crate::org::apache::commons::lang3::integer_range::IntegerRange {
+	pub fn of(from_inclusive: &Integer, to_inclusive: &Integer) -> IntegerRange {
 		return IntegerRange::new(from_inclusive, to_inclusive);
 	}
 
-	fn new(number1: &java::lang::Integer, number2: &java::lang::Integer) -> crate::org::apache::commons::lang3::integer_range::IntegerRange {
+	fn new(number1: &Integer, number2: &Integer) -> IntegerRange {
 		IntegerRange {
 			base: NumberRange::new(number1, number2, null),
 		}

@@ -1,6 +1,9 @@
+use crate::com::github::javaparser::resolution::declarations::*;
+use java::lang::*;
+
 /// Declaration of a parameter.
 /// @author Federico Tomassetti
-pub trait ResolvedParameterDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration {
+pub trait ResolvedParameterDeclaration: ResolvedValueDeclaration {
 	fn is_parameter(&self) -> bool {
 		return true;
 	}
@@ -10,7 +13,7 @@ pub trait ResolvedParameterDeclaration: crate::com::github::javaparser::resoluti
 		return true;
 	}
 
-	fn as_parameter(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration {
+	fn as_parameter(&self) -> ResolvedParameterDeclaration {
 		return self;
 	}
 
@@ -19,7 +22,7 @@ pub trait ResolvedParameterDeclaration: crate::com::github::javaparser::resoluti
 
 	/// Describe the type of the parameter. In practice add three dots to the type name
 	/// if the parameter is variadic.
-	fn describe_type(&self) -> java::lang::String {
+	fn describe_type(&self) -> String {
 		if self.is_variadic() {
 			return self.get_type().as_array_type()?.get_component_type().describe() + "...";
 		}

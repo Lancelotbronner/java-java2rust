@@ -14,16 +14,16 @@ public class LiteralTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn literals(&self) {
-					let a: i32 = 10;
-					let b: i32 = +20;
-					let c: i32 = -30;
-				}
+		struct A;
+
+		impl A {
+			fn literals(&self) {
+				let a: i32 = 10;
+				let b: i32 = +20;
+				let c: i32 = -30;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -39,16 +39,16 @@ public class LiteralTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn doubles(&self) {
-					let a: f64 = 1.5;
-					let b: f64 = 2.0;
-					let c: f64 = 1e10;
-				}
+		struct A;
+
+		impl A {
+			fn doubles(&self) {
+				let a: f64 = 1.5;
+				let b: f64 = 2.0;
+				let c: f64 = 1e10;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -63,15 +63,15 @@ public class LiteralTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn booleans(&self) {
-					let a: bool = true;
-					let b: bool = false;
-				}
+		struct A;
+
+		impl A {
+			fn booleans(&self) {
+				let a: bool = true;
+				let b: bool = false;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -128,22 +128,24 @@ public class LiteralTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn r#type(&self) -> java::lang::Object {
-					return java::lang::class_of::<String>();
-				}
-			
-				fn r#use(&self, value: &java::lang::Object) {}
-			
-				fn calls(&self) {
-					self.r#use(java::lang::class_of::<String>());
-					self.r#use(java::lang::class_of::<A>());
-					self.r#use(java::lang::class_of::<Object>());
-				}
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn r#type(&self) -> Object {
+				return java::lang::class_of::<String>();
 			}
-			""";
+
+			fn r#use(&self, value: &Object) {}
+
+			fn calls(&self) {
+				self.r#use(java::lang::class_of::<String>());
+				self.r#use(java::lang::class_of::<A>());
+				self.r#use(java::lang::class_of::<Object>());
+			}
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -162,19 +164,21 @@ public class LiteralTest {
 			}
 			""";
 		String expected = """
-			struct B;
-			
-			impl B {
-				fn literals(&self) {
-					java::lang::class_of::<i32>();
-					java::lang::class_of::<bool>();
-					java::lang::class_of::<f64>();
-					java::lang::class_of::<char>();
-					java::lang::class_of::<[String; _]>();
-					java::lang::class_of::<[i32; _]>();
-				}
+		use java::lang::*;
+
+		struct B;
+
+		impl B {
+			fn literals(&self) {
+				java::lang::class_of::<i32>();
+				java::lang::class_of::<bool>();
+				java::lang::class_of::<f64>();
+				java::lang::class_of::<char>();
+				java::lang::class_of::<[String; _]>();
+				java::lang::class_of::<[i32; _]>();
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 

@@ -19,11 +19,12 @@
  * GNU Lesser General Public License for more details.
  */
 
+use crate::com::github::javaparser::*;
 use java::io::IOException;
 
 /// Abstract interface for reading from a stream.
 /// The buffering should be done internally.
-pub trait Provider: Closeable {
+pub trait Provider: java::io::Closeable {
 	/// Reads characters into an array
 	/// @param aDest Destination buffer. May not be <code>null</code>.
 	/// @param nOfs Offset at which to start storing characters. Must be &ge; 0.

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::resolution::declarations::*;
+use java::lang::*;
 use crate::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
 use java::util::Optional;
 use java::util::Set;
@@ -6,30 +8,30 @@ use java::util::Set;
 /// or a type variable.
 /// It cannot be an annotation or an array.
 /// @author Federico Tomassetti
-pub trait ResolvedTypeDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration {
+pub trait ResolvedTypeDeclaration: ResolvedDeclaration {
 	// /
 	// / Containment
 	// /
 	/// Get the list of types defined inside the current type.
-	fn internal_types(&self) -> java::util::Set {
+	fn internal_types(&self) -> Set {
 		return Err(UnsupportedOperationException::new("InternalTypes not available for " + self.getClass().getCanonicalName()));
 	}
 
 	/// Returns a type declaration for the internal type based on name.
 	/// (Does not include internal types inside internal types).
-	fn get_internal_type(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	fn get_internal_type(&self, name: &String) -> ResolvedReferenceTypeDeclaration {
 		let r#type: Optional = self.internal_types()?.stream().filter(|f| f.get_name().equals(name)).findFirst();
 		return r#type.orElseThrow(|| UnsolvedSymbolException::new("Internal type not found: " + name));
 	}
 
 	/// Does this type contain an internal type with the given name?
 	/// (Does not include internal types inside internal types).
-	fn has_internal_type(&self, name: &java::lang::String) -> bool {
+	fn has_internal_type(&self, name: &String) -> bool {
 		return self.internal_types()?.stream().anyMatch(|f| f.get_name().equals(name));
 	}
 
 	/// Get the ReferenceTypeDeclaration enclosing this declaration.
-	fn container_type(&self) -> java::util::Optional;
+	fn container_type(&self) -> Optional;
 
 	// /
 	// / Misc
@@ -92,56 +94,56 @@ pub trait ResolvedTypeDeclaration: crate::com::github::javaparser::resolution::d
 		return false;
 	}
 
-	fn as_type(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration {
+	fn as_type(&self) -> ResolvedTypeDeclaration {
 		return self;
 	}
 
 	/// Return this as a ClassDeclaration or throw UnsupportedOperationException.
-	fn as_class(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration {
+	fn as_class(&self) -> ResolvedClassDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a class", self)));
 	}
 
 	/// Return this as a InterfaceDeclaration or throw UnsupportedOperationException.
-	fn as_interface(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_interface_declaration::ResolvedInterfaceDeclaration {
+	fn as_interface(&self) -> ResolvedInterfaceDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not an interface", self)));
 	}
 
 	/// Return this as a EnumDeclaration or throw UnsupportedOperationException.
-	fn as_enum(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_enum_declaration::ResolvedEnumDeclaration {
+	fn as_enum(&self) -> ResolvedEnumDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not an enum", self)));
 	}
 
 	/// Return this as a RecordDeclaration or throw UnsupportedOperationException.
-	fn as_record(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration {
+	fn as_record(&self) -> ResolvedRecordDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a record", self)));
 	}
 
 	/// Return this as a AnnotationDeclaration or throw UnsupportedOperationException.
-	fn as_annotation(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_annotation_declaration::ResolvedAnnotationDeclaration {
+	fn as_annotation(&self) -> ResolvedAnnotationDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not an annotation", self)));
 	}
 
 	/// Return this as a TypeParameterDeclaration or throw UnsupportedOperationException.
-	fn as_type_parameter(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration {
+	fn as_type_parameter(&self) -> ResolvedTypeParameterDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a type parameter", self)));
 	}
 
-	fn as_reference_type(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	fn as_reference_type(&self) -> ResolvedReferenceTypeDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a reference type", self)));
 	}
 
 	/// The package name of the type.
-	fn get_package_name(&self) -> java::lang::String;
+	fn get_package_name(&self) -> String;
 
 	/// The class(es) wrapping this type.
-	fn get_class_name(&self) -> java::lang::String;
+	fn get_class_name(&self) -> String;
 
 	/// The fully qualified name of the type declared.
-	fn get_qualified_name(&self) -> java::lang::String;
+	fn get_qualified_name(&self) -> String;
 
 	/// The ID corresponds most of the type to the qualified name. It differs only for local
 	/// classes which do not have a qualified name but have an ID.
-	fn get_id(&self) -> java::lang::String {
+	fn get_id(&self) -> String {
 		let qname: String = self.get_qualified_name();
 		if qname == null {
 			return String::format("<localClass>:%s", &self.get_name());

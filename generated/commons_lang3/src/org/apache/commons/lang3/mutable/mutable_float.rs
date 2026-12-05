@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::mutable::*;
+use java::lang::*;
 use java::util::concurrent::atomic::DoubleAccumulator;
 use java::util::concurrent::atomic::DoubleAdder;
 
@@ -13,23 +15,23 @@ use java::util::concurrent::atomic::DoubleAdder;
 /// @see DoubleAdder
 /// @since 2.1
 pub struct MutableFloat {
-	base: java::lang::Number,
+	base: Number,
 	value: f32,
 }
 
 impl MutableFloat {
 	const serialVersionUID: i64 = 5787169186;
 
-	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
+	pub fn new() -> MutableFloat {
 		MutableFloat {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		}
 	}
 
-	pub fn new(value: f32) -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
+	pub fn new(value: f32) -> MutableFloat {
 		let mut self_ = MutableFloat {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		};
 
@@ -37,9 +39,9 @@ impl MutableFloat {
 		self_
 	}
 
-	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
+	pub fn new(value: &Number) -> MutableFloat {
 		let mut self_ = MutableFloat {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		};
 
@@ -47,9 +49,9 @@ impl MutableFloat {
 		self_
 	}
 
-	pub fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat {
+	pub fn new(value: &String) -> MutableFloat {
 		let mut self_ = MutableFloat {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		};
 
@@ -68,7 +70,7 @@ impl MutableFloat {
 	/// @param operand  the value to add, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn add(&mut self, operand: &java::lang::Number) {
+	pub fn add(&mut self, operand: &Number) {
 		self.value += operand.floatValue();
 	}
 
@@ -88,7 +90,7 @@ impl MutableFloat {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance after adding the operand.
 	/// @since 3.5
-	pub fn add_and_get(&mut self, operand: &java::lang::Number) -> f32 {
+	pub fn add_and_get(&mut self, operand: &Number) -> f32 {
 		self.value += operand.floatValue();
 		return self.value;
 	}
@@ -96,7 +98,7 @@ impl MutableFloat {
 	/// Compares this mutable to another in ascending order.
 	/// @param other  the other mutable to compare to, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	pub fn compare_to(&self, other: &crate::org::apache::commons::lang3::mutable::mutable_float::MutableFloat) -> i32 {
+	pub fn compare_to(&self, other: &MutableFloat) -> i32 {
 		return Float::compare(self.value, other.value);
 	}
 
@@ -147,7 +149,7 @@ impl MutableFloat {
 	/// @param obj the object to compare with, null returns false.
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
 	/// @see Float#floatToIntBits(float)
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		return java::lang::instance_of::<MutableFloat>(obj) && Float::floatToIntBits((obj as MutableFloat).value) == Float::floatToIntBits(self.value);
 	}
 
@@ -174,7 +176,7 @@ impl MutableFloat {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance immediately before the operand was added.
 	/// @since 3.5
-	pub fn get_and_add(&mut self, operand: &java::lang::Number) -> f32 {
+	pub fn get_and_add(&mut self, operand: &Number) -> f32 {
 		/* final */ let last: f32 = self.value;
 		self.value += operand.floatValue();
 		return last;
@@ -203,7 +205,7 @@ impl MutableFloat {
 	/// Gets the value as a Float instance.
 	/// @return the value as a Float, never null.
 	/// @deprecated Use {@link #get()}.
-	pub fn get_value(&self) -> java::lang::Float {
+	pub fn get_value(&self) -> Float {
 		return Float::valueOf(self.value);
 	}
 
@@ -262,7 +264,7 @@ impl MutableFloat {
 	/// Sets the value from any Number instance.
 	/// @param value  the value to set, not null.
 	/// @throws NullPointerException if the object is null.
-	pub fn set_value(&mut self, value: &java::lang::Number) {
+	pub fn set_value(&mut self, value: &Number) {
 		self.value = value.floatValue();
 	}
 
@@ -277,26 +279,26 @@ impl MutableFloat {
 	/// @param operand  the value to subtract, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn subtract(&mut self, operand: &java::lang::Number) {
+	pub fn subtract(&mut self, operand: &Number) {
 		self.value -= operand.floatValue();
 	}
 
 	/// Gets this mutable as an instance of Float.
 	/// @return a Float instance containing the value from this mutable, never null.
-	pub fn to_float(&self) -> java::lang::Float {
+	pub fn to_float(&self) -> Float {
 		return Float::valueOf(&self.float_value());
 	}
 
 	/// Returns the String value of this mutable.
 	/// @return the mutable value as a string.
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::valueOf(self.value);
 	}
 }
 
-impl java::lang::Comparable for MutableFloat {}
+impl Comparable for MutableFloat {}
 
-impl crate::org::apache::commons::lang3::mutable::mutable::Mutable for MutableFloat {}
+impl Mutable for MutableFloat {}
 
 impl java::util::function::Supplier for MutableFloat {}
 

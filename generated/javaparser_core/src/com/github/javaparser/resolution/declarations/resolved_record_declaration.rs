@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::resolution::declarations::*;
 use crate::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
 use java::util::List;
 use java::util::Optional;
@@ -7,12 +8,12 @@ use java::util::Optional;
 /// node type, compared to classic class declarations.
 /// @author Federico Tomassetti
 /// @author Johannes Coetzee
-pub trait ResolvedRecordDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable, crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier {
+pub trait ResolvedRecordDeclaration: ResolvedReferenceTypeDeclaration, ResolvedTypeParametrizable, HasAccessSpecifier {
 	fn is_record(&self) -> bool {
 		return true;
 	}
 
-	fn as_record(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_record_declaration::ResolvedRecordDeclaration {
+	fn as_record(&self) -> ResolvedRecordDeclaration {
 		return self;
 	}
 
@@ -21,28 +22,28 @@ pub trait ResolvedRecordDeclaration: crate::com::github::javaparser::resolution:
 	/// <p>
 	/// Note that only the Object class should not have a superclass and therefore
 	/// return empty.
-	fn get_super_class(&self) -> java::util::Optional;
+	fn get_super_class(&self) -> Optional;
 
 	/// Return all the interfaces implemented directly by this class.
 	/// It does not include the interfaces implemented by superclasses or extended
 	/// by the interfaces implemented.
-	fn get_interfaces(&self) -> java::util::List;
+	fn get_interfaces(&self) -> List;
 
 	/// Get all superclasses, with all the type typeParametersValues expressed as functions of the type
 	/// typeParametersValues of this declaration.
-	fn get_all_super_classes(&self) -> java::util::List;
+	fn get_all_super_classes(&self) -> List;
 
 	/// Return all the interfaces implemented by this class, either directly or indirectly, including the interfaces
 	/// extended by interfaces it implements.
 	/// <p>
 	/// Get all interfaces, with all the type typeParametersValues expressed as functions of the type
 	/// typeParametersValues of this declaration.
-	fn get_all_interfaces(&self) -> java::util::List;
+	fn get_all_interfaces(&self) -> List;
 
 	// /
 	// / Constructors
 	// /
 	/// List of constructors available for the class.
 	/// This list should also include the default constructor.
-	fn get_constructors(&self) -> java::util::List;
+	fn get_constructors(&self) -> List;
 }

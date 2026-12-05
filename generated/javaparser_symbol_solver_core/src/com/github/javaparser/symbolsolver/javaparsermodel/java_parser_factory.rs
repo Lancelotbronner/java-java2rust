@@ -1,22 +1,24 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demandParentNode;
 use javaparser_core::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 use javaparser_core::com::github::javaparser::ast::node::Node;
-use javaparser_core::com::github::javaparser::ast::body;
-use javaparser_core::com::github::javaparser::ast::expr;
-use javaparser_core::com::github::javaparser::ast::stmt;
+use javaparser_core::com::github::javaparser::ast::body::*;
+use javaparser_core::com::github::javaparser::ast::expr::*;
+use javaparser_core::com::github::javaparser::ast::stmt::*;
 use javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
 use javaparser_core::com::github::javaparser::resolution::context::Context;
 use javaparser_core::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts;
-use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::*;
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::*;
 use java::util::Optional;
 
 /// @author Federico Tomassetti
 pub struct JavaParserFactory;
 
 impl JavaParserFactory {
-	pub fn get_context(node: &javaparser_core::com::github::javaparser::ast::node::Node, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::context::Context {
+	pub fn get_context(node: &Node, type_solver: &TypeSolver) -> Context {
 		if node == null {
 			return Err(NullPointerException::new("Node should not be null"));
 		}
@@ -123,10 +125,10 @@ impl JavaParserFactory {
 						break;
 					}
 				}
-				return crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_factory::JavaParserFactory::get_context(ancestor, type_solver)?;
+				return JavaParserFactory::get_context(ancestor, type_solver)?;
 			}
 			if node.get_parent_node().isPresent() && java::lang::instance_of::<ObjectCreationExpr>(node.get_parent_node().get()) && node.get_parent_node().get().get_parent_node().isPresent() {
-				return crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_factory::JavaParserFactory::get_context(&node.get_parent_node().get().get_parent_node().get(), type_solver)?;
+				return JavaParserFactory::get_context(&node.get_parent_node().get().get_parent_node().get(), type_solver)?;
 			}
 		}
 		/* final */ let parent_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node);
@@ -137,10 +139,10 @@ impl JavaParserFactory {
 				return ClassOrInterfaceDeclarationExtendsContext::new(parent_declaration, type_solver);
 			}
 		}
-		return crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_factory::JavaParserFactory::get_context(parent_node, type_solver)?;
+		return JavaParserFactory::get_context(parent_node, type_solver)?;
 	}
 
-	pub fn get_symbol_declarator(node: &javaparser_core::com::github::javaparser::ast::node::Node, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator {
+	pub fn get_symbol_declarator(node: &Node, type_solver: &TypeSolver) -> SymbolDeclarator {
 		if java::lang::instance_of::<FieldDeclaration>(node) {
 			return FieldSymbolDeclarator::new(node as FieldDeclaration, type_solver);
 		}

@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::text::translate::*;
+use java::lang::*;
 use java::io::IOException;
 use java::io::StringWriter;
 use java::io::UncheckedIOException;
@@ -20,11 +22,11 @@ impl CharSequenceTranslator {
 	/// character.
 	/// @param codePoint The code point to convert.
 	/// @return An upper case hexadecimal {@link String}.
-	pub fn hex(code_point: i32) -> java::lang::String {
+	pub fn hex(code_point: i32) -> String {
 		return Integer::toHexString(code_point).toUpperCase(Locale::ENGLISH);
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
+	pub fn new() -> CharSequenceTranslator {
 	// empty
 		CharSequenceTranslator
 	}
@@ -32,7 +34,7 @@ impl CharSequenceTranslator {
 	/// Helper for non-Writer usage.
 	/// @param input CharSequence to be translated.
 	/// @return String output of translation.
-	pub fn translate(&self, input: &java::lang::CharSequence) -> java::lang::String {
+	pub fn translate(&self, input: &CharSequence) -> String {
 		if input == null {
 			unimplemented!();
 		}
@@ -63,14 +65,14 @@ impl CharSequenceTranslator {
 	/// @param out Writer to translate the text to.
 	/// @return int count of code points consumed.
 	/// @throws IOException if and only if the Writer produces an IOException.
-	pub fn translate(&self, input: &java::lang::CharSequence, index: i32, out: &java::io::Writer) -> i32 {}
+	pub fn translate(&self, input: &CharSequence, index: i32, out: &Writer) -> i32 {}
 
 	/// Translate an input onto a Writer. This is intentionally final as its algorithm is
 	/// tightly coupled with the abstract method of this class.
 	/// @param input CharSequence that is being translated.
 	/// @param writer Writer to translate the text to.
 	/// @throws IOException if and only if the Writer produces an IOException.
-	pub fn translate(&self, input: &java::lang::CharSequence, writer: &java::io::Writer) /* thrown(java.io.IOException) */ {
+	pub fn translate(&self, input: &CharSequence, writer: &Writer) /* thrown(java.io.IOException) */ {
 		Objects::requireNonNull(writer, "writer");
 		if input == null {
 			return;
@@ -105,7 +107,7 @@ impl CharSequenceTranslator {
 	/// translators. Useful in customizing the standard functionality.
 	/// @param translators CharSequenceTranslator array of translators to merge with this one.
 	/// @return CharSequenceTranslator merging this translator with the others.
-	pub fn with(&self, translators: &[crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator]) -> crate::org::apache::commons::lang3::text::translate::char_sequence_translator::CharSequenceTranslator {
+	pub fn with(&self, translators: &[CharSequenceTranslator]) -> CharSequenceTranslator {
 		/* final */ let new_array: [Option<CharSequenceTranslator>; translators.length + 1] = [None; translators.length + 1];
 		new_array[0] = self;
 		return AggregateTranslator::new(&ArrayUtils::arraycopy(translators, 0, new_array, 1, translators.length));

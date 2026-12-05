@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use java::util::Objects;
 
@@ -16,7 +18,7 @@ impl Position {
 
 	pub const ABSOLUTE_END_LINE: i32 = -2;
 
-	pub fn new(line: i32, column: i32) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::position::Position {
+	pub fn new(line: i32, column: i32) /* thrown(java.lang.IllegalArgumentException) */ -> Position {
 		let mut self_ = Position {
 			line: 0,
 			column: 0,
@@ -36,27 +38,27 @@ impl Position {
 
 	/// Convenient factory method.
 	/// @deprecated Use the constructor (e.g. {@code new Position(line, column)})
-	pub fn pos(line: i32, column: i32) -> crate::com::github::javaparser::position::Position {
+	pub fn pos(line: i32, column: i32) -> Position {
 		return Position::new(line, column);
 	}
 
 	/// @return Jump to the given column number, while retaining the current line number.
-	pub fn with_column(&self, column: i32) -> crate::com::github::javaparser::position::Position {
+	pub fn with_column(&self, column: i32) -> Position {
 		return Position::new(self.line, column);
 	}
 
 	/// @return Jump to the given line number, while retaining the current column number.
-	pub fn with_line(&self, line: i32) -> crate::com::github::javaparser::position::Position {
+	pub fn with_line(&self, line: i32) -> Position {
 		return Position::new(line, self.column);
 	}
 
 	/// @return a position that is "characters" characters more to the right than this position.
-	pub fn right(&self, characters: i32) -> crate::com::github::javaparser::position::Position {
+	pub fn right(&self, characters: i32) -> Position {
 		return Position::new(self.line, self.column + characters);
 	}
 
 	/// @return a position that is on the start of the next line from this position.
-	pub fn next_line(&self) -> crate::com::github::javaparser::position::Position {
+	pub fn next_line(&self) -> Position {
 		return Position::new(self.line + 1, crate::com::github::javaparser::position::Position::FIRST_COLUMN);
 	}
 
@@ -77,7 +79,7 @@ impl Position {
 	/// @return If this position is valid, this.
 	/// Otherwise, if the alternativePosition is valid, return that.
 	/// Otherwise, just return this.
-	pub fn or_if_invalid(&self, alternative_position: &crate::com::github::javaparser::position::Position) -> crate::com::github::javaparser::position::Position {
+	pub fn or_if_invalid(&self, alternative_position: &Position) -> Position {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(alternative_position)?;
 		if self.valid() {
 			return self;
@@ -87,7 +89,7 @@ impl Position {
 
 	/// @param otherPosition the other position to compare to
 	/// @return true if this position is after the given position
-	pub fn is_after(&self, other_position: &crate::com::github::javaparser::position::Position) -> bool {
+	pub fn is_after(&self, other_position: &Position) -> bool {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(other_position)?;
 		if self.line == other_position.line {
 			return self.column > other_position.column;
@@ -95,13 +97,13 @@ impl Position {
 		return self.line > other_position.line || other_position.line == crate::com::github::javaparser::position::Position::ABSOLUTE_BEGIN_LINE;
 	}
 
-	pub fn is_after_or_equal(&self, other_position: &crate::com::github::javaparser::position::Position) -> bool {
+	pub fn is_after_or_equal(&self, other_position: &Position) -> bool {
 		return self.is_after(other_position)? || self.equals(other_position);
 	}
 
 	/// @param otherPosition the other position to compare to
 	/// @return true if this position is before the given position
-	pub fn is_before(&self, other_position: &crate::com::github::javaparser::position::Position) -> bool {
+	pub fn is_before(&self, other_position: &Position) -> bool {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(other_position)?;
 		if self.line == other_position.line {
 			return self.column < other_position.column;
@@ -109,11 +111,11 @@ impl Position {
 		return self.line < other_position.line || other_position.line == crate::com::github::javaparser::position::Position::ABSOLUTE_END_LINE;
 	}
 
-	pub fn is_before_or_equal(&self, other_position: &crate::com::github::javaparser::position::Position) -> bool {
+	pub fn is_before_or_equal(&self, other_position: &Position) -> bool {
 		return self.is_before(other_position)? || self.equals(other_position);
 	}
 
-	pub fn compare_to(&self, other_position: &crate::com::github::javaparser::position::Position) -> i32 {
+	pub fn compare_to(&self, other_position: &Position) -> i32 {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(other_position)?;
 		if self.is_before(other_position)? {
 			return -1;
@@ -124,7 +126,7 @@ impl Position {
 		return 0;
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -139,11 +141,11 @@ impl Position {
 		return Objects::hash(self.line, self.column);
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "(line " + self.line + ",col " + self.column + ")";
 	}
 }
 
-impl java::lang::Comparable for Position {}
+impl Comparable for Position {}
 
-pub static HOME: crate::com::github::javaparser::position::Position = Position::new(crate::com::github::javaparser::position::Position::FIRST_LINE, crate::com::github::javaparser::position::Position::FIRST_COLUMN);
+pub static HOME: Position = Position::new(crate::com::github::javaparser::position::Position::FIRST_LINE, crate::com::github::javaparser::position::Position::FIRST_COLUMN);

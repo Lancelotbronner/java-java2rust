@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::metamodel::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::modules::module_directive::ModuleDirective;
@@ -10,17 +12,17 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ModuleDirectiveMetaModel {
-	base: crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel,
+	base: NodeMetaModel,
 }
 
 impl ModuleDirectiveMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::module_directive_meta_model::ModuleDirectiveMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ModuleDirectiveMetaModel {
 		ModuleDirectiveMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ModuleDirective>(), "ModuleDirective", "com.github.javaparser.ast.modules", true, false),
 		}
 	}
 
-	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::module_directive_meta_model::ModuleDirectiveMetaModel {
+	fn new(super_node_meta_model: &Optional, r#type: &Class, name: &String, package_name: &String, is_abstract: bool, has_wildcard: bool) -> ModuleDirectiveMetaModel {
 		ModuleDirectiveMetaModel {
 			base: NodeMetaModel::new(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard),
 		}

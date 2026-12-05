@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::resolution::declarations::*;
 use crate::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 
 /// Anything which can have an AccessSpecifier.
@@ -5,5 +6,5 @@ use crate::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 /// @see AccessSpecifier
 pub trait HasAccessSpecifier {
 	/// The access specifier of this element.
-	fn access_specifier(&self) -> crate::com::github::javaparser::ast::access_specifier::AccessSpecifier;
+	fn access_specifier(&self) -> AccessSpecifier;
 }

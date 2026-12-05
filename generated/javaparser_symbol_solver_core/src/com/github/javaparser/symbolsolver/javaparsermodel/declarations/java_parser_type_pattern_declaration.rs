@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
@@ -9,12 +11,12 @@ use java::util::Optional;
 /// WARNING: Implemented fairly blindly. Unsure if required or even appropriate. Use with extreme caution.
 /// @author Roger Howell
 pub struct JavaParserTypePatternDeclaration {
-	wrapped_node: javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	wrapped_node: TypePatternExpr,
+	type_solver: TypeSolver,
 }
 
 impl JavaParserTypePatternDeclaration {
-	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_type_pattern_declaration::JavaParserTypePatternDeclaration {
+	pub fn new(wrapped_node: &TypePatternExpr, type_solver: &TypeSolver) -> JavaParserTypePatternDeclaration {
 		let mut self_ = JavaParserTypePatternDeclaration {
 			wrapped_node: null,
 			type_solver: null,
@@ -25,29 +27,29 @@ impl JavaParserTypePatternDeclaration {
 		self_
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.wrapped_node.get_name().get_id();
 	}
 
-	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type(&self) -> ResolvedType {
 		return JavaParserFacade::get(self.type_solver).convert(&self.wrapped_node.get_type(), self.wrapped_node);
 	}
 
 	/// Returns the JavaParser node associated with this JavaParserPatternDeclaration.
 	/// @return A visitable JavaParser node wrapped by this object.
-	pub fn get_wrapped_node(&self) -> javaparser_core::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr {
+	pub fn get_wrapped_node(&self) -> TypePatternExpr {
 		return self.wrapped_node;
 	}
 
-	pub fn to_ast(&self) -> java::util::Optional {
+	pub fn to_ast(&self) -> Optional {
 		return Optional::of(self.wrapped_node);
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_pattern_declaration::ResolvedTypePatternDeclaration for JavaParserTypePatternDeclaration {}
+impl ResolvedTypePatternDeclaration for JavaParserTypePatternDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for JavaParserTypePatternDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for JavaParserTypePatternDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavaParserTypePatternDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavaParserTypePatternDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavaParserTypePatternDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavaParserTypePatternDeclaration {}

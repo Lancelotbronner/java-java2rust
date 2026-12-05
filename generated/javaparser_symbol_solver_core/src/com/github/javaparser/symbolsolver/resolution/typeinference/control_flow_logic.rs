@@ -1,9 +1,11 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::initializer_declaration::InitializerDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 use javaparser_core::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
-use javaparser_core::com::github::javaparser::ast::stmt;
+use javaparser_core::com::github::javaparser::ast::stmt::*;
 use javaparser_core::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
 use javaparser_core::com::github::javaparser::ast::visitor::generic_visitor_adapter::GenericVisitorAdapter;
 use java::util::List;
@@ -16,11 +18,11 @@ use java::util::List;
 pub struct ControlFlowLogic;
 
 impl ControlFlowLogic {
-	pub fn get_instance() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::control_flow_logic::ControlFlowLogic {
+	pub fn get_instance() -> ControlFlowLogic {
 		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::control_flow_logic::instance;
 	}
 
-	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::control_flow_logic::ControlFlowLogic {
+	fn new() -> ControlFlowLogic {
 		ControlFlowLogic
 	}
 
@@ -30,14 +32,14 @@ impl ControlFlowLogic {
 	/// A break statement with label Identifier attempts to transfer control to the enclosing labeled statement (§14.7)
 	/// that has the same Identifier as its label; this statement, which is called the break target, then immediately
 	/// completes normally. In this case, the break target need not be a switch, while, do, or for statement.
-	pub fn break_target(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt) -> javaparser_core::com::github::javaparser::ast::stmt::statement::Statement {
+	pub fn break_target(&self, break_stmt: &BreakStmt) -> Statement {
 		return Err(UnsupportedOperationException::new());
 	}
 
 	/// A reachable break statement exits a statement if, within the break target, either there are no try statements
 	/// whose try blocks contain the break statement, or there are try statements whose try blocks contain the break
 	/// statement and all finally clauses of those try statements can complete normally.
-	pub fn exit_the_statement(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt) -> bool {
+	pub fn exit_the_statement(&self, break_stmt: &BreakStmt) -> bool {
 		if !self.is_reachable(break_stmt) {
 			return false;
 		}
@@ -52,7 +54,7 @@ impl ControlFlowLogic {
 		return true;
 	}
 
-	pub fn continue_a_do_statement(&self, continue_stmt: &javaparser_core::com::github::javaparser::ast::stmt::continue_stmt::ContinueStmt, do_stmt: &javaparser_core::com::github::javaparser::ast::stmt::do_stmt::DoStmt) -> bool {
+	pub fn continue_a_do_statement(&self, continue_stmt: &ContinueStmt, do_stmt: &DoStmt) -> bool {
 		for try_stmt in self.contained_try_stmts(continue_stmt)? {
 			if self.contains(&try_stmt.get_try_block(), continue_stmt)? {
 				if !try_stmt.get_finally_block().isPresent() && !self.can_complete_normally(&try_stmt.get_finally_block().get()) {
@@ -63,15 +65,15 @@ impl ControlFlowLogic {
 		return true;
 	}
 
-	fn contains(&self, container: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement, contained: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement) -> bool {
+	fn contains(&self, container: &Statement, contained: &Statement) -> bool {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	fn contained_try_stmts(&self, statement: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement) -> java::util::List {
+	fn contained_try_stmts(&self, statement: &Statement) -> List {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	fn parent_is<P>(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node, parent_class: &java::lang::Class) -> bool {
+	fn parent_is<P>(&self, node: &Node, parent_class: &Class) -> bool {
 		if node.get_parent_node().isPresent() {
 			return parent_class.isInstance(&node.get_parent_node().get());
 		}
@@ -79,7 +81,7 @@ impl ControlFlowLogic {
 	}
 
 	// See JLS 14.21
-	pub fn can_complete_normally(&self, statement: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement) -> bool {
+	pub fn can_complete_normally(&self, statement: &Statement) -> bool {
 		if !self.is_reachable(statement) {
 			return false;
 		}
@@ -87,11 +89,11 @@ impl ControlFlowLogic {
 		return statement.accept(visitor, null);
 	}
 
-	fn is_reachable_because_of_position(&self, statement: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement) -> bool {
+	fn is_reachable_because_of_position(&self, statement: &Statement) -> bool {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	pub fn is_reachable(&self, statement: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement) -> bool {
+	pub fn is_reachable(&self, statement: &Statement) -> bool {
 		let visitor: GenericVisitor<Boolean, Void> = Anon_2::new();
 		return statement.accept(visitor, null);
 	//
@@ -186,12 +188,12 @@ impl ControlFlowLogic {
 	}
 }
 
-static instance: crate::com::github::javaparser::symbolsolver::resolution::typeinference::control_flow_logic::ControlFlowLogic = ControlFlowLogic::new();
+static instance: ControlFlowLogic = ControlFlowLogic::new();
 
 struct Anon;
 
 impl Anon {
-	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, arg: &java::lang::Void) -> java::lang::Boolean {
+	pub fn visit(&self, n: &BlockStmt, arg: &Void) -> Boolean {
 		// An empty block that is not a switch block can complete normally iff it is reachable
 		if n.is_empty() && !self.parent_is(statement, java::lang::class_of::<SwitchStmt>()) {
 			return self.is_reachable(statement);
@@ -203,27 +205,27 @@ impl Anon {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::labeled_stmt::LabeledStmt, arg: &java::lang::Void) -> java::lang::Boolean {
+	pub fn visit(&self, n: &LabeledStmt, arg: &Void) -> Boolean {
 		// – There is a reachable break statement that exits the labeled statement.
 		return Err(UnsupportedOperationException::new());
 	}
 
-	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt, arg: &java::lang::Void) -> java::lang::Boolean {
+	pub fn visit(&self, n: &EmptyStmt, arg: &Void) -> Boolean {
 		// An empty statement can complete normally iff it is reachable.
 		return self.is_reachable(n);
 	}
 
-	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt, arg: &java::lang::Void) -> java::lang::Boolean {
+	pub fn visit(&self, n: &LocalClassDeclarationStmt, arg: &Void) -> Boolean {
 		// A local class declaration statement can complete normally if it is reachable.
 		return self.is_reachable(n);
 	}
 
-	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt, arg: &java::lang::Void) -> java::lang::Boolean {
+	pub fn visit(&self, n: &LocalRecordDeclarationStmt, arg: &Void) -> Boolean {
 		// A local record declaration statement can complete normally if it is reachable.
 		return self.is_reachable(n);
 	}
 
-	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::if_stmt::IfStmt, arg: &java::lang::Void) -> java::lang::Boolean {
+	pub fn visit(&self, n: &IfStmt, arg: &Void) -> Boolean {
 		if n.get_else_stmt().isPresent() {
 			// complete normally or the else-statement can complete normally.
 			return self.can_complete_normally(&n.get_then_stmt()) || self.can_complete_normally(&n.get_else_stmt().get());
@@ -231,12 +233,12 @@ impl Anon {
 		return self.is_reachable(n);
 	}
 
-	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt, arg: &java::lang::Void) -> java::lang::Boolean {
+	pub fn visit(&self, n: &AssertStmt, arg: &Void) -> Boolean {
 		// An assert statement can complete normally iff it is reachable.
 		return self.is_reachable(n);
 	}
 
-	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt, arg: &java::lang::Void) -> java::lang::Boolean {
+	pub fn visit(&self, n: &ExpressionStmt, arg: &Void) -> Boolean {
 		// A local variable declaration statement can complete normally iff it is reachable.
 		if java::lang::instance_of::<VariableDeclarationExpr>(n.get_expression()) {
 			let expr: VariableDeclarationExpr = n.get_expression() as VariableDeclarationExpr;
@@ -250,7 +252,7 @@ impl Anon {
 struct Anon_2;
 
 impl Anon_2 {
-	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt, arg: &java::lang::Void) -> java::lang::Boolean {
+	pub fn visit(&self, n: &BlockStmt, arg: &Void) -> Boolean {
 		// reachable
 		if statement.get_parent_node().isPresent() {
 			if java::lang::instance_of::<ConstructorDeclaration>(statement.get_parent_node().get()) {
@@ -266,11 +268,11 @@ impl Anon_2 {
 		return self.is_reachable_because_of_position(statement)?;
 	}
 
-	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::local_class_declaration_stmt::LocalClassDeclarationStmt, arg: &java::lang::Void) -> java::lang::Boolean {
+	pub fn visit(&self, n: &LocalClassDeclarationStmt, arg: &Void) -> Boolean {
 		return self.base.visit(n, arg);
 	}
 
-	pub fn visit(&self, n: &javaparser_core::com::github::javaparser::ast::stmt::local_record_declaration_stmt::LocalRecordDeclarationStmt, arg: &java::lang::Void) -> java::lang::Boolean {
+	pub fn visit(&self, n: &LocalRecordDeclarationStmt, arg: &Void) -> Boolean {
 		return self.base.visit(n, arg);
 	}
 }

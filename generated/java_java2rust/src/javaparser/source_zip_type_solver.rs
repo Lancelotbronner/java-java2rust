@@ -1,3 +1,5 @@
+use crate::javaparser::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
@@ -14,21 +16,21 @@ use java::util::List;
 use java::util::Objects;
 
 pub struct SourceZipTypeSolver {
-	sources: javaparser_core::com::github::javaparser::utils::source_zip::SourceZip,
-	paths: java::util::List = ArrayList::new(),
-	types: java::util::HashMap = HashMap::new(),
-	common_prefix: java::lang::String = "",
-	parent: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	sources: SourceZip,
+	paths: List = ArrayList::new(),
+	types: HashMap = HashMap::new(),
+	common_prefix: String = "",
+	parent: TypeSolver,
 }
 
 impl SourceZipTypeSolver {
 	const CACHE_SIZE_UNSET: i32 = -1;
 
-	pub fn new(sources: &javaparser_core::com::github::javaparser::utils::source_zip::SourceZip) -> crate::javaparser::source_zip_type_solver::SourceZipTypeSolver {
+	pub fn new(sources: &SourceZip) -> SourceZipTypeSolver {
 		SourceZipTypeSolver::new(sources, crate::javaparser::source_zip_type_solver::SourceZipTypeSolver::CACHE_SIZE_UNSET)
 	}
 
-	pub fn new(sources: &javaparser_core::com::github::javaparser::utils::source_zip::SourceZip, cache_size_limit: i32) /* thrown(java.lang.RuntimeException) */ -> crate::javaparser::source_zip_type_solver::SourceZipTypeSolver {
+	pub fn new(sources: &SourceZip, cache_size_limit: i32) /* thrown(java.lang.RuntimeException) */ -> SourceZipTypeSolver {
 		let mut self_ = SourceZipTypeSolver {
 			sources: null,
 			parent: null,
@@ -40,15 +42,15 @@ impl SourceZipTypeSolver {
 		self_
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "SourceZipTypeSolver{" + "zipPath=" + self.sources.get_zip_path() + ", parent=" + self.parent + '}';
 	}
 
-	pub fn get_parent(&self) -> javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver {
+	pub fn get_parent(&self) -> TypeSolver {
 		return self.parent;
 	}
 
-	pub fn set_parent(&mut self, parent: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalStateException) */ {
+	pub fn set_parent(&mut self, parent: &TypeSolver) /* thrown(java.lang.IllegalStateException) */ {
 		Objects::requireNonNull(parent);
 		if self.parent != null {
 			return Err(IllegalStateException::new("This TypeSolver already has a parent."));
@@ -59,7 +61,7 @@ impl SourceZipTypeSolver {
 		self.parent = parent;
 	}
 
-	pub fn try_to_solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type(&self, name: &String) -> SymbolReference {
 		if !name.startsWith(self.common_prefix) {
 			return SymbolReference::unsolved();
 		}
@@ -70,7 +72,7 @@ impl SourceZipTypeSolver {
 		return SymbolReference::solved(&JavaParserFacade::get(self).get_type_declaration(td));
 	}
 
-	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &java::lang::String, simple_type_name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &String, simple_type_name: &String) -> SymbolReference {
 		return self.try_to_solve_type(qualified_module_name + "." + simple_type_name);
 	}
 
@@ -103,7 +105,7 @@ impl SourceZipTypeSolver {
 		}
 	}
 
-	fn accept(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) {
+	fn accept(&self, node: &Node) {
 		if java::lang::instance_of::<TypeDeclaration<?>>(node) {
 			self.types.put(&td.get_fully_qualified_name().orElse(&td.get_name_as_string()), td);
 		}
@@ -111,4 +113,4 @@ impl SourceZipTypeSolver {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::type_solver::TypeSolver for SourceZipTypeSolver {}
+impl TypeSolver for SourceZipTypeSolver {}

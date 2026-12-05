@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
+use java::lang::*;
 use crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE;
 use crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants;
 use java::util::ArrayList;
@@ -17,7 +19,7 @@ use java::util::List;
 pub struct IndentationCalculator;
 
 impl IndentationCalculator {
-	fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::printer::lexicalpreservation::indentation_calculator::IndentationCalculator {
+	fn new() /* thrown(java.lang.AssertionError) */ -> IndentationCalculator {
 		return Err(AssertionError::new("IndentationCalculator is a utility class and should not be instantiated"));
 		IndentationCalculator
 	}
@@ -28,8 +30,8 @@ impl IndentationCalculator {
 	/// This method is used when we need to match existing indentation in the source code.
 	/// @param precedingElements elements before the current position
 	/// @return list of indentation elements (spaces/tabs) after the last newline, or empty list if no newline found
-	pub fn compute_from_preceding_elements(preceding_elements: &java::util::List) -> java::util::List {
-		let eol_index: i32 = crate::com::github::javaparser::printer::lexicalpreservation::indentation_calculator::IndentationCalculator::find_last_newline_index(preceding_elements);
+	pub fn compute_from_preceding_elements(preceding_elements: &List) -> List {
+		let eol_index: i32 = IndentationCalculator::find_last_newline_index(preceding_elements);
 		// No newline found, return empty indentation
 		if eol_index < 0 {
 			return Collections::emptyList();
@@ -56,7 +58,7 @@ impl IndentationCalculator {
 	/// extract just the indentation part.
 	/// @param precedingTokens tokens that precede the position
 	/// @return list of indentation elements (leading whitespace only)
-	pub fn extract_indentation_from_tokens(preceding_tokens: &java::util::List) -> java::util::List {
+	pub fn extract_indentation_from_tokens(preceding_tokens: &List) -> List {
 		let indentation: List = ArrayList::new();
 		for element in preceding_tokens {
 			if element.is_space_or_tab() {
@@ -72,7 +74,7 @@ impl IndentationCalculator {
 	/// Creates a single indentation block of STANDARD_INDENTATION_SIZE spaces.
 	/// This is used when we need to add one level of indentation temporarily.
 	/// @return list containing STANDARD_INDENTATION_SIZE space elements
-	pub fn create_indentation_block() -> java::util::List {
+	pub fn create_indentation_block() -> List {
 		let block: List = ArrayList::new(crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE);
 		for i in 0..crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE {
 			block.add(TokenTextElement::new(GeneratedJavaParserConstants.SPACE, " "));
@@ -121,7 +123,7 @@ impl IndentationCalculator {
 	/// @param nodeText the node text being modified
 	/// @param index position to analyze (typically points to a position after a deletion)
 	/// @return context containing the start index and count of excess whitespace characters
-	pub fn analyze_enforcing_context(node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::indentation_calculator::EnforcingContext {
+	pub fn analyze_enforcing_context(node_text: &NodeText, index: i32) -> EnforcingContext {
 		// Guard against invalid indices
 		if index < 0 || index >= node_text.number_of_elements() {
 			return EnforcingContext::new(index, 0);
@@ -180,7 +182,7 @@ impl IndentationCalculator {
 	/// @param startIndex where to start removing
 	/// @param count how many characters to remove
 	/// @return the new index position after removal
-	pub fn remove_excess_indentation(node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, start_index: i32, count: i32) -> i32 {
+	pub fn remove_excess_indentation(node_text: &NodeText, start_index: i32, count: i32) -> i32 {
 		let mut removed: i32 = 0;
 		while start_index >= 0 && start_index < node_text.number_of_elements() && removed < count {
 			node_text.remove_element(start_index);
@@ -200,13 +202,13 @@ impl IndentationCalculator {
 	/// @param index current position
 	/// @param charactersToPreserve how many indentation characters to keep
 	/// @return the new index position after enforcement
-	pub fn enforce_indentation(node_text: &crate::com::github::javaparser::printer::lexicalpreservation::node_text::NodeText, index: i32, characters_to_preserve: i32) -> i32 {
-		let ctx: EnforcingContext = crate::com::github::javaparser::printer::lexicalpreservation::indentation_calculator::IndentationCalculator::analyze_enforcing_context(node_text, index);
+	pub fn enforce_indentation(node_text: &NodeText, index: i32, characters_to_preserve: i32) -> i32 {
+		let ctx: EnforcingContext = IndentationCalculator::analyze_enforcing_context(node_text, index);
 		if !ctx.has_extra_characters() {
 			return index;
 		}
 		let to_remove: i32 = if ctx.get_extra_characters() > characters_to_preserve { ctx.get_extra_characters() - characters_to_preserve } else { 0 };
-		let new_index: i32 = crate::com::github::javaparser::printer::lexicalpreservation::indentation_calculator::IndentationCalculator::remove_excess_indentation(node_text, &ctx.get_start_index(), to_remove);
+		let new_index: i32 = IndentationCalculator::remove_excess_indentation(node_text, &ctx.get_start_index(), to_remove);
 		// Adjust for preserved characters
 		return if to_remove > 0 { new_index + characters_to_preserve } else { new_index };
 	}
@@ -214,7 +216,7 @@ impl IndentationCalculator {
 	/// Finds the index of the last newline element in the list.
 	/// @param elements list to search
 	/// @return index of last newline, or -1 if not found
-	fn find_last_newline_index(elements: &java::util::List) -> i32 {
+	fn find_last_newline_index(elements: &List) -> i32 {
 		{
 			let mut i: i32 = elements.size() - 1;
 			while i >= 0 {
@@ -237,7 +239,7 @@ pub struct EnforcingContext {
 }
 
 impl EnforcingContext {
-	pub fn new(start_index: i32, extra_characters: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::indentation_calculator::EnforcingContext {
+	pub fn new(start_index: i32, extra_characters: i32) -> EnforcingContext {
 		let mut self_ = EnforcingContext {
 			start_index: 0,
 			extra_characters: 0,
@@ -266,11 +268,11 @@ impl EnforcingContext {
 		return self.extra_characters > 0;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "EnforcingContext{startIndex=" + self.start_index + ", extraCharacters=" + self.extra_characters + "}";
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}

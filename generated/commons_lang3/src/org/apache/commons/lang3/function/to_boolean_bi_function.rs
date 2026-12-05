@@ -1,3 +1,4 @@
+use crate::org::apache::commons::lang3::function::*;
 use java::util::function::BiFunction;
 
 /// A function that accepts two arguments and produces a boolean result. This is the {@code boolean}-producing primitive

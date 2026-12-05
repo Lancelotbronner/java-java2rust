@@ -1,10 +1,12 @@
+use crate::org::apache::commons::lang3::function::*;
+use java::lang::*;
 use java::util::function::Supplier;
 
 /// A functional interface like {@link Supplier} that declares a {@link Throwable}.
 /// @param <T> The type of results supplied by this supplier.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableSupplier<T, E: java::lang::Throwable> {
+pub trait FailableSupplier<T, E: Throwable> {
 	/// Gets the singleton supplier that always returns null.
 	/// <p>
 	/// This supplier never throws an exception.
@@ -13,7 +15,7 @@ pub trait FailableSupplier<T, E: java::lang::Throwable> {
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NUL singleton.
 	/// @since 3.14.0
-	fn nul<T, E: java::lang::Exception>() -> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier {
+	fn nul<T, E: Exception>() -> FailableSupplier {
 		return self.NUL;
 	}
 

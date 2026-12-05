@@ -1,8 +1,11 @@
+use crate::com::github::javaparser::printer::configuration::*;
+use java::lang::*;
+
 pub trait ConfigurationOption {
 	/*
 	     * Set a currentValue to an option
 	     */
-	fn value(&self, value: &java::lang::Object) -> crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption;
+	fn value(&self, value: &Object) -> ConfigurationOption;
 
 	/*
 	     * returns True if the option has a currentValue
@@ -12,17 +15,17 @@ pub trait ConfigurationOption {
 	/*
 	     * returns the currentValue as an Integer
 	     */
-	fn as_integer(&self) -> java::lang::Integer;
+	fn as_integer(&self) -> Integer;
 
 	/*
 	     * returns the currentValue as a String
 	     */
-	fn as_string(&self) -> java::lang::String;
+	fn as_string(&self) -> String;
 
 	/*
 	     * returns the currentValue as a Boolean
 	     */
-	fn as_boolean(&self) -> java::lang::Boolean;
+	fn as_boolean(&self) -> Boolean;
 
-	fn as_value<T: java::lang::Object>(&self) -> T;
+	fn as_value<T: Object>(&self) -> T;
 }

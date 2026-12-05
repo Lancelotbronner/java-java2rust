@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javassistmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration;
@@ -12,11 +14,11 @@ use java::lang::reflect::Modifier;
 /// @author Federico Tomassetti
 pub struct JavassistFieldDeclaration {
 	ct_field: /* Java */ CtField,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	type_solver: TypeSolver,
 }
 
 impl JavassistFieldDeclaration {
-	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type(&self) -> ResolvedType {
 		let r0 = 'try0: {
 			let mut signature: String = self.ct_field.get_generic_signature();
 			if signature == null {
@@ -45,7 +47,7 @@ impl JavassistFieldDeclaration {
 		return Modifier::is_volatile(&self.ct_field.get_modifiers());
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.ct_field.get_name();
 	}
 
@@ -61,21 +63,21 @@ impl JavassistFieldDeclaration {
 		return false;
 	}
 
-	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
+	pub fn access_specifier(&self) -> AccessSpecifier {
 		return JavassistFactory::modifiers_to_access_level(&self.ct_field.get_modifiers());
 	}
 
-	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration {
+	pub fn declaring_type(&self) -> ResolvedTypeDeclaration {
 		return JavassistFactory::to_type_declaration(&self.ct_field.get_declaring_class(), self.type_solver);
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration for JavassistFieldDeclaration {}
+impl ResolvedFieldDeclaration for JavassistFieldDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for JavassistFieldDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for JavassistFieldDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavassistFieldDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavassistFieldDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavassistFieldDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavassistFieldDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for JavassistFieldDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for JavassistFieldDeclaration {}

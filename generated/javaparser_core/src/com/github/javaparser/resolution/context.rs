@@ -1,9 +1,11 @@
+use crate::com::github::javaparser::resolution::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::body::parameter::Parameter;
 use crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
 use crate::com::github::javaparser::ast::expr::type_pattern_expr::TypePatternExpr;
 use crate::com::github::javaparser::quality::nullable::Nullable;
-use crate::com::github::javaparser::resolution::declarations;
+use crate::com::github::javaparser::resolution::declarations::*;
 use crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
 use crate::com::github::javaparser::resolution::model::value::Value;
 use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
@@ -19,7 +21,7 @@ pub trait Context {
 	fn get_wrapped_node<N>(&self) -> N;
 
 	/// @return The parent context, if there is one. For example, a method exists within a compilation unit.
-	fn get_parent(&self) -> java::util::Optional;
+	fn get_parent(&self) -> Optional;
 
 	/* Type resolution */
 	/// Default to no generics available in this context, delegating solving to the parent context.
@@ -27,12 +29,12 @@ pub trait Context {
 	/// For example class and method declarations, and method calls.
 	/// @param name For example, solving {@code T} within {@code class Foo<T> {}} or
 	/// @return The resolved generic type, if found.
-	fn solve_generic_type(&self, name: &java::lang::String) -> java::util::Optional {
+	fn solve_generic_type(&self, name: &String) -> Optional {
 		// Default to solving within the parent context.
 		return self.solve_generic_type_in_parent_context(name);
 	}
 
-	fn solve_generic_type_in_parent_context(&self, name: &java::lang::String) -> java::util::Optional {
+	fn solve_generic_type_in_parent_context(&self, name: &String) -> Optional {
 		let optional_parent_context: Optional = self.get_parent();
 		if !optional_parent_context.isPresent() {
 			return Optional::empty();
@@ -49,7 +51,7 @@ pub trait Context {
 	/// @deprecated Consider using method {@link #solveType(String, List)} that also consider the type arguments.
 	/// If you want to keep to use the new function, but keep the same behavior consider passing type
 	/// arguments as {@code null}.
-	fn solve_type(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_type(&self, name: &String) -> SymbolReference {
 		return self.solve_type(name, null);
 	}
 
@@ -67,7 +69,7 @@ pub trait Context {
 	/// @param name          The name to be solved.
 	/// @param typeArguments The list of expected type arguments.
 	/// @return The declaration associated with the given type name.
-	fn solve_type(&self, name: &java::lang::String, type_arguments: &java::util::List) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_type(&self, name: &String, type_arguments: &List) -> SymbolReference {
 		// Default to solving within the parent context.
 		return self.solve_type_in_parent_context(name, type_arguments);
 	}
@@ -78,7 +80,7 @@ pub trait Context {
 	/// @deprecated Consider using method {@link #solveTypeInParentContext(String, List)} that also consider the type arguments.
 	/// If you want to keep to use the new function, but keep the same behavior consider passing type
 	/// arguments as {@code null}.
-	fn solve_type_in_parent_context(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_type_in_parent_context(&self, name: &String) -> SymbolReference {
 		return self.solve_type_in_parent_context(name, null);
 	}
 
@@ -86,7 +88,7 @@ pub trait Context {
 	/// @param name          The name to be solved.
 	/// @param typeArguments The list of expected type arguments.
 	/// @return The declaration associated with the given type name.
-	fn solve_type_in_parent_context(&self, name: &java::lang::String, type_arguments: &java::util::List) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_type_in_parent_context(&self, name: &String, type_arguments: &List) -> SymbolReference {
 		let optional_parent_context: Optional = self.get_parent();
 		if !optional_parent_context.isPresent() {
 			return SymbolReference::unsolved();
@@ -99,12 +101,12 @@ pub trait Context {
 	/// Used where a symbol is being used (e.g. solving {@code x} when used as an argument {@code doubleThis(x)}, or calculation {@code return x * 2;}).
 	/// @param name the variable / reference / identifier used.
 	/// @return // FIXME: Better documentation on how this is different to solveSymbolAsValue()
-	fn solve_symbol(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_symbol(&self, name: &String) -> SymbolReference {
 		// Default to solving within the parent context.
 		return self.solve_symbol_in_parent_context(name);
 	}
 
-	fn solve_symbol_in_parent_context(&self, name: &java::lang::String) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_symbol_in_parent_context(&self, name: &String) -> SymbolReference {
 		let optional_parent_context: Optional = self.get_parent();
 		if !optional_parent_context.isPresent() {
 			return SymbolReference::unsolved();
@@ -116,7 +118,7 @@ pub trait Context {
 	/// Used where a symbol is being used (e.g. solving {@code x} when used as an argument {@code doubleThis(x)}, or calculation {@code return x * 2;}).
 	/// @param name the variable / reference / identifier used.
 	/// @return // FIXME: Better documentation on how this is different to solveSymbol()
-	fn solve_symbol_as_value(&self, name: &java::lang::String) -> java::util::Optional {
+	fn solve_symbol_as_value(&self, name: &String) -> Optional {
 		let r#ref: SymbolReference<? extends ResolvedValueDeclaration> = self.solve_symbol(name);
 		if !r#ref.is_solved() {
 			return Optional::empty();
@@ -124,7 +126,7 @@ pub trait Context {
 		return Optional::of(&Value::from(&r#ref.get_corresponding_declaration()));
 	}
 
-	fn solve_symbol_as_value_in_parent_context(&self, name: &java::lang::String) -> java::util::Optional {
+	fn solve_symbol_as_value_in_parent_context(&self, name: &String) -> Optional {
 		let r#ref: SymbolReference<? extends ResolvedValueDeclaration> = self.solve_symbol_in_parent_context(name);
 		if !r#ref.is_solved() {
 			return Optional::empty();
@@ -134,33 +136,33 @@ pub trait Context {
 
 	/// The fields that are declared and in this immediate context made visible to a given child.
 	/// This list could include values which are shadowed.
-	fn fields_exposed_to_child(&self, child: &crate::com::github::javaparser::ast::node::Node) -> java::util::List {
+	fn fields_exposed_to_child(&self, child: &Node) -> List {
 		return Collections::emptyList();
 	}
 
 	/// The local variables that are declared in this immediate context and made visible to a given child.
 	/// This list could include values which are shadowed.
-	fn local_variables_exposed_to_child(&self, child: &crate::com::github::javaparser::ast::node::Node) -> java::util::List {
+	fn local_variables_exposed_to_child(&self, child: &Node) -> List {
 		return Collections::emptyList();
 	}
 
 	/// The parameters that are declared in this immediate context and made visible to a given child.
 	/// This list could include values which are shadowed.
-	fn parameters_exposed_to_child(&self, child: &crate::com::github::javaparser::ast::node::Node) -> java::util::List {
+	fn parameters_exposed_to_child(&self, child: &Node) -> List {
 		return Collections::emptyList();
 	}
 
 	/// The pattern expressions that are declared in this immediate context and made visible to a given child.
 	/// This list could include values which are shadowed.
-	fn type_pattern_exprs_exposed_to_child(&self, child: &crate::com::github::javaparser::ast::node::Node) -> java::util::List {
+	fn type_pattern_exprs_exposed_to_child(&self, child: &Node) -> List {
 		return Collections::emptyList();
 	}
 
-	fn type_pattern_exprs_exposed_from_children(&self) -> java::util::List {
+	fn type_pattern_exprs_exposed_from_children(&self) -> List {
 		return Collections::emptyList();
 	}
 
-	fn negated_type_pattern_exprs_exposed_from_children(&self) -> java::util::List {
+	fn negated_type_pattern_exprs_exposed_from_children(&self) -> List {
 		return Collections::emptyList();
 	}
 
@@ -189,7 +191,7 @@ pub trait Context {
 	/// 5. The scope of a variable declared in the ResourceSpecification of a try-with-resources statement (§14.20.3) is
 	/// from the declaration rightward over the remainder of the ResourceSpecification and the entire try block
 	/// associated with the try-with-resources statement.
-	fn local_variable_declaration_in_scope(&self, name: &java::lang::String) -> java::util::Optional {
+	fn local_variable_declaration_in_scope(&self, name: &String) -> Optional {
 		if !self.get_parent().isPresent() {
 			return Optional::empty();
 		}
@@ -204,7 +206,7 @@ pub trait Context {
 		return parent_context.local_variable_declaration_in_scope(name);
 	}
 
-	fn parameter_declaration_in_scope(&self, name: &java::lang::String) -> java::util::Optional {
+	fn parameter_declaration_in_scope(&self, name: &String) -> Optional {
 		if !self.get_parent().isPresent() {
 			return Optional::empty();
 		}
@@ -236,7 +238,7 @@ pub trait Context {
 	/// }
 	/// }
 	/// }</pre>
-	fn type_pattern_expr_in_scope(&self, name: &java::lang::String) -> java::util::Optional {
+	fn type_pattern_expr_in_scope(&self, name: &String) -> Optional {
 		if !self.get_parent().isPresent() {
 			return Optional::empty();
 		}
@@ -253,7 +255,7 @@ pub trait Context {
 		return parent_context.type_pattern_expr_in_scope(name);
 	}
 
-	fn field_declaration_in_scope(&self, name: &java::lang::String) -> java::util::Optional {
+	fn field_declaration_in_scope(&self, name: &String) -> Optional {
 		if !self.get_parent().isPresent() {
 			return Optional::empty();
 		}
@@ -270,18 +272,18 @@ pub trait Context {
 
 	/* Constructor resolution */
 	/// We find the method declaration which is the best match for the given name and list of typeParametersValues.
-	fn solve_constructor(&self, arguments_types: &java::util::List) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_constructor(&self, arguments_types: &List) -> SymbolReference {
 		return Err(IllegalArgumentException::new("Constructor resolution is available only on Class Context"));
 	}
 
 	/* Methods resolution */
 	/// We find the method declaration which is the best match for the given name and list of typeParametersValues.
-	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_method(&self, name: &String, arguments_types: &List, static_only: bool) -> SymbolReference {
 		// Default to solving within the parent context.
 		return self.solve_method_in_parent_context(name, arguments_types, static_only);
 	}
 
-	fn solve_method_in_parent_context(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_method_in_parent_context(&self, name: &String, arguments_types: &List, static_only: bool) -> SymbolReference {
 		let optional_parent_context: Optional = self.get_parent();
 		if !optional_parent_context.isPresent() {
 			return SymbolReference::unsolved();
@@ -292,5 +294,5 @@ pub trait Context {
 
 	/// Similar to solveMethod but we return a MethodUsage.
 	/// A MethodUsage corresponds to a MethodDeclaration plus the resolved type variables.
-	fn solve_method_as_usage(&self, name: &java::lang::String, arguments_types: &java::util::List) -> java::util::Optional;
+	fn solve_method_as_usage(&self, name: &String, arguments_types: &List) -> Optional;
 }

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::utils::*;
+use java::lang::*;
 use java::lang::reflect::InvocationTargetException;
 use java::util::HashMap;
 use java::util::Optional;
@@ -18,7 +20,7 @@ impl ModuleLayerHelper {
 	/// method may change to include the extra information.
 	/// @param moduleLayers a list of java.lang.ModuleLayer instances that should be used for type solving
 	/// @return a map of ModuleName->ExportedPackages
-	pub fn get_module_packages_from_layers(module_layers: &java::lang::Iterable) -> java::util::HashMap {
+	pub fn get_module_packages_from_layers(module_layers: &Iterable) -> HashMap {
 		let module_packages: HashMap = HashMap::new();
 		for module_layer in module_layers {
 			if !module_layer.getClass().getCanonicalName().equals("java.lang.ModuleLayer") {
@@ -36,7 +38,7 @@ impl ModuleLayerHelper {
 	                 *
 	                 *   ...
 	                 * }
-	                 */ 
+	                 */
 				let modules_set: Set = module_layer.getClass().getMethod("modules").invoke(module_layer) as Set;
 				for module in modules_set {
 					let name: String = module.getClass().getMethod("getName").invoke(module).toString();
@@ -63,14 +65,14 @@ impl ModuleLayerHelper {
 	/// containing the module `java.base`) is chosen as a default. There may be advanced cases where this assumption
 	/// is incorrect. In these cases, the ClassLoaderTypeSolver should be used instead.
 	/// @return the boot module layer, if it exists (i.e. on Java > 9)
-	pub fn get_boot_module_layer() -> java::util::Optional {
+	pub fn get_boot_module_layer() -> Optional {
 		let r0 = 'try0: {
 			/*  This code is equivalent to the snippet below, but is done with reflection to maintain compatibility with
 	             * Java 8
 	             *
 	             * ModuleLayer bootModuleLayer = ModuleLayer.boot();
 	             * moduleLayers.add(bootModuleLayer)
-	             */ 
+	             */
 			let module_layer_class: Class = Class::forName("java.lang.ModuleLayer");
 			let boot_module_layer: Object = module_layer_class.getDeclaredMethod("boot").invoke(module_layer_class);
 			return Optional::of(boot_module_layer);

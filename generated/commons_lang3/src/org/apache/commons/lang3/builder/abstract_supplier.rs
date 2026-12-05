@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::builder::*;
+use java::lang::*;
 use crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier;
 
 /// Abstracts supplying an instance of {@code T}. Use to implement the builder pattern.
@@ -5,10 +7,10 @@ use crate::org::apache::commons::lang3::function::failable_supplier::FailableSup
 /// @param <B> the type of builder.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.14.0
-pub struct AbstractSupplier<T, B, E: java::lang::Throwable>;
+pub struct AbstractSupplier<T, B, E: Throwable>;
 
-impl<T, B, E: java::lang::Throwable> AbstractSupplier {
-	pub fn new() -> crate::org::apache::commons::lang3::builder::abstract_supplier::AbstractSupplier {
+impl<T, B, E: Throwable> AbstractSupplier {
+	pub fn new() -> AbstractSupplier {
 	// empty
 		AbstractSupplier
 	}
@@ -26,4 +28,4 @@ impl<T, B, E: java::lang::Throwable> AbstractSupplier {
 	}
 }
 
-impl<T, B, E: java::lang::Throwable> crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier for AbstractSupplier<T, B, E> {}
+impl<T, B, E: Throwable> FailableSupplier for AbstractSupplier<T, B, E> {}

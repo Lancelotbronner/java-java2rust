@@ -8,10 +8,10 @@ public class ClassTest {
 			class A { int i; }
 			""";
 		String expected = """
-			struct A {
-				i: i32,
-			}
-			""";
+		struct A {
+			i: i32,
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 
 		// A field initializer becomes a struct-field default, even when there is no constructor.
@@ -19,10 +19,10 @@ public class ClassTest {
 			class A { int i = 1; }
 			""";
 		String expected2 = """
-			struct A {
-				i: i32 = 1,
-			}
-			""";
+		struct A {
+			i: i32 = 1,
+		}
+		""";
 		Java2Rust.assertConversion(java2, expected2);
 	}
 
@@ -32,16 +32,16 @@ public class ClassTest {
 			class A { int i = next(); static int next() { return 1; } }
 			""";
 		String expected = """
-			struct A {
-				i: i32 = crate::A::next(),
-			}
+		struct A {
+			i: i32 = crate::A::next(),
+		}
 
-			impl A {
-				fn next() -> i32 {
-					return 1;
-				}
+		impl A {
+			fn next() -> i32 {
+				return 1;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -51,12 +51,12 @@ public class ClassTest {
 			class A { void m(int i) { } }
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m(&self, i: i32) {}
-			}
-			""";
+		struct A;
+
+		impl A {
+			fn m(&self, i: i32) {}
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -67,10 +67,10 @@ public class ClassTest {
 			class A { final int a = 10; }
 			""";
 		String expected = """
-			struct A {
-				a: i32 = 10,
-			}
-			""";
+		struct A {
+			a: i32 = 10,
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -80,28 +80,28 @@ public class ClassTest {
 			class A { void m() { int i; } }
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m(&self) {
-					let i: i32;
-				}
+		struct A;
+
+		impl A {
+			fn m(&self) {
+				let i: i32;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 
 		String java2 = """
 			class A { void m() { int i = 2; } }
 			""";
 		String expected2 = """
-			struct A;
-			
-			impl A {
-				fn m(&self) {
-					let i: i32 = 2;
-				}
+		struct A;
+
+		impl A {
+			fn m(&self) {
+				let i: i32 = 2;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java2, expected2);
 	}
 
@@ -112,24 +112,24 @@ public class ClassTest {
 			class A { void method() { } }
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn method(&self) {}
-			}
-			""";
+		struct A;
+
+		impl A {
+			fn method(&self) {}
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 
 		String java2 = """
 			class A { static void staticMethod() { } }
 			""";
 		String expected2 = """
-			struct A;
-			
-			impl A {
-				fn static_method() {}
-			}
-			""";
+		struct A;
+
+		impl A {
+			fn static_method() {}
+		}
+		""";
 		Java2Rust.assertConversion(java2, expected2);
 	}
 
@@ -141,16 +141,16 @@ public class ClassTest {
 			class A { static final int MASK = 0x7; static final int BITS = 8; int n; }
 			""";
 		String expected = """
-			struct A {
-				n: i32,
-			}
-			
-			impl A {
-				const MASK: i32 = 0x7;
-			
-				const BITS: i32 = 8;
-			}
-			""";
+		struct A {
+			n: i32,
+		}
+
+		impl A {
+			const MASK: i32 = 0x7;
+
+			const BITS: i32 = 8;
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 
 		// D-JDK: a JDK primitive static (`Integer.MAX_VALUE`) is a constant in the
@@ -159,12 +159,12 @@ public class ClassTest {
 			class A { public static final int MAX = Integer.MAX_VALUE >> 3; }
 			""";
 		String expected2 = """
-			struct A;
-			
-			impl A {
-				pub const MAX: i32 = Integer::MAX_VALUE /* signed */ >> 3;
-			}
-			""";
+		struct A;
+
+		impl A {
+			pub const MAX: i32 = Integer::MAX_VALUE /* signed */ >> 3;
+		}
+		""";
 		Java2Rust.assertConversion(java2, expected2);
 
 		// Not final: a global, and globals live outside `impl`.
@@ -172,12 +172,12 @@ public class ClassTest {
 			class A { static int counter = 0; int n; }
 			""";
 		String expected3 = """
-			struct A {
-				n: i32,
-			}
-			
-			static counter: i32 = 0;
-			""";
+		struct A {
+			n: i32,
+		}
+
+		static counter: i32 = 0;
+		""";
 		Java2Rust.assertConversion(java3, expected3);
 
 		// Final but computed at runtime (`System.lineSeparator()`): stays a global.
@@ -185,10 +185,12 @@ public class ClassTest {
 			class A { public static final String NAME = System.lineSeparator(); }
 			""";
 		String expected4 = """
-			struct A;
-			
-			pub static NAME: java::lang::String = System::lineSeparator();
-			""";
+		use java::lang::*;
+
+		struct A;
+
+		pub static NAME: String = System::lineSeparator();
+		""";
 		Java2Rust.assertConversion(java4, expected4);
 
 		// Both kinds in one class: the consts in the impl, the global after it.
@@ -196,14 +198,14 @@ public class ClassTest {
 			class A { public static final int MAX = 4; public static int counter = 0; }
 			""";
 		String expected5 = """
-			struct A;
-			
-			impl A {
-				pub const MAX: i32 = 4;
-			}
-			
-			pub static counter: i32 = 0;
-			""";
+		struct A;
+
+		impl A {
+			pub const MAX: i32 = 4;
+		}
+
+		pub static counter: i32 = 0;
+		""";
 		Java2Rust.assertConversion(java5, expected5);
 
 		// A constant initializer may refer to another constant static: an `impl` block does
@@ -213,16 +215,16 @@ public class ClassTest {
 			class A { static final int BITS = 8; static final int MASK = BITS - 1; int n; }
 			""";
 		String expected6 = """
-			struct A {
-				n: i32,
-			}
-			
-			impl A {
-				const BITS: i32 = 8;
-			
-				const MASK: i32 = crate::A::BITS - 1;
-			}
-			""";
+		struct A {
+			n: i32,
+		}
+
+		impl A {
+			const BITS: i32 = 8;
+
+			const MASK: i32 = crate::A::BITS - 1;
+		}
+		""";
 		Java2Rust.assertConversion(java6, expected6);
 
 		// … including across classes, where the reference carries the crate path.
@@ -230,18 +232,18 @@ public class ClassTest {
 			class A { public static final int BITS = 8; } class B { public static final int MASK = A.BITS - 1; }
 			""";
 		String expected7 = """
-			struct A;
-			
-			impl A {
-				pub const BITS: i32 = 8;
-			}
-			
-			struct B;
-			
-			impl B {
-				pub const MASK: i32 = crate::A::BITS - 1;
-			}
-			""";
+		struct A;
+
+		impl A {
+			pub const BITS: i32 = 8;
+		}
+
+		struct B;
+
+		impl B {
+			pub const MASK: i32 = crate::A::BITS - 1;
+		}
+		""";
 		Java2Rust.assertConversion(java7, expected7);
 	}
 
@@ -253,20 +255,20 @@ public class ClassTest {
 			class A { void m() { k(); } void k() { n = 1; } int n; }
 			""";
 		String expected = """
-			struct A {
-				n: i32,
+		struct A {
+			n: i32,
+		}
+
+		impl A {
+			fn m(&mut self) {
+				self.k();
 			}
-			
-			impl A {
-				fn m(&mut self) {
-					self.k();
-				}
-			
-				fn k(&mut self) {
-					self.n = 1;
-				}
+
+			fn k(&mut self) {
+				self.n = 1;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 
 		// An explicit `this` receiver counts the same as an implied one.
@@ -274,20 +276,20 @@ public class ClassTest {
 			class A { int n; void m() { this.k(); } void k() { n = 1; } }
 			""";
 		String expected2 = """
-			struct A {
-				n: i32,
+		struct A {
+			n: i32,
+		}
+
+		impl A {
+			fn m(&mut self) {
+				self.k();
 			}
-			
-			impl A {
-				fn m(&mut self) {
-					self.k();
-				}
-			
-				fn k(&mut self) {
-					self.n = 1;
-				}
+
+			fn k(&mut self) {
+				self.n = 1;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java2, expected2);
 
 		// Indirect mutation: the whole chain has to take `&mut self`.
@@ -295,24 +297,24 @@ public class ClassTest {
 			class A { int n; void m() { j(); } void j() { k(); } void k() { n = 1; } }
 			""";
 		String expected3 = """
-			struct A {
-				n: i32,
+		struct A {
+			n: i32,
+		}
+
+		impl A {
+			fn m(&mut self) {
+				self.j();
 			}
-			
-			impl A {
-				fn m(&mut self) {
-					self.j();
-				}
-			
-				fn j(&mut self) {
-					self.k();
-				}
-			
-				fn k(&mut self) {
-					self.n = 1;
-				}
+
+			fn j(&mut self) {
+				self.k();
 			}
-			""";
+
+			fn k(&mut self) {
+				self.n = 1;
+			}
+		}
+		""";
 		Java2Rust.assertConversion(java3, expected3);
 
 		// A call that mutates nothing keeps `&self`.
@@ -320,20 +322,20 @@ public class ClassTest {
 			class A { int n; void m() { k(); } int k() { return n; } }
 			""";
 		String expected4 = """
-			struct A {
-				n: i32,
+		struct A {
+			n: i32,
+		}
+
+		impl A {
+			fn m(&self) {
+				self.k();
 			}
-			
-			impl A {
-				fn m(&self) {
-					self.k();
-				}
-			
-				fn k(&self) -> i32 {
-					return self.n;
-				}
+
+			fn k(&self) -> i32 {
+				return self.n;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java4, expected4);
 
 		// A field of the class is owned by `self`, so mutating through it mutates `self`.
@@ -341,26 +343,26 @@ public class ClassTest {
 			class B { int n; void k() { n = 1; } } class A { B b; void m() { b.k(); } }
 			""";
 		String expected5 = """
-			struct B {
-				n: i32,
+		struct B {
+			n: i32,
+		}
+
+		impl B {
+			fn k(&mut self) {
+				self.n = 1;
 			}
-			
-			impl B {
-				fn k(&mut self) {
-					self.n = 1;
-				}
+		}
+
+		struct A {
+			b: B,
+		}
+
+		impl A {
+			fn m(&mut self) {
+				self.b.k();
 			}
-			
-			struct A {
-				b: crate::B,
-			}
-			
-			impl A {
-				fn m(&mut self) {
-					self.b.k();
-				}
-			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java5, expected5);
 
 		// A parameter receiver is not `self`.
@@ -368,24 +370,24 @@ public class ClassTest {
 			class B { int n; void k() { n = 1; } } class A { void m(B b) { b.k(); } }
 			""";
 		String expected6 = """
-			struct B {
-				n: i32,
+		struct B {
+			n: i32,
+		}
+
+		impl B {
+			fn k(&mut self) {
+				self.n = 1;
 			}
-			
-			impl B {
-				fn k(&mut self) {
-					self.n = 1;
-				}
+		}
+
+		struct A;
+
+		impl A {
+			fn m(&self, b: &B) {
+				b.k();
 			}
-			
-			struct A;
-			
-			impl A {
-				fn m(&self, b: &crate::B) {
-					b.k();
-				}
-			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java6, expected6);
 
 		// A closure that writes the enclosing instance's field mutates `self`.
@@ -393,18 +395,20 @@ public class ClassTest {
 			class A { int n; void m() { Runnable x = () -> { n = 1; }; } }
 			""";
 		String expected7 = """
-			struct A {
-				n: i32,
+		use java::lang::*;
+
+		struct A {
+			n: i32,
+		}
+
+		impl A {
+			fn m(&mut self) {
+				let x: Runnable = || {
+					self.n = 1;
+				};
 			}
-			
-			impl A {
-				fn m(&mut self) {
-					let x: Runnable = || {
-						self.n = 1;
-					};
-				}
-			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java7, expected7);
 	}
 
@@ -420,19 +424,19 @@ public class ClassTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				// init {  // Rust has no static initializer
-				// 	crate::F = &[1, 2];
-				// 	crate::A::m();
-				// }
-			
-				fn m() {}
-			}
-			
-			static F: &[i32];
-			""";
+		struct A;
+
+		impl A {
+			// init {  // Rust has no static initializer
+			// 	crate::F = &[1, 2];
+			// 	crate::A::m();
+			// }
+
+			fn m() {}
+		}
+
+		static F: &[i32];
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -447,16 +451,16 @@ public class ClassTest {
 			}
 			""";
 		String expected = """
-			struct A {
-				f: &[i32],
-			}
-			
-			impl A {
-				// init {  // Rust has no instance initializer, so its writes belong in the constructor
-				// 	self.f = &[1, 2];
-				// }
-			}
-			""";
+		struct A {
+			f: &[i32],
+		}
+
+		impl A {
+			// init {  // Rust has no instance initializer, so its writes belong in the constructor
+			// 	self.f = &[1, 2];
+			// }
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -472,16 +476,16 @@ public class ClassTest {
 			}
 			""";
 		String expected = """
-			struct A {
-				f: /* Java */ Foo,
+		struct A {
+			f: /* Java */ Foo,
+		}
+
+		impl A {
+			fn m(&self) -> /* Java */ Foo {
+				unimplemented!();
 			}
-			
-			impl A {
-				fn m(&self) -> /* Java */ Foo {
-					unimplemented!();
-				}
-			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -502,20 +506,20 @@ public class ClassTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				const CAP: i32 = 4;
-			
-				fn m() {
-					crate::maxLength = crate::myLength + crate::A::CAP;
-				}
+		struct A;
+
+		impl A {
+			const CAP: i32 = 4;
+
+			fn m() {
+				crate::maxLength = crate::myLength + crate::A::CAP;
 			}
-			
-			static maxLength: i32;
-			
-			static myLength: i32 = 3;
-			""";
+		}
+
+		static maxLength: i32;
+
+		static myLength: i32 = 3;
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -533,24 +537,24 @@ public class ClassTest {
 			}
 			""";
 		String expected = """
-			struct A {
-				n: i32,
+		struct A {
+			n: i32,
+		}
+
+		impl A {
+			const CAP: i32 = 9;
+
+			fn m(&mut self) {
+				self.n = crate::count + crate::A::CAP;
 			}
-			
-			impl A {
-				const CAP: i32 = 9;
-			
-				fn m(&mut self) {
-					self.n = crate::count + crate::A::CAP;
-				}
-			
-				fn r(&self) {
-					if self.n == crate::count {}
-				}
+
+			fn r(&self) {
+				if self.n == crate::count {}
 			}
-			
-			static count: i32 = 1;
-			""";
+		}
+
+		static count: i32 = 1;
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -567,22 +571,22 @@ public class ClassTest {
 			}
 			""";
 		String expected = """
-			struct A {
-				n: i32,
+		struct A {
+			n: i32,
+		}
+
+		impl A {
+			fn reset() {
+				crate::total = 0;
 			}
-			
-			impl A {
-				fn reset() {
-					crate::total = 0;
-				}
-			
-				fn m(&self) {
-					crate::A::reset();
-				}
+
+			fn m(&self) {
+				crate::A::reset();
 			}
-			
-			static total: i32;
-			""";
+		}
+
+		static total: i32;
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -600,22 +604,22 @@ public class ClassTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				const C: i32 = 7;
+		struct A;
+
+		impl A {
+			const C: i32 = 7;
+		}
+
+		static v: i32;
+
+		struct B;
+
+		impl B {
+			fn m() {
+				crate::v = crate::A::C;
 			}
-			
-			static v: i32;
-			
-			struct B;
-			
-			impl B {
-				fn m() {
-					crate::v = crate::A::C;
-				}
-			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 

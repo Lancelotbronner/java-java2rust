@@ -1,3 +1,4 @@
-use java::lang::annotation;
+use crate::com::github::javaparser::quality::*;
+use java::lang::annotation::*;
 
 pub trait NotNull {}

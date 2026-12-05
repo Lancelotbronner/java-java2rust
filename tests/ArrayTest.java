@@ -12,14 +12,14 @@ public class ArrayTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn access(&self, arr: &[i32]) {
-					let x: i32 = arr[0];
-				}
+		struct A;
+
+		impl A {
+			fn access(&self, arr: &[i32]) {
+				let x: i32 = arr[0];
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -34,14 +34,14 @@ public class ArrayTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn init(&self) {
-					let arr: [i32; _] = [1, 2, 3];
-				}
+		struct A;
+
+		impl A {
+			fn init(&self) {
+				let arr: [i32; _] = [1, 2, 3];
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -55,14 +55,14 @@ public class ArrayTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn init(&self) {
-					let a: [[i32; _]; _] = [[1, 2], [3, 4]];
-				}
+		struct A;
+
+		impl A {
+			fn init(&self) {
+				let a: [[i32; _]; _] = [[1, 2], [3, 4]];
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -72,28 +72,28 @@ public class ArrayTest {
 			class A { void m() { int[] b = { 1, 2 }; } }
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m(&self) {
-					let b: [i32; _] = [1, 2];
-				}
+		struct A;
+
+		impl A {
+			fn m(&self) {
+				let b: [i32; _] = [1, 2];
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 
 		String java2 = """
 			class A { void m() { int[][] d = { { 1, 4, 5, 6 }, { 1, 6 } }; } }
 			""";
 		String expected2 = """
-			struct A;
-			
-			impl A {
-				fn m(&self) {
-					let d: [[i32; _]; _] = [[1, 4, 5, 6], [1, 6]];
-				}
+		struct A;
+
+		impl A {
+			fn m(&self) {
+				let d: [[i32; _]; _] = [[1, 4, 5, 6], [1, 6]];
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java2, expected2);
 	}
 
@@ -112,20 +112,20 @@ public class ArrayTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m(&self, p: &[i32], q: &[&[i32]]) {
-					self.m(&[1, 2]);
-					self.q(&[[0; 3]; 2]);
-					self.return2();
-				}
-			
-				fn return2(&self) -> &[i32] {
-					return &[1, 2];
-				}
+		struct A;
+
+		impl A {
+			fn m(&self, p: &[i32], q: &[&[i32]]) {
+				self.m(&[1, 2]);
+				self.q(&[[0; 3]; 2]);
+				self.return2();
 			}
-			""";
+
+			fn return2(&self) -> &[i32] {
+				return &[1, 2];
+			}
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -138,12 +138,12 @@ public class ArrayTest {
 			}
 			""";
 		String expected = """
-			struct A {
-				f: &[i32] = &[1, 2],
-			}
-			
-			static F: &[i32] = &[3];
-			""";
+		struct A {
+			f: &[i32] = &[1, 2],
+		}
+
+		static F: &[i32] = &[3];
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -159,16 +159,18 @@ public class ArrayTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m(&self, p: &[java::lang::String]) {
-					let b: [i32; _] = [1, 2];
-					for x in [1, 2] {}
-					let s: [Option<String>; 1] = [None; 1];
-				}
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn m(&self, p: &[String]) {
+				let b: [i32; _] = [1, 2];
+				for x in [1, 2] {}
+				let s: [Option<String>; 1] = [None; 1];
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -189,21 +191,21 @@ public class ArrayTest {
 			}
 			""";
 		String expected = """
-			struct A {
-				m: &[&[i32]] = &[&[5, 6], &[7, 8]],
+		struct A {
+			m: &[&[i32]] = &[&[5, 6], &[7, 8]],
+		}
+
+		impl A {
+			fn g(&mut self) {
+				self.m = &[&[9, 10]];
+				self.n(&[&[11, 12]]);
 			}
-			
-			impl A {
-				fn g(&mut self) {
-					self.m = &[&[9, 10]];
-					self.n(&[&[11, 12]]);
-				}
-			
-				fn n(&self, q: &[&[i32]]) {}
-			}
-			
-			static M: &[&[i32]] = &[&[1, 2], &[3, 4]];
-			""";
+
+			fn n(&self, q: &[&[i32]]) {}
+		}
+
+		static M: &[&[i32]] = &[&[1, 2], &[3, 4]];
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -213,18 +215,18 @@ public class ArrayTest {
 			class A { int[] f = new int[]{1, 2}; A() { } }
 			""";
 		String expected = """
-			struct A {
-				f: &[i32] = &[1, 2],
-			}
-			
-			impl A {
-				fn new() -> crate::A {
-					A {
-						..
-					}
+		struct A {
+			f: &[i32] = &[1, 2],
+		}
+
+		impl A {
+			fn new() -> crate::A {
+				A {
+					..
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -239,15 +241,15 @@ public class ArrayTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m(&self, p: &[i32]) {
-					let a: [i32; _] = [1, 2];
-					self.m(a);
-				}
+		struct A;
+
+		impl A {
+			fn m(&self, p: &[i32]) {
+				let a: [i32; _] = [1, 2];
+				self.m(a);
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

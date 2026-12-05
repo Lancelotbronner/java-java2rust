@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::event::*;
+use java::lang::*;
 use java::lang::reflect::InvocationHandler;
 use java::lang::reflect::Method;
 use java::lang::reflect::Proxy;
@@ -18,7 +20,7 @@ impl EventUtils {
 	/// @param listener      the listener.
 	/// @param <L>           the event listener type.
 	/// @throws IllegalArgumentException if the object doesn't support the listener type.
-	pub fn add_event_listener<L>(event_source: &java::lang::Object, listener_type: &java::lang::Class, listener: L) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn add_event_listener<L>(event_source: &Object, listener_type: &Class, listener: L) /* thrown(java.lang.IllegalArgumentException) */ {
 		let r0 = 'try0: {
 			MethodUtils::invoke_method(event_source, "add" + listener_type.getSimpleName(), listener);
 			break 'try0 Ok(());
@@ -40,25 +42,25 @@ impl EventUtils {
 	/// @param listenerType the listener interface (ActionListener.class, SelectionListener.class, etc.).
 	/// @param eventTypes   the event types (method names) from the listener interface (if none specified, all will be
 	/// supported).
-	pub fn bind_events_to_method<L>(target: &java::lang::Object, method_name: &java::lang::String, event_source: &java::lang::Object, listener_type: &java::lang::Class, event_types: &[java::lang::String]) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn bind_events_to_method<L>(target: &Object, method_name: &String, event_source: &Object, listener_type: &Class, event_types: &[String]) /* thrown(java.lang.IllegalArgumentException) */ {
 		/* final */ let listener: L = listener_type.cast(&Proxy::newProxyInstance(&target.getClass().getClassLoader(), &[listener_type], EventBindingInvocationHandler::new(target, method_name, event_types)));
-		crate::org::apache::commons::lang3::event::event_utils::EventUtils::add_event_listener(event_source, listener_type, listener)?;
+		EventUtils::add_event_listener(event_source, listener_type, listener)?;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::event::event_utils::EventUtils {
+	pub fn new() -> EventUtils {
 	// empty
 		EventUtils
 	}
 }
 
 struct EventBindingInvocationHandler {
-	target: java::lang::Object,
-	method_name: java::lang::String,
-	event_types: java::util::Set,
+	target: Object,
+	method_name: String,
+	event_types: Set,
 }
 
 impl EventBindingInvocationHandler {
-	fn new(target: &java::lang::Object, method_name: &java::lang::String, event_types: &[java::lang::String]) -> crate::org::apache::commons::lang3::event::event_utils::EventBindingInvocationHandler {
+	fn new(target: &Object, method_name: &String, event_types: &[String]) -> EventBindingInvocationHandler {
 		let mut self_ = EventBindingInvocationHandler {
 			target: null,
 			method_name: null,
@@ -74,7 +76,7 @@ impl EventBindingInvocationHandler {
 	/// Checks whether a method for the passed in parameters can be found.
 	/// @param method the listener method invoked.
 	/// @return a flag whether the parameters could be matched.
-	fn has_matching_parameters_method(&self, method: &java::lang::reflect::Method) -> bool {
+	fn has_matching_parameters_method(&self, method: &Method) -> bool {
 		return MethodUtils::get_accessible_method(&self.target.getClass(), self.method_name, &method.getParameterTypes()) != null;
 	}
 
@@ -86,7 +88,7 @@ impl EventBindingInvocationHandler {
 	/// @throws SecurityException if an underlying accessible object's method denies the request.
 	/// @see SecurityManager#checkPermission
 	/// @throws Throwable if an error occurs
-	pub fn invoke(&self, proxy: &java::lang::Object, method: &java::lang::reflect::Method, parameters: &[java::lang::Object]) -> java::lang::Object {
+	pub fn invoke(&self, proxy: &Object, method: &Method, parameters: &[Object]) -> Object {
 		if self.event_types.isEmpty() || self.event_types.contains(&method.getName()) {
 			if self.has_matching_parameters_method(method) {
 				return MethodUtils::invoke_method(self.target, self.method_name, parameters);
@@ -97,4 +99,4 @@ impl EventBindingInvocationHandler {
 	}
 }
 
-impl java::lang::reflect::InvocationHandler for EventBindingInvocationHandler {}
+impl InvocationHandler for EventBindingInvocationHandler {}

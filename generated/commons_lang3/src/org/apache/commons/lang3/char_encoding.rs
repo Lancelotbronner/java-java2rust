@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::nio::charset::Charset;
 use java::nio::charset::IllegalCharsetNameException;
 use java::nio::charset::StandardCharsets;
@@ -24,7 +26,7 @@ impl CharEncoding {
 	/// @return {@code true} if the charset is available in the current Java virtual machine
 	/// @deprecated Please use {@link Charset#isSupported(String)} instead, although be aware that {@code null}
 	/// values are not accepted by that method and an {@link IllegalCharsetNameException} may be thrown.
-	pub fn is_supported(name: &java::lang::String) -> bool {
+	pub fn is_supported(name: &String) -> bool {
 		if name == null {
 			return false;
 		}
@@ -45,20 +47,20 @@ impl CharEncoding {
 		}
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::char_encoding::CharEncoding {
+	pub fn new() -> CharEncoding {
 	// empty
 		CharEncoding
 	}
 }
 
-pub static ISO_8859_1: java::lang::String = StandardCharsets::ISO_8859_1.name();
+pub static ISO_8859_1: String = StandardCharsets::ISO_8859_1.name();
 
-pub static US_ASCII: java::lang::String = StandardCharsets::US_ASCII.name();
+pub static US_ASCII: String = StandardCharsets::US_ASCII.name();
 
-pub static UTF_16: java::lang::String = StandardCharsets::UTF_16.name();
+pub static UTF_16: String = StandardCharsets::UTF_16.name();
 
-pub static UTF_16BE: java::lang::String = StandardCharsets::UTF_16BE.name();
+pub static UTF_16BE: String = StandardCharsets::UTF_16BE.name();
 
-pub static UTF_16LE: java::lang::String = StandardCharsets::UTF_16LE.name();
+pub static UTF_16LE: String = StandardCharsets::UTF_16LE.name();
 
-pub static UTF_8: java::lang::String = StandardCharsets::UTF_8.name();
+pub static UTF_8: String = StandardCharsets::UTF_8.name();

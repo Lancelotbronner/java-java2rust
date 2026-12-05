@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::builder::*;
+use java::lang::*;
 use java::util::Collections;
 use java::util::Iterator;
 use java::util::List;
@@ -14,17 +16,17 @@ use crate::org::apache::commons::lang3::string_utils::StringUtils;
 /// @param <T> type of the left and right object.
 /// @since 3.3
 pub struct DiffResult<T> {
-	diff_list: java::util::List,
+	diff_list: List,
 	lhs: T,
 	rhs: T,
-	style: crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle,
-	to_string_format: java::lang::String,
+	style: ToStringStyle,
+	to_string_format: String,
 }
 
 impl<T> DiffResult {
-	pub const OBJECTS_SAME_STRING: java::lang::String = crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
+	pub const OBJECTS_SAME_STRING: String = crate::org::apache::commons::lang3::string_utils::StringUtils::EMPTY;
 
-	fn new(lhs: T, rhs: T, diff_list: &java::util::List, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle, to_string_format: &java::lang::String) -> crate::org::apache::commons::lang3::builder::diff_result::DiffResult {
+	fn new(lhs: T, rhs: T, diff_list: &List, style: &ToStringStyle, to_string_format: &String) -> DiffResult {
 		let mut self_ = DiffResult {
 			diff_list: null,
 			lhs: null,
@@ -44,7 +46,7 @@ impl<T> DiffResult {
 	/// Gets an unmodifiable list of {@link Diff}s. The list may be empty if
 	/// there were no differences between the objects.
 	/// @return an unmodifiable list of {@link Diff}s
-	pub fn get_diffs(&self) -> java::util::List {
+	pub fn get_diffs(&self) -> List {
 		return Collections::unmodifiableList(self.diff_list);
 	}
 
@@ -70,13 +72,13 @@ impl<T> DiffResult {
 
 	/// Gets the style used by the {@link #toString()} method.
 	/// @return the style
-	pub fn get_to_string_style(&self) -> crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle {
+	pub fn get_to_string_style(&self) -> ToStringStyle {
 		return self.style;
 	}
 
 	/// Returns an iterator over the {@link Diff} objects contained in this list.
 	/// @return the iterator
-	pub fn iterator(&self) -> java::util::Iterator {
+	pub fn iterator(&self) -> Iterator {
 		return self.diff_list.iterator();
 	}
 
@@ -102,7 +104,7 @@ impl<T> DiffResult {
 	/// use {@link #toString(ToStringStyle)}.
 	/// </p>
 	/// @return a {@link String} description of the differences.
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.to_string(self.style);
 	}
 
@@ -111,7 +113,7 @@ impl<T> DiffResult {
 	/// @param style
 	/// the {@link ToStringStyle} to use when outputting the objects
 	/// @return a {@link String} description of the differences.
-	pub fn to_string(&self, style: &crate::org::apache::commons::lang3::builder::to_string_style::ToStringStyle) -> java::lang::String {
+	pub fn to_string(&self, style: &ToStringStyle) -> String {
 		if self.diff_list.isEmpty() {
 			return crate::org::apache::commons::lang3::builder::diff_result::DiffResult::OBJECTS_SAME_STRING;
 		}
@@ -125,4 +127,4 @@ impl<T> DiffResult {
 	}
 }
 
-impl<T> java::lang::Iterable for DiffResult<T> {}
+impl<T> Iterable for DiffResult<T> {}

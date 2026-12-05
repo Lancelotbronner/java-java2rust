@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::concretesyntaxmodel::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::node_list::NodeList;
 use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
@@ -6,37 +8,37 @@ use java::util::Arrays;
 use java::util::List;
 
 pub struct CsmConditional {
-	condition: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition,
-	properties: java::util::List,
-	then_element: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
-	else_element: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
+	condition: Condition,
+	properties: List,
+	then_element: CsmElement,
+	else_element: CsmElement,
 }
 
 impl CsmConditional {
-	pub fn get_condition(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition {
+	pub fn get_condition(&self) -> Condition {
 		return self.condition;
 	}
 
-	pub fn get_property(&self) -> crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty {
+	pub fn get_property(&self) -> ObservableProperty {
 		if self.properties.size() > 1 {
 			return Err(IllegalStateException::new());
 		}
 		return self.properties.get(0);
 	}
 
-	pub fn get_properties(&self) -> java::util::List {
+	pub fn get_properties(&self) -> List {
 		return self.properties;
 	}
 
-	pub fn get_then_element(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	pub fn get_then_element(&self) -> CsmElement {
 		return self.then_element;
 	}
 
-	pub fn get_else_element(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	pub fn get_else_element(&self) -> CsmElement {
 		return self.else_element;
 	}
 
-	pub fn new(property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, condition: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition, then_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, else_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
+	pub fn new(property: &ObservableProperty, condition: &Condition, then_element: &CsmElement, else_element: &CsmElement) -> CsmConditional {
 		let mut self_ = CsmConditional {
 			condition: null,
 			properties: null,
@@ -51,7 +53,7 @@ impl CsmConditional {
 		self_
 	}
 
-	pub fn new(properties: &java::util::List, condition: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition, then_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, else_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
+	pub fn new(properties: &List, condition: &Condition, then_element: &CsmElement, else_element: &CsmElement) /* thrown(java.lang.IllegalArgumentException) */ -> CsmConditional {
 		let mut self_ = CsmConditional {
 			condition: null,
 			properties: null,
@@ -69,11 +71,11 @@ impl CsmConditional {
 		self_
 	}
 
-	pub fn new(property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, condition: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::Condition, then_element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_conditional::CsmConditional {
+	pub fn new(property: &ObservableProperty, condition: &Condition, then_element: &CsmElement) -> CsmConditional {
 		CsmConditional::new(property, condition, then_element, CsmNone::new())
 	}
 
-	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) {
+	pub fn pretty_print(&self, node: &Node, printer: &SourcePrinter) {
 		let mut test: bool = false;
 		for prop in self.properties {
 			test = test || self.condition.evaluate(node, prop);
@@ -86,7 +88,7 @@ impl CsmConditional {
 	}
 }
 
-impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmConditional {}
+impl CsmElement for CsmConditional {}
 
 pub enum Condition {
 	IsEmpty,

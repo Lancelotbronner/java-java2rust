@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
@@ -8,7 +10,7 @@ use javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_ty
 use javaparser_core::com::github::javaparser::resolution::context::Context;
 use javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations;
+use javaparser_core::com::github::javaparser::resolution::declarations::*;
 use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
 use javaparser_core::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
@@ -20,42 +22,42 @@ use crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::obj
 use crate::com::github::javaparser::symbolsolver::logic::abstract_class_declaration::AbstractClassDeclaration;
 // use com::google::common::collect::ImmutableList;  // no such package in this run
 // use com::google::common::collect::Lists;  // no such package in this run
-use java::util;
+use java::util::*;
 use java::util::stream::Collectors;
 
 /// An anonymous class declaration representation.
-pub trait JavaParserAnonymousClassDeclaration: crate::com::github::javaparser::symbolsolver::logic::abstract_class_declaration::AbstractClassDeclaration {
-	fn get_super_type_declaration(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration;
-	fn find_members_of_kind<T>(&self, member_class: &java::lang::Class) -> java::util::List;
-	fn get_context(&self) -> javaparser_core::com::github::javaparser::resolution::context::Context;
-	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
-	fn solve_method_as_usage(&self, name: &java::lang::String, argument_types: &java::util::List, invocation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameters: &java::util::List) -> java::util::Optional;
-	fn get_super_class(&self) -> java::util::Optional;
-	fn get_interfaces(&self) -> java::util::List;
-	fn get_constructors(&self) -> java::util::List;
-	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
-	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List;
-	fn get_all_fields(&self) -> java::util::List;
-	fn get_declared_methods(&self) -> java::util::Set;
-	fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool;
-	fn is_assignable_by(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool;
-	fn has_directly_annotation(&self, qualified_name: &java::lang::String) -> bool;
-	fn get_package_name(&self) -> java::lang::String;
-	fn get_class_name(&self) -> java::lang::String;
-	fn get_qualified_name(&self) -> java::lang::String;
-	fn internal_types(&self) -> java::util::Set;
-	fn get_name(&self) -> java::lang::String;
-	fn get_type_parameters(&self) -> java::util::List;
-	fn container_type(&self) -> java::util::Optional;
-	fn to_ast(&self) -> java::util::Optional;
+pub trait JavaParserAnonymousClassDeclaration: AbstractClassDeclaration {
+	fn get_super_type_declaration(&self) -> ResolvedTypeDeclaration;
+	fn find_members_of_kind<T>(&self, member_class: &Class) -> List;
+	fn get_context(&self) -> Context;
+	fn solve_method(&self, name: &String, arguments_types: &List, static_only: bool) -> SymbolReference;
+	fn solve_method_as_usage(&self, name: &String, argument_types: &List, invocation_context: &Context, type_parameters: &List) -> Optional;
+	fn get_super_class(&self) -> Optional;
+	fn get_interfaces(&self) -> List;
+	fn get_constructors(&self) -> List;
+	fn access_specifier(&self) -> AccessSpecifier;
+	fn get_ancestors(&self, accept_incomplete_list: bool) -> List;
+	fn get_all_fields(&self) -> List;
+	fn get_declared_methods(&self) -> Set;
+	fn is_assignable_by(&self, r#type: &ResolvedType) -> bool;
+	fn is_assignable_by(&self, other: &ResolvedReferenceTypeDeclaration) -> bool;
+	fn has_directly_annotation(&self, qualified_name: &String) -> bool;
+	fn get_package_name(&self) -> String;
+	fn get_class_name(&self) -> String;
+	fn get_qualified_name(&self) -> String;
+	fn internal_types(&self) -> Set;
+	fn get_name(&self) -> String;
+	fn get_type_parameters(&self) -> List;
+	fn container_type(&self) -> Optional;
+	fn to_ast(&self) -> Optional;
 }
 
 pub struct JavaParserAnonymousClassDeclaration {
-	base: crate::com::github::javaparser::symbolsolver::logic::abstract_class_declaration::AbstractClassDeclaration,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	wrapped_node: javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr,
-	super_type_declaration: javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration,
-	name: java::lang::String = "Anonymous-" + UUID::randomUUID(),
+	base: AbstractClassDeclaration,
+	type_solver: TypeSolver,
+	wrapped_node: ObjectCreationExpr,
+	super_type_declaration: ResolvedTypeDeclaration,
+	name: String = "Anonymous-" + UUID::randomUUID(),
 }
 
 impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration for JavaParserAnonymousClassDeclaration {
@@ -65,7 +67,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	     * This is a different implementation from the previous one which returned all methods which have a distinct
 	     * signature (based on method name and qualified parameter types)
 	     */
-	fn get_all_methods(&self) -> java::util::Set {
+	fn get_all_methods(&self) -> Set {
 		let methods: Set = HashSet::new();
 		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
@@ -98,12 +100,12 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	fn is_functional_interface(&self) -> bool { FunctionalInterfaceLogic::get_functional_method(self).isPresent() }
 }
 
-impl crate::com::github::javaparser::symbolsolver::logic::abstract_class_declaration::AbstractClassDeclaration for JavaParserAnonymousClassDeclaration {
+impl AbstractClassDeclaration for JavaParserAnonymousClassDeclaration {
 	/// ///
 	/// /// Public
 	/// ///
 	fn has_name(&self) -> bool { self.get_qualified_name() != null }
-	fn get_all_super_classes(&self) -> java::util::List {
+	fn get_all_super_classes(&self) -> List {
 		let superclasses: List = ArrayList::new();
 		self.get_super_class().ifPresent(|super_class| {
 			superclasses.add(super_class);
@@ -114,7 +116,7 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_class_declara
 		}
 		return superclasses;
 	}
-	fn get_all_interfaces(&self) -> java::util::List {
+	fn get_all_interfaces(&self) -> List {
 		let interfaces: List = ArrayList::new();
 		for interface_declaration in self.get_interfaces() {
 			interfaces.add(interface_declaration);
@@ -125,37 +127,37 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_class_declara
 		});
 		return interfaces;
 	}
-	fn as_class(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration { self }
-	fn object(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType { ReferenceTypeImpl::new(&self.type_solver.get_solved_java_lang_object()?) }
+	fn as_class(&self) -> ResolvedClassDeclaration { self }
+	fn object(&self) -> ResolvedReferenceType { ReferenceTypeImpl::new(&self.type_solver.get_solved_java_lang_object()?) }
 }
 
-impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_anonymous_class_declaration::JavaParserAnonymousClassDeclaration for JavaParserAnonymousClassDeclaration {
-	fn get_super_type_declaration(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration { self.super_type_declaration }
-	fn find_members_of_kind<T>(&self, member_class: &java::lang::Class) -> java::util::List {
+impl JavaParserAnonymousClassDeclaration for JavaParserAnonymousClassDeclaration {
+	fn get_super_type_declaration(&self) -> ResolvedTypeDeclaration { self.super_type_declaration }
+	fn find_members_of_kind<T>(&self, member_class: &Class) -> List {
 		if self.wrapped_node.get_anonymous_class_body().isPresent() {
 			return self.wrapped_node.get_anonymous_class_body().get().stream().filter(|node| member_class.isAssignableFrom(&node.getClass())).map(memberClass::cast).collect(&Collectors::toList());
 		}
 		return Collections::emptyList();
 	}
-	fn get_context(&self) -> javaparser_core::com::github::javaparser::resolution::context::Context { JavaParserFactory::get_context(self.wrapped_node, self.type_solver)? }
-	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { self.get_context()?.solve_method(name, arguments_types, static_only) }
-	fn solve_method_as_usage(&self, name: &java::lang::String, argument_types: &java::util::List, invocation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameters: &java::util::List) -> java::util::Optional { self.get_context()?.solve_method_as_usage(name, argument_types) }
-	fn get_super_class(&self) -> java::util::Optional {
+	fn get_context(&self) -> Context { JavaParserFactory::get_context(self.wrapped_node, self.type_solver)? }
+	fn solve_method(&self, name: &String, arguments_types: &List, static_only: bool) -> SymbolReference { self.get_context()?.solve_method(name, arguments_types, static_only) }
+	fn solve_method_as_usage(&self, name: &String, argument_types: &List, invocation_context: &Context, type_parameters: &List) -> Optional { self.get_context()?.solve_method_as_usage(name, argument_types) }
+	fn get_super_class(&self) -> Optional {
 		let super_r_r_t_d: ResolvedReferenceTypeDeclaration = self.super_type_declaration.as_reference_type()?;
 		if super_r_r_t_d == null {
 			return Optional::empty();
 		}
 		return Optional::of(ReferenceTypeImpl::new(super_r_r_t_d));
 	}
-	fn get_interfaces(&self) -> java::util::List { self.super_type_declaration.as_reference_type()?.get_ancestors().stream().filter(|r#type| r#type.get_type_declaration().isPresent()).filter(|r#type| r#type.get_type_declaration().get().is_interface()).collect(&Collectors::toList()) }
-	fn get_constructors(&self) -> java::util::List {
+	fn get_interfaces(&self) -> List { self.super_type_declaration.as_reference_type()?.get_ancestors().stream().filter(|r#type| r#type.get_type_declaration().isPresent()).filter(|r#type| r#type.get_type_declaration().get().is_interface()).collect(&Collectors::toList()) }
+	fn get_constructors(&self) -> List {
 		if self.super_type_declaration.is_interface() {
 			return Collections::singletonList(DefaultConstructorDeclaration::new(self));
 		}
 		return self.super_type_declaration.as_reference_type()?.get_constructors();
 	}
-	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier { javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Private }
-	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List {
+	fn access_specifier(&self) -> AccessSpecifier { javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Private }
+	fn get_ancestors(&self, accept_incomplete_list: bool) -> List {
 		let builder: ImmutableList.Builder<ResolvedReferenceType> = ImmutableList.builder();
 		// Only add the super type if it is present (e.g. java.lang.Object has no super class)
 		self.get_super_class()?.ifPresent(builder::add);
@@ -163,7 +165,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		builder.add_all(&self.super_type_declaration.as_reference_type()?.get_ancestors(accept_incomplete_list));
 		return builder.build();
 	}
-	fn get_all_fields(&self) -> java::util::List {
+	fn get_all_fields(&self) -> List {
 		let my_fields: List = self.find_members_of_kind(java::lang::class_of::<FieldDeclaration>()).stream().flatMap(|field| field.get_variables().stream().map(|variable| JavaParserFieldDeclaration::new(variable, self.type_solver))).collect(&Collectors::toList());
 		// TODO: Figure out if it is appropriate to remove the orElseThrow() -- if so, how...
 		let super_class_fields: List = self.get_super_class()?.orElseThrow(|| RuntimeException::new("super class unexpectedly empty")).get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")).get_all_fields();
@@ -171,32 +173,32 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		let interface_fields: List = self.get_interfaces()?.stream().flatMap(|interface_reference_type| interface_reference_type.get_type_declaration().orElseThrow(|| RuntimeException::new("TypeDeclaration unexpectedly empty.")).get_all_fields().stream()).collect(&Collectors::toList());
 		return ImmutableList<ResolvedFieldDeclaration>.builder().add_all(my_fields).add_all(super_class_fields).add_all(interface_fields).build();
 	}
-	fn get_declared_methods(&self) -> java::util::Set { self.find_members_of_kind(java::lang::class_of::<MethodDeclaration>()).stream().map(|method| JavaParserMethodDeclaration::new(method, self.type_solver)).collect(&Collectors::toSet()) }
-	fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool { false }
-	fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool { false }
-	fn has_directly_annotation(&self, qualified_name: &java::lang::String) -> bool { false }
-	fn get_package_name(&self) -> java::lang::String { AstResolutionUtils::get_package_name(self.wrapped_node) }
-	fn get_class_name(&self) -> java::lang::String { AstResolutionUtils::get_class_name("", self.wrapped_node) }
-	fn get_qualified_name(&self) -> java::lang::String {
+	fn get_declared_methods(&self) -> Set { self.find_members_of_kind(java::lang::class_of::<MethodDeclaration>()).stream().map(|method| JavaParserMethodDeclaration::new(method, self.type_solver)).collect(&Collectors::toSet()) }
+	fn is_assignable_by(&self, r#type: &ResolvedType) -> bool { false }
+	fn is_assignable_by(&self, r#type: &ResolvedType) -> bool { false }
+	fn has_directly_annotation(&self, qualified_name: &String) -> bool { false }
+	fn get_package_name(&self) -> String { AstResolutionUtils::get_package_name(self.wrapped_node) }
+	fn get_class_name(&self) -> String { AstResolutionUtils::get_class_name("", self.wrapped_node) }
+	fn get_qualified_name(&self) -> String {
 		let container_name: String = AstResolutionUtils::container_name(&self.wrapped_node.get_parent_node().orElse(null));
 		if container_name.isEmpty() {
 			return self.get_name();
 		}
 		return container_name + "." + self.get_name();
 	}
-	fn internal_types(&self) -> java::util::Set { self.find_members_of_kind(java::lang::class_of::<TypeDeclaration>()).stream().map(|type_member| JavaParserFacade::get(self.type_solver).get_type_declaration(type_member)).collect(&Collectors::toSet()) }
-	fn get_name(&self) -> java::lang::String { self.name }
-	fn get_type_parameters(&self) -> java::util::List { Lists.new_array_list() }
-	fn container_type(&self) -> java::util::Optional {
+	fn internal_types(&self) -> Set { self.find_members_of_kind(java::lang::class_of::<TypeDeclaration>()).stream().map(|type_member| JavaParserFacade::get(self.type_solver).get_type_declaration(type_member)).collect(&Collectors::toSet()) }
+	fn get_name(&self) -> String { self.name }
+	fn get_type_parameters(&self) -> List { Lists.new_array_list() }
+	fn container_type(&self) -> Optional {
 		return Err(UnsupportedOperationException::new("containerType is not supported for " + self.getClass().getCanonicalName()));
 	}
-	fn to_ast(&self) -> java::util::Optional { Optional::of(self.wrapped_node) }
+	fn to_ast(&self) -> Optional { Optional::of(self.wrapped_node) }
 }
 
 impl JavaParserAnonymousClassDeclaration {
-	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::object_creation_expr::ObjectCreationExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_anonymous_class_declaration::JavaParserAnonymousClassDeclaration {
+	pub fn new(wrapped_node: &ObjectCreationExpr, type_solver: &TypeSolver) -> JavaParserAnonymousClassDeclaration {
 		let mut self_ = JavaParserAnonymousClassDeclaration {
-			base: crate::com::github::javaparser::symbolsolver::logic::abstract_class_declaration::AbstractClassDeclaration::new(),
+			base: AbstractClassDeclaration::new(),
 			type_solver: null,
 			wrapped_node: null,
 			super_type_declaration: null,
@@ -216,20 +218,20 @@ impl JavaParserAnonymousClassDeclaration {
 	}
 }
 
-impl crate::com::github::javaparser::symbolsolver::core::resolution::method_usage_resolution_capability::MethodUsageResolutionCapability for JavaParserAnonymousClassDeclaration {}
+impl MethodUsageResolutionCapability for JavaParserAnonymousClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration for JavaParserAnonymousClassDeclaration {}
+impl ResolvedReferenceTypeDeclaration for JavaParserAnonymousClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for JavaParserAnonymousClassDeclaration {}
+impl ResolvedTypeDeclaration for JavaParserAnonymousClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavaParserAnonymousClassDeclaration {}
+impl ResolvedDeclaration for JavaParserAnonymousClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavaParserAnonymousClassDeclaration {}
+impl AssociableToAST for JavaParserAnonymousClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for JavaParserAnonymousClassDeclaration {}
+impl ResolvedTypeParametrizable for JavaParserAnonymousClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_class_declaration::ResolvedClassDeclaration for JavaParserAnonymousClassDeclaration {}
+impl ResolvedClassDeclaration for JavaParserAnonymousClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for JavaParserAnonymousClassDeclaration {}
+impl HasAccessSpecifier for JavaParserAnonymousClassDeclaration {}
 
-impl crate::com::github::javaparser::resolution::logic::method_resolution_capability::MethodResolutionCapability for JavaParserAnonymousClassDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::logic::method_resolution_capability::MethodResolutionCapability for JavaParserAnonymousClassDeclaration {}

@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::printer::configuration::*;
 use java::util::Optional;
 use java::util::Set;
 
@@ -7,25 +8,25 @@ pub trait PrinterConfiguration {
 	/*
 	     * add or update an option
 	     */
-	fn add_option(&self, option: &crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration;
+	fn add_option(&self, option: &ConfigurationOption) -> PrinterConfiguration;
 
 	/*
 	     * Remove an option
 	     */
-	fn remove_option(&self, option: &crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration;
+	fn remove_option(&self, option: &ConfigurationOption) -> PrinterConfiguration;
 
 	/*
 	     * True if an option is activated
 	     */
-	fn is_activated(&self, option: &crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> bool;
+	fn is_activated(&self, option: &ConfigurationOption) -> bool;
 
 	/*
 	     * returns the specified option
 	     */
-	fn get(&self, option: &crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption) -> java::util::Optional;
+	fn get(&self, option: &ConfigurationOption) -> Optional;
 
 	/*
 	     * returns all activated options
 	     */
-	fn get(&self) -> java::util::Set;
+	fn get(&self) -> Set;
 }

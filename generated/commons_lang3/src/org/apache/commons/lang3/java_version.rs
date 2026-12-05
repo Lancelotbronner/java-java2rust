@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use crate::org::apache::commons::lang3::math::number_utils::NumberUtils;
 
 /// Enumerates all known versions of the Java specification. This is intended to mirror available values from the <em>java.specification.version</em> System
@@ -66,11 +68,11 @@ impl JavaVersion {
 			JavaVersion::Java24 => 24,
 			JavaVersion::Java25 => 25,
 			JavaVersion::Java26 => 26,
-			JavaVersion::JavaRecent => crate::org::apache::commons::lang3::java_version::JavaVersion::max_version(),
+			JavaVersion::JavaRecent => JavaVersion::max_version(),
 		}
 	}
 
-	pub fn name(self) -> java::lang::String {
+	pub fn name(self) -> String {
 		match self {
 			JavaVersion::Java09 => "0.9",
 			JavaVersion::Java11 => "1.1",
@@ -100,7 +102,7 @@ impl JavaVersion {
 			JavaVersion::Java24 => "24",
 			JavaVersion::Java25 => "25",
 			JavaVersion::Java26 => "26",
-			JavaVersion::JavaRecent => Float::toString(&crate::org::apache::commons::lang3::java_version::JavaVersion::max_version()),
+			JavaVersion::JavaRecent => Float::toString(&JavaVersion::max_version()),
 		}
 	}
 }

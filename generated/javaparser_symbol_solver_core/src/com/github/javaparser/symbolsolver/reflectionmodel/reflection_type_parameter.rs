@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::reflectionmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
@@ -16,13 +18,13 @@ use java::util::stream::Collectors;
 
 /// @author Federico Tomassetti
 pub struct ReflectionTypeParameter {
-	type_variable: java::lang::reflect::TypeVariable,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	container: javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable,
+	type_variable: TypeVariable,
+	type_solver: TypeSolver,
+	container: ResolvedTypeParametrizable,
 }
 
 impl ReflectionTypeParameter {
-	pub fn new(type_variable: &java::lang::reflect::TypeVariable, declared_on_class: bool, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_type_parameter::ReflectionTypeParameter {
+	pub fn new(type_variable: &TypeVariable, declared_on_class: bool, type_solver: &TypeSolver) /* thrown(java.lang.IllegalArgumentException) */ -> ReflectionTypeParameter {
 		let mut self_ = ReflectionTypeParameter {
 			type_variable: null,
 			type_solver: null,
@@ -42,7 +44,7 @@ impl ReflectionTypeParameter {
 		self_
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -66,52 +68,52 @@ impl ReflectionTypeParameter {
 		return result;
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.type_variable.getName();
 	}
 
-	pub fn get_container_qualified_name(&self) -> java::lang::String {
+	pub fn get_container_qualified_name(&self) -> String {
 		if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(self.container) {
 			return (self.container as ResolvedReferenceTypeDeclaration).get_qualified_name();
 		}
 		return (self.container as ResolvedMethodLikeDeclaration).get_qualified_signature();
 	}
 
-	pub fn get_container_id(&self) -> java::lang::String {
+	pub fn get_container_id(&self) -> String {
 		if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(self.container) {
 			return (self.container as ResolvedReferenceTypeDeclaration).get_id();
 		}
 		return (self.container as ResolvedMethodLikeDeclaration).get_qualified_signature();
 	}
 
-	pub fn get_container(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable {
+	pub fn get_container(&self) -> ResolvedTypeParametrizable {
 		return self.container;
 	}
 
-	pub fn get_bounds(&self) -> java::util::List {
+	pub fn get_bounds(&self) -> List {
 		return Arrays::stream(&self.type_variable.getBounds()).map(|ref_b| Bound::extends_bound(&ReflectionFactory::type_usage_for(ref_b, self.type_solver)?)).collect(&Collectors::toList());
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.getClass().getSimpleName() + "{" + "typeVariable=" + self.type_variable + '}';
 	}
 
-	pub fn container_type(&self) -> java::util::Optional {
+	pub fn container_type(&self) -> Optional {
 		if java::lang::instance_of::<ResolvedReferenceTypeDeclaration>(self.container) {
 			return Optional::of(self.container as ResolvedReferenceTypeDeclaration);
 		}
 		return Optional::empty();
 	}
 
-	pub fn object(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+	pub fn object(&self) -> ResolvedReferenceType {
 		return ReferenceTypeImpl::new(&self.type_solver.get_solved_java_lang_object()?);
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration for ReflectionTypeParameter {}
+impl ResolvedTypeParameterDeclaration for ReflectionTypeParameter {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for ReflectionTypeParameter {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for ReflectionTypeParameter {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionTypeParameter {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionTypeParameter {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionTypeParameter {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionTypeParameter {}

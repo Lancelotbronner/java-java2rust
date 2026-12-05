@@ -1,14 +1,17 @@
+use crate::com::github::javaparser::printer::configuration::*;
+use java::lang::*;
+
 /// This class defines the characteristics of an indentation: the type (space, tabs..) and the size (How many characters must be used to indent the code).
 pub struct Indentation {
-	r#type: crate::com::github::javaparser::printer::configuration::indentation::IndentType,
+	r#type: IndentType,
 	size: i32,
-	formatted_indentation: java::lang::String = "",
+	formatted_indentation: String = "",
 }
 
 impl Indentation {
 	const DEFAULT_SIZE: i32 = 4;
 
-	pub fn new(r#type: &crate::com::github::javaparser::printer::configuration::indentation::IndentType, size: i32) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
+	pub fn new(r#type: &IndentType, size: i32) -> Indentation {
 		let mut self_ = Indentation {
 			r#type: null,
 			size: 0,
@@ -21,14 +24,14 @@ impl Indentation {
 		self_
 	}
 
-	pub fn new(r#type: &crate::com::github::javaparser::printer::configuration::indentation::IndentType) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
+	pub fn new(r#type: &IndentType) -> Indentation {
 		Indentation::new(r#type, crate::com::github::javaparser::printer::configuration::indentation::Indentation::DEFAULT_SIZE)
 	}
 
 	/*
 	     * set the size of the indentation (how many spaces or tabs?)
 	     */
-	pub fn set_size(&mut self, size: i32) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
+	pub fn set_size(&mut self, size: i32) -> Indentation {
 		self.size = size;
 		self.format();
 		return self;
@@ -41,20 +44,20 @@ impl Indentation {
 	/*
 	     * set the type of the indentation (spaces, tabs...)
 	     */
-	pub fn set_type(&mut self, r#type: &crate::com::github::javaparser::printer::configuration::indentation::IndentType) -> crate::com::github::javaparser::printer::configuration::indentation::Indentation {
+	pub fn set_type(&mut self, r#type: &IndentType) -> Indentation {
 		self.type = r#type;
 		self.format();
 		return self;
 	}
 
-	pub fn get_type(&self) -> crate::com::github::javaparser::printer::configuration::indentation::IndentType {
+	pub fn get_type(&self) -> IndentType {
 		return self.r#type;
 	}
 
 	/*
 	     * returns the formatted string that represents the identification
 	     */
-	pub fn get_indent(&self) -> java::lang::String {
+	pub fn get_indent(&self) -> String {
 		return self.formatted_indentation;
 	}
 
@@ -68,7 +71,7 @@ impl Indentation {
 		self.formatted_indentation = indent_string.toString();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.r#type.name() + " size=" + self.size;
 	}
 }
@@ -80,7 +83,7 @@ pub enum IndentType {
 }
 
 impl IndentType {
-	pub fn car(self) -> java::lang::Character {
+	pub fn car(self) -> Character {
 		match self {
 			IndentType::Spaces => ' ',
 			IndentType::Tabs => '\t',
@@ -96,7 +99,7 @@ impl IndentType {
 		}
 	}
 
-	pub fn get_car(&self) -> java::lang::Character {
+	pub fn get_car(&self) -> Character {
 		return self.car;
 	}
 

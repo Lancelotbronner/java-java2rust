@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::builder::*;
+
 /// {@link Diffable} classes can be compared with other objects
 /// for differences. The {@link DiffResult} object retrieved can be queried
 /// for a list of differences or printed using the {@link DiffResult#toString()}.
@@ -22,5 +24,5 @@ pub trait Diffable<T> {
 	/// @param obj the object to diff against, can be {@code null}
 	/// @return a list of differences
 	/// @throws NullPointerException if the specified object is {@code null}
-	fn diff(&self, obj: T) -> crate::org::apache::commons::lang3::builder::diff_result::DiffResult;
+	fn diff(&self, obj: T) -> DiffResult;
 }

@@ -1,31 +1,33 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::compilation_unit::CompilationUnit;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::node_list::NodeList;
-use javaparser_core::com::github::javaparser::ast::body;
+use javaparser_core::com::github::javaparser::ast::body::*;
 use javaparser_core::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations;
 use javaparser_core::com::github::javaparser::ast::node_types::node_with_members::NodeWithMembers;
 use javaparser_core::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName;
 use javaparser_core::com::github::javaparser::ast::node_types::node_with_type_parameters::NodeWithTypeParameters;
 use javaparser_core::com::github::javaparser::ast::r#type::type_parameter::TypeParameter;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations;
+use javaparser_core::com::github::javaparser::resolution::declarations::*;
 use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
 use javaparser_core::com::github::javaparser::resolution::model::typesystem::reference_type_impl::ReferenceTypeImpl;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade;
 use crate::com::github::javaparser::symbolsolver::resolution::symbol_solver::SymbolSolver;
-use java::util;
+use java::util::*;
 use java::util::stream::Collectors;
 
 /// @author Federico Tomassetti
-pub struct JavaParserTypeAdapter<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName+javaparser_core::com::github::javaparser::ast::node_types::node_with_members::NodeWithMembers+javaparser_core::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations> {
+pub struct JavaParserTypeAdapter<T: NodeWithSimpleName+NodeWithMembers+NodeWithAnnotations> {
 	wrapped_node: T,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	type_solver: TypeSolver,
 }
 
-impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_simple_name::NodeWithSimpleName+javaparser_core::com::github::javaparser::ast::node_types::node_with_members::NodeWithMembers+javaparser_core::com::github::javaparser::ast::node_types::node_with_annotations::NodeWithAnnotations> JavaParserTypeAdapter {
-	pub fn new(wrapped_node: T, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_type_adapter::JavaParserTypeAdapter {
+impl<T: NodeWithSimpleName+NodeWithMembers+NodeWithAnnotations> JavaParserTypeAdapter {
+	pub fn new(wrapped_node: T, type_solver: &TypeSolver) -> JavaParserTypeAdapter {
 		let mut self_ = JavaParserTypeAdapter {
 			wrapped_node: null,
 			type_solver: null,
@@ -36,15 +38,15 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 		self_
 	}
 
-	pub fn get_package_name(&self) -> java::lang::String {
+	pub fn get_package_name(&self) -> String {
 		return AstResolutionUtils::get_package_name(self.wrapped_node);
 	}
 
-	pub fn get_class_name(&self) -> java::lang::String {
+	pub fn get_class_name(&self) -> String {
 		return AstResolutionUtils::get_class_name("", self.wrapped_node);
 	}
 
-	pub fn get_qualified_name(&self) -> java::lang::String {
+	pub fn get_qualified_name(&self) -> String {
 		let container_name: String = AstResolutionUtils::container_name(&self.wrapped_node.get_parent_node().orElse(null));
 		if container_name.isEmpty() {
 			return self.wrapped_node.get_name().get_id();
@@ -52,7 +54,7 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 		return container_name + "." + self.wrapped_node.get_name().get_id();
 	}
 
-	pub fn is_assignable_by(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool {
+	pub fn is_assignable_by(&self, other: &ResolvedReferenceTypeDeclaration) -> bool {
 		let ancestors_of_other: List = other.get_all_ancestors();
 		ancestors_of_other.add(ReferenceTypeImpl::new(other));
 		for ancestor_of_other in ancestors_of_other {
@@ -63,7 +65,7 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 		return false;
 	}
 
-	pub fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, r#type: &ResolvedType) -> bool {
 		if r#type.is_null() {
 			return true;
 		}
@@ -77,7 +79,7 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 	/// Resolution should move out of declarations, so that they are pure declarations and the resolution should
 	/// work for JavaParser, Reflection and Javassist classes in the same way and not be specific to the three
 	/// implementations.
-	pub fn solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve_type(&self, name: &String) -> SymbolReference {
 		if java::lang::instance_of::<NodeWithTypeParameters<?>>(self.wrapped_node) {
 			let type_parameters: NodeList<TypeParameter> = (self.wrapped_node as NodeWithTypeParameters<?>).get_type_parameters();
 			for type_parameter in type_parameters {
@@ -129,11 +131,11 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 		return SymbolReference::unsolved();
 	}
 
-	pub fn container_type(&self) -> java::util::Optional {
+	pub fn container_type(&self) -> Optional {
 		return self.wrapped_node.get_parent_node().filter(|parent_node| !(java::lang::instance_of::<CompilationUnit>(parent_node))).map(|node| node.get_symbol_resolver()?.to_type_declaration(node));
 	}
 
-	pub fn get_fields_for_declared_variables(&self) -> java::util::List {
+	pub fn get_fields_for_declared_variables(&self) -> List {
 		let fields: List = ArrayList::new();
 		if self.wrapped_node.get_members() != null {
 			for member in self.wrappedNode.get_members() {
@@ -151,14 +153,14 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 	/*
 	     * Returns a set of the declared annotation on this type
 	     */
-	pub fn get_declared_annotations(&self) -> java::util::Set {
+	pub fn get_declared_annotations(&self) -> Set {
 		return self.wrapped_node.get_annotations().stream().map(|annotation| annotation.resolve()).collect(&Collectors::toSet());
 	}
 
 	/*
 	     * Returns a set of the declared methods on this type
 	     */
-	pub fn get_declared_methods(&self) -> java::util::Set {
+	pub fn get_declared_methods(&self) -> Set {
 		let methods: Set = HashSet::new();
 		for member in self.wrapped_node.get_members() {
 			if java::lang::instance_of::<MethodDeclaration>(member) {
@@ -168,7 +170,7 @@ impl<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_sim
 		return methods;
 	}
 
-	pub fn internal_types(&self) -> java::util::Set {
+	pub fn internal_types(&self) -> Set {
 		// Use a special Set implementation that avoids calculating the hashCode of the node,
 		// since this can be very time-consuming for big node trees, and we are sure there are
 		// no duplicates in the members list.

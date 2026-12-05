@@ -1,11 +1,13 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
+
 /// This validator validates according to Java 21 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/21/">https://openjdk.java.net/projects/jdk/21/</a>
 pub struct Java21Validator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java20_validator::Java20Validator,
+	base: Java20Validator,
 }
 
 impl Java21Validator {
-	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java21_validator::Java21Validator {
+	pub fn new() /* thrown(java.lang.AssertionError) */ -> Java21Validator {
 		let mut self_ = Java21Validator {
 			base: Java20Validator::new(),
 		};

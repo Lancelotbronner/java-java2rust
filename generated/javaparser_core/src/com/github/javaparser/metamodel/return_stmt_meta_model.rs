@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt;
 use java::util::Optional;
@@ -9,12 +10,12 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ReturnStmtMetaModel {
-	base: crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel,
-	expression_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: StatementMetaModel,
+	expression_property_meta_model: PropertyMetaModel,
 }
 
 impl ReturnStmtMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::return_stmt_meta_model::ReturnStmtMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ReturnStmtMetaModel {
 		ReturnStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ReturnStmt>(), "ReturnStmt", "com.github.javaparser.ast.stmt", false, false),
 			expression_property_meta_model: null,

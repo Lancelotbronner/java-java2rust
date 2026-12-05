@@ -1,6 +1,8 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::node_list::NodeList;
-use javaparser_core::com::github::javaparser::ast::stmt;
+use javaparser_core::com::github::javaparser::ast::stmt::*;
 use javaparser_core::com::github::javaparser::ast::visitor::generic_visitor_with_defaults::GenericVisitorWithDefaults;
 use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
@@ -33,237 +35,237 @@ use java::util::Optional;
 /// if (!(x instanceof Foo f)) { }
 /// }
 /// f is not introduced by the if statement since the empty then-block can complete normally.
-pub trait NormalCompletionVisitor: crate::com::github::javaparser::ast::visitor::generic_visitor_with_defaults::GenericVisitorWithDefaults {
+pub trait NormalCompletionVisitor: GenericVisitorWithDefaults {
 	/// A switch statement whose switch block consists of switch rules can complete normally iff at least one of the
 	/// following is true:
 	/// - One of the switch rules introduces a switch rule expression (which is necessarily a statement
 	/// expression).
 	/// - One of the switch rules introduces a switch rule block that can complete normally.
-	fn switch_rule_completes_normally(&self, switch_entry: &javaparser_core::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry, unused: &java::lang::Void) -> bool;
+	fn switch_rule_completes_normally(&self, switch_entry: &SwitchEntry, unused: &Void) -> bool;
 }
 
 pub struct NormalCompletionVisitor {
-	base: crate::com::github::javaparser::ast::visitor::generic_visitor_with_defaults::GenericVisitorWithDefaults,
+	base: GenericVisitorWithDefaults,
 }
 
-impl crate::com::github::javaparser::ast::visitor::generic_visitor_with_defaults::GenericVisitorWithDefaults for NormalCompletionVisitor {
-	fn default_action(&self, n: &javaparser_core::com::github::javaparser::ast::node::Node, unused: &java::lang::Void) -> java::lang::Boolean { true }
-	fn default_action(&self, n: &javaparser_core::com::github::javaparser::ast::node::Node, unused: &java::lang::Void) -> java::lang::Boolean { true }
+impl GenericVisitorWithDefaults for NormalCompletionVisitor {
+	fn default_action(&self, n: &Node, unused: &Void) -> Boolean { true }
+	fn default_action(&self, n: &Node, unused: &Void) -> Boolean { true }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 	/// A break statement cannot complete normally.
-	fn visit(&self, break_stmt: &javaparser_core::com::github::javaparser::ast::stmt::break_stmt::BreakStmt, unused: &java::lang::Void) -> java::lang::Boolean { false }
+	fn visit(&self, break_stmt: &BreakStmt, unused: &Void) -> Boolean { false }
 }
 
-impl crate::com::github::javaparser::symbolsolver::javaparsermodel::normal_completion_visitor::NormalCompletionVisitor for NormalCompletionVisitor {
+impl NormalCompletionVisitor for NormalCompletionVisitor {
 	/// A switch statement whose switch block consists of switch rules can complete normally iff at least one of the
 	/// following is true:
 	/// - One of the switch rules introduces a switch rule expression (which is necessarily a statement
 	/// expression).
 	/// - One of the switch rules introduces a switch rule block that can complete normally.
-	fn switch_rule_completes_normally(&self, switch_entry: &javaparser_core::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry, unused: &java::lang::Void) -> bool {
+	fn switch_rule_completes_normally(&self, switch_entry: &SwitchEntry, unused: &Void) -> bool {
 		if switch_entry.get_type().equals(javaparser_core::com::github::javaparser::ast::stmt::switch_entry::Type::Expression) {
 			return true;
 		}
@@ -277,7 +279,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::normal_compl
 impl NormalCompletionVisitor {
 	/// @param statement should be one of: SwitchStatement, WhileStatement, DoStatement, ForStatement
 	/// @return true if a break corresponding to the statement is found; false otherwise
-	pub fn contains_corresponding_break(statement: &javaparser_core::com::github::javaparser::ast::stmt::statement::Statement) -> bool {
+	pub fn contains_corresponding_break(statement: &Statement) -> bool {
 		let break_statements: List = statement.find_all(java::lang::class_of::<BreakStmt>(), |break_stmt| !break_stmt.get_label().isPresent())?;
 		for break_stmt in break_statements {
 			let mut maybe_parent_node: Optional = break_stmt.get_parent_node();
@@ -306,7 +308,7 @@ impl NormalCompletionVisitor {
 	/// (ii) there is a case pattern or null literal associated with the switch block.
 	/// Since this relies on resolving the type of the selector expression, it might not be possible to determine whether
 	/// a given switch statement is enhanced or not. If this cannot be determined, assume that it is enhanced.
-	fn is_enhanced(stmt: &javaparser_core::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt) -> bool {
+	fn is_enhanced(stmt: &SwitchStmt) -> bool {
 		for entry in stmt.get_entries() {
 			if entry.is_default() || entry.get_labels().stream().anyMatch(|label| label.is_null_literal_expr()) {
 				return false;
@@ -348,6 +350,6 @@ impl NormalCompletionVisitor {
 	}
 }
 
-impl crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor for NormalCompletionVisitor {}
+impl javaparser_core::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor for NormalCompletionVisitor {}
 
-static nonEnhancedSwitchTypes: &[java::lang::String] = &["java.lang.Byte", "java.lang.Character", "java.lang.Integer", "java.lang.Short", "java.lang.String"];
+static nonEnhancedSwitchTypes: &[String] = &["java.lang.Byte", "java.lang.Character", "java.lang.Integer", "java.lang.Short", "java.lang.String"];

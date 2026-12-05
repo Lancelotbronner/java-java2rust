@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::declarations::common::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::context::Context;
 use javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
@@ -13,12 +15,12 @@ use java::util::Optional;
 
 /// @author Federico Tomassetti
 pub struct MethodDeclarationCommonLogic {
-	method_declaration: javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	method_declaration: ResolvedMethodDeclaration,
+	type_solver: TypeSolver,
 }
 
 impl MethodDeclarationCommonLogic {
-	pub fn new(method_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::declarations::common::method_declaration_common_logic::MethodDeclarationCommonLogic {
+	pub fn new(method_declaration: &ResolvedMethodDeclaration, type_solver: &TypeSolver) -> MethodDeclarationCommonLogic {
 		let mut self_ = MethodDeclarationCommonLogic {
 			method_declaration: null,
 			type_solver: null,
@@ -29,7 +31,7 @@ impl MethodDeclarationCommonLogic {
 		self_
 	}
 
-	pub fn resolve_type_variables(&self, context: &javaparser_core::com::github::javaparser::resolution::context::Context, parameter_types: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn resolve_type_variables(&self, context: &Context, parameter_types: &List) -> MethodUsage {
 		let mut return_type: ResolvedType = self.replace_type_params(&self.method_declaration.get_return_type(), context);
 		let params: List = ArrayList::new();
 		for i in 0..self.method_declaration.get_number_of_params() {
@@ -57,7 +59,7 @@ impl MethodDeclarationCommonLogic {
 		return MethodUsage::new(self.method_declaration, params, return_type);
 	}
 
-	fn replace_type_params(&self, r#type: &mut javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn replace_type_params(&self, r#type: &mut ResolvedType, context: &Context) -> ResolvedType {
 		if r#type.is_type_variable() {
 			let type_parameter: ResolvedTypeParameterDeclaration = r#type.as_type_parameter()?;
 			if type_parameter.declared_on_type() {
@@ -73,11 +75,11 @@ impl MethodDeclarationCommonLogic {
 		return r#type;
 	}
 
-	fn type_param_by_name(&self, name: &java::lang::String, context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> java::util::Optional {
+	fn type_param_by_name(&self, name: &String, context: &Context) -> Optional {
 		return self.method_declaration.get_type_parameters().stream().filter(|tp| tp.get_name().equals(name)).map(|tp| self.to_type(tp)).findFirst();
 	}
 
-	fn to_type(&self, type_parameter_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn to_type(&self, type_parameter_declaration: &ResolvedTypeParameterDeclaration) -> ResolvedType {
 		return ResolvedTypeVariable::new(type_parameter_declaration);
 	}
 }

@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::reflect::*;
+use java::lang::*;
 use java::lang::reflect::Type;
 use java::lang::reflect::TypeVariable;
 use crate::org::apache::commons::lang3::validate::Validate;
@@ -52,12 +54,12 @@ use crate::org::apache::commons::lang3::validate::Validate;
 /// @param <T> the type
 /// @since 3.2
 pub struct TypeLiteral<T> {
-	value: java::lang::reflect::Type,
-	to_string: java::lang::String,
+	value: Type,
+	to_string: String,
 }
 
 impl<T> TypeLiteral {
-	fn new() /* thrown(java.lang.IllegalArgumentException) */ -> crate::org::apache::commons::lang3::reflect::type_literal::TypeLiteral {
+	fn new() /* thrown(java.lang.IllegalArgumentException) */ -> TypeLiteral {
 		let mut self_ = TypeLiteral {
 			value: null,
 			to_string: null,
@@ -68,7 +70,7 @@ impl<T> TypeLiteral {
 		self_
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -79,7 +81,7 @@ impl<T> TypeLiteral {
 		return TypeUtils::equals(self.value, other.value);
 	}
 
-	pub fn get_type(&self) -> java::lang::reflect::Type {
+	pub fn get_type(&self) -> Type {
 		return self.value;
 	}
 
@@ -87,11 +89,11 @@ impl<T> TypeLiteral {
 		return 37 << 4 | self.value.hashCode();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.to_string;
 	}
 }
 
-impl<T> crate::org::apache::commons::lang3::reflect::typed::Typed for TypeLiteral<T> {}
+impl<T> Typed for TypeLiteral<T> {}
 
-static T: java::lang::reflect::TypeVariable = java::lang::class_of::<TypeLiteral>().getTypeParameters()[0];
+static T: TypeVariable = java::lang::class_of::<TypeLiteral>().getTypeParameters()[0];

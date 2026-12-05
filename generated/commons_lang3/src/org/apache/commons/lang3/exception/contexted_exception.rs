@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::exception::*;
+use java::lang::*;
 use java::util::List;
 use java::util::Set;
 use crate::org::apache::commons::lang3::tuple::pair::Pair;
@@ -61,16 +63,16 @@ use crate::org::apache::commons::lang3::tuple::pair::Pair;
 /// @see ContextedRuntimeException
 /// @since 3.0
 pub struct ContextedException {
-	base: java::lang::Exception,
-	exception_context: crate::org::apache::commons::lang3::exception::exception_context::ExceptionContext,
+	base: Exception,
+	exception_context: ExceptionContext,
 }
 
 impl ContextedException {
 	const serialVersionUID: i64 = 20110706;
 
-	pub fn new() -> crate::org::apache::commons::lang3::exception::contexted_exception::ContextedException {
+	pub fn new() -> ContextedException {
 		let mut self_ = ContextedException {
-			base: java::lang::Exception::new(),
+			base: Exception::new(),
 			exception_context: null,
 		};
 
@@ -78,7 +80,7 @@ impl ContextedException {
 		self_
 	}
 
-	pub fn new(message: &java::lang::String) -> crate::org::apache::commons::lang3::exception::contexted_exception::ContextedException {
+	pub fn new(message: &String) -> ContextedException {
 		let mut self_ = ContextedException {
 			base: Exception::new(message),
 			exception_context: null,
@@ -88,7 +90,7 @@ impl ContextedException {
 		self_
 	}
 
-	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::contexted_exception::ContextedException {
+	pub fn new(message: &String, cause: &Throwable) -> ContextedException {
 		let mut self_ = ContextedException {
 			base: Exception::new(message, cause),
 			exception_context: null,
@@ -98,7 +100,7 @@ impl ContextedException {
 		self_
 	}
 
-	pub fn new(message: &java::lang::String, cause: &java::lang::Throwable, context: &mut crate::org::apache::commons::lang3::exception::exception_context::ExceptionContext) -> crate::org::apache::commons::lang3::exception::contexted_exception::ContextedException {
+	pub fn new(message: &String, cause: &Throwable, context: &mut ExceptionContext) -> ContextedException {
 		let mut self_ = ContextedException {
 			base: Exception::new(message, cause),
 			exception_context: null,
@@ -111,7 +113,7 @@ impl ContextedException {
 		self_
 	}
 
-	pub fn new(cause: &java::lang::Throwable) -> crate::org::apache::commons::lang3::exception::contexted_exception::ContextedException {
+	pub fn new(cause: &Throwable) -> ContextedException {
 		let mut self_ = ContextedException {
 			base: Exception::new(cause),
 			exception_context: null,
@@ -131,40 +133,40 @@ impl ContextedException {
 	/// @param label  a textual label associated with information, {@code null} not recommended
 	/// @param value  information needed to understand exception, may be {@code null}
 	/// @return {@code this}, for method chaining, not {@code null}
-	pub fn add_context_value(&self, label: &java::lang::String, value: &java::lang::Object) -> crate::org::apache::commons::lang3::exception::contexted_exception::ContextedException {
+	pub fn add_context_value(&self, label: &String, value: &Object) -> ContextedException {
 		self.exception_context.add_context_value(label, value);
 		return self;
 	}
 
 	/// {@inheritDoc}
-	pub fn get_context_entries(&self) -> java::util::List {
+	pub fn get_context_entries(&self) -> List {
 		return self.exceptionContext.get_context_entries();
 	}
 
 	/// {@inheritDoc}
-	pub fn get_context_labels(&self) -> java::util::Set {
+	pub fn get_context_labels(&self) -> Set {
 		return self.exception_context.get_context_labels();
 	}
 
 	/// {@inheritDoc}
-	pub fn get_context_values(&self, label: &java::lang::String) -> java::util::List {
+	pub fn get_context_values(&self, label: &String) -> List {
 		return self.exceptionContext.get_context_values(label);
 	}
 
 	/// {@inheritDoc}
-	pub fn get_first_context_value(&self, label: &java::lang::String) -> java::lang::Object {
+	pub fn get_first_context_value(&self, label: &String) -> Object {
 		return self.exceptionContext.get_first_context_value(label);
 	}
 
 	/// {@inheritDoc}
-	pub fn get_formatted_exception_message(&self, base_message: &java::lang::String) -> java::lang::String {
+	pub fn get_formatted_exception_message(&self, base_message: &String) -> String {
 		return self.exception_context.get_formatted_exception_message(base_message);
 	}
 
 	/// Provides the message explaining the exception, including the contextual data.
 	/// @see Throwable#getMessage()
 	/// @return the message, never null
-	pub fn get_message(&self) -> java::lang::String {
+	pub fn get_message(&self) -> String {
 		return self.get_formatted_exception_message(&self.base.getMessage());
 	}
 
@@ -172,7 +174,7 @@ impl ContextedException {
 	/// @see Throwable#getMessage()
 	/// @return the message
 	/// @since 3.0.1
-	pub fn get_raw_message(&self) -> java::lang::String {
+	pub fn get_raw_message(&self) -> String {
 		return self.base.getMessage();
 	}
 
@@ -186,12 +188,12 @@ impl ContextedException {
 	/// @param label  a textual label associated with information, {@code null} not recommended
 	/// @param value  information needed to understand exception, may be {@code null}
 	/// @return {@code this}, for method chaining, not {@code null}
-	pub fn set_context_value(&self, label: &java::lang::String, value: &java::lang::Object) -> crate::org::apache::commons::lang3::exception::contexted_exception::ContextedException {
+	pub fn set_context_value(&self, label: &String, value: &Object) -> ContextedException {
 		self.exception_context.set_context_value(label, value);
 		return self;
 	}
 }
 
-impl crate::org::apache::commons::lang3::exception::exception_context::ExceptionContext for ContextedException {}
+impl ExceptionContext for ContextedException {}
 
 impl java::io::Serializable for ContextedException {}

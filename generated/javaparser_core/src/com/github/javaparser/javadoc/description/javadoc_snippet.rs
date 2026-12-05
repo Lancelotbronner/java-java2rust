@@ -1,13 +1,16 @@
+use crate::com::github::javaparser::javadoc::description::*;
+use java::lang::*;
+
 /// A piece of text inside a Javadoc description.
 /// <p>
 /// For example in <code>A class totally unrelated to {@link String}, I swear!</code> we would have two snippets: one
 /// before and one after the inline tag (<code>{@link String}</code>).
 pub struct JavadocSnippet {
-	text: java::lang::String,
+	text: String,
 }
 
 impl JavadocSnippet {
-	pub fn new(text: &java::lang::String) /* thrown(java.lang.NullPointerException) */ -> crate::com::github::javaparser::javadoc::description::javadoc_snippet::JavadocSnippet {
+	pub fn new(text: &String) /* thrown(java.lang.NullPointerException) */ -> JavadocSnippet {
 		let mut self_ = JavadocSnippet {
 			text: null,
 		};
@@ -19,11 +22,11 @@ impl JavadocSnippet {
 		self_
 	}
 
-	pub fn to_text(&self) -> java::lang::String {
+	pub fn to_text(&self) -> String {
 		return self.text;
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -38,9 +41,9 @@ impl JavadocSnippet {
 		return self.text.hashCode();
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "JavadocSnippet{" + "text='" + self.text + '\'' + '}';
 	}
 }
 
-impl crate::com::github::javaparser::javadoc::description::javadoc_description_element::JavadocDescriptionElement for JavadocSnippet {}
+impl JavadocDescriptionElement for JavadocSnippet {}

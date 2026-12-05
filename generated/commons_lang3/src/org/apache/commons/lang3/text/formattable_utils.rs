@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::text::*;
+use java::lang::*;
 use java::util::Formattable;
 use java::util::FormattableFlags;
 use java::util::Formatter;
@@ -16,7 +18,7 @@ use crate::org::apache::commons::lang3::validate::Validate;
 pub struct FormattableUtils;
 
 impl FormattableUtils {
-	const SIMPLEST_FORMAT: java::lang::String = "%s";
+	const SIMPLEST_FORMAT: String = "%s";
 
 	/// Handles the common {@link Formattable} operations of truncate-pad-append,
 	/// with no ellipsis on precision overflow, and padding width underflow with
@@ -27,8 +29,8 @@ impl FormattableUtils {
 	/// @param width  the width of the output, see {@link Formattable}.
 	/// @param precision  the precision of the output, see {@link Formattable}.
 	/// @return the {@code formatter} instance, not null.
-	pub fn append(seq: &java::lang::CharSequence, formatter: &java::util::Formatter, flags: i32, width: i32, precision: i32) -> java::util::Formatter {
-		return crate::org::apache::commons::lang3::text::formattable_utils::FormattableUtils::append(seq, formatter, flags, width, precision, ' ', null);
+	pub fn append(seq: &CharSequence, formatter: &Formatter, flags: i32, width: i32, precision: i32) -> Formatter {
+		return FormattableUtils::append(seq, formatter, flags, width, precision, ' ', null);
 	}
 
 	/// Handles the common {@link Formattable} operations of truncate-pad-append,
@@ -40,8 +42,8 @@ impl FormattableUtils {
 	/// @param precision  the precision of the output, see {@link Formattable}.
 	/// @param padChar  the pad character to use.
 	/// @return the {@code formatter} instance, not null.
-	pub fn append(seq: &java::lang::CharSequence, formatter: &java::util::Formatter, flags: i32, width: i32, precision: i32, pad_char: u16) -> java::util::Formatter {
-		return crate::org::apache::commons::lang3::text::formattable_utils::FormattableUtils::append(seq, formatter, flags, width, precision, pad_char, null);
+	pub fn append(seq: &CharSequence, formatter: &Formatter, flags: i32, width: i32, precision: i32, pad_char: u16) -> Formatter {
+		return FormattableUtils::append(seq, formatter, flags, width, precision, pad_char, null);
 	}
 
 	/// Handles the common {@link Formattable} operations of truncate-pad-append.
@@ -54,7 +56,7 @@ impl FormattableUtils {
 	/// @param ellipsis  the ellipsis to use when precision dictates truncation, null or
 	/// empty causes a hard truncation.
 	/// @return the {@code formatter} instance, not null.
-	pub fn append(seq: &java::lang::CharSequence, formatter: &java::util::Formatter, flags: i32, width: i32, precision: i32, pad_char: u16, ellipsis: &java::lang::CharSequence) -> java::util::Formatter {
+	pub fn append(seq: &CharSequence, formatter: &Formatter, flags: i32, width: i32, precision: i32, pad_char: u16, ellipsis: &CharSequence) -> Formatter {
 		Validate::is_true(ellipsis == null || precision < 0 || ellipsis.length() <= precision, "Specified ellipsis '%1$s' exceeds precision of %2$s", ellipsis, &Integer::valueOf(precision))?;
 		/* final */ let buf: StringBuilder = StringBuilder::new(seq);
 		if precision >= 0 && precision < seq.length() {
@@ -79,19 +81,19 @@ impl FormattableUtils {
 	/// @param ellipsis  the ellipsis to use when precision dictates truncation, null or
 	/// empty causes a hard truncation.
 	/// @return the {@code formatter} instance, not null.
-	pub fn append(seq: &java::lang::CharSequence, formatter: &java::util::Formatter, flags: i32, width: i32, precision: i32, ellipsis: &java::lang::CharSequence) -> java::util::Formatter {
-		return crate::org::apache::commons::lang3::text::formattable_utils::FormattableUtils::append(seq, formatter, flags, width, precision, ' ', ellipsis)?;
+	pub fn append(seq: &CharSequence, formatter: &Formatter, flags: i32, width: i32, precision: i32, ellipsis: &CharSequence) -> Formatter {
+		return FormattableUtils::append(seq, formatter, flags, width, precision, ' ', ellipsis)?;
 	}
 
 	/// Gets the default formatted representation of the specified
 	/// {@link Formattable}.
 	/// @param formattable  the instance to convert to a string, not null.
 	/// @return the resulting string, not null.
-	pub fn to_string(formattable: &java::util::Formattable) -> java::lang::String {
+	pub fn to_string(formattable: &Formattable) -> String {
 		return String::format(crate::org::apache::commons::lang3::text::formattable_utils::FormattableUtils::SIMPLEST_FORMAT, formattable);
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::text::formattable_utils::FormattableUtils {
+	pub fn new() -> FormattableUtils {
 		FormattableUtils
 	}
 }

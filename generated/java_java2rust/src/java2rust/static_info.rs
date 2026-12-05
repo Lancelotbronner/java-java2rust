@@ -1,6 +1,8 @@
+use crate::java2rust::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
-use javaparser_core::com::github::javaparser::ast::expr;
+use javaparser_core::com::github::javaparser::ast::expr::*;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration;
 // use org::jspecify::annotations::NonNull;  // no such package in this run
@@ -8,20 +10,20 @@ use javaparser_core::com::github::javaparser::resolution::declarations::resolved
 
 /// /// A static field, stored on its {@link VariableDeclarator} node.
 pub struct StaticInfo {
-	visibility: crate::java2rust::rust_visibility::RustVisibility,
-	name: java::lang::String,
-	id: java::lang::String,
-	java: javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator,
-	resolved: javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration,
+	visibility: RustVisibility,
+	name: String,
+	id: String,
+	java: VariableDeclarator,
+	resolved: ResolvedFieldDeclaration,
 	java_final: bool,
-	rust_type: java::lang::String,
-	rust_initializer: java::lang::String,
+	rust_type: String,
+	rust_initializer: String,
 	is_const: bool,
-	promoted: java::lang::Boolean,
+	promoted: Boolean,
 }
 
 impl StaticInfo {
-	fn new(field: &javaparser_core::com::github::javaparser::ast::body::field_declaration::FieldDeclaration, declarator: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator) /* thrown(java.lang.UnsupportedOperationException) */ -> crate::java2rust::static_info::StaticInfo {
+	fn new(field: &FieldDeclaration, declarator: &VariableDeclarator) /* thrown(java.lang.UnsupportedOperationException) */ -> StaticInfo {
 		let mut self_ = StaticInfo {
 			visibility: null,
 			name: null,
@@ -50,21 +52,21 @@ impl StaticInfo {
 	/// /// operators and casts, plus references to another constant static — own code through
 	/// /// the {@link NameRegistry}, the JDK through D-JDK (the assumed `java` crate holds a
 	/// /// primitive static as a const, e.g. `Integer.MAX_VALUE`).
-	fn constant(expr: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> bool {
+	fn constant(expr: &Expression, transpiler: &JavaTranspiler) -> bool {
 		match expr {
 			/* TypePatternExprLiteralExpr _
 			*/  => true,
 			/* TypePatternExprBinaryExpr b
-			*/  => crate::java2rust::static_info::StaticInfo::constant(&b.get_left(), transpiler) && crate::java2rust::static_info::StaticInfo::constant(&b.get_right(), transpiler),
+			*/  => StaticInfo::constant(&b.get_left(), transpiler) && StaticInfo::constant(&b.get_right(), transpiler),
 			// ++/-- are side effects, so they cannot take part in a constant.
 			/* TypePatternExprUnaryExpr u
-			*/  => (u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::Plus || u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::Minus || u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::LogicalComplement || u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::BitwiseComplement) && crate::java2rust::static_info::StaticInfo::constant(&u.get_expression(), transpiler),
+			*/  => (u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::Plus || u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::Minus || u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::LogicalComplement || u.get_operator() == javaparser_core::com::github::javaparser::ast::expr::unary_expr::Operator::BitwiseComplement) && StaticInfo::constant(&u.get_expression(), transpiler),
 			/* TypePatternExprCastExpr c
-			*/  => crate::java2rust::static_info::StaticInfo::constant(&c.get_expression(), transpiler),
+			*/  => StaticInfo::constant(&c.get_expression(), transpiler),
 			_ => {
 			}
 		}
-		/* final */ let field: ResolvedFieldDeclaration = crate::java2rust::static_info::StaticInfo::field_declaration(expr);
+		/* final */ let field: ResolvedFieldDeclaration = StaticInfo::field_declaration(expr);
 		if field == null {
 			return false;
 		}
@@ -86,7 +88,7 @@ impl StaticInfo {
 
 	/// /// The field a {@link NameExpr} or {@link FieldAccessExpr} resolves to, null for anything
 	/// /// else (a local, an enum constant, an unsolved name).
-	fn field_declaration(expr: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
+	fn field_declaration(expr: &Expression) -> ResolvedFieldDeclaration {
 		let r0 = 'try0: {
 			let mut value: ResolvedValueDeclaration = null;
 			if java::lang::instance_of::<FieldAccessExpr>(expr) {
@@ -119,7 +121,7 @@ impl StaticInfo {
 		}
 	}
 
-	pub fn analyze(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) {
+	pub fn analyze(&mut self, transpiler: &JavaTranspiler) {
 		self.rustType = self.describe_type(transpiler);
 		if self.java.get_initializer().isPresent() {
 			// An array static is declared `&[T]`, so its initializer prints as a reference
@@ -133,9 +135,12 @@ impl StaticInfo {
 	/// /// and throws when one of them is unknown, so the solver's answer is taken inside a
 	/// /// catch: the run keeps going, the crate is still generated, and the field falls back
 	/// /// to the type as printed from the AST.
-	fn describe_type(&self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> java::lang::String {
+	fn describe_type(&self, transpiler: &JavaTranspiler) -> String {
 		let r0 = 'try0: {
-			return transpiler.typeMapper.describe(&self.resolved.get_type());
+			return transpiler.typeMapper.describe(&self.resolved.get_type(), &match RustData::unit_module(self.java) {
+				Err(e) => break 'try0 Err(e),
+				Ok(s) => s,
+			});
 			break 'try0 Ok(());
 		};
 		match r0 {
@@ -147,7 +152,10 @@ impl StaticInfo {
 				return transpiler.typeMapper.describe(&self.java.get_type());
 			},
 			Ok(_) => {
-				return transpiler.typeMapper.describe(&self.resolved.get_type());
+				return transpiler.typeMapper.describe(&self.resolved.get_type(), &match RustData::unit_module(self.java) {
+					Err(e) => break 'try0 Err(e),
+					Ok(s) => s,
+				});
 			}
 		}
 	}
@@ -156,17 +164,17 @@ impl StaticInfo {
 	/// /// `final` and its initializer is a compile-time constant. The answer is cached; while
 	/// /// it is being computed this static counts as not constant, which breaks cycles between
 	/// /// initializers that refer to each other.
-	fn promotable(&mut self, transpiler: &crate::java2rust::java_transpiler::JavaTranspiler) -> bool {
+	fn promotable(&mut self, transpiler: &JavaTranspiler) -> bool {
 		if self.promoted != null {
 			return self.promoted;
 		}
 		self.promoted = Boolean::FALSE;
 		/* final */ let initializer: Expression = self.java.get_initializer().orElse(null);
-		self.promoted = self.java_final && initializer != null && crate::java2rust::static_info::StaticInfo::constant(initializer, transpiler);
+		self.promoted = self.java_final && initializer != null && StaticInfo::constant(initializer, transpiler);
 		return self.promoted;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		sb.append(self.visibility);
 		sb.append(if self.is_const { "const " } else { "static " });

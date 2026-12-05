@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::tuple::*;
+use java::lang::*;
 use java::util::Objects;
 
 /// An immutable triple consisting of three {@link Object} elements.
@@ -9,26 +11,26 @@ use java::util::Objects;
 /// @param <M> the middle element type.
 /// @param <R> the right element type.
 /// @since 3.2
-pub trait ImmutableTriple: crate::org::apache::commons::lang3::tuple::triple::Triple {}
+pub trait ImmutableTriple: Triple {}
 
 pub struct ImmutableTriple<L, M, R> {
-	base: crate::org::apache::commons::lang3::tuple::triple::Triple,
+	base: Triple,
 	left: L,
 	middle: M,
 	right: R,
 }
 
-impl crate::org::apache::commons::lang3::tuple::triple::Triple for ImmutableTriple {
+impl Triple for ImmutableTriple {
 	/// Compares the triple based on the left element, followed by the middle element,
 	/// finally the right element.
 	/// The types must be {@link Comparable}.
 	/// @param other  the other triple, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	fn compare_to(&self, other: &crate::org::apache::commons::lang3::tuple::triple::Triple) -> i32 { CompareToBuilder::new().append(&self.get_left(), &other.get_left()).append(&self.get_middle(), &other.get_middle()).append(&self.get_right(), &other.get_right()).to_comparison() }
+	fn compare_to(&self, other: &Triple) -> i32 { CompareToBuilder::new().append(&self.get_left(), &other.get_left()).append(&self.get_middle(), &other.get_middle()).append(&self.get_right(), &other.get_right()).to_comparison() }
 	/// Compares this triple to another based on the three elements.
 	/// @param obj  the object to compare to, null returns false.
 	/// @return true if the elements of the triple are equal.
-	fn equals(&self, obj: &java::lang::Object) -> bool {
+	fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
@@ -53,13 +55,13 @@ impl crate::org::apache::commons::lang3::tuple::triple::Triple for ImmutableTrip
 	fn hash_code(&self) -> i32 { Objects::hashCode(&self.get_left()) ^ Objects::hashCode(&self.get_middle()) ^ Objects::hashCode(&self.get_right()) }
 	/// Returns a String representation of this triple using the format {@code (left,middle,right)}.
 	/// @return a string describing this object, not null.
-	fn to_string(&self) -> java::lang::String { "(" + self.get_left() + "," + self.get_middle() + "," + self.get_right() + ")" }
+	fn to_string(&self) -> String { "(" + self.get_left() + "," + self.get_middle() + "," + self.get_right() + ")" }
 	/// Returns a String representation of this triple using the format {@code (left,middle,right)}.
 	/// @return a string describing this object, not null.
-	fn to_string(&self) -> java::lang::String { "(" + self.get_left() + "," + self.get_middle() + "," + self.get_right() + ")" }
+	fn to_string(&self) -> String { "(" + self.get_left() + "," + self.get_middle() + "," + self.get_right() + ")" }
 }
 
-impl crate::org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple for ImmutableTriple {
+impl ImmutableTriple for ImmutableTriple {
 
 }
 
@@ -73,7 +75,7 @@ impl<L, M, R> ImmutableTriple {
 	/// @param <R> the right element type.
 	/// @return the empty array singleton that can be assigned without compiler warning.
 	/// @since 3.10
-	pub fn empty_array<L, M, R>() -> &[crate::org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple] {
+	pub fn empty_array<L, M, R>() -> &[ImmutableTriple] {
 		return crate::org::apache::commons::lang3::tuple::immutable_triple::EMPTY_ARRAY as [ImmutableTriple<L, M, R>; _];
 	}
 
@@ -83,7 +85,7 @@ impl<L, M, R> ImmutableTriple {
 	/// @param <R> the right element of this triple. Value is {@code null}.
 	/// @return an immutable triple of nulls.
 	/// @since 3.6
-	pub fn null_triple<L, M, R>() -> crate::org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
+	pub fn null_triple<L, M, R>() -> ImmutableTriple {
 		return crate::org::apache::commons::lang3::tuple::immutable_triple::NULL;
 	}
 
@@ -95,8 +97,8 @@ impl<L, M, R> ImmutableTriple {
 	/// @param middle  the middle element, may be null.
 	/// @param right  the right element, may be null.
 	/// @return an immutable triple formed from the three parameters, not null.
-	pub fn of<L, M, R>(left: L, middle: M, right: R) -> crate::org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
-		return if left != null | middle != null || right != null { ImmutableTriple::new(left, middle, right) } else { crate::org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple::null_triple() };
+	pub fn of<L, M, R>(left: L, middle: M, right: R) -> ImmutableTriple {
+		return if left != null | middle != null || right != null { ImmutableTriple::new(left, middle, right) } else { ImmutableTriple::null_triple() };
 	}
 
 	/// Creates an immutable triple of three non-null objects inferring the generic types.
@@ -109,13 +111,13 @@ impl<L, M, R> ImmutableTriple {
 	/// @return an immutable triple formed from the three parameters, not null.
 	/// @throws NullPointerException if any input is null.
 	/// @since 3.13.0
-	pub fn of_non_null<L, M, R>(left: L, middle: M, right: R) -> crate::org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
-		return crate::org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple::of(&Objects::requireNonNull(left, "left"), &Objects::requireNonNull(middle, "middle"), &Objects::requireNonNull(right, "right"));
+	pub fn of_non_null<L, M, R>(left: L, middle: M, right: R) -> ImmutableTriple {
+		return ImmutableTriple::of(&Objects::requireNonNull(left, "left"), &Objects::requireNonNull(middle, "middle"), &Objects::requireNonNull(right, "right"));
 	}
 
-	pub fn new(left: L, middle: M, right: R) -> crate::org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple {
+	pub fn new(left: L, middle: M, right: R) -> ImmutableTriple {
 		let mut self_ = ImmutableTriple {
-			base: crate::org::apache::commons::lang3::tuple::triple::Triple::new(),
+			base: Triple::new(),
 			left: null,
 			middle: null,
 			right: null,
@@ -128,10 +130,10 @@ impl<L, M, R> ImmutableTriple {
 	}
 }
 
-impl<L, M, R> java::lang::Comparable for ImmutableTriple<L, M, R> {}
+impl<L, M, R> Comparable for ImmutableTriple<L, M, R> {}
 
 impl<L, M, R> java::io::Serializable for ImmutableTriple<L, M, R> {}
 
-pub static EMPTY_ARRAY: &[crate::org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple] = ;
+pub static EMPTY_ARRAY: &[ImmutableTriple] = ;
 
-static NULL: crate::org::apache::commons::lang3::tuple::immutable_triple::ImmutableTriple = ImmutableTriple::new(null, null, null);
+static NULL: ImmutableTriple = ImmutableTriple::new(null, null, null);

@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::mutable::*;
+use java::lang::*;
 use java::util::concurrent::atomic::AtomicInteger;
 
 /// A mutable {@code int} wrapper.
@@ -11,23 +13,23 @@ use java::util::concurrent::atomic::AtomicInteger;
 /// @see AtomicInteger
 /// @since 2.1
 pub struct MutableInt {
-	base: java::lang::Number,
+	base: Number,
 	value: i32,
 }
 
 impl MutableInt {
 	const serialVersionUID: i64 = 512176391864;
 
-	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt {
+	pub fn new() -> MutableInt {
 		MutableInt {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		}
 	}
 
-	pub fn new(value: i32) -> crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt {
+	pub fn new(value: i32) -> MutableInt {
 		let mut self_ = MutableInt {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		};
 
@@ -35,9 +37,9 @@ impl MutableInt {
 		self_
 	}
 
-	pub fn new(value: &java::lang::Number) -> crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt {
+	pub fn new(value: &Number) -> MutableInt {
 		let mut self_ = MutableInt {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		};
 
@@ -45,9 +47,9 @@ impl MutableInt {
 		self_
 	}
 
-	pub fn new(value: &java::lang::String) -> crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt {
+	pub fn new(value: &String) -> MutableInt {
 		let mut self_ = MutableInt {
-			base: java::lang::Number::new(),
+			base: Number::new(),
 			value: 0,
 		};
 
@@ -66,7 +68,7 @@ impl MutableInt {
 	/// @param operand  the value to add, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn add(&mut self, operand: &java::lang::Number) {
+	pub fn add(&mut self, operand: &Number) {
 		self.value += operand.intValue();
 	}
 
@@ -86,7 +88,7 @@ impl MutableInt {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance after adding the operand.
 	/// @since 3.5
-	pub fn add_and_get(&mut self, operand: &java::lang::Number) -> i32 {
+	pub fn add_and_get(&mut self, operand: &Number) -> i32 {
 		self.value += operand.intValue();
 		return self.value;
 	}
@@ -94,7 +96,7 @@ impl MutableInt {
 	/// Compares this mutable to another in ascending order.
 	/// @param other  the other mutable to compare to, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	pub fn compare_to(&self, other: &crate::org::apache::commons::lang3::mutable::mutable_int::MutableInt) -> i32 {
+	pub fn compare_to(&self, other: &MutableInt) -> i32 {
 		return Integer::compare(self.value, other.value);
 	}
 
@@ -124,7 +126,7 @@ impl MutableInt {
 	/// as this object.
 	/// @param obj  the object to compare with, null returns false.
 	/// @return {@code true} if the objects are the same; {@code false} otherwise.
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if java::lang::instance_of::<MutableInt>(obj) {
 			return self.value == (obj as MutableInt).int_value();
 		}
@@ -154,7 +156,7 @@ impl MutableInt {
 	/// @throws NullPointerException if {@code operand} is null.
 	/// @return the value associated with this instance immediately before the operand was added.
 	/// @since 3.5
-	pub fn get_and_add(&mut self, operand: &java::lang::Number) -> i32 {
+	pub fn get_and_add(&mut self, operand: &Number) -> i32 {
 		/* final */ let last: i32 = self.value;
 		self.value += operand.intValue();
 		return last;
@@ -183,7 +185,7 @@ impl MutableInt {
 	/// Gets the value as a Integer instance.
 	/// @return the value as a Integer, never null.
 	/// @deprecated Use {@link #get()}.
-	pub fn get_value(&self) -> java::lang::Integer {
+	pub fn get_value(&self) -> Integer {
 		return Integer::valueOf(self.value);
 	}
 
@@ -230,7 +232,7 @@ impl MutableInt {
 	/// Sets the value from any Number instance.
 	/// @param value  the value to set, not null.
 	/// @throws NullPointerException if the object is null.
-	pub fn set_value(&mut self, value: &java::lang::Number) {
+	pub fn set_value(&mut self, value: &Number) {
 		self.value = value.intValue();
 	}
 
@@ -245,26 +247,26 @@ impl MutableInt {
 	/// @param operand  the value to subtract, not null.
 	/// @throws NullPointerException if the object is null.
 	/// @since 2.2
-	pub fn subtract(&mut self, operand: &java::lang::Number) {
+	pub fn subtract(&mut self, operand: &Number) {
 		self.value -= operand.intValue();
 	}
 
 	/// Gets this mutable as an instance of Integer.
 	/// @return an Integer instance containing the value from this mutable, never null.
-	pub fn to_integer(&self) -> java::lang::Integer {
+	pub fn to_integer(&self) -> Integer {
 		return Integer::valueOf(&self.int_value());
 	}
 
 	/// Returns the String value of this mutable.
 	/// @return the mutable value as a string.
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::valueOf(self.value);
 	}
 }
 
-impl java::lang::Comparable for MutableInt {}
+impl Comparable for MutableInt {}
 
-impl crate::org::apache::commons::lang3::mutable::mutable::Mutable for MutableInt {}
+impl Mutable for MutableInt {}
 
 impl java::util::function::Supplier for MutableInt {}
 

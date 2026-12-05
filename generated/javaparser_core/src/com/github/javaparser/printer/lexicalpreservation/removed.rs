@@ -1,14 +1,16 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::r#type::primitive_type::PrimitiveType;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement;
 use crate::com::github::javaparser::printer::concretesyntaxmodel::csm_token::CsmToken;
 
 pub struct Removed {
-	element: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
+	element: CsmElement,
 }
 
 impl Removed {
-	fn new(element: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::lexicalpreservation::removed::Removed {
+	fn new(element: &CsmElement) -> Removed {
 		let mut self_ = Removed {
 			element: null,
 		};
@@ -17,11 +19,11 @@ impl Removed {
 		self_
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "Removed{" + self.element + '}';
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -36,11 +38,11 @@ impl Removed {
 		return self.element.hashCode();
 	}
 
-	pub fn get_element(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	pub fn get_element(&self) -> CsmElement {
 		return self.element;
 	}
 
-	pub fn get_child(&self) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn get_child(&self) -> Node {
 		if self.is_child() {
 			let csm_child: CsmChild = self.element as CsmChild;
 			return csm_child.get_child();
@@ -105,4 +107,4 @@ impl Removed {
 	}
 }
 
-impl crate::com::github::javaparser::printer::lexicalpreservation::difference_element::DifferenceElement for Removed {}
+impl DifferenceElement for Removed {}

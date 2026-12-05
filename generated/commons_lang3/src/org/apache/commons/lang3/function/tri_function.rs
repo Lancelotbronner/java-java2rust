@@ -1,3 +1,4 @@
+use crate::org::apache::commons::lang3::function::*;
 use java::util::Objects;
 use java::util::function::Function;
 
@@ -21,7 +22,7 @@ pub trait TriFunction<T, U, V, R> {
 	/// @param after the function to apply after this function is applied
 	/// @return a composed function that first applies this function and then applies the {@code after} function
 	/// @throws NullPointerException if after is null
-	fn and_then<W>(&self, after: &java::util::function::Function) -> crate::org::apache::commons::lang3::function::tri_function::TriFunction {
+	fn and_then<W>(&self, after: &Function) -> TriFunction {
 		Objects::requireNonNull(after);
 		return |/* final */ t: &T, /* final */ u: &U, /* final */ v: &V| after.apply(&self.apply(t, u, v));
 	}

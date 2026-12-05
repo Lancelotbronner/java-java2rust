@@ -35,6 +35,7 @@ public final class RustUnit {
 		// can name the source the node was printed from.
 		java.getResult().ifPresent((CompilationUnit unit) -> {
 			unit.setData(RustData.UNIT_PATH, path);
+			unit.setData(RustData.UNIT_MODULE, pkg);
 			// The configured symbol solver goes into the CompilationUnit only for a *successful*
 			// parse (javaparser's own post-processor runs {@code result.ifSuccessful}), so one validator
 			// complaint strips resolution from the whole file — even for a record with a non-static field,

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::*;
+use java::lang::*;
 use crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::class_or_interface_declaration_context::ClassOrInterfaceDeclarationContext::JAVA_BASE_MODULE_NAME;
 use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 use javaparser_core::com::github::javaparser::ast::node_list::NodeList;
@@ -12,7 +14,7 @@ use javaparser_core::com::github::javaparser::ast::r#type::r#type::Type;
 use javaparser_core::com::github::javaparser::ast::r#type::type_parameter::TypeParameter;
 use javaparser_core::com::github::javaparser::resolution::context::Context;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
-use javaparser_core::com::github::javaparser::resolution::declarations;
+use javaparser_core::com::github::javaparser::resolution::declarations::*;
 use javaparser_core::com::github::javaparser::resolution::logic::constructor_resolution_logic::ConstructorResolutionLogic;
 use javaparser_core::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic;
 use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
@@ -27,14 +29,14 @@ use java::util::stream::Collectors;
 
 /// @author Federico Tomassetti
 pub struct JavaParserTypeDeclarationAdapter {
-	wrapped_node: javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	context: javaparser_core::com::github::javaparser::resolution::context::Context,
-	type_declaration: javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration,
+	wrapped_node: TypeDeclaration,
+	type_solver: TypeSolver,
+	context: Context,
+	type_declaration: ResolvedReferenceTypeDeclaration,
 }
 
 impl JavaParserTypeDeclarationAdapter {
-	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, type_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, context: &javaparser_core::com::github::javaparser::resolution::context::Context) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::contexts::java_parser_type_declaration_adapter::JavaParserTypeDeclarationAdapter {
+	pub fn new(wrapped_node: &TypeDeclaration, type_solver: &TypeSolver, type_declaration: &ResolvedReferenceTypeDeclaration, context: &Context) -> JavaParserTypeDeclarationAdapter {
 		let mut self_ = JavaParserTypeDeclarationAdapter {
 			wrapped_node: null,
 			type_solver: null,
@@ -50,11 +52,11 @@ impl JavaParserTypeDeclarationAdapter {
 	}
 
 	/// @deprecated Consider using {@link #solveType(String, List)} to consider type arguments.
-	pub fn solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve_type(&self, name: &String) -> SymbolReference {
 		return self.solve_type(name, null);
 	}
 
-	pub fn solve_type(&self, name: &java::lang::String, type_arguments: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve_type(&self, name: &String, type_arguments: &List) -> SymbolReference {
 		if self.wrappedNode.get_name().get_id().equals(name) {
 			return SymbolReference::solved(&JavaParserFacade::get(self.type_solver).get_type_declaration(self.wrapped_node));
 		}
@@ -124,19 +126,19 @@ impl JavaParserTypeDeclarationAdapter {
 		return SymbolReference::unsolved();
 	}
 
-	fn is_composite_name(&self, name: &java::lang::String) -> bool {
+	fn is_composite_name(&self, name: &String) -> bool {
 		return name.indexOf('.') > -1;
 	}
 
-	fn inner_most_part_of_name(&self, name: &java::lang::String) -> java::lang::String {
+	fn inner_most_part_of_name(&self, name: &String) -> String {
 		return if self.is_composite_name(name) { name.substring(name.lastIndexOf(".") + 1) } else { name };
 	}
 
-	fn outer_most_part_of_name(&self, name: &java::lang::String) -> java::lang::String {
+	fn outer_most_part_of_name(&self, name: &String) -> String {
 		return if self.is_composite_name(name) { name.substring(0, &name.lastIndexOf(".")) } else { name };
 	}
 
-	fn compare_types<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_type_arguments::NodeWithTypeArguments>(&self, types: &java::util::List, resolved_type_arguments: &java::util::List) -> bool {
+	fn compare_types<T: NodeWithTypeArguments>(&self, types: &List, resolved_type_arguments: &List) -> bool {
 		// If the user want's to solve the type without having prior knowledge of the type arguments.
 		if resolved_type_arguments == null {
 			return true;
@@ -144,15 +146,15 @@ impl JavaParserTypeDeclarationAdapter {
 		return types.size() == resolved_type_arguments.size();
 	}
 
-	fn compare_type_arguments<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_type_arguments::NodeWithTypeArguments>(&self, r#type: T, resolved_type_arguments: &java::util::List) -> bool {
+	fn compare_type_arguments<T: NodeWithTypeArguments>(&self, r#type: T, resolved_type_arguments: &List) -> bool {
 		return self.compare_types(&r#type.get_type_arguments().orElse(NodeList::new()), resolved_type_arguments);
 	}
 
-	fn compare_type_parameters<T: javaparser_core::com::github::javaparser::ast::node_types::node_with_type_parameters::NodeWithTypeParameters>(&self, r#type: T, resolved_type_arguments: &java::util::List) -> bool {
+	fn compare_type_parameters<T: NodeWithTypeParameters>(&self, r#type: T, resolved_type_arguments: &List) -> bool {
 		return self.compare_types(&r#type.get_type_parameters(), resolved_type_arguments);
 	}
 
-	fn compare_type_parameters(&self, type_declaration: &javaparser_core::com::github::javaparser::ast::body::type_declaration::TypeDeclaration, resolved_type_arguments: &java::util::List) -> bool {
+	fn compare_type_parameters(&self, type_declaration: &TypeDeclaration, resolved_type_arguments: &List) -> bool {
 		if java::lang::instance_of::<NodeWithTypeParameters>(type_declaration) {
 			return self.compare_type_parameters(type_declaration as NodeWithTypeParameters<?>, resolved_type_arguments);
 		}
@@ -163,7 +165,7 @@ impl JavaParserTypeDeclarationAdapter {
 	/// to {@param name}.
 	/// TODO: Edit to remove return of null (favouring a return of optional)
 	/// @return A ResolvedTypeDeclaration matching the {@param name}, null otherwise
-	fn check_ancestors_for_type(&self, name: &java::lang::String, declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration {
+	fn check_ancestors_for_type(&self, name: &String, declaration: &ResolvedReferenceTypeDeclaration) -> ResolvedTypeDeclaration {
 		for ancestor in declaration.get_ancestors(true) {
 			let r0 = 'try0: {
 				// TODO: Figure out if it is appropriate to remove the orElseThrow() -- if so, how...
@@ -210,7 +212,7 @@ impl JavaParserTypeDeclarationAdapter {
 		unimplemented!();
 	}
 
-	pub fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve_method(&self, name: &String, arguments_types: &List, static_only: bool) -> SymbolReference {
 		// Begin by locating methods declared "here"
 		let candidate_methods: List = self.type_declaration.get_declared_methods().stream().filter(|m| m.get_name().equals(name)).filter(|m| !static_only || m.is_static()).collect(&Collectors::toList());
 		// recursion).
@@ -248,7 +250,7 @@ impl JavaParserTypeDeclarationAdapter {
 		return MethodResolutionLogic::find_most_applicable(candidate_methods, name, arguments_types, self.type_solver)?;
 	}
 
-	pub fn solve_constructor(&self, arguments_types: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn solve_constructor(&self, arguments_types: &List) -> SymbolReference {
 		if java::lang::instance_of::<ResolvedClassDeclaration>(self.type_declaration) {
 			return ConstructorResolutionLogic::find_most_applicable(&self.type_declaration.get_constructors(), arguments_types, self.type_solver)?;
 		}

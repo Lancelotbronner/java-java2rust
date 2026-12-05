@@ -1,7 +1,8 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::body::parameter::Parameter;
 use crate::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
-use crate::com::github::javaparser::ast::expr;
+use crate::com::github::javaparser::ast::expr::*;
 use crate::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
 use crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt;
 use crate::com::github::javaparser::ast::stmt::for_stmt::ForStmt;
@@ -16,7 +17,7 @@ pub struct VarValidator {
 }
 
 impl VarValidator {
-	pub fn new(var_allowed_in_lambda_parameters: bool) -> crate::com::github::javaparser::ast::validator::language_level_validations::chunks::var_validator::VarValidator {
+	pub fn new(var_allowed_in_lambda_parameters: bool) -> VarValidator {
 		let mut self_ = VarValidator {
 			var_allowed_in_lambda_parameters: false,
 		};
@@ -25,7 +26,7 @@ impl VarValidator {
 		self_
 	}
 
-	pub fn accept(&self, node: &crate::com::github::javaparser::ast::r#type::var_type::VarType, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+	pub fn accept(&self, node: &VarType, reporter: &ProblemReporter) {
 		// };
 		if node.has_parent_node() && java::lang::instance_of::<TypePatternExpr>(node.get_parent_node().get()) {
 			return;
@@ -91,11 +92,11 @@ impl VarValidator {
 		});
 	}
 
-	fn report_illegal_position(&self, n: &crate::com::github::javaparser::ast::r#type::var_type::VarType, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+	fn report_illegal_position(&self, n: &VarType, reporter: &ProblemReporter) {
 		reporter.report(n, "\"var\" is not allowed here.");
 	}
 }
 
-impl crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator for VarValidator {}
+impl TypedValidator for VarValidator {}
 
 impl java::util::function::BiConsumer for VarValidator {}

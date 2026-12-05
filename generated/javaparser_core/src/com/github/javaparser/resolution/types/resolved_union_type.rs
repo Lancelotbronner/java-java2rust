@@ -1,15 +1,17 @@
+use crate::com::github::javaparser::resolution::types::*;
+use java::lang::*;
 use crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
-use java::util;
+use java::util::*;
 use java::util::stream::Collectors;
 
 /// A union type is defined in java as list of types separates by pipes.
 /// @author Federico Tomassetti
 pub struct ResolvedUnionType {
-	elements: java::util::List,
+	elements: List,
 }
 
 impl ResolvedUnionType {
-	pub fn new(elements: &java::util::List) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::resolution::types::resolved_union_type::ResolvedUnionType {
+	pub fn new(elements: &List) /* thrown(java.lang.IllegalArgumentException) */ -> ResolvedUnionType {
 		let mut self_ = ResolvedUnionType {
 			elements: null,
 		};
@@ -21,7 +23,7 @@ impl ResolvedUnionType {
 		self_
 	}
 
-	pub fn get_common_ancestor(&self) -> java::util::Optional {
+	pub fn get_common_ancestor(&self) -> Optional {
 		let reduce: Optional = self.elements.stream().map(ResolvedType::asReferenceType).map(|rt| rt.get_all_ancestors(ResolvedReferenceTypeDeclaration.breadthFirstFunc)).reduce(|a, b| {
 			let common: ArrayList = ArrayList::new(a);
 			common.retainAll(b);
@@ -30,7 +32,7 @@ impl ResolvedUnionType {
 		return reduce.orElse(ArrayList::new()).stream().findFirst();
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -45,11 +47,11 @@ impl ResolvedUnionType {
 		return HashSet::new(self.elements).hashCode();
 	}
 
-	pub fn describe(&self) -> java::lang::String {
+	pub fn describe(&self) -> String {
 		return String::join(" | ", &self.elements.stream().map(ResolvedType::describe).collect(&Collectors::toList()));
 	}
 
-	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &ResolvedType) -> bool {
 		return self.elements.stream().allMatch(|e| e.is_assignable_by(other));
 	}
 
@@ -57,16 +59,16 @@ impl ResolvedUnionType {
 		return true;
 	}
 
-	pub fn as_union_type(&self) -> crate::com::github::javaparser::resolution::types::resolved_union_type::ResolvedUnionType {
+	pub fn as_union_type(&self) -> ResolvedUnionType {
 		return self;
 	}
 
 	/*
 	     * Returns the list of the resolved types
 	     */
-	pub fn get_elements(&self) -> java::util::List {
+	pub fn get_elements(&self) -> List {
 		return self.elements;
 	}
 }
 
-impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for ResolvedUnionType {}
+impl ResolvedType for ResolvedUnionType {}

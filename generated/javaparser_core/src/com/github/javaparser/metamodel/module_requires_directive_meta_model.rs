@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::modules::module_requires_directive::ModuleRequiresDirective;
 use java::util::Optional;
@@ -9,13 +10,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ModuleRequiresDirectiveMetaModel {
-	base: crate::com::github::javaparser::metamodel::module_directive_meta_model::ModuleDirectiveMetaModel,
-	modifiers_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	name_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: ModuleDirectiveMetaModel,
+	modifiers_property_meta_model: PropertyMetaModel,
+	name_property_meta_model: PropertyMetaModel,
 }
 
 impl ModuleRequiresDirectiveMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::module_requires_directive_meta_model::ModuleRequiresDirectiveMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ModuleRequiresDirectiveMetaModel {
 		ModuleRequiresDirectiveMetaModel {
 			base: ModuleDirectiveMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ModuleRequiresDirective>(), "ModuleRequiresDirective", "com.github.javaparser.ast.modules", false, false),
 			modifiers_property_meta_model: null,

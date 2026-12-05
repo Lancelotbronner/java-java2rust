@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
 use java::util::UUID;
 
 /// Static methods to convert a type into another, with endianness and bit ordering awareness.
@@ -44,7 +46,7 @@ impl Conversion {
 	/// @throws IllegalArgumentException if {@code src} is empty.
 	/// @throws NullPointerException     if {@code src} is {@code null}.
 	pub fn binary_be_msb0_to_hex_digit(src: &[bool]) -> u16 {
-		return crate::org::apache::commons::lang3::conversion::Conversion::binary_be_msb0_to_hex_digit(src, 0)?;
+		return Conversion::binary_be_msb0_to_hex_digit(src, 0)?;
 	}
 
 	/// Converts a binary (represented as boolean array) in big-endian MSB0 bit ordering to a hexadecimal digit.
@@ -128,7 +130,7 @@ impl Conversion {
 	/// @throws IllegalArgumentException if {@code src} is empty.
 	/// @throws NullPointerException     if {@code src} is {@code null}.
 	pub fn binary_to_hex_digit(src: &[bool]) -> u16 {
-		return crate::org::apache::commons::lang3::conversion::Conversion::binary_to_hex_digit(src, 0)?;
+		return Conversion::binary_to_hex_digit(src, 0)?;
 	}
 
 	/// Converts binary (represented as boolean array) to a hexadecimal digit using the default (LSB0) bit ordering.
@@ -177,7 +179,7 @@ impl Conversion {
 	/// @throws IllegalArgumentException if {@code src} is empty, {@code src.length < 4} or {@code src.length > 8}.
 	/// @throws NullPointerException     if {@code src} is {@code null}.
 	pub fn binary_to_hex_digit_msb0_4bits(src: &[bool]) -> u16 {
-		return crate::org::apache::commons::lang3::conversion::Conversion::binary_to_hex_digit_msb0_4bits(src, 0)?;
+		return Conversion::binary_to_hex_digit_msb0_4bits(src, 0)?;
 	}
 
 	/// Converts binary (represented as boolean array) to a hexadecimal digit using the MSB0 bit ordering.
@@ -388,11 +390,11 @@ impl Conversion {
 	/// @return a UUID.
 	/// @throws NullPointerException     if {@code src} is {@code null}.
 	/// @throws IllegalArgumentException if array does not contain at least 16 bytes beginning with {@code srcPos}.
-	pub fn byte_array_to_uuid(src: &[i8], src_pos: i32) -> java::util::UUID {
+	pub fn byte_array_to_uuid(src: &[i8], src_pos: i32) -> UUID {
 		if src.length - src_pos < 16 {
 			return Err(IllegalArgumentException::new("Need at least 16 bytes for UUID"));
 		}
-		return UUID::new(&crate::org::apache::commons::lang3::conversion::Conversion::byte_array_to_long(src, src_pos, 0, 0, Byte::SIZE)?, &crate::org::apache::commons::lang3::conversion::Conversion::byte_array_to_long(src, src_pos + 8, 0, 0, Byte::SIZE)?);
+		return UUID::new(&Conversion::byte_array_to_long(src, src_pos, 0, 0, Byte::SIZE)?, &Conversion::byte_array_to_long(src, src_pos + 8, 0, 0, Byte::SIZE)?);
 	}
 
 	/// Converts a byte into an array of boolean using the default (little-endian, LSB0) byte and bit ordering.
@@ -428,7 +430,7 @@ impl Conversion {
 	/// @return {@code dst}.
 	/// @throws IllegalArgumentException        if {@code (nHexs - 1) * 4 + srcPos >= 8}.
 	/// @throws StringIndexOutOfBoundsException if {@code dst.init.length() < dstPos}.
-	pub fn byte_to_hex(src: i8, src_pos: i32, dst_init: &java::lang::String, dst_pos: i32, n_hexs: i32) -> java::lang::String {
+	pub fn byte_to_hex(src: i8, src_pos: i32, dst_init: &String, dst_pos: i32, n_hexs: i32) -> String {
 		if 0 == n_hexs {
 			return dst_init;
 		}
@@ -442,9 +444,9 @@ impl Conversion {
 			/* final */ let bits: i32 = 0xF & src /* signed */ >> shift;
 			if dst_pos + i == append {
 				append += 1;
-				sb.append(&crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.append(&Conversion::int_to_hex_digit(bits)?);
 			} else {
-				sb.setCharAt(dst_pos + i, &crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.setCharAt(dst_pos + i, &Conversion::int_to_hex_digit(bits)?);
 			}
 		}
 		return sb.toString();
@@ -620,7 +622,7 @@ impl Conversion {
 	/// @param nHex    the number of Chars to convert.
 	/// @return a byte containing the selected bits.
 	/// @throws IllegalArgumentException if {@code (nHex-1)*4+dstPos >= 8}.
-	pub fn hex_to_byte(src: &java::lang::String, src_pos: i32, dst_init: i8, dst_pos: i32, n_hex: i32) -> i8 {
+	pub fn hex_to_byte(src: &String, src_pos: i32, dst_init: i8, dst_pos: i32, n_hex: i32) -> i8 {
 		if 0 == n_hex {
 			return dst_init;
 		}
@@ -630,7 +632,7 @@ impl Conversion {
 		let mut out: i8 = dst_init;
 		for i in 0..n_hex {
 			/* final */ let shift: i32 = i * 4 + dst_pos;
-			/* final */ let bits: i32 = (0xf & crate::org::apache::commons::lang3::conversion::Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
+			/* final */ let bits: i32 = (0xf & Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
 			/* final */ let mask: i32 = 0xf << shift;
 			out = (out & !mask | bits) as i8;
 		}
@@ -645,7 +647,7 @@ impl Conversion {
 	/// @param nHex    the number of chars to convert.
 	/// @return an int containing the selected bits.
 	/// @throws IllegalArgumentException if {@code (nHexs - 1) * 4 + dstPos >= 32}.
-	pub fn hex_to_int(src: &java::lang::String, src_pos: i32, dst_init: i32, dst_pos: i32, n_hex: i32) -> i32 {
+	pub fn hex_to_int(src: &String, src_pos: i32, dst_init: i32, dst_pos: i32, n_hex: i32) -> i32 {
 		if 0 == n_hex {
 			return dst_init;
 		}
@@ -655,7 +657,7 @@ impl Conversion {
 		let mut out: i32 = dst_init;
 		for i in 0..n_hex {
 			/* final */ let shift: i32 = i * 4 + dst_pos;
-			/* final */ let bits: i32 = (0xf & crate::org::apache::commons::lang3::conversion::Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
+			/* final */ let bits: i32 = (0xf & Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
 			/* final */ let mask: i32 = 0xf << shift;
 			out = out & !mask | bits;
 		}
@@ -670,7 +672,7 @@ impl Conversion {
 	/// @param nHex    the number of chars to convert.
 	/// @return a long containing the selected bits.
 	/// @throws IllegalArgumentException if {@code (nHexs - 1) * 4 + dstPos >= 64}.
-	pub fn hex_to_long(src: &java::lang::String, src_pos: i32, dst_init: i64, dst_pos: i32, n_hex: i32) -> i64 {
+	pub fn hex_to_long(src: &String, src_pos: i32, dst_init: i64, dst_pos: i32, n_hex: i32) -> i64 {
 		if 0 == n_hex {
 			return dst_init;
 		}
@@ -680,7 +682,7 @@ impl Conversion {
 		let mut out: i64 = dst_init;
 		for i in 0..n_hex {
 			/* final */ let shift: i32 = i * 4 + dst_pos;
-			/* final */ let bits: i64 = (0xf & crate::org::apache::commons::lang3::conversion::Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
+			/* final */ let bits: i64 = (0xf & Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
 			/* final */ let mask: i64 = 0xf << shift;
 			out = out & !mask | bits;
 		}
@@ -695,7 +697,7 @@ impl Conversion {
 	/// @param nHex    the number of chars to convert.
 	/// @return a short containing the selected bits.
 	/// @throws IllegalArgumentException if {@code (nHexs - 1) * 4 + dstPos >= 16}.
-	pub fn hex_to_short(src: &java::lang::String, src_pos: i32, dst_init: i16, dst_pos: i32, n_hex: i32) -> i16 {
+	pub fn hex_to_short(src: &String, src_pos: i32, dst_init: i16, dst_pos: i32, n_hex: i32) -> i16 {
 		if 0 == n_hex {
 			return dst_init;
 		}
@@ -705,7 +707,7 @@ impl Conversion {
 		let mut out: i16 = dst_init;
 		for i in 0..n_hex {
 			/* final */ let shift: i32 = i * 4 + dst_pos;
-			/* final */ let bits: i32 = (0xf & crate::org::apache::commons::lang3::conversion::Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
+			/* final */ let bits: i32 = (0xf & Conversion::hex_digit_to_int(&src.charAt(i + src_pos))?) << shift;
 			/* final */ let mask: i32 = 0xf << shift;
 			out = (out & !mask | bits) as i16;
 		}
@@ -796,7 +798,7 @@ impl Conversion {
 	/// @return {@code dst}.
 	/// @throws IllegalArgumentException        if {@code (nHexs - 1) * 4 + srcPos >= 32}.
 	/// @throws StringIndexOutOfBoundsException if {@code dst.init.length() < dstPos}.
-	pub fn int_to_hex(src: i32, src_pos: i32, dst_init: &java::lang::String, dst_pos: i32, n_hexs: i32) -> java::lang::String {
+	pub fn int_to_hex(src: i32, src_pos: i32, dst_init: &String, dst_pos: i32, n_hexs: i32) -> String {
 		if 0 == n_hexs {
 			return dst_init;
 		}
@@ -810,9 +812,9 @@ impl Conversion {
 			/* final */ let bits: i32 = 0xF & src /* signed */ >> shift;
 			if dst_pos + i == append {
 				append += 1;
-				sb.append(&crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.append(&Conversion::int_to_hex_digit(bits)?);
 			} else {
-				sb.setCharAt(dst_pos + i, &crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.setCharAt(dst_pos + i, &Conversion::int_to_hex_digit(bits)?);
 			}
 		}
 		return sb.toString();
@@ -957,7 +959,7 @@ impl Conversion {
 	/// @return {@code dst}.
 	/// @throws IllegalArgumentException        if {@code (nHexs - 1) * 4 + srcPos >= 64}.
 	/// @throws StringIndexOutOfBoundsException if {@code dst.init.length() < dstPos}.
-	pub fn long_to_hex(src: i64, src_pos: i32, dst_init: &java::lang::String, dst_pos: i32, n_hexs: i32) -> java::lang::String {
+	pub fn long_to_hex(src: i64, src_pos: i32, dst_init: &String, dst_pos: i32, n_hexs: i32) -> String {
 		if 0 == n_hexs {
 			return dst_init;
 		}
@@ -971,9 +973,9 @@ impl Conversion {
 			/* final */ let bits: i32 = (0xF & src /* signed */ >> shift) as i32;
 			if dst_pos + i == append {
 				append += 1;
-				sb.append(&crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.append(&Conversion::int_to_hex_digit(bits)?);
 			} else {
-				sb.setCharAt(dst_pos + i, &crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.setCharAt(dst_pos + i, &Conversion::int_to_hex_digit(bits)?);
 			}
 		}
 		return sb.toString();
@@ -1139,7 +1141,7 @@ impl Conversion {
 	/// @return {@code dst}.
 	/// @throws IllegalArgumentException        if {@code (nHexs - 1) * 4 + srcPos >= 16}.
 	/// @throws StringIndexOutOfBoundsException if {@code dst.init.length() < dstPos}.
-	pub fn short_to_hex(src: i16, src_pos: i32, dst_init: &java::lang::String, dst_pos: i32, n_hexs: i32) -> java::lang::String {
+	pub fn short_to_hex(src: i16, src_pos: i32, dst_init: &String, dst_pos: i32, n_hexs: i32) -> String {
 		if 0 == n_hexs {
 			return dst_init;
 		}
@@ -1153,9 +1155,9 @@ impl Conversion {
 			/* final */ let bits: i32 = 0xF & src /* signed */ >> shift;
 			if dst_pos + i == append {
 				append += 1;
-				sb.append(&crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.append(&Conversion::int_to_hex_digit(bits)?);
 			} else {
-				sb.setCharAt(dst_pos + i, &crate::org::apache::commons::lang3::conversion::Conversion::int_to_hex_digit(bits)?);
+				sb.setCharAt(dst_pos + i, &Conversion::int_to_hex_digit(bits)?);
 			}
 		}
 		return sb.toString();
@@ -1170,21 +1172,21 @@ impl Conversion {
 	/// @throws NullPointerException           if {@code dst} is {@code null}.
 	/// @throws IllegalArgumentException       if {@code nBytes > 16}.
 	/// @throws ArrayIndexOutOfBoundsException if {@code dstPos + nBytes > dst.length}.
-	pub fn uuid_to_byte_array(src: &java::util::UUID, dst: &[i8], dst_pos: i32, n_bytes: i32) -> &[i8] {
+	pub fn uuid_to_byte_array(src: &UUID, dst: &[i8], dst_pos: i32, n_bytes: i32) -> &[i8] {
 		if 0 == n_bytes {
 			return dst;
 		}
 		if n_bytes > 16 {
 			return Err(IllegalArgumentException::new("nBytes > 16"));
 		}
-		crate::org::apache::commons::lang3::conversion::Conversion::long_to_byte_array(&src.getMostSignificantBits(), 0, dst, dst_pos, &Math::min(n_bytes, 8))?;
+		Conversion::long_to_byte_array(&src.getMostSignificantBits(), 0, dst, dst_pos, &Math::min(n_bytes, 8))?;
 		if n_bytes >= 8 {
-			crate::org::apache::commons::lang3::conversion::Conversion::long_to_byte_array(&src.getLeastSignificantBits(), 0, dst, dst_pos + 8, n_bytes - 8)?;
+			Conversion::long_to_byte_array(&src.getLeastSignificantBits(), 0, dst, dst_pos + 8, n_bytes - 8)?;
 		}
 		return dst;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::conversion::Conversion {
+	pub fn new() -> Conversion {
 	// empty
 		Conversion
 	}

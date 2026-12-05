@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::time::*;
+use java::lang::*;
 use java::text::DateFormat;
 use java::text::Format;
 use java::text::SimpleDateFormat;
@@ -10,11 +12,11 @@ use java::util::concurrent::ConcurrentMap;
 use crate::org::apache::commons::lang3::locale_utils::LocaleUtils;
 
 // TODO: Before making public move from getDateTimeInstance(Integer, ...) to int; or some other approach.
-struct AbstractFormatCache<F: java::text::Format> {
-	instance_cache: java::util::concurrent::ConcurrentMap = ConcurrentHashMap::new(7),
+struct AbstractFormatCache<F: Format> {
+	instance_cache: ConcurrentMap = ConcurrentHashMap::new(7),
 }
 
-impl<F: java::text::Format> AbstractFormatCache {
+impl<F: Format> AbstractFormatCache {
 	const NONE: i32 = -1;
 
 	/// Clears the cache.
@@ -29,7 +31,7 @@ impl<F: java::text::Format> AbstractFormatCache {
 	/// @return a localized standard date/time format.
 	/// @throws IllegalArgumentException if the Locale has no date/time pattern defined.
 	// package protected, for access from test code; do not make public or protected
-	fn get_pattern_for_style(date_style: &java::lang::Integer, time_style: &java::lang::Integer, locale: &java::util::Locale) -> java::lang::String {
+	fn get_pattern_for_style(date_style: &Integer, time_style: &Integer, locale: &Locale) -> String {
 		/* final */ let safe_locale: Locale = LocaleUtils::to_locale(locale);
 		/* final */ let key: ArrayKey = ArrayKey::new(date_style, time_style, safe_locale);
 		return crate::org::apache::commons::lang3::time::abstract_format_cache::dateTimeInstanceCache.computeIfAbsent(key, |k| {
@@ -69,7 +71,7 @@ impl<F: java::text::Format> AbstractFormatCache {
 	/// @param locale  locale, this will not be null.
 	/// @return a pattern based date/time formatter.
 	/// @throws IllegalArgumentException if pattern is invalid or {@code null}.
-	fn create_instance(&self, pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> F {}
+	fn create_instance(&self, pattern: &String, time_zone: &TimeZone, locale: &Locale) -> F {}
 
 	/// Gets a date formatter instance using the specified style,
 	/// time zone and locale.
@@ -79,7 +81,7 @@ impl<F: java::text::Format> AbstractFormatCache {
 	/// @return a localized standard date/time formatter.
 	/// @throws IllegalArgumentException if the Locale has no date/time pattern defined.
 	// package protected, for access from FastDateFormat; do not make public or protected
-	fn get_date_instance(&self, date_style: i32, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> F {
+	fn get_date_instance(&self, date_style: i32, time_zone: &TimeZone, locale: &Locale) -> F {
 		return self.get_date_time_instance(&Integer::valueOf(date_style), null, time_zone, locale);
 	}
 
@@ -92,7 +94,7 @@ impl<F: java::text::Format> AbstractFormatCache {
 	/// @return a localized standard date/time formatter.
 	/// @throws IllegalArgumentException if the Locale has no date/time pattern defined.
 	// package protected, for access from FastDateFormat; do not make public or protected
-	fn get_date_time_instance(&self, date_style: i32, time_style: i32, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> F {
+	fn get_date_time_instance(&self, date_style: i32, time_style: i32, time_zone: &TimeZone, locale: &Locale) -> F {
 		return self.get_date_time_instance(&Integer::valueOf(date_style), &Integer::valueOf(time_style), time_zone, locale);
 	}
 
@@ -105,9 +107,9 @@ impl<F: java::text::Format> AbstractFormatCache {
 	/// @return a localized standard date/time formatter.
 	/// @throws IllegalArgumentException if the Locale has no date/time pattern defined.
 	// This must remain private, see LANG-884
-	fn get_date_time_instance(&self, date_style: &java::lang::Integer, time_style: &java::lang::Integer, time_zone: &java::util::TimeZone, locale: &mut java::util::Locale) -> F {
+	fn get_date_time_instance(&self, date_style: &Integer, time_style: &Integer, time_zone: &TimeZone, locale: &mut Locale) -> F {
 		locale = LocaleUtils::to_locale(locale);
-		return self.get_instance(&crate::org::apache::commons::lang3::time::abstract_format_cache::AbstractFormatCache::get_pattern_for_style(date_style, time_style, locale), time_zone, locale);
+		return self.get_instance(&AbstractFormatCache::get_pattern_for_style(date_style, time_style, locale), time_zone, locale);
 	}
 
 	/// Gets a formatter instance using the default pattern in the
@@ -125,7 +127,7 @@ impl<F: java::text::Format> AbstractFormatCache {
 	/// @return a pattern based date/time formatter.
 	/// @throws NullPointerException if pattern is {@code null}.
 	/// @throws IllegalArgumentException if pattern is invalid.
-	pub fn get_instance(&self, pattern: &java::lang::String, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> F {
+	pub fn get_instance(&self, pattern: &String, time_zone: &TimeZone, locale: &Locale) -> F {
 		Objects::requireNonNull(pattern, "pattern");
 		/* final */ let actual_time_zone: TimeZone = TimeZones::to_time_zone(time_zone);
 		/* final */ let actual_locale: Locale = LocaleUtils::to_locale(locale);
@@ -141,21 +143,21 @@ impl<F: java::text::Format> AbstractFormatCache {
 	/// @return a localized standard date/time formatter.
 	/// @throws IllegalArgumentException if the Locale has no date/time pattern defined.
 	// package protected, for access from FastDateFormat; do not make public or protected
-	fn get_time_instance(&self, time_style: i32, time_zone: &java::util::TimeZone, locale: &java::util::Locale) -> F {
+	fn get_time_instance(&self, time_style: i32, time_zone: &TimeZone, locale: &Locale) -> F {
 		return self.get_date_time_instance(null, &Integer::valueOf(time_style), time_zone, locale);
 	}
 }
 
-static dateTimeInstanceCache: java::util::concurrent::ConcurrentMap = ConcurrentHashMap::new(7);
+static dateTimeInstanceCache: ConcurrentMap = ConcurrentHashMap::new(7);
 
 /// Helper class to hold multipart Map keys as arrays.
 struct ArrayKey {
-	keys: &[java::lang::Object],
+	keys: &[Object],
 	hash_code: i32,
 }
 
 impl ArrayKey {
-	fn new(keys: &[java::lang::Object]) -> crate::org::apache::commons::lang3::time::abstract_format_cache::ArrayKey {
+	fn new(keys: &[Object]) -> ArrayKey {
 		let mut self_ = ArrayKey {
 			keys: null,
 			hash_code: 0,
@@ -166,7 +168,7 @@ impl ArrayKey {
 		self_
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if self == obj {
 			return true;
 		}

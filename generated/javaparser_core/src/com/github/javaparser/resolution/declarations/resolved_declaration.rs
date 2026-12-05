@@ -1,13 +1,16 @@
+use crate::com::github::javaparser::resolution::declarations::*;
+use java::lang::*;
+
 /// A generic declaration.
 /// @author Federico Tomassetti
-pub trait ResolvedDeclaration: crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST {
+pub trait ResolvedDeclaration: AssociableToAST {
 	/// Anonymous classes do not have a name, for example.
 	fn has_name(&self) -> bool {
 		return true;
 	}
 
 	/// Should return the name or return null if the name is not available.
-	fn get_name(&self) -> java::lang::String;
+	fn get_name(&self) -> String;
 
 	/// Does this declaration represents a class field?
 	fn is_field(&self) -> bool {
@@ -60,33 +63,33 @@ pub trait ResolvedDeclaration: crate::com::github::javaparser::resolution::decla
 	}
 
 	/// Return this as a FieldDeclaration or throw an UnsupportedOperationException
-	fn as_field(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_field_declaration::ResolvedFieldDeclaration {
+	fn as_field(&self) -> ResolvedFieldDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a FieldDeclaration", self)));
 	}
 
 	/// Return this as a ParameterDeclaration or throw an UnsupportedOperationException
-	fn as_parameter(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration {
+	fn as_parameter(&self) -> ResolvedParameterDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a ParameterDeclaration", self)));
 	}
 
 	/// Return this as a TypeDeclaration or throw an UnsupportedOperationException
-	fn as_type(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration {
+	fn as_type(&self) -> ResolvedTypeDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a TypeDeclaration", self)));
 	}
 
 	/// Return this as a MethodDeclaration or throw an UnsupportedOperationException
 	/// // FIXME: This is never overridden.
-	fn as_method(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration {
+	fn as_method(&self) -> ResolvedMethodDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a MethodDeclaration", self)));
 	}
 
 	/// Return this as a EnumConstantDeclaration or throw an UnsupportedOperationException
-	fn as_enum_constant(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_enum_constant_declaration::ResolvedEnumConstantDeclaration {
+	fn as_enum_constant(&self) -> ResolvedEnumConstantDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not an EnumConstantDeclaration", self)));
 	}
 
 	/// Return this as a PatternDeclaration or throw an UnsupportedOperationException
-	fn as_type_pattern(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_type_pattern_declaration::ResolvedTypePatternDeclaration {
+	fn as_type_pattern(&self) -> ResolvedTypePatternDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("%s is not a Pattern", self)));
 	}
 }

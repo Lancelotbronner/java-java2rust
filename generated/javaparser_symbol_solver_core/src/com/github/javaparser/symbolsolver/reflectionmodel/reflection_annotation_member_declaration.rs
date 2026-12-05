@@ -1,5 +1,7 @@
+use crate::com::github::javaparser::symbolsolver::reflectionmodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::node_list::NodeList;
-use javaparser_core::com::github::javaparser::ast::expr;
+use javaparser_core::com::github::javaparser::ast::expr::*;
 use javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_annotation_member_declaration::ResolvedAnnotationMemberDeclaration;
@@ -17,8 +19,8 @@ use java::util::function::Function;
 
 /// @author Malte Skoruppa
 pub struct ReflectionAnnotationMemberDeclaration {
-	annotation_member: java::lang::reflect::Method,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	annotation_member: Method,
+	type_solver: TypeSolver,
 }
 
 impl ReflectionAnnotationMemberDeclaration {
@@ -35,7 +37,7 @@ impl ReflectionAnnotationMemberDeclaration {
 	// 	});
 	// }
 
-	pub fn new(annotation_member: &java::lang::reflect::Method, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_annotation_member_declaration::ReflectionAnnotationMemberDeclaration {
+	pub fn new(annotation_member: &Method, type_solver: &TypeSolver) -> ReflectionAnnotationMemberDeclaration {
 		let mut self_ = ReflectionAnnotationMemberDeclaration {
 			annotation_member: null,
 			type_solver: null,
@@ -46,7 +48,7 @@ impl ReflectionAnnotationMemberDeclaration {
 		self_
 	}
 
-	pub fn get_default_value(&self) -> javaparser_core::com::github::javaparser::ast::expr::expression::Expression {
+	pub fn get_default_value(&self) -> Expression {
 		let value: Object = self.annotation_member.getDefaultValue();
 		if value == null {
 			unimplemented!();
@@ -59,7 +61,7 @@ impl ReflectionAnnotationMemberDeclaration {
 		return self.transform_default_value(value)?;
 	}
 
-	fn transform_default_value(&self, value: &java::lang::Object) -> javaparser_core::com::github::javaparser::ast::expr::expression::Expression {
+	fn transform_default_value(&self, value: &Object) -> Expression {
 		if java::lang::instance_of::<Enum>(value) {
 			/* final */ let declaring_class: Class = (value as Enum).getDeclaringClass();
 			/* final */ let name: String = (value as Enum).name();
@@ -80,7 +82,7 @@ impl ReflectionAnnotationMemberDeclaration {
 		return r#fn.apply(value);
 	}
 
-	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type(&self) -> ResolvedType {
 		let return_type: Class = self.annotation_member.getReturnType();
 		if return_type.isPrimitive() {
 			return ResolvedPrimitiveType::by_name(&return_type.getName())?;
@@ -92,17 +94,17 @@ impl ReflectionAnnotationMemberDeclaration {
 		return Err(UnsupportedOperationException::new(&String::format("Obtaining the type of the annotation member %s is not supported yet.", &self.annotation_member.getName())));
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.annotation_member.getName();
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_annotation_member_declaration::ResolvedAnnotationMemberDeclaration for ReflectionAnnotationMemberDeclaration {}
+impl ResolvedAnnotationMemberDeclaration for ReflectionAnnotationMemberDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for ReflectionAnnotationMemberDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for ReflectionAnnotationMemberDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionAnnotationMemberDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ReflectionAnnotationMemberDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionAnnotationMemberDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ReflectionAnnotationMemberDeclaration {}
 
-static valueAsExpressionConverters: java::util::Map = HashMap::new();
+static valueAsExpressionConverters: Map = HashMap::new();

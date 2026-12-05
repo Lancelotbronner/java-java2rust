@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::expr::expression::Expression::EXCLUDE_ENCLOSED_EXPR;
 use javaparser_core::com::github::javaparser::ast::expr::expression::Expression::IS_NOT_ENCLOSED_EXPR;
 use javaparser_core::com::github::javaparser::ast::stmt::switch_entry::Type::THROWS_STATEMENT;
@@ -9,15 +11,15 @@ use javaparser_core::com::github::javaparser::ast::body::field_declaration::Fiel
 use javaparser_core::com::github::javaparser::ast::body::method_declaration::MethodDeclaration;
 use javaparser_core::com::github::javaparser::ast::body::parameter::Parameter;
 use javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator;
-use javaparser_core::com::github::javaparser::ast::expr;
+use javaparser_core::com::github::javaparser::ast::expr::*;
 use javaparser_core::com::github::javaparser::ast::stmt::block_stmt::BlockStmt;
 use javaparser_core::com::github::javaparser::ast::stmt::expression_stmt::ExpressionStmt;
 use javaparser_core::com::github::javaparser::ast::stmt::return_stmt::ReturnStmt;
 use javaparser_core::com::github::javaparser::ast::stmt::switch_entry::SwitchEntry;
 use javaparser_core::com::github::javaparser::ast::stmt::yield_stmt::YieldStmt;
 use javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
-use javaparser_core::com::github::javaparser::resolution;
-use javaparser_core::com::github::javaparser::resolution::declarations;
+use javaparser_core::com::github::javaparser::resolution::*;
+use javaparser_core::com::github::javaparser::resolution::declarations::*;
 use javaparser_core::com::github::javaparser::resolution::logic::functional_interface_logic::FunctionalInterfaceLogic;
 use javaparser_core::com::github::javaparser::resolution::logic::inference_context::InferenceContext;
 use javaparser_core::com::github::javaparser::resolution::logic::method_resolution_logic::MethodResolutionLogic;
@@ -44,959 +46,959 @@ use java::util::Optional;
 use java::util::Set;
 use java::util::stream::Collectors;
 
-pub trait TypeExtractor: crate::com::github::javaparser::symbolsolver::javaparsermodel::default_visitor_adapter::DefaultVisitorAdapter {
-	fn is_compatible(&self, resolved_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, primitive_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType) -> bool;
+pub trait TypeExtractor: DefaultVisitorAdapter {
+	fn is_compatible(&self, resolved_type: &ResolvedType, primitive_type: &ResolvedPrimitiveType) -> bool;
 	/// Java Parser can't differentiate between packages, internal types, and fields.
 	/// All three are lumped together into FieldAccessExpr. We need to differentiate them.
-	fn solve_dot_expression_type(&self, parent_type: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, node: &javaparser_core::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+	fn solve_dot_expression_type(&self, parent_type: &ResolvedReferenceTypeDeclaration, node: &FieldAccessExpr) -> ResolvedType;
 	/// Finds the first YieldStmt that belongs to the given SwitchExpr (not to a nested switch).
-	fn find_yield_for_switch(&self, search_root: &javaparser_core::com::github::javaparser::ast::node::Node, target_switch: &javaparser_core::com::github::javaparser::ast::expr::switch_expr::SwitchExpr) -> java::util::Optional;
-	fn resolve_lambda(&self, node: &javaparser_core::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr, result: &mut javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
-	fn create_solver(&self) -> javaparser_core::com::github::javaparser::resolution::solver::Solver;
+	fn find_yield_for_switch(&self, search_root: &Node, target_switch: &SwitchExpr) -> Optional;
+	fn resolve_lambda(&self, node: &LambdaExpr, result: &mut ResolvedType) -> ResolvedType;
+	fn create_solver(&self) -> Solver;
 }
 
 pub struct TypeExtractor {
-	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::default_visitor_adapter::DefaultVisitorAdapter,
-	string_reference_type: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	facade: crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade,
+	base: DefaultVisitorAdapter,
+	string_reference_type: ResolvedType,
+	type_solver: TypeSolver,
+	facade: JavaParserFacade,
 }
 
-impl crate::com::github::javaparser::symbolsolver::javaparsermodel::default_visitor_adapter::DefaultVisitorAdapter for TypeExtractor {
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+impl DefaultVisitorAdapter for TypeExtractor {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
-	fn visit(&self, node: &javaparser_core::com::github::javaparser::ast::body::variable_declarator::VariableDeclarator, solve_lambdas: &java::lang::Boolean) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
-		if java::lang::instance_of::<FieldDeclaration>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+	fn visit(&self, node: &VariableDeclarator, solve_lambdas: &Boolean) -> ResolvedType {
+		if java::lang::instance_of::<FieldDeclaration>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		if java::lang::instance_of::<VariableDeclarationExpr>(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node)) {
+		if java::lang::instance_of::<VariableDeclarationExpr>(Navigator::demand_parent_node(node)) {
 			return self.facade.convert_to_usage(&node.get_type())?;
 		}
-		return Err(UnsupportedOperationException::new(&javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node).getClass().getCanonicalName()));
+		return Err(UnsupportedOperationException::new(&Navigator::demand_parent_node(node).getClass().getCanonicalName()));
 	}
 }
 
-impl crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extractor::TypeExtractor for TypeExtractor {
-	fn is_compatible(&self, resolved_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, primitive_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_primitive_type::ResolvedPrimitiveType) -> bool { (resolved_type.is_primitive() && resolved_type.as_primitive()?.equals(primitive_type)) || (resolved_type.is_reference_type() && resolved_type.as_reference_type()?.is_unboxable_to(primitive_type)) }
+impl TypeExtractor for TypeExtractor {
+	fn is_compatible(&self, resolved_type: &ResolvedType, primitive_type: &ResolvedPrimitiveType) -> bool { (resolved_type.is_primitive() && resolved_type.as_primitive()?.equals(primitive_type)) || (resolved_type.is_reference_type() && resolved_type.as_reference_type()?.is_unboxable_to(primitive_type)) }
 	/// Java Parser can't differentiate between packages, internal types, and fields.
 	/// All three are lumped together into FieldAccessExpr. We need to differentiate them.
-	fn solve_dot_expression_type(&self, parent_type: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration, node: &javaparser_core::com::github::javaparser::ast::expr::field_access_expr::FieldAccessExpr) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn solve_dot_expression_type(&self, parent_type: &ResolvedReferenceTypeDeclaration, node: &FieldAccessExpr) -> ResolvedType {
 		if parent_type.is_enum() && parent_type.as_enum()?.has_enum_constant(&node.get_name().get_id()) {
 			return parent_type.as_enum()?.get_enum_constant(&node.get_name().get_id()).get_type();
 		}
@@ -1009,8 +1011,8 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extract
 		return Err(UnsolvedSymbolException::new(&node.get_name().get_id()));
 	}
 	/// Finds the first YieldStmt that belongs to the given SwitchExpr (not to a nested switch).
-	fn find_yield_for_switch(&self, search_root: &javaparser_core::com::github::javaparser::ast::node::Node, target_switch: &javaparser_core::com::github::javaparser::ast::expr::switch_expr::SwitchExpr) -> java::util::Optional { search_root.find_first(java::lang::class_of::<YieldStmt>(), |yield_stmt| yield_stmt.find_ancestor(java::lang::class_of::<SwitchExpr>()).map(|ancestor| ancestor == target_switch).or_else(false))? }
-	fn resolve_lambda(&self, node: &javaparser_core::com::github::javaparser::ast::expr::lambda_expr::LambdaExpr, result: &mut javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn find_yield_for_switch(&self, search_root: &Node, target_switch: &SwitchExpr) -> Optional { search_root.find_first(java::lang::class_of::<YieldStmt>(), |yield_stmt| yield_stmt.find_ancestor(java::lang::class_of::<SwitchExpr>()).map(|ancestor| ancestor == target_switch).or_else(false))? }
+	fn resolve_lambda(&self, node: &LambdaExpr, result: &mut ResolvedType) -> ResolvedType {
 		// We need to replace the type variables
 		let ctx: Context = JavaParserFactory::get_context(node, self.type_solver)?;
 		result = result.solve_generic_types(ctx);
@@ -1060,13 +1062,13 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extract
 		}
 		return result;
 	}
-	fn create_solver(&self) -> javaparser_core::com::github::javaparser::resolution::solver::Solver { SymbolSolver::new(self.type_solver) }
+	fn create_solver(&self) -> Solver { SymbolSolver::new(self.type_solver) }
 }
 
 impl TypeExtractor {
-	pub fn new(type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, facade: &crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_facade::JavaParserFacade) /* thrown(com.github.javaparser.resolution.UnsolvedSymbolException) */ -> crate::com::github::javaparser::symbolsolver::javaparsermodel::type_extractor::TypeExtractor {
+	pub fn new(type_solver: &TypeSolver, facade: &JavaParserFacade) /* thrown(com.github.javaparser.resolution.UnsolvedSymbolException) */ -> TypeExtractor {
 		let mut self_ = TypeExtractor {
-			base: crate::com::github::javaparser::symbolsolver::javaparsermodel::default_visitor_adapter::DefaultVisitorAdapter::new(),
+			base: DefaultVisitorAdapter::new(),
 			string_reference_type: null,
 			type_solver: null,
 			facade: null,
@@ -1080,8 +1082,8 @@ impl TypeExtractor {
 		self_
 	}
 
-	fn get_param_pos(node: &javaparser_core::com::github::javaparser::ast::expr::expression::Expression) -> i32 {
-		let parent_node: Node = javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(node, javaparser_core::com::github::javaparser::ast::expr::expression::IS_NOT_ENCLOSED_EXPR);
+	fn get_param_pos(node: &Expression) -> i32 {
+		let parent_node: Node = Navigator::demand_parent_node(node, javaparser_core::com::github::javaparser::ast::expr::expression::IS_NOT_ENCLOSED_EXPR);
 		if java::lang::instance_of::<MethodCallExpr>(parent_node) {
 			let call: MethodCallExpr = parent_node as MethodCallExpr;
 			return call.get_argument_position(node, javaparser_core::com::github::javaparser::ast::expr::expression::EXCLUDE_ENCLOSED_EXPR)?;
@@ -1090,6 +1092,6 @@ impl TypeExtractor {
 	}
 }
 
-impl crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor for TypeExtractor {}
+impl javaparser_core::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor for TypeExtractor {}
 
-static JAVA_LANG_STRING: java::lang::String = java::lang::class_of::<String>().getCanonicalName();
+static JAVA_LANG_STRING: String = java::lang::class_of::<String>().getCanonicalName();

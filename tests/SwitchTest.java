@@ -16,18 +16,20 @@ public class SwitchTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn day_name(&self, day: i32) -> java::lang::String {
-					match day {
-						1 => "Monday",
-						2 => "Tuesday",
-						_ => "Unknown",
-					}
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn day_name(&self, day: i32) -> String {
+				match day {
+					1 => "Monday",
+					2 => "Tuesday",
+					_ => "Unknown",
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -45,18 +47,18 @@ public class SwitchTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn square(&self, x: i32) -> i32 {
-					match x {
-						0 => 0,
-						1 => 1,
-						_ => x * x,
-					}
+		struct A;
+
+		impl A {
+			fn square(&self, x: i32) -> i32 {
+				match x {
+					0 => 0,
+					1 => 1,
+					_ => x * x,
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -82,27 +84,27 @@ public class SwitchTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn process(&self, code: i32) {
-					match code {
-						1 => {
-							System::out.println("one");
-							System::out.println(1);
-						},
-						2 => {
-							System::out.println("two");
-							System::out.println(2);
-						},
-						_ => {
-							System::out.println("other");
-							System::out.println(code);
-						}
+		struct A;
+
+		impl A {
+			fn process(&self, code: i32) {
+				match code {
+					1 => {
+						System::out.println("one");
+						System::out.println(1);
+					},
+					2 => {
+						System::out.println("two");
+						System::out.println(2);
+					},
+					_ => {
+						System::out.println("other");
+						System::out.println(code);
 					}
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -119,16 +121,19 @@ public class SwitchTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
-					fn switch_string(&self, s: &java::lang::String) -> i32 {
+					fn switch_string(&self, s: &String) -> i32 {
 						match s {
 							"a" => 1,
 							_ => 0,
 						}
 					}
-				}""");
+				}
+				""");
 	}
 
 	@Test
@@ -147,16 +152,19 @@ public class SwitchTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
-					gen fn m(&self, s: &java::lang::String) -> i32 {
+					gen fn m(&self, s: &String) -> i32 {
 						return match s {
 							"a" => yield 1,
 							_ => 0,
 						};
 					}
-				}""");
+				}
+				""");
 	}
 
 	// D8/D21: a switch expression in tail position is a bare `match`, no `return`; arms indented
@@ -168,18 +176,18 @@ public class SwitchTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				fn m(&self, x: i32) -> i32 {
-					match x {
-						1 => 10,
-						2 => 20,
-						_ => 0,
-					}
+		pub struct A;
+
+		impl A {
+			fn m(&self, x: i32) -> i32 {
+				match x {
+					1 => 10,
+					2 => 20,
+					_ => 0,
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -192,16 +200,16 @@ public class SwitchTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				fn m(&self, x: bool) -> i32 {
-					match x {
-						true => 1,
-					}
+		pub struct A;
+
+		impl A {
+			fn m(&self, x: bool) -> i32 {
+				match x {
+					true => 1,
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

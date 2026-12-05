@@ -1,15 +1,17 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
+use java::lang::*;
 use java::io::StringWriter;
 
 pub struct LexicalPreservingVisitor {
-	writer: java::io::StringWriter,
+	writer: StringWriter,
 }
 
 impl LexicalPreservingVisitor {
-	pub fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor {
+	pub fn new() -> LexicalPreservingVisitor {
 		LexicalPreservingVisitor::new(StringWriter::new())
 	}
 
-	pub fn new(writer: &java::io::StringWriter) -> crate::com::github::javaparser::printer::lexicalpreservation::lexical_preserving_visitor::LexicalPreservingVisitor {
+	pub fn new(writer: &StringWriter) -> LexicalPreservingVisitor {
 		let mut self_ = LexicalPreservingVisitor {
 			writer: null,
 		};
@@ -18,15 +20,15 @@ impl LexicalPreservingVisitor {
 		self_
 	}
 
-	pub fn visit(&self, child: &crate::com::github::javaparser::printer::lexicalpreservation::child_text_element::ChildTextElement) {
+	pub fn visit(&self, child: &ChildTextElement) {
 		child.accept(self);
 	}
 
-	pub fn visit(&self, token: &crate::com::github::javaparser::printer::lexicalpreservation::token_text_element::TokenTextElement) {
+	pub fn visit(&self, token: &TokenTextElement) {
 		self.writer.append(&token.get_text());
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.writer.toString();
 	}
 }

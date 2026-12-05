@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::utils::Utils::*;
 use crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment;
 use crate::com::github::javaparser::javadoc::javadoc::Javadoc;
@@ -15,24 +17,24 @@ use java::util::stream::Collectors;
 struct JavadocParser;
 
 impl JavadocParser {
-	pub fn parse(comment: &crate::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment) -> crate::com::github::javaparser::javadoc::javadoc::Javadoc {
-		return crate::com::github::javaparser::javadoc_parser::JavadocParser::parse(&comment.get_content(), &comment.is_markdown_comment());
+	pub fn parse(comment: &JavadocComment) -> Javadoc {
+		return JavadocParser::parse(&comment.get_content(), &comment.is_markdown_comment());
 	}
 
-	pub fn parse(comment_content: &java::lang::String) -> crate::com::github::javaparser::javadoc::javadoc::Javadoc {
-		return crate::com::github::javaparser::javadoc_parser::JavadocParser::parse(comment_content, false);
+	pub fn parse(comment_content: &String) -> Javadoc {
+		return JavadocParser::parse(comment_content, false);
 	}
 
-	pub fn parse(comment_content: &java::lang::String, is_markdown_comment: bool) -> crate::com::github::javaparser::javadoc::javadoc::Javadoc {
-		let clean_lines: List = crate::com::github::javaparser::javadoc_parser::JavadocParser::clean_lines(&crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(comment_content, crate::com::github::javaparser::utils::line_separator::LineSeparator::System), is_markdown_comment);
+	pub fn parse(comment_content: &String, is_markdown_comment: bool) -> Javadoc {
+		let clean_lines: List = JavadocParser::clean_lines(&crate::com::github::javaparser::utils::utils::Utils::normalize_eol_in_text_block(comment_content, crate::com::github::javaparser::utils::line_separator::LineSeparator::System), is_markdown_comment);
 		let index_of_first_block_tag: i32 = clean_lines.stream().filter(JavadocParser::isABlockLine).map(cleanLines::indexOf).findFirst().orElse(-1);
 		let mut block_lines: List;
 		let mut description_text: String;
 		if index_of_first_block_tag == -1 {
-			description_text = crate::com::github::javaparser::javadoc_parser::JavadocParser::trim_right(&String::join(&crate::com::github::javaparser::utils::line_separator::LineSeparator::System.as_raw_string(), clean_lines));
+			description_text = JavadocParser::trim_right(&String::join(&crate::com::github::javaparser::utils::line_separator::LineSeparator::System.as_raw_string(), clean_lines));
 			block_lines = Collections::emptyList();
 		} else {
-			description_text = crate::com::github::javaparser::javadoc_parser::JavadocParser::trim_right(&String::join(&crate::com::github::javaparser::utils::line_separator::LineSeparator::System.as_raw_string(), &clean_lines.subList(0, index_of_first_block_tag)));
+			description_text = JavadocParser::trim_right(&String::join(&crate::com::github::javaparser::utils::line_separator::LineSeparator::System.as_raw_string(), &clean_lines.subList(0, index_of_first_block_tag)));
 			// Combine cleaned lines, but only starting with the first block tag till the end
 			// In this combined string it is easier to handle multiple lines which actually belong together
 			let tag_block: String = clean_lines.subList(index_of_first_block_tag, &clean_lines.size()).stream().collect(&Collectors::joining(&crate::com::github::javaparser::utils::line_separator::LineSeparator::System.as_raw_string()));
@@ -42,35 +44,35 @@ impl JavadocParser {
 			block_lines = crate::com::github::javaparser::javadoc_parser::BLOCK_PATTERN.splitAsStream(tag_block).filter(|s1| !s1.isEmpty()).map(|s| crate::com::github::javaparser::javadoc_parser::BLOCK_TAG_PREFIX + s).collect(&Collectors::toList());
 		}
 		let document: Javadoc = Javadoc::new(&JavadocDescription::parse_text(description_text)?, is_markdown_comment);
-		block_lines.forEach(|l| document.add_block_tag(&crate::com::github::javaparser::javadoc_parser::JavadocParser::parse_block_tag(l)));
+		block_lines.forEach(|l| document.add_block_tag(&JavadocParser::parse_block_tag(l)));
 		return document;
 	}
 
-	fn parse_block_tag(line: &mut java::lang::String) -> crate::com::github::javaparser::javadoc::javadoc_block_tag::JavadocBlockTag {
+	fn parse_block_tag(line: &mut String) -> JavadocBlockTag {
 		line = line.trim().substring(1);
 		let tag_name: String = crate::com::github::javaparser::utils::utils::Utils::next_word(line);
 		let rest: String = line.substring(&tag_name.length()).trim();
 		return JavadocBlockTag::new(tag_name, rest);
 	}
 
-	fn is_a_block_line(line: &java::lang::String) -> bool {
+	fn is_a_block_line(line: &String) -> bool {
 		return line.trim().startsWith(crate::com::github::javaparser::javadoc_parser::BLOCK_TAG_PREFIX);
 	}
 
-	fn trim_right(string: &mut java::lang::String) -> java::lang::String {
+	fn trim_right(string: &mut String) -> String {
 		while !string.isEmpty() && Character::isWhitespace(&string.charAt(string.length() - 1)) {
 			string = string.substring(0, string.length() - 1);
 		}
 		return string;
 	}
 
-	fn clean_lines(content: &java::lang::String, is_markdown_comment: bool) -> java::util::List {
+	fn clean_lines(content: &String, is_markdown_comment: bool) -> List {
 		let lines: [String; _] = content.split(&crate::com::github::javaparser::utils::line_separator::LineSeparator::System.as_raw_string());
 		if lines.length == 0 {
 			return Collections::emptyList();
 		}
 		let mut cleaned_lines: List = Arrays::stream(lines).map(|l| {
-			let asterisk_or_last_md_slash_index: i32 = crate::com::github::javaparser::javadoc_parser::JavadocParser::starts_with_asterisk_or_md_slash(l);
+			let asterisk_or_last_md_slash_index: i32 = JavadocParser::starts_with_asterisk_or_md_slash(l);
 			if asterisk_or_last_md_slash_index == -1 {
 				return l;
 			}
@@ -102,7 +104,7 @@ impl JavadocParser {
 	/// For markdown comments where lines start with ///, this would be the index of the third /. This is used to strip
 	/// the relevant prefix string when cleaning lines as part of the Javadoc parsing process.
 	/// It is made visible for testing
-	fn starts_with_asterisk_or_md_slash(line: &java::lang::String) -> i32 {
+	fn starts_with_asterisk_or_md_slash(line: &String) -> i32 {
 		{
 			let mut i: i32 = 0;
 			let mut md_slash_count: i32 = 0;
@@ -126,6 +128,6 @@ impl JavadocParser {
 	}
 }
 
-static BLOCK_TAG_PREFIX: java::lang::String = "@";
+static BLOCK_TAG_PREFIX: String = "@";
 
-static BLOCK_PATTERN: java::util::regex::Pattern = Pattern::compile("^\\s*" + crate::com::github::javaparser::javadoc_parser::BLOCK_TAG_PREFIX, Pattern::MULTILINE);
+static BLOCK_PATTERN: Pattern = Pattern::compile("^\\s*" + crate::com::github::javaparser::javadoc_parser::BLOCK_TAG_PREFIX, Pattern::MULTILINE);

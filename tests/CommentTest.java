@@ -55,6 +55,8 @@ public class CommentTest {
 				///! Licence
 				// Comment
 				
+				use crate::y::*;
+
 				/// Class.
 				pub struct C;
 				""");

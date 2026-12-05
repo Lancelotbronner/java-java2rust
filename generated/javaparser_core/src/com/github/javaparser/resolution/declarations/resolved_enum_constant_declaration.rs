@@ -1,12 +1,15 @@
+use crate::com::github::javaparser::resolution::declarations::*;
+use java::lang::*;
+
 /// @author Federico Tomassetti
-pub trait ResolvedEnumConstantDeclaration: crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration {
-	fn get_name(&self) -> java::lang::String;
+pub trait ResolvedEnumConstantDeclaration: ResolvedValueDeclaration {
+	fn get_name(&self) -> String;
 
 	fn is_enum_constant(&self) -> bool {
 		return true;
 	}
 
-	fn as_enum_constant(&self) -> crate::com::github::javaparser::resolution::declarations::resolved_enum_constant_declaration::ResolvedEnumConstantDeclaration {
+	fn as_enum_constant(&self) -> ResolvedEnumConstantDeclaration {
 		return self;
 	}
 }

@@ -19,6 +19,9 @@
  * GNU Lesser General Public License for more details.
  */
 
+use crate::com::github::javaparser::*;
+use java::lang::*;
+
 pub struct AbstractCharStream {
 	m_n_tab_size: i32 = 1,
 	buffer: &[u16],
@@ -71,12 +74,12 @@ impl AbstractCharStream {
 			},
 			'F' => 15,
 			_ => {
-				return Err(IOException::new("Invalid hex char '" + c + "' (=" + c as i32 + ") provided!"));
+				return Err(java::io::IOException::new("Invalid hex char '" + c + "' (=" + c as i32 + ") provided!"));
 			}
 		}
 	}
 
-	pub fn new(n_start_line: i32, n_start_column: i32, n_buffer_size: i32) -> crate::com::github::javaparser::abstract_char_stream::AbstractCharStream {
+	pub fn new(n_start_line: i32, n_start_column: i32, n_buffer_size: i32) -> AbstractCharStream {
 		let mut self_ = AbstractCharStream {
 			buffer: null,
 			bufsize: 0,
@@ -145,9 +148,9 @@ impl AbstractCharStream {
 		if b_wrap_around {
 			// Move from offset "tokenBegin" to offset 0
 			// arraycopy(src, srcPos, dest, destPos, length)
-			// copy the "tail end" to the "start" (index 0) of the new buffer array 
+			// copy the "tail end" to the "start" (index 0) of the new buffer array
 			System::arraycopy(self.buffer, self.token_begin, newbuffer, 0, n_preserved_chars);
-			// copy the remaining "wrap around" content of the buffer from the start of the original buffer (starting at srcPos index 0) 
+			// copy the remaining "wrap around" content of the buffer from the start of the original buffer (starting at srcPos index 0)
 			System::arraycopy(self.buffer, 0, newbuffer, n_preserved_chars, self.bufpos);
 			// swap the new buffer in place of the old buffer
 			self.buffer = newbuffer;
@@ -185,7 +188,7 @@ impl AbstractCharStream {
 				self.bufpos = 0;
 				self.max_next_char_ind = 0;
 			} else if self.token_begin > n_half_buffer_size {
-				// The token started in the second half - fill the front part 
+				// The token started in the second half - fill the front part
 				self.bufpos = 0;
 				self.max_next_char_ind = 0;
 				// Available bytes are > 50%
@@ -196,7 +199,7 @@ impl AbstractCharStream {
 				self.expand_buff(false);
 			}
 		} else {
-			// A token was read across array boundaries 
+			// A token was read across array boundaries
 			if self.available > self.token_begin {
 				self.available = self.bufsize;
 			} else if (self.token_begin - self.available) < n_half_buffer_size {
@@ -223,13 +226,13 @@ impl AbstractCharStream {
 					return Err(e);
 				};
 				// Caught down below and re-thrown
-				break 'try0 Err(IOException::new("PGCC end of stream"));
+				break 'try0 Err(java::io::IOException::new("PGCC end of stream"));
 			}
 			self.max_next_char_ind += n_chars_read;
 			break 'try0 Ok(());
 		};
 		match r0 {
-			Err(ex) if java::lang::instance_of::<IOException>(ex) => {
+			Err(ex) if java::lang::instance_of::<java::io::IOException>(ex) => {
 				self.bufpos -= 1;
 				// ?What is the reason of this? Backup of 0 does nothing
 				self.backup(0)?;
@@ -340,7 +343,7 @@ impl AbstractCharStream {
 		}
 	}
 
-	pub fn get_image(&self) -> java::lang::String {
+	pub fn get_image(&self) -> String {
 		if self.bufpos >= self.token_begin {
 			// from tokenBegin to bufpos
 			return String::new(self.buffer, self.token_begin, self.bufpos - self.token_begin + 1);
@@ -435,4 +438,4 @@ impl AbstractCharStream {
 	}
 }
 
-impl crate::com::github::javaparser::char_stream::CharStream for AbstractCharStream {}
+impl CharStream for AbstractCharStream {}

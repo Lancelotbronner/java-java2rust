@@ -1,19 +1,20 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::*;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::LinkedList;
 use java::util::List;
 
 /// @author Federico Tomassetti
 pub struct InferenceVariableSubstitution {
-	inference_variables: java::util::List,
-	types: java::util::List,
+	inference_variables: List,
+	types: List,
 }
 
 impl InferenceVariableSubstitution {
-	pub fn empty() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable_substitution::InferenceVariableSubstitution {
+	pub fn empty() -> InferenceVariableSubstitution {
 		return crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable_substitution::EMPTY;
 	}
 
-	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable_substitution::InferenceVariableSubstitution {
+	fn new() -> InferenceVariableSubstitution {
 		let mut self_ = InferenceVariableSubstitution {
 			inference_variables: null,
 			types: null,
@@ -24,7 +25,7 @@ impl InferenceVariableSubstitution {
 		self_
 	}
 
-	pub fn with_pair(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable_substitution::InferenceVariableSubstitution {
+	pub fn with_pair(&self, inference_variable: &InferenceVariable, r#type: &ResolvedType) -> InferenceVariableSubstitution {
 		let new_instance: InferenceVariableSubstitution = InferenceVariableSubstitution::new();
 		new_instance.inferenceVariables.addAll(self.inferenceVariables);
 		new_instance.types.addAll(self.types);
@@ -34,4 +35,4 @@ impl InferenceVariableSubstitution {
 	}
 }
 
-static EMPTY: crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable_substitution::InferenceVariableSubstitution = InferenceVariableSubstitution::new();
+static EMPTY: InferenceVariableSubstitution = InferenceVariableSubstitution::new();

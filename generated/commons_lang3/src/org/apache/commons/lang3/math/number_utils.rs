@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::math::*;
+use java::lang::*;
 use java::lang::reflect::Array;
 use java::math::BigDecimal;
 use java::math::BigInteger;
@@ -59,7 +61,7 @@ impl NumberUtils {
 	/// @param str a {@link String} to convert, may be null.
 	/// @return converted {@link BigDecimal} (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
-	pub fn create_big_decimal(str: &java::lang::String) -> java::math::BigDecimal {
+	pub fn create_big_decimal(str: &String) -> BigDecimal {
 		if str == null {
 			unimplemented!();
 		}
@@ -79,7 +81,7 @@ impl NumberUtils {
 	/// @return converted {@link BigInteger} (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
 	/// @since 3.2
-	pub fn create_big_integer(str: &java::lang::String) -> java::math::BigInteger {
+	pub fn create_big_integer(str: &String) -> BigInteger {
 		if str == null {
 			unimplemented!();
 		}
@@ -123,7 +125,7 @@ impl NumberUtils {
 	/// @param str a {@link String} to convert, may be null.
 	/// @return converted {@link Double} (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
-	pub fn create_double(str: &java::lang::String) -> java::lang::Double {
+	pub fn create_double(str: &String) -> Double {
 		if str == null {
 			unimplemented!();
 		}
@@ -137,7 +139,7 @@ impl NumberUtils {
 	/// @param str a {@link String} to convert, may be null.
 	/// @return converted {@link Float} (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
-	pub fn create_float(str: &java::lang::String) -> java::lang::Float {
+	pub fn create_float(str: &String) -> Float {
 		if str == null {
 			unimplemented!();
 		}
@@ -152,7 +154,7 @@ impl NumberUtils {
 	/// @param str a {@link String} to convert, may be null.
 	/// @return converted {@link Integer} (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
-	pub fn create_integer(str: &java::lang::String) -> java::lang::Integer {
+	pub fn create_integer(str: &String) -> Integer {
 		if str == null {
 			unimplemented!();
 		}
@@ -169,7 +171,7 @@ impl NumberUtils {
 	/// @return converted {@link Long} (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
 	/// @since 3.1
-	pub fn create_long(str: &java::lang::String) -> java::lang::Long {
+	pub fn create_long(str: &String) -> Long {
 		if str == null {
 			unimplemented!();
 		}
@@ -201,7 +203,7 @@ impl NumberUtils {
 	/// @param str String containing a number, may be null.
 	/// @return Number created from the string (or null if the input is null).
 	/// @throws NumberFormatException if the value cannot be converted.
-	pub fn create_number(str: &java::lang::String) -> java::lang::Number {
+	pub fn create_number(str: &String) -> Number {
 		if str == null {
 			unimplemented!();
 		}
@@ -211,7 +213,7 @@ impl NumberUtils {
 		// Need to deal with all possible hex prefixes here
 		/* final */ let hex_prefixes: [String; _] = ["0x", "0X", "#"];
 		/* final */ let length: i32 = str.length();
-		/* final */ let offset: i32 = if crate::org::apache::commons::lang3::math::number_utils::NumberUtils::is_sign(&str.charAt(0)) { 1 } else { 0 };
+		/* final */ let offset: i32 = if NumberUtils::is_sign(&str.charAt(0)) { 1 } else { 0 };
 		let mut pfx_len: i32 = 0;
 		for /* final */ pfx in hex_prefixes {
 			if str.startsWith(pfx, offset) {
@@ -233,13 +235,13 @@ impl NumberUtils {
 			/* final */ let hex_digits: i32 = length - pfx_len;
 			if hex_digits > 16 || hex_digits == 16 && first_sig_digit > '7' {
 				// too many for Long
-				return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_big_integer(str)?;
+				return NumberUtils::create_big_integer(str)?;
 			}
 			if hex_digits > 8 || hex_digits == 8 && first_sig_digit > '7' {
 				// too many for an int
-				return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_long(str);
+				return NumberUtils::create_long(str);
 			}
-			return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_integer(str);
+			return NumberUtils::create_integer(str);
 		}
 		/* final */ let last_char: char = str.charAt(length - 1);
 		/* final */ let mut mant: String;
@@ -265,17 +267,17 @@ impl NumberUtils {
 				// No exponent, but there may be a type character to remove
 				dec = str.substring(dec_pos + 1, if request_type { length - 1 } else { length });
 			}
-			mant = crate::org::apache::commons::lang3::math::number_utils::NumberUtils::get_mantissa(str, dec_pos)?;
+			mant = NumberUtils::get_mantissa(str, dec_pos)?;
 		} else {
 			if exp_pos > -1 {
 				if exp_pos > length {
 					// prevents double exponent causing IOOBE
 					return Err(NumberFormatException::new(str + " is not a valid number."));
 				}
-				mant = crate::org::apache::commons::lang3::math::number_utils::NumberUtils::get_mantissa(str, exp_pos)?;
+				mant = NumberUtils::get_mantissa(str, exp_pos)?;
 			} else {
 				// No decimal, no exponent, but there may be a type character to remove
-				mant = crate::org::apache::commons::lang3::math::number_utils::NumberUtils::get_mantissa(str, if request_type { length - 1 } else { length })?;
+				mant = NumberUtils::get_mantissa(str, if request_type { length - 1 } else { length })?;
 			}
 			dec = null;
 		}
@@ -291,9 +293,9 @@ impl NumberUtils {
 				'l' => {
 				},
 				'L' => {
-					if dec == null && exp == null && (!numeric.isEmpty() && numeric.charAt(0) == '-' && crate::org::apache::commons::lang3::math::number_utils::NumberUtils::is_digits(&numeric.substring(1)) || crate::org::apache::commons::lang3::math::number_utils::NumberUtils::is_digits(numeric)) {
+					if dec == null && exp == null && (!numeric.isEmpty() && numeric.charAt(0) == '-' && NumberUtils::is_digits(&numeric.substring(1)) || NumberUtils::is_digits(numeric)) {
 						let r0 = 'try0: {
-							return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_long(numeric);
+							return NumberUtils::create_long(numeric);
 							break 'try0 Ok(());
 						};
 						match r0 {
@@ -301,10 +303,10 @@ impl NumberUtils {
 							},
 							Err(_) => (),
 							Ok(_) => {
-								return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_long(numeric);
+								return NumberUtils::create_long(numeric);
 							}
 						}
-						return match crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_big_integer(numeric) {
+						return match NumberUtils::create_big_integer(numeric) {
 							Err(e) => break 'try0 Err(e),
 							Ok(s) => s,
 						};
@@ -315,8 +317,8 @@ impl NumberUtils {
 				},
 				'F' => {
 					let r0 = 'try0: {
-						/* final */ let f: Float = crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_float(str);
-						if !(f.isInfinite() || f.floatValue() == 0.0F && !crate::org::apache::commons::lang3::math::number_utils::NumberUtils::is_zero(mant, dec)) {
+						/* final */ let f: Float = NumberUtils::create_float(str);
+						if !(f.isInfinite() || f.floatValue() == 0.0F && !NumberUtils::is_zero(mant, dec)) {
 							// has non-zeros in it, then float does not have the precision we want
 							return f;
 						}
@@ -334,8 +336,8 @@ impl NumberUtils {
 				},
 				'D' => {
 					let r1 = 'try1: {
-						/* final */ let d: Double = crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_double(str);
-						if !(d.isInfinite() || d.doubleValue() == 0.0 && !crate::org::apache::commons::lang3::math::number_utils::NumberUtils::is_zero(mant, dec)) {
+						/* final */ let d: Double = NumberUtils::create_double(str);
+						if !(d.isInfinite() || d.doubleValue() == 0.0 && !NumberUtils::is_zero(mant, dec)) {
 							return d;
 						}
 						break 'try1 Ok(());
@@ -347,7 +349,7 @@ impl NumberUtils {
 						Ok(_) => (),
 					}
 					let r2 = 'try2: {
-						return match crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_big_decimal(numeric) {
+						return match NumberUtils::create_big_decimal(numeric) {
 							Err(e) => break 'try2 Err(e),
 							Ok(s) => s,
 						};
@@ -358,7 +360,7 @@ impl NumberUtils {
 						},
 						Err(_) => (),
 						Ok(_) => {
-							return match crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_big_decimal(numeric) {
+							return match NumberUtils::create_big_decimal(numeric) {
 								Err(e) => break 'try2 Err(e),
 								Ok(s) => s,
 							};
@@ -380,7 +382,7 @@ impl NumberUtils {
 		if dec == null && exp == null {
 			// Must be an Integer, Long, Biginteger
 			let r2 = 'try2: {
-				return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_integer(str);
+				return NumberUtils::create_integer(str);
 				break 'try2 Ok(());
 			};
 			match r2 {
@@ -388,11 +390,11 @@ impl NumberUtils {
 				},
 				Err(_) => (),
 				Ok(_) => {
-					return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_integer(str);
+					return NumberUtils::create_integer(str);
 				}
 			}
 			let r3 = 'try3: {
-				return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_long(str);
+				return NumberUtils::create_long(str);
 				break 'try3 Ok(());
 			};
 			match r3 {
@@ -400,23 +402,23 @@ impl NumberUtils {
 				},
 				Err(_) => (),
 				Ok(_) => {
-					return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_long(str);
+					return NumberUtils::create_long(str);
 				}
 			}
-			return match crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_big_integer(str) {
+			return match NumberUtils::create_big_integer(str) {
 				Err(e) => break 'try3 Err(e),
 				Ok(s) => s,
 			};
 		}
 		// Must be a Float, Double, BigDecimal
 		let r4 = 'try4: {
-			/* final */ let f: Float = crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_float(str);
-			/* final */ let d: Double = crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_double(str);
-			if !f.isInfinite() && !(f.floatValue() == 0.0F && !crate::org::apache::commons::lang3::math::number_utils::NumberUtils::is_zero(mant, dec)) && f.toString().equals(&d.toString()) {
+			/* final */ let f: Float = NumberUtils::create_float(str);
+			/* final */ let d: Double = NumberUtils::create_double(str);
+			if !f.isInfinite() && !(f.floatValue() == 0.0F && !NumberUtils::is_zero(mant, dec)) && f.toString().equals(&d.toString()) {
 				return f;
 			}
-			if !d.isInfinite() && !(d.doubleValue() == 0.0 && !crate::org::apache::commons::lang3::math::number_utils::NumberUtils::is_zero(mant, dec)) {
-				/* final */ let b: BigDecimal = match crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_big_decimal(str) {
+			if !d.isInfinite() && !(d.doubleValue() == 0.0 && !NumberUtils::is_zero(mant, dec)) {
+				/* final */ let b: BigDecimal = match NumberUtils::create_big_decimal(str) {
 					Err(e) => break 'try4 Err(e),
 					Ok(s) => s,
 				};
@@ -433,7 +435,7 @@ impl NumberUtils {
 			Err(_) => (),
 			Ok(_) => (),
 		}
-		return match crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_big_decimal(str) {
+		return match NumberUtils::create_big_decimal(str) {
 			Err(e) => break 'try4 Err(e),
 			Ok(s) => s,
 		};
@@ -447,9 +449,9 @@ impl NumberUtils {
 	/// @param stopPos the position of the exponent or decimal point.
 	/// @return mantissa of the given number.
 	/// @throws NumberFormatException if no mantissa can be retrieved.
-	fn get_mantissa(str: &java::lang::String, stop_pos: i32) -> java::lang::String {
+	fn get_mantissa(str: &String, stop_pos: i32) -> String {
 		/* final */ let first_char: char = str.charAt(0);
-		/* final */ let has_sign: bool = crate::org::apache::commons::lang3::math::number_utils::NumberUtils::is_sign(first_char);
+		/* final */ let has_sign: bool = NumberUtils::is_sign(first_char);
 		/* final */ let length: i32 = str.length();
 		if length <= (if has_sign { 1 } else { 0 }) || length < stop_pos {
 			return Err(NumberFormatException::new(str + " is not a valid number."));
@@ -463,7 +465,7 @@ impl NumberUtils {
 	/// </p>
 	/// @param str the String to check.
 	/// @return if it is all zeros or {@code null}.
-	fn is_all_zeros(str: &java::lang::String) -> bool {
+	fn is_all_zeros(str: &String) -> bool {
 		if str == null {
 			return true;
 		}
@@ -497,7 +499,7 @@ impl NumberUtils {
 	/// @param str the {@link String} to check.
 	/// @return {@code true} if the string is a correctly formatted number.
 	/// @since 3.5
-	pub fn is_creatable(str: &java::lang::String) -> bool {
+	pub fn is_creatable(str: &String) -> bool {
 		if StringUtils::is_empty(str) {
 			return false;
 		}
@@ -508,7 +510,7 @@ impl NumberUtils {
 		let mut allow_signs: bool = false;
 		let mut found_digit: bool = false;
 		// deal with any possible sign up front
-		/* final */ let start: i32 = if crate::org::apache::commons::lang3::math::number_utils::NumberUtils::is_sign(chars[0]) { 1 } else { 0 };
+		/* final */ let start: i32 = if NumberUtils::is_sign(chars[0]) { 1 } else { 0 };
 		if sz > start + 1 && chars[start] == '0' && !StringUtils::contains(str, '.') {
 			// leading 0, skip if is a decimal number
 			if chars[start + 1] == 'x' || chars[start + 1] == 'X' {
@@ -569,7 +571,7 @@ impl NumberUtils {
 				}
 				has_exp = true;
 				allow_signs = true;
-			} else if crate::org::apache::commons::lang3::math::number_utils::NumberUtils::is_sign(chars[i]) {
+			} else if NumberUtils::is_sign(chars[i]) {
 				if !allow_signs {
 					return false;
 				}
@@ -618,7 +620,7 @@ impl NumberUtils {
 	/// </p>
 	/// @param str the {@link String} to check
 	/// @return {@code true} if str contains only Unicode numeric
-	pub fn is_digits(str: &java::lang::String) -> bool {
+	pub fn is_digits(str: &String) -> bool {
 		return StringUtils::is_numeric(str);
 	}
 
@@ -641,8 +643,8 @@ impl NumberUtils {
 	/// @return {@code true} if the string is a correctly formatted number.
 	/// @since 3.3 the code supports hexadecimal {@code 0Xhhh} an octal {@code 0ddd} validation.
 	/// @deprecated This feature will be removed in Lang 4, use {@link NumberUtils#isCreatable(String)} instead.
-	pub fn is_number(str: &java::lang::String) -> bool {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::is_creatable(str);
+	pub fn is_number(str: &String) -> bool {
+		return NumberUtils::is_creatable(str);
 	}
 
 	/// Checks whether the given String is a parsable number.
@@ -659,7 +661,7 @@ impl NumberUtils {
 	/// @param str the String to check.
 	/// @return {@code true} if the string is a parsable number.
 	/// @since 3.4
-	pub fn is_parsable(str: &java::lang::String) -> bool {
+	pub fn is_parsable(str: &String) -> bool {
 		if StringUtils::is_empty(str) {
 			return false;
 		}
@@ -670,9 +672,9 @@ impl NumberUtils {
 			if str.length() == 1 {
 				return false;
 			}
-			return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::with_decimals_parsing(str, 1);
+			return NumberUtils::with_decimals_parsing(str, 1);
 		}
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::with_decimals_parsing(str, 0);
+		return NumberUtils::with_decimals_parsing(str, 0);
 	}
 
 	fn is_sign(ch: u16) -> bool {
@@ -702,8 +704,8 @@ impl NumberUtils {
 	/// @param mant the mantissa decimal digits before the decimal point (sign must be removed; never null).
 	/// @param dec  the decimal digits after the decimal point (exponent and type specifier removed; can be null)
 	/// @return true if the magnitude is zero.
-	fn is_zero(mant: &java::lang::String, dec: &java::lang::String) -> bool {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::is_all_zeros(mant) && crate::org::apache::commons::lang3::math::number_utils::NumberUtils::is_all_zeros(dec);
+	fn is_zero(mant: &String, dec: &String) -> bool {
+		return NumberUtils::is_all_zeros(mant) && NumberUtils::is_all_zeros(dec);
 	}
 
 	/// Returns the maximum value in an array.
@@ -714,7 +716,7 @@ impl NumberUtils {
 	/// @since 3.4 Changed signature from max(byte[]) to max(byte...).
 	pub fn max(array: &[i8]) -> i8 {
 		// Validates input
-		crate::org::apache::commons::lang3::math::number_utils::NumberUtils::validate_array(array);
+		NumberUtils::validate_array(array);
 		// Finds and returns max
 		let mut max: i8 = array[0];
 		for i in 1..array.length {
@@ -749,7 +751,7 @@ impl NumberUtils {
 	/// @since 3.4 Changed signature from max(double[]) to max(double...)
 	pub fn max(array: &[f64]) -> f64 {
 		// Validates input
-		crate::org::apache::commons::lang3::math::number_utils::NumberUtils::validate_array(array);
+		NumberUtils::validate_array(array);
 		// Finds and returns max
 		let mut max: f64 = array[0];
 		for j in 1..array.length {
@@ -785,7 +787,7 @@ impl NumberUtils {
 	/// @since 3.4 Changed signature from max(float[]) to max(float...).
 	pub fn max(array: &[f32]) -> f32 {
 		// Validates input
-		crate::org::apache::commons::lang3::math::number_utils::NumberUtils::validate_array(array);
+		NumberUtils::validate_array(array);
 		// Finds and returns max
 		let mut max: f32 = array[0];
 		for j in 1..array.length {
@@ -854,7 +856,7 @@ impl NumberUtils {
 	/// @since 3.4 Changed signature from max(int[]) to max(int...).
 	pub fn max(array: &[i32]) -> i32 {
 		// Validates input
-		crate::org::apache::commons::lang3::math::number_utils::NumberUtils::validate_array(array);
+		NumberUtils::validate_array(array);
 		// Finds and returns max
 		let mut max: i32 = array[0];
 		for j in 1..array.length {
@@ -888,7 +890,7 @@ impl NumberUtils {
 	/// @since 3.4 Changed signature from max(long[]) to max(long...).
 	pub fn max(array: &[i64]) -> i64 {
 		// Validates input
-		crate::org::apache::commons::lang3::math::number_utils::NumberUtils::validate_array(array);
+		NumberUtils::validate_array(array);
 		// Finds and returns max
 		let mut max: i64 = array[0];
 		for j in 1..array.length {
@@ -923,7 +925,7 @@ impl NumberUtils {
 	/// @since 3.4 Changed signature from max(short[]) to max(short...).
 	pub fn max(array: &[i16]) -> i16 {
 		// Validates input
-		crate::org::apache::commons::lang3::math::number_utils::NumberUtils::validate_array(array);
+		NumberUtils::validate_array(array);
 		// Finds and returns max
 		let mut max: i16 = array[0];
 		for i in 1..array.length {
@@ -957,7 +959,7 @@ impl NumberUtils {
 	/// @since 3.4 Changed signature from min(byte[]) to min(byte...).
 	pub fn min(array: &[i8]) -> i8 {
 		// Validates input
-		crate::org::apache::commons::lang3::math::number_utils::NumberUtils::validate_array(array);
+		NumberUtils::validate_array(array);
 		// Finds and returns min
 		let mut min: i8 = array[0];
 		for i in 1..array.length {
@@ -992,7 +994,7 @@ impl NumberUtils {
 	/// @since 3.4 Changed signature from min(double[]) to min(double...).
 	pub fn min(array: &[f64]) -> f64 {
 		// Validates input
-		crate::org::apache::commons::lang3::math::number_utils::NumberUtils::validate_array(array);
+		NumberUtils::validate_array(array);
 		// Finds and returns min
 		let mut min: f64 = array[0];
 		for i in 1..array.length {
@@ -1028,7 +1030,7 @@ impl NumberUtils {
 	/// @since 3.4 Changed signature from min(float[]) to min(float...).
 	pub fn min(array: &[f32]) -> f32 {
 		// Validates input
-		crate::org::apache::commons::lang3::math::number_utils::NumberUtils::validate_array(array);
+		NumberUtils::validate_array(array);
 		// Finds and returns min
 		let mut min: f32 = array[0];
 		for i in 1..array.length {
@@ -1063,7 +1065,7 @@ impl NumberUtils {
 	/// @since 3.4 Changed signature from min(int[]) to min(int...).
 	pub fn min(array: &[i32]) -> i32 {
 		// Validates input
-		crate::org::apache::commons::lang3::math::number_utils::NumberUtils::validate_array(array);
+		NumberUtils::validate_array(array);
 		// Finds and returns min
 		let mut min: i32 = array[0];
 		for j in 1..array.length {
@@ -1097,7 +1099,7 @@ impl NumberUtils {
 	/// @since 3.4 Changed signature from min(long[]) to min(long...).
 	pub fn min(array: &[i64]) -> i64 {
 		// Validates input
-		crate::org::apache::commons::lang3::math::number_utils::NumberUtils::validate_array(array);
+		NumberUtils::validate_array(array);
 		// Finds and returns min
 		let mut min: i64 = array[0];
 		for i in 1..array.length {
@@ -1132,7 +1134,7 @@ impl NumberUtils {
 	/// @since 3.4 Changed signature from min(short[]) to min(short...).
 	pub fn min(array: &[i16]) -> i16 {
 		// Validates input
-		crate::org::apache::commons::lang3::math::number_utils::NumberUtils::validate_array(array);
+		NumberUtils::validate_array(array);
 		// Finds and returns min
 		let mut min: i16 = array[0];
 		for i in 1..array.length {
@@ -1170,8 +1172,8 @@ impl NumberUtils {
 	/// @param str the string to convert, may be null.
 	/// @return the byte represented by the string, or {@code zero} if conversion fails.
 	/// @since 2.5
-	pub fn to_byte(str: &java::lang::String) -> i8 {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_byte(str, 0 as i8);
+	pub fn to_byte(str: &String) -> i8 {
+		return NumberUtils::to_byte(str, 0 as i8);
 	}
 
 	/// Converts a {@link String} to a {@code byte}, returning a default value if the conversion fails.
@@ -1187,7 +1189,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the byte represented by the string, or the default if conversion fails.
 	/// @since 2.5
-	pub fn to_byte(str: &java::lang::String, default_value: i8) -> i8 {
+	pub fn to_byte(str: &String, default_value: i8) -> i8 {
 		let r0 = 'try0: {
 			return Byte::parseByte(str);
 			break 'try0 Ok(());
@@ -1216,8 +1218,8 @@ impl NumberUtils {
 	/// @param value the {@link BigDecimal} to convert, may be {@code null}.
 	/// @return the double represented by the {@link BigDecimal} or {@code 0.0d} if the {@link BigDecimal} is {@code null}.
 	/// @since 3.8
-	pub fn to_double(value: &java::math::BigDecimal) -> f64 {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_double(value, 0.0);
+	pub fn to_double(value: &BigDecimal) -> f64 {
+		return NumberUtils::to_double(value, 0.0);
 	}
 
 	/// Converts a {@link BigDecimal} to a {@code double}.
@@ -1232,7 +1234,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the double represented by the {@link BigDecimal} or the defaultValue if the {@link BigDecimal} is {@code null}.
 	/// @since 3.8
-	pub fn to_double(value: &java::math::BigDecimal, default_value: f64) -> f64 {
+	pub fn to_double(value: &BigDecimal, default_value: f64) -> f64 {
 		return if value == null { default_value } else { value.doubleValue() };
 	}
 
@@ -1248,8 +1250,8 @@ impl NumberUtils {
 	/// @param str the string to convert, may be {@code null}.
 	/// @return the double represented by the string, or {@code 0.0d} if conversion fails.
 	/// @since 2.1
-	pub fn to_double(str: &java::lang::String) -> f64 {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_double(str, 0.0);
+	pub fn to_double(str: &String) -> f64 {
+		return NumberUtils::to_double(str, 0.0);
 	}
 
 	/// Converts a {@link String} to a {@code double}, returning a default value if the conversion fails.
@@ -1265,7 +1267,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the double represented by the string, or defaultValue if conversion fails.
 	/// @since 2.1
-	pub fn to_double(str: &java::lang::String, default_value: f64) -> f64 {
+	pub fn to_double(str: &String, default_value: f64) -> f64 {
 		let r0 = 'try0: {
 			return Double::parseDouble(str);
 			break 'try0 Ok(());
@@ -1295,8 +1297,8 @@ impl NumberUtils {
 	/// @param str the string to convert, may be {@code null}.
 	/// @return the float represented by the string, or {@code 0.0f} if conversion fails.
 	/// @since 2.1
-	pub fn to_float(str: &java::lang::String) -> f32 {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_float(str, 0.0f);
+	pub fn to_float(str: &String) -> f32 {
+		return NumberUtils::to_float(str, 0.0f);
 	}
 
 	/// Converts a {@link String} to a {@code float}, returning a default value if the conversion fails.
@@ -1312,7 +1314,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the float represented by the string, or defaultValue if conversion fails.
 	/// @since 2.1
-	pub fn to_float(str: &java::lang::String, default_value: f32) -> f32 {
+	pub fn to_float(str: &String, default_value: f32) -> f32 {
 		let r0 = 'try0: {
 			return Float::parseFloat(str);
 			break 'try0 Ok(());
@@ -1342,8 +1344,8 @@ impl NumberUtils {
 	/// @param str the string to convert, may be null.
 	/// @return the int represented by the string, or {@code zero} if conversion fails.
 	/// @since 2.1
-	pub fn to_int(str: &java::lang::String) -> i32 {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_int(str, 0);
+	pub fn to_int(str: &String) -> i32 {
+		return NumberUtils::to_int(str, 0);
 	}
 
 	/// Converts a {@link String} to an {@code int}, returning a default value if the conversion fails.
@@ -1359,7 +1361,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the int represented by the string, or the default if conversion fails.
 	/// @since 2.1
-	pub fn to_int(str: &java::lang::String, default_value: i32) -> i32 {
+	pub fn to_int(str: &String, default_value: i32) -> i32 {
 		let r0 = 'try0: {
 			return Integer::parseInt(str);
 			break 'try0 Ok(());
@@ -1389,8 +1391,8 @@ impl NumberUtils {
 	/// @param str the string to convert, may be null.
 	/// @return the long represented by the string, or {@code 0} if conversion fails.
 	/// @since 2.1
-	pub fn to_long(str: &java::lang::String) -> i64 {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_long(str, 0);
+	pub fn to_long(str: &String) -> i64 {
+		return NumberUtils::to_long(str, 0);
 	}
 
 	/// Converts a {@link String} to a {@code long}, returning a default value if the conversion fails.
@@ -1406,7 +1408,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the long represented by the string, or the default if conver sion fails.
 	/// @since 2.1
-	pub fn to_long(str: &java::lang::String, default_value: i64) -> i64 {
+	pub fn to_long(str: &String, default_value: i64) -> i64 {
 		let r0 = 'try0: {
 			return Long::parseLong(str);
 			break 'try0 Ok(());
@@ -1432,8 +1434,8 @@ impl NumberUtils {
 	/// @param value the {@link BigDecimal} to convert, may be null.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: &java::math::BigDecimal) -> java::math::BigDecimal {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, crate::org::apache::commons::lang3::math::number_utils::INTEGER_TWO, RoundingMode::HALF_EVEN);
+	pub fn to_scaled_big_decimal(value: &BigDecimal) -> BigDecimal {
+		return NumberUtils::to_scaled_big_decimal(value, crate::org::apache::commons::lang3::math::number_utils::INTEGER_TWO, RoundingMode::HALF_EVEN);
 	}
 
 	/// Converts a {@link BigDecimal} to a {@link BigDecimal} whose scale is the specified value with a {@link RoundingMode} applied. If the input {@code value}
@@ -1443,7 +1445,7 @@ impl NumberUtils {
 	/// @param roundingMode a rounding behavior for numerical operations capable of discarding precision.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: &java::math::BigDecimal, scale: i32, rounding_mode: &java::math::RoundingMode) -> java::math::BigDecimal {
+	pub fn to_scaled_big_decimal(value: &BigDecimal, scale: i32, rounding_mode: &RoundingMode) -> BigDecimal {
 		if value == null {
 			return BigDecimal::ZERO;
 		}
@@ -1458,8 +1460,8 @@ impl NumberUtils {
 	/// @param value the {@link Double} to convert, may be null.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: &java::lang::Double) -> java::math::BigDecimal {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, crate::org::apache::commons::lang3::math::number_utils::INTEGER_TWO, RoundingMode::HALF_EVEN);
+	pub fn to_scaled_big_decimal(value: &Double) -> BigDecimal {
+		return NumberUtils::to_scaled_big_decimal(value, crate::org::apache::commons::lang3::math::number_utils::INTEGER_TWO, RoundingMode::HALF_EVEN);
 	}
 
 	/// Converts a {@link Double} to a {@link BigDecimal} whose scale is the specified value with a {@link RoundingMode} applied. If the input {@code value} is
@@ -1469,11 +1471,11 @@ impl NumberUtils {
 	/// @param roundingMode a rounding behavior for numerical operations capable of discarding precision.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: &java::lang::Double, scale: i32, rounding_mode: &java::math::RoundingMode) -> java::math::BigDecimal {
+	pub fn to_scaled_big_decimal(value: &Double, scale: i32, rounding_mode: &RoundingMode) -> BigDecimal {
 		if value == null {
 			return BigDecimal::ZERO;
 		}
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(&BigDecimal::valueOf(value), scale, rounding_mode);
+		return NumberUtils::to_scaled_big_decimal(&BigDecimal::valueOf(value), scale, rounding_mode);
 	}
 
 	/// Converts a {@link Float} to a {@link BigDecimal} with a scale of two that has been rounded using {@code RoundingMode.HALF_EVEN}. If the supplied
@@ -1484,8 +1486,8 @@ impl NumberUtils {
 	/// @param value the {@link Float} to convert, may be null.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: &java::lang::Float) -> java::math::BigDecimal {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, crate::org::apache::commons::lang3::math::number_utils::INTEGER_TWO, RoundingMode::HALF_EVEN);
+	pub fn to_scaled_big_decimal(value: &Float) -> BigDecimal {
+		return NumberUtils::to_scaled_big_decimal(value, crate::org::apache::commons::lang3::math::number_utils::INTEGER_TWO, RoundingMode::HALF_EVEN);
 	}
 
 	/// Converts a {@link Float} to a {@link BigDecimal} whose scale is the specified value with a {@link RoundingMode} applied. If the input {@code value} is
@@ -1495,11 +1497,11 @@ impl NumberUtils {
 	/// @param roundingMode a rounding behavior for numerical operations capable of discarding precision.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: &java::lang::Float, scale: i32, rounding_mode: &java::math::RoundingMode) -> java::math::BigDecimal {
+	pub fn to_scaled_big_decimal(value: &Float, scale: i32, rounding_mode: &RoundingMode) -> BigDecimal {
 		if value == null {
 			return BigDecimal::ZERO;
 		}
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(&BigDecimal::valueOf(value), scale, rounding_mode);
+		return NumberUtils::to_scaled_big_decimal(&BigDecimal::valueOf(value), scale, rounding_mode);
 	}
 
 	/// Converts a {@link String} to a {@link BigDecimal} with a scale of two that has been rounded using {@code RoundingMode.HALF_EVEN}. If the supplied
@@ -1510,8 +1512,8 @@ impl NumberUtils {
 	/// @param value the {@link String} to convert, may be null.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: &java::lang::String) -> java::math::BigDecimal {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(value, crate::org::apache::commons::lang3::math::number_utils::INTEGER_TWO, RoundingMode::HALF_EVEN);
+	pub fn to_scaled_big_decimal(value: &String) -> BigDecimal {
+		return NumberUtils::to_scaled_big_decimal(value, crate::org::apache::commons::lang3::math::number_utils::INTEGER_TWO, RoundingMode::HALF_EVEN);
 	}
 
 	/// Converts a {@link String} to a {@link BigDecimal} whose scale is the specified value with a {@link RoundingMode} applied. If the input {@code value} is
@@ -1521,11 +1523,11 @@ impl NumberUtils {
 	/// @param roundingMode a rounding behavior for numerical operations capable of discarding precision.
 	/// @return the scaled, with appropriate rounding, {@link BigDecimal}.
 	/// @since 3.8
-	pub fn to_scaled_big_decimal(value: &java::lang::String, scale: i32, rounding_mode: &java::math::RoundingMode) -> java::math::BigDecimal {
+	pub fn to_scaled_big_decimal(value: &String, scale: i32, rounding_mode: &RoundingMode) -> BigDecimal {
 		if value == null {
 			return BigDecimal::ZERO;
 		}
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_scaled_big_decimal(&crate::org::apache::commons::lang3::math::number_utils::NumberUtils::create_big_decimal(value)?, scale, rounding_mode);
+		return NumberUtils::to_scaled_big_decimal(&NumberUtils::create_big_decimal(value)?, scale, rounding_mode);
 	}
 
 	/// Converts a {@link String} to a {@code short}, returning {@code zero} if the conversion fails.
@@ -1540,8 +1542,8 @@ impl NumberUtils {
 	/// @param str the string to convert, may be null.
 	/// @return the short represented by the string, or {@code zero} if conversion fails.
 	/// @since 2.5
-	pub fn to_short(str: &java::lang::String) -> i16 {
-		return crate::org::apache::commons::lang3::math::number_utils::NumberUtils::to_short(str, 0 as i16);
+	pub fn to_short(str: &String) -> i16 {
+		return NumberUtils::to_short(str, 0 as i16);
 	}
 
 	/// Converts a {@link String} to an {@code short}, returning a default value if the conversion fails.
@@ -1557,7 +1559,7 @@ impl NumberUtils {
 	/// @param defaultValue the default value.
 	/// @return the short represented by the string, or the default if conversion fails.
 	/// @since 2.5
-	pub fn to_short(str: &java::lang::String, default_value: i16) -> i16 {
+	pub fn to_short(str: &String, default_value: i16) -> i16 {
 		let r0 = 'try0: {
 			return Short::parseShort(str);
 			break 'try0 Ok(());
@@ -1579,12 +1581,12 @@ impl NumberUtils {
 	/// @param array the array to check.
 	/// @throws IllegalArgumentException if {@code array} is empty.
 	/// @throws NullPointerException     if {@code array} is {@code null}.
-	fn validate_array(array: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn validate_array(array: &Object) /* thrown(java.lang.IllegalArgumentException) */ {
 		Objects::requireNonNull(array, "array");
 		Validate::is_true(Array::getLength(array) != 0, "Array cannot be empty.")?;
 	}
 
-	fn with_decimals_parsing(str: &java::lang::String, begin_idx: i32) -> bool {
+	fn with_decimals_parsing(str: &String, begin_idx: i32) -> bool {
 		let mut decimal_points: i32 = 0;
 		for i in begin_idx..str.length() {
 			/* final */ let ch: char = str.charAt(i);
@@ -1602,50 +1604,50 @@ impl NumberUtils {
 		return true;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::math::number_utils::NumberUtils {
+	pub fn new() -> NumberUtils {
 	// empty
 		NumberUtils
 	}
 }
 
-pub static LONG_ZERO: java::lang::Long = Long::valueOf(0);
+pub static LONG_ZERO: Long = Long::valueOf(0);
 
-pub static LONG_ONE: java::lang::Long = Long::valueOf(1);
+pub static LONG_ONE: Long = Long::valueOf(1);
 
-pub static LONG_MINUS_ONE: java::lang::Long = Long::valueOf(-1);
+pub static LONG_MINUS_ONE: Long = Long::valueOf(-1);
 
-pub static INTEGER_ZERO: java::lang::Integer = Integer::valueOf(0);
+pub static INTEGER_ZERO: Integer = Integer::valueOf(0);
 
-pub static INTEGER_ONE: java::lang::Integer = Integer::valueOf(1);
+pub static INTEGER_ONE: Integer = Integer::valueOf(1);
 
-pub static INTEGER_TWO: java::lang::Integer = Integer::valueOf(2);
+pub static INTEGER_TWO: Integer = Integer::valueOf(2);
 
-pub static INTEGER_MINUS_ONE: java::lang::Integer = Integer::valueOf(-1);
+pub static INTEGER_MINUS_ONE: Integer = Integer::valueOf(-1);
 
-pub static SHORT_ZERO: java::lang::Short = Short::valueOf(0 as i16);
+pub static SHORT_ZERO: Short = Short::valueOf(0 as i16);
 
-pub static SHORT_ONE: java::lang::Short = Short::valueOf(1 as i16);
+pub static SHORT_ONE: Short = Short::valueOf(1 as i16);
 
-pub static SHORT_MINUS_ONE: java::lang::Short = Short::valueOf(-1 as i16);
+pub static SHORT_MINUS_ONE: Short = Short::valueOf(-1 as i16);
 
-pub static BYTE_ZERO: java::lang::Byte = Byte::valueOf(0 as i8);
+pub static BYTE_ZERO: Byte = Byte::valueOf(0 as i8);
 
-pub static BYTE_ONE: java::lang::Byte = Byte::valueOf(1 as i8);
+pub static BYTE_ONE: Byte = Byte::valueOf(1 as i8);
 
-pub static BYTE_MINUS_ONE: java::lang::Byte = Byte::valueOf(-1 as i8);
+pub static BYTE_MINUS_ONE: Byte = Byte::valueOf(-1 as i8);
 
-pub static DOUBLE_ZERO: java::lang::Double = Double::valueOf(0.0);
+pub static DOUBLE_ZERO: Double = Double::valueOf(0.0);
 
-pub static DOUBLE_ONE: java::lang::Double = Double::valueOf(1.0);
+pub static DOUBLE_ONE: Double = Double::valueOf(1.0);
 
-pub static DOUBLE_MINUS_ONE: java::lang::Double = Double::valueOf(-1.0);
+pub static DOUBLE_MINUS_ONE: Double = Double::valueOf(-1.0);
 
-pub static FLOAT_ZERO: java::lang::Float = Float::valueOf(0.0f);
+pub static FLOAT_ZERO: Float = Float::valueOf(0.0f);
 
-pub static FLOAT_ONE: java::lang::Float = Float::valueOf(1.0f);
+pub static FLOAT_ONE: Float = Float::valueOf(1.0f);
 
-pub static FLOAT_MINUS_ONE: java::lang::Float = Float::valueOf(-1.0f);
+pub static FLOAT_MINUS_ONE: Float = Float::valueOf(-1.0f);
 
-pub static LONG_INT_MAX_VALUE: java::lang::Long = Long::valueOf(Integer::MAX_VALUE);
+pub static LONG_INT_MAX_VALUE: Long = Long::valueOf(Integer::MAX_VALUE);
 
-pub static LONG_INT_MIN_VALUE: java::lang::Long = Long::valueOf(Integer::MIN_VALUE);
+pub static LONG_INT_MIN_VALUE: Long = Long::valueOf(Integer::MIN_VALUE);

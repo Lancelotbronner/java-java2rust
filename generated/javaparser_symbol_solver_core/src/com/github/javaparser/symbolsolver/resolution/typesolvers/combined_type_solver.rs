@@ -1,40 +1,42 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typesolvers::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
 use javaparser_core::com::github::javaparser::resolution::cache::cache::Cache;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
 use crate::com::github::javaparser::symbolsolver::cache::in_memory_cache::InMemoryCache;
-use java::util;
+use java::util::*;
 use java::util::function::Predicate;
 
 /// A container for type solvers. All solving is done by the contained type solvers.
 /// This helps you when an API asks for a single type solver, but you need several.
 /// @author Federico Tomassetti
 pub struct CombinedTypeSolver {
-	type_cache: javaparser_core::com::github::javaparser::resolution::cache::cache::Cache,
-	parent: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	elements: java::util::List = ArrayList::new(),
-	exception_handler: java::util::function::Predicate,
+	type_cache: Cache,
+	parent: TypeSolver,
+	elements: List = ArrayList::new(),
+	exception_handler: Predicate,
 }
 
 impl CombinedTypeSolver {
-	pub fn new(elements: &[javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver]) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
+	pub fn new(elements: &[TypeSolver]) -> CombinedTypeSolver {
 		CombinedTypeSolver::new(&Arrays::asList(elements))
 	}
 
-	pub fn new(exception_handler: &java::util::function::Predicate, elements: &[javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver]) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
+	pub fn new(exception_handler: &Predicate, elements: &[TypeSolver]) -> CombinedTypeSolver {
 		CombinedTypeSolver::new(exception_handler, &Arrays::asList(elements))
 	}
 
-	pub fn new(elements: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
+	pub fn new(elements: &Iterable) -> CombinedTypeSolver {
 		CombinedTypeSolver::new(crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::IGNORE_NONE, elements)
 	}
 
-	pub fn new(exception_handler: &java::util::function::Predicate, elements: &java::lang::Iterable) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
+	pub fn new(exception_handler: &Predicate, elements: &Iterable) -> CombinedTypeSolver {
 		CombinedTypeSolver::new(exception_handler, elements, &InMemoryCache::create())
 	}
 
-	pub fn new(exception_handler: &java::util::function::Predicate, elements: &java::lang::Iterable, type_cache: &javaparser_core::com::github::javaparser::resolution::cache::cache::Cache) -> crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver {
+	pub fn new(exception_handler: &Predicate, elements: &Iterable, type_cache: &Cache) -> CombinedTypeSolver {
 		let mut self_ = CombinedTypeSolver {
 			type_cache: null,
 			parent: null,
@@ -52,15 +54,15 @@ impl CombinedTypeSolver {
 	}
 
 	/// @see #exceptionHandler
-	pub fn set_exception_handler(&mut self, exception_handler: &java::util::function::Predicate) {
+	pub fn set_exception_handler(&mut self, exception_handler: &Predicate) {
 		self.exceptionHandler = exception_handler;
 	}
 
-	pub fn get_parent(&self) -> javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver {
+	pub fn get_parent(&self) -> TypeSolver {
 		return self.parent;
 	}
 
-	pub fn set_parent(&mut self, parent: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalStateException) */ {
+	pub fn set_parent(&mut self, parent: &TypeSolver) /* thrown(java.lang.IllegalStateException) */ {
 		Objects::requireNonNull(parent);
 		if self.parent != null {
 			return Err(IllegalStateException::new("This TypeSolver already has a parent."));
@@ -74,7 +76,7 @@ impl CombinedTypeSolver {
 	/// Append a type solver to the current solver.
 	/// @param typeSolver The type solver to be appended.
 	/// @param resetCache If should reset the cache when the solver is inserted.
-	pub fn add(&self, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver, reset_cache: bool) {
+	pub fn add(&self, type_solver: &TypeSolver, reset_cache: bool) {
 		Objects::requireNonNull(type_solver, "The type solver can't be null");
 		self.elements.add(type_solver);
 		type_solver.set_parent(self);
@@ -88,11 +90,11 @@ impl CombinedTypeSolver {
 	/// <br>
 	/// By default the cached values will be removed.
 	/// @param typeSolver The type solver to be appended.
-	pub fn add(&self, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) {
+	pub fn add(&self, type_solver: &TypeSolver) {
 		self.add(type_solver, true);
 	}
 
-	pub fn try_to_solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type(&self, name: &String) -> SymbolReference {
 		let cached_symbol: Optional = self.type_cache.get(name);
 		if cached_symbol.isPresent() {
 			return cached_symbol.get();
@@ -125,12 +127,12 @@ impl CombinedTypeSolver {
 	}
 
 	/// Create the key that should be used for module cache lookups.
-	pub fn create_module_type_name(module_qualified_name: &java::lang::String, simple_type_name: &java::lang::String) -> java::lang::String {
+	pub fn create_module_type_name(module_qualified_name: &String, simple_type_name: &String) -> String {
 		return String::format("<%s>.%s", module_qualified_name, simple_type_name);
 	}
 
-	pub fn try_to_solve_type_in_module(&self, module_qualified_name: &java::lang::String, simple_type_name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
-		let cache_name: String = crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::CombinedTypeSolver::create_module_type_name(module_qualified_name, simple_type_name);
+	pub fn try_to_solve_type_in_module(&self, module_qualified_name: &String, simple_type_name: &String) -> SymbolReference {
+		let cache_name: String = CombinedTypeSolver::create_module_type_name(module_qualified_name, simple_type_name);
 		let cached_type: Optional = self.type_cache.get(cache_name);
 		if cached_type.isPresent() {
 			return cached_type.get();
@@ -161,7 +163,7 @@ impl CombinedTypeSolver {
 		return unsolved_symbol;
 	}
 
-	pub fn solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	pub fn solve_type(&self, name: &String) -> ResolvedReferenceTypeDeclaration {
 		let res: SymbolReference<ResolvedReferenceTypeDeclaration> = self.try_to_solve_type(name)?;
 		if res.is_solved() {
 			return res.get_corresponding_declaration();
@@ -169,7 +171,7 @@ impl CombinedTypeSolver {
 		return Err(UnsolvedSymbolException::new(name));
 	}
 
-	pub fn solve_type_in_module(&self, module_qualified_name: &java::lang::String, simple_type_name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	pub fn solve_type_in_module(&self, module_qualified_name: &String, simple_type_name: &String) -> ResolvedReferenceTypeDeclaration {
 		let res: SymbolReference<ResolvedReferenceTypeDeclaration> = self.try_to_solve_type_in_module(module_qualified_name, simple_type_name)?;
 		if res.is_solved() {
 			return res.get_corresponding_declaration();
@@ -178,7 +180,7 @@ impl CombinedTypeSolver {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::type_solver::TypeSolver for CombinedTypeSolver {}
+impl TypeSolver for CombinedTypeSolver {}
 
 /// Provides some convenience exception handler implementations
 /// @see CombinedTypeSolver#setExceptionHandler(Predicate)
@@ -190,7 +192,7 @@ impl ExceptionHandlers {
 	/// @return A filter that ignores an exception if <b>none</b> of the listed classes are
 	/// {@link Class#isAssignableFrom(Class) assignable from}
 	/// the thrown exception class.
-	pub fn get_type_based_blacklist(blacklist: &[java::lang::Class]) -> java::util::function::Predicate {
+	pub fn get_type_based_blacklist(blacklist: &[Class]) -> Predicate {
 		return |e| {
 			for clazz in blacklist {
 				if clazz.isAssignableFrom(&e.getClass()) {
@@ -206,7 +208,7 @@ impl ExceptionHandlers {
 	/// @return A filter that ignores an exception if <b>any</b> of the listed classes are
 	/// {@link Class#isAssignableFrom(Class) assignable from}
 	/// the thrown exception class.
-	pub fn get_type_based_whitelist(whitelist: &[java::lang::Class]) -> java::util::function::Predicate {
+	pub fn get_type_based_whitelist(whitelist: &[Class]) -> Predicate {
 		return |e| {
 			for clazz in whitelist {
 				if clazz.isAssignableFrom(&e.getClass()) {
@@ -218,12 +220,12 @@ impl ExceptionHandlers {
 	}
 }
 
-pub static IGNORE_NONE: java::util::function::Predicate = |e| false;
+pub static IGNORE_NONE: Predicate = |e| false;
 
-pub static IGNORE_ALL: java::util::function::Predicate = |e| true;
+pub static IGNORE_ALL: Predicate = |e| true;
 
-pub static IGNORE_UNSUPPORTED_OPERATION: java::util::function::Predicate = crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::get_type_based_whitelist(java::lang::class_of::<UnsupportedOperationException>());
+pub static IGNORE_UNSUPPORTED_OPERATION: Predicate = ExceptionHandlers::get_type_based_whitelist(java::lang::class_of::<UnsupportedOperationException>());
 
-pub static IGNORE_UNSOLVED_SYMBOL: java::util::function::Predicate = crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::get_type_based_whitelist(java::lang::class_of::<UnsolvedSymbolException>());
+pub static IGNORE_UNSOLVED_SYMBOL: Predicate = ExceptionHandlers::get_type_based_whitelist(java::lang::class_of::<UnsolvedSymbolException>());
 
-pub static IGNORE_UNSUPPORTED_AND_UNSOLVED: java::util::function::Predicate = crate::com::github::javaparser::symbolsolver::resolution::typesolvers::combined_type_solver::ExceptionHandlers::get_type_based_whitelist(java::lang::class_of::<UnsupportedOperationException>(), java::lang::class_of::<UnsolvedSymbolException>());
+pub static IGNORE_UNSUPPORTED_AND_UNSOLVED: Predicate = ExceptionHandlers::get_type_based_whitelist(java::lang::class_of::<UnsupportedOperationException>(), java::lang::class_of::<UnsolvedSymbolException>());

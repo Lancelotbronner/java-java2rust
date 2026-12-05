@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::resolution::model::*;
+use java::lang::*;
 use crate::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration;
 use crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 use java::util::Optional;
@@ -7,13 +9,13 @@ use java::util::Optional;
 /// @author Federico Tomassetti
 pub struct LambdaArgumentTypePlaceholder {
 	pos: i32,
-	parameter_count: java::util::Optional,
-	body_block_has_explicit_non_void_return: java::util::Optional,
-	method: crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference,
+	parameter_count: Optional,
+	body_block_has_explicit_non_void_return: Optional,
+	method: SymbolReference,
 }
 
 impl LambdaArgumentTypePlaceholder {
-	pub fn new(pos: i32) -> crate::com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder {
+	pub fn new(pos: i32) -> LambdaArgumentTypePlaceholder {
 		let mut self_ = LambdaArgumentTypePlaceholder {
 			pos: 0,
 			parameter_count: null,
@@ -27,7 +29,7 @@ impl LambdaArgumentTypePlaceholder {
 		self_
 	}
 
-	pub fn new(pos: i32, parameter_count: i32, body_block_has_explicit_non_void_return: &java::util::Optional) -> crate::com::github::javaparser::resolution::model::lambda_argument_type_placeholder::LambdaArgumentTypePlaceholder {
+	pub fn new(pos: i32, parameter_count: i32, body_block_has_explicit_non_void_return: &Optional) -> LambdaArgumentTypePlaceholder {
 		let mut self_ = LambdaArgumentTypePlaceholder {
 			pos: 0,
 			parameter_count: null,
@@ -41,11 +43,11 @@ impl LambdaArgumentTypePlaceholder {
 		self_
 	}
 
-	pub fn get_parameter_count(&self) -> java::util::Optional {
+	pub fn get_parameter_count(&self) -> Optional {
 		return self.parameter_count;
 	}
 
-	pub fn body_block_has_explicit_non_void_return(&self) -> java::util::Optional {
+	pub fn body_block_has_explicit_non_void_return(&self) -> Optional {
 		return self.body_block_has_explicit_non_void_return;
 	}
 
@@ -57,7 +59,7 @@ impl LambdaArgumentTypePlaceholder {
 		return false;
 	}
 
-	pub fn describe(&self) -> java::lang::String {
+	pub fn describe(&self) -> String {
 		return Err(UnsupportedOperationException::new());
 	}
 
@@ -65,13 +67,13 @@ impl LambdaArgumentTypePlaceholder {
 		return false;
 	}
 
-	pub fn set_method(&mut self, method: &crate::com::github::javaparser::resolution::model::symbol_reference::SymbolReference) {
+	pub fn set_method(&mut self, method: &SymbolReference) {
 		self.method = method;
 	}
 
-	pub fn is_assignable_by(&self, other: &crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	pub fn is_assignable_by(&self, other: &ResolvedType) -> bool {
 		return Err(UnsupportedOperationException::new());
 	}
 }
 
-impl crate::com::github::javaparser::resolution::types::resolved_type::ResolvedType for LambdaArgumentTypePlaceholder {}
+impl ResolvedType for LambdaArgumentTypePlaceholder {}

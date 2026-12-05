@@ -1,3 +1,6 @@
+use crate::org::apache::commons::lang3::*;
+use java::lang::*;
+
 /// Operations on {@link CharSequence} that are
 /// {@code null} safe.
 /// @see CharSequence
@@ -9,7 +12,7 @@ impl CharSequenceUtils {
 
 	const TO_STRING_LIMIT: i32 = 16;
 
-	fn check_later_than1(cs: &java::lang::CharSequence, search_char: &java::lang::CharSequence, len2: i32, start1: i32) -> bool {
+	fn check_later_than1(cs: &CharSequence, search_char: &CharSequence, len2: i32, start1: i32) -> bool {
 		{
 			let mut i: i32 = 1;
 			let mut j: i32 = len2 - 1;
@@ -29,7 +32,7 @@ impl CharSequenceUtils {
 	/// @param searchChar the {@link CharSequence} to be searched for
 	/// @param start      the start index
 	/// @return the index where the search sequence was found, or {@code -1} if there is no such occurrence.
-	fn index_of(cs: &java::lang::CharSequence, search_char: &java::lang::CharSequence, start: i32) -> i32 {
+	fn index_of(cs: &CharSequence, search_char: &CharSequence, start: i32) -> i32 {
 		if cs == null || search_char == null {
 			return crate::org::apache::commons::lang3::string_utils::StringUtils::INDEX_NOT_FOUND;
 		}
@@ -85,7 +88,7 @@ impl CharSequenceUtils {
 	/// @param start      the start index, negative starts at the string start
 	/// @return the index where the search char was found, -1 if not found
 	/// @since 3.6 updated to behave more like {@link String}
-	fn index_of(cs: &java::lang::CharSequence, search_char: i32, mut start: i32) -> i32 {
+	fn index_of(cs: &CharSequence, search_char: i32, mut start: i32) -> i32 {
 		if java::lang::instance_of::<String>(cs) {
 			return (cs as String).indexOf(search_char, start);
 		}
@@ -120,7 +123,7 @@ impl CharSequenceUtils {
 	/// @param searchChar the {@link CharSequence} to find
 	/// @param start the start index
 	/// @return the index where the search sequence was found
-	fn last_index_of(cs: &java::lang::CharSequence, search_char: &java::lang::CharSequence, mut start: i32) -> i32 {
+	fn last_index_of(cs: &CharSequence, search_char: &CharSequence, mut start: i32) -> i32 {
 		if search_char == null || cs == null {
 			return crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::NOT_FOUND;
 		}
@@ -169,7 +172,7 @@ impl CharSequenceUtils {
 					return crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::NOT_FOUND;
 				}
 			}
-			if crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils::check_later_than1(cs, search_char, len2, i) {
+			if CharSequenceUtils::check_later_than1(cs, search_char, len2, i) {
 				return i;
 			}
 			i -= 1;
@@ -202,7 +205,7 @@ impl CharSequenceUtils {
 	/// @param start      the start index, negative returns -1, beyond length starts at end.
 	/// @return the index where the search char was found, -1 if not found.
 	/// @since 3.6 updated to behave more like {@link String}
-	fn last_index_of(cs: &java::lang::CharSequence, search_char: i32, mut start: i32) -> i32 {
+	fn last_index_of(cs: &CharSequence, search_char: i32, mut start: i32) -> i32 {
 		if java::lang::instance_of::<String>(cs) {
 			return (cs as String).lastIndexOf(search_char, start);
 		}
@@ -256,7 +259,7 @@ impl CharSequenceUtils {
 	/// @param length character length of the region
 	/// @return whether the region matched
 	/// @see String#regionMatches(boolean, int, String, int, int)
-	fn region_matches(cs: &java::lang::CharSequence, ignore_case: bool, this_start: i32, substring: &java::lang::CharSequence, start: i32, length: i32) -> bool {
+	fn region_matches(cs: &CharSequence, ignore_case: bool, this_start: i32, substring: &CharSequence, start: i32, length: i32) -> bool {
 		if java::lang::instance_of::<String>(cs) && java::lang::instance_of::<String>(substring) {
 			return (cs as String).regionMatches(ignore_case, this_start, substring as String, start, length);
 		}
@@ -303,7 +306,7 @@ impl CharSequenceUtils {
 	/// @return a new subsequence, may be null
 	/// @throws IndexOutOfBoundsException if {@code start} is negative or if
 	/// {@code start} is greater than {@code length()}
-	pub fn sub_sequence(cs: &java::lang::CharSequence, start: i32) -> java::lang::CharSequence {
+	pub fn sub_sequence(cs: &CharSequence, start: i32) -> CharSequence {
 		return if cs == null { null } else { cs.subSequence(start, &cs.length()) };
 	}
 
@@ -311,7 +314,7 @@ impl CharSequenceUtils {
 	/// @param source the {@link CharSequence} to be processed.
 	/// @return the resulting char array, never null.
 	/// @since 3.11
-	pub fn to_char_array(source: &java::lang::CharSequence) -> &[u16] {
+	pub fn to_char_array(source: &CharSequence) -> &[u16] {
 		/* final */ let len: i32 = StringUtils::length(source);
 		if len == 0 {
 			return crate::org::apache::commons::lang3::array_utils::EMPTY_CHAR_ARRAY;
@@ -326,7 +329,7 @@ impl CharSequenceUtils {
 		return array;
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::char_sequence_utils::CharSequenceUtils {
+	pub fn new() -> CharSequenceUtils {
 	// empty
 		CharSequenceUtils
 	}

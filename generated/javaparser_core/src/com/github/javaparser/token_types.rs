@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::*;
+use java::lang::*;
 use crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants::*;
 use crate::com::github::javaparser::utils::line_separator::LineSeparator;
 
@@ -6,15 +8,15 @@ pub struct TokenTypes;
 
 impl TokenTypes {
 	pub fn is_whitespace(kind: i32) -> bool {
-		return crate::com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_whitespace();
+		return TokenTypes::get_category(kind)?.is_whitespace();
 	}
 
 	pub fn is_end_of_line_token(kind: i32) -> bool {
-		return crate::com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_end_of_line();
+		return TokenTypes::get_category(kind)?.is_end_of_line();
 	}
 
 	pub fn is_whitespace_or_comment(kind: i32) -> bool {
-		return crate::com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_whitespace_or_comment();
+		return TokenTypes::get_category(kind)?.is_whitespace_or_comment();
 	}
 
 	/// @deprecated Use {@link #isWhitespaceButNotEndOfLine(int)} which more explicitly reflects that this also includes
@@ -25,19 +27,19 @@ impl TokenTypes {
 	/// "\u2006", "\u2007", "\u2008", "\u2009", "\u200a", "\u200b", "\u200c", "\u200d", "\u2028", "\u2029", "\u202f", "\u205f", "\u2060", "\u3000", "\ufeff"]>
 	/// }</pre>
 	pub fn is_space_or_tab(kind: i32) -> bool {
-		return crate::com::github::javaparser::token_types::TokenTypes::is_whitespace_but_not_end_of_line(kind);
+		return TokenTypes::is_whitespace_but_not_end_of_line(kind);
 	}
 
 	pub fn is_whitespace_but_not_end_of_line(kind: i32) -> bool {
-		return crate::com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_whitespace_but_not_end_of_line();
+		return TokenTypes::get_category(kind)?.is_whitespace_but_not_end_of_line();
 	}
 
 	pub fn is_comment(kind: i32) -> bool {
-		return crate::com::github::javaparser::token_types::TokenTypes::get_category(kind)?.is_comment();
+		return TokenTypes::get_category(kind)?.is_comment();
 	}
 
 	/// @return the kind of EOL token to use on the platform you're running on.
-	pub fn eol_token_kind(line_separator: &crate::com::github::javaparser::utils::line_separator::LineSeparator) -> i32 {
+	pub fn eol_token_kind(line_separator: &LineSeparator) -> i32 {
 		if line_separator.equals_string(crate::com::github::javaparser::utils::line_separator::LineSeparator::Lf) {
 			return UNIX_EOL;
 		}
@@ -51,7 +53,7 @@ impl TokenTypes {
 	}
 
 	pub fn eol_token_kind() -> i32 {
-		return crate::com::github::javaparser::token_types::TokenTypes::eol_token_kind(crate::com::github::javaparser::utils::line_separator::LineSeparator::System)?;
+		return TokenTypes::eol_token_kind(crate::com::github::javaparser::utils::line_separator::LineSeparator::System)?;
 	}
 
 	/// @return the token kind for a single space.
@@ -61,7 +63,7 @@ impl TokenTypes {
 
 	/// Category of a token, a little more detailed than
 	/// <a href="https://docs.oracle.com/javase/specs/jls/se8/html/jls-3.html#jls-3.5">The JLS</a>.
-	pub fn get_category(kind: i32) -> crate::com::github::javaparser::java_token::Category {
+	pub fn get_category(kind: i32) -> Category {
 		match kind {
 			WINDOWS_EOL => {
 			},

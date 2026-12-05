@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::body::field_declaration::FieldDeclaration;
 use javaparser_core::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
@@ -9,15 +11,15 @@ use java::util::stream::Collectors;
 
 /// @author Federico Tomassetti
 pub trait VariableSymbolDeclarator {
-	fn get_symbol_declarations(&self) -> java::util::List;
+	fn get_symbol_declarations(&self) -> List;
 }
 
 pub struct VariableSymbolDeclarator {
-	base: crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::abstract_symbol_declarator::AbstractSymbolDeclarator,
+	base: AbstractSymbolDeclarator,
 }
 
-impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::variable_symbol_declarator::VariableSymbolDeclarator for VariableSymbolDeclarator {
-	fn get_symbol_declarations(&self) -> java::util::List {
+impl VariableSymbolDeclarator for VariableSymbolDeclarator {
+	fn get_symbol_declarations(&self) -> List {
 		let variables: List = self.base.wrapped_node.get_variables().stream().map(|v| JavaParserSymbolDeclaration::local_var(v, self.base.type_solver)).collect(&Collectors::toCollection(ArrayList::new));
 		//        // FIXME: This returns ALL PatternExpr, regardless of whether it is in scope or not.
 		//        List<JavaParserSymbolDeclaration> patterns = wrappedNode.getVariables()
@@ -34,7 +36,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators:
 }
 
 impl VariableSymbolDeclarator {
-	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::expr::variable_declaration_expr::VariableDeclarationExpr, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::variable_symbol_declarator::VariableSymbolDeclarator {
+	pub fn new(wrapped_node: &VariableDeclarationExpr, type_solver: &TypeSolver) -> VariableSymbolDeclarator {
 		wrapped_node.get_parent_node().ifPresent(|p| {
 			if java::lang::instance_of::<FieldDeclaration>(p) {
 				return Err(IllegalArgumentException::new());
@@ -46,4 +48,4 @@ impl VariableSymbolDeclarator {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator for VariableSymbolDeclarator {}
+impl javaparser_core::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator for VariableSymbolDeclarator {}

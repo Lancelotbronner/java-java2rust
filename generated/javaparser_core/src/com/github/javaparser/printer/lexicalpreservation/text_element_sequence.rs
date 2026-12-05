@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
 use java::util::List;
 use java::util::Objects;
 use java::util::function::Predicate;
@@ -21,27 +22,27 @@ pub trait TextElementSequence {
 	/// @param predicate the condition to test
 	/// @return the first matching index, or -1 if no match found
 	/// @throws NullPointerException if predicate is null
-	fn find_first(&self, predicate: &java::util::function::Predicate) -> i32;
+	fn find_first(&self, predicate: &Predicate) -> i32;
 
 	/// Finds the last index where the predicate matches, searching backward from the end.
 	/// @param predicate the condition to test
 	/// @return the last matching index, or -1 if no match found
 	/// @throws NullPointerException if predicate is null
-	fn find_last(&self, predicate: &java::util::function::Predicate) -> i32;
+	fn find_last(&self, predicate: &Predicate) -> i32;
 
 	/// Finds the next index where the predicate matches, searching forward from fromIndex (inclusive).
 	/// @param fromIndex the starting index (inclusive)
 	/// @param predicate the condition to test
 	/// @return the next matching index, or -1 if no match found
 	/// @throws NullPointerException if predicate is null
-	fn find_next(&self, from_index: i32, predicate: &java::util::function::Predicate) -> i32;
+	fn find_next(&self, from_index: i32, predicate: &Predicate) -> i32;
 
 	/// Finds the previous index where the predicate matches, searching backward from fromIndex (inclusive).
 	/// @param fromIndex the starting index (inclusive)
 	/// @param predicate the condition to test
 	/// @return the previous matching index, or -1 if no match found
 	/// @throws NullPointerException if predicate is null
-	fn find_previous(&self, from_index: i32, predicate: &java::util::function::Predicate) -> i32;
+	fn find_previous(&self, from_index: i32, predicate: &Predicate) -> i32;
 
 	// === MATCHING (TERMINAL OPERATIONS) ===
 	/// Tests whether any element in this sequence matches the given predicate.
@@ -61,7 +62,7 @@ pub trait TextElementSequence {
 	/// @return true if any element matches the predicate, false otherwise
 	/// (returns false for empty sequences)
 	/// @throws NullPointerException if predicate is null
-	fn any_match(&self, predicate: &java::util::function::Predicate) -> bool;
+	fn any_match(&self, predicate: &Predicate) -> bool;
 
 	/// Tests whether all elements in this sequence match the given predicate.
 	/// <p>This is a short-circuiting terminal operation: it stops as soon as
@@ -78,7 +79,7 @@ pub trait TextElementSequence {
 	/// @return true if all elements match the predicate (or sequence is empty),
 	/// false otherwise
 	/// @throws NullPointerException if predicate is null
-	fn all_match(&self, predicate: &java::util::function::Predicate) -> bool;
+	fn all_match(&self, predicate: &Predicate) -> bool;
 
 	/// Tests whether no elements in this sequence match the given predicate.
 	/// <p>This is a short-circuiting terminal operation: it stops as soon as
@@ -96,14 +97,14 @@ pub trait TextElementSequence {
 	/// @return true if no elements match the predicate (or sequence is empty),
 	/// false otherwise
 	/// @throws NullPointerException if predicate is null
-	fn none_match(&self, predicate: &java::util::function::Predicate) -> bool;
+	fn none_match(&self, predicate: &Predicate) -> bool;
 
 	// === SEARCH BY ELEMENT ===
 	/// Finds the first occurrence of the specified element.
 	/// Equivalent to {@code findFirst(e -> Objects.equals(e, element))}.
 	/// @param element the element to search for (may be null)
 	/// @return the first occurrence index, or -1 if not found
-	fn index_of(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> i32 {
+	fn index_of(&self, element: &TextElement) -> i32 {
 		return self.find_first(|e| Objects::equals(e, element));
 	}
 
@@ -111,7 +112,7 @@ pub trait TextElementSequence {
 	/// Equivalent to {@code findLast(e -> Objects.equals(e, element))}.
 	/// @param element the element to search for (may be null)
 	/// @return the last occurrence index, or -1 if not found
-	fn last_index_of(&self, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> i32 {
+	fn last_index_of(&self, element: &TextElement) -> i32 {
 		return self.find_last(|e| Objects::equals(e, element));
 	}
 
@@ -120,7 +121,7 @@ pub trait TextElementSequence {
 	/// @param fromIndex the starting index (inclusive)
 	/// @param element the element to search for (may be null)
 	/// @return the next occurrence index, or -1 if not found
-	fn index_of(&self, from_index: i32, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> i32 {
+	fn index_of(&self, from_index: i32, element: &TextElement) -> i32 {
 		return self.find_next(from_index, |e| Objects::equals(e, element));
 	}
 
@@ -129,7 +130,7 @@ pub trait TextElementSequence {
 	/// @param fromIndex the starting index (inclusive)
 	/// @param element the element to search for (may be null)
 	/// @return the previous occurrence index, or -1 if not found
-	fn last_index_of(&self, from_index: i32, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement) -> i32 {
+	fn last_index_of(&self, from_index: i32, element: &TextElement) -> i32 {
 		return self.find_previous(from_index, |e| Objects::equals(e, element));
 	}
 
@@ -139,7 +140,7 @@ pub trait TextElementSequence {
 	/// @param predicate the condition to test
 	/// @return a new list of matching elements
 	/// @throws NullPointerException if predicate is null
-	fn take_while(&self, predicate: &java::util::function::Predicate) -> java::util::List;
+	fn take_while(&self, predicate: &Predicate) -> List;
 
 	/// Returns a sublist view [fromIndex, toIndex).
 	/// The returned list is backed by this sequence, so changes affect both.
@@ -147,7 +148,7 @@ pub trait TextElementSequence {
 	/// @param toIndex high endpoint (exclusive)
 	/// @return a sublist view
 	/// @throws IndexOutOfBoundsException if indices are out of range
-	fn sub_list(&self, from_index: i32, to_index: i32) -> java::util::List;
+	fn sub_list(&self, from_index: i32, to_index: i32) -> List;
 
 	// === MUTATION ===
 	/// Inserts element at the specified index.
@@ -156,7 +157,7 @@ pub trait TextElementSequence {
 	/// @param element element to insert
 	/// @throws IndexOutOfBoundsException if index is out of range
 	/// @throws NullPointerException if element is null
-	fn insert(&self, index: i32, element: &crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement);
+	fn insert(&self, index: i32, element: &TextElement);
 
 	/// Inserts all elements at the specified index.
 	/// <b>WARNING:</b> Caller must adjust subsequent indices manually.
@@ -164,7 +165,7 @@ pub trait TextElementSequence {
 	/// @param elements elements to insert
 	/// @throws IndexOutOfBoundsException if index is out of range
 	/// @throws NullPointerException if elements is null
-	fn insert_all(&self, index: i32, elements: &java::util::List);
+	fn insert_all(&self, index: i32, elements: &List);
 
 	/// Removes the element at the specified index.
 	/// <b>WARNING:</b> Caller must adjust subsequent indices manually.
@@ -184,7 +185,7 @@ pub trait TextElementSequence {
 	/// @param index the index
 	/// @return the element at that position
 	/// @throws IndexOutOfBoundsException if index is out of range
-	fn get(&self, index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element::TextElement;
+	fn get(&self, index: i32) -> TextElement;
 
 	/// Checks if the index is valid (0 <= index < size).
 	/// @param index the index to check
@@ -202,30 +203,30 @@ pub trait TextElementSequence {
 	/// Returns an unmodifiable view of the underlying list.
 	/// Changes to the original list are visible in the returned view.
 	/// @return an unmodifiable list view
-	fn to_list(&self) -> java::util::List;
+	fn to_list(&self) -> List;
 
 	/// Returns the underlying mutable list.
 	/// <p><b>WARNING:</b> This exposes the internal list directly.
 	/// Modifications will affect this sequence.
 	/// @return the mutable list
-	fn to_mutable_list(&self) -> java::util::List;
+	fn to_mutable_list(&self) -> List;
 
 	// === ITERATION ===
 	/// Returns an iterator starting at the specified index.
 	/// @param fromIndex the starting position
 	/// @return an iterator with position tracking
 	/// @throws IndexOutOfBoundsException if fromIndex is out of range
-	fn iterator(&self, from_index: i32) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator;
+	fn iterator(&self, from_index: i32) -> TextElementIterator;
 
 	/// Returns an iterator starting at index 0.
 	/// @return an iterator from the beginning
-	fn iterator(&self) -> crate::com::github::javaparser::printer::lexicalpreservation::text_element_iterator::TextElementIterator {
+	fn iterator(&self) -> TextElementIterator {
 		return self.iterator(0);
 	}
 
 	/// Returns a stream of elements for functional operations.
 	/// @return a stream over the elements
-	fn stream(&self) -> java::util::stream::Stream {
+	fn stream(&self) -> Stream {
 		return self.to_list().stream();
 	}
 }

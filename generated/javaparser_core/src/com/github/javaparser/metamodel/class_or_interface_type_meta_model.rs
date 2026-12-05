@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType;
 use java::util::Optional;
@@ -9,15 +10,15 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ClassOrInterfaceTypeMetaModel {
-	base: crate::com::github::javaparser::metamodel::reference_type_meta_model::ReferenceTypeMetaModel,
-	name_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	scope_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_arguments_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	using_diamond_operator_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: ReferenceTypeMetaModel,
+	name_property_meta_model: PropertyMetaModel,
+	scope_property_meta_model: PropertyMetaModel,
+	type_arguments_property_meta_model: PropertyMetaModel,
+	using_diamond_operator_property_meta_model: PropertyMetaModel,
 }
 
 impl ClassOrInterfaceTypeMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::class_or_interface_type_meta_model::ClassOrInterfaceTypeMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ClassOrInterfaceTypeMetaModel {
 		ClassOrInterfaceTypeMetaModel {
 			base: ReferenceTypeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ClassOrInterfaceType>(), "ClassOrInterfaceType", "com.github.javaparser.ast.type", false, false),
 			name_property_meta_model: null,

@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::*;
 use crate::com::github::javaparser::ast::node::Node::NODE_BY_BEGIN_POSITION;
 use java::util::stream::Collectors::toList;
 use crate::com::github::javaparser::ast::compilation_unit::CompilationUnit;
@@ -15,11 +16,11 @@ use java::util::TreeSet;
 /// @author Sebastian Kuerten
 /// @author Júlio Vilmar Gesser
 struct CommentsInserter {
-	configuration: crate::com::github::javaparser::parser_configuration::ParserConfiguration,
+	configuration: ParserConfiguration,
 }
 
 impl CommentsInserter {
-	fn new(configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::comments_inserter::CommentsInserter {
+	fn new(configuration: &ParserConfiguration) -> CommentsInserter {
 		let mut self_ = CommentsInserter {
 			configuration: null,
 		};
@@ -30,12 +31,12 @@ impl CommentsInserter {
 
 	/// Comments are attributed to the thing they comment and are removed from
 	/// the comments.
-	fn insert_comments(&self, cu: &crate::com::github::javaparser::ast::compilation_unit::CompilationUnit, comments: &java::util::TreeSet) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn insert_comments(&self, cu: &CompilationUnit, comments: &TreeSet) /* thrown(java.lang.IllegalArgumentException) */ {
 		if comments.isEmpty() {
 			return;
 		}
 		/*  I should sort all the direct children and the comments, if a comment
-	        is the first thing then it is a comment to the CompilationUnit */ 
+	        is the first thing then it is a comment to the CompilationUnit */
 		// FIXME if there is no package it could be also a comment to the following class...
 		// so I could use some heuristics in these cases to distinguish the two
 		// cases
@@ -49,7 +50,7 @@ impl CommentsInserter {
 
 	/// This method try to attributes the nodes received to child of the node. It
 	/// returns the node that were not attributed.
-	fn insert_comments(&self, node: &crate::com::github::javaparser::ast::node::Node, comments_to_attribute: &java::util::TreeSet) /* thrown(java.lang.IllegalArgumentException) */ {
+	fn insert_comments(&self, node: &Node, comments_to_attribute: &TreeSet) /* thrown(java.lang.IllegalArgumentException) */ {
 		if comments_to_attribute.isEmpty() {
 			return;
 		}
@@ -60,7 +61,7 @@ impl CommentsInserter {
 	        1) be inside one of the children, then the comment should be associated to this child
 	        2) be outside all children. They could be preceding nothing, a comment or a child.
 	           If they preceed a child they are assigned to it, otherwise they remain "orphans"
-	        */ 
+	        */
 		// Never attribute comments to modifiers.
 		// Never attribute comments to modifiers.
 		let children: List = node.get_child_nodes().stream().filter(|n| !(java::lang::instance_of::<Modifier>(n))).collect(&java::util::stream::Collectors::toList());
@@ -77,7 +78,7 @@ impl CommentsInserter {
 		}
 		self.attribute_line_comments_on_same_line(comments_to_attribute, children);
 		/*  if a comment is on the line right before a node it should belong
-	        to that node*/ 
+	        to that node*/
 		if !comments_to_attribute.isEmpty() {
 			if self.comment_is_on_next_line(node, &comments_to_attribute.first()) {
 				node.set_comment(&comments_to_attribute.first())?;
@@ -85,7 +86,7 @@ impl CommentsInserter {
 			}
 		}
 		/*  at this point I create an ordered list of all remaining comments and
-	        children */ 
+	        children */
 		let mut previous_comment: Comment = null;
 		/* final */ let attributed_comments: List = LinkedList::new();
 		let children_and_comments: List = LinkedList::new();
@@ -119,9 +120,9 @@ impl CommentsInserter {
 		}
 	}
 
-	fn attribute_line_comments_on_same_line(&self, comments_to_attribute: &java::util::TreeSet, children: &java::util::List) /* thrown(java.lang.IllegalStateException) */ {
+	fn attribute_line_comments_on_same_line(&self, comments_to_attribute: &TreeSet, children: &List) /* thrown(java.lang.IllegalStateException) */ {
 		/*  I can attribute in line comments to elements preceeding them, if
-	        there is something contained in their line */ 
+	        there is something contained in their line */
 		let attributed_comments: List = LinkedList::new();
 		comments_to_attribute.stream().filter(|comment| comment.has_range()).filter(Comment::isLineComment).forEach(|comment| children.stream().filter(|child| child.has_range()).forEach(|child| {
 			let comment_range: Range = comment.get_range().get();
@@ -133,7 +134,7 @@ impl CommentsInserter {
 		comments_to_attribute.removeAll(attributed_comments);
 	}
 
-	fn attribute_line_comment_to_node_or_child(&self, node: &crate::com::github::javaparser::ast::node::Node, line_comment: &crate::com::github::javaparser::ast::comments::line_comment::LineComment) -> bool {
+	fn attribute_line_comment_to_node_or_child(&self, node: &Node, line_comment: &LineComment) -> bool {
 		if !node.has_range() || !line_comment.has_range() {
 			return false;
 		}
@@ -158,7 +159,7 @@ impl CommentsInserter {
 		return false;
 	}
 
-	fn there_are_lines_between(&self, a: &crate::com::github::javaparser::ast::node::Node, b: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn there_are_lines_between(&self, a: &Node, b: &Node) -> bool {
 		if !a.has_range() || !b.has_range() {
 			return true;
 		}
@@ -169,7 +170,7 @@ impl CommentsInserter {
 		return b.get_begin().get().line > end_of_a + 1;
 	}
 
-	fn comment_is_on_next_line(&self, a: &crate::com::github::javaparser::ast::node::Node, c: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
+	fn comment_is_on_next_line(&self, a: &Node, c: &Comment) -> bool {
 		if !c.has_range() || !a.has_range() {
 			return false;
 		}

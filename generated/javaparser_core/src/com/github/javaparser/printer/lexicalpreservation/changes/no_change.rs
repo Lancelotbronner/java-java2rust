@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::changes::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
 
@@ -5,13 +7,13 @@ use crate::com::github::javaparser::ast::observer::observable_property::Observab
 pub struct NoChange;
 
 impl NoChange {
-	pub fn get_value(&self, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {
+	pub fn get_value(&self, property: &ObservableProperty, node: &Node) -> Object {
 		return property.get_raw_value(node)?;
 	}
 
-	pub fn get_property(&self) -> crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty {
+	pub fn get_property(&self) -> ObservableProperty {
 		unimplemented!();
 	}
 }
 
-impl crate::com::github::javaparser::printer::lexicalpreservation::changes::change::Change for NoChange {}
+impl Change for NoChange {}

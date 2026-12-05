@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::*;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
@@ -5,11 +6,11 @@ use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolve
 /// @author Federico Tomassetti
 pub struct AbstractSymbolDeclarator<N> {
 	wrapped_node: N,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	type_solver: TypeSolver,
 }
 
 impl<N> AbstractSymbolDeclarator {
-	pub fn new(wrapped_node: N, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarators::abstract_symbol_declarator::AbstractSymbolDeclarator {
+	pub fn new(wrapped_node: N, type_solver: &TypeSolver) -> AbstractSymbolDeclarator {
 		let mut self_ = AbstractSymbolDeclarator {
 			wrapped_node: null,
 			type_solver: null,
@@ -21,4 +22,4 @@ impl<N> AbstractSymbolDeclarator {
 	}
 }
 
-impl<N> crate::com::github::javaparser::resolution::symbol_declarator::SymbolDeclarator for AbstractSymbolDeclarator<N> {}
+impl<N> SymbolDeclarator for AbstractSymbolDeclarator<N> {}

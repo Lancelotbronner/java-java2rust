@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typesolvers::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
@@ -8,16 +10,16 @@ use java::util::Objects;
 /// A TypeSolver which only consider the TypeDeclarations provided to it.
 /// @author Federico Tomassetti
 pub struct MemoryTypeSolver {
-	parent: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	declaration_map: java::util::Map = HashMap::new(),
+	parent: TypeSolver,
+	declaration_map: Map = HashMap::new(),
 }
 
 impl MemoryTypeSolver {
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "MemoryTypeSolver{" + "parent=" + self.parent + ", declarationMap=" + self.declaration_map + '}';
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -37,11 +39,11 @@ impl MemoryTypeSolver {
 		return result;
 	}
 
-	pub fn get_parent(&self) -> javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver {
+	pub fn get_parent(&self) -> TypeSolver {
 		return self.parent;
 	}
 
-	pub fn set_parent(&mut self, parent: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) /* thrown(java.lang.IllegalStateException) */ {
+	pub fn set_parent(&mut self, parent: &TypeSolver) /* thrown(java.lang.IllegalStateException) */ {
 		Objects::requireNonNull(parent);
 		if self.parent != null {
 			return Err(IllegalStateException::new("This TypeSolver already has a parent."));
@@ -52,20 +54,20 @@ impl MemoryTypeSolver {
 		self.parent = parent;
 	}
 
-	pub fn add_declaration(&self, name: &java::lang::String, type_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) {
+	pub fn add_declaration(&self, name: &String, type_declaration: &ResolvedReferenceTypeDeclaration) {
 		self.declarationMap.put(name, type_declaration);
 	}
 
-	pub fn try_to_solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type(&self, name: &String) -> SymbolReference {
 		if self.declaration_map.containsKey(name) {
 			return SymbolReference::solved(&self.declaration_map.get(name));
 		}
 		return SymbolReference::unsolved();
 	}
 
-	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &java::lang::String, simple_type_name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	pub fn try_to_solve_type_in_module(&self, qualified_module_name: &String, simple_type_name: &String) -> SymbolReference {
 		return Err(UnsupportedOperationException::new("Resolving types in modules not yet supported by MemoryTypeSolver"));
 	}
 }
 
-impl crate::com::github::javaparser::resolution::type_solver::TypeSolver for MemoryTypeSolver {}
+impl TypeSolver for MemoryTypeSolver {}

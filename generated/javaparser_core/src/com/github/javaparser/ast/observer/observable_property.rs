@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::ast::observer::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::node_list::NodeList;
@@ -116,7 +118,7 @@ pub enum ObservableProperty {
 }
 
 impl ObservableProperty {
-	pub fn r#type(self) -> crate::com::github::javaparser::ast::observer::observable_property::Type {
+	pub fn r#type(self) -> Type {
 		match self {
 			ObservableProperty::Annotations => crate::com::github::javaparser::ast::observer::observable_property::Type::MultipleReference,
 			ObservableProperty::AnonymousClassBody => crate::com::github::javaparser::ast::observer::observable_property::Type::MultipleReference,

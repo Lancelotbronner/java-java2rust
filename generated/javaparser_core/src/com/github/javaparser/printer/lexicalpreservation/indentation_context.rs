@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::*;
+use java::lang::*;
 use crate::com::github::javaparser::printer::lexicalpreservation::indentation_constants::IndentationConstants::STANDARD_INDENTATION_SIZE;
 use crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants;
 use java::util::ArrayList;
@@ -11,11 +13,11 @@ use java::util::List;
 /// Instances of this class are typically created at the start of a difference
 /// application and maintained throughout the process.
 pub struct IndentationContext {
-	elements: java::util::List,
+	elements: List,
 }
 
 impl IndentationContext {
-	pub fn new() -> crate::com::github::javaparser::printer::lexicalpreservation::indentation_context::IndentationContext {
+	pub fn new() -> IndentationContext {
 		let mut self_ = IndentationContext {
 			elements: null,
 		};
@@ -24,7 +26,7 @@ impl IndentationContext {
 		self_
 	}
 
-	pub fn new(initial_indentation: &java::util::List) -> crate::com::github::javaparser::printer::lexicalpreservation::indentation_context::IndentationContext {
+	pub fn new(initial_indentation: &List) -> IndentationContext {
 		let mut self_ = IndentationContext {
 			elements: null,
 		};
@@ -57,7 +59,7 @@ impl IndentationContext {
 	/// Returns a copy of the current indentation elements.
 	/// The returned list is unmodifiable to prevent accidental modifications.
 	/// @return unmodifiable view of current indentation elements
-	pub fn get_current(&self) -> java::util::List {
+	pub fn get_current(&self) -> List {
 		return Collections::unmodifiableList(ArrayList::new(self.elements));
 	}
 
@@ -75,16 +77,16 @@ impl IndentationContext {
 	/// Replaces the current indentation with the specified elements.
 	/// The provided list is copied to prevent external modifications.
 	/// @param newIndentation the new indentation elements (will be copied)
-	pub fn set(&self, new_indentation: &java::util::List) {
+	pub fn set(&self, new_indentation: &List) {
 		self.elements.clear();
 		self.elements.addAll(new_indentation);
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "IndentationContext{size=" + self.elements.size() + ", elements=" + self.elements + "}";
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}

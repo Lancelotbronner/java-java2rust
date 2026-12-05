@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::time::*;
+use java::lang::*;
 use java::time::ZoneId;
 use java::util::TimeZone;
 use crate::org::apache::commons::lang3::java_version::JavaVersion;
@@ -10,7 +12,7 @@ use crate::org::apache::commons::lang3::system_utils::SystemUtils;
 pub struct TimeZones;
 
 impl TimeZones {
-	pub const GMT_ID: java::lang::String = "GMT";
+	pub const GMT_ID: String = "GMT";
 
 	/// Delegates to {@link TimeZone#getTimeZone(String)}, on Java 25 and up, maps an ID if it's a key in {@link ZoneId#SHORT_IDS}.
 	/// <p>
@@ -25,8 +27,8 @@ impl TimeZones {
 	/// @param id Same as {@link TimeZone#getTimeZone(String)}.
 	/// @return Same as {@link TimeZone#getTimeZone(String)}.
 	/// @since 3.20.0
-	pub fn get_time_zone(id: &java::lang::String) -> java::util::TimeZone {
-		return TimeZone::getTimeZone(if crate::org::apache::commons::lang3::time::time_zones::JAVA_25 && crate::org::apache::commons::lang3::time::time_zones::TimeZones::map_short_i_ds() { ZoneId::SHORT_IDS.getOrDefault(id, id) } else { id });
+	pub fn get_time_zone(id: &String) -> TimeZone {
+		return TimeZone::getTimeZone(if crate::org::apache::commons::lang3::time::time_zones::JAVA_25 && TimeZones::map_short_i_ds() { ZoneId::SHORT_IDS.getOrDefault(id, id) } else { id });
 	}
 
 	fn map_short_i_ds() -> bool {
@@ -37,15 +39,15 @@ impl TimeZones {
 	/// @param timeZone a locale or {@code null}.
 	/// @return the given locale if non-{@code null}, otherwise {@link TimeZone#getDefault()}.
 	/// @since 3.13.0
-	pub fn to_time_zone(time_zone: &java::util::TimeZone) -> java::util::TimeZone {
+	pub fn to_time_zone(time_zone: &TimeZone) -> TimeZone {
 		return ObjectUtils::get_if_null(time_zone, TimeZone::getDefault);
 	}
 
-	fn new() -> crate::org::apache::commons::lang3::time::time_zones::TimeZones {
+	fn new() -> TimeZones {
 		TimeZones
 	}
 }
 
-pub static GMT: java::util::TimeZone = TimeZones::get_time_zone(crate::org::apache::commons::lang3::time::time_zones::TimeZones::GMT_ID);
+pub static GMT: TimeZone = TimeZones::get_time_zone(crate::org::apache::commons::lang3::time::time_zones::TimeZones::GMT_ID);
 
 static JAVA_25: bool = SystemUtils::is_java_version_at_least(crate::org::apache::commons::lang3::java_version::JavaVersion::Java25);

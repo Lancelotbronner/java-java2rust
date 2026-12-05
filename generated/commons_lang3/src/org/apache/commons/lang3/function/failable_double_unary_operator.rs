@@ -1,21 +1,23 @@
+use crate::org::apache::commons::lang3::function::*;
+use java::lang::*;
 use java::util::Objects;
 use java::util::function::DoubleUnaryOperator;
 
 /// A functional interface like {@link DoubleUnaryOperator} that declares a {@link Throwable}.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailableDoubleUnaryOperator<E: java::lang::Throwable> {
+pub trait FailableDoubleUnaryOperator<E: Throwable> {
 	/// Returns a unary operator that always returns its input argument.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return a unary operator that always returns its input argument
-	fn identity<E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_double_unary_operator::FailableDoubleUnaryOperator {
+	fn identity<E: Throwable>() -> FailableDoubleUnaryOperator {
 		return |t| t;
 	}
 
 	/// Gets the NOP singleton.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn nop<E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_double_unary_operator::FailableDoubleUnaryOperator {
+	fn nop<E: Throwable>() -> FailableDoubleUnaryOperator {
 		return self.NOP;
 	}
 
@@ -26,7 +28,7 @@ pub trait FailableDoubleUnaryOperator<E: java::lang::Throwable> {
 	/// {@link DoubleUnaryOperator#andThen(DoubleUnaryOperator)}.
 	/// @throws NullPointerException if after is null.
 	/// @see #compose(FailableDoubleUnaryOperator)
-	fn and_then(&self, after: &crate::org::apache::commons::lang3::function::failable_double_unary_operator::FailableDoubleUnaryOperator) -> crate::org::apache::commons::lang3::function::failable_double_unary_operator::FailableDoubleUnaryOperator {
+	fn and_then(&self, after: &FailableDoubleUnaryOperator) -> FailableDoubleUnaryOperator {
 		Objects::requireNonNull(after);
 		return |/* final */ t: f64| after.apply_as_double(&self.apply_as_double(t));
 	}
@@ -44,7 +46,7 @@ pub trait FailableDoubleUnaryOperator<E: java::lang::Throwable> {
 	/// {@link DoubleUnaryOperator#compose(DoubleUnaryOperator)}.
 	/// @throws NullPointerException if before is null.
 	/// @see #andThen(FailableDoubleUnaryOperator)
-	fn compose(&self, before: &crate::org::apache::commons::lang3::function::failable_double_unary_operator::FailableDoubleUnaryOperator) -> crate::org::apache::commons::lang3::function::failable_double_unary_operator::FailableDoubleUnaryOperator {
+	fn compose(&self, before: &FailableDoubleUnaryOperator) -> FailableDoubleUnaryOperator {
 		Objects::requireNonNull(before);
 		return |/* final */ v: f64| self.apply_as_double(&before.apply_as_double(v)?)?;
 	}

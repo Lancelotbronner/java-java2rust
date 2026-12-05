@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::utils::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor;
 use crate::com::github::javaparser::ast::visitor::visitable::Visitable;
@@ -11,13 +13,13 @@ use java::util::stream::Collectors;
 /// A set that overrides the equals and hashcode calculation of the added nodes
 /// by using another equals and hashcode visitor for those methods.
 pub struct VisitorSet<N> {
-	inner_set: java::util::Set = HashSet::new(),
-	hashcode_visitor: crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
-	equals_visitor: crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor,
+	inner_set: Set = HashSet::new(),
+	hashcode_visitor: GenericVisitor,
+	equals_visitor: GenericVisitor,
 }
 
 impl<N> VisitorSet {
-	pub fn new(hashcode_visitor: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, equals_visitor: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor) -> crate::com::github::javaparser::utils::visitor_set::VisitorSet {
+	pub fn new(hashcode_visitor: &GenericVisitor, equals_visitor: &GenericVisitor) -> VisitorSet {
 		let mut self_ = VisitorSet {
 			hashcode_visitor: null,
 			equals_visitor: null,
@@ -33,7 +35,7 @@ impl<N> VisitorSet {
 		return self.inner_set.add(EqualsHashcodeOverridingFacade::new(elem));
 	}
 
-	pub fn add_all(&self, col: &java::util::Collection) -> bool {
+	pub fn add_all(&self, col: &Collection) -> bool {
 		let mut modified: bool = false;
 		for elem in col {
 			if self.add(elem) {
@@ -47,11 +49,11 @@ impl<N> VisitorSet {
 		self.inner_set.clear();
 	}
 
-	pub fn contains(&self, elem: &java::lang::Object) -> bool {
+	pub fn contains(&self, elem: &Object) -> bool {
 		return self.inner_set.contains(EqualsHashcodeOverridingFacade::new(elem as N));
 	}
 
-	pub fn contains_all(&self, col: &java::util::Collection) -> bool {
+	pub fn contains_all(&self, col: &Collection) -> bool {
 		for elem in col {
 			if !self.contains(elem) {
 				return false;
@@ -64,15 +66,15 @@ impl<N> VisitorSet {
 		return self.inner_set.isEmpty();
 	}
 
-	pub fn iterator(&self) -> java::util::Iterator {
+	pub fn iterator(&self) -> Iterator {
 		return Anon::new();
 	}
 
-	pub fn remove(&self, elem: &java::lang::Object) -> bool {
+	pub fn remove(&self, elem: &Object) -> bool {
 		return self.inner_set.remove(EqualsHashcodeOverridingFacade::new(elem as N));
 	}
 
-	pub fn remove_all(&self, col: &java::util::Collection) -> bool {
+	pub fn remove_all(&self, col: &Collection) -> bool {
 		let mut modified: bool = false;
 		for elem in col {
 			if self.remove(elem) {
@@ -82,7 +84,7 @@ impl<N> VisitorSet {
 		return modified;
 	}
 
-	pub fn retain_all(&self, col: &java::util::Collection) -> bool {
+	pub fn retain_all(&self, col: &Collection) -> bool {
 		let old_size: i32 = self.size();
 		self.clear();
 		self.add_all(col as Collection);
@@ -93,7 +95,7 @@ impl<N> VisitorSet {
 		return self.inner_set.size();
 	}
 
-	pub fn to_array(&self) -> &[java::lang::Object] {
+	pub fn to_array(&self) -> &[Object] {
 		return self.inner_set.stream().map(|facade| facade.overridden).collect(&Collectors::toList()).toArray();
 	}
 
@@ -101,16 +103,16 @@ impl<N> VisitorSet {
 		return self.inner_set.stream().map(|facade| facade.overridden).collect(&Collectors::toList()).toArray(arr);
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return self.inner_set.stream().map(|facade| facade.overridden.to_string()?).collect(&Collectors::joining(",", "[", "]"));
 	}
 }
 
-impl<N> java::util::Set for VisitorSet<N> {}
+impl<N> Set for VisitorSet<N> {}
 
-impl<N> java::util::Collection for VisitorSet<N> {}
+impl<N> Collection for VisitorSet<N> {}
 
-impl<N> java::lang::Iterable for VisitorSet<N> {}
+impl<N> Iterable for VisitorSet<N> {}
 
 struct Anon;
 
@@ -133,7 +135,7 @@ struct EqualsHashcodeOverridingFacade {
 }
 
 impl EqualsHashcodeOverridingFacade {
-	fn new(overridden: N) -> crate::com::github::javaparser::utils::visitor_set::EqualsHashcodeOverridingFacade {
+	fn new(overridden: N) -> EqualsHashcodeOverridingFacade {
 		let mut self_ = EqualsHashcodeOverridingFacade {
 			overridden: null,
 		};
@@ -142,11 +144,11 @@ impl EqualsHashcodeOverridingFacade {
 		self_
 	}
 
-	pub fn accept<R, A>(&self, v: &crate::com::github::javaparser::ast::visitor::generic_visitor::GenericVisitor, arg: A) -> R {
+	pub fn accept<R, A>(&self, v: &GenericVisitor, arg: A) -> R {
 		return Err(AssertionError::new());
 	}
 
-	pub fn accept<A>(&self, v: &crate::com::github::javaparser::ast::visitor::void_visitor::VoidVisitor, arg: A) /* thrown(java.lang.AssertionError) */ {
+	pub fn accept<A>(&self, v: &VoidVisitor, arg: A) /* thrown(java.lang.AssertionError) */ {
 		return Err(AssertionError::new());
 	}
 
@@ -154,7 +156,7 @@ impl EqualsHashcodeOverridingFacade {
 		return self.overridden.accept(hashcode_visitor, null);
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if obj == null || !(java::lang::instance_of::<EqualsHashcodeOverridingFacade>(obj)) {
 			return false;
 		}
@@ -162,4 +164,4 @@ impl EqualsHashcodeOverridingFacade {
 	}
 }
 
-impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for EqualsHashcodeOverridingFacade {}
+impl Visitable for EqualsHashcodeOverridingFacade {}

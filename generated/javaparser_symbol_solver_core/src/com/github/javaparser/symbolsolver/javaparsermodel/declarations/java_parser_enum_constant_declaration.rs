@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demandParentNode;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
@@ -9,12 +11,12 @@ use java::util::Optional;
 
 /// @author Federico Tomassetti
 pub struct JavaParserEnumConstantDeclaration {
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	type_solver: TypeSolver,
 	wrapped_node: javaparser_core::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration,
 }
 
 impl JavaParserEnumConstantDeclaration {
-	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_constant_declaration::JavaParserEnumConstantDeclaration {
+	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::enum_constant_declaration::EnumConstantDeclaration, type_solver: &TypeSolver) -> JavaParserEnumConstantDeclaration {
 		let mut self_ = JavaParserEnumConstantDeclaration {
 			type_solver: null,
 			wrapped_node: null,
@@ -25,11 +27,11 @@ impl JavaParserEnumConstantDeclaration {
 		self_
 	}
 
-	pub fn get_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_type(&self) -> ResolvedType {
 		return ReferenceTypeImpl::new(JavaParserEnumDeclaration::new(javaparser_core::com::github::javaparser::resolution::navigator::Navigator::demand_parent_node(self.wrapped_node) as EnumDeclaration, self.type_solver));
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.wrapped_node.get_name().get_id();
 	}
 
@@ -39,15 +41,15 @@ impl JavaParserEnumConstantDeclaration {
 		return self.wrapped_node;
 	}
 
-	pub fn to_ast(&self) -> java::util::Optional {
+	pub fn to_ast(&self) -> Optional {
 		return Optional::of(self.wrapped_node);
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_enum_constant_declaration::ResolvedEnumConstantDeclaration for JavaParserEnumConstantDeclaration {}
+impl ResolvedEnumConstantDeclaration for JavaParserEnumConstantDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for JavaParserEnumConstantDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_value_declaration::ResolvedValueDeclaration for JavaParserEnumConstantDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavaParserEnumConstantDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavaParserEnumConstantDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavaParserEnumConstantDeclaration {}
+impl javaparser_core::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavaParserEnumConstantDeclaration {}

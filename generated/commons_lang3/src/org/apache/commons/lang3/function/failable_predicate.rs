@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::function::*;
+use java::lang::*;
 use java::util::Objects;
 use java::util::function::Predicate;
 
@@ -5,12 +7,12 @@ use java::util::function::Predicate;
 /// @param <T> Predicate type.
 /// @param <E> The kind of thrown exception or error.
 /// @since 3.11
-pub trait FailablePredicate<T, E: java::lang::Throwable> {
+pub trait FailablePredicate<T, E: Throwable> {
 	/// Gets the FALSE singleton.
 	/// @param <T> Predicate type.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn false_predicate<T, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_predicate::FailablePredicate {
+	fn false_predicate<T, E: Throwable>() -> FailablePredicate {
 		return self.FALSE;
 	}
 
@@ -18,7 +20,7 @@ pub trait FailablePredicate<T, E: java::lang::Throwable> {
 	/// @param <T> Predicate type.
 	/// @param <E> The kind of thrown exception or error.
 	/// @return The NOP singleton.
-	fn true_predicate<T, E: java::lang::Throwable>() -> crate::org::apache::commons::lang3::function::failable_predicate::FailablePredicate {
+	fn true_predicate<T, E: Throwable>() -> FailablePredicate {
 		return self.TRUE;
 	}
 
@@ -26,14 +28,14 @@ pub trait FailablePredicate<T, E: java::lang::Throwable> {
 	/// @param other a predicate that will be logically-ANDed with this predicate.
 	/// @return a composed {@link FailablePredicate} like {@link Predicate#and(Predicate)}.
 	/// @throws NullPointerException if other is null
-	fn and(&self, other: &crate::org::apache::commons::lang3::function::failable_predicate::FailablePredicate) -> crate::org::apache::commons::lang3::function::failable_predicate::FailablePredicate {
+	fn and(&self, other: &FailablePredicate) -> FailablePredicate {
 		Objects::requireNonNull(other);
 		return |t| self.test(t) && other.test(t);
 	}
 
 	/// Returns a predicate that negates this predicate.
 	/// @return a predicate that negates this predicate.
-	fn negate(&self) -> crate::org::apache::commons::lang3::function::failable_predicate::FailablePredicate {
+	fn negate(&self) -> FailablePredicate {
 		return |t| !self.test(t);
 	}
 
@@ -41,7 +43,7 @@ pub trait FailablePredicate<T, E: java::lang::Throwable> {
 	/// @param other a predicate that will be logically-ORed with this predicate.
 	/// @return a composed {@link FailablePredicate} like {@link Predicate#and(Predicate)}.
 	/// @throws NullPointerException if other is null
-	fn or(&self, other: &crate::org::apache::commons::lang3::function::failable_predicate::FailablePredicate) -> crate::org::apache::commons::lang3::function::failable_predicate::FailablePredicate {
+	fn or(&self, other: &FailablePredicate) -> FailablePredicate {
 		Objects::requireNonNull(other);
 		return |t| self.test(t) || other.test(t);
 	}

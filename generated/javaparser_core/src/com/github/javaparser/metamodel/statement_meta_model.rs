@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::metamodel::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::stmt::statement::Statement;
@@ -10,17 +12,17 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct StatementMetaModel {
-	base: crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel,
+	base: NodeMetaModel,
 }
 
 impl StatementMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> StatementMetaModel {
 		StatementMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<Statement>(), "Statement", "com.github.javaparser.ast.stmt", true, false),
 		}
 	}
 
-	fn new(super_node_meta_model: &java::util::Optional, r#type: &java::lang::Class, name: &java::lang::String, package_name: &java::lang::String, is_abstract: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel {
+	fn new(super_node_meta_model: &Optional, r#type: &Class, name: &String, package_name: &String, is_abstract: bool, has_wildcard: bool) -> StatementMetaModel {
 		StatementMetaModel {
 			base: NodeMetaModel::new(super_node_meta_model, r#type, name, package_name, is_abstract, has_wildcard),
 		}

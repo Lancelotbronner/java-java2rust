@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::body::constructor_declaration::ConstructorDeclaration;
 use java::util::Optional;
@@ -9,12 +10,12 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ConstructorDeclarationMetaModel {
-	base: crate::com::github::javaparser::metamodel::callable_declaration_meta_model::CallableDeclarationMetaModel,
-	body_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: CallableDeclarationMetaModel,
+	body_property_meta_model: PropertyMetaModel,
 }
 
 impl ConstructorDeclarationMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::constructor_declaration_meta_model::ConstructorDeclarationMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ConstructorDeclarationMetaModel {
 		ConstructorDeclarationMetaModel {
 			base: CallableDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ConstructorDeclaration>(), "ConstructorDeclaration", "com.github.javaparser.ast.body", false, false),
 			body_property_meta_model: null,

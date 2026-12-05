@@ -11,15 +11,15 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ImportPackageTest {
 
-	// Field initializers remain on the struct fields. The JDK types print as `java::...` crate paths with
-	// their type parameters dropped (a generics gap); `List::of` /
+	// Field initializers remain on the struct fields. Imported JDK types use their imported names,
+	// with type parameters dropped (a generics gap); `List::of` /
 	// `StringWriter::new()` keep the JDK crate model's factory/constructor shapes.
 	@Test
 	public void canConvertPackageAndImportsToRust() {
 		Java2Rust.assertConversion(
 			"""
 				package com.example;
-				
+
 				import java.util.List;
 				import java.io.StringWriter;
 				
@@ -27,14 +27,77 @@ public class ImportPackageTest {
 					List<String> l = List.of("a");
 					StringWriter w = new StringWriter();
 				}
-				""", """
+			""", """
+			use crate::com::example::*;
+			use java::util::List;
+			use java::io::StringWriter;
+
+			pub struct A {
+				l: List = List::of("a"),
+				w: StringWriter = StringWriter::new(),
+			}
+			""");
+	}
+
+	@Test
+	public void canShortenTypesMadeVisibleByPackageAndImports() {
+		Java2Rust.assertConversion(
+			"""
+				package com.example;
+
+				import java.util.List;
+
+				public class A {
+					List<String> names;
+					String value;
+					java.util.Date date;
+				}
+			""", """
+			use crate::com::example::*;
+			use java::lang::*;
+			use java::util::List;
+
+			pub struct A {
+				names: List,
+				value: String,
+				date: java::util::Date,
+			}
+			""");
+	}
+
+	@Test
+	public void keepsExplicitImportsScopedToTheirSourceUnit() throws Exception {
+		Path source = Files.createTempDirectory("j2r").resolve("unit_import_src");
+		Path pkg = source.resolve("src/p");
+		Files.createDirectories(pkg);
+		Files.writeString(
+			pkg.resolve("A.java"),
+			"package p;\nimport java.util.List;\npublic class A { List values; }\n");
+		Files.writeString(
+			pkg.resolve("B.java"),
+			"package p;\npublic class B { java.util.List values; }\n");
+		Path output = source.resolve("out");
+		generate(output, source);
+
+		assertEquals(
+			"""
+				use crate::p::*;
 				use java::util::List;
-				use java::io::StringWriter;
 				
 				pub struct A {
-					l: java::util::List = List::of("a"),
-					w: java::io::StringWriter = StringWriter::new(),
-				}""");
+					values: List,
+				}
+				""".trim(),
+			Files.readString(output.resolve("unit_import_src/src/p/a.rs")).trim());
+		assertEquals(
+			"""
+				use crate::p::*;
+
+				pub struct B {
+					values: java::util::List,
+				}
+				""".trim(),
+			Files.readString(output.resolve("unit_import_src/src/p/b.rs")).trim());
 	}
 
 	// A `use` line may name a crate this run neither generated nor assumes: a `--maven`
@@ -53,15 +116,17 @@ public class ImportPackageTest {
 				public class A {
 					void log(List<String> q) { }
 				}
-				""", """
-				// use javassist::CtClass;  // no such package in this run
-				use java::util::List;
-				
-				pub struct A;
-				
-				impl A {
-					fn log(&self, q: &java::util::List) {}
-				}""");
+			""", """
+			use crate::org::apache::*;
+			// use javassist::CtClass;  // no such package in this run
+			use java::util::List;
+
+			pub struct A;
+
+			impl A {
+				fn log(&self, q: &List) {}
+			}
+			""");
 	}
 
 	// An import whose package is not present in the parsed sources stays commented out.
@@ -77,14 +142,17 @@ public class ImportPackageTest {
 				public class A {
 					void log(@NonNull String m) { }
 				}
-				""", """
-				// use org::jspecify::annotations::NonNull;  // no such package in this run
-				
-				pub struct A;
-				
-				impl A {
-					fn log(&self, m: &java::lang::String) {}
-				}""");
+			""", """
+			use crate::org::apache::*;
+			use java::lang::*;
+			// use org::jspecify::annotations::NonNull;  // no such package in this run
+
+			pub struct A;
+
+			impl A {
+				fn log(&self, m: &String) {}
+			}
+			""");
 	}
 
 	// A Java `package-info.java` source file names a Rust module `package-info`,
@@ -144,10 +212,11 @@ public class ImportPackageTest {
 
 		assertEquals(
 			"""
+				use crate::other::*;
 				use crate::r#type::holder::Holder;
 				
 				pub struct A {
-					h: crate::r#type::holder::Holder,
+					h: Holder,
 				}
 				""".trim(), Files.readString(output.resolve("kw_src/src/other/a.rs")).trim());
 	}
@@ -167,9 +236,9 @@ public class ImportPackageTest {
 		transpiler.generate(output);
 	}
 
-	// D-PATH: an in-crate type path starts at `crate::`, followed by its module path.
+	// The package wildcard makes sibling source types available by simple name.
 	@Test
-	public void canCrateRootTypePathsWithinACrate() throws Exception {
+	public void canUsePackageImportForTypesWithinACrate() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("path_src");
 		Files.createDirectories(source.resolve("src/org/apache/commons/lang3"));
 		Path deep = source.resolve("src/org/apache/commons/lang3");
@@ -186,19 +255,21 @@ public class ImportPackageTest {
 		// ends before its closing delimiter.
 		assertEquals(
 			"""
-				pub struct A {
-					p: crate::org::apache::commons::lang3::system_properties::SystemProperties,
-				}
-				
-				impl A {
-					pub fn m(&self, q: &crate::org::apache::commons::lang3::system_properties::SystemProperties) {}
-				}
-				""".trim(),
+			use crate::org::apache::commons::lang3::*;
+
+			pub struct A {
+				p: SystemProperties,
+			}
+
+			impl A {
+				pub fn m(&self, q: &SystemProperties) {}
+			}
+			""".trim(),
 			Files.readString(output.resolve("path_src/src/org/apache/commons/lang3/a.rs")).trim());
 	}
 
-	// D-PATH: from another crate the same type is rooted at that crate’s name, the
-	// way RustImport already spells a cross-crate `use` statement.
+	// An explicit import shortens a cross-crate type; a fully qualified, unimported
+	// source type keeps the dependency crate root and its registering file module.
 	@Test
 	public void canCrateNameTypePathsFromAnotherCrate() throws Exception {
 		Path source = Files.createTempDirectory("j2r").resolve("xcrate_src");
@@ -208,17 +279,22 @@ public class ImportPackageTest {
 			source.resolve("lib_src/src/org/other/Helper.java"),
 			"package org.other;\npublic class Helper {\n\tprivate int y;\n}\n");
 		Files.writeString(
+			source.resolve("lib_src/src/org/other/Other.java"),
+			"package org.other;\npublic class Other {}\n");
+		Files.writeString(
 			source.resolve("app_src/src/com/app/A.java"),
-			"package com.app;\nimport org.other.Helper;\npublic class A {\n\tprivate Helper h;\n}\n");
+			"package com.app;\nimport org.other.Helper;\npublic class A {\n\tprivate Helper h;\n\tprivate org.other.Other other;\n}\n");
 		Path output = source.resolve("out");
 		generate(output, source.resolve("app_src"), source.resolve("lib_src"));
 
 		assertEquals(
 			"""
+				use crate::com::app::*;
 				use lib_src::org::other::helper::Helper;
 				
 				pub struct A {
-					h: lib_src::org::other::helper::Helper,
+					h: Helper,
+					other: lib_src::org::other::other::Other,
 				}
 				""".trim(), Files.readString(output.resolve("app_src/src/com/app/a.rs")).trim());
 	}
@@ -249,21 +325,24 @@ public class ImportPackageTest {
 					}
 				}
 				""", """
+				use crate::p::*;
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
 					pub const COUNT: i32 = 3;
 				
-					pub fn m(&self, a: &crate::A) {
+					pub fn m(&self, a: &A) {
 						if a == crate::SHARED {}
 						if crate::NAME == null {}
 						if crate::A::COUNT == 3 {}
 					}
 				}
 				
-				pub static SHARED: crate::A = null;
+				pub static SHARED: A = null;
 				
-				pub static NAME: java::lang::String = "x";
+				pub static NAME: String = "x";
 				""");
 	}
 
@@ -288,12 +367,13 @@ public class ImportPackageTest {
 
 		assertEquals(
 			"""
+				use crate::com::app::*;
 				use crate::org::other::helper::Helper;
 				
 				pub struct A;
 				
 				impl A {
-					pub fn m(&self, h: &crate::org::other::helper::Helper) {
+					pub fn m(&self, h: &Helper) {
 						if h == crate::org::other::helper::SHARED {}
 						if crate::org::other::helper::NAME == null {}
 						if crate::org::other::helper::Helper::COUNT == 3 {}
@@ -322,12 +402,13 @@ public class ImportPackageTest {
 
 		assertEquals(
 			"""
+				use crate::com::app::*;
 				use lib_src::org::other::helper::Helper;
 				
 				pub struct A;
 				
 				impl A {
-					pub fn m(&self, h: &lib_src::org::other::helper::Helper) {
+					pub fn m(&self, h: &Helper) {
 						if h == lib_src::org::other::helper::SHARED {}
 						if lib_src::org::other::helper::NAME == null {}
 						if lib_src::org::other::helper::Helper::COUNT == 3 {}
@@ -337,8 +418,8 @@ public class ImportPackageTest {
 	}
 
 	// A `use` line has to end where its type is printed: a run makes a module per package
-	// directory *and* per `.java` file (cf. JavaTranspiler.addSubItem), so a package
-	// has no type of its own while a body already reaches the type through NameRegistry. A
+	// directory *and* per `.java` file (cf. JavaTranspiler.addSubItem), so an explicit
+	// single-type import ends at its registering file module. A
 	// type nested in a class is flattened into that same file module beside its owner (D-T12),
 	// so its import names the enclosing class where a package would be and resolves there instead
 	// of reporting a missing package; a static member hangs below its type and `import a.b.*;` still
@@ -399,16 +480,17 @@ public class ImportPackageTest {
 
 		assertEquals(
 			"""
+				use crate::com::app::*;
 				use crate::com::app::command_line::Model;
 				use crate::com::app::command_line::Spec;
 				use crate::com::app::helper::Helper::SHARED;
 				use crate::com::app::helper::Helper::*;
-				use crate::com::app::nested;
+				use crate::com::app::nested::*;
 				
 				pub struct A;
 				
 				impl A {
-					pub fn z(&self, m: &crate::com::app::command_line::Model, s: &crate::com::app::command_line::Spec, t: &crate::com::app::nested::thing::Thing) {}
+					pub fn z(&self, m: &Model, s: &Spec, t: &Thing) {}
 				}
 				""".trim(), Files.readString(output.resolve("home_src/src/com/app/a.rs")).trim());
 		// The generated package and flattened nested types resolve without missing-package diagnostics.
@@ -437,6 +519,7 @@ public class ImportPackageTest {
 
 		assertEquals(
 			"""
+				use crate::com::app::*;
 				use crate::com::app::Missing;
 				
 				pub struct A {

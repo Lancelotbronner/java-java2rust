@@ -76,9 +76,7 @@ public class TypeInfo {
 		for (Type t : decl.getExtendedTypes()) {
 			try {
 				ResolvedReferenceType ref = t.resolve().asReferenceType();
-				RustItem supertrait = transpiler.registry.item(ref.getId());
-				supertraits.add(supertrait != null ? supertrait.implPath() : transpiler.typeMapper.typeName(
-					ref));
+				supertraits.add(transpiler.typeMapper.typeName(ref, item.module));
 			} catch (RuntimeException | StackOverflowError e) {
 				transpiler.diagnostics.error(
 					"Cannot resolve this supertrait: %s".formatted(
@@ -99,7 +97,7 @@ public class TypeInfo {
 				sb.append(": ");
 				StringJoiner bounds = new StringJoiner("+");
 				for (var bound : param.getBounds())
-					bounds.add(transpiler.typeMapper.describe(bound.getType()));
+					bounds.add(transpiler.typeMapper.describe(bound.getType(), item.module));
 				sb.append(bounds);
 				typeParams.add(sb.toString());
 			} catch (RuntimeException | StackOverflowError e) {
@@ -112,7 +110,7 @@ public class TypeInfo {
 	}
 
 	private void analyzeClass(RustItem item, JavaTranspiler transpiler) {
-		typarams.analyze(item.resolved.asClass(), transpiler);
+		typarams.analyze(item.resolved.asClass(), transpiler, item.module);
 		analyzeTrait(item, transpiler);
 		analyzeImplementedInterfaces(item, () -> item.resolved.asClass().getAllInterfaces(), transpiler);
 	}
@@ -130,7 +128,7 @@ public class TypeInfo {
 		// Records do implement interfaces; getAllInterfaces is javaparser's own stub for a
 		// record declaration (it returns null, while its neighbour getInterfaces walks the
 		// declaration's implemented types), so the blocks went missing without any diagnostic.
-		typarams.analyze(item.resolved.asRecord(), transpiler);
+		typarams.analyze(item.resolved.asRecord(), transpiler, item.module);
 		analyzeImplementedInterfaces(item, () -> item.resolved.asRecord().getInterfaces(), transpiler);
 	}
 
@@ -163,8 +161,12 @@ public class TypeInfo {
 		if (instanceMethods(item).isEmpty() || (supers.isEmpty() && !extendedBy(item, transpiler)))
 			return;
 		// Supertraits: the direct superclass only, and only if it has instance methods.
-		if (!supers.isEmpty() && !instanceMethods(supers.get(0)).isEmpty())
-			supertraits.add(supers.get(0).implPath());
+		if (!supers.isEmpty() && !instanceMethods(supers.get(0)).isEmpty()) {
+			RustItem superclass = supers.get(0);
+			supertraits.add(superclass.resolved == null ? superclass.implPath() : transpiler.typeMapper.describe(
+				superclass.resolved,
+				item.module));
+		}
 		this.ownTraitMethods.addAll(own);
 		// Class traits render bodyless with no blank lines between methods and
 		// no comment; they have no fields or type parameters of their own.
@@ -199,12 +201,9 @@ public class TypeInfo {
 			return;
 		for (ResolvedReferenceType i : implemented) {
 			try {
-				// Registered traits print their implPath (`pub` → crate path,
-				// otherwise bare); unregistered ones fall back to describe.
-				RustItem trait = transpiler.registry.item(i.getId());
 				impls.add("impl%s %s for %s%s {}".formatted(
 					typarams.toBounds(),
-					trait != null ? trait.implPath() : transpiler.typeMapper.describe(i),
+					transpiler.typeMapper.describe(i, item.module),
 					item.name,
 					typarams.toImpl()));
 			} catch (RuntimeException | StackOverflowError e) {
@@ -291,9 +290,12 @@ public class TypeInfo {
 		List<RustItem> supers,
 		JavaTranspiler transpiler
 	) {
+		String traitName = traitOwner.resolved == null ? traitOwner.implPath() : transpiler.typeMapper.describe(
+			traitOwner.resolved,
+			item.module);
 		StringJoiner body = new StringJoiner(
 			"\n",
-			"impl %s for %s {\n".formatted(traitOwner.implPath(), item.name),
+			"impl %s for %s {\n".formatted(traitName, item.name),
 			"\n}");
 		// The body is rendered for the struct implementing the trait: an inherited
 		// field is reached through that struct’s `base` chain.

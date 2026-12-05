@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 use java::util::stream::Collectors::toList;
 use crate::com::github::javaparser::ast::node::Node;
@@ -14,7 +16,7 @@ pub struct YamlPrinter {
 impl YamlPrinter {
 	const NUM_SPACES_FOR_INDENT: i32 = 4;
 
-	pub fn new(output_node_type: bool) -> crate::com::github::javaparser::printer::yaml_printer::YamlPrinter {
+	pub fn new(output_node_type: bool) -> YamlPrinter {
 		let mut self_ = YamlPrinter {
 			output_node_type: false,
 		};
@@ -23,7 +25,7 @@ impl YamlPrinter {
 		self_
 	}
 
-	pub fn output(&self, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::String {
+	pub fn output(&self, node: &Node) -> String {
 		let output: StringBuilder = StringBuilder::new();
 		output.append("---");
 		self.output(node, "root", 0, output);
@@ -31,7 +33,7 @@ impl YamlPrinter {
 		return output.toString();
 	}
 
-	pub fn output(&self, node: &crate::com::github::javaparser::ast::node::Node, name: &java::lang::String, mut level: i32, builder: &java::lang::StringBuilder) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
+	pub fn output(&self, node: &Node, name: &String, mut level: i32, builder: &StringBuilder) /* thrown(java.lang.AssertionError | java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
 		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(node)?;
 		let meta_model: NodeMetaModel = node.get_meta_model();
 		let all_property_meta_models: List = meta_model.get_all_property_meta_models();
@@ -65,7 +67,7 @@ impl YamlPrinter {
 		}
 	}
 
-	fn indent(&self, level: i32) -> java::lang::String {
+	fn indent(&self, level: i32) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		for i in 0..level {
 			for j in 0..crate::com::github::javaparser::printer::yaml_printer::YamlPrinter::NUM_SPACES_FOR_INDENT {
@@ -75,11 +77,11 @@ impl YamlPrinter {
 		return sb.toString();
 	}
 
-	fn escape_value(&self, value: &java::lang::String) -> java::lang::String {
+	fn escape_value(&self, value: &String) -> String {
 		return "\"" + value.replace("\\", "\\\\").replaceAll("\"", "\\\\\"").replace("\n", "\\n").replace("\r", "\\r").replace("\f", "\\f").replace("\b", "\\b").replace("\t", "\\t") + "\"";
 	}
 
-	pub fn print(node: &crate::com::github::javaparser::ast::node::Node) {
+	pub fn print(node: &Node) {
 		System::out.println(&YamlPrinter::new(true).output(node));
 	}
 }

@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
 use java::util::Optional;
@@ -9,15 +10,15 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct RecordDeclarationMetaModel {
-	base: crate::com::github::javaparser::metamodel::type_declaration_meta_model::TypeDeclarationMetaModel,
-	implemented_types_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	parameters_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	receiver_parameter_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	type_parameters_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: TypeDeclarationMetaModel,
+	implemented_types_property_meta_model: PropertyMetaModel,
+	parameters_property_meta_model: PropertyMetaModel,
+	receiver_parameter_property_meta_model: PropertyMetaModel,
+	type_parameters_property_meta_model: PropertyMetaModel,
 }
 
 impl RecordDeclarationMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::record_declaration_meta_model::RecordDeclarationMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> RecordDeclarationMetaModel {
 		RecordDeclarationMetaModel {
 			base: TypeDeclarationMetaModel::new(super_base_node_meta_model, java::lang::class_of::<RecordDeclaration>(), "RecordDeclaration", "com.github.javaparser.ast.body", false, false),
 			implemented_types_property_meta_model: null,

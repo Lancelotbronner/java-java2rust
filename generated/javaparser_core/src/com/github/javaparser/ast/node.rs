@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::ast::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Parsedness::PARSED;
 use crate::com::github::javaparser::ast::node::TreeTraversal::PREORDER;
 use java::util::Collections::emptySet;
@@ -95,15 +97,15 @@ use java::util::stream::StreamSupport;
 /// where argument is an object of your choice (often simply null.)
 /// @author Julio Vilmar Gesser
 pub struct Node {
-	range: crate::com::github::javaparser::range::Range,
-	token_range: crate::com::github::javaparser::token_range::TokenRange,
-	parent_node: crate::com::github::javaparser::ast::node::Node,
-	child_nodes: java::util::ArrayList = ArrayList::new(0),
-	orphan_comments: java::util::ArrayList = ArrayList::new(0),
-	data: java::util::IdentityHashMap = null,
-	comment: crate::com::github::javaparser::ast::comments::comment::Comment,
-	observers: java::util::ArrayList = ArrayList::new(0),
-	parsed: crate::com::github::javaparser::ast::node::Parsedness = Parsedness::Parsed,
+	range: Range,
+	token_range: TokenRange,
+	parent_node: Node,
+	child_nodes: ArrayList = ArrayList::new(0),
+	orphan_comments: ArrayList = ArrayList::new(0),
+	data: IdentityHashMap = null,
+	comment: Comment,
+	observers: ArrayList = ArrayList::new(0),
+	parsed: Parsedness = Parsedness::Parsed,
 }
 
 impl Node {
@@ -113,7 +115,7 @@ impl Node {
 
 	pub const ABSOLUTE_END_LINE: i32 = crate::com::github::javaparser::position::Position::ABSOLUTE_END_LINE;
 
-	fn new(token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::node::Node {
+	fn new(token_range: &TokenRange) -> Node {
 		let mut self_ = Node {
 			range: null,
 			token_range: null,
@@ -135,49 +137,49 @@ impl Node {
 	     * If there is a printer defined in CompilationUnit, returns it
 	     * else create a new DefaultPrettyPrinter with default parameters
 	     */
-	fn get_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer {
+	fn get_printer(&self) -> Printer {
 		return self.find_compilation_unit().map(|c| c.get_printer()?).orElseGet(|| self.create_default_printer());
 	}
 
 	/*
 	     * Return the printer initialized with the specified configuration
 	     */
-	fn get_printer(&self, configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::printer::Printer {
+	fn get_printer(&self, configuration: &PrinterConfiguration) -> Printer {
 		return self.find_compilation_unit().map(|c| c.get_printer(configuration)?).orElseGet(|| self.create_default_printer(configuration));
 	}
 
-	fn create_default_printer(&self) -> crate::com::github::javaparser::printer::printer::Printer {
+	fn create_default_printer(&self) -> Printer {
 		return self.create_default_printer(&self.get_default_printer_configuration());
 	}
 
-	fn create_default_printer(&self, configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> crate::com::github::javaparser::printer::printer::Printer {
+	fn create_default_printer(&self, configuration: &PrinterConfiguration) -> Printer {
 		return DefaultPrettyPrinter::new(configuration);
 	}
 
 	/*
 	     * returns a default printer configuration
 	     */
-	fn get_default_printer_configuration(&self) -> crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration {
+	fn get_default_printer_configuration(&self) -> PrinterConfiguration {
 		return DefaultPrinterConfiguration::new();
 	}
 
 	/// This is a comment associated with this node.
 	/// @return comment property
-	pub fn get_comment(&self) -> java::util::Optional {
+	pub fn get_comment(&self) -> Optional {
 		return Optional::ofNullable(self.comment);
 	}
 
 	/// @return the range of characters in the source code that this node covers.
-	pub fn get_range(&self) -> java::util::Optional {
+	pub fn get_range(&self) -> Optional {
 		return Optional::ofNullable(self.range);
 	}
 
 	/// @return the range of tokens that this node covers.
-	pub fn get_token_range(&self) -> java::util::Optional {
+	pub fn get_token_range(&self) -> Optional {
 		return Optional::ofNullable(self.token_range);
 	}
 
-	pub fn set_token_range(&mut self, token_range: &crate::com::github::javaparser::token_range::TokenRange) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn set_token_range(&mut self, token_range: &TokenRange) -> Node {
 		self.tokenRange = token_range;
 		if token_range == null || !(token_range.get_begin().has_range() && token_range.get_end().has_range()) {
 			self.range = null;
@@ -189,7 +191,7 @@ impl Node {
 
 	/// @param range the range of characters in the source code that this node covers. null can be used to indicate that
 	/// no range information is known, or that it is not of interest.
-	pub fn set_range(&mut self, range: &crate::com::github::javaparser::range::Range) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn set_range(&mut self, range: &Range) -> Node {
 		if self.range == range {
 			return self;
 		}
@@ -200,7 +202,7 @@ impl Node {
 
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	pub fn set_comment(&mut self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn set_comment(&mut self, comment: &Comment) -> Node {
 		if self.comment == comment {
 			return self;
 		}
@@ -217,18 +219,18 @@ impl Node {
 
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	pub fn set_line_comment(&mut self, comment: &java::lang::String) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn set_line_comment(&mut self, comment: &String) -> Node {
 		return self.set_comment(LineComment::new(comment))?;
 	}
 
 	/// Use this to store additional information to this node.
 	/// @param comment to be set
-	pub fn set_block_comment(&mut self, comment: &java::lang::String) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn set_block_comment(&mut self, comment: &String) -> Node {
 		return self.set_comment(BlockComment::new(comment))?;
 	}
 
 	/// @return pretty printed source code for this node and its children.
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		let printer: Printer = self.get_printer()?;
 		if self.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
 			let line_separator: LineSeparator = self.get_line_ending_style_or_default(crate::com::github::javaparser::utils::line_separator::LineSeparator::System);
@@ -246,7 +248,7 @@ impl Node {
 
 	/// @return pretty printed source code for this node and its children.
 	/// Formatting can be configured with parameter PrinterConfiguration.
-	pub fn to_string(&self, configuration: &crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration) -> java::lang::String {
+	pub fn to_string(&self, configuration: &PrinterConfiguration) -> String {
 		let printer: Printer = self.get_printer()?;
 		if !(java::lang::instance_of::<ConfigurablePrinter>(printer)) {
 			return printer.print(self);
@@ -265,31 +267,31 @@ impl Node {
 		return HashCodeVisitor::hash_code(self);
 	}
 
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if !(java::lang::instance_of::<Node>(obj)) {
 			return false;
 		}
 		return EqualsVisitor::equals(self, obj as Node);
 	}
 
-	pub fn get_parent_node(&self) -> java::util::Optional {
+	pub fn get_parent_node(&self) -> Optional {
 		return Optional::ofNullable(self.parent_node);
 	}
 
 	/// Contains all nodes that have this node set as their parent.
 	/// You can add and remove nodes from this list by adding or removing nodes from the fields of this node.
 	/// @return all nodes that have this node as their parent.
-	pub fn get_child_nodes(&self) -> java::util::List {
-		return java::util::Collections::unmodifiableList(self.child_nodes);
+	pub fn get_child_nodes(&self) -> List {
+		return Collections::unmodifiableList(self.child_nodes);
 	}
 
-	pub fn add_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) {
+	pub fn add_orphan_comment(&self, comment: &Comment) {
 		self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment, null, comment);
 		self.orphan_comments.add(comment);
 		comment.set_parent_node(self);
 	}
 
-	pub fn remove_orphan_comment(&self, comment: &crate::com::github::javaparser::ast::comments::comment::Comment) -> bool {
+	pub fn remove_orphan_comment(&self, comment: &Comment) -> bool {
 		let removed: bool = self.orphan_comments.remove(comment);
 		if removed {
 			self.notify_property_change(crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty::Comment, comment, null);
@@ -310,15 +312,15 @@ impl Node {
 	/// <p>
 	/// Changes to this list are not persisted.
 	/// @return all comments that cannot be attributed to a concept
-	pub fn get_orphan_comments(&self) -> java::util::List {
-		return java::util::Collections::unmodifiableList(self.orphan_comments);
+	pub fn get_orphan_comments(&self) -> List {
+		return Collections::unmodifiableList(self.orphan_comments);
 	}
 
 	/// This is the list of Comment which are contained in the Node either because
 	/// they are properly associated to one of its children or because they are floating
 	/// around inside the Node
 	/// @return all Comments within the node as a list
-	pub fn get_all_contained_comments(&self) -> java::util::List {
+	pub fn get_all_contained_comments(&self) -> List {
 		let comments: List = LinkedList::new(self.orphan_comments);
 		for child in self.get_child_nodes() {
 			child.get_comment().ifPresent(comments::add);
@@ -330,7 +332,7 @@ impl Node {
 	/// Assign a new parent to this node, removing it
 	/// from the list of children of the previous parent, if any.
 	/// @param newParentNode node to be set as parent
-	pub fn set_parent_node(&mut self, new_parent_node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn set_parent_node(&mut self, new_parent_node: &Node) -> Node {
 		if new_parent_node == self.parent_node {
 			return self;
 		}
@@ -353,20 +355,20 @@ impl Node {
 		return self;
 	}
 
-	fn set_as_parent_node_of(&self, child_node: &crate::com::github::javaparser::ast::node::Node) {
+	fn set_as_parent_node_of(&self, child_node: &Node) {
 		if child_node != null {
 			child_node.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
 
-	pub fn try_add_import_to_parent_compilation_unit(&self, clazz: &java::lang::Class) {
+	pub fn try_add_import_to_parent_compilation_unit(&self, clazz: &Class) {
 		self.find_ancestor(java::lang::class_of::<CompilationUnit>()).if_present(|p| p.add_import(clazz));
 	}
 
 	/// Recursively finds all nodes of a certain type.
 	/// @param clazz the type of node to find.
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
-	pub fn get_child_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List {
+	pub fn get_child_nodes_by_type<N>(&self, clazz: &Class) -> List {
 		let nodes: List = ArrayList::new();
 		for child in self.get_child_nodes() {
 			if clazz.isInstance(child) {
@@ -378,7 +380,7 @@ impl Node {
 	}
 
 	/// @deprecated use {@link Node#findAll(Class)} but be aware that findAll also considers the initial node.
-	pub fn get_nodes_by_type<N>(&self, clazz: &java::lang::Class) -> java::util::List {
+	pub fn get_nodes_by_type<N>(&self, clazz: &Class) -> List {
 		return self.get_child_nodes_by_type(clazz);
 	}
 
@@ -389,7 +391,7 @@ impl Node {
 	/// @throws IllegalStateException if the key was not set in this node.
 	/// @see Node#containsData(DataKey)
 	/// @see DataKey
-	pub fn get_data<M>(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> M {
+	pub fn get_data<M>(&self, key: &DataKey) -> M {
 		if self.data == null {
 			return Err(IllegalStateException::new("No data of this type found. Use containsData to check for this first."));
 		}
@@ -405,7 +407,7 @@ impl Node {
 	/// @param key The key for the data
 	/// @return The data.
 	/// @see DataKey
-	pub fn find_data<M>(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> java::util::Optional {
+	pub fn find_data<M>(&self, key: &DataKey) -> Optional {
 		if self.contains_data(key) {
 			return Optional::of(&self.get_data(key)?);
 		}
@@ -414,9 +416,9 @@ impl Node {
 
 	/// This method was added to support the clone method.
 	/// @return all known data keys.
-	pub fn get_data_keys(&self) -> java::util::Set {
+	pub fn get_data_keys(&self) -> Set {
 		if self.data == null {
-			return java::util::Collections::emptySet();
+			return Collections::emptySet();
 		}
 		return self.data.keySet();
 	}
@@ -427,7 +429,7 @@ impl Node {
 	/// @param key    The singleton key for the data
 	/// @param object The data object
 	/// @see DataKey
-	pub fn set_data<M>(&mut self, key: &crate::com::github::javaparser::ast::data_key::DataKey, object: M) {
+	pub fn set_data<M>(&mut self, key: &DataKey, object: M) {
 		if self.data == null {
 			self.data = IdentityHashMap::new();
 		}
@@ -436,7 +438,7 @@ impl Node {
 
 	/// @return does this node have data for this key?
 	/// @see DataKey
-	pub fn contains_data(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) -> bool {
+	pub fn contains_data(&self, key: &DataKey) -> bool {
 		if self.data == null {
 			return false;
 		}
@@ -445,7 +447,7 @@ impl Node {
 
 	/// Remove data by key.
 	/// @see DataKey
-	pub fn remove_data(&self, key: &crate::com::github::javaparser::ast::data_key::DataKey) {
+	pub fn remove_data(&self, key: &DataKey) {
 		if self.data != null {
 			self.data.remove(key);
 		}
@@ -464,7 +466,7 @@ impl Node {
 	/// Try to replace this node in the parent with the supplied node.
 	/// @return true if removed, or if the parent isn't set.
 	/// @throws RuntimeException if it fails in an unexpected way
-	pub fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	pub fn replace(&mut self, node: &Node) -> bool {
 		if self.parent_node == null {
 			return false;
 		}
@@ -485,26 +487,26 @@ impl Node {
 		}
 	}
 
-	pub fn get_parent_node_for_children(&self) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn get_parent_node_for_children(&self) -> Node {
 		return self;
 	}
 
-	fn set_as_parent_node_of(&self, list: &crate::com::github::javaparser::ast::node_list::NodeList) {
+	fn set_as_parent_node_of(&self, list: &NodeList) {
 		if list != null {
 			list.set_parent_node(&self.get_parent_node_for_children());
 		}
 	}
 
-	pub fn notify_property_change<P>(&self, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, old_value: P, new_value: P) {
+	pub fn notify_property_change<P>(&self, property: &ObservableProperty, old_value: P, new_value: P) {
 		self.observers.forEach(|o| o.property_change(self, property, old_value, new_value));
 	}
 
-	pub fn unregister(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
+	pub fn unregister(&self, observer: &AstObserver) {
 		self.observers.remove(observer);
 		self.observers.trimToSize();
 	}
 
-	pub fn register(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) {
+	pub fn register(&self, observer: &AstObserver) {
 		// In this case we use a List instead of Set to save on memory space.
 		if !self.observers.contains(observer) {
 			self.observers.add(observer);
@@ -513,7 +515,7 @@ impl Node {
 
 	/// Register a new observer for the given node. Depending on the mode specified also descendants, existing
 	/// and new, could be observed. For more details see <i>ObserverRegistrationMode</i>.
-	pub fn register(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver, mode: &crate::com::github::javaparser::ast::node::ObserverRegistrationMode) /* thrown(java.lang.IllegalArgumentException | java.lang.UnsupportedOperationException) */ {
+	pub fn register(&self, observer: &AstObserver, mode: &ObserverRegistrationMode) /* thrown(java.lang.IllegalArgumentException | java.lang.UnsupportedOperationException) */ {
 		if mode == null {
 			return Err(IllegalArgumentException::new("Mode should be not null"));
 		}
@@ -534,7 +536,7 @@ impl Node {
 	}
 
 	/// Register the observer for the current node and all the contained node and nodelists, recursively.
-	pub fn register_for_subtree(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) /* thrown(java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
+	pub fn register_for_subtree(&self, observer: &AstObserver) /* thrown(java.lang.NoSuchFieldError | java.lang.RuntimeException) */ {
 		self.register(observer);
 		self.get_child_nodes().forEach(|c| c.register_for_subtree(observer)?);
 		for property in self.get_meta_model().get_all_property_meta_models() {
@@ -547,11 +549,11 @@ impl Node {
 		}
 	}
 
-	pub fn is_registered(&self, observer: &crate::com::github::javaparser::ast::observer::ast_observer::AstObserver) -> bool {
+	pub fn is_registered(&self, observer: &AstObserver) -> bool {
 		return self.observers.contains(observer);
 	}
 
-	pub fn remove(&mut self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	pub fn remove(&mut self, node: &Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -564,32 +566,32 @@ impl Node {
 		return false;
 	}
 
-	pub fn remove_comment(&mut self) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn remove_comment(&mut self) -> Node {
 		return self.set_comment(null as Comment)?;
 	}
 
-	pub fn clone(&self) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn clone(&self) -> Node {
 		return self.accept(CloneVisitor::new(), null) as Node;
 	}
 
 	/// @return get JavaParser specific node introspection information.
-	pub fn get_meta_model(&self) -> crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel {
+	pub fn get_meta_model(&self) -> NodeMetaModel {
 		return crate::com::github::javaparser::metamodel::java_parser_meta_model::nodeMetaModel;
 	}
 
 	/// @return whether this node was successfully parsed or not.
 	/// If it was not, only the range and tokenRange fields will be valid.
-	pub fn get_parsed(&self) -> crate::com::github::javaparser::ast::node::Parsedness {
+	pub fn get_parsed(&self) -> Parsedness {
 		return self.parsed;
 	}
 
 	/// Used by the parser to flag unparsable nodes.
-	pub fn set_parsed(&mut self, parsed: &crate::com::github::javaparser::ast::node::Parsedness) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn set_parsed(&mut self, parsed: &Parsedness) -> Node {
 		self.parsed = parsed;
 		return self;
 	}
 
-	pub fn replace(&mut self, node: &crate::com::github::javaparser::ast::node::Node, replacement_node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	pub fn replace(&mut self, node: &Node, replacement_node: &Node) -> bool {
 		if node == null {
 			return false;
 		}
@@ -603,7 +605,7 @@ impl Node {
 	}
 
 	/// Finds the root node of this AST by finding the topmost parent.
-	pub fn find_root_node(&self) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn find_root_node(&self) -> Node {
 		let mut n: Node = self;
 		while n.get_parent_node().isPresent() {
 			n = n.get_parent_node().get();
@@ -612,7 +614,7 @@ impl Node {
 	}
 
 	/// @return the containing CompilationUnit, or empty if this node is not inside a compilation unit.
-	pub fn find_compilation_unit(&self) -> java::util::Optional {
+	pub fn find_compilation_unit(&self) -> Optional {
 		let root_node: Node = self.find_root_node();
 		if java::lang::instance_of::<CompilationUnit>(root_node) {
 			return Optional::of(root_node as CompilationUnit);
@@ -620,14 +622,14 @@ impl Node {
 		return Optional::empty();
 	}
 
-	pub fn get_line_ending_style_or_default(&self, default_line_separator: &crate::com::github::javaparser::utils::line_separator::LineSeparator) -> crate::com::github::javaparser::utils::line_separator::LineSeparator {
+	pub fn get_line_ending_style_or_default(&self, default_line_separator: &LineSeparator) -> LineSeparator {
 		if self.get_line_ending_style().is_standard_eol() {
 			return self.get_line_ending_style();
 		}
 		return default_line_separator;
 	}
 
-	pub fn get_line_ending_style(&self) -> crate::com::github::javaparser::utils::line_separator::LineSeparator {
+	pub fn get_line_ending_style(&self) -> LineSeparator {
 		let mut current: Node = self;
 		// First check this node
 		if current.contains_data(crate::com::github::javaparser::ast::node::LINE_SEPARATOR_KEY) {
@@ -645,7 +647,7 @@ impl Node {
 		return crate::com::github::javaparser::utils::line_separator::LineSeparator::System;
 	}
 
-	pub fn get_symbol_resolver(&self) -> crate::com::github::javaparser::resolution::symbol_resolver::SymbolResolver {
+	pub fn get_symbol_resolver(&self) -> SymbolResolver {
 		return self.find_compilation_unit().map(|cu| {
 			if cu.contains_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY) {
 				return cu.get_data(crate::com::github::javaparser::ast::node::SYMBOL_RESOLVER_KEY)?;
@@ -654,7 +656,7 @@ impl Node {
 		}).orElseThrow(|| IllegalStateException::new("The node is not inserted in a CompilationUnit"));
 	}
 
-	fn tree_iterator(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::Iterator {
+	fn tree_iterator(&self, traversal: &TreeTraversal) -> Iterator {
 		match traversal {
 			TreeTraversal::Breadthfirst => BreadthFirstIterator::new(self),
 			TreeTraversal::Postorder => PostOrderIterator::new(self),
@@ -667,23 +669,23 @@ impl Node {
 		}
 	}
 
-	fn tree_iterable(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::lang::Iterable {
+	fn tree_iterable(&self, traversal: &TreeTraversal) -> Iterable {
 		return || self.tree_iterator(traversal)?;
 	}
 
 	/// Make a stream of nodes using traversal algorithm "traversal".
-	pub fn stream(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::stream::Stream {
+	pub fn stream(&self, traversal: &TreeTraversal) -> Stream {
 		return StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(traversal)?, NONNULL | DISTINCT), false);
 	}
 
 	/// Make a stream of nodes using pre-order traversal.
-	pub fn stream(&self) -> java::util::stream::Stream {
+	pub fn stream(&self) -> Stream {
 		return StreamSupport::stream(&Spliterators::spliteratorUnknownSize(&self.tree_iterator(TreeTraversal::Preorder)?, NONNULL | DISTINCT), false);
 	}
 
 	/// Walks the AST, calling the consumer for every node, with traversal algorithm "traversal".
 	/// <br>This is the most general walk method. All other walk and findAll methods are based on this.
-	pub fn walk(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn walk(&self, traversal: &TreeTraversal, consumer: &Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		// Could be implemented as a call to the above walk method, but this is a little more efficient.
 		for node in self.tree_iterable(traversal)? {
 			consumer.accept(node);
@@ -691,12 +693,12 @@ impl Node {
 	}
 
 	/// Walks the AST, calling the consumer for every node with pre-order traversal.
-	pub fn walk(&self, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn walk(&self, consumer: &Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		self.walk(TreeTraversal::Preorder, consumer);
 	}
 
 	/// Walks the AST with pre-order traversal, calling the consumer for every node of type "nodeType".
-	pub fn walk<T>(&self, node_type: &java::lang::Class, consumer: &java::util::function::Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
+	pub fn walk<T>(&self, node_type: &Class, consumer: &Consumer) /* thrown(java.lang.IllegalArgumentException) */ {
 		self.walk(crate::com::github::javaparser::ast::node::TreeTraversal::Preorder, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				consumer.accept(&node_type.cast(node));
@@ -705,14 +707,14 @@ impl Node {
 	}
 
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType".
-	pub fn find_all<T>(&self, node_type: &java::lang::Class) -> java::util::List {
+	pub fn find_all<T>(&self, node_type: &Class) -> List {
 		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, found::add)?;
 		return found;
 	}
 
 	/// Walks the AST with specified traversal order, returning all nodes of type "nodeType".
-	pub fn find_all<T>(&self, node_type: &java::lang::Class, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal) -> java::util::List {
+	pub fn find_all<T>(&self, node_type: &Class, traversal: &TreeTraversal) -> List {
 		/* final */ let found: List = ArrayList::new();
 		self.walk(traversal, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
@@ -723,7 +725,7 @@ impl Node {
 	}
 
 	/// Walks the AST with pre-order traversal, returning all nodes of type "nodeType" that match the predicate.
-	pub fn find_all<T>(&self, node_type: &java::lang::Class, predicate: &java::util::function::Predicate) -> java::util::List {
+	pub fn find_all<T>(&self, node_type: &Class, predicate: &Predicate) -> List {
 		/* final */ let found: List = ArrayList::new();
 		self.walk(node_type, |n| {
 			if predicate.test(n) {
@@ -736,7 +738,7 @@ impl Node {
 	/// Walks the AST, applying the function for every node, with traversal algorithm "traversal". If the function
 	/// returns something else than null, the traversal is stopped and the function result is returned. <br>This is the
 	/// most general findFirst method. All other findFirst methods are based on this.
-	pub fn find_first<T>(&self, traversal: &crate::com::github::javaparser::ast::node::TreeTraversal, consumer: &java::util::function::Function) -> java::util::Optional {
+	pub fn find_first<T>(&self, traversal: &TreeTraversal, consumer: &Function) -> Optional {
 		for node in self.tree_iterable(traversal)? {
 			/* final */ let result: Optional = consumer.apply(node);
 			if result.isPresent() {
@@ -747,7 +749,7 @@ impl Node {
 	}
 
 	/// Walks the AST with pre-order traversal, returning the first node of type "nodeType" or empty() if none is found.
-	pub fn find_first<N>(&self, node_type: &java::lang::Class) -> java::util::Optional {
+	pub fn find_first<N>(&self, node_type: &Class) -> Optional {
 		return self.find_first(crate::com::github::javaparser::ast::node::TreeTraversal::Preorder, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				return Optional::of(&node_type.cast(node));
@@ -758,7 +760,7 @@ impl Node {
 
 	/// Walks the AST with pre-order traversal, returning the first node of type "nodeType" that matches "predicate" or empty() if none is
 	/// found.
-	pub fn find_first<N>(&self, node_type: &java::lang::Class, predicate: &java::util::function::Predicate) -> java::util::Optional {
+	pub fn find_first<N>(&self, node_type: &Class, predicate: &Predicate) -> Optional {
 		return self.find_first(crate::com::github::javaparser::ast::node::TreeTraversal::Preorder, |node| {
 			if node_type.isAssignableFrom(&node.getClass()) {
 				/* final */ let cast_node: N = node_type.cast(node);
@@ -773,7 +775,7 @@ impl Node {
 	/*
 	     * Find a node by a range. The search is performed on the current node and its children.
 	     */
-	pub fn find_by_range(&self, range: &crate::com::github::javaparser::range::Range) -> java::util::Optional {
+	pub fn find_by_range(&self, range: &Range) -> Optional {
 		if self.is_phantom() {
 			return Optional::empty();
 		}
@@ -796,7 +798,7 @@ impl Node {
 	/// @param descendant the node for which to determine whether it has this node as an ancestor.
 	/// @return {@code true} if this node is an ancestor of the given node, and {@code false} otherwise.
 	/// @see HasParentNode#isDescendantOf(Node)
-	pub fn is_ancestor_of(&self, descendant: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	pub fn is_ancestor_of(&self, descendant: &Node) -> bool {
 		return self != descendant && self.find_first(java::lang::class_of::<Node>(), |n| n == descendant)?.isPresent();
 	}
 
@@ -814,7 +816,7 @@ impl Node {
 		return self.is_phantom(self);
 	}
 
-	fn is_phantom(&self, node: &crate::com::github::javaparser::ast::node::Node) -> bool {
+	fn is_phantom(&self, node: &Node) -> bool {
 		if !node.contains_data(crate::com::github::javaparser::ast::node::PHANTOM_KEY) {
 			let res: bool = (node.get_parent_node().isPresent() && node.get_parent_node().get().has_range() && node.has_range() && !node.get_parent_node().get().get_range().get().contains(&node.get_range().get()) || self.in_phantom_node(node, crate::com::github::javaparser::ast::node::Node::LEVELS_TO_EXPLORE));
 			node.set_data(crate::com::github::javaparser::ast::node::PHANTOM_KEY, res);
@@ -823,24 +825,24 @@ impl Node {
 	}
 
 	/// A node contained in a phantom node is also a phantom node. We limit how many levels up we check just for performance reasons.
-	fn in_phantom_node(&self, node: &crate::com::github::javaparser::ast::node::Node, levels: i32) -> bool {
+	fn in_phantom_node(&self, node: &Node, levels: i32) -> bool {
 		return node.get_parent_node().isPresent() && (self.is_phantom(&node.get_parent_node().get())? || self.in_phantom_node(&node.get_parent_node().get(), levels - 1)?);
 	}
 }
 
-impl java::lang::Cloneable for Node {}
+impl Cloneable for Node {}
 
-impl crate::com::github::javaparser::has_parent_node::HasParentNode for Node {}
+impl HasParentNode for Node {}
 
 impl crate::com::github::javaparser::ast::observer::observable::Observable for Node {}
 
-impl crate::com::github::javaparser::ast::visitor::visitable::Visitable for Node {}
+impl Visitable for Node {}
 
-impl crate::com::github::javaparser::ast::node_types::node_with_range::NodeWithRange for Node {}
+impl NodeWithRange for Node {}
 
-impl crate::com::github::javaparser::ast::node_types::node_with_token_range::NodeWithTokenRange for Node {}
+impl NodeWithTokenRange for Node {}
 
-pub static NODE_BY_BEGIN_POSITION: java::util::Comparator = |a, b| {
+pub static NODE_BY_BEGIN_POSITION: Comparator = |a, b| {
 	if a.has_range() && b.has_range() {
 		return a.get_range().get().begin.compare_to(b.get_range().get().begin);
 	}
@@ -853,15 +855,15 @@ pub static NODE_BY_BEGIN_POSITION: java::util::Comparator = |a, b| {
 	return 0;
 };
 
-static prettyPrinterNoCommentsConfiguration: crate::com::github::javaparser::printer::configuration::printer_configuration::PrinterConfiguration = DefaultPrinterConfiguration::new().remove_option(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintComments));
+static prettyPrinterNoCommentsConfiguration: PrinterConfiguration = DefaultPrinterConfiguration::new().remove_option(DefaultConfigurationOption::new(crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption::PrintComments));
 
-pub static SYMBOL_RESOLVER_KEY: crate::com::github::javaparser::ast::data_key::DataKey = Anon::new();
+pub static SYMBOL_RESOLVER_KEY: DataKey = Anon::new();
 
-pub static LINE_SEPARATOR_KEY: crate::com::github::javaparser::ast::data_key::DataKey = Anon::new();
+pub static LINE_SEPARATOR_KEY: DataKey = Anon::new();
 
-pub static PRINTER_KEY: crate::com::github::javaparser::ast::data_key::DataKey = Anon::new();
+pub static PRINTER_KEY: DataKey = Anon::new();
 
-static PHANTOM_KEY: crate::com::github::javaparser::ast::data_key::DataKey = Anon::new();
+static PHANTOM_KEY: DataKey = Anon::new();
 
 /// Different registration mode for observers on nodes.
 pub enum ObserverRegistrationMode {
@@ -886,11 +888,11 @@ pub enum TreeTraversal {
 /// Performs a breadth-first node traversal starting with a given node.
 /// @see <a href="https://en.wikipedia.org/wiki/Breadth-first_search">Breadth-first traversal</a>
 pub struct BreadthFirstIterator {
-	queue: java::util::Queue = LinkedList::new(),
+	queue: Queue = LinkedList::new(),
 }
 
 impl BreadthFirstIterator {
-	pub fn new(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::BreadthFirstIterator {
+	pub fn new(node: &Node) -> BreadthFirstIterator {
 		let mut self_ = BreadthFirstIterator {
 			..
 		};
@@ -903,22 +905,22 @@ impl BreadthFirstIterator {
 		return !self.queue.isEmpty();
 	}
 
-	pub fn next(&self) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn next(&self) -> Node {
 		let next: Node = self.queue.remove();
 		self.queue.addAll(&next.get_child_nodes());
 		return next;
 	}
 }
 
-impl java::util::Iterator for BreadthFirstIterator {}
+impl Iterator for BreadthFirstIterator {}
 
 /// Performs a simple traversal over all nodes that have the passed node as their parent.
 pub struct DirectChildrenIterator {
-	children_iterator: java::util::Iterator,
+	children_iterator: Iterator,
 }
 
 impl DirectChildrenIterator {
-	pub fn new(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::DirectChildrenIterator {
+	pub fn new(node: &Node) -> DirectChildrenIterator {
 		let mut self_ = DirectChildrenIterator {
 			children_iterator: null,
 		};
@@ -931,21 +933,21 @@ impl DirectChildrenIterator {
 		return self.children_iterator.hasNext();
 	}
 
-	pub fn next(&self) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn next(&self) -> Node {
 		return self.children_iterator.next();
 	}
 }
 
-impl java::util::Iterator for DirectChildrenIterator {}
+impl Iterator for DirectChildrenIterator {}
 
 /// Iterates over the parent of the node, then the parent's parent, then the parent's parent's parent, until running
 /// out of parents.
 pub struct ParentsVisitor {
-	node: crate::com::github::javaparser::ast::node::Node,
+	node: Node,
 }
 
 impl ParentsVisitor {
-	pub fn new(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::ParentsVisitor {
+	pub fn new(node: &Node) -> ParentsVisitor {
 		let mut self_ = ParentsVisitor {
 			node: null,
 		};
@@ -958,22 +960,22 @@ impl ParentsVisitor {
 		return self.node.get_parent_node().isPresent();
 	}
 
-	pub fn next(&mut self) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn next(&mut self) -> Node {
 		self.node = self.node.get_parent_node().orElse(null);
 		return self.node;
 	}
 }
 
-impl java::util::Iterator for ParentsVisitor {}
+impl Iterator for ParentsVisitor {}
 
 /// Performs a pre-order (or depth-first) node traversal starting with a given node.
 /// @see <a href="https://en.wikipedia.org/wiki/Pre-order">Pre-order traversal</a>
 pub struct PreOrderIterator {
-	stack: java::util::Stack = Stack::new(),
+	stack: Stack = Stack::new(),
 }
 
 impl PreOrderIterator {
-	pub fn new(node: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::PreOrderIterator {
+	pub fn new(node: &Node) -> PreOrderIterator {
 		let mut self_ = PreOrderIterator {
 			..
 		};
@@ -986,7 +988,7 @@ impl PreOrderIterator {
 		return !self.stack.isEmpty();
 	}
 
-	pub fn next(&self) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn next(&self) -> Node {
 		let next: Node = self.stack.pop();
 		let children: List = next.get_child_nodes();
 		{
@@ -1000,16 +1002,16 @@ impl PreOrderIterator {
 	}
 }
 
-impl java::util::Iterator for PreOrderIterator {}
+impl Iterator for PreOrderIterator {}
 
 /// Performs a post-order (or leaves-first) node traversal starting with a given node.
 /// @see <a href="https://en.wikipedia.org/wiki/Post-order">Post-order traversal</a>
 pub struct PostOrderIterator {
-	stack: java::util::Stack = Stack::new(),
+	stack: Stack = Stack::new(),
 }
 
 impl PostOrderIterator {
-	pub fn new(root: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::ast::node::PostOrderIterator {
+	pub fn new(root: &Node) -> PostOrderIterator {
 		let mut self_ = PostOrderIterator {
 			..
 		};
@@ -1022,7 +1024,7 @@ impl PostOrderIterator {
 		return !self.stack.empty();
 	}
 
-	pub fn next(&self) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn next(&self) -> Node {
 		while true {
 			let state: Level = self.stack.peek();
 			if state.is_current_expanded() {
@@ -1032,20 +1034,20 @@ impl PostOrderIterator {
 		}
 	}
 
-	fn get_next_and_cleanup_stack(&self, state: &crate::com::github::javaparser::ast::node::Level) -> crate::com::github::javaparser::ast::node::Node {
+	fn get_next_and_cleanup_stack(&self, state: &Level) -> Node {
 		let result: Node = state.get_current();
 		state.go_to_next();
 		self.cleanup_stack(state);
 		return result;
 	}
 
-	fn cleanup_stack(&self, state: &crate::com::github::javaparser::ast::node::Level) {
+	fn cleanup_stack(&self, state: &Level) {
 		if !state.done() {
 			self.stack.pop();
 		}
 	}
 
-	fn expand(&self, state: &crate::com::github::javaparser::ast::node::Level) {
+	fn expand(&self, state: &Level) {
 		let children: List = state.get_current().get_child_nodes();
 		if !children.isEmpty() {
 			self.stack.push(Level::new(children));
@@ -1054,19 +1056,19 @@ impl PostOrderIterator {
 	}
 }
 
-impl java::util::Iterator for PostOrderIterator {}
+impl Iterator for PostOrderIterator {}
 
 /// Represents a level in the traversal stack during the post-order iteration. A level consists of a list of
 /// siblings to be traversed, an index indicating the current node, and a flag to indicate if the current node
 /// has been expanded, i.e., if its children have been processed.
 struct Level {
-	nodes: java::util::List,
+	nodes: List,
 	index: i32 = 0,
 	expanded: bool = false,
 }
 
 impl Level {
-	pub fn new(nodes: &java::util::List) -> crate::com::github::javaparser::ast::node::Level {
+	pub fn new(nodes: &List) -> Level {
 		let mut self_ = Level {
 			nodes: null,
 			..
@@ -1084,7 +1086,7 @@ impl Level {
 
 	/// Returns the current node.
 	/// @return the current node
-	pub fn get_current(&self) -> crate::com::github::javaparser::ast::node::Node {
+	pub fn get_current(&self) -> Node {
 		return self.nodes.get(self.index);
 	}
 

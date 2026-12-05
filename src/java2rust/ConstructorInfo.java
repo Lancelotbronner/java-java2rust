@@ -51,7 +51,7 @@ public class ConstructorInfo extends FunctionInfo {
 
 	@Override
 	protected void prepare(JavaTranspiler transpiler) {
-		typarams.analyze(resolved, transpiler);
+		typarams.analyze(resolved, transpiler, item == null ? null : item.module);
 		params.analyze(transpiler);
 	}
 
@@ -63,7 +63,9 @@ public class ConstructorInfo extends FunctionInfo {
 
 	@Override
 	protected void render(JavaTranspiler transpiler) {
-		String successType = transpiler.typeMapper.describe(resolved.declaringType());
+		String successType = transpiler.typeMapper.describe(
+			resolved.declaringType(),
+			item == null ? null : item.module);
 		returnType = " -> %s ".formatted(successType);
 		// The literal comes first: describing the delegation call it may fold in needs this
 		// constructor as the visitor's member, which is how {@link consumed} gets recorded

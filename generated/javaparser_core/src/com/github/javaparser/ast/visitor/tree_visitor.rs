@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::ast::visitor::*;
 use crate::com::github::javaparser::ast::node::Node;
 use java::util::ArrayList;
 use java::util::LinkedList;
@@ -9,7 +10,7 @@ use java::util::Queue;
 pub struct TreeVisitor;
 
 impl TreeVisitor {
-	pub fn visit_leaves_first(&self, node: &crate::com::github::javaparser::ast::node::Node) {
+	pub fn visit_leaves_first(&self, node: &Node) {
 		for child in node.get_child_nodes() {
 			self.visit_leaves_first(child);
 		}
@@ -20,7 +21,7 @@ impl TreeVisitor {
 	/// is called for further processing.
 	/// @param node The node at which the traversal begins.
 	/// @see <a href="https://en.wikipedia.org/wiki/Depth-first_search#Vertex_orderings">Pre-order traversal</a>
-	pub fn visit_pre_order(&self, node: &crate::com::github::javaparser::ast::node::Node) {
+	pub fn visit_pre_order(&self, node: &Node) {
 		self.process(node);
 		ArrayList::new(&node.get_child_nodes()).forEach(self::visitPreOrder);
 	}
@@ -29,14 +30,14 @@ impl TreeVisitor {
 	/// #process(Node)} is called for further processing.
 	/// @param node The node at which the traversal begins.
 	/// @see <a href="https://en.wikipedia.org/wiki/Depth-first_search#Vertex_orderings">Post-order traversal</a>
-	pub fn visit_post_order(&self, node: &crate::com::github::javaparser::ast::node::Node) {
+	pub fn visit_post_order(&self, node: &Node) {
 		ArrayList::new(&node.get_child_nodes()).forEach(self::visitPostOrder);
 		self.process(node);
 	}
 
 	/// https://en.wikipedia.org/wiki/Breadth-first_search
 	/// @param node the start node, and the first one that is passed to process(node).
-	pub fn visit_breadth_first(&self, node: &crate::com::github::javaparser::ast::node::Node) {
+	pub fn visit_breadth_first(&self, node: &Node) {
 		/* final */ let queue: Queue = LinkedList::new();
 		queue.offer(node);
 		while queue.size() > 0 {
@@ -50,10 +51,10 @@ impl TreeVisitor {
 
 	/// Process the given node.
 	/// @param node The current node to process.
-	pub fn process(&self, node: &crate::com::github::javaparser::ast::node::Node) {}
+	pub fn process(&self, node: &Node) {}
 
 	/// Performs a simple traversal over all nodes that have the passed node as their parent.
-	pub fn visit_direct_children(&self, node: &crate::com::github::javaparser::ast::node::Node) {
+	pub fn visit_direct_children(&self, node: &Node) {
 		ArrayList::new(&node.get_child_nodes()).forEach(self::process);
 	}
 }

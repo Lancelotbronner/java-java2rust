@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration;
 use javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::Bound;
@@ -13,26 +15,26 @@ use javaparser_core::com::github::javaparser::utils::pair::Pair;
 // use com::google::common::collect::Multimap;  // no such package in this run
 // use com::google::common::collect::Multimaps;  // no such package in this run
 // use com::google::common::collect::Sets;  // no such package in this run
-use java::util;
+use java::util::*;
 use java::util::stream::Collectors;
 
 pub struct LeastUpperBoundLogic {
-	lub_cache: java::util::Set = HashSet::new(),
+	lub_cache: Set = HashSet::new(),
 }
 
 impl LeastUpperBoundLogic {
-	pub fn of() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::LeastUpperBoundLogic {
+	pub fn of() -> LeastUpperBoundLogic {
 		return LeastUpperBoundLogic::new();
 	}
 
-	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::LeastUpperBoundLogic {
+	fn new() -> LeastUpperBoundLogic {
 		LeastUpperBoundLogic {
 			..
 		}
 	}
 
 	/// See JLS 4.10.4. Least Upper Bound.
-	pub fn lub(&self, types: &java::util::Set) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn lub(&self, types: &Set) -> ResolvedType {
 		if types.isEmpty() {
 			return Err(IllegalArgumentException::new());
 		}
@@ -184,21 +186,21 @@ impl LeastUpperBoundLogic {
 	/*
 	     * Provides concrete type of Lazy type
 	     */
-	fn concrete_type(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn concrete_type(&self, r#type: &ResolvedType) -> ResolvedType {
 		return if java::lang::instance_of::<LazyType>(r#type) { java::lang::class_of::<LazyType>().cast(r#type).get_type() } else { r#type };
 	}
 
 	/*
 	     * Check the type declaration if it is an enum
 	     */
-	fn is_enum(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	fn is_enum(&self, r#type: &ResolvedType) -> bool {
 		return r#type.is_reference_type() && r#type.as_reference_type()?.get_type_declaration().get().is_enum();
 	}
 
 	/*
 	     * Keep only one enum reference type per enum declaration
 	     */
-	fn filter_enum_type(&self, resolved_types: &java::util::Set) /* thrown(java.lang.UnsupportedOperationException) */ {
+	fn filter_enum_type(&self, resolved_types: &Set) /* thrown(java.lang.UnsupportedOperationException) */ {
 		let enum_types: Map = HashMap::new();
 		let erased_enum_types: List = ArrayList::new();
 		for r#type in resolved_types {
@@ -215,11 +217,11 @@ impl LeastUpperBoundLogic {
 		resolved_types.removeAll(erased_enum_types);
 	}
 
-	fn supertypes(&self, types: &java::util::Set) -> java::util::List {
+	fn supertypes(&self, types: &Set) -> List {
 		return types.stream().map(|r#type| self.supertypes(r#type).stream().collect(&Collectors::toCollection(LinkedHashSet::new))).collect(&Collectors::toList());
 	}
 
-	fn supertypes(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> java::util::Set {
+	fn supertypes(&self, r#type: &ResolvedType) -> Set {
 		// How to deal with other types like for example type variable?
 		if r#type.is_type_variable() {
 			return self.supertypes(&r#type.as_type_variable()?.erasure());
@@ -227,22 +229,22 @@ impl LeastUpperBoundLogic {
 		return if r#type.is_reference_type() { self.supertypes(&r#type.as_reference_type()?) } else { LinkedHashSet::new() };
 	}
 
-	fn supertypes(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType) -> java::util::Set {
+	fn supertypes(&self, r#type: &ResolvedReferenceType) -> Set {
 		let supertypes: Set = LinkedHashSet::new();
 		supertypes.add(r#type);
 		supertypes.addAll(&r#type.get_all_ancestors());
 		return supertypes;
 	}
 
-	fn erased(&self, type_sets: &java::util::List) -> java::util::List {
+	fn erased(&self, type_sets: &List) -> List {
 		return type_sets.stream().map(|set| set.stream().map(ResolvedType::erasure).collect(&Collectors::toCollection(LinkedHashSet::new))).collect(&Collectors::toList());
 	}
 
-	fn intersection(&self, supertypes: &java::util::List) -> java::util::List {
+	fn intersection(&self, supertypes: &List) -> List {
 		return ArrayList::new(&supertypes.stream().reduce(&self.union(supertypes), Sets::intersection));
 	}
 
-	fn union(&self, supertypes: &java::util::List) -> java::util::Set {
+	fn union(&self, supertypes: &List) -> Set {
 		return supertypes.stream().flatMap(Collection::stream).collect(&Collectors::toCollection(LinkedHashSet::new));
 	}
 
@@ -250,7 +252,7 @@ impl LeastUpperBoundLogic {
 	/// MEC = { V | V in EC, and for all W != V in EC, it is not the case that W <: V }
 	/// @param erasedCandidates
 	/// @return
-	fn minimal_candidates(&self, erased_candidates: &java::util::List) -> java::util::List {
+	fn minimal_candidates(&self, erased_candidates: &List) -> List {
 		let results: List = ArrayList::new();
 		for v in erased_candidates {
 			if erased_candidates.stream().noneMatch(|w| !w.equals(v) && v.is_assignable_by(w)) {
@@ -265,7 +267,7 @@ impl LeastUpperBoundLogic {
 	/// @param minimalErasedCandidates MEC
 	/// @param supertypes
 	/// @return the set of known parameterizations for each generic type G of MEC
-	fn relevant_parameterizations(&self, minimal_erased_candidates: &java::util::List, supertypes: &java::util::List) -> /* Java */ Multimap<ResolvedType, ResolvedType> {
+	fn relevant_parameterizations(&self, minimal_erased_candidates: &List, supertypes: &List) -> /* Java */ Multimap<ResolvedType, ResolvedType> {
 		let result: Multimap<ResolvedType, ResolvedType> = Multimaps.new_set_multimap(HashMap::new(), LinkedHashSet::new);
 		for supertypes_set in supertypes {
 			for supertype in supertypes_set {
@@ -278,7 +280,7 @@ impl LeastUpperBoundLogic {
 		return result;
 	}
 
-	fn best(&self, minimal_candidates: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn best(&self, minimal_candidates: &List) -> ResolvedType {
 		Collections::sort(minimal_candidates, |t1, t2| {
 			// Sort minimal candidates by name with classes before interfaces, to guarantee always the same type is
 			// returned when approximated.
@@ -306,7 +308,7 @@ impl LeastUpperBoundLogic {
 	     * lcp(S) = lcp(e1, ..., en) where ei (1 ≤ i ≤ n) in S
 	     * lcp(e1, ..., en) = lcp(lcp(e1, e2), e3, ..., en)
 	     */
-	fn least_containing_parameterization(&self, types: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn least_containing_parameterization(&self, types: &List) -> ResolvedType {
 		if types.size() == 1 {
 			return types.get(0);
 		}
@@ -322,7 +324,7 @@ impl LeastUpperBoundLogic {
 	     * lcp(G<X1, ..., Xn>, G<Y1, ..., Yn>) = G<lcta(X1, Y1), ..., lcta(Xn, Yn)>
 	     * lcp(G<X1, ..., Xn>) = G<lcta(X1), ..., lcta(Xn)>
 	     */
-	fn least_containing_type_argument(&self, type1: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, type2: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn least_containing_type_argument(&self, type1: &ResolvedType, type2: &ResolvedType) -> ResolvedType {
 		let substitution1: TypeSubstitution = self.substitution(&type1.as_reference_type()?.get_type_parameters_map());
 		let substitution2: TypeSubstitution = self.substitution(&type2.as_reference_type()?.get_type_parameters_map());
 		let type_substitution: TypeSubstitution = TypeSubstitution::empty();
@@ -342,16 +344,16 @@ impl LeastUpperBoundLogic {
 	     * then the type can be can substituted by other reference type. For example
 	     * the result of lcta(List<String>, List<T>) should be in List<String>.
 	     */
-	fn is_substituable(&self, type_decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool {
+	fn is_substituable(&self, type_decl: &ResolvedTypeParameterDeclaration, r#type: &ResolvedType) -> bool {
 		return r#type.is_type_variable() && (!type_decl.has_bound() || self.bounded_as_object(type_decl));
 	}
 
-	fn bounded_as_object(&self, type_decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> bool {
+	fn bounded_as_object(&self, type_decl: &ResolvedTypeParameterDeclaration) -> bool {
 		let bounds: List = type_decl.get_bounds();
 		return bounds.size() == 1 && bounds.get(0).get_type().equals(&type_decl.object());
 	}
 
-	fn substitute_type(&self, type1: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, type_substitution: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::TypeSubstitution) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn substitute_type(&self, type1: &ResolvedType, type_substitution: &TypeSubstitution) -> ResolvedType {
 		let type_parameters_map_builder: Builder = type1.as_reference_type()?.type_parameters_map().to_builder();
 		for rtpd in type_substitution.typeParameterDeclarations {
 			type_parameters_map_builder.set_value(rtpd, &type_substitution.substituted_type(rtpd));
@@ -359,7 +361,7 @@ impl LeastUpperBoundLogic {
 		return type1.as_reference_type()?.derive_type_parameters(&type_parameters_map_builder.build());
 	}
 
-	fn substitution(&self, pairs: &java::util::List) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::TypeSubstitution {
+	fn substitution(&self, pairs: &List) -> TypeSubstitution {
 		let substitution: TypeSubstitution = TypeSubstitution::empty();
 		pairs.stream().forEach(|pair| substitution.with_pair(pair.a, pair.b));
 		return substitution;
@@ -376,7 +378,7 @@ impl LeastUpperBoundLogic {
 	     * lcta(U) = ? if U's upper bound is Object, otherwise ? extends lub(U,Object)
 	     * and where glb() is as defined in §5.1.10.
 	     */
-	fn lcta(&self, type1: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, type2: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn lcta(&self, type1: &ResolvedType, type2: &ResolvedType) -> ResolvedType {
 		let is_wildcard1: bool = type1.is_wildcard();
 		let is_wildcard2: bool = type2.is_wildcard();
 		let mut result: ResolvedType;
@@ -399,12 +401,12 @@ impl LeastUpperBoundLogic {
 	/*
 	     * lcta(U, V) = U if U = V, otherwise ? extends lub(U, V)
 	     */
-	fn lcta_no_wildcard(&self, type1: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, type2: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn lcta_no_wildcard(&self, type1: &ResolvedType, type2: &ResolvedType) -> ResolvedType {
 		let lub: ResolvedType = self.lub(&self.to_set(type1, type2))?;
 		return self.bound(lub, javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Extends);
 	}
 
-	fn lcta_one_wildcard(&self, raw_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, wildcard_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn lcta_one_wildcard(&self, raw_type: &ResolvedType, wildcard_type: &ResolvedWildcard) -> ResolvedType {
 		if wildcard_type.is_upper_bounded() {
 			let glb: ResolvedType = TypeHelper::glb(&self.to_set(raw_type, &wildcard_type.get_bounded_type()?))?;
 			return self.bound(glb, javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Super);
@@ -413,7 +415,7 @@ impl LeastUpperBoundLogic {
 		return self.bound(lub, javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Extends);
 	}
 
-	fn lcta_both_wildcards(&self, type1: &javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard, type2: &javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::ResolvedWildcard) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn lcta_both_wildcards(&self, type1: &ResolvedWildcard, type2: &ResolvedWildcard) -> ResolvedType {
 		// lcta(? super U, ? super V) = ? super glb(U, V)
 		if type1.is_upper_bounded() && type2.is_upper_bounded() {
 			let glb: ResolvedType = TypeHelper::glb(&self.to_set(&type1.get_bounded_type()?, &type2.get_bounded_type()?))?;
@@ -436,14 +438,14 @@ impl LeastUpperBoundLogic {
 	     * Returns the corresponding wildcard type or Object if we want to build a wildcard type like {@code ? extends
 	     * Object}
 	     */
-	fn bound(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, bound_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::BoundType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	fn bound(&self, r#type: &ResolvedType, bound_type: &BoundType) -> ResolvedType {
 		if r#type != null && r#type.is_reference_type() && r#type.as_reference_type()?.is_java_lang_object() {
 			return r#type;
 		}
 		return if bound_type.equals(javaparser_core::com::github::javaparser::resolution::types::resolved_wildcard::BoundType::Extends) { ResolvedWildcard::extends_bound(r#type) } else { ResolvedWildcard::super_bound(r#type) };
 	}
 
-	fn to_set(&self, resolved_types: &[javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType]) -> java::util::Set {
+	fn to_set(&self, resolved_types: &[ResolvedType]) -> Set {
 		return HashSet::new(&Arrays::asList(resolved_types));
 	}
 }
@@ -452,16 +454,16 @@ impl LeastUpperBoundLogic {
      * This is a data container that maps typeParameterDeclarations with resolvedTypes
      */
 struct TypeSubstitution {
-	type_parameter_declarations: java::util::List,
-	types: java::util::List,
+	type_parameter_declarations: List,
+	types: List,
 }
 
 impl TypeSubstitution {
-	pub fn empty() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::TypeSubstitution {
+	pub fn empty() -> TypeSubstitution {
 		return TypeSubstitution::new();
 	}
 
-	fn new() -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::TypeSubstitution {
+	fn new() -> TypeSubstitution {
 		let mut self_ = TypeSubstitution {
 			type_parameter_declarations: null,
 			types: null,
@@ -476,19 +478,19 @@ impl TypeSubstitution {
 		return self == crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::EMPTY;
 	}
 
-	pub fn with_pair(&self, type_parameter_declaration: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) {
+	pub fn with_pair(&self, type_parameter_declaration: &ResolvedTypeParameterDeclaration, r#type: &ResolvedType) {
 		self.typeParameterDeclarations.add(type_parameter_declaration);
 		self.types.add(r#type);
 	}
 
-	pub fn type_parameter_declarations(&self) -> java::util::List {
+	pub fn type_parameter_declarations(&self) -> List {
 		return self.type_parameter_declarations;
 	}
 
-	pub fn substituted_type(&self, type_decl: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_type_parameter_declaration::ResolvedTypeParameterDeclaration) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn substituted_type(&self, type_decl: &ResolvedTypeParameterDeclaration) -> ResolvedType {
 		let index: i32 = self.type_parameter_declarations.indexOf(type_decl);
 		return if index > -1 { self.types.get(index) } else { type_decl.object() };
 	}
 }
 
-static EMPTY: crate::com::github::javaparser::symbolsolver::resolution::typeinference::least_upper_bound_logic::TypeSubstitution = TypeSubstitution::new();
+static EMPTY: TypeSubstitution = TypeSubstitution::new();

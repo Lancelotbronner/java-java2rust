@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::comments::markdown_comment::MarkdownComment;
 use java::util::Optional;
@@ -9,11 +10,11 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct MarkdownCommentMetaModel {
-	base: crate::com::github::javaparser::metamodel::javadoc_comment_meta_model::JavadocCommentMetaModel,
+	base: JavadocCommentMetaModel,
 }
 
 impl MarkdownCommentMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::markdown_comment_meta_model::MarkdownCommentMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> MarkdownCommentMetaModel {
 		MarkdownCommentMetaModel {
 			base: JavadocCommentMetaModel::new(super_base_node_meta_model, java::lang::class_of::<MarkdownComment>(), "MarkdownComment", "com.github.javaparser.ast.comments", false, false),
 		}

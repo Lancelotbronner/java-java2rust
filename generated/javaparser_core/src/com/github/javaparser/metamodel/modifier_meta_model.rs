@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::modifier::Modifier;
 use java::util::Optional;
@@ -9,12 +10,12 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ModifierMetaModel {
-	base: crate::com::github::javaparser::metamodel::node_meta_model::NodeMetaModel,
-	keyword_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: NodeMetaModel,
+	keyword_property_meta_model: PropertyMetaModel,
 }
 
 impl ModifierMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::modifier_meta_model::ModifierMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ModifierMetaModel {
 		ModifierMetaModel {
 			base: NodeMetaModel::new(super_base_node_meta_model, java::lang::class_of::<Modifier>(), "Modifier", "com.github.javaparser.ast", false, false),
 			keyword_property_meta_model: null,

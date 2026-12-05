@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::stmt::switch_stmt::SwitchStmt;
 use java::util::Optional;
@@ -9,13 +10,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct SwitchStmtMetaModel {
-	base: crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel,
-	entries_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	selector_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: StatementMetaModel,
+	entries_property_meta_model: PropertyMetaModel,
+	selector_property_meta_model: PropertyMetaModel,
 }
 
 impl SwitchStmtMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::switch_stmt_meta_model::SwitchStmtMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> SwitchStmtMetaModel {
 		SwitchStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<SwitchStmt>(), "SwitchStmt", "com.github.javaparser.ast.stmt", false, false),
 			entries_property_meta_model: null,

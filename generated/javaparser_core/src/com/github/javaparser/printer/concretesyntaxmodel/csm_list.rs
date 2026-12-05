@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::concretesyntaxmodel::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::node_list::NodeList;
 use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
@@ -7,43 +9,43 @@ use java::util::Collection;
 use java::util::Iterator;
 
 pub struct CsmList {
-	property: crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty,
-	separator_post: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
-	separator_pre: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
-	preceeding: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
-	following: crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement,
+	property: ObservableProperty,
+	separator_post: CsmElement,
+	separator_pre: CsmElement,
+	preceeding: CsmElement,
+	following: CsmElement,
 }
 
 impl CsmList {
-	pub fn get_property(&self) -> crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty {
+	pub fn get_property(&self) -> ObservableProperty {
 		return self.property;
 	}
 
-	pub fn get_separator_post(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	pub fn get_separator_post(&self) -> CsmElement {
 		return self.separator_post;
 	}
 
-	pub fn get_separator_pre(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	pub fn get_separator_pre(&self) -> CsmElement {
 		return self.separator_pre;
 	}
 
-	pub fn get_preceeding(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	pub fn get_preceeding(&self) -> CsmElement {
 		return self.preceeding;
 	}
 
-	pub fn get_following(&self) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement {
+	pub fn get_following(&self) -> CsmElement {
 		return self.following;
 	}
 
-	pub fn new(property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, separator: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_list::CsmList {
+	pub fn new(property: &ObservableProperty, separator: &CsmElement) -> CsmList {
 		CsmList::new(property, CsmNone::new(), separator, CsmNone::new(), CsmNone::new())
 	}
 
-	pub fn new(property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_list::CsmList {
+	pub fn new(property: &ObservableProperty) -> CsmList {
 		CsmList::new(property, CsmNone::new(), CsmNone::new(), CsmNone::new(), CsmNone::new())
 	}
 
-	pub fn new(property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, separator_pre: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, separator_post: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, preceeding: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement, following: &crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_list::CsmList {
+	pub fn new(property: &ObservableProperty, separator_pre: &CsmElement, separator_post: &CsmElement, preceeding: &CsmElement, following: &CsmElement) -> CsmList {
 		let mut self_ = CsmList {
 			property: null,
 			separator_post: null,
@@ -60,7 +62,7 @@ impl CsmList {
 		self_
 	}
 
-	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
+	pub fn pretty_print(&self, node: &Node, printer: &SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
 		if self.property.is_about_nodes() {
 			let node_list: NodeList<? extends Node> = self.property.get_value_as_multiple_reference(node)?;
 			if node_list == null {
@@ -107,9 +109,9 @@ impl CsmList {
 		}
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::format("%s(property:%s)", &self.getClass().getSimpleName(), &self.get_property());
 	}
 }
 
-impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmList {}
+impl CsmElement for CsmList {}

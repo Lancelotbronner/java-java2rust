@@ -1,3 +1,6 @@
+use crate::com::github::javaparser::ast::*;
+use java::lang::*;
+
 /// A key to a piece of data associated with a {@link Node} at runtime.
 /// The key contains type information that can be used to check the
 /// type of any user data value for the key when the value is set. DataKey is abstract in order to
@@ -22,7 +25,7 @@ impl<T> DataKey {
 	}
 
 	/// @see java.lang.Object#equals(java.lang.Object)
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		return obj != null && self.getClass().equals(&obj.getClass());
 	}
 }

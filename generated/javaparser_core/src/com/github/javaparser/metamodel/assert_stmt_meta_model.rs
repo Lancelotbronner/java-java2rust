@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::stmt::assert_stmt::AssertStmt;
 use java::util::Optional;
@@ -9,13 +10,13 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct AssertStmtMetaModel {
-	base: crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel,
-	check_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	message_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: StatementMetaModel,
+	check_property_meta_model: PropertyMetaModel,
+	message_property_meta_model: PropertyMetaModel,
 }
 
 impl AssertStmtMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::assert_stmt_meta_model::AssertStmtMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> AssertStmtMetaModel {
 		AssertStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<AssertStmt>(), "AssertStmt", "com.github.javaparser.ast.stmt", false, false),
 			check_property_meta_model: null,

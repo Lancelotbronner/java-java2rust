@@ -6,14 +6,14 @@ public class NameTest {
 	public void testMethodCall() {
 		String java = "class A { void m() { xAA.xAAB(); } }";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m(&self) {
-					x_a_a.x_a_a_b();
-				}
+		struct A;
+
+		impl A {
+			fn m(&self) {
+				x_a_a.x_a_a_b();
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -21,14 +21,16 @@ public class NameTest {
 	public void testVarDecl() {
 		String java = "class A { void m() { String xTestString; } }";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m(&self) {
-					let x_test_string: String;
-				}
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn m(&self) {
+				let x_test_string: String;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -36,12 +38,14 @@ public class NameTest {
 	public void testMethodDecl() {
 		String java = "class A { String methodMIs(); }";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn method_m_is(&self) -> java::lang::String {}
-			}
-			""";
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn method_m_is(&self) -> String {}
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -65,10 +69,10 @@ public class NameTest {
 	public void testFieldName() {
 		String java = "class A { int someJavaField; }";
 		String expected = """
-			struct A {
-				some_java_field: i32,
-			}
-			""";
+		struct A {
+			some_java_field: i32,
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -96,15 +100,17 @@ public class NameTest {
 	public void unresolvedCallOnAVariableScopeKeepsTheDot() {
 		Java2Rust.assertConversion(
 			"class A { void m() { String s; s.tool(1); } }", """
-				struct A;
-				
-				impl A {
-					fn m(&self) {
-						let s: String;
-						s.tool(1);
-					}
+			use java::lang::*;
+
+			struct A;
+
+			impl A {
+				fn m(&self) {
+					let s: String;
+					s.tool(1);
 				}
-				""");
+			}
+			""");
 	}
 
 	// When the scope is absent entirely the receiver still has to come from somewhere:

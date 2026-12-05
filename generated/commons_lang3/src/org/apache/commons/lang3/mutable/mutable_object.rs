@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::mutable::*;
+use java::lang::*;
 use java::io::Serializable;
 use java::util::Objects;
 use java::util::concurrent::atomic::AtomicReference;
@@ -16,13 +18,13 @@ pub struct MutableObject<T> {
 impl<T> MutableObject {
 	const serialVersionUID: i64 = 86241875189;
 
-	pub fn new() -> crate::org::apache::commons::lang3::mutable::mutable_object::MutableObject {
+	pub fn new() -> MutableObject {
 		MutableObject {
 			value: null,
 		}
 	}
 
-	pub fn new(value: T) -> crate::org::apache::commons::lang3::mutable::mutable_object::MutableObject {
+	pub fn new(value: T) -> MutableObject {
 		let mut self_ = MutableObject {
 			value: null,
 		};
@@ -38,7 +40,7 @@ impl<T> MutableObject {
 	/// @return  {@code true} if the objects are the same;
 	/// {@code true} if the objects have equivalent {@code value} fields;
 	/// {@code false} otherwise.
-	pub fn equals(&self, obj: &java::lang::Object) -> bool {
+	pub fn equals(&self, obj: &Object) -> bool {
 		if obj == null {
 			return false;
 		}
@@ -73,13 +75,13 @@ impl<T> MutableObject {
 
 	/// Returns the String value of this mutable.
 	/// @return the mutable value as a string.
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return Objects::toString(self.value);
 	}
 }
 
-impl<T> crate::org::apache::commons::lang3::mutable::mutable::Mutable for MutableObject<T> {}
+impl<T> Mutable for MutableObject<T> {}
 
 impl<T> java::util::function::Supplier for MutableObject<T> {}
 
-impl<T> java::io::Serializable for MutableObject<T> {}
+impl<T> Serializable for MutableObject<T> {}

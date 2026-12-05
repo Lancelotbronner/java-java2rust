@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::configuration::*;
+use java::lang::*;
 use crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption;
 use crate::com::github::javaparser::utils::utils::Utils;
 
@@ -5,16 +7,16 @@ use crate::com::github::javaparser::utils::utils::Utils;
  * An option is a pair of ConfigOption and a currentValue
  */
 pub struct DefaultConfigurationOption {
-	config_option: crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption,
-	current_value: java::lang::Object,
+	config_option: ConfigOption,
+	current_value: Object,
 }
 
 impl DefaultConfigurationOption {
-	pub fn new(config_option: &crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption) -> crate::com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
+	pub fn new(config_option: &ConfigOption) -> DefaultConfigurationOption {
 		DefaultConfigurationOption::new(config_option, null)
 	}
 
-	pub fn new(config_option: &crate::com::github::javaparser::printer::configuration::default_printer_configuration::ConfigOption, value: &java::lang::Object) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::printer::configuration::default_configuration_option::DefaultConfigurationOption {
+	pub fn new(config_option: &ConfigOption, value: &Object) /* thrown(java.lang.IllegalArgumentException) */ -> DefaultConfigurationOption {
 		let mut self_ = DefaultConfigurationOption {
 			config_option: null,
 			current_value: null,
@@ -27,7 +29,7 @@ impl DefaultConfigurationOption {
 		self_
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if o == null || !(java::lang::instance_of::<DefaultConfigurationOption>(o)) {
 			return false;
 		}
@@ -40,7 +42,7 @@ impl DefaultConfigurationOption {
 	}
 
 	/// Set a currentValue to an option
-	pub fn value(&mut self, value: &java::lang::Object) -> crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption {
+	pub fn value(&mut self, value: &Object) -> ConfigurationOption {
 		Utils::assert_not_null(value)?;
 		self.currentValue = value;
 		// verify the currentValue's type
@@ -56,25 +58,25 @@ impl DefaultConfigurationOption {
 	}
 
 	/// returns the currentValue as an Integer
-	pub fn as_integer(&self) -> java::lang::Integer {
+	pub fn as_integer(&self) -> Integer {
 		return self.cast()?;
 	}
 
 	/// returns the currentValue as a String
-	pub fn as_string(&self) -> java::lang::String {
+	pub fn as_string(&self) -> String {
 		return self.cast()?;
 	}
 
 	/// returns the currentValue as a Boolean
-	pub fn as_boolean(&self) -> java::lang::Boolean {
+	pub fn as_boolean(&self) -> Boolean {
 		return self.cast()?;
 	}
 
-	pub fn as_value<T: java::lang::Object>(&self) -> T {
+	pub fn as_value<T: Object>(&self) -> T {
 		return self.cast()?;
 	}
 
-	fn cast<T: java::lang::Object>(&self) -> T {
+	fn cast<T: Object>(&self) -> T {
 		if !self.has_value() {
 			return Err(IllegalArgumentException::new(&String::format("The option %s has no currentValue", &self.config_option.name())));
 		}
@@ -85,4 +87,4 @@ impl DefaultConfigurationOption {
 	}
 }
 
-impl crate::com::github::javaparser::printer::configuration::configuration_option::ConfigurationOption for DefaultConfigurationOption {}
+impl ConfigurationOption for DefaultConfigurationOption {}

@@ -12,14 +12,16 @@ public class StringTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn m(&self) {
-					let s: String = "hello";
-				}
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn m(&self) {
+				let s: String = "hello";
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -35,14 +37,16 @@ public class StringTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn concat(&self, i: i32) {
-					let s: String = "5 choose " + i + " gdgahdgs";
-				}
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn concat(&self, i: i32) {
+				let s: String = "5 choose " + i + " gdgahdgs";
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -64,10 +68,12 @@ public class StringTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
-					fn m(&self, s: &java::lang::String) /* thrown(java.io.IOException) */ {
+					fn m(&self, s: &String) /* thrown(java.io.IOException) */ {
 						let b: bool = s.isBlank();
 						let t: String = s.strip();
 						let lines: i64 = s.lines().count();
@@ -77,7 +83,8 @@ public class StringTest {
 						let c: String = Files::readString(&Path::of("f"));
 						Files::writeString(&Path::of("f"), c);
 					}
-				}""");
+				}
+				""");
 	}
 
 	@Test
@@ -94,10 +101,12 @@ public class StringTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
-					fn m(&self) -> java::lang::String {
+					fn m(&self) -> String {
 						let s: String = r#"
 						line1
 						line2

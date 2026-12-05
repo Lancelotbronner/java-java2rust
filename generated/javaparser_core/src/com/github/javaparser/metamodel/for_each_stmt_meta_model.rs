@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::stmt::for_each_stmt::ForEachStmt;
 use java::util::Optional;
@@ -9,14 +10,14 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct ForEachStmtMetaModel {
-	base: crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel,
-	body_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	iterable_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
-	variable_property_meta_model: crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel,
+	base: StatementMetaModel,
+	body_property_meta_model: PropertyMetaModel,
+	iterable_property_meta_model: PropertyMetaModel,
+	variable_property_meta_model: PropertyMetaModel,
 }
 
 impl ForEachStmtMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::for_each_stmt_meta_model::ForEachStmtMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> ForEachStmtMetaModel {
 		ForEachStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<ForEachStmt>(), "ForEachStmt", "com.github.javaparser.ast.stmt", false, false),
 			body_property_meta_model: null,

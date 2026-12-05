@@ -19,6 +19,9 @@
  * GNU Lesser General Public License for more details.
  */
 
+use crate::com::github::javaparser::*;
+use java::lang::*;
+
 pub trait CharStream {
 	/// Get the next character from the selected input. The method
 	/// of selecting the input is the responsibility of the class
@@ -59,7 +62,7 @@ pub trait CharStream {
 	/// to the current buffer position. Implementations have the choice of returning
 	/// anything that they want to. For example, for efficiency, one might decide
 	/// to just return null, which is a valid implementation.
-	fn get_image(&self) -> java::lang::String;
+	fn get_image(&self) -> String;
 
 	/// @return an array of characters that make up the suffix of length 'len' for
 	/// the currently matched token. This is used to build up the matched string

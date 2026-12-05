@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::chunks::*;
 use crate::com::github::javaparser::ast::modifier::Modifier;
 use crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration;
 use crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter;
@@ -6,19 +7,19 @@ use crate::com::github::javaparser::ast::validator::typed_validator::TypedValida
 pub struct RecordDeclarationValidator;
 
 impl RecordDeclarationValidator {
-	pub fn accept(&self, node: &crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+	pub fn accept(&self, node: &RecordDeclaration, reporter: &ProblemReporter) {
 		self.forbid_abstract_modifier(node, reporter);
 		self.forbid_non_static_fields_in_records(node, reporter);
 		self.validate_record_component_accessor_methods(node, reporter);
 	}
 
-	fn forbid_abstract_modifier(&self, n: &crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+	fn forbid_abstract_modifier(&self, n: &RecordDeclaration, reporter: &ProblemReporter) {
 		if n.get_modifiers().contains(&Modifier::abstract_modifier()) {
 			reporter.report(n, "Record Declarations must not be declared as abstract.");
 		}
 	}
 
-	fn forbid_non_static_fields_in_records(&self, n: &crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+	fn forbid_non_static_fields_in_records(&self, n: &RecordDeclaration, reporter: &ProblemReporter) {
 		let non_static_field_count: i64 = n.get_fields().stream().filter(|field_declaration| !field_declaration.is_static()).count();
 		if non_static_field_count > 0 {
 			reporter.report(n, "Record Declarations must have zero non-static fields.");
@@ -50,7 +51,7 @@ impl RecordDeclarationValidator {
 	/// return "";
 	/// }
 	/// }</pre>
-	fn validate_record_component_accessor_methods(&self, n: &crate::com::github::javaparser::ast::body::record_declaration::RecordDeclaration, reporter: &crate::com::github::javaparser::ast::validator::problem_reporter::ProblemReporter) {
+	fn validate_record_component_accessor_methods(&self, n: &RecordDeclaration, reporter: &ProblemReporter) {
 		n.get_parameters().forEach(|parameter| {
 			n.get_methods_by_name(&parameter.get_name_as_string()).stream().filter(|method_declaration| method_declaration.get_parameters().is_empty()).forEach(|method_declaration| {
 				if !method_declaration.get_type().equals(&parameter.get_type()) {
@@ -61,6 +62,6 @@ impl RecordDeclarationValidator {
 	}
 }
 
-impl crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator for RecordDeclarationValidator {}
+impl TypedValidator for RecordDeclarationValidator {}
 
 impl java::util::function::BiConsumer for RecordDeclarationValidator {}

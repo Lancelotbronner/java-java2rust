@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::lexicalpreservation::changes::*;
+use java::lang::*;
 use crate::com::github::javaparser::ast::node::Node;
 use crate::com::github::javaparser::ast::node_list::NodeList;
 use crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty;
@@ -5,13 +7,13 @@ use java::util::Optional;
 
 /// The replacement of an element in a list.
 pub struct ListReplacementChange {
-	observable_property: crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty,
+	observable_property: ObservableProperty,
 	index: i32,
-	new_value: crate::com::github::javaparser::ast::node::Node,
+	new_value: Node,
 }
 
 impl ListReplacementChange {
-	pub fn new(observable_property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, index: i32, new_value: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::printer::lexicalpreservation::changes::list_replacement_change::ListReplacementChange {
+	pub fn new(observable_property: &ObservableProperty, index: i32, new_value: &Node) -> ListReplacementChange {
 		let mut self_ = ListReplacementChange {
 			observable_property: null,
 			index: 0,
@@ -24,7 +26,7 @@ impl ListReplacementChange {
 		self_
 	}
 
-	pub fn get_value(&self, property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {
+	pub fn get_value(&self, property: &ObservableProperty, node: &Node) -> Object {
 		if property == self.observable_property {
 			let mut current_raw_value: Object = NoChange::new().get_value(property, node);
 			if java::lang::instance_of::<Optional>(current_raw_value) {
@@ -47,9 +49,9 @@ impl ListReplacementChange {
 		return NoChange::new().get_value(property, node);
 	}
 
-	pub fn get_property(&self) -> crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty {
+	pub fn get_property(&self) -> ObservableProperty {
 		return self.observable_property;
 	}
 }
 
-impl crate::com::github::javaparser::printer::lexicalpreservation::changes::change::Change for ListReplacementChange {}
+impl Change for ListReplacementChange {}

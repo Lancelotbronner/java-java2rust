@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::ast::validator::postprocessors::*;
 use crate::com::github::javaparser::parse_result::ParseResult;
 use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
 use crate::com::github::javaparser::processor::Processor;
@@ -11,8 +12,8 @@ use java::util::List;
 
 /// Processes the generic AST into a Java 10 AST and validates it.
 pub struct Java10PostProcessor {
-	base: crate::com::github::javaparser::ast::validator::postprocessors::post_processors::PostProcessors,
-	var_node_creator: crate::com::github::javaparser::processor::Processor = Anon::new(),
+	base: PostProcessors,
+	var_node_creator: Processor = Anon::new(),
 }
 
 impl Java10PostProcessor {
@@ -20,9 +21,9 @@ impl Java10PostProcessor {
 	// 	crate::com::github::javaparser::ast::validator::postprocessors::java10_post_processor::FORBIDEN_PARENT_CONTEXT_TO_DETECT_POTENTIAL_VAR_TYPE.addAll(&Arrays::asList(java::lang::class_of::<ClassExpr>()));
 	// }
 
-	pub fn new() -> crate::com::github::javaparser::ast::validator::postprocessors::java10_post_processor::Java10PostProcessor {
+	pub fn new() -> Java10PostProcessor {
 		let mut self_ = Java10PostProcessor {
-			base: crate::com::github::javaparser::ast::validator::postprocessors::post_processors::PostProcessors::new(),
+			base: PostProcessors::new(),
 			..
 		};
 
@@ -31,4 +32,4 @@ impl Java10PostProcessor {
 	}
 }
 
-static FORBIDEN_PARENT_CONTEXT_TO_DETECT_POTENTIAL_VAR_TYPE: java::util::List = ArrayList::new();
+static FORBIDEN_PARENT_CONTEXT_TO_DETECT_POTENTIAL_VAR_TYPE: List = ArrayList::new();

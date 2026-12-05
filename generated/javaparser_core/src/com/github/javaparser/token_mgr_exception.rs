@@ -19,9 +19,12 @@
  * GNU Lesser General Public License for more details.
  */
 
+use crate::com::github::javaparser::*;
+use java::lang::*;
+
 /// Token Manager Error.
 pub struct TokenMgrException {
-	base: java::lang::RuntimeException,
+	base: RuntimeException,
 	error_code: i32,
 }
 
@@ -41,7 +44,7 @@ impl TokenMgrException {
 	   */
 	/// Replaces unprintable characters by their escaped (or unicode escaped)
 	/// equivalents in the given string
-	fn add_escapes(str: &java::lang::String) -> java::lang::String {
+	fn add_escapes(str: &String) -> String {
 		let retval: StringBuilder = StringBuilder::new();
 		for i in 0..str.length() {
 			/* final */ let ch: char = str.charAt(i);
@@ -102,9 +105,9 @@ impl TokenMgrException {
 	/// errorAfter  : prefix that was seen before this error occurred
 	/// curchar     : the offending character
 	/// Note: You can customize the lexical error message by modifying this method.
-	fn lexical_err(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: &java::lang::String, cur_char: i32) -> java::lang::String {
+	fn lexical_err(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: &String, cur_char: i32) -> String {
 		let cur_char1: char = cur_char as char;
-		return ("Lexical error at line " + error_line + ", column " + error_column + ".  Encountered: " + (if e_o_f_seen { "<EOF> " } else { ("\"" + crate::com::github::javaparser::token_mgr_exception::TokenMgrException::add_escapes(&String::valueOf(cur_char1)) + "\"") + " (" + cur_char + "), " }) + "after : \"" + crate::com::github::javaparser::token_mgr_exception::TokenMgrException::add_escapes(error_after) + "\"");
+		return ("Lexical error at line " + error_line + ", column " + error_column + ".  Encountered: " + (if e_o_f_seen { "<EOF> " } else { ("\"" + TokenMgrException::add_escapes(&String::valueOf(cur_char1)) + "\"") + " (" + cur_char + "), " }) + "after : \"" + TokenMgrException::add_escapes(error_after) + "\"");
 	}
 
 	/// You can also modify the body of this method to customize your error messages.
@@ -112,18 +115,18 @@ impl TokenMgrException {
 	/// of end-users concern, so you can return something like :
 	/// "Internal Error : Please file a bug report .... "
 	/// from this method for such cases in the release version of your parser.
-	pub fn get_message(&self) -> java::lang::String {
+	pub fn get_message(&self) -> String {
 		return self.base.getMessage();
 	}
 
-	pub fn new() -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {
+	pub fn new() -> TokenMgrException {
 		TokenMgrException {
-			base: java::lang::RuntimeException::new(),
+			base: RuntimeException::new(),
 			error_code: 0,
 		}
 	}
 
-	pub fn new(message: &java::lang::String, reason: i32) -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {
+	pub fn new(message: &String, reason: i32) -> TokenMgrException {
 		let mut self_ = TokenMgrException {
 			base: RuntimeException::new(message),
 			error_code: 0,
@@ -133,8 +136,8 @@ impl TokenMgrException {
 		self_
 	}
 
-	pub fn new(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: &java::lang::String, cur_char: i32, reason: i32) -> crate::com::github::javaparser::token_mgr_exception::TokenMgrException {
-		TokenMgrException::new(&crate::com::github::javaparser::token_mgr_exception::TokenMgrException::lexical_err(e_o_f_seen, lex_state, error_line, error_column, error_after, cur_char), reason)
+	pub fn new(e_o_f_seen: bool, lex_state: i32, error_line: i32, error_column: i32, error_after: &String, cur_char: i32, reason: i32) -> TokenMgrException {
+		TokenMgrException::new(&TokenMgrException::lexical_err(e_o_f_seen, lex_state, error_line, error_column, error_after, cur_char), reason)
 	}
 }
 

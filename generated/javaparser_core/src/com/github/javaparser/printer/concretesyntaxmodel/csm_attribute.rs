@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::printer::concretesyntaxmodel::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::f;
 use crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants;
 use crate::com::github::javaparser::ast::node::Node;
@@ -6,15 +8,15 @@ use crate::com::github::javaparser::ast::observer::observable_property::Observab
 use crate::com::github::javaparser::printer::source_printer::SourcePrinter;
 
 pub struct CsmAttribute {
-	property: crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty,
+	property: ObservableProperty,
 }
 
 impl CsmAttribute {
-	pub fn get_property(&self) -> crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty {
+	pub fn get_property(&self) -> ObservableProperty {
 		return self.property;
 	}
 
-	pub fn new(property: &crate::com::github::javaparser::ast::observer::observable_property::ObservableProperty) -> crate::com::github::javaparser::printer::concretesyntaxmodel::csm_attribute::CsmAttribute {
+	pub fn new(property: &ObservableProperty) -> CsmAttribute {
 		let mut self_ = CsmAttribute {
 			property: null,
 		};
@@ -23,7 +25,7 @@ impl CsmAttribute {
 		self_
 	}
 
-	pub fn pretty_print(&self, node: &crate::com::github::javaparser::ast::node::Node, printer: &crate::com::github::javaparser::printer::source_printer::SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
+	pub fn pretty_print(&self, node: &Node, printer: &SourcePrinter) /* thrown(java.lang.RuntimeException) */ {
 		let value: Object = self.property.get_raw_value(node)?;
 		printer.print(&PrintingHelper::print_to_string(value));
 	}
@@ -31,7 +33,7 @@ impl CsmAttribute {
 	/// Obtain the token type corresponding to the specific value of the attribute.
 	/// For example, to the attribute "Operator" different token could correspond like PLUS or MINUS.
 	/// @param tokenText Operator's token text
-	pub fn get_token_type(&self, node: &crate::com::github::javaparser::ast::node::Node, text: &java::lang::String, token_text: &java::lang::String) -> i32 {
+	pub fn get_token_type(&self, node: &Node, text: &String, token_text: &String) -> i32 {
 		match self.property {
 			ObservableProperty::Identifier => GeneratedJavaParserConstants.IDENTIFIER,
 			ObservableProperty::Type => {
@@ -64,9 +66,9 @@ impl CsmAttribute {
 		return Err(UnsupportedOperationException::new("getTokenType does not know how to handle property " + self.property + " with text: " + text));
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return String::format("%s(property:%s)", &self.getClass().getSimpleName(), &self.get_property());
 	}
 }
 
-impl crate::com::github::javaparser::printer::concretesyntaxmodel::csm_element::CsmElement for CsmAttribute {}
+impl CsmElement for CsmAttribute {}

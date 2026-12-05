@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
 use crate::com::github::javaparser::parser_configuration::ParserConfiguration;
 use crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 use crate::com::github::javaparser::ast::validator::simple_validator::SimpleValidator;
@@ -6,13 +7,13 @@ use crate::com::github::javaparser::ast::validator::validator::Validator;
 /// This validator validates according to Java 17 syntax rules.
 /// @see <a href="https://openjdk.java.net/projects/jdk/17/">https://openjdk.java.net/projects/jdk/17/</a>
 pub struct Java17Validator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java16_validator::Java16Validator,
-	sealed_not_allowed_as_identifier: crate::com::github::javaparser::ast::validator::validator::Validator = SimpleValidator::new(java::lang::class_of::<ClassOrInterfaceDeclaration>(), |n| n.get_name().get_identifier().equals("sealed"), |n, reporter| reporter.report(n, UpgradeJavaMessage::new("'sealed' identifier is not authorised in this context.", crate::com::github::javaparser::parser_configuration::LanguageLevel::Java17))),
-	permits_not_allowed_as_identifier: crate::com::github::javaparser::ast::validator::validator::Validator = SimpleValidator::new(java::lang::class_of::<ClassOrInterfaceDeclaration>(), |n| n.get_name().get_identifier().equals("permits"), |n, reporter| reporter.report(n, UpgradeJavaMessage::new("'permits' identifier is not authorised in this context.", crate::com::github::javaparser::parser_configuration::LanguageLevel::Java17))),
+	base: Java16Validator,
+	sealed_not_allowed_as_identifier: Validator = SimpleValidator::new(java::lang::class_of::<ClassOrInterfaceDeclaration>(), |n| n.get_name().get_identifier().equals("sealed"), |n, reporter| reporter.report(n, UpgradeJavaMessage::new("'sealed' identifier is not authorised in this context.", crate::com::github::javaparser::parser_configuration::LanguageLevel::Java17))),
+	permits_not_allowed_as_identifier: Validator = SimpleValidator::new(java::lang::class_of::<ClassOrInterfaceDeclaration>(), |n| n.get_name().get_identifier().equals("permits"), |n, reporter| reporter.report(n, UpgradeJavaMessage::new("'permits' identifier is not authorised in this context.", crate::com::github::javaparser::parser_configuration::LanguageLevel::Java17))),
 }
 
 impl Java17Validator {
-	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java17_validator::Java17Validator {
+	pub fn new() /* thrown(java.lang.AssertionError) */ -> Java17Validator {
 		let mut self_ = Java17Validator {
 			base: Java16Validator::new(),
 			..
@@ -28,7 +29,7 @@ impl Java17Validator {
 	}
 }
 
-impl crate::com::github::javaparser::ast::validator::validator::Validator for Java17Validator {}
+impl Validator for Java17Validator {}
 
 impl crate::com::github::javaparser::ast::validator::typed_validator::TypedValidator for Java17Validator {}
 

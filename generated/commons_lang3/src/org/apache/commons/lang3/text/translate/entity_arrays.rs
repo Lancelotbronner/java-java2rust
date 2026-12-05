@@ -1,3 +1,6 @@
+use crate::org::apache::commons::lang3::text::translate::*;
+use java::lang::*;
+
 /// Class holding various entity data for HTML and XML - generally for use with
 /// the LookupTranslator.
 /// All arrays are of length [*][2].
@@ -10,26 +13,26 @@ pub struct EntityArrays;
 impl EntityArrays {
 	/// Mapping to escape the apostrophe character to its XML character entity.
 	/// @return the mapping table.
-	pub fn a_p_o_s__e_s_c_a_p_e() -> &[&[java::lang::String]] {
+	pub fn a_p_o_s__e_s_c_a_p_e() -> &[&[String]] {
 		return crate::org::apache::commons::lang3::text::translate::entity_arrays::APOS_ESCAPE.clone();
 	}
 
 	/// Reverse of {@link #APOS_ESCAPE()} for unescaping purposes.
 	/// @return the mapping table.
-	pub fn a_p_o_s__u_n_e_s_c_a_p_e() -> &[&[java::lang::String]] {
+	pub fn a_p_o_s__u_n_e_s_c_a_p_e() -> &[&[String]] {
 		return crate::org::apache::commons::lang3::text::translate::entity_arrays::APOS_UNESCAPE.clone();
 	}
 
 	/// Mapping to escape the basic XML and HTML character entities.
 	/// Namely: {@code " & < >}
 	/// @return the mapping table.
-	pub fn b_a_s_i_c__e_s_c_a_p_e() -> &[&[java::lang::String]] {
+	pub fn b_a_s_i_c__e_s_c_a_p_e() -> &[&[String]] {
 		return crate::org::apache::commons::lang3::text::translate::entity_arrays::BASIC_ESCAPE.clone();
 	}
 
 	/// Reverse of {@link #BASIC_ESCAPE()} for unescaping purposes.
 	/// @return the mapping table.
-	pub fn b_a_s_i_c__u_n_e_s_c_a_p_e() -> &[&[java::lang::String]] {
+	pub fn b_a_s_i_c__u_n_e_s_c_a_p_e() -> &[&[String]] {
 		return crate::org::apache::commons::lang3::text::translate::entity_arrays::BASIC_UNESCAPE.clone();
 	}
 
@@ -37,20 +40,20 @@ impl EntityArrays {
 	/// references</a>. Note that this must be used with {@link #ISO8859_1_ESCAPE()} to get the full list of
 	/// HTML 4.0 character entities.
 	/// @return the mapping table.
-	pub fn h_t_m_l40__e_x_t_e_n_d_e_d__e_s_c_a_p_e() -> &[&[java::lang::String]] {
+	pub fn h_t_m_l40__e_x_t_e_n_d_e_d__e_s_c_a_p_e() -> &[&[String]] {
 		return crate::org::apache::commons::lang3::text::translate::entity_arrays::HTML40_EXTENDED_ESCAPE.clone();
 	}
 
 	/// Reverse of {@link #HTML40_EXTENDED_ESCAPE()} for unescaping purposes.
 	/// @return the mapping table.
-	pub fn h_t_m_l40__e_x_t_e_n_d_e_d__u_n_e_s_c_a_p_e() -> &[&[java::lang::String]] {
+	pub fn h_t_m_l40__e_x_t_e_n_d_e_d__u_n_e_s_c_a_p_e() -> &[&[String]] {
 		return crate::org::apache::commons::lang3::text::translate::entity_arrays::HTML40_EXTENDED_UNESCAPE.clone();
 	}
 
 	/// Used to invert an escape array into an unescape array.
 	/// @param array String[][] to be inverted.
 	/// @return String[][] inverted array.
-	pub fn invert(array: &[&[java::lang::String]]) -> &[&[java::lang::String]] {
+	pub fn invert(array: &[&[String]]) -> &[&[String]] {
 		/* final */ let new_array: [[Option<String>; 2]; array.length] = [[None; 2]; array.length];
 		for i in 0..array.length {
 			new_array[i][0] = array[i][1];
@@ -62,36 +65,36 @@ impl EntityArrays {
 	/// Mapping to escape <a href="https://secure.wikimedia.org/wikipedia/en/wiki/ISO/IEC_8859-1">ISO-8859-1</a>
 	/// characters to their named HTML 3.x equivalents.
 	/// @return the mapping table.
-	pub fn i_s_o8859_1__e_s_c_a_p_e() -> &[&[java::lang::String]] {
+	pub fn i_s_o8859_1__e_s_c_a_p_e() -> &[&[String]] {
 		return crate::org::apache::commons::lang3::text::translate::entity_arrays::ISO8859_1_ESCAPE.clone();
 	}
 
 	/// Reverse of {@link #ISO8859_1_ESCAPE()} for unescaping purposes.
 	/// @return the mapping table.
-	pub fn i_s_o8859_1__u_n_e_s_c_a_p_e() -> &[&[java::lang::String]] {
+	pub fn i_s_o8859_1__u_n_e_s_c_a_p_e() -> &[&[String]] {
 		return crate::org::apache::commons::lang3::text::translate::entity_arrays::ISO8859_1_UNESCAPE.clone();
 	}
 
 	/// Mapping to escape the Java control characters.
 	/// Namely: {@code \b \n \t \f \r}
 	/// @return the mapping table.
-	pub fn j_a_v_a__c_t_r_l__c_h_a_r_s__e_s_c_a_p_e() -> &[&[java::lang::String]] {
+	pub fn j_a_v_a__c_t_r_l__c_h_a_r_s__e_s_c_a_p_e() -> &[&[String]] {
 		return crate::org::apache::commons::lang3::text::translate::entity_arrays::JAVA_CTRL_CHARS_ESCAPE.clone();
 	}
 
 	/// Reverse of {@link #JAVA_CTRL_CHARS_ESCAPE()} for unescaping purposes.
 	/// @return the mapping table.
-	pub fn j_a_v_a__c_t_r_l__c_h_a_r_s__u_n_e_s_c_a_p_e() -> &[&[java::lang::String]] {
+	pub fn j_a_v_a__c_t_r_l__c_h_a_r_s__u_n_e_s_c_a_p_e() -> &[&[String]] {
 		return crate::org::apache::commons::lang3::text::translate::entity_arrays::JAVA_CTRL_CHARS_UNESCAPE.clone();
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::text::translate::entity_arrays::EntityArrays {
+	pub fn new() -> EntityArrays {
 	// empty
 		EntityArrays
 	}
 }
 
-static ISO8859_1_ESCAPE: &[&[java::lang::String]] = &[// non-breaking space
+static ISO8859_1_ESCAPE: &[&[String]] = &[// non-breaking space
 &["\u00A0", "&nbsp;"], // inverted exclamation mark
 &["\u00A1", "&iexcl;"], // cent sign
 &["\u00A2", "&cent;"], // pound sign
@@ -189,9 +192,9 @@ static ISO8859_1_ESCAPE: &[&[java::lang::String]] = &[// non-breaking space
 &["\u00FE", "&thorn;"], // ÿ - lowercase y, umlaut
 &["\u00FF", "&yuml;"]];
 
-static ISO8859_1_UNESCAPE: &[&[java::lang::String]] = crate::org::apache::commons::lang3::text::translate::entity_arrays::EntityArrays::invert(crate::org::apache::commons::lang3::text::translate::entity_arrays::ISO8859_1_ESCAPE);
+static ISO8859_1_UNESCAPE: &[&[String]] = EntityArrays::invert(crate::org::apache::commons::lang3::text::translate::entity_arrays::ISO8859_1_ESCAPE);
 
-static HTML40_EXTENDED_ESCAPE: &[&[java::lang::String]] = &[// latin small f with hook = function= florin, U+0192 ISOtech -->
+static HTML40_EXTENDED_ESCAPE: &[&[String]] = &[// latin small f with hook = function= florin, U+0192 ISOtech -->
 &["\u0192", "&fnof;"], // greek capital letter alpha, U+0391 -->
 &["\u0391", "&Alpha;"], // greek capital letter beta, U+0392 -->
 &["\u0392", "&Beta;"], // greek capital letter gamma, U+0393 ISOgrk3 -->
@@ -345,21 +348,21 @@ static HTML40_EXTENDED_ESCAPE: &[&[java::lang::String]] = &[// latin small f wit
 &["\u203A", "&rsaquo;"], // -- euro sign, U+20AC NEW -->
 &["\u20AC", "&euro;"]];
 
-static HTML40_EXTENDED_UNESCAPE: &[&[java::lang::String]] = crate::org::apache::commons::lang3::text::translate::entity_arrays::EntityArrays::invert(crate::org::apache::commons::lang3::text::translate::entity_arrays::HTML40_EXTENDED_ESCAPE);
+static HTML40_EXTENDED_UNESCAPE: &[&[String]] = EntityArrays::invert(crate::org::apache::commons::lang3::text::translate::entity_arrays::HTML40_EXTENDED_ESCAPE);
 
-static BASIC_ESCAPE: &[&[java::lang::String]] = &[// " - double-quote
+static BASIC_ESCAPE: &[&[String]] = &[// " - double-quote
 &["\"", "&quot;"], // & - ampersand
 &["&", "&amp;"], // < - less-than
 &["<", "&lt;"], // > - greater-than
 &[">", "&gt;"]];
 
-static BASIC_UNESCAPE: &[&[java::lang::String]] = crate::org::apache::commons::lang3::text::translate::entity_arrays::EntityArrays::invert(crate::org::apache::commons::lang3::text::translate::entity_arrays::BASIC_ESCAPE);
+static BASIC_UNESCAPE: &[&[String]] = EntityArrays::invert(crate::org::apache::commons::lang3::text::translate::entity_arrays::BASIC_ESCAPE);
 
-static APOS_ESCAPE: &[&[java::lang::String]] = &[// XML apostrophe
+static APOS_ESCAPE: &[&[String]] = &[// XML apostrophe
 &["'", "&apos;"]];
 
-static APOS_UNESCAPE: &[&[java::lang::String]] = crate::org::apache::commons::lang3::text::translate::entity_arrays::EntityArrays::invert(crate::org::apache::commons::lang3::text::translate::entity_arrays::APOS_ESCAPE);
+static APOS_UNESCAPE: &[&[String]] = EntityArrays::invert(crate::org::apache::commons::lang3::text::translate::entity_arrays::APOS_ESCAPE);
 
-static JAVA_CTRL_CHARS_ESCAPE: &[&[java::lang::String]] = &[&["\b", "\\b"], &["\n", "\\n"], &["\t", "\\t"], &["\f", "\\f"], &["\r", "\\r"]];
+static JAVA_CTRL_CHARS_ESCAPE: &[&[String]] = &[&["\b", "\\b"], &["\n", "\\n"], &["\t", "\\t"], &["\f", "\\f"], &["\r", "\\r"]];
 
-static JAVA_CTRL_CHARS_UNESCAPE: &[&[java::lang::String]] = crate::org::apache::commons::lang3::text::translate::entity_arrays::EntityArrays::invert(crate::org::apache::commons::lang3::text::translate::entity_arrays::JAVA_CTRL_CHARS_ESCAPE);
+static JAVA_CTRL_CHARS_UNESCAPE: &[&[String]] = EntityArrays::invert(crate::org::apache::commons::lang3::text::translate::entity_arrays::JAVA_CTRL_CHARS_ESCAPE);

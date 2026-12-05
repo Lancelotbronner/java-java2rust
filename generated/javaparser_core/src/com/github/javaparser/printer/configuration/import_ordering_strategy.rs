@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::printer::configuration::*;
 use crate::com::github::javaparser::ast::import_declaration::ImportDeclaration;
 use crate::com::github::javaparser::ast::node_list::NodeList;
 use java::util::List;
@@ -27,7 +28,7 @@ pub trait ImportOrderingStrategy {
 	/// exactly 1 import, while the second group should have 2 imports.
 	/// @param imports The imports to be ordered.
 	/// @return The group of sorted imports.
-	fn sort_imports(&self, imports: &crate::com::github::javaparser::ast::node_list::NodeList) -> java::util::List;
+	fn sort_imports(&self, imports: &NodeList) -> List;
 
 	fn set_sort_imports_alphabetically(&self, sort_alphabetically: bool);
 

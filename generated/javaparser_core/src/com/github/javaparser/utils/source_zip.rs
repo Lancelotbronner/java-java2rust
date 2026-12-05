@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::utils::*;
 use crate::com::github::javaparser::parse_start::ParseStart::COMPILATION_UNIT;
 use crate::com::github::javaparser::providers::Providers::provider;
 use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
@@ -17,23 +18,23 @@ use java::util::zip::ZipFile;
 /// A collection of Java source files and its sub-directories located in a ZIP or JAR file on the file system.
 /// Files can be parsed with a callback.
 pub struct SourceZip {
-	zip_path: java::nio::file::Path,
-	parser_configuration: crate::com::github::javaparser::parser_configuration::ParserConfiguration,
+	zip_path: Path,
+	parser_configuration: ParserConfiguration,
 }
 
 impl SourceZip {
-	pub fn new(zip_path: &java::nio::file::Path) -> crate::com::github::javaparser::utils::source_zip::SourceZip {
+	pub fn new(zip_path: &Path) -> SourceZip {
 		SourceZip::new(zip_path, ParserConfiguration::new())
 	}
 
-	pub fn new(zip_path: &java::nio::file::Path, configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::utils::source_zip::SourceZip {
+	pub fn new(zip_path: &Path, configuration: &ParserConfiguration) /* thrown(java.lang.AssertionError) */ -> SourceZip {
 		let mut self_ = SourceZip {
 			zip_path: null,
 			parser_configuration: null,
 		};
 
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(zip_path)?;
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(configuration)?;
+		Utils::assert_not_null(zip_path)?;
+		Utils::assert_not_null(configuration)?;
 		self_.zipPath = zip_path.normalize();
 		self_.parserConfiguration = configuration;
 		Log::info("New source zip at \"%s\"", || self_.zipPath);
@@ -44,7 +45,7 @@ impl SourceZip {
 	/// results in a list.
 	/// @return A list of path-compilation unit pairs.
 	/// @throws IOException If an error occurs while trying to parse the given source.
-	pub fn parse(&self) -> java::util::List {
+	pub fn parse(&self) -> List {
 		Log::info("Parsing zip at \"%s\"", || self.zip_path);
 		let results: List = ArrayList::new();
 		self.parse(|path, result| results.add(Pair::new(path, result)));
@@ -55,7 +56,7 @@ impl SourceZip {
 	/// results in a list.
 	/// @return A list of path-compilation unit pairs.
 	/// @throws IOException If an error occurs while trying to parse the given source.
-	pub fn parse(&self, callback: &crate::com::github::javaparser::utils::source_zip::Callback) -> crate::com::github::javaparser::utils::source_zip::SourceZip {
+	pub fn parse(&self, callback: &Callback) -> SourceZip {
 		Log::info("Parsing zip at \"%s\"", || self.zip_path);
 		let java_parser: JavaParser = JavaParser::new(self.parser_configuration);
 		let r0 = 'try0: {
@@ -83,16 +84,16 @@ impl SourceZip {
 
 	/// Get the path of the ZIP file to be parsed.
 	/// @return The absolute path of this ZIP file.
-	pub fn get_zip_path(&self) -> java::nio::file::Path {
+	pub fn get_zip_path(&self) -> Path {
 		return self.zip_path;
 	}
 
-	pub fn get_parser_configuration(&self) -> crate::com::github::javaparser::parser_configuration::ParserConfiguration {
+	pub fn get_parser_configuration(&self) -> ParserConfiguration {
 		return self.parser_configuration;
 	}
 
-	pub fn set_parser_configuration(&mut self, parser_configuration: &crate::com::github::javaparser::parser_configuration::ParserConfiguration) -> crate::com::github::javaparser::utils::source_zip::SourceZip {
-		crate::com::github::javaparser::utils::utils::Utils::assert_not_null(parser_configuration)?;
+	pub fn set_parser_configuration(&mut self, parser_configuration: &ParserConfiguration) -> SourceZip {
+		Utils::assert_not_null(parser_configuration)?;
 		self.parserConfiguration = parser_configuration;
 		return self;
 	}
@@ -103,5 +104,5 @@ pub trait Callback {
 	/// Process the given parse result.
 	/// @param relativeZipEntryPath The relative path of the entry in the ZIP file that was parsed.
 	/// @param result The parse result of file located at <i>absolutePath</i>.
-	fn process(&self, relative_zip_entry_path: &java::nio::file::Path, result: &crate::com::github::javaparser::parse_result::ParseResult);
+	fn process(&self, relative_zip_entry_path: &Path, result: &ParseResult);
 }

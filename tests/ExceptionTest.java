@@ -19,24 +19,26 @@ public class ExceptionTest {
 		// and `Err(e)?` in a unit fn (E0277); the expectation uses `Ok(_) => ()` and
 		// drops the rethrow. `System` has no Rust mapping pending a design decision.
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn risky(&self) {
-					let r0 = 'try0: {
-						System::out.println("trying");
-						break 'try0 Ok(());
-					};
-					match r0 {
-						Err(e) if java::lang::instance_of::<Exception>(e) => {
-							System::out.println("error");
-						},
-						Err(_) => (),
-						Ok(_) => (),
-					}
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn risky(&self) {
+				let r0 = 'try0: {
+					System::out.println("trying");
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(e) if java::lang::instance_of::<Exception>(e) => {
+						System::out.println("error");
+					},
+					Err(_) => (),
+					Ok(_) => (),
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -56,24 +58,26 @@ public class ExceptionTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn risky(&self) {
-					let r0 = 'try0: {
-						System::out.println("trying");
-						break 'try0 Ok(());
-					};
-					match r0 {
-						Err(ex) if java::lang::instance_of::<Exception>(ex) => {
-							System::out.println(ex);
-						},
-						Err(_) => (),
-						Ok(_) => (),
-					}
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn risky(&self) {
+				let r0 = 'try0: {
+					System::out.println("trying");
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(ex) if java::lang::instance_of::<Exception>(ex) => {
+						System::out.println(ex);
+					},
+					Err(_) => (),
+					Ok(_) => (),
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -89,14 +93,16 @@ public class ExceptionTest {
 			}
 			""";
 		String expected = """
-			struct A;
-			
-			impl A {
-				fn risky(&self) /* thrown(java.lang.IllegalStateException) */ {
-					return Err(IllegalStateException::new("bad"));
-				}
+		use java::lang::*;
+
+		struct A;
+
+		impl A {
+			fn risky(&self) /* thrown(java.lang.IllegalStateException) */ {
+				return Err(IllegalStateException::new("bad"));
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -122,6 +128,8 @@ public class ExceptionTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
@@ -143,7 +151,8 @@ public class ExceptionTest {
 						System::out.println("end");
 				
 					}
-				}""");
+				}
+				""");
 	}
 
 	// TODO: the generator emits a bare `Ok` arm (E0530) and `Err(e)?` rethrows in a
@@ -167,6 +176,8 @@ public class ExceptionTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
@@ -193,7 +204,8 @@ public class ExceptionTest {
 							Ok(_) => (),
 						}
 					}
-				}""");
+				}
+				""");
 	}
 
 	// TODO: the generator wraps the resource in a parenthesized `let` expression (a
@@ -218,7 +230,7 @@ public class ExceptionTest {
 				impl A {
 					fn m(&self) /* thrown(java.lang.Exception) */ {
 						let r0 = 'try0: {
-							{ let c: StringWriter = StringWriter::new(); System::out.println("x"); }
+							{ let c: java::io::StringWriter = java::io::StringWriter::new(); System::out.println("x"); }
 							break 'try0 Ok(());
 						};
 						match r0 {
@@ -226,7 +238,8 @@ public class ExceptionTest {
 							Ok(_) => (),
 						}
 					}
-				}""");
+				}
+				""");
 	}
 
 	// TODO: the fully-qualified `java.io.IOException::new(...)` is a parse error in
@@ -245,17 +258,20 @@ public class ExceptionTest {
 					}
 				}
 				""", """
+				use java::lang::*;
+
 				pub struct A;
 				
 				impl A {
 					fn m(&self) /* thrown(java.io.IOException) */ {
-						return Err(IOException::new("io"));
+						return Err(java::io::IOException::new("io"));
 					}
 				
 					fn n(&self) /* thrown(java.lang.IllegalStateException) */ {
 						return Err(IllegalStateException::new("ise"));
 					}
-				}""");
+				}
+				""");
 	}
 
 	// TODO: the generator concatenates the multi-catch types with a trailing `|`
@@ -271,28 +287,30 @@ public class ExceptionTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				fn m(&self) -> i32 {
-					let r0 = 'try0: {
+		use java::lang::*;
+
+		pub struct A;
+
+		impl A {
+			fn m(&self) -> i32 {
+				let r0 = 'try0: {
+					return 1;
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(e) if java::lang::instance_of::<RuntimeException>(e) || java::lang::instance_of::<Error>(e) => {
+						return 2;
+					},
+					Err(_) => {
+						return 2;
+					},
+					Ok(_) => {
 						return 1;
-						break 'try0 Ok(());
-					};
-					match r0 {
-						Err(e) if java::lang::instance_of::<RuntimeException>(e) || java::lang::instance_of::<Error>(e) => {
-							return 2;
-						},
-						Err(_) => {
-							return 2;
-						},
-						Ok(_) => {
-							return 1;
-						}
 					}
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -316,23 +334,23 @@ public class ExceptionTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				fn m(&self) -> i32 {
-					let r0 = 'try0: {
-						{ let r#in: Reader = StringReader::new("a");
-						let out: Writer = StringWriter::new(); out.write(&r#in.toString()); }
-						break 'try0 Ok(());
-					};
-					match r0 {
-						Err(_) => (),
-						Ok(_) => (),
-					}
-					return 1;
+		pub struct A;
+
+		impl A {
+			fn m(&self) -> i32 {
+				let r0 = 'try0: {
+					{ let r#in: java::io::Reader = java::io::StringReader::new("a");
+					let out: java::io::Writer = java::io::StringWriter::new(); out.write(&r#in.toString()); }
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(_) => (),
+					Ok(_) => (),
 				}
+				return 1;
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -354,21 +372,21 @@ public class ExceptionTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				fn n(&self) /* thrown(java.lang.Exception) */ {
-					let r0 = 'try0: {
-						{ let r: StringReader = StringReader::new("b"); r.read(); }
-						break 'try0 Ok(());
-					};
-					match r0 {
-						Err(_) => (),
-						Ok(_) => (),
-					}
+		pub struct A;
+
+		impl A {
+			fn n(&self) /* thrown(java.lang.Exception) */ {
+				let r0 = 'try0: {
+					{ let r: java::io::StringReader = java::io::StringReader::new("b"); r.read(); }
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(_) => (),
+					Ok(_) => (),
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -402,33 +420,35 @@ public class ExceptionTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				fn m(&self) /* thrown(java.lang.Throwable) */ {
-					let r0 = 'try0: {
-						self.run();
-						break 'try0 Ok(());
-					};
-					match r0 {
-						Err(t) if java::lang::instance_of::<Throwable>(t) => {
-							self.log(t);
-							break 'try0 Err(t);
-						},
-						Err(_) => (),
-						Ok(_) => (),
-					}
-					self.clean();
-			
+		use java::lang::*;
+
+		pub struct A;
+
+		impl A {
+			fn m(&self) /* thrown(java.lang.Throwable) */ {
+				let r0 = 'try0: {
+					self.run();
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(t) if java::lang::instance_of::<Throwable>(t) => {
+						self.log(t);
+						break 'try0 Err(t);
+					},
+					Err(_) => (),
+					Ok(_) => (),
 				}
-			
-				fn run(&self) {}
-			
-				fn log(&self, t: &java::lang::Throwable) {}
-			
-				fn clean(&self) {}
+				self.clean();
+
 			}
-			""";
+
+			fn run(&self) {}
+
+			fn log(&self, t: &Throwable) {}
+
+			fn clean(&self) {}
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -448,28 +468,30 @@ public class ExceptionTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				fn pick(&self, s: &java::lang::String) /* thrown(java.lang.Exception) */ {}
-			
-				fn pick(&self, o: &java::lang::Object) /* thrown(java.lang.Exception) */ {}
-			
-				fn n(&self) /* thrown(java.lang.Exception) */ {
-					let r0 = 'try0: {
-						if let Err(e) = self.pick(null) {
-							return Err(e);
-						};
-						break 'try0 Ok(());
+		use java::lang::*;
+
+		pub struct A;
+
+		impl A {
+			fn pick(&self, s: &String) /* thrown(java.lang.Exception) */ {}
+
+			fn pick(&self, o: &Object) /* thrown(java.lang.Exception) */ {}
+
+			fn n(&self) /* thrown(java.lang.Exception) */ {
+				let r0 = 'try0: {
+					if let Err(e) = self.pick(null) {
+						return Err(e);
 					};
-					match r0 {
-						Err(e) if java::lang::instance_of::<Exception>(e) => {},
-						Err(_) => (),
-						Ok(_) => (),
-					}
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(e) if java::lang::instance_of::<Exception>(e) => {},
+					Err(_) => (),
+					Ok(_) => (),
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -489,26 +511,28 @@ public class ExceptionTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				fn pick(&self, s: &java::lang::String) /* thrown(java.lang.Exception) */ {}
-			
-				fn pick(&self, o: &java::lang::Object) {}
-			
-				fn n(&self) /* thrown(java.lang.Exception) */ {
-					let r0 = 'try0: {
-						self.pick(null);
-						break 'try0 Ok(());
-					};
-					match r0 {
-						Err(e) if java::lang::instance_of::<Exception>(e) => {},
-						Err(_) => (),
-						Ok(_) => (),
-					}
+		use java::lang::*;
+
+		pub struct A;
+
+		impl A {
+			fn pick(&self, s: &String) /* thrown(java.lang.Exception) */ {}
+
+			fn pick(&self, o: &Object) {}
+
+			fn n(&self) /* thrown(java.lang.Exception) */ {
+				let r0 = 'try0: {
+					self.pick(null);
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(e) if java::lang::instance_of::<Exception>(e) => {},
+					Err(_) => (),
+					Ok(_) => (),
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -531,30 +555,32 @@ public class ExceptionTest {
 			}
 			""";
 		String expected = """
-			pub struct A {
-				other: crate::A = null,
-			}
-			
-			impl A {
-				fn pick(&self, s: &java::lang::String) /* thrown(java.lang.Exception) */ {}
-			
-				fn pick(&self, o: &java::lang::Object) /* thrown(java.lang.Exception) */ {}
-			
-				fn n(&self) /* thrown(java.lang.Exception) */ {
-					let r0 = 'try0: {
-						if let Err(e) = self.other.pick(null) {
-							return Err(e);
-						};
-						break 'try0 Ok(());
+		use java::lang::*;
+
+		pub struct A {
+			other: A = null,
+		}
+
+		impl A {
+			fn pick(&self, s: &String) /* thrown(java.lang.Exception) */ {}
+
+			fn pick(&self, o: &Object) /* thrown(java.lang.Exception) */ {}
+
+			fn n(&self) /* thrown(java.lang.Exception) */ {
+				let r0 = 'try0: {
+					if let Err(e) = self.other.pick(null) {
+						return Err(e);
 					};
-					match r0 {
-						Err(e) if java::lang::instance_of::<Exception>(e) => {},
-						Err(_) => (),
-						Ok(_) => (),
-					}
+					break 'try0 Ok(());
+				};
+				match r0 {
+					Err(e) if java::lang::instance_of::<Exception>(e) => {},
+					Err(_) => (),
+					Ok(_) => (),
 				}
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 
@@ -567,14 +593,14 @@ public class ExceptionTest {
 			}
 			""";
 		String expected = """
-			pub struct A;
-			
-			impl A {
-				pub fn new() /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ -> crate::A {
-					A
-				}
+		pub struct A;
+
+		impl A {
+			pub fn new() /* thrown(java.lang.IllegalArgumentException | java.lang.IllegalStateException) */ -> crate::A {
+				A
 			}
-			""";
+		}
+		""";
 		Java2Rust.assertConversion(java, expected);
 	}
 }

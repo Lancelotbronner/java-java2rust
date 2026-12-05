@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::text::*;
+use java::lang::*;
 use java::util::regex::Matcher;
 use java::util::regex::Pattern;
 use crate::org::apache::commons::lang3::array_utils::ArrayUtils;
@@ -31,8 +33,8 @@ impl WordUtils {
 	/// @return capitalized String, {@code null} if null String input.
 	/// @see #uncapitalize(String)
 	/// @see #capitalizeFully(String)
-	pub fn capitalize(str: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::capitalize(str, null);
+	pub fn capitalize(str: &String) -> String {
+		return WordUtils::capitalize(str, null);
 	}
 
 	/// Capitalizes all the delimiter separated words in a String.
@@ -58,7 +60,7 @@ impl WordUtils {
 	/// @see #uncapitalize(String)
 	/// @see #capitalizeFully(String)
 	/// @since 2.1
-	pub fn capitalize(str: &java::lang::String, delimiters: &[u16]) -> java::lang::String {
+	pub fn capitalize(str: &String, delimiters: &[u16]) -> String {
 		/* final */ let delim_len: i32 = if delimiters == null { -1 } else { delimiters.length };
 		if StringUtils::is_empty(str) || delim_len == 0 {
 			return str;
@@ -67,7 +69,7 @@ impl WordUtils {
 		let mut capitalize_next: bool = true;
 		for i in 0..buffer.length {
 			/* final */ let ch: char = buffer[i];
-			if crate::org::apache::commons::lang3::text::word_utils::WordUtils::is_delimiter(ch, delimiters) {
+			if WordUtils::is_delimiter(ch, delimiters) {
 				capitalize_next = true;
 			} else if capitalize_next {
 				buffer[i] = Character::toTitleCase(ch);
@@ -91,8 +93,8 @@ impl WordUtils {
 	/// </pre>
 	/// @param str  the String to capitalize, may be null.
 	/// @return capitalized String, {@code null} if null String input.
-	pub fn capitalize_fully(str: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::capitalize_fully(str, null);
+	pub fn capitalize_fully(str: &String) -> String {
+		return WordUtils::capitalize_fully(str, null);
 	}
 
 	/// Converts all the delimiter separated words in a String into capitalized words,
@@ -115,12 +117,12 @@ impl WordUtils {
 	/// @param delimiters  set of characters to determine capitalization, null means whitespace.
 	/// @return capitalized String, {@code null} if null String input.
 	/// @since 2.1
-	pub fn capitalize_fully(str: &java::lang::String, delimiters: &[u16]) -> java::lang::String {
+	pub fn capitalize_fully(str: &String, delimiters: &[u16]) -> String {
 		/* final */ let delim_len: i32 = if delimiters == null { -1 } else { delimiters.length };
 		if StringUtils::is_empty(str) || delim_len == 0 {
 			return str;
 		}
-		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::capitalize(&str.toLowerCase(), delimiters);
+		return WordUtils::capitalize(&str.toLowerCase(), delimiters);
 	}
 
 	/// Checks if the String contains all words in the given array.
@@ -140,7 +142,7 @@ impl WordUtils {
 	/// @param words The array of String words to search for, may be null.
 	/// @return {@code true} if all search words are found, {@code false} otherwise.
 	/// @since 3.5
-	pub fn contains_all_words(word: &java::lang::CharSequence, words: &[java::lang::CharSequence]) -> bool {
+	pub fn contains_all_words(word: &CharSequence, words: &[CharSequence]) -> bool {
 		if StringUtils::is_empty(word) || ArrayUtils::is_empty(words) {
 			return false;
 		}
@@ -171,8 +173,8 @@ impl WordUtils {
 	/// @return String of initial letters, {@code null} if null String input.
 	/// @see #initials(String,char[])
 	/// @since 2.2
-	pub fn initials(str: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::initials(str, null);
+	pub fn initials(str: &String) -> String {
+		return WordUtils::initials(str, null);
 	}
 
 	/// Extracts the initial characters from each word in the String.
@@ -195,7 +197,7 @@ impl WordUtils {
 	/// @return String of initial characters, {@code null} if null String input.
 	/// @see #initials(String)
 	/// @since 2.2
-	pub fn initials(str: &java::lang::String, delimiters: &[u16]) -> java::lang::String {
+	pub fn initials(str: &String, delimiters: &[u16]) -> String {
 		if StringUtils::is_empty(str) {
 			return str;
 		}
@@ -208,7 +210,7 @@ impl WordUtils {
 		let mut last_was_gap: bool = true;
 		for i in 0..str_len {
 			/* final */ let ch: char = str.charAt(i);
-			if crate::org::apache::commons::lang3::text::word_utils::WordUtils::is_delimiter(ch, delimiters) {
+			if WordUtils::is_delimiter(ch, delimiters) {
 				last_was_gap = true;
 				// ignore ch
 				continue;
@@ -245,7 +247,7 @@ impl WordUtils {
 	/// </pre>
 	/// @param str  the String to swap case, may be null.
 	/// @return A new String, {@code null} if null String input.
-	pub fn swap_case(str: &java::lang::String) -> java::lang::String {
+	pub fn swap_case(str: &String) -> String {
 		if StringUtils::is_empty(str) {
 			return str;
 		}
@@ -282,8 +284,8 @@ impl WordUtils {
 	/// @param str  the String to uncapitalize, may be null.
 	/// @return uncapitalized String, {@code null} if null String input.
 	/// @see #capitalize(String)
-	pub fn uncapitalize(str: &java::lang::String) -> java::lang::String {
-		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::uncapitalize(str, null);
+	pub fn uncapitalize(str: &String) -> String {
+		return WordUtils::uncapitalize(str, null);
 	}
 
 	/// Uncapitalizes all the whitespace separated words in a String.
@@ -305,7 +307,7 @@ impl WordUtils {
 	/// @return uncapitalized String, {@code null} if null String input.
 	/// @see #capitalize(String)
 	/// @since 2.1
-	pub fn uncapitalize(str: &java::lang::String, delimiters: &[u16]) -> java::lang::String {
+	pub fn uncapitalize(str: &String, delimiters: &[u16]) -> String {
 		/* final */ let delim_len: i32 = if delimiters == null { -1 } else { delimiters.length };
 		if StringUtils::is_empty(str) || delim_len == 0 {
 			return str;
@@ -314,7 +316,7 @@ impl WordUtils {
 		let mut uncapitalize_next: bool = true;
 		for i in 0..buffer.length {
 			/* final */ let ch: char = buffer[i];
-			if crate::org::apache::commons::lang3::text::word_utils::WordUtils::is_delimiter(ch, delimiters) {
+			if WordUtils::is_delimiter(ch, delimiters) {
 				uncapitalize_next = true;
 			} else if uncapitalize_next {
 				buffer[i] = Character::toLowerCase(ch);
@@ -366,8 +368,8 @@ impl WordUtils {
 	/// @param str  the String to be word wrapped, may be null.
 	/// @param wrapLength  the column to wrap the words at, less than 1 is treated as 1.
 	/// @return a line with newlines inserted, {@code null} if null input.
-	pub fn wrap(str: &java::lang::String, wrap_length: i32) -> java::lang::String {
-		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::wrap(str, wrap_length, null, false);
+	pub fn wrap(str: &String, wrap_length: i32) -> String {
+		return WordUtils::wrap(str, wrap_length, null, false);
 	}
 
 	/// Wraps a single line of text, identifying words by {@code ' '}.
@@ -438,8 +440,8 @@ impl WordUtils {
 	/// {@code null} uses the system property line separator.
 	/// @param wrapLongWords  true if long words (such as URLs) should be wrapped.
 	/// @return a line with newlines inserted, {@code null} if null input.
-	pub fn wrap(str: &java::lang::String, wrap_length: i32, new_line_str: &java::lang::String, wrap_long_words: bool) -> java::lang::String {
-		return crate::org::apache::commons::lang3::text::word_utils::WordUtils::wrap(str, wrap_length, new_line_str, wrap_long_words, " ");
+	pub fn wrap(str: &String, wrap_length: i32, new_line_str: &String, wrap_long_words: bool) -> String {
+		return WordUtils::wrap(str, wrap_length, new_line_str, wrap_long_words, " ");
 	}
 
 	/// Wraps a single line of text, identifying words by {@code wrapOn}.
@@ -528,7 +530,7 @@ impl WordUtils {
 	/// @param wrapOn regex expression to be used as a breakable characters,
 	/// if blank string is provided a space character will be used.
 	/// @return a line with newlines inserted, {@code null} if null input.
-	pub fn wrap(str: &java::lang::String, mut wrap_length: i32, new_line_str: &mut java::lang::String, wrap_long_words: bool, wrap_on: &mut java::lang::String) -> java::lang::String {
+	pub fn wrap(str: &String, mut wrap_length: i32, new_line_str: &mut String, wrap_long_words: bool, wrap_on: &mut String) -> String {
 		if str == null {
 			unimplemented!();
 		}
@@ -594,7 +596,7 @@ impl WordUtils {
 		return wrapped_line.toString();
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::text::word_utils::WordUtils {
+	pub fn new() -> WordUtils {
 		WordUtils
 	}
 }

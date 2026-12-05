@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
 use javaparser_core::com::github::javaparser::ast::node::Node;
 use javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
@@ -6,7 +8,7 @@ use javaparser_core::com::github::javaparser::resolution::context::Context;
 use javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage;
 use javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver;
 use javaparser_core::com::github::javaparser::resolution::unsolved_symbol_exception::UnsolvedSymbolException;
-use javaparser_core::com::github::javaparser::resolution::declarations;
+use javaparser_core::com::github::javaparser::resolution::declarations::*;
 use javaparser_core::com::github::javaparser::resolution::logic::method_resolution_capability::MethodResolutionCapability;
 use javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
 use javaparser_core::com::github::javaparser::resolution::model::typesystem::lazy_type::LazyType;
@@ -22,69 +24,69 @@ use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_f
 use crate::com::github::javaparser::symbolsolver::javaparsermodel::java_parser_factory::JavaParserFactory;
 use crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration;
 use crate::com::github::javaparser::symbolsolver::reflectionmodel::reflection_factory::ReflectionFactory;
-use java::util;
+use java::util::*;
 use java::util::stream::Collectors;
 
 /// @author Federico Tomassetti
-pub trait JavaParserEnumDeclaration: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration {
-	fn to_string(&self) -> java::lang::String;
-	fn get_declared_methods(&self) -> java::util::Set;
-	fn get_context(&self) -> javaparser_core::com::github::javaparser::resolution::context::Context;
-	fn get_name(&self) -> java::lang::String;
+pub trait JavaParserEnumDeclaration: AbstractTypeDeclaration {
+	fn to_string(&self) -> String;
+	fn get_declared_methods(&self) -> Set;
+	fn get_context(&self) -> Context;
+	fn get_name(&self) -> String;
 	fn is_field(&self) -> bool;
 	fn is_parameter(&self) -> bool;
 	fn is_type(&self) -> bool;
-	fn has_directly_annotation(&self, canonical_name: &java::lang::String) -> bool;
-	fn can_be_assigned_to(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool;
+	fn has_directly_annotation(&self, canonical_name: &String) -> bool;
+	fn can_be_assigned_to(&self, other: &ResolvedReferenceTypeDeclaration) -> bool;
 	fn is_class(&self) -> bool;
 	fn is_interface(&self) -> bool;
-	fn get_package_name(&self) -> java::lang::String;
-	fn get_class_name(&self) -> java::lang::String;
-	fn get_qualified_name(&self) -> java::lang::String;
-	fn is_assignable_by(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool;
-	fn is_assignable_by(&self, r#type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> bool;
+	fn get_package_name(&self) -> String;
+	fn get_class_name(&self) -> String;
+	fn get_qualified_name(&self) -> String;
+	fn is_assignable_by(&self, other: &ResolvedReferenceTypeDeclaration) -> bool;
+	fn is_assignable_by(&self, r#type: &ResolvedType) -> bool;
 	fn is_type_parameter(&self) -> bool;
-	fn equals(&self, o: &java::lang::Object) -> bool;
+	fn equals(&self, o: &Object) -> bool;
 	fn hash_code(&self) -> i32;
-	fn solve_method_as_usage(&self, name: &java::lang::String, argument_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameters: &java::util::List) -> java::util::Optional;
-	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
-	fn solve_symbol(&self, name: &java::lang::String, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
-	fn get_all_fields(&self) -> java::util::List;
-	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List;
-	fn to_reference_type(&self, class_or_interface_type: &javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType;
+	fn solve_method_as_usage(&self, name: &String, argument_types: &List, invokation_context: &Context, type_parameters: &List) -> Optional;
+	fn solve_method(&self, name: &String, arguments_types: &List, static_only: bool) -> SymbolReference;
+	fn solve_symbol(&self, name: &String, type_solver: &TypeSolver) -> SymbolReference;
+	fn get_all_fields(&self) -> List;
+	fn get_ancestors(&self, accept_incomplete_list: bool) -> List;
+	fn to_reference_type(&self, class_or_interface_type: &ClassOrInterfaceType) -> ResolvedReferenceType;
 	/// This method is deprecated because it receives the TypesSolver as a parameter.
 	/// Eventually we would like to remove all usages of TypeSolver as a parameter.
 	/// Also, resolution should move out of declarations, so that they are pure declarations and the resolution should
 	/// work for JavaParser, Reflection and Javassist classes in the same way and not be specific to the three
 	/// implementations.
-	fn solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference;
-	fn get_type_parameters(&self) -> java::util::List;
+	fn solve_type(&self, name: &String) -> SymbolReference;
+	fn get_type_parameters(&self) -> List;
 	/// Returns the JavaParser node associated with this JavaParserEnumDeclaration.
 	/// @return A visitable JavaParser node wrapped by this object.
-	fn get_wrapped_node(&self) -> javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration;
-	fn get_enum_constants(&self) -> java::util::List;
-	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier;
-	fn internal_types(&self) -> java::util::Set;
-	fn container_type(&self) -> java::util::Optional;
-	fn get_constructors(&self) -> java::util::List;
-	fn to_ast(&self) -> java::util::Optional;
+	fn get_wrapped_node(&self) -> EnumDeclaration;
+	fn get_enum_constants(&self) -> List;
+	fn access_specifier(&self) -> AccessSpecifier;
+	fn internal_types(&self) -> Set;
+	fn container_type(&self) -> Optional;
+	fn get_constructors(&self) -> List;
+	fn to_ast(&self) -> Optional;
 }
 
 pub struct JavaParserEnumDeclaration {
-	base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
-	wrapped_node: javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration,
-	java_parser_type_adapter: crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_type_adapter::JavaParserTypeAdapter,
+	base: AbstractTypeDeclaration,
+	type_solver: TypeSolver,
+	wrapped_node: EnumDeclaration,
+	java_parser_type_adapter: JavaParserTypeAdapter,
 }
 
-impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration for JavaParserEnumDeclaration {
+impl AbstractTypeDeclaration for JavaParserEnumDeclaration {
 	/*
 	     * Returns all methods which have distinct "enhanced" signature declared in this type and all members.
 	     * An "enhanced" signature include the return type which is used sometimes to identify functional interfaces.
 	     * This is a different implementation from the previous one which returned all methods which have a distinct
 	     * signature (based on method name and qualified parameter types)
 	     */
-	fn get_all_methods(&self) -> java::util::Set {
+	fn get_all_methods(&self) -> Set {
 		let methods: Set = HashSet::new();
 		let methods_signatures: Set = HashSet::new();
 		for method_declaration in self.get_declared_methods() {
@@ -117,16 +119,16 @@ impl crate::com::github::javaparser::symbolsolver::logic::abstract_type_declarat
 	fn is_functional_interface(&self) -> bool { FunctionalInterfaceLogic::get_functional_method(self).isPresent() }
 }
 
-impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration for JavaParserEnumDeclaration {
-	fn to_string(&self) -> java::lang::String { "JavaParserEnumDeclaration{" + "wrappedNode=" + self.wrapped_node + '}' }
-	fn get_declared_methods(&self) -> java::util::Set { self.java_parser_type_adapter.get_declared_methods() }
-	fn get_context(&self) -> javaparser_core::com::github::javaparser::resolution::context::Context { JavaParserFactory::get_context(self.wrapped_node, self.type_solver)? }
-	fn get_name(&self) -> java::lang::String { self.wrapped_node.get_name().get_id() }
+impl JavaParserEnumDeclaration for JavaParserEnumDeclaration {
+	fn to_string(&self) -> String { "JavaParserEnumDeclaration{" + "wrappedNode=" + self.wrapped_node + '}' }
+	fn get_declared_methods(&self) -> Set { self.java_parser_type_adapter.get_declared_methods() }
+	fn get_context(&self) -> Context { JavaParserFactory::get_context(self.wrapped_node, self.type_solver)? }
+	fn get_name(&self) -> String { self.wrapped_node.get_name().get_id() }
 	fn is_field(&self) -> bool { false }
 	fn is_parameter(&self) -> bool { false }
 	fn is_type(&self) -> bool { true }
-	fn has_directly_annotation(&self, canonical_name: &java::lang::String) -> bool { AstResolutionUtils::has_directly_annotation(self.wrapped_node, self.type_solver, canonical_name)? }
-	fn can_be_assigned_to(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool {
+	fn has_directly_annotation(&self, canonical_name: &String) -> bool { AstResolutionUtils::has_directly_annotation(self.wrapped_node, self.type_solver, canonical_name)? }
+	fn can_be_assigned_to(&self, other: &ResolvedReferenceTypeDeclaration) -> bool {
 		let other_name: String = other.get_qualified_name();
 		// Enums cannot be extended
 		if other_name.equals(&self.get_qualified_name()) {
@@ -146,13 +148,13 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	}
 	fn is_class(&self) -> bool { false }
 	fn is_interface(&self) -> bool { false }
-	fn get_package_name(&self) -> java::lang::String { self.java_parser_type_adapter.get_package_name() }
-	fn get_class_name(&self) -> java::lang::String { self.java_parser_type_adapter.get_class_name() }
-	fn get_qualified_name(&self) -> java::lang::String { self.java_parser_type_adapter.get_qualified_name() }
-	fn is_assignable_by(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool { self.java_parser_type_adapter.is_assignable_by(other) }
-	fn is_assignable_by(&self, other: &javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration) -> bool { self.java_parser_type_adapter.is_assignable_by(other) }
+	fn get_package_name(&self) -> String { self.java_parser_type_adapter.get_package_name() }
+	fn get_class_name(&self) -> String { self.java_parser_type_adapter.get_class_name() }
+	fn get_qualified_name(&self) -> String { self.java_parser_type_adapter.get_qualified_name() }
+	fn is_assignable_by(&self, other: &ResolvedReferenceTypeDeclaration) -> bool { self.java_parser_type_adapter.is_assignable_by(other) }
+	fn is_assignable_by(&self, other: &ResolvedReferenceTypeDeclaration) -> bool { self.java_parser_type_adapter.is_assignable_by(other) }
 	fn is_type_parameter(&self) -> bool { false }
-	fn equals(&self, o: &java::lang::Object) -> bool {
+	fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -163,7 +165,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		return self.wrapped_node.equals(that.wrappedNode);
 	}
 	fn hash_code(&self) -> i32 { self.wrapped_node.hash_code() }
-	fn solve_method_as_usage(&self, name: &java::lang::String, argument_types: &java::util::List, invokation_context: &javaparser_core::com::github::javaparser::resolution::context::Context, type_parameters: &java::util::List) -> java::util::Optional {
+	fn solve_method_as_usage(&self, name: &String, argument_types: &List, invokation_context: &Context, type_parameters: &List) -> Optional {
 		if crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration::VALUES.equals(name) && argument_types.isEmpty() {
 			return Optional::of(MethodUsage::new(ValuesMethod::new(self, self.type_solver)));
 		}
@@ -175,7 +177,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		}
 		return self.get_context()?.solve_method_as_usage(name, argument_types);
 	}
-	fn solve_method(&self, name: &java::lang::String, arguments_types: &java::util::List, static_only: bool) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_method(&self, name: &String, arguments_types: &List, static_only: bool) -> SymbolReference {
 		if crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration::VALUES.equals(name) && arguments_types.isEmpty() {
 			return SymbolReference::solved(ValuesMethod::new(self, self.type_solver));
 		}
@@ -187,18 +189,18 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		}
 		return self.get_context()?.solve_method(name, arguments_types, static_only);
 	}
-	fn solve_symbol(&self, name: &java::lang::String, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference { self.get_context()?.solve_symbol(name) }
-	fn get_all_fields(&self) -> java::util::List {
+	fn solve_symbol(&self, name: &String, type_solver: &TypeSolver) -> SymbolReference { self.get_context()?.solve_symbol(name) }
+	fn get_all_fields(&self) -> List {
 		let fields: List = self.java_parser_type_adapter.get_fields_for_declared_variables();
 		self.get_ancestors().forEach(|a| fields.addAll(&a.get_all_fields_visible_to_inheritors()));
 		return fields;
 	}
-	fn get_ancestors(&self, accept_incomplete_list: bool) -> java::util::List {
+	fn get_ancestors(&self, accept_incomplete_list: bool) -> List {
 		let ancestors: List = ArrayList::new();
 		let mut enum_class: ResolvedReferenceType = ReflectionFactory::type_usage_for(java::lang::class_of::<Enum>(), self.type_solver)?.as_reference_type()?;
 		if enum_class.get_type_declaration().isPresent() {
 			let e_type_parameter: ResolvedTypeParameterDeclaration = enum_class.get_type_declaration().get().get_type_parameters().get(0);
-			enum_class = enum_class.derive_type_parameters(&Builder::new().set_value(e_type_parameter, ReferenceTypeImpl::new(self)).build());
+			enum_class = enum_class.derive_type_parameters(&javaparser_core::com::github::javaparser::resolution::types::parametrization::resolved_type_parameters_map::Builder::new().set_value(e_type_parameter, ReferenceTypeImpl::new(self)).build());
 			ancestors.add(enum_class);
 		} else {// Consider IllegalStateException or similar?
 		}
@@ -225,7 +227,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		}
 		return ancestors;
 	}
-	fn to_reference_type(&self, class_or_interface_type: &javaparser_core::com::github::javaparser::ast::r#type::class_or_interface_type::ClassOrInterfaceType) -> javaparser_core::com::github::javaparser::resolution::types::resolved_reference_type::ResolvedReferenceType {
+	fn to_reference_type(&self, class_or_interface_type: &ClassOrInterfaceType) -> ResolvedReferenceType {
 		let mut class_name: String = class_or_interface_type.get_name().get_id();
 		if class_or_interface_type.get_scope().isPresent() {
 			// look for the qualified name (for example class of type Rectangle2D.Double)
@@ -246,7 +248,7 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 	/// Also, resolution should move out of declarations, so that they are pure declarations and the resolution should
 	/// work for JavaParser, Reflection and Javassist classes in the same way and not be specific to the three
 	/// implementations.
-	fn solve_type(&self, name: &java::lang::String) -> javaparser_core::com::github::javaparser::resolution::model::symbol_reference::SymbolReference {
+	fn solve_type(&self, name: &String) -> SymbolReference {
 		if self.wrappedNode.get_name().get_id().equals(name) {
 			return SymbolReference::solved(self);
 		}
@@ -256,26 +258,26 @@ impl crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations
 		}
 		return self.get_context()?.get_parent().orElseThrow(|| RuntimeException::new("Parent context unexpectedly empty.")).solve_type(name);
 	}
-	fn get_type_parameters(&self) -> java::util::List { Collections::emptyList() }
+	fn get_type_parameters(&self) -> List { Collections::emptyList() }
 	/// Returns the JavaParser node associated with this JavaParserEnumDeclaration.
 	/// @return A visitable JavaParser node wrapped by this object.
-	fn get_wrapped_node(&self) -> javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration { self.wrapped_node }
-	fn get_enum_constants(&self) -> java::util::List { self.wrapped_node.get_entries().stream().map(|entry| JavaParserEnumConstantDeclaration::new(entry, self.type_solver)).collect(&Collectors::toList()) }
-	fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier { self.wrapped_node.get_access_specifier() }
-	fn internal_types(&self) -> java::util::Set { self.java_parser_type_adapter.internal_types() }
-	fn container_type(&self) -> java::util::Optional { self.java_parser_type_adapter.container_type() }
-	fn get_constructors(&self) -> java::util::List { AstResolutionUtils::get_constructors(self.wrappedNode, self.type_solver, self) }
-	fn to_ast(&self) -> java::util::Optional { Optional::of(self.wrapped_node) }
+	fn get_wrapped_node(&self) -> EnumDeclaration { self.wrapped_node }
+	fn get_enum_constants(&self) -> List { self.wrapped_node.get_entries().stream().map(|entry| JavaParserEnumConstantDeclaration::new(entry, self.type_solver)).collect(&Collectors::toList()) }
+	fn access_specifier(&self) -> AccessSpecifier { self.wrapped_node.get_access_specifier() }
+	fn internal_types(&self) -> Set { self.java_parser_type_adapter.internal_types() }
+	fn container_type(&self) -> Optional { self.java_parser_type_adapter.container_type() }
+	fn get_constructors(&self) -> List { AstResolutionUtils::get_constructors(self.wrappedNode, self.type_solver, self) }
+	fn to_ast(&self) -> Optional { Optional::of(self.wrapped_node) }
 }
 
 impl JavaParserEnumDeclaration {
-	const VALUES: java::lang::String = "values";
+	const VALUES: String = "values";
 
-	const VALUE_OF: java::lang::String = "valueOf";
+	const VALUE_OF: String = "valueOf";
 
-	pub fn new(wrapped_node: &javaparser_core::com::github::javaparser::ast::body::enum_declaration::EnumDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration {
+	pub fn new(wrapped_node: &EnumDeclaration, type_solver: &TypeSolver) -> JavaParserEnumDeclaration {
 		let mut self_ = JavaParserEnumDeclaration {
-			base: crate::com::github::javaparser::symbolsolver::logic::abstract_type_declaration::AbstractTypeDeclaration::new(),
+			base: AbstractTypeDeclaration::new(),
 			type_solver: null,
 			wrapped_node: null,
 			java_parser_type_adapter: null,
@@ -288,35 +290,35 @@ impl JavaParserEnumDeclaration {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_enum_declaration::ResolvedEnumDeclaration for JavaParserEnumDeclaration {}
+impl ResolvedEnumDeclaration for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration for JavaParserEnumDeclaration {}
+impl ResolvedReferenceTypeDeclaration for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for JavaParserEnumDeclaration {}
+impl ResolvedTypeDeclaration for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavaParserEnumDeclaration {}
+impl ResolvedDeclaration for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavaParserEnumDeclaration {}
+impl AssociableToAST for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for JavaParserEnumDeclaration {}
+impl ResolvedTypeParametrizable for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for JavaParserEnumDeclaration {}
+impl HasAccessSpecifier for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::resolution::logic::method_resolution_capability::MethodResolutionCapability for JavaParserEnumDeclaration {}
+impl MethodResolutionCapability for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::symbolsolver::core::resolution::method_usage_resolution_capability::MethodUsageResolutionCapability for JavaParserEnumDeclaration {}
+impl MethodUsageResolutionCapability for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::symbolsolver::core::resolution::symbol_resolution_capability::SymbolResolutionCapability for JavaParserEnumDeclaration {}
+impl SymbolResolutionCapability for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration for JavaParserEnumDeclaration {}
+impl ResolvedReferenceTypeDeclaration for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_declaration::ResolvedTypeDeclaration for JavaParserEnumDeclaration {}
+impl ResolvedTypeDeclaration for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for JavaParserEnumDeclaration {}
+impl ResolvedDeclaration for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for JavaParserEnumDeclaration {}
+impl AssociableToAST for JavaParserEnumDeclaration {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for JavaParserEnumDeclaration {}
+impl ResolvedTypeParametrizable for JavaParserEnumDeclaration {}
 
 /// Needed by ContextHelper
 /// An implicitly declared method {@code public static E[] values()}, which returns an array containing the
@@ -325,12 +327,12 @@ impl crate::com::github::javaparser::resolution::declarations::resolved_type_par
 /// @see <a href="https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html#jls-8.9.3">https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html#jls-8.9.3</a>
 /// @see <a href="https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-8.9.3">https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-8.9.3</a>
 pub struct ValuesMethod {
-	enum_declaration: crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	enum_declaration: JavaParserEnumDeclaration,
+	type_solver: TypeSolver,
 }
 
 impl ValuesMethod {
-	pub fn new(enum_declaration: &crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::ValuesMethod {
+	pub fn new(enum_declaration: &JavaParserEnumDeclaration, type_solver: &TypeSolver) -> ValuesMethod {
 		let mut self_ = ValuesMethod {
 			enum_declaration: null,
 			type_solver: null,
@@ -341,11 +343,11 @@ impl ValuesMethod {
 		self_
 	}
 
-	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	pub fn declaring_type(&self) -> ResolvedReferenceTypeDeclaration {
 		return self.enum_declaration;
 	}
 
-	pub fn get_return_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_return_type(&self) -> ResolvedType {
 		return ResolvedArrayType::new(ReferenceTypeImpl::new(self.enum_declaration));
 	}
 
@@ -353,15 +355,15 @@ impl ValuesMethod {
 		return 0;
 	}
 
-	pub fn get_param(&self, i: i32) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration {
+	pub fn get_param(&self, i: i32) -> ResolvedParameterDeclaration {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	pub fn get_usage(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn get_usage(&self, node: &Node) -> MethodUsage {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	pub fn resolve_type_variables(&self, context: &javaparser_core::com::github::javaparser::resolution::context::Context, parameter_types: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn resolve_type_variables(&self, context: &Context, parameter_types: &List) -> MethodUsage {
 		return MethodUsage::new(self);
 	}
 
@@ -377,15 +379,15 @@ impl ValuesMethod {
 		return true;
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration::VALUES;
 	}
 
-	pub fn get_type_parameters(&self) -> java::util::List {
+	pub fn get_type_parameters(&self) -> List {
 		return Collections::emptyList();
 	}
 
-	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
+	pub fn access_specifier(&self) -> AccessSpecifier {
 		return self.enum_declaration.get_wrapped_node().get_access_specifier();
 	}
 
@@ -393,32 +395,32 @@ impl ValuesMethod {
 		return 0;
 	}
 
-	pub fn get_specified_exception(&self, index: i32) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_specified_exception(&self, index: i32) -> ResolvedType {
 		return Err(UnsupportedOperationException::new("The values method of an enum does not throw any exception"));
 	}
 
-	pub fn to_ast(&self) -> java::util::Optional {
+	pub fn to_ast(&self) -> Optional {
 		return self.enum_declaration.to_ast();
 	}
 
-	pub fn to_descriptor(&self) -> java::lang::String {
+	pub fn to_descriptor(&self) -> String {
 		return String::format("()%s", &self.get_return_type().to_descriptor());
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration for ValuesMethod {}
+impl ResolvedMethodDeclaration for ValuesMethod {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration for ValuesMethod {}
+impl ResolvedMethodLikeDeclaration for ValuesMethod {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ValuesMethod {}
+impl ResolvedDeclaration for ValuesMethod {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ValuesMethod {}
+impl AssociableToAST for ValuesMethod {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for ValuesMethod {}
+impl ResolvedTypeParametrizable for ValuesMethod {}
 
-impl crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for ValuesMethod {}
+impl HasAccessSpecifier for ValuesMethod {}
 
-impl crate::com::github::javaparser::symbolsolver::core::resolution::type_variable_resolution_capability::TypeVariableResolutionCapability for ValuesMethod {}
+impl TypeVariableResolutionCapability for ValuesMethod {}
 
 /// Needed by ContextHelper
 /// An implicitly declared method {@code public static E valueOf(String name)}, which returns the
@@ -427,12 +429,12 @@ impl crate::com::github::javaparser::symbolsolver::core::resolution::type_variab
 /// @see <a href="https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html#jls-8.9.3">https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html#jls-8.9.3</a>
 /// @see <a href="https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-8.9.3">https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-8.9.3</a>
 pub struct ValueOfMethod {
-	enum_declaration: crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration,
-	type_solver: javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver,
+	enum_declaration: JavaParserEnumDeclaration,
+	type_solver: TypeSolver,
 }
 
 impl ValueOfMethod {
-	pub fn new(enum_declaration: &crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::JavaParserEnumDeclaration, type_solver: &javaparser_core::com::github::javaparser::resolution::type_solver::TypeSolver) -> crate::com::github::javaparser::symbolsolver::javaparsermodel::declarations::java_parser_enum_declaration::ValueOfMethod {
+	pub fn new(enum_declaration: &JavaParserEnumDeclaration, type_solver: &TypeSolver) -> ValueOfMethod {
 		let mut self_ = ValueOfMethod {
 			enum_declaration: null,
 			type_solver: null,
@@ -443,11 +445,11 @@ impl ValueOfMethod {
 		self_
 	}
 
-	pub fn declaring_type(&self) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_reference_type_declaration::ResolvedReferenceTypeDeclaration {
+	pub fn declaring_type(&self) -> ResolvedReferenceTypeDeclaration {
 		return self.enum_declaration;
 	}
 
-	pub fn get_return_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_return_type(&self) -> ResolvedType {
 		return ReferenceTypeImpl::new(self.enum_declaration);
 	}
 
@@ -455,7 +457,7 @@ impl ValueOfMethod {
 		return 1;
 	}
 
-	pub fn get_param(&self, i: i32) -> javaparser_core::com::github::javaparser::resolution::declarations::resolved_parameter_declaration::ResolvedParameterDeclaration {
+	pub fn get_param(&self, i: i32) -> ResolvedParameterDeclaration {
 		if i == 0 {
 			return || {
 				return "name";
@@ -464,11 +466,11 @@ impl ValueOfMethod {
 		return Err(IllegalArgumentException::new("Invalid parameter index!"));
 	}
 
-	pub fn get_usage(&self, node: &javaparser_core::com::github::javaparser::ast::node::Node) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn get_usage(&self, node: &Node) -> MethodUsage {
 		return Err(UnsupportedOperationException::new());
 	}
 
-	pub fn resolve_type_variables(&self, context: &javaparser_core::com::github::javaparser::resolution::context::Context, parameter_types: &java::util::List) -> javaparser_core::com::github::javaparser::resolution::method_usage::MethodUsage {
+	pub fn resolve_type_variables(&self, context: &Context, parameter_types: &List) -> MethodUsage {
 		return MethodUsage::new(self);
 	}
 
@@ -484,15 +486,15 @@ impl ValueOfMethod {
 		return true;
 	}
 
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return "valueOf";
 	}
 
-	pub fn get_type_parameters(&self) -> java::util::List {
+	pub fn get_type_parameters(&self) -> List {
 		return Collections::emptyList();
 	}
 
-	pub fn access_specifier(&self) -> javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier {
+	pub fn access_specifier(&self) -> AccessSpecifier {
 		return javaparser_core::com::github::javaparser::ast::access_specifier::AccessSpecifier::Public;
 	}
 
@@ -500,29 +502,29 @@ impl ValueOfMethod {
 		return 0;
 	}
 
-	pub fn get_specified_exception(&self, index: i32) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_specified_exception(&self, index: i32) -> ResolvedType {
 		return Err(UnsupportedOperationException::new("The valueOf method of an enum does not throw any exception"));
 	}
 
-	pub fn to_ast(&self) -> java::util::Optional {
+	pub fn to_ast(&self) -> Optional {
 		return self.enum_declaration.to_ast();
 	}
 
-	pub fn to_descriptor(&self) -> java::lang::String {
+	pub fn to_descriptor(&self) -> String {
 		return String::format("(Ljava/lang/String;)%s", &self.get_return_type().to_descriptor());
 	}
 }
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_method_declaration::ResolvedMethodDeclaration for ValueOfMethod {}
+impl ResolvedMethodDeclaration for ValueOfMethod {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_method_like_declaration::ResolvedMethodLikeDeclaration for ValueOfMethod {}
+impl ResolvedMethodLikeDeclaration for ValueOfMethod {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_declaration::ResolvedDeclaration for ValueOfMethod {}
+impl ResolvedDeclaration for ValueOfMethod {}
 
-impl crate::com::github::javaparser::resolution::declarations::associable_to_a_s_t::AssociableToAST for ValueOfMethod {}
+impl AssociableToAST for ValueOfMethod {}
 
-impl crate::com::github::javaparser::resolution::declarations::resolved_type_parametrizable::ResolvedTypeParametrizable for ValueOfMethod {}
+impl ResolvedTypeParametrizable for ValueOfMethod {}
 
-impl crate::com::github::javaparser::resolution::declarations::has_access_specifier::HasAccessSpecifier for ValueOfMethod {}
+impl HasAccessSpecifier for ValueOfMethod {}
 
-impl crate::com::github::javaparser::symbolsolver::core::resolution::type_variable_resolution_capability::TypeVariableResolutionCapability for ValueOfMethod {}
+impl TypeVariableResolutionCapability for ValueOfMethod {}

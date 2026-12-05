@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::exception::*;
+use java::lang::*;
 use java::io::Serializable;
 use java::util::ArrayList;
 use java::util::List;
@@ -18,13 +20,13 @@ use crate::org::apache::commons::lang3::tuple::pair::Pair;
 /// @see ContextedRuntimeException
 /// @since 3.0
 pub struct DefaultExceptionContext {
-	context_values: java::util::List = ArrayList::new(),
+	context_values: List = ArrayList::new(),
 }
 
 impl DefaultExceptionContext {
 	const serialVersionUID: i64 = 20110706;
 
-	pub fn new() -> crate::org::apache::commons::lang3::exception::default_exception_context::DefaultExceptionContext {
+	pub fn new() -> DefaultExceptionContext {
 	// empty
 		DefaultExceptionContext {
 			..
@@ -32,35 +34,35 @@ impl DefaultExceptionContext {
 	}
 
 	/// {@inheritDoc}
-	pub fn add_context_value(&self, label: &java::lang::String, value: &java::lang::Object) -> crate::org::apache::commons::lang3::exception::default_exception_context::DefaultExceptionContext {
+	pub fn add_context_value(&self, label: &String, value: &Object) -> DefaultExceptionContext {
 		self.context_values.add(ImmutablePair::new(label, value));
 		return self;
 	}
 
 	/// {@inheritDoc}
-	pub fn get_context_entries(&self) -> java::util::List {
+	pub fn get_context_entries(&self) -> List {
 		return self.context_values;
 	}
 
 	/// {@inheritDoc}
-	pub fn get_context_labels(&self) -> java::util::Set {
+	pub fn get_context_labels(&self) -> Set {
 		return self.stream().map(Pair::getKey).collect(&Collectors::toSet());
 	}
 
 	/// {@inheritDoc}
-	pub fn get_context_values(&self, label: &java::lang::String) -> java::util::List {
+	pub fn get_context_values(&self, label: &String) -> List {
 		return self.stream().filter(|pair| crate::org::apache::commons::lang3::strings::CS.equals(label, &pair.get_key())).map(Pair::getValue).collect(&Collectors::toList());
 	}
 
 	/// {@inheritDoc}
-	pub fn get_first_context_value(&self, label: &java::lang::String) -> java::lang::Object {
+	pub fn get_first_context_value(&self, label: &String) -> Object {
 		return self.stream().filter(|pair| crate::org::apache::commons::lang3::strings::CS.equals(label, &pair.get_key())).findFirst().map(Pair::getValue).orElse(null);
 	}
 
 	/// Builds the message containing the contextual information.
 	/// @param baseMessage  the base exception message <strong>without</strong> context information appended
 	/// @return the exception message <strong>with</strong> context information appended, never null
-	pub fn get_formatted_exception_message(&self, base_message: &java::lang::String) -> java::lang::String {
+	pub fn get_formatted_exception_message(&self, base_message: &String) -> String {
 		/* final */ let buffer: StringBuilder = StringBuilder::new(256);
 		if base_message != null {
 			buffer.append(base_message);
@@ -98,17 +100,17 @@ impl DefaultExceptionContext {
 	}
 
 	/// {@inheritDoc}
-	pub fn set_context_value(&self, label: &java::lang::String, value: &java::lang::Object) -> crate::org::apache::commons::lang3::exception::default_exception_context::DefaultExceptionContext {
+	pub fn set_context_value(&self, label: &String, value: &Object) -> DefaultExceptionContext {
 		self.context_values.removeIf(|p| crate::org::apache::commons::lang3::strings::CS.equals(label, &p.get_key()));
 		self.add_context_value(label, value);
 		return self;
 	}
 
-	fn stream(&self) -> java::util::stream::Stream {
+	fn stream(&self) -> Stream {
 		return self.context_values.stream();
 	}
 }
 
-impl crate::org::apache::commons::lang3::exception::exception_context::ExceptionContext for DefaultExceptionContext {}
+impl ExceptionContext for DefaultExceptionContext {}
 
-impl java::io::Serializable for DefaultExceptionContext {}
+impl Serializable for DefaultExceptionContext {}

@@ -1,3 +1,5 @@
+use crate::com::github::javaparser::metamodel::*;
+use java::lang::*;
 use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::getterName;
 use crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::setterName;
 use crate::com::github::javaparser::ast::node::Node;
@@ -6,10 +8,10 @@ use java::util::Optional;
 
 /// Meta-data about a property of a node in the AST.
 pub struct PropertyMetaModel {
-	containing_node_meta_model: crate::com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel,
-	name: java::lang::String,
-	r#type: java::lang::Class,
-	node_reference: java::util::Optional,
+	containing_node_meta_model: BaseNodeMetaModel,
+	name: String,
+	r#type: Class,
+	node_reference: Optional,
 	is_optional: bool,
 	is_non_empty: bool,
 	is_node_list: bool,
@@ -17,7 +19,7 @@ pub struct PropertyMetaModel {
 }
 
 impl PropertyMetaModel {
-	pub fn new(containing_node_meta_model: &crate::com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel, name: &java::lang::String, r#type: &java::lang::Class, node_reference: &java::util::Optional, is_optional: bool, is_non_empty: bool, is_node_list: bool, has_wildcard: bool) -> crate::com::github::javaparser::metamodel::property_meta_model::PropertyMetaModel {
+	pub fn new(containing_node_meta_model: &BaseNodeMetaModel, name: &String, r#type: &Class, node_reference: &Optional, is_optional: bool, is_non_empty: bool, is_node_list: bool, has_wildcard: bool) -> PropertyMetaModel {
 		let mut self_ = PropertyMetaModel {
 			containing_node_meta_model: null,
 			name: null,
@@ -41,32 +43,32 @@ impl PropertyMetaModel {
 	}
 
 	/// @return is this the field fieldName on class c?
-	pub fn is(&self, c: &java::lang::Class, field_name: &java::lang::String) -> bool {
+	pub fn is(&self, c: &Class, field_name: &String) -> bool {
 		return self.containing_node_meta_model.is(c) && self.name.equals(field_name);
 	}
 
 	/// @return is this fields called fieldName?
-	pub fn is(&self, field_name: &java::lang::String) -> bool {
+	pub fn is(&self, field_name: &String) -> bool {
 		return self.name.equals(field_name);
 	}
 
 	/// @return the name used in the AST for the setter
-	pub fn get_setter_method_name(&self) -> java::lang::String {
+	pub fn get_setter_method_name(&self) -> String {
 		return crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::setter_name(self.name);
 	}
 
 	/// @return the name used in the AST for the getter
-	pub fn get_getter_method_name(&self) -> java::lang::String {
+	pub fn get_getter_method_name(&self) -> String {
 		return crate::com::github::javaparser::utils::code_generation_utils::CodeGenerationUtils::getter_name(self.r#type, self.name);
 	}
 
 	/// @return the NodeMetaModel that "has" this property.
-	pub fn get_containing_node_meta_model(&self) -> crate::com::github::javaparser::metamodel::base_node_meta_model::BaseNodeMetaModel {
+	pub fn get_containing_node_meta_model(&self) -> BaseNodeMetaModel {
 		return self.containing_node_meta_model;
 	}
 
 	/// @return the name of the property. This is equal to the name of the field in the AST.
-	pub fn get_name(&self) -> java::lang::String {
+	pub fn get_name(&self) -> String {
 		return self.name;
 	}
 
@@ -76,12 +78,12 @@ impl PropertyMetaModel {
 	}
 
 	/// @return the class of the field.
-	pub fn get_type(&self) -> java::lang::Class {
+	pub fn get_type(&self) -> Class {
 		return self.r#type;
 	}
 
 	/// @return if this property is a Node, this will get the node meta model.
-	pub fn get_node_reference(&self) -> java::util::Optional {
+	pub fn get_node_reference(&self) -> Optional {
 		return self.node_reference;
 	}
 
@@ -110,11 +112,11 @@ impl PropertyMetaModel {
 		return !self.is_node_list;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "(" + self.get_type_name() + ")\t" + self.containing_node_meta_model + "#" + self.name;
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -138,7 +140,7 @@ impl PropertyMetaModel {
 	}
 
 	/// @return the type of a single element of this property, so no Optional or NodeList.
-	pub fn get_type_name_generified(&self) -> java::lang::String {
+	pub fn get_type_name_generified(&self) -> String {
 		if self.has_wildcard {
 			return self.get_type_name() + "<?>";
 		}
@@ -146,12 +148,12 @@ impl PropertyMetaModel {
 	}
 
 	/// @return the raw type of a single element of this property, so nothing but the name.
-	pub fn get_type_name(&self) -> java::lang::String {
+	pub fn get_type_name(&self) -> String {
 		return self.r#type.getSimpleName();
 	}
 
 	/// @return the type that is returned from getters in the AST.
-	pub fn get_type_name_for_getter(&self) -> java::lang::String {
+	pub fn get_type_name_for_getter(&self) -> String {
 		if self.is_optional {
 			return "Optional<" + self.get_type_name_for_setter() + ">";
 		}
@@ -159,7 +161,7 @@ impl PropertyMetaModel {
 	}
 
 	/// @return the type that is passed to setters in the AST.
-	pub fn get_type_name_for_setter(&self) -> java::lang::String {
+	pub fn get_type_name_for_setter(&self) -> String {
 		if self.is_node_list {
 			return "NodeList<" + self.get_type_name_generified() + ">";
 		}
@@ -172,7 +174,7 @@ impl PropertyMetaModel {
 	}
 
 	/// The name of the field in the containing BaseNodeMetaModel for this property meta model.
-	pub fn get_meta_model_field_name(&self) -> java::lang::String {
+	pub fn get_meta_model_field_name(&self) -> String {
 		return self.get_name() + "PropertyMetaModel";
 	}
 
@@ -183,7 +185,7 @@ impl PropertyMetaModel {
 
 	/// Introspects the node to get the value from this field.
 	/// Note that an optional empty field will return null here.
-	pub fn get_value(&self, node: &crate::com::github::javaparser::ast::node::Node) -> java::lang::Object {
+	pub fn get_value(&self, node: &Node) -> Object {
 		let r0 = 'try0: {
 			{
 				let mut c: Class = node.getClass();

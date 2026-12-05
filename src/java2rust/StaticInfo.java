@@ -110,7 +110,7 @@ public class StaticInfo {
 	/// to the type as printed from the AST.
 	private String describeType(JavaTranspiler transpiler) {
 		try {
-			return transpiler.typeMapper.describe(resolved.getType());
+			return transpiler.typeMapper.describe(resolved.getType(), RustData.unitModule(java));
 		} catch (RuntimeException | StackOverflowError e) {
 			transpiler.diagnostics.error(
 				"Cannot resolve the declared type of this static field: %s".formatted(Diagnostics.reason(

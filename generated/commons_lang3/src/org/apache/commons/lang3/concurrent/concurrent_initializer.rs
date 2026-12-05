@@ -1,3 +1,4 @@
+use crate::org::apache::commons::lang3::concurrent::*;
 use crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier;
 
 /// Defines the thread-safe initialization of objects.
@@ -19,4 +20,4 @@ use crate::org::apache::commons::lang3::function::failable_supplier::FailableSup
 /// </p>
 /// @param <T> the type of the object managed by this initializer class.
 /// @since 3.0
-pub trait ConcurrentInitializer: crate::org::apache::commons::lang3::function::failable_supplier::FailableSupplier<T> {}
+pub trait ConcurrentInitializer: FailableSupplier<T> {}

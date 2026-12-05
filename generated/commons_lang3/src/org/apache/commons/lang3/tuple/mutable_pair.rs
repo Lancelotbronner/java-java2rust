@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::tuple::*;
+use java::lang::*;
 use java::util::Map;
 use java::util::Objects;
 
@@ -6,7 +8,7 @@ use java::util::Objects;
 /// @param <L> the left element type.
 /// @param <R> the right element type.
 /// @since 3.0
-pub trait MutablePair: crate::org::apache::commons::lang3::tuple::pair::Pair {
+pub trait MutablePair: Pair {
 	/// Sets the left element of the pair.
 	/// @param left  the new value of the left element, may be null.
 	fn set_left(&mut self, left: L);
@@ -21,18 +23,18 @@ pub trait MutablePair: crate::org::apache::commons::lang3::tuple::pair::Pair {
 }
 
 pub struct MutablePair<L, R> {
-	base: crate::org::apache::commons::lang3::tuple::pair::Pair,
+	base: Pair,
 	left: L,
 	right: R,
 }
 
-impl crate::org::apache::commons::lang3::tuple::pair::Pair for MutablePair {
+impl Pair for MutablePair {
 	/// Accepts this key and value as arguments to the given consumer.
 	/// @param <E> The kind of thrown exception or error.
 	/// @param consumer the consumer to call.
 	/// @throws E Thrown when the consumer fails.
 	/// @since 3.13.0
-	fn accept<E: java::lang::Throwable>(&self, consumer: &crate::org::apache::commons::lang3::function::failable_bi_consumer::FailableBiConsumer) /* thrown(E | E) */ { consumer.accept(&self.get_key(), &self.get_value())? }
+	fn accept<E: Throwable>(&self, consumer: &FailableBiConsumer) /* thrown(E | E) */ { consumer.accept(&self.get_key(), &self.get_value())? }
 	/// Applies this key and value as arguments to the given function.
 	/// @param <V> The function return type.
 	/// @param <E> The kind of thrown exception or error.
@@ -40,21 +42,21 @@ impl crate::org::apache::commons::lang3::tuple::pair::Pair for MutablePair {
 	/// @return the function's return value.
 	/// @throws E Thrown when the consumer fails.
 	/// @since 3.13.0
-	fn apply<V, E: java::lang::Throwable>(&self, function: &crate::org::apache::commons::lang3::function::failable_bi_function::FailableBiFunction) -> V { function.apply(&self.get_key(), &self.get_value())? }
+	fn apply<V, E: Throwable>(&self, function: &FailableBiFunction) -> V { function.apply(&self.get_key(), &self.get_value())? }
 	/// Compares the pair based on the left element followed by the right element.
 	/// The types must be {@link Comparable}.
 	/// @param other  the other pair, not null.
 	/// @return negative if this is less, zero if equal, positive if greater.
-	fn compare_to(&self, other: &crate::org::apache::commons::lang3::tuple::pair::Pair) -> i32 { CompareToBuilder::new().append(&self.get_left(), &other.get_left()).append(&self.get_right(), &other.get_right()).to_comparison() }
+	fn compare_to(&self, other: &Pair) -> i32 { CompareToBuilder::new().append(&self.get_left(), &other.get_left()).append(&self.get_right(), &other.get_right()).to_comparison() }
 	/// Compares this pair to another based on the two elements.
 	/// @param obj  the object to compare to, null returns false.
 	/// @return true if the elements of the pair are equal.
-	fn equals(&self, obj: &java::lang::Object) -> bool {
+	fn equals(&self, obj: &Object) -> bool {
 		if obj == self {
 			return true;
 		}
-		if java::lang::instance_of::<Entry>(obj) {
-			/* final */ let other: Entry = obj as Entry;
+		if java::lang::instance_of::<java::util::Map::Entry>(obj) {
+			/* final */ let other: java::util::Map::Entry = obj as java::util::Map::Entry;
 			return Objects::equals(&self.get_key(), &other.getKey()) && Objects::equals(&self.get_value(), &other.getValue());
 		}
 		return false;
@@ -81,13 +83,13 @@ impl crate::org::apache::commons::lang3::tuple::pair::Pair for MutablePair {
 	fn hash_code(&self) -> i32 { Objects::hashCode(&self.get_key()) ^ Objects::hashCode(&self.get_value()) }
 	/// Returns a String representation of this pair using the format {@code (left,right)}.
 	/// @return a string describing this object, not null.
-	fn to_string(&self) -> java::lang::String { "(" + self.get_left() + ',' + self.get_right() + ')' }
+	fn to_string(&self) -> String { "(" + self.get_left() + ',' + self.get_right() + ')' }
 	/// Returns a String representation of this pair using the format {@code (left,right)}.
 	/// @return a string describing this object, not null.
-	fn to_string(&self) -> java::lang::String { "(" + self.get_left() + ',' + self.get_right() + ')' }
+	fn to_string(&self) -> String { "(" + self.get_left() + ',' + self.get_right() + ')' }
 }
 
-impl crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair for MutablePair {
+impl MutablePair for MutablePair {
 	/// Sets the left element of the pair.
 	/// @param left  the new value of the left element, may be null.
 	fn set_left(&mut self, left: L) { self.left = left }
@@ -113,7 +115,7 @@ impl<L, R> MutablePair {
 	/// @param <R> the right element type.
 	/// @return the empty array singleton that can be assigned without compiler warning.
 	/// @since 3.10
-	pub fn empty_array<L, R>() -> &[crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair] {
+	pub fn empty_array<L, R>() -> &[MutablePair] {
 		return crate::org::apache::commons::lang3::tuple::mutable_pair::EMPTY_ARRAY as [MutablePair<L, R>; _];
 	}
 
@@ -123,7 +125,7 @@ impl<L, R> MutablePair {
 	/// @param left  the left element, may be null.
 	/// @param right  the right element, may be null.
 	/// @return a mutable pair formed from the two parameters, not null.
-	pub fn of<L, R>(left: L, right: R) -> crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair {
+	pub fn of<L, R>(left: L, right: R) -> MutablePair {
 		return MutablePair::new(left, right);
 	}
 
@@ -132,7 +134,7 @@ impl<L, R> MutablePair {
 	/// @param <R> the right element type.
 	/// @param pair the existing map entry.
 	/// @return a mutable pair formed from the map entry.
-	pub fn of<L, R>(pair: &java::util::Map::Entry) -> crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair {
+	pub fn of<L, R>(pair: &java::util::Map::Entry) -> MutablePair {
 		/* final */ let mut left: L;
 		/* final */ let mut right: R;
 		if pair != null {
@@ -153,8 +155,8 @@ impl<L, R> MutablePair {
 	/// @return a mutable pair formed from the two parameters, not null.
 	/// @throws NullPointerException if any input is null.
 	/// @since 3.13.0
-	pub fn of_non_null<L, R>(left: L, right: R) -> crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair {
-		return crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair::of(&Objects::requireNonNull(left, "left"), &Objects::requireNonNull(right, "right"));
+	pub fn of_non_null<L, R>(left: L, right: R) -> MutablePair {
+		return MutablePair::of(&Objects::requireNonNull(left, "left"), &Objects::requireNonNull(right, "right"));
 	}
 
 	/// Creates a mutable pair from a map entry.
@@ -164,21 +166,21 @@ impl<L, R> MutablePair {
 	/// @return a mutable pair formed from the map entry
 	/// @throws NullPointerException if the pair is null.
 	/// @since 3.20
-	pub fn of_non_null<L, R>(pair: &java::util::Map::Entry) -> crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair {
-		return crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair::of(&Objects::requireNonNull(pair, "pair"));
+	pub fn of_non_null<L, R>(pair: &java::util::Map::Entry) -> MutablePair {
+		return MutablePair::of(&Objects::requireNonNull(pair, "pair"));
 	}
 
-	pub fn new() -> crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair {
+	pub fn new() -> MutablePair {
 		MutablePair {
-			base: crate::org::apache::commons::lang3::tuple::pair::Pair::new(),
+			base: Pair::new(),
 			left: null,
 			right: null,
 		}
 	}
 
-	pub fn new(left: L, right: R) -> crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair {
+	pub fn new(left: L, right: R) -> MutablePair {
 		let mut self_ = MutablePair {
-			base: crate::org::apache::commons::lang3::tuple::pair::Pair::new(),
+			base: Pair::new(),
 			left: null,
 			right: null,
 		};
@@ -191,8 +193,8 @@ impl<L, R> MutablePair {
 
 impl<L, R> java::util::Map::Entry for MutablePair<L, R> {}
 
-impl<L, R> java::lang::Comparable for MutablePair<L, R> {}
+impl<L, R> Comparable for MutablePair<L, R> {}
 
 impl<L, R> java::io::Serializable for MutablePair<L, R> {}
 
-pub static EMPTY_ARRAY: &[crate::org::apache::commons::lang3::tuple::mutable_pair::MutablePair] = ;
+pub static EMPTY_ARRAY: &[MutablePair] = ;

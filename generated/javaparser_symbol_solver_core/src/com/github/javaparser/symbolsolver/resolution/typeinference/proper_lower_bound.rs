@@ -1,13 +1,15 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
 /// @author Federico Tomassetti
 pub struct ProperLowerBound {
-	inference_variable: crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable,
-	proper_type: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	inference_variable: InferenceVariable,
+	proper_type: ResolvedType,
 }
 
 impl ProperLowerBound {
-	pub fn new(inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable, proper_type: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::proper_lower_bound::ProperLowerBound {
+	pub fn new(inference_variable: &InferenceVariable, proper_type: &ResolvedType) -> ProperLowerBound {
 		let mut self_ = ProperLowerBound {
 			inference_variable: null,
 			proper_type: null,
@@ -18,7 +20,7 @@ impl ProperLowerBound {
 		self_
 	}
 
-	pub fn equals(&self, o: &java::lang::Object) -> bool {
+	pub fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -38,15 +40,15 @@ impl ProperLowerBound {
 		return result;
 	}
 
-	pub fn to_string(&self) -> java::lang::String {
+	pub fn to_string(&self) -> String {
 		return "ProperLowerBound{" + "inferenceVariable=" + self.inference_variable + ", properType=" + self.proper_type + '}';
 	}
 
-	pub fn get_inference_variable(&self) -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable {
+	pub fn get_inference_variable(&self) -> InferenceVariable {
 		return self.inference_variable;
 	}
 
-	pub fn get_proper_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn get_proper_type(&self) -> ResolvedType {
 		return self.proper_type;
 	}
 }

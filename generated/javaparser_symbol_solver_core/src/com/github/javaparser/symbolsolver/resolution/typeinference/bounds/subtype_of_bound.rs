@@ -1,28 +1,30 @@
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::*;
+use java::lang::*;
 use crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::isProperType;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
-use crate::com::github::javaparser::symbolsolver::resolution::typeinference;
+use crate::com::github::javaparser::symbolsolver::resolution::typeinference::*;
 use java::util::HashSet;
 use java::util::Optional;
 use java::util::Set;
 
 /// S &lt;: T, where at least one of S or T is an inference variable: S is a subtype of T
 /// @author Federico Tomassetti
-pub trait SubtypeOfBound: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound {
-	fn equals(&self, o: &java::lang::Object) -> bool;
-	fn to_string(&self) -> java::lang::String;
+pub trait SubtypeOfBound: Bound {
+	fn equals(&self, o: &Object) -> bool;
+	fn to_string(&self) -> String;
 	fn hash_code(&self) -> i32;
-	fn get_s(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
-	fn get_t(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
+	fn get_s(&self) -> ResolvedType;
+	fn get_t(&self) -> ResolvedType;
 }
 
 pub struct SubtypeOfBound {
-	base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound,
-	s: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
-	t: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	base: Bound,
+	s: ResolvedType,
+	t: ResolvedType,
 }
 
-impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound for SubtypeOfBound {
-	fn is_satisfied(&self, inference_variable_substitution: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable_substitution::InferenceVariableSubstitution) -> bool {
+impl Bound for SubtypeOfBound {
+	fn is_satisfied(&self, inference_variable_substitution: &InferenceVariableSubstitution) -> bool {
 		return Err(UnsupportedOperationException::new());
 	}
 	/// ///
@@ -31,28 +33,28 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bo
 	/// Given a bound of the form α = T or T = α, we say T is an instantiation of α.
 	/// Return empty if it is not an instantiation. Otherwise it returns the variable of which this is an
 	/// instantiation.
-	fn is_an_instantiation(&self) -> java::util::Optional { Optional::empty() }
-	fn is_an_instantiation_for(&self, v: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> bool { self.is_an_instantiation().isPresent() && self.is_an_instantiation().get().get_inference_variable().equals(v) }
-	fn is_proper_upper_bound(&self) -> java::util::Optional {
-		if self.s.is_inference_variable() && crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(self.t)? {
+	fn is_an_instantiation(&self) -> Optional { Optional::empty() }
+	fn is_an_instantiation_for(&self, v: &InferenceVariable) -> bool { self.is_an_instantiation().isPresent() && self.is_an_instantiation().get().get_inference_variable().equals(v) }
+	fn is_proper_upper_bound(&self) -> Optional {
+		if self.s.is_inference_variable() && TypeHelper::is_proper_type(self.t)? {
 			return Optional::of(ProperUpperBound::new(self.s as InferenceVariable, self.t));
 		}
 		return Optional::empty();
 	}
-	fn is_proper_lower_bound(&self) -> java::util::Optional {
-		if crate::com::github::javaparser::symbolsolver::resolution::typeinference::type_helper::TypeHelper::is_proper_type(self.s)? && self.t.is_inference_variable() {
+	fn is_proper_lower_bound(&self) -> Optional {
+		if TypeHelper::is_proper_type(self.s)? && self.t.is_inference_variable() {
 			return Optional::of(ProperLowerBound::new(self.t as InferenceVariable, self.s));
 		}
 		return Optional::empty();
 	}
-	fn is_proper_lower_bound_for(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> java::util::Optional {
+	fn is_proper_lower_bound_for(&self, inference_variable: &InferenceVariable) -> Optional {
 		let partial: Optional = self.is_proper_lower_bound();
 		if partial.isPresent() && partial.get().get_inference_variable().equals(inference_variable) {
 			return partial;
 		}
 		return Optional::empty();
 	}
-	fn is_proper_upper_bound_for(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> java::util::Optional {
+	fn is_proper_upper_bound_for(&self, inference_variable: &InferenceVariable) -> Optional {
 		let partial: Optional = self.is_proper_upper_bound();
 		if partial.isPresent() && partial.get().get_inference_variable().equals(inference_variable) {
 			return partial;
@@ -60,8 +62,8 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bo
 		return Optional::empty();
 	}
 	fn is_a_dependency(&self) -> bool { !self.is_proper_lower_bound().isPresent() && !self.is_proper_upper_bound().isPresent() }
-	fn is_throws_bound_on(&self, inference_variable: &crate::com::github::javaparser::symbolsolver::resolution::typeinference::inference_variable::InferenceVariable) -> bool { false }
-	fn used_inference_variables(&self) -> java::util::Set {
+	fn is_throws_bound_on(&self, inference_variable: &InferenceVariable) -> bool { false }
+	fn used_inference_variables(&self) -> Set {
 		let variables: Set = HashSet::new();
 		variables.addAll(&TypeHelper::used_inference_variables(self.s)?);
 		variables.addAll(&TypeHelper::used_inference_variables(self.t)?);
@@ -69,8 +71,8 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bo
 	}
 }
 
-impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::subtype_of_bound::SubtypeOfBound for SubtypeOfBound {
-	fn equals(&self, o: &java::lang::Object) -> bool {
+impl SubtypeOfBound for SubtypeOfBound {
+	fn equals(&self, o: &Object) -> bool {
 		if self == o {
 			return true;
 		}
@@ -83,20 +85,20 @@ impl crate::com::github::javaparser::symbolsolver::resolution::typeinference::bo
 		}
 		return self.t.equals(that.t);
 	}
-	fn to_string(&self) -> java::lang::String { "SubtypeOfBound{" + "s=" + self.s + ", t=" + self.t + '}' }
+	fn to_string(&self) -> String { "SubtypeOfBound{" + "s=" + self.s + ", t=" + self.t + '}' }
 	fn hash_code(&self) -> i32 {
 		let mut result: i32 = self.s.hashCode();
 		result = 31 * result + self.t.hashCode();
 		return result;
 	}
-	fn get_s(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType { self.s }
-	fn get_t(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType { self.t }
+	fn get_s(&self) -> ResolvedType { self.s }
+	fn get_t(&self) -> ResolvedType { self.t }
 }
 
 impl SubtypeOfBound {
-	pub fn new(s: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, t: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) /* thrown(java.lang.IllegalArgumentException) */ -> crate::com::github::javaparser::symbolsolver::resolution::typeinference::bounds::subtype_of_bound::SubtypeOfBound {
+	pub fn new(s: &ResolvedType, t: &ResolvedType) /* thrown(java.lang.IllegalArgumentException) */ -> SubtypeOfBound {
 		let mut self_ = SubtypeOfBound {
-			base: crate::com::github::javaparser::symbolsolver::resolution::typeinference::bound::Bound::new(),
+			base: Bound::new(),
 			s: null,
 			t: null,
 		};

@@ -1,3 +1,5 @@
+use crate::org::apache::commons::lang3::time::*;
+use java::lang::*;
 use java::text::FieldPosition;
 use java::util::Calendar;
 use java::util::Date;
@@ -19,7 +21,7 @@ pub trait DatePrinter {
 	/// used in the formatted string.
 	/// @param calendar  the calendar to format.
 	/// @return the formatted string.
-	fn format(&self, calendar: &java::util::Calendar) -> java::lang::String;
+	fn format(&self, calendar: &Calendar) -> String;
 
 	/// Formats a {@link Calendar} object into the supplied {@link Appendable}.
 	/// The TimeZone set on the Calendar is only used to adjust the time offset.
@@ -30,7 +32,7 @@ pub trait DatePrinter {
 	/// @param <B> the Appendable class type, usually StringBuilder or StringBuffer.
 	/// @return the specified string buffer.
 	/// @since 3.5
-	fn format<B: java::lang::Appendable>(&self, calendar: &java::util::Calendar, buf: B) -> B;
+	fn format<B: Appendable>(&self, calendar: &Calendar, buf: B) -> B;
 
 	/// Formats a {@link Calendar} object into the supplied {@link StringBuffer}.
 	/// The TimeZone set on the Calendar is only used to adjust the time offset.
@@ -40,12 +42,12 @@ pub trait DatePrinter {
 	/// @param buf  the buffer to format into.
 	/// @return the specified string buffer.
 	/// @deprecated Use {{@link #format(Calendar, Appendable)}.
-	fn format(&self, calendar: &java::util::Calendar, buf: &java::lang::StringBuffer) -> java::lang::StringBuffer;
+	fn format(&self, calendar: &Calendar, buf: &StringBuffer) -> StringBuffer;
 
 	/// Formats a {@link Date} object using a {@link GregorianCalendar}.
 	/// @param date  the date to format
 	/// @return the formatted string
-	fn format(&self, date: &java::util::Date) -> java::lang::String;
+	fn format(&self, date: &Date) -> String;
 
 	/// Formats a {@link Date} object into the
 	/// supplied {@link Appendable} using a {@link GregorianCalendar}.
@@ -54,7 +56,7 @@ pub trait DatePrinter {
 	/// @param <B> the Appendable class type, usually StringBuilder or StringBuffer.
 	/// @return the specified string buffer.
 	/// @since 3.5
-	fn format<B: java::lang::Appendable>(&self, date: &java::util::Date, buf: B) -> B;
+	fn format<B: Appendable>(&self, date: &Date, buf: B) -> B;
 
 	/// Formats a {@link Date} object into the
 	/// supplied {@link StringBuffer} using a {@link GregorianCalendar}.
@@ -62,13 +64,13 @@ pub trait DatePrinter {
 	/// @param buf  the buffer to format into.
 	/// @return the specified string buffer.
 	/// @deprecated Use {{@link #format(Date, Appendable)}.
-	fn format(&self, date: &java::util::Date, buf: &java::lang::StringBuffer) -> java::lang::StringBuffer;
+	fn format(&self, date: &Date, buf: &StringBuffer) -> StringBuffer;
 
 	/// Formats a millisecond {@code long} value.
 	/// @param millis  the millisecond value to format.
 	/// @return the formatted string.
 	/// @since 2.1
-	fn format(&self, millis: i64) -> java::lang::String;
+	fn format(&self, millis: i64) -> String;
 
 	/// Formats a millisecond {@code long} value into the
 	/// supplied {@link Appendable}.
@@ -77,7 +79,7 @@ pub trait DatePrinter {
 	/// @param <B> the Appendable class type, usually StringBuilder or StringBuffer.
 	/// @return the specified string buffer.
 	/// @since 3.5
-	fn format<B: java::lang::Appendable>(&self, millis: i64, buf: B) -> B;
+	fn format<B: Appendable>(&self, millis: i64, buf: B) -> B;
 
 	/// Formats a millisecond {@code long} value into the
 	/// supplied {@link StringBuffer}.
@@ -85,7 +87,7 @@ pub trait DatePrinter {
 	/// @param buf  the buffer to format into.
 	/// @return the specified string buffer.
 	/// @deprecated Use {{@link #format(long, Appendable)}.
-	fn format(&self, millis: i64, buf: &java::lang::StringBuffer) -> java::lang::StringBuffer;
+	fn format(&self, millis: i64, buf: &StringBuffer) -> StringBuffer;
 
 	/// Formats a {@link Date}, {@link Calendar} or
 	/// {@link Long} (milliseconds) object.
@@ -94,19 +96,19 @@ pub trait DatePrinter {
 	/// @param pos  the position - ignored.
 	/// @return the buffer passed in.
 	/// @see java.text.DateFormat#format(Object, StringBuffer, FieldPosition)
-	fn format(&self, obj: &java::lang::Object, to_append_to: &java::lang::StringBuffer, pos: &java::text::FieldPosition) -> java::lang::StringBuffer;
+	fn format(&self, obj: &Object, to_append_to: &StringBuffer, pos: &FieldPosition) -> StringBuffer;
 
 	/// Gets the locale used by this printer.
 	/// @return the locale.
-	fn get_locale(&self) -> java::util::Locale;
+	fn get_locale(&self) -> Locale;
 
 	// Accessors
 	/// Gets the pattern used by this printer.
 	/// @return the pattern, {@link java.text.SimpleDateFormat} compatible.
-	fn get_pattern(&self) -> java::lang::String;
+	fn get_pattern(&self) -> String;
 
 	/// Gets the time zone used by this printer.
 	/// <p>This zone is always used for {@link Date} printing.</p>
 	/// @return the time zone.
-	fn get_time_zone(&self) -> java::util::TimeZone;
+	fn get_time_zone(&self) -> TimeZone;
 }

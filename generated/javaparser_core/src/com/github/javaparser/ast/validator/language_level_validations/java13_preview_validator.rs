@@ -1,11 +1,13 @@
+use crate::com::github::javaparser::ast::validator::language_level_validations::*;
+
 /// This validator validates according to Java 13 syntax rules -- including incubator/preview/second preview features.
 /// @see <a href="https://openjdk.java.net/projects/jdk/13/">https://openjdk.java.net/projects/jdk/13/</a>
 pub struct Java13PreviewValidator {
-	base: crate::com::github::javaparser::ast::validator::language_level_validations::java13_validator::Java13Validator,
+	base: Java13Validator,
 }
 
 impl Java13PreviewValidator {
-	pub fn new() /* thrown(java.lang.AssertionError) */ -> crate::com::github::javaparser::ast::validator::language_level_validations::java13_preview_validator::Java13PreviewValidator {
+	pub fn new() /* thrown(java.lang.AssertionError) */ -> Java13PreviewValidator {
 		let mut self_ = Java13PreviewValidator {
 			base: Java13Validator::new(),
 		};
@@ -24,7 +26,7 @@ impl Java13PreviewValidator {
 	             *     <li>Multiple labels is NOT YET PERMITTED -- introduced within Java 14 release.</li>
 	             *     <li>Yield keyword -- introduced within Java 13 preview.</li>
 	             * </ul>
-	             */ 
+	             */
 			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_switch_expressions)?;
 			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.only_one_label_in_switch_case)?;
 			self_.remove(self_.base.base.base.base.base.base.base.base.base.base.base.base.base.base.no_yield)?;

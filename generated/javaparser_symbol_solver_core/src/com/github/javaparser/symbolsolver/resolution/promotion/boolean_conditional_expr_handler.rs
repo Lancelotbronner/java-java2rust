@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::symbolsolver::resolution::promotion::*;
 use javaparser_core::com::github::javaparser::resolution::promotion::conditional_expr_handler::ConditionalExprHandler;
 use javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType;
 
@@ -8,12 +9,12 @@ use javaparser_core::com::github::javaparser::resolution::types::resolved_type::
  * Otherwise, the conditional expression has type boolean.
  */
 pub struct BooleanConditionalExprHandler {
-	then_expr: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
-	else_expr: javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType,
+	then_expr: ResolvedType,
+	else_expr: ResolvedType,
 }
 
 impl BooleanConditionalExprHandler {
-	pub fn new(then_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType, else_expr: &javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType) -> crate::com::github::javaparser::symbolsolver::resolution::promotion::boolean_conditional_expr_handler::BooleanConditionalExprHandler {
+	pub fn new(then_expr: &ResolvedType, else_expr: &ResolvedType) -> BooleanConditionalExprHandler {
 		let mut self_ = BooleanConditionalExprHandler {
 			then_expr: null,
 			else_expr: null,
@@ -24,7 +25,7 @@ impl BooleanConditionalExprHandler {
 		self_
 	}
 
-	pub fn resolve_type(&self) -> javaparser_core::com::github::javaparser::resolution::types::resolved_type::ResolvedType {
+	pub fn resolve_type(&self) -> ResolvedType {
 		if self.then_expr.is_reference_type() && self.else_expr.is_reference_type() {
 			return self.then_expr.as_reference_type()?;
 		}
@@ -32,4 +33,4 @@ impl BooleanConditionalExprHandler {
 	}
 }
 
-impl crate::com::github::javaparser::resolution::promotion::conditional_expr_handler::ConditionalExprHandler for BooleanConditionalExprHandler {}
+impl ConditionalExprHandler for BooleanConditionalExprHandler {}

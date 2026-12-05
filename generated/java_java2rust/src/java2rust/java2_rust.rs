@@ -1,3 +1,5 @@
+use crate::java2rust::*;
+use java::lang::*;
 use javaparser_core::com::github::javaparser::ast::comments::comment::Comment;
 use javaparser_core::com::github::javaparser::ast::comments::javadoc_comment::JavadocComment;
 use commons_lang3::org::apache::commons::lang3::array_utils::ArrayUtils;
@@ -7,7 +9,7 @@ use java::util::StringJoiner;
 pub struct Java2Rust;
 
 impl Java2Rust {
-	pub fn identifier(java: &java::lang::String) -> java::lang::String {
+	pub fn identifier(java: &String) -> String {
 		if Character::isLowerCase(&java.charAt(0)) {
 			let sb: StringBuilder = StringBuilder::new();
 			for c in java.toCharArray() {
@@ -22,7 +24,7 @@ impl Java2Rust {
 		return java;
 	}
 
-	pub fn pascal_case_to_snake_case(java: &java::lang::String) -> java::lang::String {
+	pub fn pascal_case_to_snake_case(java: &String) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		let chars: [Character; _] = ArrayUtils::to_object(&java.toCharArray());
 		let mut i: i32 = 0;
@@ -44,10 +46,10 @@ impl Java2Rust {
 	/// /// through {@link moduleName}, because that is how the package's directory is named — which is
 	/// /// what {@link RustPackage#id} joins with dots and {@link JavaTranspiler#locate} matches against.
 	/// /// Keyword collisions stay unescaped, as in `id` (`mod r#type;` reads `type.rs`).
-	pub fn package_id(java_path: &java::lang::String) -> java::lang::String {
+	pub fn package_id(java_path: &String) -> String {
 		let segments: StringJoiner = StringJoiner::new(".");
 		for segment in java_path.split("\\.") {
-			segments.add(&crate::java2rust::java2_rust::Java2Rust::module_name(segment));
+			segments.add(&Java2Rust::module_name(segment));
 		}
 		return segments.toString();
 	}
@@ -58,8 +60,8 @@ impl Java2Rust {
 	/// /// and a leading digit is prefixed. Keyword collisions are handled by
 	/// /// {@link escapeKeyword} at the print sites, because the module's file on disk
 	/// /// keeps the unescaped name (`mod r#type;` reads `type.rs`).
-	pub fn module_name(java: &java::lang::String) -> java::lang::String {
-		let name: String = crate::java2rust::java2_rust::Java2Rust::camel_case_to_snake_case(java);
+	pub fn module_name(java: &String) -> String {
+		let name: String = Java2Rust::camel_case_to_snake_case(java);
 		let sb: StringBuilder = StringBuilder::new();
 		for c in name.toCharArray() {
 			sb.append(if Character::isLetterOrDigit(c) || c == '_' { c } else { '_' });
@@ -70,7 +72,7 @@ impl Java2Rust {
 		return sb.toString();
 	}
 
-	pub fn camel_case_to_snake_case(java: &java::lang::String) -> java::lang::String {
+	pub fn camel_case_to_snake_case(java: &String) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		let chars: [Character; _] = ArrayUtils::to_object(&java.toCharArray());
 		let mut i: i32 = 0;
@@ -90,14 +92,14 @@ impl Java2Rust {
 	}
 
 	/// /// identifier marker (`type` -> `r#type`); other names are returned unchanged.
-	pub fn escape_keyword(name: &java::lang::String) -> java::lang::String {
+	pub fn escape_keyword(name: &String) -> String {
 		if crate::java2rust::java2_rust::RUST_KEYWORDS.contains(name) {
 			return "r#" + name;
 		}
 		return name;
 	}
 
-	pub fn to_pascal_case(java: &java::lang::String) -> java::lang::String {
+	pub fn to_pascal_case(java: &String) -> String {
 		let sb: StringBuilder = StringBuilder::new();
 		let mut capitalize_next: bool = true;
 		for c in java.toCharArray() {
@@ -114,7 +116,7 @@ impl Java2Rust {
 	}
 
 	/// /// Renders a package-level javadoc as a Rust inner doc comment (`///!`).
-	pub fn render_inner_comment(c: &javaparser_core::com::github::javaparser::ast::comments::comment::Comment) -> java::lang::String {
+	pub fn render_inner_comment(c: &Comment) -> String {
 		if c == null {
 			return "";
 		}
@@ -137,11 +139,11 @@ impl Java2Rust {
 			}
 			return sb.toString();
 		}
-		return crate::java2rust::java2_rust::Java2Rust::render_comment(c);
+		return Java2Rust::render_comment(c);
 	}
 
 	/// /// Renders a JavaParser comment as a Rust comment string.
-	pub fn render_comment(c: &javaparser_core::com::github::javaparser::ast::comments::comment::Comment) -> java::lang::String {
+	pub fn render_comment(c: &Comment) -> String {
 		if c == null {
 			return "";
 		}
@@ -172,4 +174,4 @@ impl Java2Rust {
 	}
 }
 
-static RUST_KEYWORDS: java::util::Set = Set::of("as", "async", "await", "break", "const", "continue", "crate", "dyn", "else", "enum", "extern", "false", "fn", "for", "if", "impl", "in", "let", "loop", "match", "mod", "move", "mut", "pub", "ref", "return", "self", "Self", "static", "struct", "super", "trait", "true", "type", "unsafe", "use", "where", "while", "abstract", "become", "box", "do", "final", "macro", "override", "priv", "typeof", "unsized", "virtual", "yield", "try");
+static RUST_KEYWORDS: Set = Set::of("as", "async", "await", "break", "const", "continue", "crate", "dyn", "else", "enum", "extern", "false", "fn", "for", "if", "impl", "in", "let", "loop", "match", "mod", "move", "mut", "pub", "ref", "return", "self", "Self", "static", "struct", "super", "trait", "true", "type", "unsafe", "use", "where", "while", "abstract", "become", "box", "do", "final", "macro", "override", "priv", "typeof", "unsized", "virtual", "yield", "try");

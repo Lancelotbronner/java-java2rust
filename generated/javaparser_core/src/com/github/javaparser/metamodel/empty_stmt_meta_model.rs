@@ -1,3 +1,4 @@
+use crate::com::github::javaparser::metamodel::*;
 use crate::com::github::javaparser::ast::generated::Generated;
 use crate::com::github::javaparser::ast::stmt::empty_stmt::EmptyStmt;
 use java::util::Optional;
@@ -9,11 +10,11 @@ use java::util::Optional;
 /// </ul>
 /// For this reason, any changes made directly to this file will be overwritten the next time generators are run.
 pub struct EmptyStmtMetaModel {
-	base: crate::com::github::javaparser::metamodel::statement_meta_model::StatementMetaModel,
+	base: StatementMetaModel,
 }
 
 impl EmptyStmtMetaModel {
-	fn new(super_base_node_meta_model: &java::util::Optional) -> crate::com::github::javaparser::metamodel::empty_stmt_meta_model::EmptyStmtMetaModel {
+	fn new(super_base_node_meta_model: &Optional) -> EmptyStmtMetaModel {
 		EmptyStmtMetaModel {
 			base: StatementMetaModel::new(super_base_node_meta_model, java::lang::class_of::<EmptyStmt>(), "EmptyStmt", "com.github.javaparser.ast.stmt", false, false),
 		}

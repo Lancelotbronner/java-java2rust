@@ -1,14 +1,16 @@
-use crate::com::github::javaparser::ast;
+use crate::com::github::javaparser::*;
+use java::lang::*;
+use crate::com::github::javaparser::ast::*;
 use crate::com::github::javaparser::ast::body::body_declaration::BodyDeclaration;
 use crate::com::github::javaparser::ast::body::class_or_interface_declaration::ClassOrInterfaceDeclaration;
 use crate::com::github::javaparser::ast::body::parameter::Parameter;
 use crate::com::github::javaparser::ast::body::type_declaration::TypeDeclaration;
 use crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection;
-use crate::com::github::javaparser::ast::expr;
+use crate::com::github::javaparser::ast::expr::*;
 use crate::com::github::javaparser::ast::stmt::statement::Statement;
-use crate::com::github::javaparser::ast::r#type;
+use crate::com::github::javaparser::ast::r#type::*;
 use crate::com::github::javaparser::utils::pair::Pair;
-use java::util;
+use java::util::*;
 use crate::com::github::javaparser::generated_java_parser_constants::GeneratedJavaParserConstants::EOF;
 use crate::com::github::javaparser::ast::r#type::array_type::ArrayType::unwrapArrayTypes;
 use crate::com::github::javaparser::ast::r#type::array_type::ArrayType::wrapInArrayTypes;
@@ -16,26 +18,26 @@ use crate::com::github::javaparser::utils::utils::Utils::assertNotNull;
 
 /// Base class for {@link GeneratedJavaParser}
 struct GeneratedJavaParserBase {
-	problems: java::util::List = ArrayList::new(),
+	problems: List = ArrayList::new(),
 	store_tokens: bool,
 }
 
 impl GeneratedJavaParserBase {
 	/// //// Interface with the generated code
-	fn get_token_source(&self) -> crate::com::github::javaparser::generated_java_parser_token_manager::GeneratedJavaParserTokenManager {}
+	fn get_token_source(&self) -> GeneratedJavaParserTokenManager {}
 
-	fn re_init(&self, provider: &crate::com::github::javaparser::provider::Provider) {}
+	fn re_init(&self, provider: &Provider) {}
 
 	/* Returns the JavaParser specific token type of the last matched token */
-	fn token(&self) -> crate::com::github::javaparser::java_token::JavaToken {}
+	fn token(&self) -> JavaToken {}
 
-	fn get_next_token(&self) -> crate::com::github::javaparser::token::Token {}
+	fn get_next_token(&self) -> Token {}
 
-	fn get_token(&self, index: i32) -> crate::com::github::javaparser::token::Token {}
+	fn get_token(&self, index: i32) -> Token {}
 
 	/// ////
 	/* Resets the parser for reuse, gaining a little performance */
-	fn reset(&mut self, provider: &crate::com::github::javaparser::provider::Provider) {
+	fn reset(&mut self, provider: &Provider) {
 		self.re_init(provider);
 		self.problems = ArrayList::new();
 		self.get_token_source().reset();
@@ -43,23 +45,23 @@ impl GeneratedJavaParserBase {
 
 	/// Return the list of JavaParser specific tokens that have been encountered while parsing code using this parser.
 	/// @return a list of tokens
-	pub fn get_tokens(&self) -> java::util::List {
+	pub fn get_tokens(&self) -> List {
 		return self.get_token_source().get_tokens();
 	}
 
 	/* The collection of comments encountered */
-	fn get_comments_collection(&self) -> crate::com::github::javaparser::ast::comments::comments_collection::CommentsCollection {
+	fn get_comments_collection(&self) -> CommentsCollection {
 		return self.get_token_source().get_comments_collection();
 	}
 
 	/* Reports a problem to the user */
-	fn add_problem(&self, message: &java::lang::String) {
+	fn add_problem(&self, message: &String) {
 		// TODO tokenRange only takes the final token. Need all the tokens.
 		self.problems.add(Problem::new(message, &self.token_range(), null));
 	}
 
 	/* Returns a tokenRange that spans the last matched token */
-	fn token_range(&self) -> crate::com::github::javaparser::token_range::TokenRange {
+	fn token_range(&self) -> TokenRange {
 		if self.store_tokens {
 			return TokenRange::new(&self.token(), &self.token());
 		}
@@ -67,7 +69,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Return a TokenRange spanning from begin to end
-	fn range(&self, begin: &crate::com::github::javaparser::java_token::JavaToken, end: &crate::com::github::javaparser::java_token::JavaToken) -> crate::com::github::javaparser::token_range::TokenRange {
+	fn range(&self, begin: &JavaToken, end: &JavaToken) -> TokenRange {
 		if self.store_tokens {
 			return TokenRange::new(begin, end);
 		}
@@ -75,7 +77,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Return a TokenRange spanning from begin to end
-	fn range(&self, begin: &crate::com::github::javaparser::ast::node::Node, end: &crate::com::github::javaparser::java_token::JavaToken) -> crate::com::github::javaparser::token_range::TokenRange {
+	fn range(&self, begin: &Node, end: &JavaToken) -> TokenRange {
 		if self.store_tokens {
 			return TokenRange::new(&begin.get_token_range().get().get_begin(), end);
 		}
@@ -83,7 +85,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Return a TokenRange spanning from begin to end
-	fn range(&self, begin: &crate::com::github::javaparser::java_token::JavaToken, end: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::token_range::TokenRange {
+	fn range(&self, begin: &JavaToken, end: &Node) -> TokenRange {
 		if self.store_tokens {
 			return TokenRange::new(begin, &end.get_token_range().get().get_end());
 		}
@@ -91,7 +93,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Return a TokenRange spanning from begin to end
-	fn range(&self, begin: &crate::com::github::javaparser::ast::node::Node, end: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::token_range::TokenRange {
+	fn range(&self, begin: &Node, end: &Node) -> TokenRange {
 		if self.store_tokens {
 			return TokenRange::new(&begin.get_token_range().get().get_begin(), &end.get_token_range().get().get_end());
 		}
@@ -99,7 +101,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// @return secondChoice if firstChoice is JavaToken.UNKNOWN, otherwise firstChoice
-	fn or_if_invalid(&self, first_choice: &crate::com::github::javaparser::java_token::JavaToken, second_choice: &crate::com::github::javaparser::java_token::JavaToken) -> crate::com::github::javaparser::java_token::JavaToken {
+	fn or_if_invalid(&self, first_choice: &JavaToken, second_choice: &JavaToken) -> JavaToken {
 		if self.store_tokens {
 			crate::com::github::javaparser::utils::utils::Utils::assert_not_null(first_choice)?;
 			crate::com::github::javaparser::utils::utils::Utils::assert_not_null(second_choice)?;
@@ -112,7 +114,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// @return the begin-token secondChoice if firstChoice is JavaToken.UNKNOWN, otherwise firstChoice
-	fn or_if_invalid(&self, first_choice: &crate::com::github::javaparser::java_token::JavaToken, second_choice: &crate::com::github::javaparser::ast::node::Node) -> crate::com::github::javaparser::java_token::JavaToken {
+	fn or_if_invalid(&self, first_choice: &JavaToken, second_choice: &Node) -> JavaToken {
 		if self.store_tokens {
 			return self.or_if_invalid(first_choice, &second_choice.get_token_range().get().get_begin())?;
 		}
@@ -120,7 +122,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Get the token that starts the NodeList l
-	fn node_list_begin(&self, l: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::java_token::JavaToken {
+	fn node_list_begin(&self, l: &NodeList) -> JavaToken {
 		if !self.store_tokens || l.is_empty() {
 			return crate::com::github::javaparser::java_token::INVALID;
 		}
@@ -140,7 +142,7 @@ impl GeneratedJavaParserBase {
 
 	/* Called from within a catch block to skip forward to a known token,
 	        and report the occurred exception as a problem. */
-	fn recover(&self, recovery_token_type: i32, p: &crate::com::github::javaparser::parse_exception::ParseException) -> crate::com::github::javaparser::token_range::TokenRange {
+	fn recover(&self, recovery_token_type: i32, p: &ParseException) -> TokenRange {
 		let mut begin: JavaToken = null;
 		if p.currentToken != null {
 			begin = self.token();
@@ -163,7 +165,7 @@ impl GeneratedJavaParserBase {
 
 	/* Called from within a catch block to skip forward to a known token,
 	        and report the occurred exception as a problem. */
-	fn recover_statement(&self, recovery_token_type: i32, l_brace_type: i32, r_brace_type: i32, p: &crate::com::github::javaparser::parse_exception::ParseException) -> crate::com::github::javaparser::token_range::TokenRange {
+	fn recover_statement(&self, recovery_token_type: i32, l_brace_type: i32, r_brace_type: i32, p: &ParseException) -> TokenRange {
 		let mut begin: JavaToken = null;
 		if p.currentToken != null {
 			begin = self.token();
@@ -197,12 +199,12 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Quickly create a new, empty, NodeList
-	fn empty_node_list<T>(&self) -> crate::com::github::javaparser::ast::node_list::NodeList {
+	fn empty_node_list<T>(&self) -> NodeList {
 		return NodeList::new();
 	}
 
 	/// Add obj to list and return it. Create a new list if list is null
-	fn add<T>(&self, list: &mut crate::com::github::javaparser::ast::node_list::NodeList, obj: T) -> crate::com::github::javaparser::ast::node_list::NodeList {
+	fn add<T>(&self, list: &mut NodeList, obj: T) -> NodeList {
 		if list == null {
 			list = NodeList::new();
 		}
@@ -211,7 +213,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Add obj to list only when list is not null
-	fn add_when_not_null<T>(&self, list: &crate::com::github::javaparser::ast::node_list::NodeList, obj: T) -> crate::com::github::javaparser::ast::node_list::NodeList {
+	fn add_when_not_null<T>(&self, list: &NodeList, obj: T) -> NodeList {
 		if obj == null {
 			return list;
 		}
@@ -219,7 +221,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Add obj to list at position pos
-	fn prepend<T>(&self, list: &mut crate::com::github::javaparser::ast::node_list::NodeList, obj: T) -> crate::com::github::javaparser::ast::node_list::NodeList {
+	fn prepend<T>(&self, list: &mut NodeList, obj: T) -> NodeList {
 		if list == null {
 			list = NodeList::new();
 		}
@@ -228,7 +230,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Add obj to list
-	fn add<T>(&self, list: &mut java::util::List, obj: T) -> java::util::List {
+	fn add<T>(&self, list: &mut List, obj: T) -> List {
 		if list == null {
 			list = LinkedList::new();
 		}
@@ -239,7 +241,7 @@ impl GeneratedJavaParserBase {
 	/// Propagate expansion of the range on the right to the parent. This is necessary when the right border of the child
 	/// is determining the right border of the parent (i.e., the child is the last element of the parent). In this case
 	/// when we "enlarge" the child we should enlarge also the parent.
-	fn propagate_range_growth_on_right(&self, node: &crate::com::github::javaparser::ast::node::Node, end_node: &crate::com::github::javaparser::ast::node::Node) {
+	fn propagate_range_growth_on_right(&self, node: &Node, end_node: &Node) {
 		if self.store_tokens {
 			node.get_parent_node().ifPresent(|node_parent| {
 				let is_child_on_the_right_border_of_parent: bool = node.get_token_range().get().get_end().equals(&node_parent.get_token_range().get().get_end());
@@ -252,7 +254,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Workaround for rather complex ambiguity that lambda's create
-	fn generate_lambda(&self, ret: &mut crate::com::github::javaparser::ast::expr::expression::Expression, lambda_body: &crate::com::github::javaparser::ast::stmt::statement::Statement) -> crate::com::github::javaparser::ast::expr::expression::Expression {
+	fn generate_lambda(&self, ret: &mut Expression, lambda_body: &Statement) -> Expression {
 		if java::lang::instance_of::<EnclosedExpr>(ret) {
 			let inner: Expression = (ret as EnclosedExpr).get_inner();
 			let id: SimpleName = (inner as NameExpr).get_name();
@@ -277,7 +279,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Throws together an ArrayCreationExpr from a lot of pieces
-	fn juggle_array_creation(&self, range: &crate::com::github::javaparser::token_range::TokenRange, level_ranges: &java::util::List, r#type: &crate::com::github::javaparser::ast::r#type::r#type::Type, dimensions: &crate::com::github::javaparser::ast::node_list::NodeList, array_annotations: &java::util::List, array_initializer_expr: &crate::com::github::javaparser::ast::expr::array_initializer_expr::ArrayInitializerExpr) -> crate::com::github::javaparser::ast::expr::array_creation_expr::ArrayCreationExpr {
+	fn juggle_array_creation(&self, range: &TokenRange, level_ranges: &List, r#type: &Type, dimensions: &NodeList, array_annotations: &List, array_initializer_expr: &ArrayInitializerExpr) -> ArrayCreationExpr {
 		let levels: NodeList<ArrayCreationLevel> = NodeList::new();
 		for i in 0..array_annotations.size() {
 			levels.add(ArrayCreationLevel::new(&level_ranges.get(i), &dimensions.get(i), &array_annotations.get(i)));
@@ -286,15 +288,15 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Throws together a Type, taking care of all the array brackets
-	fn juggle_array_type(&self, partial_type: &crate::com::github::javaparser::ast::r#type::r#type::Type, additional_brackets: &java::util::List) -> crate::com::github::javaparser::ast::r#type::r#type::Type {
-		let partial_parts: Pair<Type, List> = crate::com::github::javaparser::ast::r#type::array_type::ArrayType::unwrap_array_types(partial_type);
+	fn juggle_array_type(&self, partial_type: &Type, additional_brackets: &List) -> Type {
+		let partial_parts: Pair<Type, List> = ArrayType::unwrap_array_types(partial_type);
 		let element_type: Type = partial_parts.a;
 		let left_most_brackets: List = partial_parts.b;
-		return crate::com::github::javaparser::ast::r#type::array_type::ArrayType::wrap_in_array_types(element_type, additional_brackets, left_most_brackets).clone();
+		return ArrayType::wrap_in_array_types(element_type, additional_brackets, left_most_brackets).clone();
 	}
 
 	/// This is the code from ParseException.initialise, modified to be more horizontal.
-	fn make_message_for_parse_exception(&self, exception: &crate::com::github::javaparser::parse_exception::ParseException) -> java::lang::String {
+	fn make_message_for_parse_exception(&self, exception: &ParseException) -> String {
 		/* final */ let sb: StringBuilder = StringBuilder::new("Parse error. Found ");
 		/* final */ let expected: StringBuilder = StringBuilder::new();
 		let mut max_expected_token_sequence_length: i32 = 0;
@@ -338,7 +340,7 @@ impl GeneratedJavaParserBase {
 	}
 
 	/// Converts a NameExpr or a FieldAccessExpr scope to a Name.
-	fn scope_to_name(&self, scope: &crate::com::github::javaparser::ast::expr::expression::Expression) -> crate::com::github::javaparser::ast::expr::name::Name {
+	fn scope_to_name(&self, scope: &Expression) -> Name {
 		if scope.is_name_expr() {
 			let simple_name: SimpleName = scope.as_name_expr()?.get_name();
 			return Name::new(&simple_name.get_token_range().orElse(null), null, &simple_name.get_identifier());
@@ -350,11 +352,11 @@ impl GeneratedJavaParserBase {
 		return Err(IllegalStateException::new("Unexpected expression type: " + scope.getClass().getSimpleName()));
 	}
 
-	fn unquote(&self, s: &java::lang::String) -> java::lang::String {
+	fn unquote(&self, s: &String) -> String {
 		return s.substring(1, s.length() - 1);
 	}
 
-	fn un_triple_quote(&self, s: &java::lang::String) -> java::lang::String {
+	fn un_triple_quote(&self, s: &String) -> String {
 		let mut start: i32 = 3;
 		// Skip over the first end of line too:
 		if s.charAt(start) == '\r' {
@@ -370,7 +372,7 @@ impl GeneratedJavaParserBase {
 		self.get_token_source().set_yield_supported();
 	}
 
-	fn type_declarations_for_cu(&self, body_declarations: &crate::com::github::javaparser::ast::node_list::NodeList) -> crate::com::github::javaparser::ast::node_list::NodeList {
+	fn type_declarations_for_cu(&self, body_declarations: &NodeList) -> NodeList {
 		let types: NodeList<TypeDeclaration<?>> = self.empty_node_list();
 		// special needs to be done. Just return the declarations cast to type declarations.
 		if body_declarations.stream().allMatch(BodyDeclaration::isTypeDeclaration) {
